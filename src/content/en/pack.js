@@ -40,6 +40,13 @@ export default {
     { id: 'tense-future', section: 'grammar', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
     { id: 'there-is', section: 'grammar', title: { uk: 'There is / There are', ru: 'There is / There are' }, list: 'items' },   // есть / был / будет (26.11.2026)
     { id: 'conditionals', section: 'grammar', title: { uk: 'Conditionals', ru: 'Conditionals' }, list: 'items', short: 'first' },   // заголовок по-английски, как Present Tense; строки — первое слово, без «Conditional»: Zero · First · Second · Third · Mixed (решение дизайнера, 26.11.2026; было «Умовні речення» и «Zero Conditional»…)
+    // нові теми (29.11.2026); short: 'last' — останнє слово (Prepositions of Time → Time)
+    { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, list: 'items', short: 'last' },
+    { id: 'articles', section: 'grammar', title: { uk: 'Articles', ru: 'Articles' }, list: 'items' },
+    { id: 'modals', section: 'grammar', title: { uk: 'Modal Verbs', ru: 'Modal Verbs' }, list: 'items' },
+    { id: 'countable', section: 'grammar', title: { uk: 'Countable & Uncountable', ru: 'Countable & Uncountable' }, list: 'items' },
+    { id: 'comparison', section: 'grammar', title: { uk: 'Comparison', ru: 'Comparison' }, list: 'items' },
+    { id: 'passive-reported', section: 'grammar', title: { uk: 'Passive & Reported Speech', ru: 'Passive & Reported Speech' }, list: 'items' },
     { id: 'grammar', section: 'grammar', title: { uk: 'Граматичні слова', ru: 'Грамматические слова' } },
   ],
 
@@ -92,6 +99,19 @@ export default {
       title: { uk: 'There is / There are', ru: 'There is / There are' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     { id: 'conditionals', topic: 'conditionals', type: 'rule', file: 'groups/conditionals.tsv',
       title: { uk: 'Умовні речення', ru: 'Условные предложения' }, kind: { uk: 'Умовне речення', ru: 'Условное предложение' } },
+    // ── нові правила (29.11.2026)
+    { id: 'in-on-at', topic: 'in-on-at', type: 'rule', file: 'groups/in-on-at.tsv',
+      title: { uk: 'In / On / At', ru: 'In / On / At' }, kind: { uk: 'Прийменники', ru: 'Предлоги' } },
+    { id: 'articles', topic: 'articles', type: 'rule', file: 'groups/articles.tsv',
+      title: { uk: 'Артиклі', ru: 'Артикли' }, kind: { uk: 'Артикль', ru: 'Артикль' } },
+    { id: 'modals', topic: 'modals', type: 'rule', file: 'groups/modals.tsv',
+      title: { uk: 'Модальні дієслова', ru: 'Модальные глаголы' }, kind: { uk: 'Модальне дієслово', ru: 'Модальный глагол' } },
+    { id: 'countable', topic: 'countable', type: 'rule', file: 'groups/countable.tsv',
+      title: { uk: 'Злічувані й незлічувані', ru: 'Исчисляемые и неисчисляемые' }, kind: { uk: 'Кількість', ru: 'Количество' } },
+    { id: 'comparison', topic: 'comparison', type: 'rule', file: 'groups/comparison.tsv',
+      title: { uk: 'Порівняння', ru: 'Сравнение' }, kind: { uk: 'Порівняння', ru: 'Сравнение' } },
+    { id: 'passive-reported', topic: 'passive-reported', type: 'rule', file: 'groups/passive-reported.tsv',
+      title: { uk: 'Пасив і непряма мова', ru: 'Пассив и косвенная речь' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     // ── grammar
     { id: 'pronouns', topic: 'grammar', type: 'relation', file: 'groups/pronouns.tsv',
       title: { uk: 'Займенники', ru: 'Местоимения' }, chip: { uk: '→ інші форми', ru: '→ другие формы' },
