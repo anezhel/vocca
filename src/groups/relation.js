@@ -10,7 +10,9 @@ import { phraseForms } from '../core/forms.js';
 
 const nl = (s) => s.replace(/¶/g, '\n');
 const plain = (en) => (en || '').replace(/[[\]]/g, '').trim().toLowerCase();
-const marks = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)].map((x) => x[1]).join(' ').toLowerCase().replace(/’/g, "'");
+// без знаков: фразы «I want …», «Thanks.» в примере выделены как [I want], [Thanks] (добірка «Фрази для ситуацій»)
+const bare = (s) => (s || '').toLowerCase().replace(/’/g, "'").replace(/[.,!?…]/g, ' ').replace(/\s+/g, ' ').trim();
+const marks = (en) => bare([...(en || '').matchAll(/\[([^\]]+)\]/g)].map((x) => x[1]).join(' '));
 
 // Уровень связанного слова (A1–C2) — для серой плашки в занятии (24.11.2026): колонка toN_level, иначе — из words.tsv
 const lvlOf = (r, i, w, course) => r[`to${i}_level`] || (w && course && course.byText && (course.byText.get(w.toLowerCase()) || {}).lvl) || '';
@@ -20,12 +22,12 @@ const lvlOf = (r, i, w, course) => r[`to${i}_level`] || (w && course && course.b
 // само слово, ex2 ↔ to1, если примеров на один больше. Считаем по строке, до склейки строк одного слова в экран.
 function rowSlots(ex, targets, word) {
   const tw = targets.map((tg) => (tg.w ? phraseForms(tg.w.toLowerCase()) : null));
-  const w = (word || '').toLowerCase();
+  const w = bare(word);
   const wf = phraseForms(w);
   const found = ex.map((e) => {
     const k = marks(e.en);
     if (!k) return { k };
-    const exact = targets.findIndex((tg) => (tg.w || '').toLowerCase() === k);   // your / yours, beautiful / beautifully — сначала точное совпадение
+    const exact = targets.findIndex((tg) => bare(tg.w) === k);   // your / yours, beautiful / beautifully — сначала точное совпадение
     const slot = exact >= 0 ? exact : tw.findIndex((f) => f && f.has(k));
     return { k, slot: slot >= 0 ? slot : k === w || wf.has(k) ? -1 : undefined };   // [employed], [appeared] — форма самого слова
   });
@@ -107,7 +109,7 @@ export function screenExamples(course, group, item) {
   const base = (item.w || '').toLowerCase();
   const tre = markRegExp(item.targets.map((x) => x.w).filter(Boolean));
   const hasTarget = (e) => { if (!tre) return false; tre.lastIndex = 0; const hit = tre.test(plain(e.en)); tre.lastIndex = 0; return hit; };
-  const own = ((course.byText && course.byText.get(base)) || {}).ex || [];
+  const own = group.ownExamples === false ? [] : ((course.byText && course.byText.get(base)) || {}).ex || [];
   const out = [], seen = new Set();
   const add = (e, main) => { if (e && !seen.has(plain(e.en))) { seen.add(plain(e.en)); out.push({ e, main }); } };
   add(own.find((e) => !hasTarget(e)) || item.ex.find((e) => e.slot === -1) || own[0], true);
