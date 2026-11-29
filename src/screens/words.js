@@ -72,9 +72,10 @@ export function Words({ course, toast }) {
     <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} />
     <${Segmented} cls="seg--wide" value=${filter} onChange=${(v) => { setFilter(v); setShownN(PAGE); }}
       options=${[['all', 'all'], ['learning', 'learning'], ['learned', 'learned'], ['fresh', 'fresh']].map(([v, k]) => ({ value: v, label: t('words.' + k) }))} />
+    ${'' /* на плитке только уровень, без числа слов (решение дизайнера, 29.11.2026); число — в подписи для диктора */}
     <div class="level-tiles">${LEVELS.map((l) => html`<button class=${cx('level-tile', levels.includes(l) && 'level-tile--on')} data-level=${l} onClick=${() => tog(l)}
       aria-pressed=${levels.includes(l)} aria-label=${`${l} · ${num(counts[l])} ${plural(counts[l], 'words')}`}>
-      <span class="t-number-xs">${l}</span><span class="t-label-12">${num(counts[l])}</span>
+      <span class="t-number-xs">${l}</span>
       ${levels.includes(l) && html`<span class="level-tile__check"><${Icon} name="check" size=${12} /></span>`}</button>`)}</div>
     <div class="word-list word-list--tight">${list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
       open=${open === w.id} onToggle=${() => setOpen(open === w.id ? null : w.id)}
