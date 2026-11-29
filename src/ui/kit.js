@@ -465,10 +465,11 @@ export function Nav({ active, onNav, tabs }) {
 
 // Aura/Settings row
 // glyph — значок текстом вместо иконки (≈, ↔, +, V…): строки «Показувати до слова» (29.11.2026)
-export const SettingsRow = ({ icon, glyph, title, sub, value, trailing = 'chevron', on, onToggle, onClick, dim }) => html`<button
+// light — название обычным начертанием (16 Regular), «Показувати до слова» (29.11.2026)
+export const SettingsRow = ({ icon, glyph, title, sub, value, trailing = 'chevron', on, onToggle, onClick, dim, light }) => html`<button
   class=${cx('srow', dim && 'srow--dim')} onClick=${trailing === 'toggle' ? () => onToggle(!on) : onClick} disabled=${dim}>
   ${(icon || glyph) && html`<span class=${cx('ib ib--grey srow__icon', glyph && 'srow__glyph')} style="--ib:40px">${glyph || html`<${Icon} name=${icon} size=${20} />`}</span>`}
-  <span class="srow__text"><span class="t-label-16-strong">${title}</span>${sub && html`<span class="t-label-12 muted">${sub}</span>`}</span>
+  <span class="srow__text"><span class=${light ? 't-label-16-regular' : 't-label-16-strong'}>${title}</span>${sub && html`<span class="t-label-12 muted">${sub}</span>`}</span>
   ${value != null && html`<span class="t-label-14 muted srow__value">${value}</span>`}
   ${trailing === 'chevron' && html`<span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span>`}
   ${trailing === 'external' && html`<span class="srow__chev"><${Icon} name="arrow-up-right" size=${18} /></span>`}
