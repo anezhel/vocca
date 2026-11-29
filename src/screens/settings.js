@@ -2,7 +2,7 @@
 import { html, useState } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, LEVELS } from '../content/index.js';
-import { t, L, UI_NAMES } from '../i18n/index.js';
+import { t, L, UI_NAMES, pn } from '../i18n/index.js';
 import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
@@ -23,7 +23,8 @@ const SECTIONS = [
     { id: 'course', icon: 'cards', value: (s, c) => c.name, pick: () => COURSES.map((c) => ({ value: c.id, label: c.name })), get: (s) => s.course, put: (v) => set((s) => { s.course = v; }) },
     { id: 'variant', icon: 'chat', sub: true, show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),
       pick: (c) => c.variants.map((v) => ({ value: v.id, label: L(v.name) })), get: (s, p) => p.variant, put: (v) => set((s, p) => { p.variant = v; }) },
-    { id: 'levels', icon: 'layers', value: (s, c, p) => p.levels.join(', ') || '—', sheet: 'levels' },
+    // «Рівні» — отдельная страница, как «Показувати до слова» (решение дизайнера, 29.11.2026; раньше лист «Обери рівні»)
+    { id: 'levels', icon: 'layers', value: (s, c, p) => p.levels.join(', ') || '—', page: 'settings-levels' },
     // «Показувати до слова» — отдельная страница с переключателями, как в настройках iPhone (решение дизайнера, 29.11.2026; в PR #178 — лист с галочками)
     { id: 'relShow', icon: 'cards', page: 'settings-rel',
       value: (s, c) => { const all = relGroups(c), n = all.filter((g) => !(s.relHide || []).includes(g.id)).length; return n === all.length ? t('settings.relAll') : n ? `${n} / ${all.length}` : t('settings.relNone'); } },
@@ -116,5 +117,21 @@ export function RelShow({ course, back }) {
     ${blocks.map(({ tp, items }) => html`${tp && html`<div class="t-overline overline">${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</div>`}
       <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="toggle" light
         on=${!hide.includes(g.id)} onToggle=${(v) => flip(g.id, v)} />`)}</div>`)}
+  </${Screen}>`;
+}
+
+// 4.2d «Рівні» (решение дизайнера, 29.11.2026): отдельная страница, как «Показувати до слова». Белая карточка, строка — «A1 · Початковий»,
+// под ним пояснение и число слов, справа переключатель; меняется сразу. Последний включённый уровень выключить нельзя.
+export function LevelsPage({ course, back }) {
+  const p = progress(course.id);
+  const counts = (course.words || []).reduce((o, w) => { if (!w.custom) o[w.lvl] = (o[w.lvl] || 0) + 1; return o; }, {});
+  const flip = (l, on) => { if (!on && p.levels.length === 1 && p.levels[0] === l) return;
+    update(() => { const pr = progress(course.id); pr.levels = LEVELS.filter((x) => (x === l ? on : pr.levels.includes(x))); }); };
+  return html`<${Screen} cls="screen--tab screen--from-right">
+    <${TopBar} onBack=${() => { fromSub = true; back(); }} />
+    <h1 class="title t-heading-h2">${t('settings.levels')}</h1>
+    <div class="card settings-card">${LEVELS.map((l) => html`<${SettingsRow} key=${l} title=${`${l} · ${t('levels.' + l)}`} light trailing="toggle"
+      sub=${`${p.testLevel === l ? t('onboarding.byTest') : t('levels.desc.' + l)} · ${pn(counts[l] || 0, 'words')}`}
+      on=${p.levels.includes(l)} onToggle=${(v) => flip(l, v)} />`)}</div>
   </${Screen}>`;
 }
