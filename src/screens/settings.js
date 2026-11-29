@@ -112,9 +112,9 @@ export function RelShow({ course, back }) {
   if (rest.length) blocks.push({ tp: null, items: rest });
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${() => { fromSub = true; back(); }} />
-    <${Title} main=${t('settings.relShow')} />
+    <h1 class="title t-heading-h2">${t('settings.relShow')}</h1>   ${'' /* заголовок мельче — H2 24 (решение дизайнера, 29.11.2026; был H1 34) */}
     ${blocks.map(({ tp, items }) => html`${tp && html`<div class="t-overline overline">${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</div>`}
-      <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="toggle"
+      <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="toggle" light
         on=${!hide.includes(g.id)} onToggle=${(v) => flip(g.id, v)} />`)}</div>`)}
   </${Screen}>`;
 }
