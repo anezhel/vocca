@@ -101,15 +101,20 @@ function ReminderSheet({ onClose }) {
 }
 
 // 4.2c «Показувати до слова» (решение дизайнера, 29.11.2026): отдельная страница, въезжает справа, как в настройках iPhone.
-// Список — как на главной настроек: белая карточка, строки со значком добірки и переключателем; меняется сразу, без «Застосувати».
-const glyphOf = (g) => (g.id === 'irregular' ? 'V' : (L(g.chip) || '').split(' ')[0] || '•');
+// Добірки по темам, как на «Практика» (Дієслова, Зв’язки слів, Форми слів, Вирази, Не плутай, Граматика): подзаголовок темы и
+// белая карточка, строки — название и переключатель, без значков (решение дизайнера; в PR #179 были значки в круге). Меняется сразу.
 export function RelShow({ course, back }) {
   const s = getState(), hide = s.relHide || [];
   const flip = (id, on) => update((st) => { const h = (st.relHide || []).filter((x) => x !== id); st.relHide = on ? h : [...h, id]; });
+  const groups = relGroups(course);
+  const blocks = (course.topics || []).map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
+  const rest = groups.filter((g) => !blocks.some((b) => b.items.includes(g)));
+  if (rest.length) blocks.push({ tp: null, items: rest });
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${() => { fromSub = true; back(); }} />
     <${Title} main=${t('settings.relShow')} />
-    <div class="card settings-card">${relGroups(course).map((g) => html`<${SettingsRow} key=${g.id} glyph=${glyphOf(g)} title=${L(g.title)} trailing="toggle"
-      on=${!hide.includes(g.id)} onToggle=${(v) => flip(g.id, v)} />`)}</div>
+    ${blocks.map(({ tp, items }) => html`${tp && html`<div class="t-overline overline">${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</div>`}
+      <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="toggle"
+        on=${!hide.includes(g.id)} onToggle=${(v) => flip(g.id, v)} />`)}</div>`)}
   </${Screen}>`;
 }
