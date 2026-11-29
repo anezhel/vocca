@@ -39,16 +39,16 @@ export default {
     { id: 'tense-present', section: 'grammar', title: { uk: 'Present Tense', ru: 'Present Tense' }, list: 'items', short: true },
     { id: 'tense-past', section: 'grammar', title: { uk: 'Past Tense', ru: 'Past Tense' }, list: 'items', short: true },
     { id: 'tense-future', section: 'grammar', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
-    { id: 'there-is', section: 'grammar', title: { uk: 'There is / There are', ru: 'There is / There are' }, list: 'items' },   // есть / был / будет (26.11.2026)
+    { id: 'there-is', section: 'grammar', title: { uk: 'There is / are', ru: 'There is / are' }, list: 'items', labels: ['Present', 'Past', 'Future'] },   // строки по порядку правил — Present / Past / Future (29.11.2026; было There is / There are …)   // есть / был / будет (26.11.2026)
     { id: 'conditionals', section: 'grammar', title: { uk: 'Conditionals', ru: 'Conditionals' }, list: 'items', short: 'first' },   // заголовок по-английски, как Present Tense; строки — первое слово, без «Conditional»: Zero · First · Second · Third · Mixed (решение дизайнера, 26.11.2026; было «Умовні речення» и «Zero Conditional»…)
     // нові теми (29.11.2026); short: 'last' — останнє слово (Prepositions of Time → Time)
     { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, list: 'items', short: 'last' },
     { id: 'articles', section: 'grammar', title: { uk: 'Articles', ru: 'Articles' }, list: 'items' },
     { id: 'modals', section: 'grammar', title: { uk: 'Modal Verbs', ru: 'Modal Verbs' }, list: 'items' },
-    { id: 'countable', section: 'grammar', title: { uk: 'Countable & Uncountable', ru: 'Countable & Uncountable' }, list: 'items' },
+    { id: 'countable', section: 'grammar', title: { uk: 'Quantity', ru: 'Quantity' }, list: 'items' },
     { id: 'comparison', section: 'grammar', title: { uk: 'Comparison', ru: 'Comparison' }, list: 'items' },
-    { id: 'passive-reported', section: 'grammar', title: { uk: 'Passive & Reported Speech', ru: 'Passive & Reported Speech' }, list: 'items' },
-    { id: 'grammar', section: 'grammar', title: { uk: 'Граматичні слова', ru: 'Грамматические слова' } },
+    { id: 'passive-reported', section: 'grammar', title: { uk: 'Passive & Reported', ru: 'Passive & Reported' }, list: 'items' },
+    { id: 'grammar', section: 'grammar', title: { uk: 'Pronouns', ru: 'Pronouns' } },   // заголовки тем «Граматики» — по-английски, в одну строку (29.11.2026; было «Граматичні слова»)
   ],
 
   groups: [
