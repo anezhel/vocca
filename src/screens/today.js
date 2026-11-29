@@ -109,9 +109,11 @@ function topicsOf(course, section) {
 // остальное: Simple, Continuous, Perfect, Perfect Continuous (решение дизайнера, 26.11.2026).
 // Только времена — конструкции (be going to, у правила свой kind) в список не входят. «Вчити» открывает добірку на этом правиле.
 function ruleRows(list, tp) {
+  // labels — свои подписи строк по порядку правил (There is / are: Present · Past · Future)
+  let n = 0;
   return list.filter(({ g }) => g.topic === tp.id).flatMap(({ g, s, k }) => (g.items || []).filter((it) => !it.kind)
     // short: true — без первого слова (Present Simple → Simple), 'first' — только первое (Zero Conditional → Zero), 'last' — последнее (Prepositions of Time → Time)
-    .map((it) => { const [head, ...rest] = it.name.split(' '); return { g, s, k, rule: { ...it, head: tp.heads ? head : null, short: tp.short === 'first' ? head : tp.short === 'last' ? rest[rest.length - 1] || it.name : tp.heads || tp.short ? rest.join(' ') || it.name : it.name } }; }));
+    .map((it) => { const [head, ...rest] = it.name.split(' '); return { g, s, k, rule: { ...it, head: tp.heads ? head : null, short: tp.labels ? tp.labels[n++] || it.name : tp.short === 'first' ? head : tp.short === 'last' ? rest[rest.length - 1] || it.name : tp.heads || tp.short ? rest.join(' ') || it.name : it.name } }; }));
 }
 
 // Строка «Добірки слів» / «Граматика» с раскрывающимися темами. Тем нет — строка показывает тост (soon), если он задан.
