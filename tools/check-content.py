@@ -104,7 +104,8 @@ for lang in sorted(os.listdir(CONTENT)):
                 elif have < need:
                     warn(path, n, f'«{r.get("word")}»: примеров {have}, а слов на экране {need} — у каждого слова нужен свой пример')
                 # пояснение: называет все слова экрана (на украинском и на русском)
-                words = targets + ([] if f in TARGETS_ONLY else [r['word']])
+                # у антонимов само слово в пояснении не нужно — только список противоположных (решение дизайнера, 29.11.2026)
+                words = targets + ([] if f in TARGETS_ONLY or f == 'antonyms.tsv' else [r['word']])
                 if targets and not (r.get('note_uk') or r.get('note_ru')):
                     if f in NOTE_ALWAYS or (len(targets) >= 2 and f not in NOTE_OPTIONAL):
                         warn(path, n, f'«{r.get("word")}»: нет пояснення (note_uk / note_ru)')
