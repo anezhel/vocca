@@ -36,10 +36,17 @@ export default {
     { id: 'confusing', section: 'words', title: { uk: 'Не плутай', ru: 'Не путай' } },
     // list: 'items' — на «Практика» список правил, а не добірок; short: true — без первого слова (Present Simple → Simple)
     // Времена — три темы Present / Past / Future Tense (решение дизайнера, 26.11.2026; раньше одна тема «Часи» с подзаголовками)
+    // A1 / A2 (29.11.2026)
+    { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, list: 'items' },
     { id: 'tense-present', section: 'grammar', title: { uk: 'Present Tense', ru: 'Present Tense' }, list: 'items', short: true },
     { id: 'tense-past', section: 'grammar', title: { uk: 'Past Tense', ru: 'Past Tense' }, list: 'items', short: true },
     { id: 'tense-future', section: 'grammar', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
+    { id: 'questions', section: 'grammar', title: { uk: 'Questions', ru: 'Questions' }, list: 'items' },
     { id: 'there-is', section: 'grammar', title: { uk: 'There is / are', ru: 'There is / are' }, list: 'items', labels: ['Present', 'Past', 'Future'] },   // строки по порядку правил — Present / Past / Future (29.11.2026; было There is / There are …)   // есть / был / будет (26.11.2026)
+    { id: 'imperative', section: 'grammar', title: { uk: 'Imperative', ru: 'Imperative' }, list: 'items' },
+    { id: 'have-got', section: 'grammar', title: { uk: 'Have got / Would like', ru: 'Have got / Would like' }, list: 'items' },
+    { id: 'possessive', section: 'grammar', title: { uk: 'Possessives', ru: 'Possessives' }, list: 'items' },
+    { id: 'adverbs', section: 'grammar', title: { uk: 'Adverbs', ru: 'Adverbs' }, list: 'items', short: 'last' },
     { id: 'conditionals', section: 'grammar', title: { uk: 'Conditionals', ru: 'Conditionals' }, list: 'items', short: 'first' },   // заголовок по-английски, как Present Tense; строки — первое слово, без «Conditional»: Zero · First · Second · Third · Mixed (решение дизайнера, 26.11.2026; было «Умовні речення» и «Zero Conditional»…)
     // нові теми (29.11.2026); short: 'last' — останнє слово (Prepositions of Time → Time)
     { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, list: 'items', short: 'last' },
@@ -120,6 +127,19 @@ export default {
       title: { uk: 'Схожі слова', ru: 'Похожие слова' }, chip: { uk: '≈ звучить схоже', ru: '≈ звучит похоже' },
       examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Як розрізнити', ru: 'Как различить' } },
     // ── tenses / conditionals (25.11.2026): экраны правил 3.15 / 3.16
+    // ── A1 / A2 (29.11.2026)
+    { id: 'to-be', topic: 'to-be', type: 'rule', file: 'groups/to-be.tsv',
+      title: { uk: 'Дієслово to be', ru: 'Глагол to be' }, kind: { uk: 'Дієслово', ru: 'Глагол' } },
+    { id: 'questions', topic: 'questions', type: 'rule', file: 'groups/questions.tsv',
+      title: { uk: 'Питання', ru: 'Вопросы' }, kind: { uk: 'Питання', ru: 'Вопрос' } },
+    { id: 'imperative', topic: 'imperative', type: 'rule', file: 'groups/imperative.tsv',
+      title: { uk: 'Наказовий спосіб', ru: 'Повелительное наклонение' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'have-got', topic: 'have-got', type: 'rule', file: 'groups/have-got.tsv',
+      title: { uk: 'Have got / Would like', ru: 'Have got / Would like' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'possessive', topic: 'possessive', type: 'rule', file: 'groups/possessive.tsv',
+      title: { uk: 'Присвійність', ru: 'Принадлежность' }, kind: { uk: 'Присвійність', ru: 'Принадлежность' } },
+    { id: 'adverbs', topic: 'adverbs', type: 'rule', file: 'groups/adverbs.tsv',
+      title: { uk: 'Прислівники', ru: 'Наречия' }, kind: { uk: 'Прислівник', ru: 'Наречие' } },
     { id: 'tenses-present', topic: 'tense-present', type: 'rule', file: 'groups/tenses-present.tsv',
       title: { uk: 'Теперішні часи', ru: 'Настоящие времена' }, kind: { uk: 'Час', ru: 'Время' } },
     { id: 'tenses-past', topic: 'tense-past', type: 'rule', file: 'groups/tenses-past.tsv',
