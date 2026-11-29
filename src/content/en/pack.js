@@ -31,6 +31,7 @@ export default {
   topics: [
     { id: 'verbs', section: 'words', title: { uk: 'Дієслова', ru: 'Глаголы' } },
     { id: 'links', section: 'words', title: { uk: 'Зв’язки слів', ru: 'Связи слов' } },
+    { id: 'forms', section: 'words', title: { uk: 'Форми слів', ru: 'Формы слов' } },   // ступені порівняння, неправильна множина (29.11.2026)
     { id: 'phrases', section: 'words', title: { uk: 'Вирази', ru: 'Выражения' } },
     { id: 'confusing', section: 'words', title: { uk: 'Не плутай', ru: 'Не путай' } },
     // list: 'items' — на «Практика» список правил, а не добірок; short: true — без первого слова (Present Simple → Simple)
@@ -54,6 +55,27 @@ export default {
     { id: 'prepositions', topic: 'verbs', type: 'relation', file: 'groups/prepositions.tsv',
       title: { uk: 'Дієслова з прийменниками', ru: 'Глаголы с предлогами' }, chip: { uk: '+ прийменник', ru: '+ предлог' },
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' } },
+    // ── нові добірки (29.11.2026)
+    { id: 'comparatives', topic: 'forms', type: 'relation', file: 'groups/comparatives.tsv',
+      title: { uk: 'Ступені порівняння', ru: 'Степени сравнения' }, chip: { uk: '→ ступені', ru: '→ степени' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як утворюється', ru: 'Как образуется' } },
+    { id: 'plurals', topic: 'forms', type: 'relation', file: 'groups/plurals.tsv',
+      title: { uk: 'Неправильна множина', ru: 'Неправильное множественное число' }, chip: { uk: '→ множина', ru: '→ множественное' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Правило', ru: 'Правило' } },
+    { id: 'adj-prepositions', topic: 'phrases', type: 'relation', file: 'groups/adj-prepositions.tsv',
+      title: { uk: 'Прикметники з прийменниками', ru: 'Прилагательные с предлогами' }, chip: { uk: '+ прийменник', ru: '+ предлог' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' } },
+    { id: 'linkers', topic: 'phrases', type: 'relation', file: 'groups/linkers.tsv',
+      title: { uk: 'Слова-зв’язки', ru: 'Слова-связки' }, chip: { uk: '≈ схожі за змістом', ru: '≈ похожие по смыслу' },
+      examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Чим відрізняються', ru: 'Чем отличаются' } },
+    // ownExamples: false — пример самого слова только из таблицы (у фраз нет строки в words.tsv)
+    { id: 'situations', topic: 'phrases', type: 'relation', file: 'groups/situations.tsv', ownExamples: false,
+      title: { uk: 'Фрази для ситуацій', ru: 'Фразы для ситуаций' }, chip: { uk: '+ як ще сказати', ru: '+ как ещё сказать' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Коли що казати', ru: 'Когда что говорить' } },
+    // у британского слова в words.tsv часто другое значение (flat — «плоский», chips — «чипсы»): примеры только из таблицы
+    { id: 'british-american', topic: 'confusing', type: 'relation', file: 'groups/british-american.tsv', ownExamples: false,
+      title: { uk: 'Британська vs американська', ru: 'Британский vs американский' }, chip: { uk: '🇺🇸 у США', ru: '🇺🇸 в США' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Де як кажуть', ru: 'Где как говорят' } },
     // ── links
     { id: 'word-family', topic: 'links', type: 'relation', file: 'groups/word-family.tsv',
       title: { uk: 'Спільнокореневі', ru: 'Однокоренные' }, chip: { uk: '≈ одна родина', ru: '≈ одна семья' },
