@@ -50,6 +50,10 @@ export default {
     { id: 'phrasal', topic: 'verbs', type: 'relation', file: 'groups/phrasal.tsv',
       title: { uk: 'Фразові дієслова', ru: 'Фразовые глаголы' }, chip: { uk: '+ частка', ru: '+ частица' },
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як це працює', ru: 'Как это работает' } },
+    // Дієслова з прийменниками (26.11.2026): arrive in / at, listen to, wait for… — не фразові: прийменник не змінює значення
+    { id: 'prepositions', topic: 'verbs', type: 'relation', file: 'groups/prepositions.tsv',
+      title: { uk: 'Дієслова з прийменниками', ru: 'Глаголы с предлогами' }, chip: { uk: '+ прийменник', ru: '+ предлог' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' } },
     // ── links
     { id: 'word-family', topic: 'links', type: 'relation', file: 'groups/word-family.tsv',
       title: { uk: 'Спільнокореневі', ru: 'Однокоренные' }, chip: { uk: '≈ одна родина', ru: '≈ одна семья' },
