@@ -121,7 +121,7 @@ export function RelShow({ course, back }) {
 }
 
 // 4.2d «Рівні» (решение дизайнера, 29.11.2026): отдельная страница, как «Показувати до слова». Белая карточка, строка — «A1 · Початковий»,
-// под ним пояснение и число слов, справа переключатель; меняется сразу. Последний включённый уровень выключить нельзя.
+// под ним пояснение и с новой строки число слов (без « · »), справа переключатель; меняется сразу. Последний включённый уровень выключить нельзя.
 export function LevelsPage({ course, back }) {
   const p = progress(course.id);
   const counts = (course.words || []).reduce((o, w) => { if (!w.custom) o[w.lvl] = (o[w.lvl] || 0) + 1; return o; }, {});
@@ -131,7 +131,7 @@ export function LevelsPage({ course, back }) {
     <${TopBar} onBack=${() => { fromSub = true; back(); }} />
     <h1 class="title t-heading-h2">${t('settings.levels')}</h1>
     <div class="card settings-card">${LEVELS.map((l) => html`<${SettingsRow} key=${l} title=${`${l} · ${t('levels.' + l)}`} light trailing="toggle"
-      sub=${`${p.testLevel === l ? t('onboarding.byTest') : t('levels.desc.' + l)} · ${pn(counts[l] || 0, 'words')}`}
+      sub=${html`${p.testLevel === l ? t('onboarding.byTest') : t('levels.desc.' + l)}<br />${pn(counts[l] || 0, 'words')}`}
       on=${p.levels.includes(l)} onToggle=${(v) => flip(l, v)} />`)}</div>
   </${Screen}>`;
 }
