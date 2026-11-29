@@ -351,8 +351,9 @@ export function Mark({ text, hl = [] }) {
 }
 
 // Пример: строка по-английски + перевод
-// pre — подпись перед предложением тем же шрифтом: «V1 · We always win…» (примеры неправильных глаголов, 25.11.2026)
-export const Example = ({ ex, hl, pre }) => html`<div class="example"><div class="t-body-16-medium">${pre && `${pre} · `}<${Mark} text=${ex.en} hl=${hl} /></div>
+// pre — метка перед предложением: серая V1 / V2 / V3 с чёрным текстом, размер как у меток форм (решение дизайнера, 29.11.2026;
+// было «V1 · » тем же шрифтом, 25.11.2026)
+export const Example = ({ ex, hl, pre }) => html`<div class="example"><div class=${'t-body-16-medium' + (pre ? ' example__line' : '')}>${pre && html`<span class="example__tag t-label-11">${pre}</span>`}<span><${Mark} text=${ex.en} hl=${hl} /></span></div>
   <div class="t-label-14 muted">${L(ex)}</div></div>`;
 
 // Пояснення («У чому різниця», «Як це працює»…): строка «word — пояснение» — слово до тире жирным
