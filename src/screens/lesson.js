@@ -187,7 +187,7 @@ export function lessonExamples(rel, w, own, skipBase) {
   const tre = markRegExp(tws);
   const hasTarget = (e) => { if (!tre) return false; tre.lastIndex = 0; const hit = tre.test(plain(e.en)); tre.lastIndex = 0; return hit; };
   const ex = [], seen = new Set();
-  const add = (e, main) => { seen.add(plain(e.en)); ex.push({ e, main }); };
+  const add = (e, main, r) => { seen.add(plain(e.en)); ex.push({ e, main, r }); };
   // Сам глагол — тоже первым, чтобы было с чем сравнивать (решение дизайнера, 26.11.2026; с PR #101 у неправильных глаголов
   // его здесь не было — он в «Приклади · 3 форми дієслова»). У глагола (skipBase — его примеры форм) берём другое предложение:
   // сначала из добірок (lie → «The cat likes to lie in the sun.»), не повторяя примеры форм.
@@ -205,21 +205,26 @@ export function lessonExamples(rel, w, own, skipBase) {
   else if (pick) add(pick, true);
   for (const r of rel) for (const s of r.slots) {
     const e = s.ex.find((x) => !seen.has(plain(x.en)));
-    if (e) add(e, false);
+    if (e) add(e, false, r);
   }
   return ex;
 }
+// Карточка примеров (решение дизайнера, 29.11.2026): заголовок просто «Приклади», под ним — предложения с самим словом;
+// примеры каждой добірки — под своим подзаголовком тем же стилем (Overline): «Фразові дієслова», «Синоніми»…
+// Раньше — один заголовок «Приклади · Порівняй» / «Приклади · Фразові дієслова» над всеми примерами подряд.
 function RelMore({ rel, w, own, skipBase, def }) {
   const ex = lessonExamples(rel, w, own, skipBase);
   const hl = [w.w, ...rel.flatMap((r) => r.targets.map((x) => x.w).filter(Boolean))];
   const notes = rel.flatMap((r) => r.notes);
   const one = rel.length === 1 ? rel[0] : null;
-  const exLabel = one ? L(one.g.examples, { link: one.link }) : t('lesson.compare');
-  const exTitle = one && exLabel === t('lesson.examples') ? `${exLabel} · ${L(one.g.title)}` : own ? `${t('lesson.examples')} · ${exLabel}` : exLabel;
   const noteTitle = one ? L(one.g.note, { link: one.link }) : t('lesson.difference');
+  const mainEx = ex.filter((x) => x.main);
+  const groups = rel.map((r) => ({ r, ex: ex.filter((x) => !x.main && x.r === r) })).filter((g) => g.ex.length);
   return html`
-    ${ex.length > 0 && html`<div class="card card--lesson"><${Overline}>${exTitle}</${Overline}>
-      <div class="examples">${ex.map(({ e, main }) => html`<${Example} ex=${e} hl=${main ? [w.w] : hl} />`)}</div></div>`}
+    ${ex.length > 0 && html`<div class="card card--lesson"><${Overline}>${t('lesson.examples')}</${Overline}>
+      ${mainEx.length > 0 && html`<div class="examples">${mainEx.map(({ e }) => html`<${Example} ex=${e} hl=${[w.w]} />`)}</div>`}
+      ${groups.map(({ r, ex: gex }, i) => html`<div class=${'ex-group' + (i === 0 && !mainEx.length ? ' ex-group--first' : '')}><${Overline}>${L(r.g.title)}</${Overline}>
+        <div class="examples">${gex.map(({ e }) => html`<${Example} ex=${e} hl=${hl} />`)}</div></div>`)}</div>`}
     ${def}
     ${notes.length > 0 && html`<div class="card card--lesson card--def"><${Overline}>${noteTitle}</${Overline}>
       ${notes.map((n) => html`<${Note} text=${L(n)} />`)}</div>`}`;
