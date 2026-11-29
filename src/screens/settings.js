@@ -8,8 +8,14 @@ import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { Screen, Title, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
 import { LevelsSheet, ReminderRows } from './onboarding.js';
+import { REL_ORDER } from './lesson.js';
+
+// «Показувати до слова» (решение дизайнера, 29.11.2026; макет 4.2c): «3 форми дієслів» и все добірки, которые бывают в карточке слова
+const relGroups = (c) => ['irregular', ...REL_ORDER].map((id) => c.groupList.find((g) => g.id === id)).filter(Boolean);
 
 const set = (fn) => update((s) => fn(s, progress()));
+let curCourse = null;
+const course0 = () => curCourse;
 
 // Каждый пункт: id, иконка, показывать ли (show), текст, значение и что происходит по нажатию.
 const SECTIONS = [
@@ -19,6 +25,11 @@ const SECTIONS = [
     { id: 'variant', icon: 'chat', sub: true, show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),
       pick: (c) => c.variants.map((v) => ({ value: v.id, label: L(v.name) })), get: (s, p) => p.variant, put: (v) => set((s, p) => { p.variant = v; }) },
     { id: 'levels', icon: 'layers', value: (s, c, p) => p.levels.join(', ') || '—', sheet: 'levels' },
+    { id: 'relShow', icon: 'cards', multi: true, allowEmpty: true,
+      value: (s, c) => { const all = relGroups(c), n = all.filter((g) => !(s.relHide || []).includes(g.id)).length; return n === all.length ? t('settings.relAll') : n ? `${n} / ${all.length}` : t('settings.relNone'); },
+      pick: (c) => relGroups(c).map((g) => ({ value: g.id, label: L(g.title) })),
+      get: (s) => relGroups(course0()).map((g) => g.id).filter((id) => !(s.relHide || []).includes(id)),
+      put: (v) => set((s) => { s.relHide = relGroups(course0()).map((g) => g.id).filter((id) => !v.includes(id)); }) },
     // «Нових слів на день» и «Повторень на день» убраны 20.11.2026 (решение дизайнера): цель выбирается только при первом запуске (1.4, 1.5)
   ]],
   ['sound', [
@@ -47,6 +58,7 @@ const SECTIONS = [
 
 export function Settings({ course, route, go }) {
   const s = getState(), p = progress(course.id);
+  curCourse = course;
   const [open, setOpen] = useState(route.pick || null);
   const row = (r) => {
     if (r.show && !r.show(course)) return null;
@@ -70,7 +82,7 @@ export function Settings({ course, route, go }) {
     <button class="card danger-btn t-label-16-strong" onClick=${() => setOpen('reset')}><span class="ib ib--white" style="--ib:40px"><${Icon} name="refresh" size=${20} /></span>${t('settings.reset')}</button>
     <p class="t-label-12 muted center version">${t('settings.version', { v: CONFIG.version })}</p>
 
-    ${picker && html`<${PickSheet} title=${t('settings.' + picker.id)} options=${picker.pick(course)} value=${picker.get(s, p)} onPick=${picker.put} onClose=${close} />`}
+    ${picker && html`<${PickSheet} title=${t('settings.' + picker.id)} options=${picker.pick(course)} value=${picker.get(s, p)} onPick=${picker.put} onClose=${close} multi=${picker.multi} allowEmpty=${picker.allowEmpty} sub=${picker.multi ? t('onboarding.many') : null} />`}
     ${open === 'levels' && html`<${LevelsSheet} course=${course} value=${p.levels} testLevel=${p.testLevel} onClose=${close}
       onApply=${(v) => set((st, c) => { c.levels = LEVELS.filter((l) => v.includes(l)); })} />`}
     ${open === 'reminder' && html`<${ReminderSheet} onClose=${close} />`}

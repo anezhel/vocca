@@ -124,7 +124,7 @@ export default {
   },
   settings: {
     title: 'Налаштування', learning: 'Навчання', sound: 'Звук і нагадування', look: 'Оформлення', account: 'Акаунт', data: 'Дані', about: 'Про застосунок',
-    uiLang: 'Мова інтерфейсу', course: 'Вивчаю', variant: 'Англійська', variantSub: 'вимова й слова', levels: 'Рівні',
+    uiLang: 'Мова інтерфейсу', course: 'Вивчаю', variant: 'Англійська', variantSub: 'вимова й слова', levels: 'Рівні', relShow: 'Показувати до слова', relAll: 'Усі', relNone: 'Нічого',
     perDay: 'Слів на день', perDaySub: 'нові й повторення', newPerDay: 'Нових слів', newPerDaySub: 'щонайбільше за день', newGoal: 'Нових слів на день', newGoalSub: 'ціль на день', repeatGoal: 'Повторень на день', repeatGoalSub: 'ціль на день', reminderTime: 'Час нагадування',
     autoplay: 'Озвучувати слова', aloud: 'Відповідати вголос', aloudSub: 'Пауза, щоб сказати слово', reminders: 'Нагадування',
     theme: 'Тема', themes: { aura: 'Aura', 'aura-dusk': 'Aura Dusk' }, accountRow: 'Акаунт', accountSub: 'Синхронізація пристроїв',

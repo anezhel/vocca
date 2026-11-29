@@ -302,7 +302,7 @@ export const SheetHead = ({ title, sub, onClose }) => html`<div class="sheet__he
 
 // Лист выбора (настройки, уровни, режим): выбор применяется только кнопкой «Застосувати» —
 // чёрная, без стрелки (Aura/Button primary). Крестик или тап мимо листа — закрыть без изменений.
-export function PickSheet({ title, sub, options, value, onPick, onClose, multi, confirm }) {
+export function PickSheet({ title, sub, options, value, onPick, onClose, multi, confirm, allowEmpty }) {
   const [sel, setSel] = useState(multi ? [...value] : value);
   const toggle = (v) => (multi ? setSel(sel.includes(v) ? sel.filter((x) => x !== v) : [...sel, v]) : setSel(v));
   return html`<${Sheet} onClose=${onClose}>
@@ -313,7 +313,7 @@ export function PickSheet({ title, sub, options, value, onPick, onClose, multi, 
         ${o.lead}<span class="pick__text"><span class="t-title-m">${o.label}</span>${o.sub && html`<span class="t-label-13 muted">${o.sub}</span>`}</span>
         <span class=${cx('radio', multi && 'radio--box', on && 'radio--on')}>${on && html`<${Icon} name="check" size=${16} />`}</span></button>`;
     })}</div>
-    <${ApplyButton} label=${confirm} disabled=${multi && !sel.length} onClick=${() => { onPick(sel); onClose(); }} />
+    <${ApplyButton} label=${confirm} disabled=${multi && !allowEmpty && !sel.length} onClick=${() => { onPick(sel); onClose(); }} />
   </${Sheet}>`;
 }
 

@@ -124,7 +124,7 @@ export default {
   },
   settings: {
     title: 'Настройки', learning: 'Учёба', sound: 'Звук и напоминания', look: 'Оформление', account: 'Аккаунт', data: 'Данные', about: 'О приложении',
-    uiLang: 'Язык интерфейса', course: 'Учу', variant: 'Английский', variantSub: 'произношение и слова', levels: 'Уровни',
+    uiLang: 'Язык интерфейса', course: 'Учу', variant: 'Английский', variantSub: 'произношение и слова', levels: 'Уровни', relShow: 'Показывать к слову', relAll: 'Все', relNone: 'Ничего',
     perDay: 'Слов в день', perDaySub: 'новые и повторения', newPerDay: 'Новых слов', newPerDaySub: 'не больше за день', newGoal: 'Новых слов в день', newGoalSub: 'цель на день', repeatGoal: 'Повторений в день', repeatGoalSub: 'цель на день', reminderTime: 'Время напоминания',
     autoplay: 'Озвучивать слова', aloud: 'Отвечать вслух', aloudSub: 'Пауза, чтобы сказать слово', reminders: 'Напоминания',
     theme: 'Тема', themes: { aura: 'Aura', 'aura-dusk': 'Aura Dusk' }, accountRow: 'Аккаунт', accountSub: 'Синхронизация устройств',
