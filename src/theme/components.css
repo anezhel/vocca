@@ -667,7 +667,7 @@ button.card { width: 100%; text-align: left; }
 .coll-sub { padding: var(--space-8) var(--space-16) 0 var(--space-20); color: var(--text-secondary); }   /* «Часи»: PRESENT / PAST / FUTURE (26.11.2026) */
 .coll-row + .coll-sub { padding-top: var(--space-16); }
 .coll-block__head { width: 100%; min-height: 64px; display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-14) var(--space-12) var(--space-20); text-align: left; }
-.count-pill { padding: 2px 8px; border-radius: var(--radius-full); background: var(--bg-surface-3); color: var(--text-secondary); }
+.count-pill { display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 6px; border-radius: var(--radius-full); background: var(--bg-surface-3); color: var(--text-secondary); }   /* число добірок у теми: Label/11 Medium, высота 20, поля 6 (решение дизайнера, 29.11.2026; было 13 px, поля 2 / 8) */
 .coll-row { padding: var(--space-12) var(--space-16) var(--space-12) var(--space-20); }   /* без линий; справа от «Вчити» 16 (макет 2.1c, 25.11.2026) */
 .coll-row__head { display: flex; align-items: center; gap: var(--space-12); }
 .coll-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
