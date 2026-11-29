@@ -80,8 +80,10 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
   const word = shown(course, w);
   useEffect(() => { if (getState().autoplay) tts.speak(word, lang); }, [w.id]);
   const isNew = item.kind === 'new';
-  const rel = relatedOf(course, w);
-  const verb = irregularOf(course, w);
+  // «Показувати до слова» в настройках (29.11.2026): скрытые добірки и «3 форми дієслів» в карточке слова не показываем
+  const hide = getState().relHide || [];
+  const rel = relatedOf(course, w).filter((r) => !hide.includes(r.g.id));
+  const verb = hide.includes('irregular') ? null : irregularOf(course, w);
   // Есть и свои примеры слова, и примеры добірок — отдельного «Приклади» нет: свои примеры идут первыми в «Приклади · Порівняй» (20.11.2026)
   const ownEx = !verb && w.ex.length > 0;
   // «Пояснення слова» — после всех примеров, перед «У чому різниця» (решение дизайнера, 25.11.2026; раньше — сразу после карточек слова)
@@ -122,7 +124,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
 // со словами — слово, транскрипция, перевод, озвучка. Потом «Приклади» и «Пояснення слова» самого слова, а в самом низу —
 // общие «Порівняй» (примеры из добірок) и «У чому різниця» (пояснения из добірок), см. RelMore. Добірки — все, кроме «Спільнокореневі» (решено так)
 // и «3 форми дієслів» (у неё своя карточка выше). Несколько строк одной добірки для слова (look after, look for…) — в один блок.
-const REL_ORDER = ['synonyms', 'antonyms', 'confusing', 'false-friends', 'similar', 'phrasal', 'prepositions', 'adj-prepositions', 'comparatives', 'plurals', 'linkers', 'collocations', 'pronouns', 'idioms'];
+export const REL_ORDER = ['synonyms', 'antonyms', 'confusing', 'false-friends', 'similar', 'phrasal', 'prepositions', 'adj-prepositions', 'comparatives', 'plurals', 'linkers', 'collocations', 'pronouns', 'idioms'];
 // Связанные слова одной добірки (из всех её строк для этого слова) — по уровню, от простого к сложному: A1 → C2,
 // без уровня — в конце (решение дизайнера, 25.11.2026; раньше — в порядке строк таблицы: A1, A2, B1, A2…).
 // Примеры — к каждому связанному слову и в том же порядке (раньше — первые 4 из всех строк, и у look из 12 фразовых
