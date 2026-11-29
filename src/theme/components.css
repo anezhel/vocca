@@ -179,6 +179,7 @@ button.card { width: 100%; text-align: left; }
 .srow__value { white-space: nowrap; }
 .srow__chev { color: var(--text-tertiary); display: grid; }
 .srow--dim { opacity: .55; }
+.srow__glyph { font-size: 17px; font-weight: 500; line-height: 1; color: var(--text-primary); }   /* значок добірки (≈, ↔, +, V) — «Показувати до слова» */
 .danger-btn { padding: 18px; text-align: center; background: var(--bg-danger); color: var(--text-danger); box-shadow: none; margin-top: var(--space-8); }
 .version { margin-top: var(--space-4); }
 

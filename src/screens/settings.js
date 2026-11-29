@@ -6,7 +6,7 @@ import { t, L, UI_NAMES } from '../i18n/index.js';
 import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
-import { Screen, Title, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
+import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
 import { LevelsSheet, ReminderRows } from './onboarding.js';
 import { REL_ORDER } from './lesson.js';
 
@@ -14,8 +14,7 @@ import { REL_ORDER } from './lesson.js';
 const relGroups = (c) => ['irregular', ...REL_ORDER].map((id) => c.groupList.find((g) => g.id === id)).filter(Boolean);
 
 const set = (fn) => update((s) => fn(s, progress()));
-let curCourse = null;
-const course0 = () => curCourse;
+let fromSub = false;   // вернулись со страницы настроек — экран въезжает слева
 
 // Каждый пункт: id, иконка, показывать ли (show), текст, значение и что происходит по нажатию.
 const SECTIONS = [
@@ -25,11 +24,9 @@ const SECTIONS = [
     { id: 'variant', icon: 'chat', sub: true, show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),
       pick: (c) => c.variants.map((v) => ({ value: v.id, label: L(v.name) })), get: (s, p) => p.variant, put: (v) => set((s, p) => { p.variant = v; }) },
     { id: 'levels', icon: 'layers', value: (s, c, p) => p.levels.join(', ') || '—', sheet: 'levels' },
-    { id: 'relShow', icon: 'cards', multi: true, allowEmpty: true,
-      value: (s, c) => { const all = relGroups(c), n = all.filter((g) => !(s.relHide || []).includes(g.id)).length; return n === all.length ? t('settings.relAll') : n ? `${n} / ${all.length}` : t('settings.relNone'); },
-      pick: (c) => relGroups(c).map((g) => ({ value: g.id, label: L(g.title) })),
-      get: (s) => relGroups(course0()).map((g) => g.id).filter((id) => !(s.relHide || []).includes(id)),
-      put: (v) => set((s) => { s.relHide = relGroups(course0()).map((g) => g.id).filter((id) => !v.includes(id)); }) },
+    // «Показувати до слова» — отдельная страница с переключателями, как в настройках iPhone (решение дизайнера, 29.11.2026; в PR #178 — лист с галочками)
+    { id: 'relShow', icon: 'cards', page: 'settings-rel',
+      value: (s, c) => { const all = relGroups(c), n = all.filter((g) => !(s.relHide || []).includes(g.id)).length; return n === all.length ? t('settings.relAll') : n ? `${n} / ${all.length}` : t('settings.relNone'); } },
     // «Нових слів на день» и «Повторень на день» убраны 20.11.2026 (решение дизайнера): цель выбирается только при первом запуске (1.4, 1.5)
   ]],
   ['sound', [
@@ -58,7 +55,7 @@ const SECTIONS = [
 
 export function Settings({ course, route, go }) {
   const s = getState(), p = progress(course.id);
-  curCourse = course;
+  const enter = fromSub ? 'screen--from-left' : null; fromSub = false;
   const [open, setOpen] = useState(route.pick || null);
   const row = (r) => {
     if (r.show && !r.show(course)) return null;
@@ -67,11 +64,11 @@ export function Settings({ course, route, go }) {
     if (r.toggle) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="toggle" on=${r.toggle(s)} onToggle=${r.put} />`;
     if (r.soon) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="soon" dim />`;
     if (r.link) return html`<${SettingsRow} icon=${r.icon} title=${title} trailing="external" onClick=${() => window.open(CONFIG.links[r.link], '_blank')} />`;
-    return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} value=${r.value ? r.value(s, course, p) : null} onClick=${() => setOpen(r.sheet || r.id)} />`;
+    return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} value=${r.value ? r.value(s, course, p) : null} onClick=${() => (r.page ? go(r.page) : setOpen(r.sheet || r.id))} />`;
   };
   const picker = SECTIONS.flatMap(([, rows]) => rows).find((r) => r.id === open && r.pick);
   const close = () => setOpen(null);
-  return html`<${Screen} cls="screen--tab">
+  return html`<${Screen} cls=${'screen--tab' + (enter ? ' ' + enter : '')}>
     <div class="top-space"></div>
     <${Title} main=${t('settings.title')} />
     ${!tts.has(ttsLang(course)) && html`<p class="t-label-13 muted pad-x">${t('settings.noVoice', { lang: L(course.ofLang) })}</p>`}
@@ -82,7 +79,7 @@ export function Settings({ course, route, go }) {
     <button class="card danger-btn t-label-16-strong" onClick=${() => setOpen('reset')}><span class="ib ib--white" style="--ib:40px"><${Icon} name="refresh" size=${20} /></span>${t('settings.reset')}</button>
     <p class="t-label-12 muted center version">${t('settings.version', { v: CONFIG.version })}</p>
 
-    ${picker && html`<${PickSheet} title=${t('settings.' + picker.id)} options=${picker.pick(course)} value=${picker.get(s, p)} onPick=${picker.put} onClose=${close} multi=${picker.multi} allowEmpty=${picker.allowEmpty} sub=${picker.multi ? t('onboarding.many') : null} />`}
+    ${picker && html`<${PickSheet} title=${t('settings.' + picker.id)} options=${picker.pick(course)} value=${picker.get(s, p)} onPick=${picker.put} onClose=${close} />`}
     ${open === 'levels' && html`<${LevelsSheet} course=${course} value=${p.levels} testLevel=${p.testLevel} onClose=${close}
       onApply=${(v) => set((st, c) => { c.levels = LEVELS.filter((l) => v.includes(l)); })} />`}
     ${open === 'reminder' && html`<${ReminderSheet} onClose=${close} />`}
@@ -101,4 +98,18 @@ function ReminderSheet({ onClose }) {
     <div class="sheet__scroll"><${ReminderRows} value=${value} onChange=${setValue} /></div>
     <${ApplyButton} onClick=${() => { update((s) => { s.reminder = value; }); onClose(); }} />
   </${Sheet}>`;
+}
+
+// 4.2c «Показувати до слова» (решение дизайнера, 29.11.2026): отдельная страница, въезжает справа, как в настройках iPhone.
+// Список — как на главной настроек: белая карточка, строки со значком добірки и переключателем; меняется сразу, без «Застосувати».
+const glyphOf = (g) => (g.id === 'irregular' ? 'V' : (L(g.chip) || '').split(' ')[0] || '•');
+export function RelShow({ course, back }) {
+  const s = getState(), hide = s.relHide || [];
+  const flip = (id, on) => update((st) => { const h = (st.relHide || []).filter((x) => x !== id); st.relHide = on ? h : [...h, id]; });
+  return html`<${Screen} cls="screen--tab screen--from-right">
+    <${TopBar} onBack=${() => { fromSub = true; back(); }} />
+    <${Title} main=${t('settings.relShow')} />
+    <div class="card settings-card">${relGroups(course).map((g) => html`<${SettingsRow} key=${g.id} glyph=${glyphOf(g)} title=${L(g.title)} trailing="toggle"
+      on=${!hide.includes(g.id)} onToggle=${(v) => flip(g.id, v)} />`)}</div>
+  </${Screen}>`;
 }
