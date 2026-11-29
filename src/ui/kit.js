@@ -369,12 +369,16 @@ export const Note = ({ text }) => {
   let lines = (text || '').split('\n');
   const head = NOTE_HEAD.test(lines[0]) ? lines[0] : null;
   if (head) lines = lines.slice(1);
+  // Каждое слово с пояснением и его примером — отдельным блоком с отступом (решение дизайнера, 29.11.2026):
+  // новый блок начинается со строки «word — …»; строки без него (пример, «Не кажуть …») остаются в блоке слова.
+  const boldOf = (line) => { const m = /^(.{1,40}?) — /.exec(line); return m && /[A-Za-z]/.test(m[1]) ? m[1] : null; };
+  const blocks = [];
+  for (const line of lines) { if (!blocks.length || boldOf(line)) blocks.push([]); blocks[blocks.length - 1].push(line); }
   return html`<div class="note">${head && html`<p class="t-body-15 note-head">${head}</p>`}
-    <p class="t-body-15 pre-line note-text">${lines.map((line, i) => {
-      const m = /^(.{1,40}?) — /.exec(line);
-      const b = m && /[A-Za-z]/.test(m[1]) ? m[1] : null;
+    ${blocks.map((bl) => html`<p class="t-body-15 pre-line note-text">${bl.map((line, i) => {
+      const b = boldOf(line);
       return html`${i ? '\n' : ''}${b ? html`<b>${b}</b>${line.slice(b.length)}` : line}`;
-    })}</p></div>`;
+    })}</p>`)}</div>`;
 };
 
 // Aura/Tab bar — стеклянная капсула. За активной вкладкой — светло-розовый пузырёк (nav/active-bg),
