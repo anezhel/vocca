@@ -16,7 +16,7 @@ import { Groups } from './screens/groups.js';
 import { Practice } from './screens/practice.js';
 import { Collection, GroupRoute } from './screens/collection.js';
 import { Words } from './screens/words.js';
-import { Settings } from './screens/settings.js';
+import { Settings, RelShow } from './screens/settings.js';
 
 export const ROUTES = {
   welcome: Welcome, course: Course, levels: Levels,                   // 1.1–1.3 первый запуск (дизайн v2, 18.11.2026)
@@ -28,6 +28,7 @@ export const ROUTES = {
   groups: Groups,                                                     // прежний список групп (из меню не открывается)
   words: Words,                                                       // 18
   settings: Settings,                                                 // 10
+  'settings-rel': RelShow,                                            // 4.2c «Показувати до слова»
 };
 
 let current = null;
