@@ -506,6 +506,8 @@ button.card { width: 100%; text-align: left; }
 .card--lesson { padding: var(--space-20); border-radius: var(--radius-28); }
 .card--lesson .overline { margin-bottom: var(--space-12); }
 .card--lesson .example { gap: 4px; }
+.ex-group { border-top: 1px solid var(--border-muted); margin-top: var(--space-12); padding-top: var(--space-16); }   /* подзаголовок добірки над её примерами (29.11.2026) */
+.ex-group--first { border-top: 0; margin-top: 0; padding-top: 0; }
 .card--def { display: flex; flex-direction: column; gap: var(--space-8); }
 .card--def .overline { margin-bottom: 0; }
 /* 07t · «Повторення готово»: кольцо и заголовок по центру экрана над кнопками */
