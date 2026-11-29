@@ -34,7 +34,7 @@ export function Today({ course, go, toast, route = {} }) {
   const noLevels = !p.levels.length && !p.queue.length;
   // Заголовков «Час повторити слова» и «Сьогодні план виконано!» нет (19.11.2026): сверху только чип «🔥 B1» справа,
   // и всё содержимое поднимается выше. Заголовок остался лишь в редком случае, когда уровни не выбраны («Обери рівні»).
-  const levels = () => go('settings', { pick: 'levels' });
+  const levels = () => go('settings-levels');   // страница «Рівні» (29.11.2026; раньше лист в настройках)
   // Главная кнопка ведёт на 2.2 «Що тренуємо». Цель на день выполнена — «Вчити ще», иначе «Вчити слова».
   const main = noLevels ? html`<${Button} label=${t('today.chooseLevels')} onClick=${levels} />`
     : html`<${Button} spring label=${t(goal.done ? 'today.learnMore' : 'today.learnWords')} onClick=${() => go('practice')} />`;
