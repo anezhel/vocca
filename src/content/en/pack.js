@@ -69,6 +69,14 @@ export default {
     { id: 'had-better', section: 'grammar', title: { uk: 'Better / Rather', ru: 'Better / Rather' }, list: 'items' },
     { id: 'all-every', section: 'grammar', title: { uk: 'All / Every / Whole', ru: 'All / Every / Whole' }, list: 'items' },
     { id: 'as-if', section: 'grammar', title: { uk: 'As if', ru: 'As if' }, list: 'items' },
+    // C1 / C2 (30.11.2026)
+    { id: 'inversion', section: 'grammar', title: { uk: 'Inversion', ru: 'Inversion' }, list: 'items' },
+    { id: 'cleft', section: 'grammar', title: { uk: 'Cleft Sentences', ru: 'Cleft Sentences' }, list: 'items' },
+    { id: 'participle', section: 'grammar', title: { uk: 'Participle Clauses', ru: 'Participle Clauses' }, list: 'items' },
+    { id: 'passive-adv', section: 'grammar', title: { uk: 'Advanced Passive', ru: 'Advanced Passive' }, list: 'items' },
+    { id: 'subjunctive', section: 'grammar', title: { uk: 'Subjunctive', ru: 'Subjunctive' }, list: 'items' },
+    { id: 'future-past', section: 'grammar', title: { uk: 'Future in the Past', ru: 'Future in the Past' }, list: 'items' },
+    { id: 'emphasis', section: 'grammar', title: { uk: 'Emphasis', ru: 'Emphasis' }, list: 'items' },
     { id: 'grammar', section: 'grammar', title: { uk: 'Pronouns', ru: 'Pronouns' } },   // заголовки тем «Граматики» — по-английски, в одну строку (29.11.2026; было «Граматичні слова»)
   ],
 
@@ -196,6 +204,21 @@ export default {
       title: { uk: 'All / Every / Whole', ru: 'All / Every / Whole' }, kind: { uk: 'Кількість', ru: 'Количество' } },
     { id: 'as-if', topic: 'as-if', type: 'rule', file: 'groups/as-if.tsv',
       title: { uk: 'As if / As though', ru: 'As if / As though' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    // ── C1 / C2 (30.11.2026)
+    { id: 'inversion', topic: 'inversion', type: 'rule', file: 'groups/inversion.tsv',
+      title: { uk: 'Інверсія', ru: 'Инверсия' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'cleft', topic: 'cleft', type: 'rule', file: 'groups/cleft.tsv',
+      title: { uk: 'Виділення в реченні', ru: 'Выделение в предложении' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'participle', topic: 'participle', type: 'rule', file: 'groups/participle.tsv',
+      title: { uk: 'Дієприслівникові звороти', ru: 'Деепричастные обороты' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'passive-adv', topic: 'passive-adv', type: 'rule', file: 'groups/passive-adv.tsv',
+      title: { uk: 'Складний пасив', ru: 'Сложный пассив' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'subjunctive', topic: 'subjunctive', type: 'rule', file: 'groups/subjunctive.tsv',
+      title: { uk: 'Умовний спосіб', ru: 'Сослагательное наклонение' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'future-past', topic: 'future-past', type: 'rule', file: 'groups/future-past.tsv',
+      title: { uk: 'Майбутнє в минулому', ru: 'Будущее в прошедшем' }, kind: { uk: 'Час', ru: 'Время' } },
+    { id: 'emphasis', topic: 'emphasis', type: 'rule', file: 'groups/emphasis.tsv',
+      title: { uk: 'Підсилення', ru: 'Усиление' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     // ── grammar
     { id: 'pronouns', topic: 'grammar', type: 'relation', file: 'groups/pronouns.tsv',
       title: { uk: 'Займенники', ru: 'Местоимения' }, chip: { uk: '→ інші форми', ru: '→ другие формы' },
