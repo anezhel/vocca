@@ -64,6 +64,11 @@ export default {
     { id: 'past-modals', section: 'grammar', title: { uk: 'Past Modals', ru: 'Past Modals' }, list: 'items' },
     { id: 'wish', section: 'grammar', title: { uk: 'Wish', ru: 'Wish' }, list: 'items' },
     { id: 'causative', section: 'grammar', title: { uk: 'Causative', ru: 'Causative' }, list: 'items' },
+    { id: 'both-either', section: 'grammar', title: { uk: 'Both / Either', ru: 'Both / Either' }, list: 'items' },
+    { id: 'indirect-questions', section: 'grammar', title: { uk: 'Indirect Questions', ru: 'Indirect Questions' }, list: 'items' },
+    { id: 'had-better', section: 'grammar', title: { uk: 'Better / Rather', ru: 'Better / Rather' }, list: 'items' },
+    { id: 'all-every', section: 'grammar', title: { uk: 'All / Every / Whole', ru: 'All / Every / Whole' }, list: 'items' },
+    { id: 'as-if', section: 'grammar', title: { uk: 'As if', ru: 'As if' }, list: 'items' },
     { id: 'grammar', section: 'grammar', title: { uk: 'Pronouns', ru: 'Pronouns' } },   // заголовки тем «Граматики» — по-английски, в одну строку (29.11.2026; было «Граматичні слова»)
   ],
 
@@ -180,6 +185,17 @@ export default {
       title: { uk: 'Wish / If only', ru: 'Wish / If only' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     { id: 'causative', topic: 'causative', type: 'rule', file: 'groups/causative.tsv',
       title: { uk: 'Have something done', ru: 'Have something done' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    // ── B1 / B2, ещё 5 тем (30.11.2026)
+    { id: 'both-either', topic: 'both-either', type: 'rule', file: 'groups/both-either.tsv',
+      title: { uk: 'Both / Either / Neither', ru: 'Both / Either / Neither' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'indirect-questions', topic: 'indirect-questions', type: 'rule', file: 'groups/indirect-questions.tsv',
+      title: { uk: 'Непрямі питання', ru: 'Косвенные вопросы' }, kind: { uk: 'Питання', ru: 'Вопрос' } },
+    { id: 'had-better', topic: 'had-better', type: 'rule', file: 'groups/had-better.tsv',
+      title: { uk: 'Had better / Would rather', ru: 'Had better / Would rather' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'all-every', topic: 'all-every', type: 'rule', file: 'groups/all-every.tsv',
+      title: { uk: 'All / Every / Whole', ru: 'All / Every / Whole' }, kind: { uk: 'Кількість', ru: 'Количество' } },
+    { id: 'as-if', topic: 'as-if', type: 'rule', file: 'groups/as-if.tsv',
+      title: { uk: 'As if / As though', ru: 'As if / As though' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     // ── grammar
     { id: 'pronouns', topic: 'grammar', type: 'relation', file: 'groups/pronouns.tsv',
       title: { uk: 'Займенники', ru: 'Местоимения' }, chip: { uk: '→ інші форми', ru: '→ другие формы' },
