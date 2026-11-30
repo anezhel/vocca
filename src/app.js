@@ -17,7 +17,7 @@ import { Practice } from './screens/practice.js';
 import { Collection, GroupRoute } from './screens/collection.js';
 import { Words } from './screens/words.js';
 import { Settings, RelShow, LevelsPage } from './screens/settings.js';
-import { DrillPick, Drill } from './screens/drill.js';
+import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
 
 export const ROUTES = {
   welcome: Welcome, course: Course, levels: Levels,                   // 1.1–1.3 первый запуск (дизайн v2, 18.11.2026)
@@ -30,7 +30,7 @@ export const ROUTES = {
   words: Words,                                                       // 18
   settings: Settings,                                                 // 10
   'settings-rel': RelShow,                                            // 4.2c «Показувати до слова»
-  'drill-pick': DrillPick, drill: Drill,                              // 3.18 выбор добірки, 3.19–3.23 тренажёр
+  'drill-pick': DrillPick, drill: Drill, 'grammar-pick': GrammarPick,                              // 3.18 выбор добірки, 3.19–3.23 тренажёр
   'settings-levels': LevelsPage,                                      // 4.2d «Рівні»
 };
 
