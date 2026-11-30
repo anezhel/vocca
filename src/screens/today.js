@@ -21,10 +21,10 @@ function greeting() {
 // Вид «Практика» при возврате (просьба дизайнера, 26.11.2026): открыли добірку из раскрытых «Добірки слів» / «Граматика»,
 // закрыли крестиком — те же блоки и темы раскрыты, прокрутка та же. Помним для этой «Практика» в стеке (route.n): переход
 // с нижнего меню или «Закінчити» создаёт новую — она открывается свёрнутой, как раньше.
-const view = { n: null, open: {}, shown: {}, y: 0 };
+const view = { n: null, open: {}, shown: {}, lv: {}, y: 0 };
 
 export function Today({ course, go, toast, route = {} }) {
-  if (view.n !== route.n) Object.assign(view, { n: route.n, open: {}, shown: {}, y: 0 });
+  if (view.n !== route.n) Object.assign(view, { n: route.n, open: {}, shown: {}, lv: {}, y: 0 });
   useEffect(() => { if (view.y) { const y = view.y; view.y = 0; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
   const p = progress(course.id);
   const goal = dayGoal(course);
@@ -100,7 +100,9 @@ function topicsOf(course, section) {
   const blocks = topics.map((tp) => ({ id: tp.id, title: L(tp.title), items: tp.list === 'items' ? ruleRows(list, tp) : list.filter(({ g }) => g.topic === tp.id) }));
   // добірки без темы (или с темой, которой нет в списке) — в «Інші добірки»
   if (section === 'words') blocks.push({ id: 'other', title: t('today.groupsOther'), items: list.filter(({ g }) => !known.has(g.topic)) });
-  return blocks.filter((b) => b.items.length).map((b) => ({ ...b, items: [...b.items].sort((x, y) => RANK[x.k] - RANK[y.k]) }));
+  // уровень темы — самый низкий из её правил / слов (решение дизайнера, 30.11.2026: «Граматика» по уровням A1–C2)
+  const lvOf = (items) => LEVELS.find((l) => items.some(({ g, rule }) => (rule ? rule.lvl === l : (g.items || []).some((it) => it.lvl === l)))) || LEVELS[0];
+  return blocks.filter((b) => b.items.length).map((b) => ({ ...b, lvl: lvOf(b.items), items: [...b.items].sort((x, y) => RANK[x.k] - RANK[y.k]) }));
 }
 
 // Названия тем и добірок — Label/16 Semibold (решение дизайнера, 26.11.2026; было Title/L 18 и Title/M 17).
@@ -121,6 +123,8 @@ function ruleRows(list, tp) {
 function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast }) {
   const [open, setOpen0] = useState(!!view.open[section]);
   const [shown, setShown0] = useState(view.shown[section] || {});
+  const [lvOpen, setLv0] = useState(view.lv[section] || {});
+  const setLv = (v) => { view.lv[section] = v; setLv0(v); };
   const setOpen = (v) => { view.open[section] = v; setOpen0(v); };
   const setShown = (v) => { view.shown[section] = v; setShown0(v); };
   const go = (...a) => { view.y = scrollY; go0(...a); };   // запомнить прокрутку перед уходом с «Практика»
@@ -135,12 +139,7 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
   // с 30.11.2026 — экран выбора добірки 3.18, потом тренажёр этой добірки (3.19–3.23; «3 форми дієслів» — свой 3.14)
   const trainer = () => (section === 'words' ? go('drill-pick') : toast && toast(t('today.trainerSoon')));
-  // строка и раскрытые темы — одной группой: между ними 2 px, как в макете 2.1a (а не 20, как между блоками экрана)
-  return html`<div class="colls-wrap"><button class=${cx('choice-row', mint && 'choice-row--mint', open && 'is-open')} aria-expanded=${open} onClick=${tap}>
-      <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
-      <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
-      <span class="ib ib--outline" style="--ib:40px">${chev(open)}</span></button>
-    ${open && html`<div class=${cx('colls', mint && 'colls--mint')}><div class="card coll-list">${blocks.map((b) => {
+  const block = (b) => {
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
         <button class="coll-block__head" aria-expanded=${on} onClick=${() => setShown({ ...shown, [b.id]: !on })}>
@@ -152,7 +151,24 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
             <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => (rule ? go('collection', { groups: [g.id], from: rule.id, review: true }) : open3(g, k))}>${t('groups.learn')}</button></div>
         </div>`)}</div>`}
       </div>`;
-    })}</div>
+  };
+  // строка и раскрытые темы — одной группой: между ними 2 px, как в макете 2.1a (а не 20, как между блоками экрана)
+  return html`<div class="colls-wrap"><button class=${cx('choice-row', mint && 'choice-row--mint', open && 'is-open')} aria-expanded=${open} onClick=${tap}>
+      <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
+      <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
+      <span class="ib ib--outline" style="--ib:40px">${chev(open)}</span></button>
+    ${open && html`<div class=${cx('colls', mint && 'colls--mint')}><div class="card coll-list">${section === 'grammar'
+      // «Граматика» — по уровням (решение дизайнера, 30.11.2026): заголовок «Рівень A1» со счётчиком тем и шевроном, сворачивается;
+      // внутри — темы этого уровня (уровень темы — самый низкий из её правил). Пустые уровни не показываем.
+      ? LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => {
+        const lo = !!lvOpen[l];
+        return html`<div key=${'lv' + l} class="coll-level">
+          <button class="coll-block__head coll-level__head" aria-expanded=${lo} onClick=${() => setLv({ ...lvOpen, [l]: !lo })}>
+            <span class="t-title-l">${t('today.level', { l })}</span><span class="count-pill t-label-11">${bs.length}</span><span class="grow"></span>
+            <span class="ib ib--grey" style="--ib:40px">${chev(lo)}</span></button>
+          ${lo && bs.map(block)}</div>`;
+      })
+      : blocks.map(block)}</div>
       <button class="trainer-btn t-label-16-strong" onClick=${trainer}>${t('today.trainer')}</button>
     </div>`}</div>`;
 }
