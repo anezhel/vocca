@@ -133,8 +133,8 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
   const tap = () => (blocks.length ? setOpen(!open) : soon && toast && toast(t(soon)));
   // «Тренажер»: в «Добірках слів» — тренажёр «3 форми дієслів» (3.14; решение дизайнера, 25.11.2026 — раньше открывался с 3.12),
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
-  const verbs = section === 'words' && course.groupList.find((g) => g.type === 'irregular');
-  const trainer = () => (verbs ? go('verbs', { group: verbs.id, train: true }) : toast && toast(t('today.trainerSoon')));
+  // с 30.11.2026 — экран выбора добірки 3.18, потом тренажёр этой добірки (3.19–3.23; «3 форми дієслів» — свой 3.14)
+  const trainer = () => (section === 'words' ? go('drill-pick') : toast && toast(t('today.trainerSoon')));
   // строка и раскрытые темы — одной группой: между ними 2 px, как в макете 2.1a (а не 20, как между блоками экрана)
   return html`<div class="colls-wrap"><button class=${cx('choice-row', mint && 'choice-row--mint', open && 'is-open')} aria-expanded=${open} onClick=${tap}>
       <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
