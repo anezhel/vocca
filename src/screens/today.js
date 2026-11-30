@@ -138,7 +138,7 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
   // «Тренажер»: в «Добірках слів» — тренажёр «3 форми дієслів» (3.14; решение дизайнера, 25.11.2026 — раньше открывался с 3.12),
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
   // с 30.11.2026 — экран выбора добірки 3.18, потом тренажёр этой добірки (3.19–3.23; «3 форми дієслів» — свой 3.14)
-  const trainer = () => (section === 'words' ? go('drill-pick') : toast && toast(t('today.trainerSoon')));
+  const trainer = () => go(section === 'words' ? 'drill-pick' : 'grammar-pick');
   const block = (b) => {
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
