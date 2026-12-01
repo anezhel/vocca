@@ -66,6 +66,17 @@ const DRILL = {
   prepositions: { modes: ['particle'] },
   'adj-prepositions': { modes: ['particle'] },
   collocations: { modes: ['verb'] },
+  // нові добірки (01.12.2026)
+  'strong-adjectives': { modes: ['related', 'related', 'pairs'], label: { uk: 'СИЛЬНІШЕ, НІЖ', ru: 'СИЛЬНЕЕ, ЧЕМ' }, pairHint: { uk: 'Знайди сильніше слово до кожного', ru: 'Найди более сильное слово к каждому' } },
+  formal: { modes: ['related', 'related', 'pairs'], label: { uk: 'ФОРМАЛЬНІШЕ', ru: 'ФОРМАЛЬНЕЕ' }, pairHint: { uk: 'Знайди формальне слово до кожного', ru: 'Найди формальное слово к каждому' } },
+  'phrasal-nouns': { modes: ['related'], label: { uk: 'ІМЕННИК ВІД', ru: 'СУЩЕСТВИТЕЛЬНОЕ ОТ' } },
+  'make-do': { modes: ['verb'] },
+  intensifiers: { modes: ['verb'] },
+  'noun-prepositions': { modes: ['particle'] },
+  numbers: { modes: ['gap'] },
+  affixes: { modes: ['gap'] },
+  hedging: { modes: ['tmeaning'] },
+  binomials: { modes: ['meaning'] },
 };
 export const drillable = (g) => g.type === 'irregular' || !!DRILL[g.id];
 const ROUND = 10;
@@ -93,15 +104,21 @@ function build(mode, it, g, items) {
     const opts = pad(right, [], pool.filter((x) => !words(it).some((w) => low(w) === low(x))));
     return opts.length >= 2 && { mode, it, label: L(DRILL[g.id].label), word: it.w, sub: L(it.tr), right, opts, ex: exOf(it, k), say: it.w };
   }
+  if (mode === 'tmeaning') {   // связанное выражение → что оно значит (Обережні формулювання)
+    if (!tg.length) return null;
+    const k = Math.floor(Math.random() * tg.length), x = tg[k], right = L(x.tr);
+    const pool = items.flatMap((y) => y.targets.map((z) => L(z.tr))).filter((v) => v && v !== right);
+    return { mode, it, label: L(T.meaning), word: x.w, sub: '', right, opts: pad(right, [], pool), ex: exOf(it, k), say: x.w, answer: x.w };
+  }
   if (mode === 'meaning') {
-    const right = g.id === 'idioms' ? L(it.targets[0] && it.targets[0].tr) : L(it.tr);
+    const right = g.meaning ? L(it.targets[0] && it.targets[0].tr) : L(it.tr);
     if (!right) return null;
     const own = g.id === 'false-friends' ? tg.map((x) => L(x.tr)) : [];          // ловушка — значение «друга»
-    const pool = others.map((x) => (g.id === 'idioms' ? L(x.targets[0] && x.targets[0].tr) : L(x.tr)));
+    const pool = others.map((x) => (g.meaning ? L(x.targets[0] && x.targets[0].tr) : L(x.tr)));
     return { mode, it, label: L(T.meaning), word: it.w, sub: it.literal ? L(it.literal).replace(/^[^\n«]*\n?/, '') : '', right, opts: pad(right, own, pool), ex: exOf(it, -1) || it.ex[0], say: it.w };
   }
   if (mode === 'gap') {
-    const ws = words(it);
+    const ws = words(it).filter((w) => !/^-|-$/.test(w));   // «un-» — не вариант, только слова с ним
     const cands = it.ex.filter((e) => ws.some((w) => low(w) === low(marked(e.en))) && (e.en.match(/\[/g) || []).length === 1);
     if (!cands.length || ws.length < 2) return null;
     const e = cands[Math.floor(Math.random() * cands.length)], right = ws.find((w) => low(w) === low(marked(e.en)));
@@ -117,10 +134,10 @@ function build(mode, it, g, items) {
     return { mode, it, label: L(T.gap), word: `${it.w} ___`, sub: L(x.tr), right, opts: pad(right, own, PARTICLES), ex: exOf(it, tg.indexOf(x)), say: x.w, answer: x.w };
   }
   if (mode === 'verb') {
-    const x = tg[0]; if (!x || !/\s/.test(x.w)) return null;
+    const tw = tg.filter((y) => /\s/.test(y.w)); const x = tw[Math.floor(Math.random() * tw.length)]; if (!x) return null;
     const right = x.w.split(' ')[0];
     const pool = items.flatMap((y) => y.targets.map((z) => (z.w || '').split(' ')[0]));
-    return { mode, it, label: L(T.gap), word: `___ ${x.w.slice(right.length + 1)}`, sub: L(x.tr), right, opts: pad(right, [], pool), ex: exOf(it, 0), say: x.w, answer: x.w };
+    return { mode, it, label: L(T.gap), word: `___ ${x.w.slice(right.length + 1)}`, sub: L(x.tr), right, opts: pad(right, [], pool), ex: exOf(it, tg.indexOf(x)), say: x.w, answer: x.w };
   }
   if (mode === 'listen') {
     const ws = words(it); if (ws.length < 2) return null;
@@ -139,13 +156,15 @@ function build(mode, it, g, items) {
 export function makeRound(g, only) {
   const cfg = DRILL[g.id], items = g.items.filter((x) => x.targets && x.targets.length);
   const src = shuffle(only && only.length ? only : items);
-  const qs = []; let pairsUsed = false;
-  for (const it of src) {
+  const qs = []; let pairsUsed = false; const seen = new Set();
+  // экранов мало (make, do, take…) — второй и третий круг по тем же словам, без одинаковых заданий
+  for (let pass = 0; pass < 3 && qs.length < ROUND; pass++) for (const it of src) {
     if (qs.length >= ROUND) break;
     for (const m of shuffle(cfg.modes)) {
       if (m === 'pairs' && (pairsUsed || only)) continue;
       const q = build(m, it, g, items);
-      if (q) { if (m === 'pairs') pairsUsed = true; qs.push(q); break; }
+      const key = q && [q.mode, q.word, q.sentence, q.right].join('|');
+      if (q && !seen.has(key)) { seen.add(key); if (m === 'pairs') pairsUsed = true; qs.push(q); break; }
     }
   }
   return qs;
@@ -356,7 +375,7 @@ export function Drill({ course, route, back, toast }) {
         <span class="t-overline muted">${q.label}</span>
         ${q.sentence ? html`<span class="t-word-l drill-sentence">${q.sentence}</span>` : q.word && html`<span class="t-word-xl">${q.word}</span>`}
         ${q.sub && html`<span class="t-translation-m muted">${q.sub}</span>`}</div>
-        ${q.say && q.mode !== 'pairs' && (q.mode === 'listen' || q.mode === 'related' || q.mode === 'meaning' || q.mode === 'plural')
+        ${q.say && q.mode !== 'pairs' && (q.mode === 'listen' || q.mode === 'related' || q.mode === 'meaning' || q.mode === 'tmeaning' || q.mode === 'plural')
           && html`<${SpeakButton} text=${q.say} lang=${lang} />`}</div>
       ${answered && q.mode !== 'pairs' && html`<span class=${cx('pill', ok ? 'pill--lime' : 'pill--coral')}>${L(ok ? T.right : T.wrong)}</span>`}
     </div>
