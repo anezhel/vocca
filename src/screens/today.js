@@ -157,18 +157,19 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
       <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
       <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
       <span class="ib ib--outline" style="--ib:40px">${chev(open)}</span></button>
-    ${open && html`<div class=${cx('colls', mint && 'colls--mint')}><div class="card coll-list">${section === 'grammar'
+    ${open && html`<div class=${cx('colls', mint && 'colls--mint')}>${section === 'grammar'
       // «Граматика» — по уровням (решение дизайнера, 30.11.2026): заголовок «Рівень A1» со счётчиком тем и шевроном, сворачивается;
       // внутри — темы этого уровня (уровень темы — самый низкий из её правил). Пустые уровни не показываем.
-      ? LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => {
+      // Каждый уровень — своя белая скруглённая карточка, между карточками 8 (решение дизайнера, 01.12.2026; было — одна карточка).
+      ? html`<div class="coll-levels">${LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => {
         const lo = !!lvOpen[l];
-        return html`<div key=${'lv' + l} class="coll-level">
+        return html`<div key=${'lv' + l} class="card coll-list coll-level">
           <button class="coll-block__head coll-level__head" aria-expanded=${lo} onClick=${() => setLv({ ...lvOpen, [l]: !lo })}>
             <span class="t-title-l">${t('today.level', { l })}</span><span class="count-pill t-label-11">${bs.length}</span><span class="grow"></span>
             <span class="ib ib--grey" style="--ib:40px">${chev(lo)}</span></button>
           ${lo && bs.map(block)}</div>`;
-      })
-      : blocks.map(block)}</div>
+      })}</div>`
+      : html`<div class="card coll-list">${blocks.map(block)}</div>`}
       <button class="trainer-btn t-label-16-strong" onClick=${trainer}>${t('today.trainer')}</button>
     </div>`}</div>`;
 }
