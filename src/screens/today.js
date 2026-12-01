@@ -147,7 +147,7 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
           <span class="ib ib--grey" style="--ib:40px">${chev(on)}</span></button>
         ${on && html`<div class="coll-rows">${b.items.map(({ g, s, k, rule }, i) => html`${rule && rule.head && rule.head !== (b.items[i - 1] || {}).rule?.head && html`<div key=${'h' + rule.head} class="coll-sub t-overline">${rule.head}</div>`}<div key=${rule ? rule.id : g.id} class="coll-row">
           <div class="coll-row__head"><div class="coll-row__text"><span class="t-label-16-strong">${rule ? rule.short : L(g.title)}</span>
-            ${!rule && html`<span class="t-label-12-medium muted">${t('groups.learnedOf', { a: s.learned, b: s.total })}</span>`}</div>
+            ${/* «Вивчено: a / b» пока скрыто (решение дизайнера, 01.12.2026) */ ''}</div>
             <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => (rule ? go('collection', { groups: [g.id], from: rule.id, review: true }) : open3(g, k))}>${t('groups.learn')}</button></div>
         </div>`)}</div>`}
       </div>`;
