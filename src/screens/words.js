@@ -38,6 +38,7 @@ function allWords(course) {
 
 export function Words({ course, toast }) {
   const p = progress(course.id);
+  // Фильтры: Усі · Вивчено · Нові («Вчу» убран — решение дизайнера, 01.12.2026)
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(null);
   const [ask, setAsk] = useState(null);
@@ -49,9 +50,8 @@ export function Words({ course, toast }) {
   const counts = useMemo(() => Object.fromEntries(LEVELS.map((l) => [l, course.words.filter((w) => w.lvl === l).length])), [course.id]);
   const byStatus = words.filter((w) => {
     const s = status(p.cards[w.id]);
-    if (filter === 'learning' && s !== 'learning' && !p.queue.includes(w.id)) return false;
     if (filter === 'learned' && s !== 'learned') return false;
-    if (filter === 'fresh' && (s !== 'fresh' || p.queue.includes(w.id))) return false;
+    if (filter === 'fresh' && s === 'learned') return false;   // «Нові» — всё, что не вивчено (и пройденные сегодня)
     return !levels.length || levels.includes(w.lvl);
   });
   const q = norm(query);
@@ -71,7 +71,7 @@ export function Words({ course, toast }) {
     <${Title} main=${t('words.title')} accent=${t('words.inCourse', { n: `${num(course.words.length)} ${plural(course.words.length, 'words')}` })} />
     <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} />
     <${Segmented} cls="seg--wide" value=${filter} onChange=${(v) => { setFilter(v); setShownN(PAGE); }}
-      options=${[['all', 'all'], ['learning', 'learning'], ['learned', 'learned'], ['fresh', 'fresh']].map(([v, k]) => ({ value: v, label: t('words.' + k) }))} />
+      options=${[['all', 'all'], ['learned', 'learned'], ['fresh', 'fresh']].map(([v, k]) => ({ value: v, label: t('words.' + k) }))} />
     ${'' /* на плитке только уровень, без числа слов (решение дизайнера, 29.11.2026); число — в подписи для диктора */}
     <div class="level-tiles">${LEVELS.map((l) => html`<button class=${cx('level-tile', levels.includes(l) && 'level-tile--on')} data-level=${l} onClick=${() => tog(l)}
       aria-pressed=${levels.includes(l)} aria-label=${`${l} · ${num(counts[l])} ${plural(counts[l], 'words')}`}>
