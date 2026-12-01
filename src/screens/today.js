@@ -139,12 +139,13 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
   // с 30.11.2026 — экран выбора добірки 3.18, потом тренажёр этой добірки (3.19–3.23; «3 форми дієслів» — свой 3.14)
   const trainer = () => go(section === 'words' ? 'drill-pick' : 'grammar-pick');
-  // У тем «Добірок слів» кружка с числом добірок пока нет (решение дизайнера, 01.12.2026); «Вивчено: a / b» вернули
+  // Кружков с числом у тем и уровней пока нет — ни в «Добірках слів», ни в «Граматиці» (решение дизайнера, 01.12.2026);
+  // «Рівень A1» — тем же шрифтом, что названия тем (Label/16 Semibold; было Title/L 18)
   const block = (b) => {
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
         <button class="coll-block__head" aria-expanded=${on} onClick=${() => setShown({ ...shown, [b.id]: !on })}>
-          <span class="t-label-16-strong">${b.title}</span>${section !== 'words' && html`<span class="count-pill t-label-11">${b.items.length}</span>`}<span class="grow"></span>
+          <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
           <span class="ib ib--grey" style="--ib:40px">${chev(on)}</span></button>
         ${on && html`<div class="coll-rows">${b.items.map(({ g, s, k, rule }, i) => html`${rule && rule.head && rule.head !== (b.items[i - 1] || {}).rule?.head && html`<div key=${'h' + rule.head} class="coll-sub t-overline">${rule.head}</div>`}<div key=${rule ? rule.id : g.id} class="coll-row">
           <div class="coll-row__head"><div class="coll-row__text"><span class="t-label-16-strong">${rule ? rule.short : L(g.title)}</span>
@@ -166,7 +167,7 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
         const lo = !!lvOpen[l];
         return html`<div key=${'lv' + l} class="card coll-list coll-level">
           <button class="coll-block__head coll-level__head" aria-expanded=${lo} onClick=${() => setLv({ ...lvOpen, [l]: !lo })}>
-            <span class="t-title-l">${t('today.level', { l })}</span><span class="count-pill t-label-11">${bs.length}</span><span class="grow"></span>
+            <span class="t-label-16-strong">${t('today.level', { l })}</span><span class="grow"></span>
             <span class="ib ib--grey" style="--ib:40px">${chev(lo)}</span></button>
           ${lo && bs.map(block)}</div>`;
       })}</div>`
