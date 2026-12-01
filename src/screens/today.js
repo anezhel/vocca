@@ -139,15 +139,16 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
   // с 30.11.2026 — экран выбора добірки 3.18, потом тренажёр этой добірки (3.19–3.23; «3 форми дієслів» — свой 3.14)
   const trainer = () => go(section === 'words' ? 'drill-pick' : 'grammar-pick');
+  // У тем «Добірок слів» кружка с числом добірок пока нет (решение дизайнера, 01.12.2026); «Вивчено: a / b» вернули
   const block = (b) => {
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
         <button class="coll-block__head" aria-expanded=${on} onClick=${() => setShown({ ...shown, [b.id]: !on })}>
-          <span class="t-label-16-strong">${b.title}</span><span class="count-pill t-label-11">${b.items.length}</span><span class="grow"></span>
+          <span class="t-label-16-strong">${b.title}</span>${section !== 'words' && html`<span class="count-pill t-label-11">${b.items.length}</span>`}<span class="grow"></span>
           <span class="ib ib--grey" style="--ib:40px">${chev(on)}</span></button>
         ${on && html`<div class="coll-rows">${b.items.map(({ g, s, k, rule }, i) => html`${rule && rule.head && rule.head !== (b.items[i - 1] || {}).rule?.head && html`<div key=${'h' + rule.head} class="coll-sub t-overline">${rule.head}</div>`}<div key=${rule ? rule.id : g.id} class="coll-row">
           <div class="coll-row__head"><div class="coll-row__text"><span class="t-label-16-strong">${rule ? rule.short : L(g.title)}</span>
-            ${/* «Вивчено: a / b» пока скрыто (решение дизайнера, 01.12.2026) */ ''}</div>
+            ${!rule && html`<span class="t-label-12-medium muted">${t('groups.learnedOf', { a: s.learned, b: s.total })}</span>`}</div>
             <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => (rule ? go('collection', { groups: [g.id], from: rule.id, review: true }) : open3(g, k))}>${t('groups.learn')}</button></div>
         </div>`)}</div>`}
       </div>`;
