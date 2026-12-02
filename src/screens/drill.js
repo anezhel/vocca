@@ -221,7 +221,7 @@ const variants = (ans, course) => {
   return out;
 };
 const firstLine = (x) => (x ? { uk: (x.uk || '').split('\n')[0], ru: (x.ru || '').split('\n')[0] } : {});
-export const grammarTopics = (course) => (course.topics || []).filter((tp) => tp.section === 'grammar');
+export const grammarTopics = (course, sec = 'grammar') => (course.topics || []).filter((tp) => (sec ? tp.section === sec : tp.section === 'grammar' || tp.section === 'tenses'));   // «Часи» — своя карточка (02.12.2026)
 const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id && g.type === 'rule').flatMap((g) => g.items || []);
 const lvlOf = (course, tp) => {
   const its = course.groupList.filter((g) => g.topic === tp.id).flatMap((g) => g.items || []);
@@ -265,19 +265,20 @@ export function makeGrammarRound(course, tp, only) {
 }
 
 // 3.24 · Выбор темы граматики: блоки «Рівень A1» … C1, строка — тема, лучший результат, шеврон
-export function GrammarPick({ course, go, back }) {
+export function GrammarPick({ course, route = {}, go, back }) {
   const best = getState().drillBest || {};
-  const tps = grammarTopics(course);
+  const sec = route.section === 'tenses' ? 'tenses' : 'grammar';   // из «Часів» — только Present / Past / Future Tense, без уровней
+  const tps = grammarTopics(course, sec);
   const open = (tp) => {
     const rel = course.groupList.find((g) => g.topic === tp.id && g.type !== 'rule' && DRILL[g.id]);   // «Pronouns» — тренажёр добірки
     return rel ? go('drill', { group: rel.id }) : go('drill', { topic: tp.id });
   };
   const key = (tp) => { const rel = course.groupList.find((g) => g.topic === tp.id && g.type !== 'rule' && DRILL[g.id]); return rel ? rel.id : 'g:' + tp.id; };
-  const blocks = LEVELS.map((l) => ({ l, items: tps.filter((tp) => lvlOf(course, tp) === l) })).filter((b) => b.items.length);
+  const blocks = sec === 'tenses' ? [{ l: null, items: tps }] : LEVELS.map((l) => ({ l, items: tps.filter((tp) => lvlOf(course, tp) === l) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${L(T.title)}</h1>
-    ${blocks.map(({ l, items }) => html`<div class="t-overline overline">${t('today.level', { l })}</div>
+    ${blocks.map(({ l, items }) => html`${l && html`<div class="t-overline overline">${t('today.level', { l })}</div>`}
       <div class="card settings-card">${items.map((tp) => html`<${SettingsRow} key=${tp.id} title=${L(tp.title)} light
         sub=${best[key(tp)] != null ? tx('best', { n: best[key(tp)], t: ROUND }) : L(T.never)} onClick=${() => open(tp)} />`)}</div>`)}
   </${Screen}>`;
@@ -300,7 +301,7 @@ export function DrillPick({ course, go, back }) {
 
 // 3.19–3.23 · Раунд тренажёра одной добірки
 export function Drill({ course, route, back, toast }) {
-  const tp = route.topic && grammarTopics(course).find((x) => x.id === route.topic);
+  const tp = route.topic && grammarTopics(course, null).find((x) => x.id === route.topic);
   const g = tp ? { id: 'g:' + tp.id, title: tp.title } : course.groupList.find((x) => x.id === route.group);
   const lang = ttsLang(course);
   const R = useRef(null);

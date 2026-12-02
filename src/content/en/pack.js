@@ -38,9 +38,9 @@ export default {
     // Времена — три темы Present / Past / Future Tense (решение дизайнера, 26.11.2026; раньше одна тема «Часи» с подзаголовками)
     // A1 / A2 (29.11.2026)
     { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, list: 'items' },
-    { id: 'tense-present', section: 'grammar', title: { uk: 'Present Tense', ru: 'Present Tense' }, list: 'items', short: true },
-    { id: 'tense-past', section: 'grammar', title: { uk: 'Past Tense', ru: 'Past Tense' }, list: 'items', short: true },
-    { id: 'tense-future', section: 'grammar', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
+    { id: 'tense-present', section: 'tenses', title: { uk: 'Present Tense', ru: 'Present Tense' }, list: 'items', short: true },
+    { id: 'tense-past', section: 'tenses', title: { uk: 'Past Tense', ru: 'Past Tense' }, list: 'items', short: true },
+    { id: 'tense-future', section: 'tenses', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
     { id: 'questions', section: 'grammar', title: { uk: 'Questions', ru: 'Questions' }, list: 'items' },
     { id: 'there-is', section: 'grammar', title: { uk: 'There is / are', ru: 'There is / are' }, list: 'items', labels: ['Present', 'Past', 'Future'] },   // строки по порядку правил — Present / Past / Future (29.11.2026; было There is / There are …)   // есть / был / будет (26.11.2026)
     { id: 'imperative', section: 'grammar', title: { uk: 'Imperative', ru: 'Imperative' }, list: 'items' },
