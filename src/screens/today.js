@@ -70,7 +70,9 @@ export function Today({ course, go, toast, route = {} }) {
     <div class="cta-wrap">${main}</div>
     <div class="practice-rows">
       ${feature('groups') && course.groupList?.length > 0 && html`<${Topics} course=${course} go=${go} section="words" icon="grid" title="today.collections" sub="today.groupsSub" toast=${toast} />`}
-      <${Topics} course=${course} go=${go} section="grammar" icon="doc" title="today.grammar" sub="today.grammarSub" mint soon="today.grammarSoon" toast=${toast} />
+      <${Topics} course=${course} go=${go} section="grammar" icon="doc" title="today.grammar" sub="today.grammarSub" tone="mint" soon="today.grammarSoon" toast=${toast} />
+      ${/* «Часи» — своя карточка после «Граматики», персиковая (решение дизайнера, 02.12.2026): Present / Past / Future Tense, внутри Simple … Perfect Continuous */ ''}
+      <${Topics} course=${course} go=${go} section="tenses" icon="clock" title="today.tenses" sub="today.tensesSub" tone="peach" toast=${toast} />
     </div>
     <div class="card learned-levels">
       <div class="learned-levels__top"><span class="t-label-16-strong">${t('today.stats')}</span></div>
@@ -120,7 +122,7 @@ function ruleRows(list, tp) {
 
 // Строка «Добірки слів» / «Граматика» с раскрывающимися темами. Тем нет — строка показывает тост (soon), если он задан.
 // Под темами — чёрная кнопка «Тренажер» (решение дизайнера, 25.11.2026, макет 2.1c).
-function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast }) {
+function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast }) {
   const [open, setOpen0] = useState(!!view.open[section]);
   const [shown, setShown0] = useState(view.shown[section] || {});
   const [lvOpen, setLv0] = useState(view.lv[section] || {});
@@ -138,7 +140,7 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
   // «Тренажер»: в «Добірках слів» — тренажёр «3 форми дієслів» (3.14; решение дизайнера, 25.11.2026 — раньше открывался с 3.12),
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
   // с 30.11.2026 — экран выбора добірки 3.18, потом тренажёр этой добірки (3.19–3.23; «3 форми дієслів» — свой 3.14)
-  const trainer = () => go(section === 'words' ? 'drill-pick' : 'grammar-pick');
+  const trainer = () => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
   // Кружков с числом у тем и уровней пока нет — ни в «Добірках слів», ни в «Граматиці» (решение дизайнера, 01.12.2026);
   // «Рівень A1» — тем же шрифтом, что названия тем (Label/16 Semibold; было Title/L 18)
   const block = (b) => {
@@ -155,11 +157,11 @@ function Topics({ course, go: go0, section, icon, title, sub, mint, soon, toast 
       </div>`;
   };
   // строка и раскрытые темы — одной группой: между ними 2 px, как в макете 2.1a (а не 20, как между блоками экрана)
-  return html`<div class="colls-wrap"><button class=${cx('choice-row', mint && 'choice-row--mint', open && 'is-open')} aria-expanded=${open} onClick=${tap}>
+  return html`<div class="colls-wrap"><button class=${cx('choice-row', tone && 'choice-row--' + tone, open && 'is-open')} aria-expanded=${open} onClick=${tap}>
       <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
       <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
       <span class="ib ib--outline" style="--ib:40px">${chev(open)}</span></button>
-    ${open && html`<div class=${cx('colls', mint && 'colls--mint')}>${section === 'grammar'
+    ${open && html`<div class=${cx('colls', tone && 'colls--' + tone)}>${section === 'grammar'
       // «Граматика» — по уровням (решение дизайнера, 30.11.2026): заголовок «Рівень A1» со счётчиком тем и шевроном, сворачивается;
       // внутри — темы этого уровня (уровень темы — самый низкий из её правил). Пустые уровни не показываем.
       // Каждый уровень — своя белая скруглённая карточка, между карточками 8 (решение дизайнера, 01.12.2026; было — одна карточка).
