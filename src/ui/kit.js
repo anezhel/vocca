@@ -5,6 +5,8 @@ import { t, L } from '../i18n/index.js';
 import { tts } from '../core/tts.js';
 import { getState, update } from '../core/store.js';
 import { phraseForms } from '../core/forms.js';
+import { gramLines } from '../core/grammar-notes.js';
+import { uiLang } from '../i18n/index.js';
 
 export { html };
 export const cx = (...a) => a.filter(Boolean).join(' ');
@@ -358,7 +360,15 @@ export const Example = ({ ex, hl, pre }) => pre
   ? html`<div class="example example--tagged"><span class="example__tag t-label-11">${pre}</span><div class="example__body">
       <div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${hl} /></div><div class="t-label-14 muted">${L(ex)}</div></div></div>`
   : html`<div class="example"><div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${hl} /></div>
-  <div class="t-label-14 muted">${L(ex)}</div></div>`;
+  <div class="t-label-14 muted">${L(ex)}</div>${ex.gram && html`<${ExGrammar} code=${ex.gram} />`}</div>`;
+
+// Пояснение грамматики под примером слова (решение дизайнера, 03.12.2026; макет 2.4 «Нове слово»):
+// серая плашка bg/canvas, скругление 12, поля 10 / 12; Overline «Граматика», строки Label/13 через 4.
+// Только у своих примеров слова (words.tsv: gram / gram2 / gram3); у примеров добірок пояснения нет.
+const ExGrammar = ({ code }) => {
+  const lines = gramLines(code, uiLang());
+  return lines.length ? html`<div class="ex-gram"><div class="t-overline muted">${t('lesson.grammar')}</div>${lines.map((l) => html`<div class="t-label-13">${l}</div>`)}</div>` : null;
+};
 
 // Пояснення («У чому різниця», «Як це працює»…): строка «word — пояснение» — слово до тире жирным
 // (решение дизайнера, 25.11.2026). Жирным — только если до тире есть латиница и это короткий кусок (слово, фраза, «huge і enormous»).

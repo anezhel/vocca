@@ -70,6 +70,7 @@ export default {
     period: { 5: 'ближайшие повторения', 10: 'полторы недели вперёд', 30: 'месяц вперёд' }, nextIn: '{x} · {when}', streak: 'Серия дней',
   },
   lesson: {
+    grammar: 'Грамматика',
     mark: { hard: 'Трудно', easy: 'Легко', learned: 'Выучено' },
     recall: 'Вспомни {lang}', sayAloud: 'Скажи вслух {lang} · {n} с', sayAloudGo: 'Скажи вслух {lang}', show: 'Показать ответ', whatMeans: 'Что это значит?',
     newWord: 'Новое слово · {n} / {total}', cardNew: 'Новое слово', cardReview: 'Повторение', meaning: 'Объяснение слова', compare: 'Сравни', difference: 'В чём разница', formsLink: '3 формы глагола', synonymsLink: 'синонимы', skipToNew: 'Перейти к новым словам', skip: 'Позже', backToLearning: 'Учить снова', alreadyKnow: 'Уже знаю', prevWord: 'Предыдущее слово', nextWord: 'Следующее слово',
