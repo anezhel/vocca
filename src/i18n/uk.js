@@ -70,6 +70,7 @@ export default {
     period: { 5: 'найближчі повторення', 10: 'півтора тижня наперед', 30: 'місяць наперед' }, nextIn: '{x} · {when}', streak: 'Серія днів',
   },
   lesson: {
+    grammar: 'Граматика',
     mark: { hard: 'Важко', easy: 'Легко', learned: 'Вивчено' },
     recall: 'Згадай {lang}', sayAloud: 'Скажи вголос {lang} · {n} с', sayAloudGo: 'Скажи вголос {lang}', show: 'Показати відповідь', whatMeans: 'Що це означає?',
     newWord: 'Нове слово · {n} / {total}', cardNew: 'Нове слово', cardReview: 'Повторення', meaning: 'Пояснення слова', compare: 'Порівняй', difference: 'У чому різниця', formsLink: '3 форми дієслова', synonymsLink: 'синоніми', skipToNew: 'Перейти до нових слів', skip: 'Пізніше', backToLearning: 'Вивчати знов', alreadyKnow: 'Уже знаю', prevWord: 'Попереднє слово', nextWord: 'Наступне слово',
