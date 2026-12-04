@@ -11,7 +11,7 @@ key	gram
 0063d9b6	PS3:The restaurant:has;ART:the:restaurant;ART:a:reputation
 00669cc1	PAST:They:used:use:r;ART:the:door
 006dcd46	PS3:He:gets
-0091e20c	PS:We:anticipate;ART:a:lot
+0091e20c	PS:We:anticipate;QA:a lot
 00984abf	PAST:She:looked:look:r
 0099edbf	IMP:Write:;ART:the:words
 00a49a8c	PS3:This camera:uses
@@ -401,7 +401,7 @@ key	gram
 0c55b910	PC::missing
 0c571626	BE:Admission:is:
 0c5f413f	PS3:Her health:concerns
-0c60572a	BE:I:'m:;MK:now:today;ART:a:bit;ART:the:weather
+0c60572a	BE:I:'m:;MK:now:today;QA:a bit;ART:the:weather
 0c633c79	PAST:They:won:win:i;ART:the:lottery
 0c6569b4	PASTC:They:watching;PAST:we:called:call:r
 0c6f7d7d	PS3:Exercise:builds
@@ -427,7 +427,7 @@ key	gram
 0d22faeb	PS:Dogs:obey
 0d237f22	MOD:can:take:;ART:a:photo
 0d2fad00	BE:Depression:is:;ART:a:illness
-0d3551a9	PAST:It:rained:rain:r;PASS_PAST:canceled;ART:a:lot;ART:the:game
+0d3551a9	PAST:It:rained:rain:r;PASS_PAST:canceled;QA:a lot;ART:a:result;ART:the:game
 0d361c00	PAST:She:won:win:i;ART:a:prize
 0d377224	BE:Good nutrition:is:
 0d398c8b	BE:your vacation:was:;WH:how
@@ -480,7 +480,7 @@ key	gram
 0e8080af	BE:It:'s:
 0e85a56a	PC:The dog:wagging;ART:the:dog
 0e86659f	MOD:would:like:;ART:a:coffee
-0e8eac2a	PP:The city:grown:;ART:the:city;ART:a:lot
+0e8eac2a	PP:The city:grown:;ART:the:city;QA:a lot
 0e95d53b	PS:I:live;ART:a:downtown
 0e981cca	IMP:Put:;ART:the:burn
 0ea1692a	BE:Your pronunciation:is:
@@ -511,7 +511,7 @@ key	gram
 0f508416	BE:It:'s:;ART:a:right
 0f6221ac	BE:Trust:is:;ART:a:element
 0f62f613	MOD:should:utilize:
-0f6f2055	PS:We:want;STAT:want;INF:want:get;ART:a:days
+0f6f2055	PS:We:want;STAT:want;INF:want:get;QA:a few
 0f7b4c4e	BE:She:'s:
 0f7c427c	PS3:He:has;ART:a:disorder
 0f85bf20	BE:Canada:is:;ART:a:country
@@ -637,7 +637,7 @@ key	gram
 134f5610	BE:His answer:was:
 1351de5e	PAST:My parents:encouraged:encourage:r;MK:habit:always
 13644a4f	PS:They:sell
-136e693c	PS3:This job:requires;ART:a:lot
+136e693c	PS3:This job:requires;QA:a lot
 137008af	PAST:The company:laid:lay:i;ART:the:company
 13768bb2	PAST:The thief:took:take:i;ART:the:thief
 13860b18	PAST:They:grew:grow:i;ART:the:years
@@ -706,7 +706,7 @@ key	gram
 15a5e02d	BE::is:;ART:a:helmet
 15a8491e	PAST:A reporter:asked:ask:r;ART:a:reporter
 15b28218	BE:Children:are:;PLIRR:Children:child
-15b6d6ed	BE:Cooking:is:;ART:a:lot
+15b6d6ed	BE:Cooking:is:;QA:a lot
 15b8cfd7	PAST:He:studied:study:r
 15bbecec	IMP:Turn:;ART:the:flash
 15db9f20	PAST:We:saw:see:i;ART:a:musical
@@ -793,7 +793,7 @@ key	gram
 184d8de2	PS3:Everyone:deals
 184df364	BE:Money:is:1;ART:a:panacea
 18513a5e	PAST:She:lost:lose:i
-1870b644	PS:I:get;ART:a:lot
+1870b644	PS:I:get;QA:a lot
 1872b71c	FRAG
 188b76bd	FRAG;ART:a:silence
 18911021	FUT:I:call:
@@ -1037,7 +1037,7 @@ key	gram
 1f000883	PS:I:eat;ART:a:bagel
 1f081d10	IMP:Wait:;ART:a:second
 1f22e1b7	BE:This:is:
-1f233b10	PAST:We:took:take:i;ART:a:lot
+1f233b10	PAST:We:took:take:i;QA:a lot
 1f46e7fd	LETS;ART:the:kitchen
 1f4f9fbd	PS3:He:walks
 1f757ff4	BE:Paris:is:;ART:a:destination
@@ -1125,7 +1125,7 @@ key	gram
 2176c0fb	PS3:The bakery:opens;ART:the:bakery
 217eb1e9	BE:It:was:;ART:a:decision
 218ca544	PAST:The baby:started:start:r;INF:started:cry;ART:the:baby
-219a399c	THERE:is;ART:a:lot
+219a399c	THERE:is;QA:a lot
 219b7352	PAST:She:got:get:i
 219c0bd0	BE:Wildfires:are:
 21a05ccf	PS3:New legislation:protects
@@ -1242,7 +1242,7 @@ key	gram
 249c2192	IMP:Let:
 24a3aa37	MOD:would:like:;INF:like:see;ART:the:menu
 24a5c1af	PS_DO:we:do:need:q;STAT:need;WH:how
-24a8c7a3	PS3:This drink:contains;STAT:contain;ART:a:lot
+24a8c7a3	PS3:This drink:contains;STAT:contain;QA:a lot
 24aa6fbb	PASS_PAST:let;ART:the:museum
 24bb8f51	PAST:She:withdrew:withdraw:i;ART:the:race
 24bba1fd	PASS_PRES:required;ART:the:test
@@ -1341,7 +1341,7 @@ key	gram
 2731a8fb	PAST:The caterpillar:turned:turn:r;ART:the:caterpillar;ART:a:butterfly
 2732621b	PS:I:need;STAT:need;ART:the:meter
 2732f68d	BE:you:are:;ART:the:exam
-27387d2c	PS3:She:has;ART:a:lot
+27387d2c	PS3:She:has;QA:a lot
 273b2855	IMP:sit:
 273e7064	PS3:She:wants;STAT:want;INF:wants:be;ART:a:dancer
 2747459d	BE:Firefighters:are:
@@ -1353,7 +1353,7 @@ key	gram
 2783211e	PS:I:remember;STAT:remember
 278cc312	BE:She:was:
 2798494e	BE:It:'s:;ART:a:disadvantage
-279b514f	PAST:The fire:caused:cause:r;ART:the:fire;ART:a:lot
+279b514f	PAST:The fire:caused:cause:r;ART:the:fire;QA:a lot
 27a15fbd	MOD:can:handle:
 27a1619a	PAST:He:smoked:smoke:r;MK:habit:never;ART:a:cigarette
 27a1b3b3	IMP:Use:
@@ -1452,7 +1452,7 @@ key	gram
 2a2e5ee9	IMP:be:1
 2a33633e	FRAG;ART:the:party
 2a487e8d	PS_DO:They:do:want:n;STAT:want
-2a615645	PASS_PERF:given;ART:a:lot
+2a615645	PASS_PERF:given;QA:a lot
 2a650250	BE:Consistent practice:is:;ART:the:key
 2a67d740	IMP:ensure:;PASS_PRES:locked;ART:the:door
 2a68d1c8	PS3:The word:starts;ART:the:word
@@ -1515,7 +1515,7 @@ key	gram
 2c3bc440	IMP:inform:
 2c3d9eaa	BE:The people here:are:;ART:the:people;PLIRR:people:person
 2c3f30b1	PC:you:being
-2c444912	PP:This trip:meant:;ART:a:lot
+2c444912	PP:This trip:meant:;QA:a lot
 2c4b207c	BE:It:'s:;ART:a:team
 2c549d71	BE:The maximum speed:is:;ART:the:speed
 2c5619f9	PS3:Her past:remains;ART:an:enigma
@@ -1548,7 +1548,7 @@ key	gram
 2d0eff03	BE:English:is:;ART:the:language
 2d11705a	PAST:We:crossed:cross:r;ART:a:stream
 2d13d8cd	BE:The dismissal:was:;ART:the:dismissal
-2d1800c7	FRAG;ART:a:lot
+2d1800c7	QA:a lot
 2d24993e	BE:you:are:
 2d2522a5	BE:It:'s:
 2d277f7c	PAST:the trip:went:go:i;ART:the:trip
@@ -1721,7 +1721,7 @@ key	gram
 3214050e	IMP:Put:;ART:the:box
 32167d7c	BE:She:is:;ART:a:observer
 3221fed7	PAST:We:sang:sing:i
-32264741	THERE:is;ART:a:lot;ART:the:future
+32264741	THERE:is;QA:a lot;ART:the:future
 322b6386	IMP:be:1
 32336ba5	PAST:Thousands of spectators:watched:watch:r;ART:the:race
 32379daf	BE:It:'s:;ART:a:concept
@@ -1755,7 +1755,7 @@ key	gram
 334a014d	BE:This screw:is:
 335074bd	PASS_PAST:freed;ART:the:hostages
 33508a63	BE:She:is:;ART:a:designer
-33545c2d	PAST:the trip:cost:cost:i;STAT:cost;MK:past:last year;ART:the:trip;ART:a:lot
+33545c2d	PAST:the trip:cost:cost:i;STAT:cost;MK:past:last year;ART:the:trip;QA:a lot
 335a77b0	PAST:He:gave:give:i;ART:a:answer
 33634844	PASS_PRES:made;ART:the:pipes
 336bcaca	BE:This cable:is:
@@ -1803,7 +1803,7 @@ key	gram
 344b2494	BE::was:;ART:an:decision
 345d8ef7	BE:It:'s:;ART:a:wound
 3468c92e	BE:That:'s:1
-346e81f1	PAST:They:adopted:adopt:r;ART:a:girl
+346e81f1	PAST:They:adopted:adopt:r;QA:a little
 3470299c	THERE:are
 34723358	BE:It:'s:
 3485d39a	BE:The soup:is:;ART:the:soup
@@ -1812,7 +1812,7 @@ key	gram
 34957a4b	BE:It:'s:;ART:a:compliment
 3497f893	FUT:I:deal:
 34b15899	FUT:I:send:;ART:the:invoice
-34b2e285	PAST:We:accomplished:accomplish:r;ART:a:lot
+34b2e285	PAST:We:accomplished:accomplish:r;QA:a lot
 34b5594d	PAST:We:moved:move:r;MK:past:last week
 34b7227d	PAST:The speech:galvanized:galvanize:r;ART:the:speech
 34bccb11	IMP:bring:
@@ -1964,7 +1964,7 @@ key	gram
 3832f782	BE:It:'s:;ART:a:situation
 383ff8c0	BE:the way in:is:;WH:where;ART:the:way
 3842ac19	BE:Smoking:is:;ART:a:risk
-3843f7bd	MOD:can:have:;ART:a:milk
+3843f7bd	MOD:can:have:;QA:a little
 38472f94	PS:I:need;STAT:need
 384bd5eb	PP:Several problems:arisen:
 3896a406	BE:The film:is:;ART:the:film
@@ -2054,7 +2054,7 @@ key	gram
 3bbd6cf1	IMP:Wear:;ART:a:mask;ART:the:bus
 3bbf1ea9	PAST:The army:captured:capture:r;ART:the:army
 3bc29d97	PAST:They:called:call:r;ART:the:meeting
-3bc7cf12	FUT:I:be:;ART:a:couple
+3bc7cf12	FUT:I:be:;QA:a couple
 3bc8bcbd	BE:It:is:;ART:a:cause
 3bdbe5a3	BE:She:'s:;PS:I:know;STAT:know;SUP:most;ART:the:driver
 3bdeda72	LETS;ART:the:park
@@ -2121,7 +2121,7 @@ key	gram
 3d7d8581	PS3:Most plastic:ends
 3d89c797	BE:This:is:;ART:a:box
 3d9024d8	BE::be:
-3d921c5e	BE:The book:is:;ART:the:book;ART:a:bit
+3d921c5e	BE:The book:is:;ART:the:book;QA:a bit
 3d95da80	THERE:is;ART:a:flower;ART:the:pot
 3d9be4b2	BE:She:is:
 3d9d9361	PAST:Grandma:baked:bake:r;ART:a:cake
@@ -2171,7 +2171,7 @@ key	gram
 3ec44f09	IMP:Try:;INF:Try:see
 3ec59fc1	PAST:The rain:gave:give:i;ART:the:rain;ART:a:respite
 3ee5334f	BE:Child labor:is:
-3eeb34a5	PS3:It:takes;ART:a:lot
+3eeb34a5	PS3:It:takes;QA:a lot
 3eebf018	PS:We:need;STAT:need;INF:need:cut
 3eee7c6d	PS:We:need;STAT:need;MK:now:now;INF:need:tackle
 3f3b32b6	IMP:Leave:;ART:the:key
@@ -2242,7 +2242,7 @@ key	gram
 410dd35d	PC:Global warming:melting;ART:the:ice
 411127ae	PAST:She:hummed:hum:r;ART:a:tune
 411bdf63	PAST:She:looked:look:r
-412bf0f4	PAST:The storm:did:do:i;ART:the:storm;ART:a:lot
+412bf0f4	PAST:The storm:did:do:i;ART:the:storm;QA:a lot
 413ad335	MOD:can:call:
 413e4568	PP:She:found:
 41448732	IMP:slam:1;ART:the:door
@@ -2358,7 +2358,7 @@ key	gram
 446838c2	BE:That:'s:;ART:a:answer
 44701021	PAST:Her earnings:went:go:i
 44714ff0	BE:It:'s:;SUP:most;ART:the:hotel
-4473e149	IMP:Try:;INF:Try:sleep;ART:a:little
+4473e149	IMP:Try:;INF:Try:sleep;QA:a little
 44822f68	FRAG
 44830630	BE:Her grandfather:was:;ART:a:man
 448412b4	PS:I:love;STAT:love
@@ -2574,7 +2574,7 @@ key	gram
 4aba261c	BE:It:was:;ART:a:film
 4abb22d1	IMP:Send:;ART:a:postcard
 4abbd5d9	PAST:She:whispered:whisper:r
-4acaced4	PAST:The film:got:get:i;ART:the:film;ART:a:lot
+4acaced4	PAST:The film:got:get:i;ART:the:film;QA:a lot
 4acc8908	IMP:Look:;ART:the:sky
 4ad8db9a	PAST:He:betrayed:betray:r
 4ae00bab	IMP:Put:;ART:a:bag
@@ -2583,7 +2583,7 @@ key	gram
 4afb77a3	BE:It:'s:;ART:a:tradition
 4b03298f	MOD:can:fix:
 4b06c5f4	PAST:We:got:get:i;ART:a:response
-4b08d22b	PS:I:speak;ART:a:English
+4b08d22b	PS:I:speak;QA:a little
 4b0f4d6d	PS:We:have
 4b181167	BE:The store:is:;ART:the:store
 4b29b3d2	IMP:Read:;ART:the:paragraph
@@ -2794,7 +2794,7 @@ key	gram
 50cf12de	PAST:We:saw:see:i;MK:past:last night;ART:a:film
 50d2b35d	BE:They:are:
 50d67919	IMP:Read:;ART:the:passage
-50d9e526	IMP:Wait:;ART:a:minutes
+50d9e526	IMP:Wait:;QA:a few
 50e1a3b8	BE:The company:is:;ART:the:company
 50edc597	BE:It:'s:;ART:a:problem
 50f068d6	BE:Sales:are:;ART:a:indicator
@@ -2802,7 +2802,7 @@ key	gram
 50f2156c	PS3:The festival:has;ART:the:festival;ART:a:up
 50f2b9bc	BE:It:'s:;ART:a:country
 50f47c95	BE:Africa:is:;ART:a:continent
-50fe1eba	BE:I:'m:;ART:a:little
+50fe1eba	BE:I:'m:;QA:a little
 51038a65	BE:It:'s:;ART:a:phenomenon
 5104f06d	BE:Handling fees:are:
 51068d5a	BE:Mental health:is:
@@ -2883,7 +2883,7 @@ key	gram
 53253090	PC:The kids:playing;ART:the:kids
 533a6805	PAST:He:hurt:hurt:i
 533f9bd4	PAST:My daughter:made:make:i;ART:a:drawing
-53437bb9	PS:The neighbours:make;ART:the:neighbours;ART:a:lot
+53437bb9	PS:The neighbours:make;ART:the:neighbours;QA:a lot
 535726e0	IMP:Sell:;ART:an:marketplace
 535dcb7d	PS:Dogs:show
 5360fc92	LETS;ART:a:taxi
@@ -2945,7 +2945,7 @@ key	gram
 54bea9d6	PS:Students:wear;ART:a:uniform
 54c28f2a	PAST:They:felt:feel:i;ART:the:loss
 54c855c4	PS:We:play
-54d13704	PS3:The trip:needs;STAT:need;ART:the:trip;ART:a:lot
+54d13704	PS3:The trip:needs;STAT:need;ART:the:trip;QA:a lot
 54d21bc0	MOD:would:like:
 54d28956	PAST:They:solicited:solicit:r
 54dbe611	IMP:Split:;ART:the:log;ART:an:axe
@@ -2968,7 +2968,7 @@ key	gram
 554e6eaf	BE:It:'s:1;MK:past:yesterday
 55563f2e	PAST:Oil prices:went:go:i
 55590ca7	BE:It:'s:;ART:an:hotel
-555ae5a6	PS3:She:has;ART:a:lot
+555ae5a6	PS3:She:has;QA:a lot
 556c34c9	PAST:I:had:have:i
 556f69e5	MOD:can:keep:;ART:a:secret
 55864ecd	PAST:The army:seized:seize:r;ART:the:army
@@ -3265,7 +3265,7 @@ key	gram
 5e06d2d4	PAST:We:spent:spend:i;ART:the:weekend
 5e170d6c	PAST:He:gave:give:i;ART:a:answer
 5e1a2a32	PS_DO:you:do:have:q;ART:a:match
-5e1c5edd	PS:I:have;MK:now:today;ART:a:lot
+5e1c5edd	PS:I:have;MK:now:today;QA:a lot
 5e24dc95	PAST:We:stayed:stay:r;BE:our kid:was:
 5e338e5e	PS3:The bird:feeds;ART:the:bird
 5e33e667	IMP:Add:;ART:the:powder
@@ -3417,7 +3417,7 @@ key	gram
 62c62fb8	IMP:turn:
 62d0d23b	IMP:Turn:;ART:the:car
 62d3079d	PS3:Yoga:improves
-62dcef30	PAST:We:made:make:i;ART:a:modifications
+62dcef30	PAST:We:made:make:i;QA:a few
 62dd0e79	BE:It:'s:;ART:a:problem
 62e2f95a	IMP:Put:
 62e64326	BE:She:is:
@@ -3473,7 +3473,7 @@ key	gram
 6437c9bd	PS:I:eat;MK:habit:every day
 64385da1	PAST:The police commissioner:spoke:speak:i;ART:the:commissioner
 64436484	PAST:She:put:put:i
-64449fd8	FUT:A little sun:do:1;ART:a:sun
+64449fd8	FUT:A little sun:do:1;QA:a little
 644d0cf9	PAST:We:found:find:i
 64545ce0	PC:They:building;ART:a:school
 6454a4ab	PS3:My son:plays
@@ -3484,7 +3484,7 @@ key	gram
 647f66e7	BE:He:was:;ART:the:plan
 647f952c	FRAG;ART:a:relief
 6480ee8e	PS:I:need;STAT:need;INF:need:alter
-648525da	PS3:The job:involves;STAT:involve;ART:the:job;ART:a:lot
+648525da	PS3:The job:involves;STAT:involve;ART:the:job;QA:a lot
 648702bd	IMP:Buy:;FUT:you:miss:;MK:now:now;ART:the:tickets
 64a44ba1	BE:The kitchen:is:;ART:the:kitchen
 64a58e63	PS3:This building:exemplifies
@@ -3554,7 +3554,7 @@ key	gram
 66333eca	BE:He:is:
 66376d09	PAST:She:brought:bring:i;ART:a:cake
 663e0cbb	IMP:Change:;ART:the:sheets
-664a8ed9	THERE:is;ART:a:lot;ART:the:wedding
+664a8ed9	THERE:is;QA:a lot;ART:the:wedding
 6652b6a8	MOD:can:speculate:;ART:the:reasons
 6661179f	BE:The patient:is:;ART:the:patient
 66700ea3	PS:I:like;STAT:like
@@ -3639,7 +3639,7 @@ key	gram
 6867f580	PAST:The court:reversed:reverse:r;ART:the:court
 6872b6b1	PS3:The GPS:says;ART:the:GPS
 68772c4c	PAST:countries:agreed:agree:r;STAT:agree
-687a8814	BE:The waiter:was:;ART:the:waiter;ART:a:bit
+687a8814	BE:The waiter:was:;ART:the:waiter;QA:a bit
 6886df14	IMP:Look:
 6887570e	PAST:We:explored:explore:r;ART:the:villages
 688e040b	PS:I:have;ART:a:job
@@ -3894,7 +3894,7 @@ key	gram
 6f5ce588	BE:my keys:are:;REL:where
 6f6bbb8d	PS:I:hate;STAT:hate
 6f7376bb	BE:She:is:;ART:a:doctor
-6f769369	PS:I:spend;ART:a:lot
+6f769369	PS:I:spend;QA:a lot
 6f7d939f	PS3:He:has;ART:a:injury
 6f8e9f27	PS3:She:runs
 6f99884f	BE:Cafes like this:are:;ART:a:dime
@@ -4179,11 +4179,11 @@ key	gram
 7805dc8c	BE:The final examination:is:;ART:the:examination
 7806ef37	PAST:I:saw:see:i;MK:past:yesterday;ART:the:way
 78082dbc	PS:We:need;STAT:need;ART:a:roll
-780abc63	PAST:The teacher:made:make:i;ART:the:teacher;ART:a:corrections
+780abc63	PAST:The teacher:made:make:i;ART:the:teacher;QA:a few
 7810e64e	BE:The plan:is:;ART:the:plan
 7817c2a8	IMP:Treat:;PS:you:want;STAT:want;ART:the:way
 782a649c	BE:author:is:;WH:who;ART:the:author
-7834277f	PAST:The film:got:get:i;ART:the:film;ART:a:lot
+7834277f	PAST:The film:got:get:i;ART:the:film;QA:a lot
 78347403	BE:It:'s:;SUP:biggest;ART:the:city
 78403d00	PAST:The boat:sank:sink:i;ART:the:boat
 7842d66b	PS3:The job:requires;ART:the:job
@@ -4248,7 +4248,7 @@ key	gram
 79edf784	IMP:Submit:
 79f4a696	LETS
 79fa946d	LETS
-7a0acdef	PAST:He:lost:lose:i;ART:a:lot
+7a0acdef	PAST:He:lost:lose:i;QA:a lot
 7a1ba3d8	IMP:Eat:
 7a24510d	PS3:My granddaughter:loves;STAT:love;INF:loves:draw
 7a269af5	PS:Rabbits:reproduce
@@ -4259,7 +4259,7 @@ key	gram
 7a63a9ac	PAST:He:hurt:hurt:i;MK:past:yesterday
 7a791842	THERE:was;ART:a:change;ART:the:weather
 7a83b942	PS:Spiders:terrify
-7a8f1fca	PS3:The new store:brings;ART:the:store;ART:a:lot
+7a8f1fca	PS3:The new store:brings;ART:the:store;QA:a lot
 7aa9d699	PS:Many immigrants:live
 7ab98ae8	PAST:We:took:take:i;ART:a:tour;ART:the:city
 7acc57b7	PAST:Debris:covered:cover:r;ART:the:road
@@ -4549,7 +4549,7 @@ key	gram
 82bd2f71	BE:The instructions:were:;ART:the:instructions
 82c5f121	BE:It:was:;ART:an:workout
 82c7ff9c	PAST:The news:reported:report:r;ART:the:news;ART:a:storm
-82d4b6dc	PS:I:have;ART:a:lot
+82d4b6dc	PS:I:have;QA:a lot
 82dc16b7	PS3:Exercise:improves
 82e2e83a	PS:We:respect
 82eaa88f	PAST:She:took:take:i;ART:the:initiative
@@ -4629,7 +4629,7 @@ key	gram
 84fbf317	PS:We:leave
 84fd4ba5	FUT:We:get:
 8505de3b	MOD:can:drive:
-8507cb71	THERE:is;ART:a:lot;ART:the:mountains
+8507cb71	THERE:is;QA:a lot;ART:the:mountains
 8508590b	PS:I:have;ART:a:request
 850a748e	IMP:Eat:
 8520ca1f	BE:My phone:is:
@@ -4735,7 +4735,7 @@ key	gram
 88dda486	PAST:She:sighed:sigh:r;ART:the:book
 88eddb38	PS3:The hotel:has;ART:the:hotel;ART:an:pool
 88f86480	PS3:He:has;ART:the:rank
-88fb7ecf	BE:The party:was:;ART:the:party;ART:a:lot
+88fb7ecf	BE:The party:was:;ART:the:party;QA:a lot
 88fec8db	PAST:The journey:took:take:i;ART:the:journey
 89026ade	BE:The food:was:;ART:the:food
 8907954d	PAST:disclosure:caused:cause:r;ART:the:disclosure;ART:a:scandal
@@ -4745,7 +4745,7 @@ key	gram
 893c34f4	PAST:I:persuaded:persuade:r;INF:persuaded:come
 8943d596	BE:He:is:
 895a1bf8	BE:She:is:;ART:the:beneficiary
-895ac209	THERE:is;ART:a:lot;ART:the:shops
+895ac209	THERE:is;QA:a lot;ART:the:shops
 895b310b	PAST:we:had:have:i;ART:the:circumstances
 895e76ff	PS:Many parents:feel
 8978bc1b	BE:It:'s:;ART:a:problem
@@ -4867,7 +4867,7 @@ key	gram
 8caa0ff5	C1
 8cb38f85	IMP:Tap:;ART:the:icon
 8cbe4d1f	PAST:The girls:giggled:giggle:r;ART:the:girls
-8cc1725e	PAST:The storm:caused:cause:r;ART:the:storm;ART:a:lot
+8cc1725e	PAST:The storm:caused:cause:r;ART:the:storm;QA:a lot
 8cc33faa	IMP:Leave:;ART:the:hall
 8ccf0b82	BE:It:'s:;ART:a:castle
 8cd611ee	BE:That:was:
@@ -5110,7 +5110,7 @@ key	gram
 93aa270d	FRAG;MK:perf:just
 93ac3be2	IMP:bite:1;MOD:can:chew:;CMP:more
 93b03fc3	THERE:is;ART:an:opening;ART:the:fence
-93bc167e	BE:I:'m:;ART:a:lot
+93bc167e	BE:I:'m:;QA:a lot
 93bd7baf	PAST:They:gazed:gaze:r;ART:the:stars
 93bff79f	PS3:Our guide:speaks
 93d0a81e	BE:The road:was:;ART:the:road
@@ -5173,7 +5173,7 @@ key	gram
 95c0b34b	PAST:We:heard:hear:i;STAT:hear;ART:a:scream
 95cb29e7	THERE:is
 95cb6b4b	FUT:Prices:rise:
-95d94b48	PS:They:have;ART:a:dog
+95d94b48	PS:They:have;QA:a little
 95d956a8	PAST:She:gave:give:i
 95d9ac97	PS3:She:augments
 95ef6e6f	PS3:It:costs;STAT:cost
@@ -5231,9 +5231,9 @@ key	gram
 978232d9	PAST:We:went:go:i;ART:an:excursion;ART:the:mountains
 9782ba75	IMP:enter:;ART:the:room
 97850f12	PS:We:do;ART:the:washing
-9793cb4f	PAST:lot:came:come:i;ART:a:lot;PLIRR:people:person
+9793cb4f	PAST:lot:came:come:i;QA:a lot;PLIRR:people:person
 979630a7	PS3:The festival:culminates;ART:the:festival;ART:a:concert
-979c580b	BE:He:'s:;ART:a:bit
+979c580b	BE:He:'s:;QA:a bit
 97b3ee4d	BE:These shoes:are:
 97b7bc83	PS:We:need;STAT:need
 97bfd60f	PS_DO:We:do:exercise:;MK:habit:every morning
@@ -5378,7 +5378,7 @@ key	gram
 9b9bae46	BE:We:'re:;ART:the:cold
 9bb95c2e	IMP:lose:1;ART:the:tickets
 9bc165a7	PS3:The box:contains;STAT:contain;ART:the:box
-9bc76d0e	IMP:Wait:;ART:a:bit
+9bc76d0e	IMP:Wait:;QA:a bit
 9bc78747	PS:We:want;STAT:want;INF:want:buy;ART:a:car
 9bc84b3e	BE:the post office:is:;WH:where;ART:the:office
 9be462e3	FRAG
@@ -5555,7 +5555,7 @@ a0930a79	BE:This movie:is:1
 a0982935	LETS
 a09e2353	PAST:She:went:go:i;ART:a:trip
 a0a098a4	PASS_PRES:said;BE:the lake:is:;ART:the:lake
-a0ad85ee	PAST:The decision:caused:cause:r;ART:the:decision;ART:a:lot
+a0ad85ee	PAST:The decision:caused:cause:r;ART:the:decision;QA:a lot
 a0d14a88	FRAG
 a0d316b4	PC:The kids:feeding;ART:the:kids
 a0d4efea	FUT:I:drive:
@@ -5703,10 +5703,10 @@ a4b0923d	PS_DO:The idea:does:appeal:n;ART:the:idea
 a4bece8a	PAST:We:studied:study:r;ART:the:formation
 a4bf150c	PC:The tide:coming;ART:the:tide
 a4c0b6db	PAST:She:won:win:i;ART:a:medal
-a4c4690d	BE:The restaurant:is:;ART:the:restaurant;ART:a:bit
+a4c4690d	BE:The restaurant:is:;ART:the:restaurant;QA:a bit
 a4c553b1	PS:Cats:fight
 a4cc0dba	PAST:We:found:find:i;ART:the:keys
-a4cf7b54	PAST:This:helped:help:r;PS:I:appreciate;ART:a:lot
+a4cf7b54	PAST:This:helped:help:r;PS:I:appreciate;QA:a lot
 a4e3b314	PAST:I:left:leave:i;ART:the:car
 a4e7a67b	PP:The city:seen:;ART:the:city
 a4ec936c	BE:The weather here:is:;ART:the:weather
@@ -5756,7 +5756,7 @@ a5efebdd	PS:I:associate;ART:the:sea
 a5f2a3fe	PAST:The party:repudiated:repudiate:r;ART:the:party
 a5f3b527	IMP:Try:;INF:Try:reduce
 a5fcb108	IMP:Show:
-a603548a	PS3:My daughter:has;ART:a:lot
+a603548a	PS3:My daughter:has;QA:a lot
 a60e9560	HAVETO:have:go;MK:now:now
 a60e97a2	PS:I:get
 a616e7b6	IMP:Read:;ART:the:introduction
@@ -5785,7 +5785,7 @@ a6be8446	BE:The country:is:;ART:the:country
 a6bf137a	PS:I:catch;ART:the:bus
 a6cdc11a	BE:They:'re:;GERP:of:waiting
 a6d26c98	MOD:can:explain:
-a6e3834a	FRAG;ART:the:pain;ART:a:days
+a6e3834a	ART:the:pain;QA:a few
 a6ec2720	THERE:is;ART:a:shop;ART:the:corner
 a6f7c31d	PS_DO:I:do:have:n
 a6fb97ad	PAST:He:wanted:want:r;STAT:want
@@ -5915,7 +5915,7 @@ aa7d0f3c	BE:The waiter:was:;ART:the:waiter
 aa80ac55	PS:I:have;ART:an:message
 aa80e282	BE:The hotel:was:;ART:the:hotel;ART:a:castle
 aa8421cc	BE:Kids:are:
-aa8453cc	BE:My grandfather:is:;ART:a:deaf
+aa8453cc	BE:My grandfather:is:;QA:a little
 aa887155	PAST:They:opted:opt:r;ART:the:train
 aa921025	PAST:I:made:make:i;ART:a:sandwich
 aa9a8e6a	IMP:Avoid:
@@ -5967,7 +5967,7 @@ aba6bb25	BE:it:was:;PAST:we:went:go:i
 abafe5af	IMP:Send:;ART:a:message
 abc20d2d	BE:It:was:;ART:a:accident
 abcfdb19	IMP:Stay:;ART:the:lane
-abdb401b	PS:We:have;ART:a:time
+abdb401b	PS:We:have;QA:a little
 abe97e95	PS:you:insist
 abed1fd9	PAST:We:spoke:speak:i;MK:past:yesterday;ART:the:phone
 abfd20c1	IMP:spoil:1;ART:the:surprise
@@ -6015,7 +6015,7 @@ ad63149c	PAST:We:faced:face:r;ART:a:dilemma
 ad6eb6d3	BE:Their demands:are:
 ad77015c	PS:I:love;STAT:love
 ad80f9b7	PS3:Nobody:doubts;STAT:doubt
-ad88f00b	IMP:Fry:;ART:the:onions;ART:a:oil
+ad88f00b	IMP:Fry:;ART:the:onions;QA:a little
 ad890ab8	BE:The room:is:;ART:the:room;PLIRR:people:person
 ad8bf43d	THERE:is;POSS:bird;ART:a:bird;ART:the:tree
 ad8ca1c0	BE:The film:is:;ART:the:film
@@ -6163,9 +6163,9 @@ b1e833c9	BE:The child:is:;ART:the:child
 b1f2c592	PAST:The police:caught:catch:i;ART:the:police
 b20a3c62	PS:We:eat
 b2133e5b	PS:I:have;ART:an:allergy
-b21e9101	PP:We:thought:;ART:the:trip;ART:a:lot
+b21e9101	PP:We:thought:;ART:the:trip;QA:a lot
 b2363609	BE:mother:is:;ART:a:cook
-b23986a4	PS3:The village:has;ART:the:village;ART:a:lot
+b23986a4	PS3:The village:has;ART:the:village;QA:a lot
 b2468aef	PS3:He:teaches;ART:a:school
 b24be8ec	PS:We:live;ART:the:floor
 b2596338	PS:I:doubt;STAT:doubt;FUT:he:come:
@@ -6316,7 +6316,7 @@ b5e815ae	BE:All the shops:are:;ART:the:shops
 b5f12371	PAST:His hubris:led:lead:r
 b5f4003c	PAST:price:fell:fall:i;ART:the:price
 b5f79e8e	MOD:could:hide:1
-b5fa9102	PS3:He:has;ART:a:lot
+b5fa9102	PS3:He:has;QA:a lot
 b5fe71d1	IMP:Turn:;ART:the:tap
 b602a823	PAST:It:rained:rain:r;ART:the:day
 b617cc7b	PP:I:known:;MK:perf:for years
@@ -6390,7 +6390,7 @@ b84bd858	PS3:She:plays;ART:the:role
 b84ca30a	BE:The decision:was:;ART:the:decision
 b8775895	THERE:was;ART:the:room
 b87f3318	PS3:She:has
-b885af23	PS3:She:has;ART:a:lot
+b885af23	PS3:She:has;QA:a lot
 b88aa0bf	PAST:He:failed:fail:r;ART:the:exam
 b88ba6b8	BE:The extra lesson:is:;ART:the:lesson
 b88df314	BE:Our friendship:is:
@@ -6583,7 +6583,7 @@ be0a6904	PAST:The teacher:used:use:r;ART:the:teacher;ART:a:analogy
 be0a919d	PS3:My ear:hurts
 be1160d4	PS3:No one:knows;STAT:know
 be37e690	IMP:be:1
-be3eac6e	PS3:He:shows;ART:a:lot
+be3eac6e	PS3:He:shows;QA:a lot
 be402cb9	IMP:Melt:;ART:the:butter;ART:a:pan
 be48325e	IMP:Put:;ART:the:flowers;ART:a:vase
 be520f1c	PAST:It:rained:rain:r
@@ -6705,7 +6705,7 @@ c1b02c4a	BE:I:was:
 c1b1a6eb	PS:Doctors:save
 c1bd0cb1	PS:We:need;STAT:need;ART:a:accountant
 c1be4cdd	BE:difference:is:;ART:the:difference
-c1c22c98	THERE:were;ART:a:lot;ART:the:concert;PLIRR:people:person
+c1c22c98	THERE:were;QA:a lot;ART:the:concert;PLIRR:people:person
 c1da65cd	MOD:should:talk:;ART:a:lawyer
 c1e1de4f	PAST:They:spent:spend:i
 c1e2ea63	BE:He:is:;PS3:who:loves;STAT:love;REL:who;ART:a:person
@@ -6807,7 +6807,7 @@ c47478f6	PC:The baby:learning;INF:learning:crawl;ART:the:baby
 c48403bc	IMP:Tell:;ART:the:details
 c489aa0b	BE:It:'s:
 c48ca045	BE:It:'s:;ART:an:flight
-c4913d86	PS3:This drink:has;ART:a:lot
+c4913d86	PS3:This drink:has;QA:a lot
 c4a4ebc1	PS:We:need;STAT:need;INF:need:improve
 c4b215aa	THERE:is
 c4b23d27	PS_DO:you:do:want:q;STAT:want
@@ -6903,7 +6903,7 @@ c753ec1b	LETS
 c7541491	PS3:Registration:starts
 c75526f0	PASS_PRES:based;ART:the:film;ART:a:story
 c75a89a2	PS:We:need;STAT:need;INF:need:call;ART:a:plumber
-c75bbd4e	PAST:I:felt:feel:i;ART:a:envy
+c75bbd4e	PAST:I:felt:feel:i;QA:a little
 c75dd1ee	IMP:buy:1
 c760273f	IMP:throw:1;ART:the:box
 c768f135	IMP:Stop:;GER:Stop:talking
@@ -6966,7 +6966,7 @@ c91f47df	BE:It:'s:;ART:an:task
 c924f50f	PS:I:like;STAT:like;ART:the:layout
 c935135c	IMP:Enter:;ART:the:code
 c9357621	PS3:The boat:has;ART:the:boat;ART:an:motor
-c93936ae	PS3:The farmer:has;ART:the:farmer;ART:a:lot
+c93936ae	PS3:The farmer:has;ART:the:farmer;QA:a lot
 c9483f0f	BE:the forthcoming events:are:;ART:the:events
 c94a3322	BE::is:;WH:who;ART:the:character
 c9649095	IMP:Close:;ART:the:door
@@ -7051,9 +7051,9 @@ cb7ac01a	PAST:We:made:make:i;ART:a:complaint;ART:the:noise
 cb80cc78	BE:Our street:is:
 cb82f81c	PS3:The newspaper:has;ART:the:newspaper;ART:a:cartoon
 cb86a373	BE:This lemon:is:
-cb8a6217	PS:Cats:sleep;ART:a:lot
+cb8a6217	PS:Cats:sleep;QA:a lot
 cb8afa1b	BE:it:is:
-cb8e7b29	PS:We:have;ART:a:lot
+cb8e7b29	PS:We:have;QA:a lot
 cb9075b2	PASS_PRES:forbidden
 cb96a59a	BE:Rice:is:;ART:a:grain
 cb9812ff	BE:Our teacher:is:
@@ -7163,7 +7163,7 @@ ceb04d10	PC:We:decorating;ART:the:bedroom
 ceb7e545	FRAG
 cebef6e1	PAST:The light:went:go:i;ART:the:light
 cec14fb5	BE:Your order:is:
-ced3f407	PAST:The film:got:get:i;ART:the:film;ART:a:lot
+ced3f407	PAST:The film:got:get:i;ART:the:film;QA:a lot
 ced55b0c	FUT:I:send:;ART:a:message
 cee9296f	PS3:Sleep:improves
 cee9c4e9	PS3:She:speaks
@@ -7189,7 +7189,7 @@ cfb9748a	PS:I:work
 cfbe0d29	PS3:The baby:has;ART:the:baby;ART:a:fever
 cfcc479f	PS:They:live;ART:the:floor
 cfd602e9	IMP:skip:1
-cfeccb9d	PS3:The app:collects;ART:the:app;ART:a:lot
+cfeccb9d	PS3:The app:collects;ART:the:app;QA:a lot
 cfefb7b5	BE:The river:is:;ART:the:river
 cff0b04f	PAST:the lights:went:go:i;ART:the:lights
 cff561e7	PAST:He:walked:walk:r;ART:the:door
@@ -7209,7 +7209,7 @@ d068b403	PS3:The film:has;ART:the:film;ART:a:villain
 d06a8931	PAST:The energy regulator:raised:raise:r;ART:the:regulator
 d0718ac4	BE::be:
 d07cf36d	BE:She:is:;ART:a:novelist
-d088769d	BE:She:'s:;PS3:she:works;ART:a:lot
+d088769d	BE:She:'s:;PS3:she:works;QA:a lot
 d0967dd8	BE:Unemployment:is:
 d0a02504	PS3:That:sounds
 d0a531ed	BE:It:was:;ART:a:experience
@@ -7235,7 +7235,7 @@ d109feea	BE:We:'re:;ART:the:rain
 d10b3c22	BE:The news:was:;ART:the:news
 d1129704	THERE:is;ART:a:revival
 d117c1ec	BE:That:'s:;ART:a:issue
-d1208072	PS3::involves;STAT:involve;ART:a:account
+d1208072	PS3::involves;STAT:involve;ART:a:account;QA:a lot
 d130966e	IMP:Put:;ART:the:document
 d142a8b4	PS_DO:I:do:need:q;STAT:need;ART:a:visa
 d14aabbe	FRAG;ART:a:dream
@@ -7250,7 +7250,7 @@ d1844b28	PS3:The media:loves;STAT:love;ART:the:media
 d1870ab7	BE:This app:is:
 d19911b1	BE:you:are:;WH:why
 d19c40a2	PS:They:live
-d19c59dc	IMP:Add:;ART:a:vinegar;ART:the:salad
+d19c59dc	IMP:Add:;QA:a little;ART:the:salad
 d19e08f9	PS3:The soup:needs;STAT:need;ART:the:soup
 d1a0f8db	IMP:make:1;PC:the baby:sleeping;ART:the:baby
 d1a11ccc	IMP:Come:
@@ -7285,7 +7285,7 @@ d28cb690	BE:It:'s:
 d2902bbb	BE:It:'s:;ART:a:plan
 d2960c78	IMP:Activate:
 d2b221fe	BE:It:was:;ART:a:gesture
-d2b4920f	IMP:Add:;ART:a:salt
+d2b4920f	IMP:Add:;QA:a little
 d2b5b5ee	PS:We:have;ART:the:concert
 d2bc1c07	PS3:She:has
 d2cde470	PAST:She:travelled:travel:r;ART:the:world
@@ -7330,7 +7330,7 @@ d3d3a36d	PAST:We:drank:drink:i;ART:a:café
 d3d4b23d	PAST:We:had:have:i;ART:an:party;ART:the:garden
 d3d565fb	BE:He:is:;ART:a:singer
 d3d78d2b	IMP:Type:;ART:the:command
-d3daac12	PAST:We:encountered:encounter:r;ART:a:problems
+d3daac12	PAST:We:encountered:encounter:r;QA:a few
 d3ddcd22	FRAG
 d3f288f4	BE:Waiting:was:
 d404da87	FRAG
@@ -7412,7 +7412,7 @@ d676b417	MOD:can:enhance:;ART:a:photo
 d678c183	MOD:can:partake:;ART:the:fun
 d6903056	BE:He:'s:1;ART:the:morning
 d692ca3e	BE:He:'s:;ART:a:father
-d6a44cf4	PS:I:have;ART:a:questions
+d6a44cf4	PS:I:have;QA:a few
 d6a7688f	LETS
 d6a8f6cc	PASS_PRES:made;ART:the:can
 d6b94406	BE:She:'s:;ART:a:musician
@@ -7706,7 +7706,7 @@ df25aca3	BE:Good ideas:are:;ART:a:dime
 df29563a	BE:The soap:is:;ART:the:soap
 df2c3559	MOD:must:be:
 df3313fb	BE:the plan:is:;ART:the:plan
-df39bbbb	PS3:The doctor:says;BE:I:'m:;ART:the:doctor;ART:a:overweight
+df39bbbb	PS3:The doctor:says;BE:I:'m:;ART:the:doctor;QA:a little
 df3cfa07	PP:He:acute:
 df54da2f	PAST:She:asked:ask:r;ART:a:raise
 df5ef2cb	PAST:She:turned:turn:r;ART:the:job
@@ -8243,7 +8243,7 @@ ee64e796	PS:The kids:slide;ART:the:kids
 ee6a78c2	FUT:My assistant:call:
 ee757ef3	PAST:We:organized:organize:r;ART:a:event
 ee7656ba	PS3:He:has;ART:a:build
-ee7e190e	PAST:She:felt:feel:i;ART:a:lot
+ee7e190e	PAST:She:felt:feel:i;QA:a lot
 ee7ff482	PAST:We:saw:see:i;ART:the:lake
 ee866c33	PS:They:have
 ee8a587a	PS3:My family:supports;MK:habit:always
@@ -8337,7 +8337,7 @@ f0eb1bfa	PS3:He:plays;ART:the:organ;ART:a:church
 f0ed8c8e	PAST:A storm:loomed:loom:r;ART:a:storm;ART:the:horizon
 f0f930c2	PPC:you;WH:how
 f0fbffa9	BE:The water:is:;ART:the:water
-f1016687	PS3:Body language:says;ART:a:lot
+f1016687	PS3:Body language:says;QA:a lot
 f10c048e	PC:we:leaving
 f113b9ec	IMP:Search:;ART:the:web
 f1156378	PS:I:study;MK:habit:often;ART:the:library
@@ -8478,7 +8478,7 @@ f448c13e	PAST:He:left:leave:i
 f44e4c7f	FRAG;ART:the:trash
 f44e7a5f	BE:He:is:;ART:a:actor
 f4550825	PAST:He:left:leave:i;ART:a:train
-f460dd81	PS:Americans:consume;ART:a:lot
+f460dd81	PS:Americans:consume;QA:a lot
 f465d0a0	IMP:throw:1;ART:the:street
 f46f4818	BE:The parking lot:is:;ART:the:lot
 f47a5c74	PASTP:we:known;MODPERF:would

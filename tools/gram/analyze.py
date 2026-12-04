@@ -220,6 +220,9 @@ def analyze(text):
     if clean.strip().endswith('?') and low(doc[0].text) in WH: add(['WH', low(doc[0].text)])
     # артикли (каждый вид один раз)
     for tok in doc:
+        nxt = low(doc[tok.i + 1].text) if tok.i + 1 < len(doc) else ''
+        if low(tok.text) == 'a' and nxt in ('lot', 'few', 'little', 'bit', 'couple'):
+            add(['QA', 'a ' + nxt]); continue   # a lot / a few / a little — сталий вираз, не «один»
         if low(tok.text) in ARTS and tok.dep_ == 'det': add(['ART', low(tok.text), tok.head.text])
     for tok in doc:
         if low(tok.text) in PLIRR: add(['PLIRR', tok.text, PLIRR[low(tok.text)]])
