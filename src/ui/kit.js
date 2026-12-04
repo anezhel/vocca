@@ -176,7 +176,8 @@ export const TopBar = ({ onClose, onBack, label, total, done, right, count, soun
   ${onBack && html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
   <div class="top-bar__mid">${label && html`<div class="t-label-13 muted">${label}</div>`}${total != null && html`<${Steps} total=${total} done=${done} solid=${!!count} />`}</div>
   ${/* счётчик «13 / 20» убран — только линия прогресса (решение дизайнера, 04.12.2026) */ ''}
-  <div class=${cx('top-bar__right', count && 'top-bar__right--auto')}>${count ? '' : right || ''}</div>
+  ${/* при счётчике правого блока нет совсем — иначе лишний отступ 12 между линией и кнопкой звука (04.12.2026) */ ''}
+  ${!count && html`<div class="top-bar__right">${right || ''}</div>`}
   ${sound && html`<${SoundToggle} />`}
 </div>`;
 
