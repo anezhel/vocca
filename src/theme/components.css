@@ -17,6 +17,7 @@ button.card { width: 100%; text-align: left; }
 /* ── Верхняя панель и шаги ── */
 .top-bar { display: flex; align-items: center; gap: var(--space-12); min-height: 52px; }
 .top-bar__mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-6); min-width: 0; }
+.top-bar__mid--line { padding: 0 var(--space-12); }   /* линия прогресса: от кнопок 24 с обеих сторон (12 gap + 12; 04.12.2026) */
 .top-bar__right { width: 44px; display: flex; justify-content: flex-end; flex: none; }
 .top-bar__right:empty { visibility: hidden; }
 .steps { display: flex; gap: var(--space-4); flex-wrap: nowrap; }
