@@ -114,8 +114,8 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
       ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} />`)}
     </div>
     ${ownEx && !relEx && html`<div class="card card--lesson"><${Overline}>${t('lesson.examples')}</${Overline}>
-      <div class="examples">${w.ex.map((ex) => html`<${Example} ex=${ex} hl=${[w.w]} />`)}</div></div>`}
-    ${verb && verb.ex.length > 0 && html`<${VerbExamples} v=${verb} />`}
+      <div class="examples">${w.ex.map((ex) => html`<${Example} ex=${ex} hl=${[w.w]} gram />`)}</div></div>`}
+    ${verb && verb.ex.length > 0 && html`<${VerbExamples} v=${verb} gram />`}
     ${rel.length > 0 ? html`<${RelMore} rel=${rel} w=${w} own=${ownEx && relEx ? w.ex : null} skipBase=${verb && verb.ex.length > 0 ? verb.ex : null} def=${def} />` : def}
   </${Screen}>`;
 }
@@ -225,9 +225,9 @@ function RelMore({ rel, w, own, skipBase, def }) {
   const groups = rel.map((r) => ({ r, ex: ex.filter((x) => !x.main && x.r === r) })).filter((g) => g.ex.length);
   return html`
     ${ex.length > 0 && html`<div class="card card--lesson"><${Overline}>${t('lesson.examples')}</${Overline}>
-      ${mainEx.length > 0 && html`<div class="examples">${mainEx.map(({ e }) => html`<${Example} ex=${e} hl=${[w.w]} />`)}</div>`}
+      ${mainEx.length > 0 && html`<div class="examples">${mainEx.map(({ e }) => html`<${Example} ex=${e} hl=${[w.w]} gram />`)}</div>`}
       ${groups.map(({ r, ex: gex }, i) => html`<div class=${'ex-group' + (i === 0 && !mainEx.length ? ' ex-group--first' : '')}><${Overline}>${L(r.g.title)}</${Overline}>
-        <div class="examples">${gex.map(({ e }) => html`<${Example} ex=${e} hl=${hl} />`)}</div></div>`)}</div>`}
+        <div class="examples">${gex.map(({ e }) => html`<${Example} ex=${e} hl=${hl} gram />`)}</div></div>`)}</div>`}
     ${def}
     ${notes.length > 0 && html`<div class="card card--lesson card--def"><${Overline}>${noteTitle}</${Overline}>
       ${notes.map((n) => html`<${Note} text=${L(n)} />`)}</div>`}`;
