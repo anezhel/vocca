@@ -610,7 +610,7 @@ key	gram
 128b5d08	PASS_PAST:stolen
 1295c7d3	IMP:Blow:;ART:the:candles
 12a2cfdb	BE:It:'s:;ART:a:trap
-12a46051	PAST:We:used:use:r
+12a46051	USEDTO:have
 12aafbab	BE:your favorite sport:'s:;WH:what
 12ab67f8	BE:The customers:are:;ART:the:customers
 12b47e9a	PAST:The cup:broke:break:i;ART:the:cup
@@ -661,7 +661,7 @@ key	gram
 1446085c	FRAG;ART:a:day
 1450f1f3	PS_DO:It:does:matter:n
 1453678d	PAST:She:denied:deny:r
-14537b8a	PS:I:have;ART:a:presentation
+14537b8a	HAVETO:have:give;ART:a:presentation
 1454f033	IMP:Do:
 145a8907	BE:This:is:;ART:a:photo
 146bed15	PAST:The system:detected:detect:r;ART:the:system;ART:an:anomaly
@@ -1300,7 +1300,7 @@ key	gram
 263e0437	BE:The situation:is:;ART:the:situation
 263efc25	BE:I:'m:;ART:the:mess
 2658e69d	PS3:Every child:needs
-2662d4f6	PS:I:have;ART:the:dentist
+2662d4f6	HAVETO:have:go;ART:the:dentist
 26691b3f	PS3:He:gets
 266b736e	BE:it:'s:
 2672e7f3	BE:Football:is:
@@ -1847,7 +1847,7 @@ key	gram
 357d093b	BE:The stadium:was:;ART:the:stadium
 35803c7c	BE:The area:is:;ART:the:area
 358b2ecb	PAST:The case:went:go:i;ART:the:case;ART:a:magistrate
-358f5cc0	FRAG
+358f5cc0	OUGHT:call
 3590e7fa	PS3:Water:contains
 359e6810	PAST:He:left:leave:i;ART:the:speech
 35a3a8e9	PS:I:have;ART:a:pain
@@ -2259,7 +2259,7 @@ key	gram
 418c8f09	PAST:They:took:take:i;ART:a:mortgage
 418cc293	PASTC:the kids:playing;ART:the:kids
 418d1278	PAST:The teacher:praised:praise:r;ART:the:teacher
-41947ed3	PS_DO:You:do:have:n
+41947ed3	HAVETO:don't have:come
 41c5f2aa	BE:The weather:is:;ART:the:weather
 41cc9a19	PAST:The teacher:wrote:write:i;ART:the:teacher
 41cdd73d	PAST:We:visited:visit:r;ART:an:castle
@@ -4089,7 +4089,7 @@ key	gram
 75ca1b87	C0;ART:the:window
 75cc120e	PAST:Trade:brought:bring:i;ART:the:city
 75cf243a	BE:Exercise:is:
-75cf56fb	PS:You:have
+75cf56fb	HAVETO:have:work
 75d12358	PS:They:live;ART:a:pension
 75dcd21d	PP:He:caught:;ART:a:cold
 75ded091	BE:It:was:;ART:a:victory
@@ -4878,7 +4878,7 @@ key	gram
 8cf5e6ef	BE:The elevator:is:;ART:the:elevator
 8cf99565	MOD:should:worry:1
 8d00f057	IMP:Add:;ART:a:amount
-8d0211fc	PS:I:have;ART:an:essay
+8d0211fc	HAVETO:have:write;ART:an:essay
 8d0289ae	PS3:Bird migration:starts
 8d159459	BE:probability:'s:;WH:what;ART:the:probability
 8d1665e9	PS3:He:talks;PAST:he:knew:know:i
@@ -5619,7 +5619,7 @@ a281587c	PS_DO:you:do:play:q
 a28cebfd	IMP:Call:;ART:the:landlord
 a293e1f5	PAST:They:embarked:embark:r;ART:a:project
 a295a207	PAST:I:bought:buy:i;ART:a:souvenir
-a2a66baa	FUT:We:have:
+a2a66baa	HAVETO:will have:wait
 a2af5ada	PAST:The glass:shattered:shatter:r;ART:the:glass
 a2bc604f	PP:Wages:been:;MK:perf:for years
 a2ca9522	BE:The café:is:;ART:the:café
@@ -5655,7 +5655,7 @@ a36caaed	PAST:The receptionist:gave:give:i;ART:the:receptionist
 a36d9b98	BE:It:'s:;PLIRR:people:person
 a377d8a9	BE:anyone:is:
 a37dbbc8	PASS_PAST:deployed;ART:the:area
-a37e5263	FUT:you:be:
+a37e5263	ABLE:be:come:
 a392b471	PAST:He:ordered:order:r;ART:a:hamburger
 a3966750	BE:It:was:;ART:a:defeat
 a39b9bca	BE:That:was:;ART:a:workout
@@ -5742,7 +5742,7 @@ a583252d	IMP:Stay:
 a588e7b4	FUT:Who:coordinate:;WH:who;ART:the:project
 a5907a9b	THERE:is;ART:a:poster;ART:the:wall
 a59ec9df	PS:I:live;ART:a:town
-a5a10a0e	PAST:We:had:have:i;ART:a:detour
+a5a10a0e	HAVETO:had:take;ART:a:detour
 a5a7c913	PAST:The manager:assigned:assign:r;ART:the:manager
 a5ad7a83	PS3:The store:opens;ART:the:store
 a5af1f28	IMP:Call:;BE:you:'re:
@@ -5755,7 +5755,7 @@ a5f2a3fe	PAST:The party:repudiated:repudiate:r;ART:the:party
 a5f3b527	IMP:Try:;INF:Try:reduce
 a5fcb108	IMP:Show:
 a603548a	PS3:My daughter:has;ART:a:lot
-a60e9560	PS:I:have;MK:now:now
+a60e9560	HAVETO:have:go;MK:now:now
 a60e97a2	PS:I:get
 a616e7b6	IMP:Read:;ART:the:introduction
 a6192b73	BE:The singer:is:;ART:the:singer
@@ -6034,7 +6034,7 @@ ae10fb22	PC:Dad:mowing;ART:the:lawn
 ae12cfdb	BE:The music:is:;ART:the:music
 ae13da58	IMP:Leave:;ART:a:buffer
 ae156f97	BE:the film:was:;ART:the:film
-ae163344	PS:I:have
+ae163344	HAVETO:have:get
 ae206791	PAST:she:caught:catch:i;ART:a:move;ART:the:glass
 ae294042	BE:I:'m:
 ae2f9521	PS3:Water:starts;INF:starts:freeze
@@ -6434,7 +6434,7 @@ b9ccb623	BE:The bus:is:;ART:the:bus
 b9d477ff	THERE:is;ART:the:highway
 b9d61346	PS:The kids:love;ART:the:kids
 b9ddb24c	BE:She:'s:;ART:the:breakup
-b9e186a9	PS:You:have
+b9e186a9	HAVETO:have:pay
 b9e60042	BE:This:is:;ART:an:photograph
 b9e94325	PS3:He:does
 ba0b214f	PS:We:have
@@ -6544,7 +6544,7 @@ bd1545b8	PS3:He:has;ART:a:ego
 bd1769a6	IMP:Tell:;PAST:what:happened:happen:r
 bd1fd2b6	IMP:touch:1
 bd28f257	THERE:is;ART:a:update
-bd31686c	PAST:The police:had:have:i;ART:the:police
+bd31686c	HAVETO:had:intervene;ART:the:police
 bd4017a8	PAST:The knight:raised:raise:r;ART:the:knight
 bd46c2a6	PS:We:need;ART:a:framework;ART:the:project
 bd4ea7b2	PS3:The book:gives;ART:the:book
@@ -6670,7 +6670,7 @@ c0d230f1	PS3:Each idea:has
 c0db8943	PC:the bus:coming;ART:the:bus
 c0e6b819	PC:He:wearing;ART:a:shirt
 c0e8f986	IMP:Cut:;ART:the:bread
-c0f6dad9	PS:You:have;ART:a:toll
+c0f6dad9	HAVETO:have:pay;ART:a:toll
 c102e853	BE:My coworkers:are:
 c10b9cf8	PS3:Dust:accumulates
 c10f8e98	PC:We:going;ART:a:date
@@ -7340,7 +7340,7 @@ d43de516	PS3:A lamp:hangs;ART:a:lamp;ART:the:table
 d4415cd1	PAST:The ball:bounced:bounce:r;ART:the:ball
 d443810d	PASS:used;GERP:to:living
 d456f1ea	LETS
-d45f9ad2	PAST:They:had:have:i;ART:the:car
+d45f9ad2	HAVETO:had:abandon;ART:the:car
 d46f8611	BE:Space exploration:is:
 d47991f8	PASS_PAST:relieved;INF:relieved:hear;ART:the:news
 d47e44ce	PAST:We:threw:throw:i;ART:the:sofa
@@ -7601,7 +7601,7 @@ dc4e2107	PAST:The ticket inspector:checked:check:r;ART:the:inspector
 dc5299c8	PC:She:wearing;ART:a:blouse
 dc652764	PAST:The country:became:become:i;ART:the:country;ART:a:republic
 dc692992	PASS_PAST:abolished
-dc6a02ed	PS:You:have
+dc6a02ed	HAVETO:have:be
 dc6ffdf4	BE:It:'s:;ART:a:day
 dc70c13a	BE:It:'s:
 dc76555a	PS:Our goals:align;POSS:company;ART:the:company
