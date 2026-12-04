@@ -145,6 +145,7 @@
 .t-title-l { font-weight: 600; font-size: 18px; line-height: 22px; letter-spacing: -0.01em; }
 .t-title-m { font-weight: 600; font-size: 17px; line-height: normal; letter-spacing: -0.01em; }
 .t-body-16 { font-weight: 400; font-size: 16px; line-height: 22px; letter-spacing: 0em; }
+.t-body-18-medium { font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: -0.01em; }   /* предложение примера (04.12.2026) */
 .t-body-16-medium { font-weight: 500; font-size: 16px; line-height: 22px; letter-spacing: 0em; }
 .t-body-15 { font-weight: 400; font-size: 15px; line-height: 21px; letter-spacing: 0em; }
 .t-body-15-medium { font-weight: 500; font-size: 15px; line-height: 21px; letter-spacing: 0em; }

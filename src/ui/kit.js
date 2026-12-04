@@ -7,6 +7,8 @@ import { getState, update } from '../core/store.js';
 import { phraseForms } from '../core/forms.js';
 import { gramLines } from '../core/grammar-notes.js';
 import { lookup } from '../core/lookup.js';
+import { ttsLang } from '../core/words.js';
+import { getCourse } from '../content/index.js';
 import { uiLang } from '../i18n/index.js';
 
 export { html };
@@ -392,7 +394,9 @@ function useWordTip() {
 // было «V1 · » тем же шрифтом, 25.11.2026)
 export function Example({ ex, hl, pre }) {
   const w = useWordTip();
-  const sent = html`<div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div>`;
+  // предложение — 18 / 24 Medium (было 16 / 22), справа серая кнопка озвучки 32 (решение дизайнера, 04.12.2026)
+  const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div>
+    <span class="example__say"><${SpeakButton} text=${ex.en.replace(/[\[\]]/g, '')} lang=${ttsLang(getCourse('en'))} size=${32} /></span></div>`;
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
   ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
