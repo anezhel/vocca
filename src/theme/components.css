@@ -518,6 +518,9 @@ button.card { width: 100%; text-align: left; }
 .card--lesson .overline { margin-bottom: var(--space-12); }
 .card--lesson .example { gap: 4px; }
 .example { position: relative; }
+.example__line { display: flex; align-items: flex-start; gap: var(--space-12); }
+.example__en { flex: 1; min-width: 0; }
+.example__say { flex: none; margin: -4px 0; }   /* кнопка 32 не раздвигает строку 24 */
 .tw { cursor: pointer; border-radius: 6px; padding: 1px 0; transition: background 120ms; -webkit-tap-highlight-color: transparent; }
 .tw--on { background: var(--bg-accent); box-shadow: 0 0 0 3px var(--bg-accent); }   /* нажатое слово примера — акцентный жёлтый (04.12.2026) */
 .word-tip { position: absolute; z-index: 20; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--bg-inverse); color: var(--text-on-inverse); box-shadow: var(--shadow-card, 0 4px 16px rgba(0,0,0,.12)); pointer-events: auto; }
