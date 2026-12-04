@@ -14,7 +14,7 @@
   --bg-nav-active: #111113;
   --bg-meter: #111113;
   --bg-meter-track: #a9a8b3;
-  --bg-dim: rgba(17,17,19,0.35);
+  --bg-dim: rgba(17,17,19,0.5);   /* затемнение под окнами и листами (04.12.2026; было 0.35) */
   --bg-chart-today: #e4f25c;
   --bg-icon-button: rgba(255,255,255,0.7);
   --bg-chip-selected: #111113;
