@@ -392,7 +392,8 @@ function useWordTip() {
 // Пример: строка по-английски + перевод
 // pre — метка перед предложением: серая V1 / V2 / V3 с чёрным текстом, размер как у меток форм (решение дизайнера, 29.11.2026;
 // было «V1 · » тем же шрифтом, 25.11.2026)
-export function Example({ ex, hl, pre }) {
+// gram — показывать ссылку «Граматика» (только в занятии: новое слово и повторение — решение дизайнера, 04.12.2026)
+export function Example({ ex, hl, pre, gram }) {
   const w = useWordTip();
   // предложение — 18 / 24 Medium (было 16 / 22), справа серая кнопка озвучки 32 (решение дизайнера, 04.12.2026)
   const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div>
@@ -400,9 +401,9 @@ export function Example({ ex, hl, pre }) {
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
   ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
-      ${sent}<div class="t-label-14 muted">${L(ex)}</div><${GramLink} ex=${ex} /></div>${w.view}</div>`
+      ${sent}<div class="t-label-14 muted">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
   : html`<div class="example" ref=${w.box}>${sent}
-  <div class="t-label-14 muted">${L(ex)}</div><${GramLink} ex=${ex} />${w.view}</div>`;
+  <div class="t-label-14 muted">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}${w.view}</div>`;
 }
 
 // Грамматика примера (решение дизайнера, 04.12.2026; макет 2.4 и модальное окно 2.4c): под переводом — ссылка «Граматика»
