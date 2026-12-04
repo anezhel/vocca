@@ -1,26 +1,30 @@
-import csv, sys, io, os
+# Грамматика ко всем примерам (04.12.2026): все английские предложения из words.tsv и groups/*.tsv →
+# src/content/en/grammar.tsv: «ключ \t коды». Ключ — FNV-1a 32 от нормализованного предложения (как keyOf в src/core/grammar-notes.js).
+import os, sys, glob, re
 sys.path.insert(0, os.path.dirname(__file__))
-from analyze import analyze, enc, nlp, ROOT
-src=ROOT + '/src/content/en/words.tsv'
-lines=open(src,encoding='utf-8').read().rstrip('\n').split('\n')
-H=lines[0].split('\t')
-add=[c for c in ('gram','gram2','gram3') if c not in H]
-H2=H+add
-out=['\t'.join(H2)]
-texts=[]; idx=[]
-for i,l in enumerate(lines[1:],1):
-    r=l.split('\t'); r+=['']*(len(H2)-len(r))
-    for k,g in (('example','gram'),('example2','gram2'),('example3','gram3')):
-        e=r[H.index(k)] if k in H else ''
-        if e: texts.append(e); idx.append((i,g))
-    lines[i]=r
-res={}
-for (i,g),t in zip(idx,texts): res[(i,g)]=enc(analyze(t))
-for i in range(1,len(lines)):
-    r=lines[i]
-    for g in ('gram','gram2','gram3'):
-        if (i,g) in res: r[H2.index(g)]=res[(i,g)]
-    out.append('\t'.join(r))
-open(src,'w',encoding='utf-8').write('\n'.join(out)+'\n')
-empty=sum(1 for v in res.values() if not v)
-print(len(res),'empty',empty)
+from analyze import analyze, enc, ROOT
+def norm(s): return re.sub(r'\s+', ' ', s.replace('[', '').replace(']', '').replace('’', "'").strip().lower())
+def key(s):
+    h = 0x811c9dc5
+    for ch in norm(s):
+        h ^= ord(ch); h = (h * 0x01000193) & 0xffffffff
+    return format(h, '08x')
+def sentences():
+    files = [ROOT + '/src/content/en/words.tsv'] + sorted(glob.glob(ROOT + '/src/content/en/groups/*.tsv'))
+    for f in files:
+        lines = open(f, encoding='utf-8').read().split('\n')
+        H = lines[0].split('\t')
+        cols = [i for i, h in enumerate(H) if re.fullmatch(r'(ex\d|example\d?)', h)]
+        for l in lines[1:]:
+            if not l or l.startswith('#'): continue
+            r = l.split('\t')
+            for i in cols:
+                if i < len(r) and r[i].strip() and re.search(r'[A-Za-z]', r[i]): yield r[i].strip()
+seen = {}
+for s in sentences():
+    k = key(s)
+    if k not in seen: seen[k] = s
+out = []
+for k, s in seen.items(): out.append(k + '\t' + enc(analyze(s)))
+open(ROOT + '/src/content/en/grammar.tsv', 'w', encoding='utf-8').write('key\tgram\n# Ключ — FNV-1a от примера (нижний регистр, без [ ]); коды — tools/gram/analyze.py, текст — src/core/grammar-notes.js\n' + '\n'.join(sorted(out)) + '\n')
+print(len(out))

@@ -1,11 +1,11 @@
 // Компоненты Aura — по одному на компонент Figma («Aura · компоненты»). Вид задаёт CSS (src/theme/components.css), здесь только разметка.
-import { html, useEffect, useLayoutEffect, useState, useRef } from '../../lib/preact-htm.js';
+import { html, render, useEffect, useLayoutEffect, useState, useRef } from '../../lib/preact-htm.js';
 import { ICONS } from './icons.js';
 import { t, L } from '../i18n/index.js';
 import { tts } from '../core/tts.js';
 import { getState, update } from '../core/store.js';
 import { phraseForms } from '../core/forms.js';
-import { gramLines } from '../core/grammar-notes.js';
+import { loadGrammar, gramOf, gramItems } from '../core/grammar-notes.js';
 import { lookup } from '../core/lookup.js';
 import { ttsLang } from '../core/words.js';
 import { getCourse } from '../content/index.js';
@@ -400,18 +400,28 @@ export function Example({ ex, hl, pre }) {
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
   ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
-      ${sent}<div class="t-label-14 muted">${L(ex)}</div></div>${w.view}</div>`
+      ${sent}<div class="t-label-14 muted">${L(ex)}</div><${GramLink} ex=${ex} /></div>${w.view}</div>`
   : html`<div class="example" ref=${w.box}>${sent}
-  <div class="t-label-14 muted">${L(ex)}</div>${ex.gram && html`<${ExGrammar} code=${ex.gram} />`}${w.view}</div>`;
+  <div class="t-label-14 muted">${L(ex)}</div><${GramLink} ex=${ex} />${w.view}</div>`;
 }
 
-// Пояснение грамматики под примером слова (решение дизайнера, 03.12.2026; макет 2.4 «Нове слово»):
-// серая плашка bg/canvas, скругление 12, поля 10 / 12; Overline «Граматика», строки Label/13 через 4.
-// Только у своих примеров слова (words.tsv: gram / gram2 / gram3); у примеров добірок пояснения нет.
-const ExGrammar = ({ code }) => {
-  const lines = gramLines(code, uiLang());
-  return lines.length ? html`<div class="ex-gram"><div class="t-overline muted">${t('lesson.grammar')}</div>${lines.map((l) => html`<div class="t-label-13">${l}</div>`)}</div>` : null;
-};
+// Грамматика примера (решение дизайнера, 04.12.2026; макет 2.4 и модальное окно 2.4c): под переводом — ссылка «Граматика»
+// с пунктирным подчёркиванием; по нажатию — модальное окно со всеми правилами предложения. Окно рендерится в body
+// (внутри карточек есть transform от свайпа — position: fixed там не работает).
+let gramHost = null;
+function openGrammar(ex) {
+  loadGrammar().then(() => {
+    if (!gramHost) { gramHost = document.createElement('div'); document.body.appendChild(gramHost); }
+    const close = () => render(null, gramHost);
+    const items = gramItems(gramOf(ex.en), uiLang());
+    render(html`<${Modal} cls="gram-modal" onClose=${close}>
+      <div class="gram-modal__head"><div class="t-heading-h2">${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
+      <div class="gram-modal__ex"><div class="t-body-18-medium"><${Mark} text=${ex.en} /></div><div class="t-label-14 muted">${L(ex)}</div></div>
+      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong">${it.title}</div><div class="t-body-15">${it.text}</div></div>`)}</div>
+    </${Modal}>`, gramHost);
+  });
+}
+const GramLink = ({ ex }) => html`<button class="gram-link t-label-14" onClick=${(e) => { e.stopPropagation(); openGrammar(ex); }}>${t('lesson.grammar')}</button>`;
 
 // Пояснення («У чому різниця», «Як це працює»…): строка «word — пояснение» — слово до тире жирным
 // (решение дизайнера, 25.11.2026). Жирным — только если до тире есть латиница и это короткий кусок (слово, фраза, «huge і enormous»).

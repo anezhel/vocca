@@ -39,8 +39,7 @@ function wordFromRow(r, seen) {
   while (seen.has(id)) id += '+';
   seen.add(id);
   // по примеру на каждое значение перевода (через «;»), в том же порядке; до трёх (example3 — с 26.11.2026)
-  // gram / gram2 / gram3 — коды пояснения грамматики к примеру (03.12.2026, core/grammar-notes.js)
-  const ex = [['example', 'gram'], ['example2', 'gram2'], ['example3', 'gram3']].map(([k, g]) => { const x = tri(r, k); return x && r[g] ? { ...x, gram: r[g] } : x; }).filter((x) => x && x.en);
+  const ex = [tri(r, 'example'), tri(r, 'example2'), tri(r, 'example3')].filter((x) => x && x.en);
   return {
     id, w: r.word, wUk: r.word_uk || '', ipa: r.ipa || '', ipaUk: r.ipa_uk || '', pos: r.pos || '', lvl: r.level, topic: r.topic || '',
     tr: { uk: r.uk || r.ru, ru: r.ru || r.uk }, ex,
