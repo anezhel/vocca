@@ -153,40 +153,58 @@ def cond(doc):
         return ['C1']
     if a[0] in ('PS', 'PS3', 'PS_DO', 'BE') and b[0] in ('PS', 'PS3', 'BE', 'PS_DO'): return ['C0']
     return None
+CLAUSE_DEPS = ('ROOT', 'conj', 'ccomp', 'advcl', 'relcl', 'acl', 'parataxis')
+ARTS = {'a', 'an', 'the'}
+PLIRR = {'children': 'child', 'women': 'woman', 'men': 'man', 'teeth': 'tooth', 'feet': 'foot', 'people': 'person', 'mice': 'mouse', 'geese': 'goose'}
+WH = {'what', 'where', 'when', 'why', 'how', 'who', 'which', 'whose'}
 def analyze(text):
     clean = text.replace('[', '').replace(']', '').replace('’', "'")
     doc = nlp(clean)
-    root = [t for t in doc if t.dep_ == 'ROOT']
     codes = []
+    seen = set()
+    def add(c):
+        k = ':'.join(c[:2]) if c and c[0] == 'ART' else ':'.join(c)
+        if c and k not in seen: seen.add(k); codes.append(c)
     c = cond(doc)
-    if c: codes.append(c)
-    if root:
-        r = root[0]
-        if r.pos_ not in ('VERB', 'AUX') and not any(c.dep_ in ('aux', 'nsubj') for c in r.children):
-            # nominal root ("Good morning!") — look for a verb
-            vs = [t for t in doc if t.pos_ in ('VERB', 'AUX') and t.dep_ in ('ROOT', 'ccomp', 'conj')]
-            r = vs[0] if vs else None
-        if r is not None and not c:
-            a = analyze_clause(r, doc)
-            if a: codes.append(a)
-    m = marker(clean, HABIT) ; 
-    if m: codes.append(['MK', 'habit', m])
-    else:
-        m = marker(clean, PAST)
-        if m: codes.append(['MK', 'past', m])
-        else:
-            m = marker(clean, NOW)
-            if m: codes.append(['MK', 'now', m])
-            else:
-                m = marker(clean, PERF)
-                if m: codes.append(['MK', 'perf', m])
+    skip = set()
+    if c:
+        add(c)
+        for tok in doc:
+            if low(tok.text) == 'if' and tok.head.pos_ in ('VERB', 'AUX'): skip.add(tok.head.i); skip.add(tok.head.head.i)
+    heads = [t for t in doc if t.dep_ in CLAUSE_DEPS and (t.pos_ in ('VERB', 'AUX') or any(ch.dep_ in ('aux', 'nsubj', 'nsubjpass', 'auxpass') for ch in t.children))]
+    if not heads:
+        r = [t for t in doc if t.dep_ == 'ROOT']
+        if r and (r[0].pos_ in ('VERB', 'AUX')): heads = r
+    kinds = set()
+    for h in heads:
+        if h.i in skip: continue
+        a = analyze_clause(h, doc)
+        if a:
+            # одинаковые времена в одном предложении — одной строкой (She cooks and he cleans → Present Simple один раз)
+            if a[0] in kinds and a[0] not in ('MOD',): continue
+            kinds.add(a[0]); add(a)
     # «I read it yesterday»: форма та же, что в Present (read, put, cut) — по маркеру прошлого это Past Simple
-    for k, hd in enumerate(codes):
-        if hd[0] == 'PS' and any(x[0] == 'MK' and x[1] == 'past' for x in codes):
-            codes[k] = ['PAST', hd[1], hd[2], hd[2], 'i' if low(hd[2]) in V1 else 'r']
-    for e in extras(doc):
-        if e[0] == 'IF': continue
-        codes.append(e)
+    m = marker(clean, HABIT)
+    mk = ['MK', 'habit', m] if m else None
+    if not mk:
+        for kind, lst in (('past', PAST), ('now', NOW), ('perf', PERF)):
+            m = marker(clean, lst)
+            if m: mk = ['MK', kind, m]; break
+    if mk:
+        if mk[1] == 'past':
+            for k, hd in enumerate(codes):
+                if hd[0] == 'PS': codes[k] = ['PAST', hd[1], hd[2], hd[2], 'i' if low(hd[2]) in V1 else 'r']
+        add(mk)
+    for e in extras(doc): 
+        if e[0] != 'IF': add(e)
+    # вопросительное слово
+    if clean.strip().endswith('?') and low(doc[0].text) in WH: add(['WH', low(doc[0].text)])
+    # артикли (каждый вид один раз)
+    for tok in doc:
+        if low(tok.text) in ARTS and tok.dep_ == 'det': add(['ART', low(tok.text), tok.head.text])
+    for tok in doc:
+        if low(tok.text) in PLIRR: add(['PLIRR', tok.text, PLIRR[low(tok.text)]])
+    if not any(x[0] not in ('ART', 'MK', 'PLIRR', 'POSS', 'CMP', 'SUP') for x in codes): codes.insert(0, ['FRAG'])
     return codes
 def enc(codes): return ';'.join(':'.join(x) for x in codes)
 if __name__ == '__main__':

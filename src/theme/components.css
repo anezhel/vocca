@@ -525,7 +525,13 @@ button.card { width: 100%; text-align: left; }
 .tw--on { background: var(--bg-accent); box-shadow: 0 0 0 3px var(--bg-accent); }   /* нажатое слово примера — акцентный жёлтый (04.12.2026) */
 .word-tip { position: absolute; z-index: 20; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--bg-inverse); color: var(--text-on-inverse); box-shadow: var(--shadow-card, 0 4px 16px rgba(0,0,0,.12)); pointer-events: auto; }
 .word-tip__base { opacity: .7; }
-.ex-gram { margin-top: var(--space-16); padding: 10px 12px; border-radius: 12px; background: var(--bg-canvas); display: flex; flex-direction: column; gap: var(--space-4); }   /* граматика под примером (03.12.2026); от перевода 16 (было 8 — решение дизайнера, 03.12.2026) */
+.gram-link { align-self: flex-start; margin-top: var(--space-8); padding: 0; background: none; border: 0; color: var(--text-secondary); text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1.5px; cursor: pointer; }   /* «Граматика» под переводом примера (04.12.2026) */
+.gram-modal { max-height: 84vh; overflow-y: auto; text-align: left; align-items: stretch; gap: 0; }
+.gram-modal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
+.gram-modal__ex { margin-top: var(--space-16); padding: 14px 16px; border-radius: 16px; background: var(--bg-canvas); display: flex; flex-direction: column; gap: var(--space-4); }
+.gram-modal__list { margin-top: var(--space-16); display: flex; flex-direction: column; }
+.gram-item { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12) 0; }
+.gram-item + .gram-item { border-top: 1px solid var(--border-muted); }
 .ex-group { border-top: 1px solid var(--border-muted); margin-top: var(--space-12); padding-top: var(--space-16); }   /* подзаголовок добірки над её примерами (29.11.2026) */
 .ex-group--first { border-top: 0; margin-top: 0; padding-top: 0; }
 .card--def { display: flex; flex-direction: column; gap: var(--space-8); }
