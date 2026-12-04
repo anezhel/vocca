@@ -6,6 +6,7 @@ import { tts } from '../core/tts.js';
 import { getState, update } from '../core/store.js';
 import { phraseForms } from '../core/forms.js';
 import { gramLines } from '../core/grammar-notes.js';
+import { lookup } from '../core/lookup.js';
 import { uiLang } from '../i18n/index.js';
 
 export { html };
@@ -340,27 +341,65 @@ export function markRegExp(hl) {
   }
   return markRe.get(key);
 }
-export function Mark({ text, hl = [] }) {
+export function Mark({ text, hl = [], tap, active, onTap }) {
   if (!text) return null;
   let parts;
   if (text.includes('[')) parts = text.split(/(\[[^\]]+\])/).map((p) => (p.startsWith('[') ? { b: p.slice(1, -1) } : p));
   else {
     const re = markRegExp(hl.filter(Boolean));
-    if (!re) return text;
-    parts = text.split(re).map((p, i) => (i % 2 ? { b: p } : p));
+    parts = re ? text.split(re).map((p, i) => (i % 2 ? { b: p } : p)) : [text];
   }
-  return parts.map((p) => (typeof p === 'string' ? p : html`<b class="mark">${p.b}</b>`));
+  if (!tap) return parts.map((p) => (typeof p === 'string' ? p : html`<b class="mark">${p.b}</b>`));
+  // каждое слово нажимается (04.12.2026): <span class="tw"> с номером; нажатое — жёлтое (bg/accent)
+  let n = 0;
+  const words = (str) => str.split(/([A-Za-zÀ-ÿ’'][A-Za-zÀ-ÿ’'-]*)/).map((x, i) => {
+    if (!(i % 2)) return x;
+    const k = n++;
+    return html`<span class=${cx('tw', active === k && 'tw--on')} data-tw=${k} onClick=${(e) => { e.stopPropagation(); onTap(k, x, e.currentTarget); }}>${x}</span>`;
+  });
+  return parts.map((p) => (typeof p === 'string' ? words(p) : html`<b class="mark">${words(p.b)}</b>`));
+}
+
+// Тултип «слово — переклад» над нажатым словом примера (решение дизайнера, 04.12.2026; макет 2.4 «Нове слово»):
+// чёрная плашка bg/inverse, белый Label/14, поля 8 / 12, скругление 10; над словом через 6, не выходит за края примера.
+function useWordTip() {
+  const [tip, setTip] = useState(null);   // { k, info, el }
+  const box = useRef(null), tipRef = useRef(null);
+  useEffect(() => {
+    if (!tip) return undefined;
+    const off = (e) => { if (!tipRef.current || !tipRef.current.contains(e.target)) setTip(null); };
+    document.addEventListener('pointerdown', off, true);
+    return () => document.removeEventListener('pointerdown', off, true);
+  }, [tip]);
+  useLayoutEffect(() => {
+    const t = tipRef.current, b = box.current; if (!tip || !t || !b) return;
+    const br = b.getBoundingClientRect(), wr = tip.el.getBoundingClientRect();
+    const x = Math.max(0, Math.min(br.width - t.offsetWidth, wr.left - br.left + wr.width / 2 - t.offsetWidth / 2));
+    t.style.left = x + 'px'; t.style.top = (wr.top - br.top - t.offsetHeight - 6) + 'px'; t.style.visibility = 'visible';
+  });
+  const onTap = (k, word, el) => {
+    if (tip && tip.k === k) return setTip(null);
+    const atStart = !el.previousSibling && !el.parentElement.previousSibling;
+    setTip({ k, el, info: lookup(word, uiLang(), atStart) });
+  };
+  const view = tip && tip.info && html`<div class="word-tip t-label-14" ref=${tipRef} style="visibility:hidden">
+    ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? ` — ${tip.info.tr}` : ''}</div>`;
+  return { box, active: tip ? tip.k : -1, onTap, view };
 }
 
 // Пример: строка по-английски + перевод
 // pre — метка перед предложением: серая V1 / V2 / V3 с чёрным текстом, размер как у меток форм (решение дизайнера, 29.11.2026;
 // было «V1 · » тем же шрифтом, 25.11.2026)
-export const Example = ({ ex, hl, pre }) => pre
+export function Example({ ex, hl, pre }) {
+  const w = useWordTip();
+  const sent = html`<div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div>`;
+  return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
-  ? html`<div class="example example--tagged"><span class="example__tag t-label-11">${pre}</span><div class="example__body">
-      <div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${hl} /></div><div class="t-label-14 muted">${L(ex)}</div></div></div>`
-  : html`<div class="example"><div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${hl} /></div>
-  <div class="t-label-14 muted">${L(ex)}</div>${ex.gram && html`<${ExGrammar} code=${ex.gram} />`}</div>`;
+  ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
+      ${sent}<div class="t-label-14 muted">${L(ex)}</div></div>${w.view}</div>`
+  : html`<div class="example" ref=${w.box}>${sent}
+  <div class="t-label-14 muted">${L(ex)}</div>${ex.gram && html`<${ExGrammar} code=${ex.gram} />`}${w.view}</div>`;
+}
 
 // Пояснение грамматики под примером слова (решение дизайнера, 03.12.2026; макет 2.4 «Нове слово»):
 // серая плашка bg/canvas, скругление 12, поля 10 / 12; Overline «Граматика», строки Label/13 через 4.
