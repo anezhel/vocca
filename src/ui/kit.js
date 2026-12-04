@@ -328,7 +328,7 @@ export const ApplyButton = ({ label, disabled, onClick }) => html`<${Button} var
 // Подтверждение (выйти из занятия, сбросить прогресс)
 export const ConfirmSheet = ({ title, text, yes, no, danger, onYes, onNo }) => html`<${Sheet} onClose=${onNo}>
   <div class="sheet__head"><div class="t-heading-h2">${title}</div>${text && html`<p class="t-body-15 muted">${text}</p>`}</div>
-  <div class="row-2"><${Button} variant="secondary" label=${no} onClick=${onNo} /><${Button} variant=${danger ? 'danger' : 'dark'} label=${yes} onClick=${onYes} /></div>
+  <div class="row-2 confirm-row"><${Button} variant="secondary" label=${no} onClick=${onNo} /><${Button} variant=${danger ? 'danger' : 'dark'} label=${yes} onClick=${onYes} /></div>
 </${Sheet}>`;
 
 // Пример с выделением: «Can I [borrow] your pen?» → borrow подчёркнуто. Без скобок выделяются слова из hl.
