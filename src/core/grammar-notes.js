@@ -49,15 +49,15 @@ function item(c, lang) {
     case 'PS3': return ['Present Simple', /^has$/i.test(b) ? T(`${S(a)}→ has: з he / she / it have стає has.`, `${S(a)}→ has: с he / she / it have становится has.`)
       : T(`${S(a)}→ ${b}: звичайна дія або факт; з he / she / it до дієслова додаємо ${sfx(b)}.`, `${S(a)}→ ${b}: обычное действие или факт; с he / she / it к глаголу добавляем ${sfx(b)}.`)];
     case 'PS': return ['Present Simple', T(`${S(a)}${b}: звичайна дія або факт; з I / you / we / they дієслово без -s.`, `${S(a)}${b}: обычное действие или факт; с I / you / we / they глагол без -s.`)];
-    case 'PS_DO': return e === 'n' ? ['Present Simple: заперечення', T(`${b === 'does' ? 'doesn’t' : 'don’t'} + ${d}: після do / does дієслово без -s.`, `${b === 'does' ? 'doesn’t' : 'don’t'} + ${d}: после do / does глагол без -s.`)]
-      : ['Present Simple: питання', T(`${b.charAt(0).toUpperCase() + b.slice(1)} + ${a || '…'} + ${d}? Do — з I / you / we / they, does — з he / she / it; дієслово без -s.`, `${b.charAt(0).toUpperCase() + b.slice(1)} + ${a || '…'} + ${d}? Do — с I / you / we / they, does — с he / she / it; глагол без -s.`)];
+    case 'PS_DO': return e === 'n' ? [T('Present Simple: заперечення', 'Present Simple: отрицание'), T(`${b === 'does' ? 'doesn’t' : 'don’t'} + ${d}: після do / does дієслово без -s.`, `${b === 'does' ? 'doesn’t' : 'don’t'} + ${d}: после do / does глагол без -s.`)]
+      : [T('Present Simple: питання', 'Present Simple: вопрос'), T(`${b.charAt(0).toUpperCase() + b.slice(1)} + ${a || '…'} + ${d}? Do — з I / you / we / they, does — з he / she / it; дієслово без -s.`, `${b.charAt(0).toUpperCase() + b.slice(1)} + ${a || '…'} + ${d}? Do — с I / you / we / they, does — с he / she / it; глагол без -s.`)];
     case 'PAST': return ['Past Simple', e === 'r' ? T(`${d} → ${b}: правильне дієслово, додаємо -ed. Дія завершилася в минулому.`, `${d} → ${b}: правильный глагол, добавляем -ed. Действие завершилось в прошлом.`)
       : T(`${d} → ${b}: неправильне дієслово, друга форма. Дія завершилася в минулому.`, `${d} → ${b}: неправильный глагол, вторая форма. Действие завершилось в прошлом.`)];
-    case 'PAST_DO': return d === 'q' ? ['Past Simple: питання', T(`Did + ${a || '…'} + ${b}? Після did дієслово в першій формі.`, `Did + ${a || '…'} + ${b}? После did глагол в первой форме.`)]
-      : ['Past Simple: заперечення', T(`didn’t + ${b}: після did дієслово в першій формі.`, `didn’t + ${b}: после did глагол в первой форме.`)];
+    case 'PAST_DO': return d === 'q' ? [T('Past Simple: питання', 'Past Simple: вопрос'), T(`Did + ${a || '…'} + ${b}? Після did дієслово в першій формі.`, `Did + ${a || '…'} + ${b}? После did глагол в первой форме.`)]
+      : [T('Past Simple: заперечення', 'Past Simple: отрицание'), T(`didn’t + ${b}: після did дієслово в першій формі.`, `didn’t + ${b}: после did глагол в первой форме.`)];
     case 'BE': { const v = BEN[b]; if (!v) return null;
-      if (d) return ['to be: заперечення', T(`${S(a)}→ ${BENEG[v]}: not стоїть після am / is / are / was / were.`, `${S(a)}→ ${BENEG[v]}: not стоит после am / is / are / was / were.`)];
-      return /^(was|were)$/.test(v) ? ['to be (минуле)', T(`${S(a)}→ ${v}: was — з I / he / she / it, were — з you / we / they.`, `${S(a)}→ ${v}: was — с I / he / she / it, were — с you / we / they.`)]
+      if (d) return [T('to be: заперечення', 'to be: отрицание'), T(`${S(a)}→ ${BENEG[v]}: not стоїть після am / is / are / was / were.`, `${S(a)}→ ${BENEG[v]}: not стоит после am / is / are / was / were.`)];
+      return /^(was|were)$/.test(v) ? [T('to be (минуле)', 'to be (прошлое)'), T(`${S(a)}→ ${v}: was — з I / he / she / it, were — з you / we / they.`, `${S(a)}→ ${v}: was — с I / he / she / it, were — с you / we / they.`)]
         : ['to be', T(`${S(a)}→ ${v}: am — з I, is — з he / she / it, are — з you / we / they.`, `${S(a)}→ ${v}: am — с I, is — с he / she / it, are — с you / we / they.`)]; }
     case 'THERE': return ['There is / are', /^(was|were)$/.test(a) ? T(`There ${a} — «був / були»: was для одного, were для кількох.`, `There ${a} — «был / были»: was для одного, were для нескольких.`)
       : T(`There ${a} — кажемо, що щось є: is для одного, are для кількох.`, `There ${a} — говорим, что что-то есть: is для одного, are для нескольких.`)];
@@ -71,6 +71,14 @@ function item(c, lang) {
     case 'FC': return ['Future Continuous', T('will be + -ing: дія триватиме в певний момент у майбутньому.', 'will be + -ing: действие будет длиться в определённый момент в будущем.')];
     case 'FP': return ['Future Perfect', T('will have + третя форма: дія завершиться до певного моменту.', 'will have + третья форма: действие завершится к определённому моменту.')];
     case 'FPC': return ['Future Perfect Continuous', T('will have been + -ing: скільки часу триватиме дія до певного моменту.', 'will have been + -ing: сколько времени будет длиться действие к определённому моменту.')];
+    case 'HAVETO': return /not|n't/.test(a) && !/will not|won't/.test(a)
+      ? [T('have to: заперечення', 'have to: отрицание'), T(`${a.replace("'", '’')} to ${b}: не обов’язково, можна не робити (≠ mustn’t — не можна).`, `${a.replace("'", '’')} to ${b}: не обязательно, можно не делать (≠ mustn’t — нельзя).`)]
+      : /^(had|did)/.test(a) ? [T('have to (минуле)', 'have to (прошлое)'), T(`had to + ${b}: довелося, треба було.`, `had to + ${b}: пришлось, нужно было.`)]
+      : /will|'ll|won/.test(a) ? [T('have to (майбутнє)', 'have to (будущее)'), T(`will have to + ${b}: доведеться.`, `will have to + ${b}: придётся.`)]
+      : ['have to', T(`${a} to + ${b}: треба, обов’язок через обставини; has — з he / she / it.`, `${a} to + ${b}: надо, обязанность из-за обстоятельств; has — с he / she / it.`)];
+    case 'USEDTO': return ['used to', T(`used to + ${a}: так було раніше, а тепер — ні.`, `used to + ${a}: так было раньше, а теперь — нет.`)];
+    case 'ABLE': return ['be able to', T(`${a}${d ? ' not' : ''} able to + ${b}: могти, змогти — як can, але в будь-якому часі.`, `${a}${d ? ' not' : ''} able to + ${b}: мочь, суметь — как can, но в любом времени.`)];
+    case 'OUGHT': return ['ought to', T(`ought to + ${a}: слід, варто — як should.`, `ought to + ${a}: следует, стоит — как should.`)];
     case 'GOING': return ['be going to', T(`be going to + ${b}: план або намір.`, `be going to + ${b}: план или намерение.`)];
     case 'MOD': if (a === 'would' && /^like$/i.test(b)) return ['would like', T('Ввічливе «хочу»: I’d like a coffee.', 'Вежливое «хочу»: I’d like a coffee.')];
       { const m = MOD[a]; if (!m) return null; return [T('Модальне дієслово ', 'Модальный глагол ') + a, T(`${d ? NG[a] : a} + ${b}: ${m.uk}. Після ${a} дієслово без to.`, `${d ? NG[a] : a} + ${b}: ${m.ru}. После ${a} глагол без to.`)]; }

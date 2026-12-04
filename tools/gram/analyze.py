@@ -52,6 +52,20 @@ def analyze_clause(v, doc):
     pas = any(a.dep_ == 'auxpass' for a in aux)
     tag = v.tag_; lem = low(v.lemma_)
     q = doc.text.strip().endswith('?')
+    nx = lambda k: doc[v.i + k] if v.i + k < len(doc) else None
+    to_v = nx(1) is not None and low(nx(1).text) == 'to' and nx(2) is not None and nx(2).tag_ == 'VB'
+    # have to / used to / be able to (04.12.2026: «I have to write» — это не просто Present Simple)
+    if lem == 'have' and to_v:
+        mdw = [low(a.text) for a in aux if a.tag_ == 'MD']
+        dw = [low(a.text) for a in aux if low(a.lemma_) == 'do']
+        if mdw: form = mdw[0].replace("'ll", 'will').replace('wo', 'will') + (' not' if neg else '') + ' have'
+        elif dw: form = {'do': "don't", 'does': "doesn't", 'did': "didn't"}.get(dw[0], dw[0]) + ' have' if neg else dw[0] + ' … have'
+        else: form = low(v.text)
+        return ['HAVETO', form, nx(2).text]
+    if low(v.text) == 'used' and to_v and not aux: return ['USEDTO', nx(2).text]
+    if lem == 'be':
+        for ch in v.children:
+            if low(ch.text) == 'able' and ch.i + 2 < len(doc) and low(doc[ch.i + 1].text) == 'to': return ['ABLE', low(v.text), doc[ch.i + 2].text, '1' if neg else '']
     # modal
     md = [a for a in aux if a.tag_ == 'MD']
     if md:
@@ -171,6 +185,8 @@ def analyze(text):
         add(c)
         for tok in doc:
             if low(tok.text) == 'if' and tok.head.pos_ in ('VERB', 'AUX'): skip.add(tok.head.i); skip.add(tok.head.head.i)
+    for tok in doc:
+        if low(tok.text) == 'ought' and tok.i + 2 < len(doc) and low(doc[tok.i + 1].text) == 'to': add(['OUGHT', doc[tok.i + 2].text])
     heads = [t for t in doc if t.dep_ in CLAUSE_DEPS and (t.pos_ in ('VERB', 'AUX') or any(ch.dep_ in ('aux', 'nsubj', 'nsubjpass', 'auxpass') for ch in t.children))]
     if not heads:
         r = [t for t in doc if t.dep_ == 'ROOT']
