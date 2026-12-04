@@ -60,6 +60,7 @@ export default {
     { id: 'used-to', section: 'grammar', title: { uk: 'Used to', ru: 'Used to' }, list: 'items' },
     { id: 'relative', section: 'grammar', title: { uk: 'Relative Clauses', ru: 'Relative Clauses' }, list: 'items' },
     { id: 'too-enough', section: 'grammar', title: { uk: 'Too / Enough', ru: 'Too / Enough' }, list: 'items' },
+    { id: 'stative', section: 'grammar', title: { uk: 'Stative Verbs', ru: 'Stative Verbs' }, list: 'items' },   // A2 (04.12.2026)
     { id: 'question-tags', section: 'grammar', title: { uk: 'Question Tags', ru: 'Question Tags' }, list: 'items' },
     { id: 'past-modals', section: 'grammar', title: { uk: 'Past Modals', ru: 'Past Modals' }, list: 'items' },
     { id: 'wish', section: 'grammar', title: { uk: 'Wish', ru: 'Wish' }, list: 'items' },
@@ -226,6 +227,8 @@ export default {
       title: { uk: 'Підрядні означальні', ru: 'Придаточные определительные' }, kind: { uk: 'Сполучне слово', ru: 'Союзное слово' } },
     { id: 'too-enough', topic: 'too-enough', type: 'rule', file: 'groups/too-enough.tsv',
       title: { uk: 'Too / Enough, So / Such', ru: 'Too / Enough, So / Such' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
+    { id: 'stative', topic: 'stative', type: 'rule', file: 'groups/stative.tsv',
+      title: { uk: 'Дієслова стану', ru: 'Глаголы состояния' }, kind: { uk: 'Правило', ru: 'Правило' } },
     { id: 'question-tags', topic: 'question-tags', type: 'rule', file: 'groups/question-tags.tsv',
       title: { uk: 'Розділові питання', ru: 'Разделительные вопросы' }, kind: { uk: 'Питання', ru: 'Вопрос' } },
     { id: 'past-modals', topic: 'past-modals', type: 'rule', file: 'groups/past-modals.tsv',

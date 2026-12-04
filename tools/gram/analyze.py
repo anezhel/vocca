@@ -167,6 +167,7 @@ def cond(doc):
         return ['C1']
     if a[0] in ('PS', 'PS3', 'PS_DO', 'BE') and b[0] in ('PS', 'PS3', 'BE', 'PS_DO'): return ['C0']
     return None
+STATIVE = {'love', 'like', 'hate', 'dislike', 'prefer', 'want', 'need', 'wish', 'know', 'understand', 'believe', 'remember', 'forget', 'mean', 'recognize', 'realize', 'suppose', 'doubt', 'own', 'belong', 'possess', 'contain', 'consist', 'seem', 'appear', 'cost', 'weigh', 'deserve', 'matter', 'agree', 'disagree', 'mind', 'care', 'adore', 'depend', 'include', 'involve', 'owe', 'fit', 'equal', 'resemble', 'hear', 'smell', 'recognise', 'realise'}
 CLAUSE_DEPS = ('ROOT', 'conj', 'ccomp', 'advcl', 'relcl', 'acl', 'parataxis')
 ARTS = {'a', 'an', 'the'}
 PLIRR = {'children': 'child', 'women': 'woman', 'men': 'man', 'teeth': 'tooth', 'feet': 'foot', 'people': 'person', 'mice': 'mouse', 'geese': 'goose'}
@@ -199,6 +200,8 @@ def analyze(text):
             # одинаковые времена в одном предложении — одной строкой (She cooks and he cleans → Present Simple один раз)
             if a[0] in kinds and a[0] not in ('MOD',): continue
             kinds.add(a[0]); add(a)
+            # глагол состояния в Present / Past Simple — отдельной строкой (04.12.2026): love, know, want…
+            if a[0] in ('PS', 'PS3', 'PS_DO', 'PAST', 'PAST_DO') and low(h.lemma_) in STATIVE: add(['STAT', low(h.lemma_)])
     # «I read it yesterday»: форма та же, что в Present (read, put, cut) — по маркеру прошлого это Past Simple
     m = marker(clean, HABIT)
     mk = ['MK', 'habit', m] if m else None
