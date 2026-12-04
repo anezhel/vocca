@@ -69,6 +69,12 @@ export default {
     nextAt: 'Наступне повторення о {time}', forecastPick: 'Скільки днів показати на графіку', forecastTitle: 'Скільки днів показати', show: 'Показати',
     period: { 5: 'найближчі повторення', 10: 'півтора тижня наперед', 30: 'місяць наперед' }, nextIn: '{x} · {when}', streak: 'Серія днів',
   },
+  menu: {
+    title: 'Ще', fav: 'Додати в обране', unfav: 'Прибрати з обраного', favDone: 'Додано в обране', unfavDone: 'Прибрано з обраного',
+    hideTr: 'Сховати переклад', showTr: 'Показати переклад', report: 'Повідомити про помилку',
+    reportTitle: 'Що не так?', k_translation: 'Переклад', k_example: 'Приклад', k_grammar: 'Граматика', k_audio: 'Озвучка', k_other: 'Інше',
+    reportPh: 'Коментар (за бажанням)', send: 'Надіслати', reportDone: 'Дякуємо! Повідомлення збережено',
+  },
   lesson: {
     grammar: 'Граматика',
     mark: { hard: 'Важко', easy: 'Легко', learned: 'Вивчено' },
@@ -118,7 +124,7 @@ export default {
   drill: { chip: 'Неправильні дієслова', task: 'Вставте дві форми дієслова', right: 'Правильно', wrong: 'Помилка', nextVerb: 'Наступне дієслово',
     done: 'Готово: {n} з {total} правильно', nothing: 'Усі дієслова вже повторені на сьогодні' },
   words: {
-    title: 'Слова', inCourse: '{n} у курсі', all: 'Усі', learning: 'Вчу', learned: 'Вивчено', fresh: 'Нові',
+    title: 'Слова', inCourse: '{n} у курсі', all: 'Усі', learning: 'Вчу', learned: 'Вивчено', fresh: 'Нові', fav: 'Обране',
     status: { learning: 'вчу', learned: 'вивчено', fresh: 'нове', reinforcing: 'закріплюється' },
     empty: 'Тут поки порожньо', search: 'Пошук слова', clearSearch: 'Очистити пошук', notFound: 'Нічого не знайдено за «{q}»', returnToLearning: 'Повернути у вивчення', returned: '{w} — знову у вивченні', examples: 'Приклади',
     returnText: 'Слово у вивчених і більше не показується. Повернути його у вивчення? Воно знову з’явиться в заняттях зі статусом «вчу».', learnedOf: '{a} з {b}',

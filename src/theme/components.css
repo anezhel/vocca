@@ -731,3 +731,10 @@ button.card { width: 100%; text-align: left; }
 /* Модальное окно уровня на «Практика» (2.1d / 2.1e, 25.11.2026): заголовок Heading/H2 и текст Body/16 по центру, через 8, чёрные */
 .level-modal { gap: var(--space-8); }
 .level-modal p { margin: 0; color: var(--text-primary); }
+
+/* Меню слова «⋯» и сообщение об ошибке (04.12.2026; макеты 2.4d, 2.4e) */
+.menu-row { gap: var(--space-12); }
+.menu-row__ic { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-surface); display: grid; place-items: center; flex: none; }
+.report-text { width: 100%; margin: var(--space-12) 0; padding: 12px 16px; border-radius: 16px; border: 0; background: var(--bg-surface-2); color: var(--text-primary); resize: none; font-family: inherit; }
+/* «Сховати переклад»: переводы размыты, нажатие — показать */
+.hide-tr .tr:not(.tr--shown) { filter: blur(6px); cursor: pointer; user-select: none; transition: filter .15s; }
