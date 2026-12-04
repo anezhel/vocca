@@ -264,9 +264,9 @@ button.card { width: 100%; text-align: left; }
 .explain-head > div:first-child { flex: 1; }
 .explain-head .tags { margin-top: var(--space-6); }
 .new-tr { margin: var(--space-2) 0 var(--space-4); }
-.examples { display: flex; flex-direction: column; gap: var(--space-12); }
+.examples { display: flex; flex-direction: column; gap: 18px; }   /* от текста до линии и от линии до текста — 18 (было 12; просьба дизайнера, 04.12.2026) */
 .example { display: flex; flex-direction: column; gap: 2px; }
-.example + .example { border-top: 1px solid var(--border-muted); padding-top: var(--space-12); }
+.example + .example { border-top: 1px solid var(--border-muted); padding-top: 18px; }
 .card--lavender .example + .example { border-color: rgba(17, 17, 19, .08); }
 .example--tagged { flex-direction: row; align-items: flex-start; gap: var(--space-8); }
 .example.example--tagged, .card--lesson .example.example--tagged { gap: var(--space-8); }
@@ -533,7 +533,7 @@ button.card { width: 100%; text-align: left; }
 .gram-modal__list { margin-top: var(--space-16); display: flex; flex-direction: column; }
 .gram-item { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12) 0; }
 .gram-item + .gram-item { border-top: 1px solid var(--border-muted); }
-.ex-group { border-top: 1px solid var(--border-muted); margin-top: var(--space-12); padding-top: var(--space-16); }   /* подзаголовок добірки над её примерами (29.11.2026) */
+.ex-group { border-top: 1px solid var(--border-muted); margin-top: 18px; padding-top: 18px; }   /* подзаголовок добірки над её примерами (29.11.2026); вокруг линии 18 (04.12.2026; было 12 / 16) */
 .ex-group--first { border-top: 0; margin-top: 0; padding-top: 0; }
 .card--def { display: flex; flex-direction: column; gap: var(--space-8); }
 .card--def .overline { margin-bottom: 0; }
