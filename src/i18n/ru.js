@@ -69,6 +69,12 @@ export default {
     nextAt: 'Следующее повторение в {time}', forecastTitle: 'Сколько дней показать', show: 'Показать', forecastPick: 'На сколько дней показать график',
     period: { 5: 'ближайшие повторения', 10: 'полторы недели вперёд', 30: 'месяц вперёд' }, nextIn: '{x} · {when}', streak: 'Серия дней',
   },
+  menu: {
+    title: 'Ещё', fav: 'Добавить в избранное', unfav: 'Убрать из избранного', favDone: 'Добавлено в избранное', unfavDone: 'Убрано из избранного',
+    hideTr: 'Скрыть перевод', showTr: 'Показать перевод', report: 'Сообщить об ошибке',
+    reportTitle: 'Что не так?', k_translation: 'Перевод', k_example: 'Пример', k_grammar: 'Грамматика', k_audio: 'Озвучка', k_other: 'Другое',
+    reportPh: 'Комментарий (по желанию)', send: 'Отправить', reportDone: 'Спасибо! Сообщение сохранено',
+  },
   lesson: {
     grammar: 'Грамматика',
     mark: { hard: 'Трудно', easy: 'Легко', learned: 'Выучено' },
@@ -118,7 +124,7 @@ export default {
   drill: { chip: 'Неправильные глаголы', task: 'Вставьте две формы глагола', right: 'Верно', wrong: 'Ошибка', nextVerb: 'Следующий глагол',
     done: 'Готово: {n} из {total} верно', nothing: 'Все глаголы уже повторены на сегодня' },
   words: {
-    title: 'Слова', inCourse: '{n} в курсе', all: 'Все', learning: 'Учу', learned: 'Выучено', fresh: 'Новые',
+    title: 'Слова', inCourse: '{n} в курсе', all: 'Все', learning: 'Учу', learned: 'Выучено', fresh: 'Новые', fav: 'Избранное',
     status: { learning: 'учу', learned: 'выучено', fresh: 'новое', reinforcing: 'закрепляется' },
     empty: 'Здесь пока пусто', search: 'Поиск слова', clearSearch: 'Очистить поиск', notFound: 'Ничего не найдено по запросу «{q}»', returnToLearning: 'Вернуть в изучение', returned: '{w} — снова в изучении', examples: 'Примеры',
     returnText: 'Слово в выученных и больше не показывается. Вернуть его в изучение? Оно снова появится в занятиях со статусом «учу».', learnedOf: '{a} из {b}',

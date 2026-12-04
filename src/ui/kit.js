@@ -21,7 +21,7 @@ export const Icon = ({ name, size = 20 }) =>
 export const Backdrop = ({ tone = 'warm' }) => html`<div class=${cx('backdrop', 'backdrop--' + tone)} aria-hidden="true"><i></i><i></i><i></i></div>`;
 
 // Экран: прокручиваемая часть + закреплённая внизу панель с кнопкой (Bottom bar)
-export const Screen = ({ children, bottom, cls, tone }) => html`<main class=${cx('screen', bottom && 'screen--bar', cls)}>
+export const Screen = ({ children, bottom, cls, tone, onClick }) => html`<main class=${cx('screen', bottom && 'screen--bar', cls)} onClick=${onClick}>
   <${Backdrop} tone=${tone} />
   <div class="screen__content">${children}</div>
   ${bottom && html`<div class="bottom-bar">${bottom}</div>`}
@@ -171,7 +171,7 @@ export function SoundToggle() {
 }
 
 // sound — справа от счётчика кнопка звука (экраны со словами: занятие, добірки, карточки глаголов)
-export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound }) => html`<div class="top-bar">
+export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound, menu }) => html`<div class="top-bar">
   ${onClose && html`<${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} />`}
   ${onBack && html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
   <div class=${cx('top-bar__mid', total != null && 'top-bar__mid--line')}>${label && html`<div class="t-label-13 muted">${label}</div>`}${total != null && html`<${Steps} total=${total} done=${done} solid=${!!count} />`}</div>
@@ -179,6 +179,7 @@ export const TopBar = ({ onClose, onBack, label, total, done, right, count, soun
   ${/* при счётчике правого блока нет совсем — иначе лишний отступ 12 между линией и кнопкой звука (04.12.2026) */ ''}
   ${!count && html`<div class="top-bar__right">${right || ''}</div>`}
   ${sound && html`<${SoundToggle} />`}
+  ${menu && html`<${IconButton} icon="more" cls="sound-toggle" onClick=${menu} label=${t('menu.title')} />`}
 </div>`;
 
 export const Counter = ({ children }) => html`<span class="counter t-label-13-medium">${children}</span>`;
@@ -403,9 +404,9 @@ export function Example({ ex, hl, pre, gram }) {
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
   ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
-      ${sent}<div class="t-label-14 muted">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
+      ${sent}<div class="t-label-14 muted tr">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
   : html`<div class="example" ref=${w.box}>${sent}
-  <div class="t-label-14 muted">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}${w.view}</div>`;
+  <div class="t-label-14 muted tr">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}${w.view}</div>`;
 }
 
 // Грамматика примера (решение дизайнера, 04.12.2026; макет 2.4 и модальное окно 2.4c): под переводом — ссылка «Граматика»

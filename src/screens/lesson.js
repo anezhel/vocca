@@ -9,13 +9,14 @@ import { bucket } from '../core/srs.js';
 import { startLesson, answer, reanswer, finishLesson, practicePrefs } from '../core/session.js';
 import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
+import { WordMenu, ReportSheet } from './word-menu.js';
 import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 import { VerbCard, VerbExamples } from '../groups/irregular.js';
 import { LEVELS } from '../content/index.js';
 import { phraseForms } from '../core/forms.js';
 
-export function Lesson({ course, route, go, back }) {
+export function Lesson({ course, route, go, back , toast }) {
   const [lesson] = useState(() => startLesson(course, route.prefs || practicePrefs(course)));
   const [, redraw] = useState(0);
   const [sheet, setSheet] = useState(null);
@@ -36,7 +37,10 @@ export function Lesson({ course, route, go, back }) {
 
   useEffect(() => { if (!item && !lesson.finished && lesson.total) { lesson.finished = true; finishLesson(lesson); redraw((n) => n + 1); } }, [item]);
   if (!lesson.total) return html`<${Empty} go=${go} />`;
-  const bar = { onClose: () => (lesson.done ? setSheet('exit') : back()), total: lesson.total };
+  const bar = { onClose: () => (lesson.done ? setSheet('exit') : back()), total: lesson.total, menu: () => setSheet('menu') };
+  // «⋯» — меню слова: обране, сховати переклад, повідомити про помилку (решение дизайнера, 04.12.2026; макеты 2.4d, 2.4e)
+  const menus = (w) => html`${sheet === 'menu' && html`<${WordMenu} course=${course} w=${w} onClose=${() => setSheet(null)} onReport=${() => setSheet('report')} toast=${toast} />`}
+    ${sheet === 'report' && html`<${ReportSheet} course=${course} w=${w} onClose=${() => setSheet(null)} toast=${toast} />`}`;
   const exit = sheet === 'exit' && html`<${ConfirmSheet} title=${t('lesson.exitTitle')} text=${t('lesson.exitText')} yes=${t('lesson.exit')} no=${t('lesson.stay')}
       onYes=${() => { lesson.finished = true; finishLesson(lesson); go('today', {}, true); }} onNo=${() => setSheet(null)} />`;
 
@@ -47,7 +51,7 @@ export function Lesson({ course, route, go, back }) {
     const onAnswer = (st) => { reanswer(course, lesson, e, st); show(view + 1 < hist.length ? view + 1 : null, null); };
     return html`<${WordCard} key=${'h' + view} course=${course} w=${w} lesson=${lesson} bar=${{ ...bar, done: view, count: `${view + 1} / ${lesson.total}` }}
       item=${e.item} chosen=${e.st} enter=${enter} onAnswer=${onAnswer}
-      onPrev=${view > 0 ? () => show(view - 1, 'left') : null} onNext=${() => show(view + 1 < hist.length ? view + 1 : null, 'right')} />${exit}`;
+      onPrev=${view > 0 ? () => show(view - 1, 'left') : null} onNext=${() => show(view + 1 < hist.length ? view + 1 : null, 'right')} />${exit}${menus(w)}`;
   }
   if (!item) return html`<${Summary} lesson=${lesson} go=${go} enter=${enter} />`;
 
@@ -57,7 +61,7 @@ export function Lesson({ course, route, go, back }) {
   // › на новой карточке — начать учить слово (→ Важкі; с 25.11.2026, раньше — дальше без ответа), ‹ — к предыдущей карточке
   return html`<${WordCard} key=${item.id} course=${course} w=${w} lesson=${lesson} bar=${{ ...bar, done: lesson.done }} item=${item} enter=${enter} onAnswer=${onAnswer}
     onPrev=${hist.length ? () => show(hist.length - 1, 'left') : null} onNext=${forward} />
-    ${exit}`;
+    ${exit}${menus(w)}`;
 }
 
 // › на повторении — «помню»: статус на ступень выше (Важкі → Майже вивчені → Вивчено)
@@ -98,8 +102,10 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
       ${isNew ? html`<${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => onAnswer('learned')} />`
         : html`<${Button} variant="secondary" label=${t('lesson.backToLearning')} onClick=${() => onAnswer('hard')} />`}
       <button class="nav-arrow" onClick=${onNext} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`;
-  return html`<${Screen} cls=${cx('screen--lesson screen--grey', enterCls(enter))} tone="today" bottom=${bottom}>
-    <${TopBar} onClose=${bar.onClose} total=${bar.total} done=${bar.done + 1} count=${bar.count || counter(lesson)} sound />
+  // «Сховати переклад» (меню «⋯», 04.12.2026): переводы размыты, нажатие на размытый — показать
+  const reveal = (e) => { const el = e.target.closest && e.target.closest('.tr'); if (el && getState().hideTr) el.classList.toggle('tr--shown'); };
+  return html`<${Screen} cls=${cx('screen--lesson screen--grey', getState().hideTr && 'hide-tr', enterCls(enter))} tone="today" bottom=${bottom} onClick=${reveal}>
+    <${TopBar} onClose=${bar.onClose} total=${bar.total} done=${bar.done + 1} count=${bar.count || counter(lesson)} sound menu=${bar.menu} />
     <div class="word-pair">
       <div class="card word-main">
         ${/* у нового слова рядом с уровнем подписи нет — только тег (решение дизайнера, 03.12.2026); у повторения «ПОВТОРЕННЯ» осталось */ ''}
@@ -108,7 +114,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
           <div class="t-word-xl">${word.charAt(0).toUpperCase() + word.slice(1)}</div>
           ${ipaOf(course, w) && html`<div class="t-label-16-regular muted">/${ipaOf(course, w)}/</div>`}</div>
           <${SpeakButton} text=${word} lang=${lang} /></div>
-        <div class="t-translation-m">${cap(L(w.tr))}</div>
+        <div class="t-translation-m tr">${cap(L(w.tr))}</div>
       </div>
       ${verb && html`<span class="word-pair__link t-label-12-medium">${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
       ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} />`)}
@@ -167,7 +173,7 @@ export function relatedOf(course, w) {
 const RelCard = ({ r, lang }) => html`<span class="word-pair__link t-label-12-medium">${L(r.g.chip, { link: r.link })}</span>
   <div class="card syn-card">${r.targets.map((s) => html`<div class="syn-row">${s.w && s.lvl && html`<span class="syn-row__lvl t-label-11" data-level=${s.lvl}>${s.lvl}</span>`}<div class="syn-row__text">
     <span class="t-word-m">${s.w || L(s.tr)}</span>${s.w && s.ipa && html`<span class="t-label-14 muted">/${s.ipa}/</span>`}
-    ${s.w && s.tr && L(s.tr) && html`<span class="t-label-14 muted">${L(s.tr)}</span>`}</div>
+    ${s.w && s.tr && L(s.tr) && html`<span class="t-label-14 muted tr">${L(s.tr)}</span>`}</div>
     ${s.w && html`<${SpeakButton} text=${s.w} lang=${lang} />`}</div>`)}</div>`;
 
 // «Порівняй» и «У чому різниця» — по одной карточке на все добірки слова, в самом низу (макет 2.3a, 19.11.2026).
