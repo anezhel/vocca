@@ -1,0 +1,90 @@
+support|1|PPC|Her family has been supporting her all year.|Родина підтримує її весь рік.|Семья поддерживает её весь год.
+support|2|REP|They said they were grateful for our support.|Вони сказали, що вдячні за нашу підтримку.|Они сказали, что благодарны за нашу поддержку.
+national|1|PASS|The national park was opened in 1950.|Національний парк відкрили в 1950 році.|Национальный парк открыли в 1950 году.
+while|1|FC|While you're at work, we'll be cleaning the house.|Поки ти будеш на роботі, ми прибиратимемо в будинку.|Пока ты будешь на работе, мы будем убирать дом.
+service|1|REL|The service that we got was excellent.|Обслуговування, яке ми отримали, було чудовим.|Обслуживание, которое мы получили, было отличным.
+general|1|INDQ|Do you know what the general opinion is?|Ти знаєш, яка загальна думка?|Ты знаешь, какое общее мнение?
+area|1|WHERE|This is the area where they grew up.|Це район, де вони виросли.|Это район, где они выросли.
+area|2|PASS|The whole area was covered with snow.|Уся місцевість була вкрита снігом.|Вся местность была покрыта снегом.
+law|1|PASS|A new law was passed last year.|Торік ухвалили новий закон.|В прошлом году приняли новый закон.
+law|2|VTO|She decided to study law.|Вона вирішила вивчати право.|Она решила изучать право.
+since|1|PPC|We've been living here since 2015.|Ми живемо тут із 2015 року.|Мы живём здесь с 2015 года.
+since|2|MAY|Since it's late, we might take a taxi.|Оскільки вже пізно, ми, можливо, візьмемо таксі.|Так как уже поздно, мы, возможно, возьмём такси.
+war|1|PASTP|The war had ended before they were born.|Війна закінчилася ще до їхнього народження.|Война закончилась ещё до их рождения.
+local|1|REL|We buy vegetables from a local farmer who sells them at the market.|Ми купуємо овочі в місцевого фермера, який продає їх на ринку.|Мы покупаем овощи у местного фермера, который продаёт их на рынке.
+social|1|PPC|Teenagers have been spending more time on social media.|Підлітки проводять дедалі більше часу в соцмережах.|Подростки проводят всё больше времени в соцсетях.
+fact|1|REP|He told us that the fact was well known.|Він сказав нам, що цей факт добре відомий.|Он сказал нам, что этот факт хорошо известен.
+against|1|BOTH|Neither of them was against the plan.|Ніхто з них двох не був проти плану.|Ни один из них не был против плана.
+against|2|PASS|The bike was left against the wall.|Велосипед залишили біля стіни.|Велосипед оставили у стены.
+mind|1|VING|Do you mind opening the window?|Ви не проти відчинити вікно?|Вы не против открыть окно?
+mind|2|C2|If we changed our minds, we would tell you.|Якби ми передумали, то сказали б тобі.|Если бы мы передумали, мы бы тебе сказали.
+death|1|PASTP|His death was a shock because nobody had known he was ill.|Його смерть була шоком, бо ніхто не знав, що він хворів.|Его смерть была шоком, потому что никто не знал, что он болел.
+control|1|PASS|The traffic lights are controlled by a computer.|Світлофорами керує комп’ютер.|Светофорами управляет компьютер.
+control|2|REP|The pilot said everything was under control.|Пілот сказав, що все під контролем.|Пилот сказал, что всё под контролем.
+research|1|PASS|The research was done at a university.|Дослідження провели в університеті.|Исследование провели в университете.
+research|2|PPC|Scientists have been researching this problem for years.|Науковці досліджують цю проблему роками.|Учёные исследуют эту проблему годами.
+though|1|MAY|The weather might be bad, though we'll still go.|Погода може бути поганою, хоча ми однаково поїдемо.|Погода может быть плохой, хотя мы всё равно поедем.
+though|2|PASTP|We had seen the film before. It was good, though.|Ми вже бачили цей фільм. Утім, він був добрий.|Мы уже видели этот фильм. Впрочем, он был хороший.
+matter|1|INDQ|It doesn't matter what other people think.|Не має значення, що думають інші.|Неважно, что думают другие.
+matter|2|REL|This is a matter that we should discuss.|Це питання, яке нам варто обговорити.|Это вопрос, который нам стоит обсудить.
+international|1|PASS|The meeting will be held at an international hotel.|Зустріч проведуть у міжнародному готелі.|Встречу проведут в международном отеле.
+series|1|PPC|We've been watching this series for weeks.|Ми дивимося цей серіал уже кілька тижнів.|Мы смотрим этот сериал уже несколько недель.
+series|2|PASS|A series of photos was taken during the trip.|Під час поїздки зробили серію фото.|Во время поездки сделали серию фото.
+cause|1|PASS|The fire was caused by a candle.|Пожежу спричинила свічка.|Пожар вызвала свеча.
+cause|2|INDQ|Nobody knows what the cause of the problem is.|Ніхто не знає, яка причина проблеми.|Никто не знает, какова причина проблемы.
+within|1|PASS|Your order will be sent within two days.|Ваше замовлення надішлють протягом двох днів.|Ваш заказ отправят в течение двух дней.
+community|1|REL|It's a community that helps everyone.|Це громада, яка допомагає всім.|Это сообщество, которое помогает всем.
+data|1|PASS|All the data is saved online.|Усі дані зберігаються онлайн.|Все данные сохраняются онлайн.
+deal|1|REP|They told us the deal was finished.|Вони сказали нам, що угоду укладено.|Они сказали нам, что сделка заключена.
+deal|2|SOSUCH|It was such a good deal that we bought two.|Це була така вигідна пропозиція, що ми купили дві.|Это было такое выгодное предложение, что мы купили два.
+rather|1|ASAS|The test was rather hard, but not as hard as last year.|Тест був досить складний, але не такий складний, як торік.|Тест был довольно трудный, но не такой трудный, как в прошлом году.
+rather|2|C2|We would rather stay at home if it rained.|Якби пішов дощ, ми радше залишилися б удома.|Если бы пошёл дождь, мы бы лучше остались дома.
+whether|1|INDQ|We don't know whether they will come.|Ми не знаємо, чи вони прийдуть.|Мы не знаем, придут ли они.
+media|1|PASS|The news was shared by the media.|Новину поширили ЗМІ.|Новость распространили СМИ.
+current|1|USED|The current rules are different from the ones we used to have.|Теперішні правила відрізняються від тих, що були в нас раніше.|Нынешние правила отличаются от тех, что были у нас раньше.
+department|1|REL|She works in the department that deals with customers.|Вона працює у відділі, який займається клієнтами.|Она работает в отделе, который занимается клиентами.
+energy|1|SOSUCH|The kids have so much energy!|У дітей так багато енергії!|У детей так много энергии!
+among|1|PASS|The money was shared among the workers.|Гроші розділили між працівниками.|Деньги разделили между работниками.
+position|1|PASS|She was offered a new position.|Їй запропонували нову посаду.|Ей предложили новую должность.
+position|2|VTO|Try to keep your back in this position.|Намагайся тримати спину в цьому положенні.|Старайся держать спину в этом положении.
+include|1|PASS|Breakfast is included in the price.|Сніданок включено в ціну.|Завтрак включён в цену.
+especially|1|USED|We used to love this place, especially in summer.|Раніше ми обожнювали це місце, особливо влітку.|Раньше мы обожали это место, особенно летом.
+lead|1|PASS|The group was led by an experienced guide.|Групу вів досвідчений гід.|Группу вёл опытный гид.
+whatever|1|MAY|You may order whatever you like.|Можете замовити що завгодно.|Можете заказать что угодно.
+security|1|PASS|Our bags were checked by security.|Наші сумки перевірила охорона.|Наши сумки проверила охрана.
+common|1|PASS|This mistake is commonly made by students.|Цієї помилки часто припускаються студенти.|Эту ошибку часто допускают студенты.
+common|2|BOTH|Both of them have a lot in common.|В обох багато спільного.|У обоих много общего.
+likely|1|MAY|It's likely that they might be late.|Імовірно, вони можуть запізнитися.|Вероятно, они могут опоздать.
+likely|2|FC|They'll likely be waiting for us at the station.|Імовірно, вони чекатимуть на нас на вокзалі.|Вероятно, они будут ждать нас на вокзале.
+personal|1|REP|She said it was a personal question.|Вона сказала, що це особисте питання.|Она сказала, что это личный вопрос.
+towards|1|VBOTH|The dog started running towards the children.|Пес побіг до дітей.|Собака побежала к детям.
+industry|1|PPC|The car industry has been changing fast.|Автомобільна промисловість швидко змінюється.|Автомобильная промышленность быстро меняется.
+private|1|PASS|The beach is owned by a private company.|Пляж належить приватній компанії.|Пляж принадлежит частной компании.
+training|1|VTO|All new workers need to do the training.|Усім новим працівникам треба пройти навчання.|Всем новым работникам нужно пройти обучение.
+present|1|PASS|The prize was presented by the mayor.|Нагороду вручив мер.|Награду вручил мэр.
+present|2|PASTP|She had already bought a present for him.|Вона вже купила йому подарунок.|Она уже купила ему подарок.
+present|3|REL|We should live in the present, which is all we have.|Варто жити теперішнім, бо це все, що ми маємо.|Стоит жить настоящим, ведь это всё, что у нас есть.
+except|1|ALL|Every student came except Tom.|Прийшли всі учні, крім Тома.|Пришли все ученики, кроме Тома.
+worth|1|VING|The museum is worth visiting.|Музей варто відвідати.|Музей стоит посетить.
+performance|1|PASS|The performance was watched by thousands of people.|Виставу подивилися тисячі людей.|Спектакль посмотрели тысячи людей.
+average|1|ASAS|He is about as tall as the average man.|Він приблизно такого зросту, як середній чоловік.|Он примерно такого роста, как средний мужчина.
+average|2|PPC|On average, they've been sleeping six hours a night.|У середньому вони сплять по шість годин на ніч.|В среднем они спят по шесть часов в сутки.
+certain|1|REP|He said he was certain about it.|Він сказав, що впевнений у цьому.|Он сказал, что уверен в этом.
+certain|2|MAY|Certain foods may cause problems.|Певні продукти можуть спричиняти проблеми.|Определённые продукты могут вызывать проблемы.
+despite|1|PASTP|Despite the rain, they had finished the race.|Попри дощ, вони завершили забіг.|Несмотря на дождь, они закончили забег.
+original|1|PASS|The original picture is kept in a museum.|Оригінал картини зберігається в музеї.|Оригинал картины хранится в музее.
+original|2|USED|The original plan used to be very different.|Початковий план колись був зовсім іншим.|Первоначальный план когда-то был совсем другим.
+relationship|1|PPC|They have been dating for two years, and their relationship is strong.|Вони зустрічаються вже два роки, і їхні стосунки міцні.|Они встречаются уже два года, и их отношения крепкие.
+value|1|ASAS|Health has as much value as money.|Здоров’я має таку ж цінність, як гроші.|Здоровье имеет такую же ценность, как деньги.
+provide|1|PASS|Lunch will be provided.|Обід буде забезпечено.|Обед будет предоставлен.
+unless|1|MAY|We may go for a walk unless it rains.|Ми, можливо, підемо гуляти, якщо не буде дощу.|Мы, возможно, пойдём гулять, если не будет дождя.
+tax|1|PASS|[Taxes] are paid every year.|Податки сплачують щороку.|Налоги платят каждый год.
+official|1|PASS|The results were made official yesterday.|Учора результати оголосили офіційно.|Вчера результаты объявили официально.
+trust|1|C2|If we didn't trust you, we wouldn't tell you this.|Якби ми тобі не довіряли, то не розповіли б цього.|Если бы мы тебе не доверяли, мы бы не рассказали этого.
+trust|2|PPC|They have been building trust for years.|Вони роками вибудовують довіру.|Они годами выстраивают доверие.
+central|1|WHERE|We stayed in a central hotel where everything was close.|Ми зупинилися в центральному готелі, де все було поруч.|Мы остановились в центральном отеле, где всё было рядом.
+neither|1|BOTH|Neither answer is correct.|Жодна з двох відповідей не правильна.|Ни один из двух ответов не верный.
+neither|2|SODO|They don't like coffee, and neither do we.|Вони не люблять каву, і ми теж.|Они не любят кофе, и мы тоже.
+various|1|PASS|Various ideas were discussed at the meeting.|На зустрічі обговорили різні ідеї.|На встрече обсудили различные идеи.
+character|1|REL|She's a person who has a strong character.|Вона людина, яка має сильний характер.|Она человек с сильным характером.
+character|2|VTO|The main character wants to find his father.|Головний персонаж хоче знайти свого батька.|Главный персонаж хочет найти своего отца.

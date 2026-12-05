@@ -1,0 +1,71 @@
+documentary|1|REL|We watched a documentary that was about whales.|Ми подивилися документальний фільм про китів.|Мы посмотрели документальный фильм о китах.
+explore|1|FC|Next week we'll be exploring the old town.|Наступного тижня ми оглядатимемо старе місто.|На следующей неделе мы будем осматривать старый город.
+bite|1|MAY|Be careful — the dog might bite.|Обережно — пес може вкусити.|Осторожно — собака может укусить.
+bite|2|PASTP|He didn't know what had caused the bite.|Він не знав, від чого був укус.|Он не знал, от чего был укус.
+ruin|1|MAY|The rain might ruin our picnic.|Дощ може зіпсувати наш пікнік.|Дождь может испортить наш пикник.
+ruin|2|USED|There used to be a castle here — now there are only ruins.|Колись тут був замок — тепер лишилися тільки руїни.|Когда-то здесь был замок — теперь остались только руины.
+unlikely|1|REP|The doctor said it was unlikely to be serious.|Лікар сказав, що навряд чи це щось серйозне.|Врач сказал, что вряд ли это что-то серьёзное.
+throat|1|PPC|Her throat has been hurting since Monday.|З понеділка в неї болить горло.|С понедельника у неё болит горло.
+craft|1|VING|The kids enjoy doing crafts.|Дітям подобається займатися рукоділлям.|Детям нравится заниматься рукоделием.
+slide|1|PASTP|The car had slid off the icy road.|Машина з’їхала з обледенілої дороги.|Машина съехала с обледеневшей дороги.
+slide|2|VING|The kids couldn't stop going down the slide.|Діти без кінця з’їжджали з гірки.|Дети без конца катались с горки.
+succeed|1|C2|If you worked harder, you would succeed.|Якби ви більше працювали, то досягли б успіху.|Если бы вы больше работали, вы бы добились успеха.
+celebrity|1|REL|She's a celebrity who everyone knows.|Вона знаменитість, яку всі знають.|Она знаменитость, которую все знают.
+recover|1|MAY|It may take a few weeks to recover.|Щоб одужати, може знадобитися кілька тижнів.|Чтобы выздороветь, может понадобиться несколько недель.
+stranger|1|REP|Mom told us not to talk to strangers.|Мама казала нам не розмовляти з незнайомцями.|Мама говорила нам не разговаривать с незнакомцами.
+satisfied|1|REP|The customers said they were satisfied.|Клієнти сказали, що задоволені.|Клиенты сказали, что довольны.
+volunteer|1|PPC|They've been working as volunteers at the shelter.|Вони працюють волонтерами в притулку.|Они работают волонтёрами в приюте.
+volunteer|2|C2|Would you volunteer if they asked you?|Ви б зголосилися, якби вас попросили?|Вы бы вызвались, если бы вас попросили?
+specialist|1|HADB|You'd better see a specialist.|Тобі краще звернутися до фахівця.|Тебе лучше обратиться к специалисту.
+alarm|1|PASTP|The alarm hadn't gone off, so they were late.|Будильник не задзвонив, тож вони запізнилися.|Будильник не прозвенел, поэтому они опоздали.
+alarm|2|VBOTH|The car alarm started ringing at night.|Уночі задзвонила сигналізація машини.|Ночью сработала сигнализация машины.
+involve|1|MAY|The job may involve some weekend work.|Ця робота може передбачати роботу на вихідних.|Эта работа может предполагать работу по выходным.
+shocked|1|PASTP|We were shocked by what had happened.|Ми були приголомшені тим, що сталося.|Мы были потрясены тем, что произошло.
+frequent|1|USED|Power cuts used to be frequent here.|Колись тут часто вимикали світло.|Раньше здесь часто отключали свет.
+announce|1|FC|They'll be announcing the winners tonight.|Сьогодні ввечері оголошуватимуть переможців.|Сегодня вечером будут объявлять победителей.
+homeless|1|REL|They help people who are homeless.|Вони допомагають безпритульним людям.|Они помогают бездомным людям.
+breathe|1|ASAS|Breathe as slowly as you can.|Дихай якомога повільніше.|Дыши как можно медленнее.
+forgive|1|C2|Would you forgive him if he said sorry?|Ви б йому пробачили, якби він вибачився?|Вы бы его простили, если бы он извинился?
+lonely|1|USED|Grandma used to feel lonely before she got a dog.|Бабуся почувалася самотньою, доки не завела пса.|Бабушка чувствовала себя одинокой, пока не завела собаку.
+poem|1|VBOTH|She began writing a poem.|Вона почала писати вірш.|Она начала писать стихотворение.
+enormous|1|SOSUCH|The house was so enormous that we got lost.|Будинок був такий величезний, що ми заблукали.|Дом был таким огромным, что мы заблудились.
+habit|1|VING|He's trying to give up the habit of biting his nails.|Він намагається позбутися звички гризти нігті.|Он пытается избавиться от привычки грызть ногти.
+jealous|1|REP|She said her boyfriend was jealous.|Вона сказала, що її хлопець ревнивий.|Она сказала, что её парень ревнивый.
+jealous|2|SODO|They're jealous of our garden, and so are the neighbors.|Вони заздрять нашому саду, і сусіди теж.|Они завидуют нашему саду, и соседи тоже.
+deposit|1|MAY|You may have to pay a deposit.|Можливо, доведеться внести заставу.|Возможно, придётся внести залог.
+destination|1|PASTP|By evening they had reached their destination.|До вечора вони дісталися пункту призначення.|К вечеру они добрались до пункта назначения.
+gather|1|PASTP|A crowd had gathered outside the shop.|Біля магазину зібрався натовп.|У магазина собралась толпа.
+strict|1|USED|Our teacher used to be very strict.|Наш учитель колись був дуже суворим.|Наш учитель раньше был очень строгим.
+essay|1|PPC|She's been writing her essay all evening.|Вона весь вечір пише твір.|Она весь вечер пишет сочинение.
+settings|1|INDQ|Do you know where the settings are?|Ти знаєш, де налаштування?|Ты знаешь, где настройки?
+casual|1|QTAG|We can wear casual clothes, can't we?|Можна ж прийти в повсякденному одязі, так?|Можно ведь прийти в повседневной одежде, да?
+outdoor|1|VBOTH|The kids love playing outdoor games.|Діти обожнюють ігри на свіжому повітрі.|Дети обожают игры на свежем воздухе.
+nasty|1|REL|It was a nasty cold that lasted two weeks.|Це була гидка застуда, яка тривала два тижні.|Это была противная простуда, которая длилась две недели.
+employer|1|REP|Her employer told her she could work from home.|Роботодавець сказав їй, що вона може працювати з дому.|Работодатель сказал ей, что она может работать из дома.
+biology|1|BOTH|Both of them want to study biology.|Обидва хочуть вивчати біологію.|Оба хотят изучать биологию.
+at least|1|MAY|It may take at least an hour.|Це може забрати щонайменше годину.|Это может занять как минимум час.
+cruise|1|C2|If we won the lottery, we would go on a cruise.|Якби ми виграли в лотерею, то поїхали б у круїз.|Если бы мы выиграли в лотерею, мы бы отправились в круиз.
+departure|1|INDQ|Can you tell us what time the departure is?|Можете сказати, о котрій відправлення?|Можете сказать, во сколько отправление?
+lightning|1|PASTP|The tree had been hit by lightning.|У дерево влучила блискавка.|В дерево ударила молния.
+outfit|1|ASAS|Her outfit is as stylish as a model's.|Її вбрання таке ж стильне, як у моделі.|Её наряд такой же стильный, как у модели.
+handsome|1|REP|She said her brother was very handsome.|Вона сказала, що її брат дуже вродливий.|Она сказала, что её брат очень красивый.
+pleasant|1|SOSUCH|It was such a pleasant evening.|Це був такий приємний вечір.|Это был такой приятный вечер.
+useless|1|C2|This app would be useless if it didn't work offline.|Цей застосунок був би марним, якби не працював офлайн.|Это приложение было бы бесполезным, если бы не работало офлайн.
+bitter|1|ASAS|This coffee is as bitter as medicine.|Ця кава гірка, як ліки.|Этот кофе горький, как лекарство.
+backup|1|HADB|We'd better make a backup of the files.|Нам краще зробити резервну копію файлів.|Нам лучше сделать резервную копию файлов.
+skip|1|VING|Try to avoid skipping breakfast.|Намагайся не пропускати сніданок.|Старайся не пропускать завтрак.
+gradually|1|PPC|The weather has been gradually getting warmer.|Погода поступово теплішає.|Погода постепенно становится теплее.
+loyal|1|REL|Dogs are animals that are very loyal.|Собаки — дуже віддані тварини.|Собаки — очень преданные животные.
+communicate|1|USED|People used to communicate by letter.|Колись люди спілкувалися листами.|Раньше люди общались письмами.
+in fact|1|REP|He said he was busy, but in fact he was asleep.|Він сказав, що зайнятий, а насправді спав.|Он сказал, что занят, а на самом деле спал.
+pollution|1|PPC|Air pollution has been getting worse.|Забруднення повітря посилюється.|Загрязнение воздуха усиливается.
+cave|1|WHERE|This is the cave where people lived long ago.|Це печера, де давно жили люди.|Это пещера, где давным-давно жили люди.
+opponent|1|PASTP|They knew their opponent had won many games.|Вони знали, що їхній суперник виграв багато матчів.|Они знали, что их соперник выиграл много матчей.
+wireless|1|ASAS|Wireless headphones are as good as normal ones now.|Тепер бездротові навушники такі ж добрі, як звичайні.|Теперь беспроводные наушники такие же хорошие, как обычные.
+depend|1|INDQ|It depends on how much time we have.|Це залежить від того, скільки в нас часу.|Это зависит от того, сколько у нас времени.
+wrap|1|VTO|We need to wrap the presents tonight.|Сьогодні ввечері нам треба запакувати подарунки.|Сегодня вечером нам нужно упаковать подарки.
+nightmare|1|PASTP|The kids woke up because they had had a nightmare.|Діти прокинулися, бо їм наснився кошмар.|Дети проснулись, потому что им приснился кошмар.
+customs|1|PASS|Our bags were checked at customs.|Наші сумки перевірили на митниці.|Наши сумки проверили на таможне.
+overnight|1|C2|If we stayed overnight, we could see the sunrise.|Якби ми лишилися на ніч, то побачили б схід сонця.|Если бы мы остались на ночь, мы бы увидели рассвет.
+stressed|1|QTAG|You've been stressed lately, haven't you?|Останнім часом ти в стресі, так?|В последнее время ты в стрессе, да?
+assignment|1|PPC|The students have been working on the assignment for days.|Студенти кілька днів працюють над завданням.|Студенты несколько дней работают над заданием.

@@ -1,0 +1,102 @@
+prepared|1|C2|If we were better prepared, we wouldn't be so nervous.|Якби ми краще підготувалися, то не нервували б так.|Если бы мы лучше подготовились, мы бы так не нервничали.
+pressure|1|PPC|She's been feeling a lot of pressure at work.|Останнім часом вона відчуває сильний тиск на роботі.|В последнее время она чувствует сильное давление на работе.
+previously|1|PASTP|They had previously lived in Spain.|Раніше вони жили в Іспанії.|Раньше они жили в Испании.
+priest|1|REL|The priest who married them was very old.|Священник, який їх вінчав, був дуже старий.|Священник, который их венчал, был очень старым.
+prince|1|USED|The prince used to live in this castle.|Колись принц жив у цьому замку.|Когда-то принц жил в этом замке.
+princess|1|VBOTH|The girl loves dressing up as a princess.|Дівчинка обожнює перевдягатися в принцесу.|Девочка обожает наряжаться принцессой.
+printing|1|MAY|Printing may take a few minutes.|Друк може забрати кілька хвилин.|Печать может занять несколько минут.
+prisoner|1|PASTP|The prisoner had escaped before morning.|В’язень утік ще до ранку.|Заключённый сбежал ещё до утра.
+producer|1|REP|The producer said the film would be ready in May.|Продюсер сказав, що фільм буде готовий у травні.|Продюсер сказал, что фильм будет готов в мае.
+producer|2|REL|It's a country that is a big producer of coffee.|Це країна, яка є великим виробником кави.|Это страна, которая является крупным производителем кофе.
+production|1|PPC|Production has been slowing down.|Виробництво сповільнюється.|Производство замедляется.
+production|2|FC|The theater will be showing a new production in May.|У травні театр показуватиме нову постановку.|В мае театр будет показывать новую постановку.
+qualified|1|C2|If he were more qualified, he would earn more.|Якби він мав вищу кваліфікацію, то заробляв би більше.|Если бы у него была более высокая квалификация, он бы зарабатывал больше.
+quotation|1|REL|It's a quotation that everyone knows.|Це цитата, яку всі знають.|Это цитата, которую все знают.
+racing|1|VING|He's interested in car racing.|Він цікавиться автоперегонами.|Он интересуется автогонками.
+reaction|1|INDQ|We don't know what their reaction will be.|Ми не знаємо, якою буде їхня реакція.|Мы не знаем, какой будет их реакция.
+recommendation|1|REP|The doctor said his recommendation was to rest.|Лікар сказав, що рекомендує відпочивати.|Врач сказал, что его рекомендация — отдыхать.
+regularly|1|C2|If you exercised regularly, you would feel better.|Якби ви регулярно тренувалися, почувалися б краще.|Если бы вы регулярно тренировались, вы бы чувствовали себя лучше.
+related|1|MAY|These two problems might seem related.|Ці дві проблеми можуть здаватися пов’язаними.|Эти две проблемы могут казаться связанными.
+related|2|QTAG|You two are related, aren't you?|Ви ж родичі, так?|Вы ведь родственники, да?
+relation|1|REL|There's a relation between diet and health that is well known.|Добре відомо, що між харчуванням і здоров’ям є зв’язок.|Хорошо известно, что между питанием и здоровьем есть связь.
+relation|2|FC|A relation of ours will be staying with us.|У нас гостюватиме наш родич.|У нас будет гостить наш родственник.
+relaxing|1|ASAS|The holiday wasn't as relaxing as we had hoped.|Відпустка була не така спокійна, як ми сподівалися.|Отпуск был не таким расслабляющим, как мы надеялись.
+religious|1|BOTH|Neither of them is religious.|Ніхто з них двох не релігійний.|Никто из них двоих не религиозен.
+repeated|1|PASTP|Despite repeated warnings, they had gone swimming.|Попри неодноразові попередження, вони пішли купатися.|Несмотря на неоднократные предупреждения, они пошли купаться.
+retired|1|REP|He told us he was retired.|Він сказав нам, що на пенсії.|Он сказал нам, что на пенсии.
+roll|1|VING|We had coffee and rolls before leaving.|Перед виїздом ми випили кави з булочками.|Перед выездом мы выпили кофе с булочками.
+roll|2|MAY|We might need another roll of paper.|Можливо, нам знадобиться ще один рулон паперу.|Возможно, нам понадобится ещё один рулон бумаги.
+rope|1|HADB|You'd better hold on to the rope.|Тобі краще триматися за мотузку.|Тебе лучше держаться за верёвку.
+row|1|WHERE|We sat in the row where our friends were.|Ми сіли в ряд, де сиділи наші друзі.|Мы сели в ряд, где сидели наши друзья.
+royal|1|PASS|The royal palace is visited by millions every year.|Королівський палац щороку відвідують мільйони людей.|Королевский дворец ежегодно посещают миллионы людей.
+rugby|1|USED|He used to play rugby at school.|У школі він грав у регбі.|В школе он играл в регби.
+sailor|1|REL|The sailor who saved them got a medal.|Моряк, який їх урятував, отримав медаль.|Моряк, который их спас, получил медаль.
+sample|1|MAY|You may try a free sample.|Можете спробувати безкоштовний зразок.|Можете попробовать бесплатный образец.
+scan|1|VTO|You need to scan your ticket at the gate.|Квиток треба відсканувати біля виходу.|Билет нужно отсканировать у выхода.
+script|1|PPC|The writers have been working on the script for months.|Сценаристи місяцями працюють над сценарієм.|Сценаристы месяцами работают над сценарием.
+secondary|1|USED|They used to go to the same secondary school.|Колись вони ходили до однієї середньої школи.|Раньше они ходили в одну среднюю школу.
+secondary|2|C2|If it were a secondary problem, we would solve it later.|Якби це була другорядна проблема, ми розв’язали б її пізніше.|Если бы это была второстепенная проблема, мы бы решили её позже.
+servant|1|USED|Rich families used to have servants.|Колись багаті родини мали слуг.|Раньше у богатых семей были слуги.
+set|1|ALL|Each set comes with six cups.|У кожному наборі шість чашок.|В каждом наборе шесть чашек.
+setting|1|INDQ|Do you know which setting turns off the sound?|Ти знаєш, яке налаштування вимикає звук?|Ты знаешь, какая настройка выключает звук?
+setting|2|REL|The film has a setting that looks like Paris.|Місце дії фільму схоже на Париж.|Место действия фильма похоже на Париж.
+sharp|1|HADB|You'd better be careful — the knife is sharp.|Тобі краще бути обачніше — ніж гострий.|Тебе лучше быть осторожнее — нож острый.
+shell|1|VBOTH|The kids love collecting shells on the beach.|Діти обожнюють збирати мушлі на пляжі.|Дети обожают собирать ракушки на пляже.
+shell|2|PASTP|The bird had broken out of its shell.|Пташеня вилупилося зі шкаралупи.|Птенец вылупился из скорлупы.
+shine|1|PPC|The sun has been shining all day.|Сонце світить цілий день.|Солнце светит весь день.
+shiny|1|REL|She bought shoes that are very shiny.|Вона купила дуже блискучі черевики.|Она купила очень блестящие туфли.
+sight|1|C2|If his sight were better, he wouldn't need glasses.|Якби в нього був кращий зір, окуляри були б непотрібні.|Если бы у него было лучше зрение, ему бы не нужны были очки.
+sight|2|PASTP|They had never seen such a beautiful sight.|Вони ніколи не бачили такого гарного виду.|Они никогда не видели такого красивого вида.
+silent|1|ALL|All the kids in the room were silent.|Усі діти в кімнаті мовчали.|Все дети в комнате молчали.
+similarity|1|REP|They said there was a similarity between the two cases.|Вони сказали, що ці два випадки схожі.|Они сказали, что эти два случая похожи.
+smooth|1|ASAS|Her skin is as smooth as silk.|Її шкіра гладенька, як шовк.|Её кожа гладкая, как шёлк.
+southern|1|FC|We'll be driving through southern France.|Ми їхатимемо Південною Францією.|Мы будем ехать через Южную Францию.
+spending|1|PPC|Our spending has been going up.|Наші витрати зростають.|Наши расходы растут.
+spirit|1|REL|They're a team that has a great spirit.|Це команда з чудовим духом.|Это команда с отличным духом.
+spoken|1|ASAS|Their spoken English isn't as good as their written English.|Їхня розмовна англійська не така добра, як письмова.|Их разговорный английский не такой хороший, как письменный.
+spot|1|WHERE|This is the spot where we had our first date.|Це місце, де в нас було перше побачення.|Это место, где у нас было первое свидание.
+spot|2|PASTP|She noticed that she had got a spot on her shirt.|Вона помітила, що поставила пляму на сорочку.|Она заметила, что посадила пятно на рубашку.
+statistic|1|REP|The report said the statistic was wrong.|У звіті сказано, що цей показник неправильний.|В отчёте сказано, что этот показатель неверный.
+strength|1|PPC|He's been building his strength in the gym.|Він нарощує силу в спортзалі.|Он наращивает силу в спортзале.
+string|1|VTO|She tried to tie the box with string.|Вона намагалася перев’язати коробку мотузкою.|Она пыталась перевязать коробку верёвкой.
+strongly|1|C2|If you felt strongly about it, you would say something.|Якби вам це було справді важливо, ви б щось сказали.|Если бы вам это было действительно важно, вы бы что-то сказали.
+stuff|1|MAY|We might have too much stuff for the car.|Можливо, у нас забагато речей для машини.|Возможно, у нас слишком много вещей для машины.
+successfully|1|PASTP|They had successfully finished the course.|Вони успішно закінчили курс.|Они успешно закончили курс.
+sudden|1|REL|It was a sudden decision that surprised everyone.|Це було раптове рішення, яке всіх здивувало.|Это было внезапное решение, которое всех удивило.
+supporter|1|SODO|He's a supporter of the team, and so is his son.|Він уболіває за команду, і його син теж.|Он болеет за команду, и его сын тоже.
+surely|1|QTAG|Surely you're not leaving now, are you?|Ти ж не йдеш зараз, правда?|Ты же не уходишь сейчас, правда?
+surface|1|VING|Try cleaning the surface with a wet cloth.|Спробуй протерти поверхню вологою ганчіркою.|Попробуй протереть поверхность влажной тряпкой.
+switch|1|VTO|We decided to switch to another bank.|Ми вирішили перейти в інший банк.|Мы решили перейти в другой банк.
+tape|1|MAY|We may need some tape for the box.|Можливо, для коробки знадобиться скотч.|Возможно, для коробки понадобится скотч.
+tape|2|USED|People used to record music on tape.|Колись люди записували музику на стрічку.|Раньше люди записывали музыку на ленту.
+technical|1|PASTP|The show stopped because there had been a technical problem.|Шоу зупинилося, бо виникла технічна проблема.|Шоу остановилось, потому что возникла техническая проблема.
+tend|1|VTO|They tend to go to bed late.|Вони мають звичку лягати пізно.|Они склонны ложиться поздно.
+theirs|1|QTAG|This dog is theirs, isn't it?|Це ж їхній пес, так?|Это ведь их собака, да?
+theme|1|INDQ|Do you know what the theme of the party is?|Ти знаєш, яка тема вечірки?|Ты знаешь, какая тема вечеринки?
+throughout|1|PPC|It's been raining throughout the week.|Протягом усього тижня йде дощ.|Всю неделю идёт дождь.
+throughout|2|REL|It's a brand that is known throughout the world.|Це бренд, відомий у всьому світі.|Это бренд, который известен во всём мире.
+till|1|FC|We'll be waiting till you come back.|Ми чекатимемо, поки ти не повернешся.|Мы будем ждать, пока ты не вернёшься.
+tin|1|PASS|The cookies were kept in a tin.|Печиво зберігали в бляшанці.|Печенье хранили в жестяной банке.
+tin|2|REL|Tin is a metal that is soft and light.|Олово — метал, м’який і легкий.|Олово — металл, который мягкий и лёгкий.
+total|1|INDQ|Can you tell us what the total cost is?|Можете сказати, яка загальна вартість?|Можете сказать, какова общая стоимость?
+total|2|SOSUCH|It was such a total mess!|Це був такий повний безлад!|Это был такой полный беспорядок!
+trick|1|VBOTH|He started learning card tricks.|Він почав вивчати фокуси з картами.|Он начал учить карточные фокусы.
+tube|1|MAY|You might need a new tube of toothpaste.|Можливо, тобі знадобиться новий тюбик зубної пасти.|Возможно, тебе понадобится новый тюбик зубной пасты.
+typically|1|USED|We typically used to eat at seven.|Зазвичай ми вечеряли о сьомій.|Обычно мы ужинали в семь.
+unable|1|REP|They said they were unable to come.|Вони сказали, що не зможуть прийти.|Они сказали, что не смогут прийти.
+uncomfortable|1|C2|If the shoes were uncomfortable, we would return them.|Якби черевики були незручні, ми б їх повернули.|Если бы туфли были неудобными, мы бы их вернули.
+union|1|REL|She joined a union that protects workers.|Вона вступила до профспілки, яка захищає працівників.|Она вступила в профсоюз, который защищает работников.
+union|2|PPC|The countries have been working on a closer union.|Країни працюють над тіснішим союзом.|Страны работают над более тесным союзом.
+unlike|1|BOTH|Unlike her sister, she likes both cats and dogs.|На відміну від сестри, вона любить і котів, і собак.|В отличие от сестры, она любит и кошек, и собак.
+unnecessary|1|C2|It would be unnecessary if we already had one.|Це було б зайве, якби в нас уже був такий.|Это было бы лишним, если бы у нас уже был такой.
+unpleasant|1|SOSUCH|The smell was so unpleasant that we opened the windows.|Запах був такий неприємний, що ми відчинили вікна.|Запах был таким неприятным, что мы открыли окна.
+upon|1|PASTP|Upon arrival, they found that the hotel had closed.|Після прибуття вони виявили, що готель зачинився.|По прибытии они обнаружили, что отель закрылся.
+upon|2|REL|There's a book that is lying upon the table.|На столі лежить книжка.|На столе лежит книга.
+used|1|C2|If we bought a used car, we would save money.|Якби ми купили вживану машину, то заощадили б гроші.|Если бы мы купили подержанную машину, мы бы сэкономили деньги.
+violent|1|REP|The news said the storm was violent.|У новинах сказали, що буря була жорстокою.|В новостях сказали, что буря была сильной.
+weapon|1|MAY|You may not bring weapons into the building.|Зі зброєю до будівлі заходити не можна.|С оружием в здание заходить нельзя.
+western|1|FC|We'll be visiting western Canada next summer.|Наступного літа ми їздитимемо Західною Канадою.|Следующим летом мы будем ездить по Западной Канаде.
+written|1|ALL|All the written tests are on Friday.|Усі письмові тести — у п’ятницю.|Все письменные тесты — в пятницу.
+lay|1|VTO|Remember to lay the table for dinner.|Не забудь накрити стіл до вечері.|Не забудь накрыть стол к ужину.
+queue|1|PPC|We've been standing in the queue for an hour.|Ми стоїмо в черзі вже годину.|Мы стоим в очереди уже час.
+favor|1|C2|Would you do us a favor if we asked?|Ви б зробили нам послугу, якби ми попросили?|Вы бы сделали нам одолжение, если бы мы попросили?

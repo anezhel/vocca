@@ -1,0 +1,70 @@
+incredibly|1|QTAG|It's incredibly hot today, isn't it?|Сьогодні неймовірно спекотно, правда ж?|Сегодня невероятно жарко, правда?
+indirect|1|C2|If the flight were indirect, it would take longer.|Якби рейс був із пересадкою, це забрало б більше часу.|Если бы рейс был с пересадкой, это заняло бы больше времени.
+indoors|1|MAY|It might rain, so we'll stay indoors.|Може піти дощ, тож ми залишимося вдома.|Может пойти дождь, так что мы останемся в помещении.
+injured|1|REP|The news said two people were injured.|У новинах сказали, що двоє людей травмовані.|В новостях сказали, что два человека травмированы.
+involved|1|C2|If you were involved, you would understand.|Якби ви були причетні, то зрозуміли б.|Если бы вы были причастны, вы бы поняли.
+journal|1|REL|It's a journal that publishes scientific articles.|Це журнал, який публікує наукові статті.|Это журнал, который публикует научные статьи.
+journal|2|USED|She used to keep a journal when she was young.|У молодості вона вела щоденник.|В молодости она вела дневник.
+killing|1|PASTP|The police said the killing had happened at night.|Поліція сказала, що вбивство сталося вночі.|Полиция сказала, что убийство произошло ночью.
+label|1|HADB|You'd better read the label first.|Тобі краще спершу прочитати етикетку.|Тебе лучше сначала прочитать этикетку.
+laboratory|1|WHERE|This is the laboratory where the vaccine was made.|Це лабораторія, де створили вакцину.|Это лаборатория, где создали вакцину.
+lack|1|PPC|They've been suffering from a lack of sleep.|Вони страждають від нестачі сну.|Они страдают от недостатка сна.
+latest|1|VING|They're thinking about buying the latest phone.|Вони думають про купівлю найновішого телефона.|Они думают о покупке новейшего телефона.
+layer|1|BOTH|Both layers of the cake are chocolate.|Обидва шари торта шоколадні.|Оба слоя торта шоколадные.
+leading|1|REL|It's a leading company that makes cars.|Це провідна компанія, яка виробляє машини.|Это ведущая компания, которая производит машины.
+length|1|INDQ|Do you know what the length of the river is?|Ти знаєш, яка довжина річки?|Ты знаешь, какова длина реки?
+liquid|1|MAY|You may not take liquids on the plane.|Рідини в літак брати не можна.|Жидкости в самолёт брать нельзя.
+living|1|REL|Plants are living things that need water.|Рослини — живі організми, яким потрібна вода.|Растения — живые организмы, которым нужна вода.
+locate|1|VTO|We tried to locate the hotel on the map.|Ми намагалися знайти готель на мапі.|Мы пытались найти отель на карте.
+located|1|C2|If the hotel were located in the center, it would be more expensive.|Якби готель був розташований у центрі, він коштував би дорожче.|Если бы отель был расположен в центре, он стоил бы дороже.
+location|1|WHERE|We found a location where we could build a house.|Ми знайшли місце, де могли б збудувати будинок.|Мы нашли место, где могли бы построить дом.
+mad|1|VING|The noise is driving us mad, and it won't stop.|Шум зводить нас із розуму й не вщухає.|Шум сводит нас с ума и не прекращается.
+mad|2|C2|Mom would be mad if we were late again.|Мама сердилася б, якби ми знову запізнилися.|Мама бы злилась, если бы мы снова опоздали.
+marketing|1|PPC|She's been working in marketing for five years.|Вона працює в маркетингу п’ять років.|Она работает в маркетинге пять лет.
+marriage|1|PPC|Their marriage has been going well.|Їхній шлюб складається добре.|Их брак складывается хорошо.
+medium|1|ASAS|The medium size is as popular as the large one.|Середній розмір такий же популярний, як великий.|Средний размер такой же популярный, как большой.
+mental|1|SODO|She does mental math quickly, and so does her brother.|Вона швидко рахує в умі, і її брат теж.|Она быстро считает в уме, и её брат тоже.
+mild|1|MAY|The winter might be mild this year.|Цього року зима може бути м’якою.|В этом году зима может быть мягкой.
+mixture|1|VTO|You need to stir the mixture for five minutes.|Суміш треба помішувати п’ять хвилин.|Смесь нужно помешивать пять минут.
+murder|1|REP|The police said it was murder.|Поліція сказала, що це вбивство.|Полиция сказала, что это убийство.
+mystery|1|C2|If we knew the answer, it wouldn't be a mystery.|Якби ми знали відповідь, це не було б загадкою.|Если бы мы знали ответ, это не было бы загадкой.
+nail|1|VING|Stop biting your nails!|Перестань гризти нігті!|Перестань грызть ногти!
+nail|2|MAY|We might need a few more nails.|Можливо, нам знадобиться ще кілька цвяхів.|Возможно, нам понадобится ещё несколько гвоздей.
+narrative|1|REL|It's a narrative poem that tells a story.|Це розповідний вірш, який розповідає історію.|Это повествовательное стихотворение, которое рассказывает историю.
+native|1|USED|English used to be his native language.|Колись англійська була його рідною мовою.|Когда-то английский был его родным языком.
+native|2|REL|The kangaroo is an animal that is native to Australia.|Кенгуру — тварина, корінна для Австралії.|Кенгуру — животное, коренное для Австралии.
+necessarily|1|MAY|Expensive food may not necessarily be better.|Дорога їжа не обов’язково краща.|Дорогая еда не обязательно лучше.
+needle|1|PASTP|She had lost the needle before she finished.|Вона загубила голку, не встигнувши закінчити.|Она потеряла иголку, не успев закончить.
+net|1|PASS|The ball was caught in the net.|М’яч застряг у сітці.|Мяч застрял в сетке.
+nor|1|BOTH|Neither Anna nor Tom came.|Не прийшли ні Анна, ні Том.|Не пришли ни Анна, ни Том.
+northern|1|FC|We'll be traveling in northern Italy next month.|Наступного місяця ми подорожуватимемо Північною Італією.|В следующем месяце мы будем путешествовать по Северной Италии.
+nuclear|1|REL|It's a power station that uses nuclear energy.|Це електростанція, яка працює на ядерній енергії.|Это электростанция, которая работает на ядерной энергии.
+old-fashioned|1|QTAG|This dress is a bit old-fashioned, isn't it?|Ця сукня трохи старомодна, правда ж?|Это платье немного старомодное, правда?
+organized|1|SOSUCH|She's so organized that she never forgets anything.|Вона така організована, що ніколи нічого не забуває.|Она такая организованная, что никогда ничего не забывает.
+organizer|1|REP|The organizer said the concert would start late.|Організатор сказав, що концерт почнеться пізніше.|Организатор сказал, что концерт начнётся позже.
+ought|1|C2|You ought to call her — she would be happy if you did.|Тобі варто їй подзвонити — вона була б рада.|Тебе стоит ей позвонить — она была бы рада.
+ours|1|QTAG|This car is ours, isn't it?|Це ж наша машина, так?|Это ведь наша машина, да?
+outdoors|1|VING|The kids spend most of the summer playing outdoors.|Діти більшу частину літа граються надворі.|Дети большую часть лета играют на улице.
+pale|1|REP|She said he looked pale.|Вона сказала, що він блідий.|Она сказала, что он бледный.
+passion|1|REL|Music is a passion that they share.|Музика — їхня спільна пристрасть.|Музыка — их общая страсть.
+path|1|MAY|This path might lead to the lake.|Ця стежка, можливо, веде до озера.|Эта тропинка, возможно, ведёт к озеру.
+peaceful|1|ASAS|The village is as peaceful as it was years ago.|Село таке ж спокійне, як і багато років тому.|Деревня такая же спокойная, как и много лет назад.
+percentage|1|PPC|The percentage of people who work from home has been growing.|Відсоток людей, які працюють удома, зростає.|Процент людей, работающих из дома, растёт.
+perfectly|1|C2|It would work perfectly if we followed the instructions.|Усе працювало б ідеально, якби ми дотримувалися інструкції.|Всё бы работало идеально, если бы мы следовали инструкции.
+personally|1|REP|He said he would call us personally.|Він сказав, що подзвонить нам особисто.|Он сказал, что позвонит нам лично.
+pin|1|VTO|She used a pin to fix her hair.|Вона скористалася шпилькою, щоб заколоти волосся.|Она воспользовалась шпилькой, чтобы заколоть волосы.
+pin|2|PASTP|He had forgotten his PIN, so he couldn't pay.|Він забув PIN-код, тож не зміг заплатити.|Он забыл PIN-код, поэтому не смог заплатить.
+pipe|1|PPC|Water has been coming out of the pipe all night.|Із труби всю ніч тече вода.|Из трубы всю ночь течёт вода.
+planning|1|ALL|All the planning was done by the kids.|Усе планування зробили діти.|Всё планирование сделали дети.
+plenty|1|C2|If we had plenty of time, we would visit every museum.|Якби в нас було вдосталь часу, ми відвідали б кожен музей.|Если бы у нас было много времени, мы бы посетили каждый музей.
+plus|1|FC|We'll be working Saturday plus Sunday.|Ми працюватимемо в суботу плюс неділю.|Мы будем работать в субботу плюс воскресенье.
+poet|1|WHERE|He's a poet whose books are read all over the world.|Він поет, чиї книжки читають у всьому світі.|Он поэт, чьи книги читают во всём мире.
+poison|1|MAY|This plant may contain poison.|Ця рослина може містити отруту.|Это растение может содержать яд.
+poisonous|1|INDQ|Do you know whether this mushroom is poisonous?|Ти знаєш, чи отруйний цей гриб?|Ты знаешь, ядовитый ли этот гриб?
+port|1|PASTP|The ship had already left the port.|Корабель уже вийшов із порту.|Корабль уже вышел из порта.
+portrait|1|ALL|Every portrait in the room was painted by her.|Кожен портрет у кімнаті намалювала вона.|Каждый портрет в комнате нарисовала она.
+powder|1|VTO|You need to add the powder to the water.|Порошок треба додати у воду.|Порошок нужно добавить в воду.
+powerful|1|USED|The king used to be very powerful.|Колись король був дуже впливовим.|Когда-то король был очень влиятельным.
+pray|1|PPC|They've been praying for rain for weeks.|Тижнями вони моляться про дощ.|Неделями они молятся о дожде.
+prayer|1|REL|It's a prayer that kids learn at school.|Це молитва, якої діти вчаться в школі.|Это молитва, которую дети учат в школе.
+prediction|1|C2|If our prediction were right, we would win a lot of money.|Якби наш прогноз справдився, ми виграли б купу грошей.|Если бы наш прогноз оправдался, мы бы выиграли кучу денег.

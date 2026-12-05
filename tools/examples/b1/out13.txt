@@ -1,0 +1,72 @@
+rush hour|1|C2|If we left now, we would miss the rush hour.|Якби ми виїхали зараз, то оминули б годину пік.|Если бы мы выехали сейчас, мы бы избежали часа пик.
+skyscraper|1|PASS|The skyscraper was built in two years.|Хмарочос збудували за два роки.|Небоскрёб построили за два года.
+rain forest|1|PPC|People have been cutting down the rain forest for years.|Люди роками вирубують тропічні ліси.|Люди годами вырубают тропические леса.
+sneeze|1|PPC|She's been sneezing all morning.|Вона цілий ранок чхає.|Она всё утро чихает.
+bruise|1|REL|He has a bruise that looks really bad.|У нього синець, який виглядає жахливо.|У него синяк, который выглядит ужасно.
+nightlife|1|ASAS|The nightlife here isn't as exciting as in Berlin.|Нічне життя тут не таке яскраве, як у Берліні.|Ночная жизнь здесь не такая яркая, как в Берлине.
+elementary school|1|USED|We used to walk to elementary school.|Колись ми ходили до початкової школи пішки.|Раньше мы ходили в начальную школу пешком.
+in order to|1|VTO|We got up early in order to see the sunrise.|Ми встали рано, щоб побачити схід сонця.|Мы встали рано, чтобы увидеть восход.
+native speaker|1|C2|If we had a native speaker in class, we would learn faster.|Якби в класі був носій мови, ми б вчилися швидше.|Если бы в классе был носитель языка, мы бы учились быстрее.
+eggplant|1|MAY|You might not like eggplant.|Можливо, тобі не сподобається баклажан.|Возможно, тебе не понравится баклажан.
+take care of|1|FC|Grandma will be taking care of the kids this weekend.|На вихідних про дітей піклуватиметься бабуся.|На выходных за детьми будет присматривать бабушка.
+fasten|1|REP|The pilot told us to fasten our seat belts.|Пілот сказав нам пристебнути паски безпеки.|Пилот сказал нам пристегнуть ремни безопасности.
+homesick|1|REP|She said she was homesick.|Вона сказала, що сумує за домом.|Она сказала, что тоскует по дому.
+traffic jam|1|PPC|We've been sitting in this traffic jam for an hour.|Ми стоїмо в цьому заторі вже годину.|Мы стоим в этой пробке уже час.
+at the moment|1|MAY|At the moment, we might not have time.|Наразі в нас може не бути часу.|Сейчас у нас может не быть времени.
+lost and found|1|HADB|You'd better ask at the lost and found.|Тобі краще запитати в бюро знахідок.|Тебе лучше спросить в бюро находок.
+global warming|1|REL|Global warming is a problem that affects every country.|Глобальне потепління — проблема, яка стосується кожної країни.|Глобальное потепление — проблема, которая касается каждой страны.
+boarding pass|1|INDQ|Do you know where your boarding pass is?|Ти знаєш, де твій посадковий талон?|Ты знаешь, где твой посадочный талон?
+lightbulb|1|VTO|We need to change the lightbulb.|Нам треба замінити лампочку.|Нам нужно заменить лампочку.
+mother-in-law|1|FC|Her mother-in-law will be staying with them for a week.|Свекруха житиме в них тиждень.|Свекровь будет жить у них неделю.
+point of view|1|BOTH|Both points of view are interesting.|Обидві точки зору цікаві.|Обе точки зрения интересные.
+crosswalk|1|ALL|Every driver must stop at the crosswalk.|Кожен водій мусить зупинитися перед пішохідним переходом.|Каждый водитель должен остановиться перед пешеходным переходом.
+keep in touch|1|USED|We used to keep in touch by letter.|Колись ми підтримували зв’язок листами.|Раньше мы поддерживали связь письмами.
+jet lag|1|PPC|They've been suffering from jet lag all week.|Вони весь тиждень страждають від джетлагу.|Они всю неделю страдают от джетлага.
+sense of humor|1|REL|She's someone who has a great sense of humor.|Вона людина з чудовим почуттям гумору.|Она человек с отличным чувством юмора.
+ad|1|VBOTH|We started seeing this ad everywhere.|Ми почали бачити цю рекламу всюди.|Мы начали видеть эту рекламу повсюду.
+addition|1|VING|The kids are practicing doing addition.|Діти тренуються в додаванні.|Дети тренируются в сложении.
+addition|2|C2|A new room would be a great addition if we had a big family.|Нова кімната була б чудовим доповненням, якби в нас була велика родина.|Новая комната была бы отличным дополнением, если бы у нас была большая семья.
+admire|1|REL|She's a teacher who we all admire.|Вона вчителька, якою ми всі захоплюємося.|Она учительница, которой мы все восхищаемся.
+advise|1|REP|The doctor advised him to rest.|Лікар порадив йому відпочити.|Врач посоветовал ему отдохнуть.
+aged|1|PASS|The course is meant for kids aged six to ten.|Курс призначено для дітей віком від шести до десяти років.|Курс предназначен для детей в возрасте от шести до десяти лет.
+agent|1|REP|The agent told us the flat was available.|Агент сказав нам, що квартира вільна.|Агент сказал нам, что квартира свободна.
+ahead|1|FC|We'll be driving ahead of you.|Ми їхатимемо попереду вас.|Мы будем ехать впереди вас.
+alcohol|1|MAY|You may not drink alcohol here.|Тут не можна вживати алкоголь.|Здесь нельзя употреблять алкоголь.
+alcoholic|1|QTAG|This drink isn't alcoholic, is it?|Цей напій безалкогольний, так?|Этот напиток безалкогольный, да?
+annoy|1|MAY|The noise might annoy the neighbors.|Шум може дратувати сусідів.|Шум может раздражать соседей.
+annoying|1|SOSUCH|The noise was so annoying that we couldn't sleep.|Шум був такий набридливий, що ми не могли заснути.|Шум был таким надоедливым, что мы не могли уснуть.
+apart|1|PPC|They've been living apart for a year.|Вони вже рік живуть окремо.|Они уже год живут отдельно.
+apart|2|USED|The two houses used to stand far apart.|Колись ці два будинки стояли далеко один від одного.|Раньше эти два дома стояли далеко друг от друга.
+backwards|1|VTO|Try to count backwards from ten.|Спробуй порахувати від десяти назад.|Попробуй посчитать от десяти назад.
+balance|1|PASTP|He had lost his balance and fallen.|Він утратив рівновагу й упав.|Он потерял равновесие и упал.
+ban|1|REP|The news said there was a ban on fireworks.|У новинах сказали, що феєрверки заборонили.|В новостях сказали, что фейерверки запретили.
+base|1|REL|This is the base that the soldiers use.|Це база, якою користуються солдати.|Это база, которой пользуются солдаты.
+basis|1|USED|They used to meet on a weekly basis.|Колись вони зустрічалися щотижня.|Раньше они встречались еженедельно.
+battle|1|PASS|A famous battle was fought here.|Тут відбулася відома битва.|Здесь произошла известная битва.
+beauty|1|PASTP|They had never seen such beauty before.|Вони ніколи раніше не бачили такої краси.|Они никогда раньше не видели такой красоты.
+bell|1|PASTP|The bell had already rung when we arrived.|Коли ми прийшли, дзвоник уже продзвенів.|Когда мы пришли, звонок уже прозвенел.
+bomb|1|PASS|An old bomb was found in the park.|У парку знайшли стару бомбу.|В парке нашли старую бомбу.
+breathing|1|VING|Try breathing slowly.|Спробуй дихати повільно.|Попробуй дышать медленно.
+bubble|1|VBOTH|The kids love blowing bubbles.|Діти обожнюють пускати бульбашки.|Дети обожают пускать мыльные пузыри.
+bury|1|PASTP|The dog had buried a bone in the garden.|Пес закопав кістку в саду.|Собака закопала кость в саду.
+captain|1|REP|The captain said we would land soon.|Капітан сказав, що ми скоро приземлимося.|Капитан сказал, что мы скоро приземлимся.
+celebration|1|FC|We'll be having a big celebration after the wedding.|Після весілля в нас буде велике святкування.|После свадьбы у нас будет большое празднование.
+chain|1|ASAS|This chain is as strong as steel.|Цей ланцюг міцний, як сталь.|Эта цепь прочная, как сталь.
+chain|2|REL|It's a chain of shops that sells clothes.|Це мережа магазинів, яка продає одяг.|Это сеть магазинов, которая продаёт одежду.
+chemical|1|MAY|These chemicals may be dangerous.|Ці хімічні речовини можуть бути небезпечними.|Эти химические вещества могут быть опасными.
+clause|1|INDQ|We don't understand what this clause means.|Ми не розуміємо, що означає цей пункт.|Мы не понимаем, что означает этот пункт.
+clause|2|REL|A relative clause is a clause that describes a noun.|Означальне речення — це речення, яке описує іменник.|Определительное придаточное — это часть, которая описывает существительное.
+cloth|1|PASS|The table was covered with a white cloth.|Стіл накрили білою скатертиною.|Стол накрыли белой скатертью.
+cloth|2|HADB|You'd better use a wet cloth.|Тобі краще взяти вологу ганчірку.|Тебе лучше взять влажную тряпку.
+clue|1|C2|If we had a clue, we would know where to look.|Якби в нас була підказка, ми б знали, де шукати.|Если бы у нас была подсказка, мы бы знали, где искать.
+coal|1|USED|People used to heat their homes with coal.|Колись люди опалювали домівки вугіллям.|Раньше люди отапливали дома углём.
+colored|1|VBOTH|She likes using colored pencils.|Їй подобається малювати кольоровими олівцями.|Ей нравится рисовать цветными карандашами.
+comparison|1|REL|This is a comparison that helps us choose.|Це порівняння, яке допомагає нам вибрати.|Это сравнение, которое помогает нам выбрать.
+competitive|1|SOSUCH|The job market is so competitive now.|Ринок праці зараз такий конкурентний.|Рынок труда сейчас такой конкурентный.
+competitive|2|USED|He used to be very competitive in sports.|Колись він дуже азартно змагався в спорті.|Раньше он был очень азартным в спорте.
+complaint|1|PASS|A complaint was sent to the manager.|Менеджерові надіслали скаргу.|Менеджеру отправили жалобу.
+conclude|1|PASTP|They concluded that they had made a mistake.|Вони дійшли висновку, що помилилися.|Они пришли к выводу, что ошиблись.
+conclude|2|FC|We'll be concluding the meeting at five.|Ми завершуватимемо зустріч о п’ятій.|Мы будем завершать встречу в пять.
+container|1|ALL|Each container has a label.|На кожному контейнері є етикетка.|На каждом контейнере есть этикетка.
+content|1|REL|We like content that is short and clear.|Нам подобається контент, короткий і зрозумілий.|Нам нравится контент, который короткий и понятный.
+continuous|1|PPC|The rain has been continuous, and the river has been rising.|Дощ іде безперервно, і річка підіймається.|Дождь идёт непрерывно, и река поднимается.

@@ -1,0 +1,68 @@
+contrast|1|REL|There is a big contrast between the north and the south, which surprises tourists.|Між північчю й півднем великий контраст, що дивує туристів.|Между севером и югом большой контраст, что удивляет туристов.
+cottage|1|C2|If we had a cottage by the lake, we would go there every weekend.|Якби в нас був будиночок біля озера, ми їздили б туди щовихідних.|Если бы у нас был домик у озера, мы бы ездили туда каждые выходные.
+countryside|1|USED|They used to spend summers in the countryside.|Колись вони проводили літо в селі.|Раньше они проводили лето в деревне.
+covered|1|PASTP|By morning, snow had covered the whole town.|До ранку сніг укрив усе місто.|К утру снег покрыл весь город.
+cultural|1|REL|It's a city that has a rich cultural life.|Це місто з багатим культурним життям.|Это город с богатой культурной жизнью.
+curtain|1|HADB|You'd better close the curtains — the sun is strong.|Тобі краще засунути штори — сонце сильне.|Тебе лучше задёрнуть шторы — солнце сильное.
+decade|1|PPC|They've been living here for a decade.|Вони живуть тут уже десять років.|Они живут здесь уже десять лет.
+definite|1|REP|They said they didn't have a definite answer yet.|Вони сказали, що точної відповіді поки немає.|Они сказали, что точного ответа пока нет.
+diagram|1|VING|The teacher explained the topic by drawing a diagram.|Учитель пояснив тему, накресливши схему.|Учитель объяснил тему, нарисовав схему.
+diamond|1|C2|If it were a real diamond, it would cost a fortune.|Якби це був справжній діамант, він коштував би цілий статок.|Если бы это был настоящий бриллиант, он стоил бы целое состояние.
+difficulty|1|PPC|She's been having difficulty sleeping.|Вона погано спить.|Ей трудно уснуть в последнее время.
+dirt|1|PASS|The car was covered in dirt.|Машина була вкрита брудом.|Машина была покрыта грязью.
+disappointing|1|REP|They said the results were disappointing.|Вони сказали, що результати невтішні.|Они сказали, что результаты разочаровывают.
+dressed|1|PASTP|By the time we arrived, the kids had already got dressed.|Коли ми прийшли, діти вже вдяглися.|Когда мы пришли, дети уже оделись.
+drum|1|VBOTH|He started playing the drum at the age of five.|Він почав грати на барабані в п’ять років.|Он начал играть на барабане в пять лет.
+drunk|1|REP|The police said the driver was drunk.|Поліція сказала, що водій був п’яний.|Полиция сказала, что водитель был пьян.
+due|1|FC|The baby is due in May, so we'll be preparing all spring.|Малюк має народитися в травні, тож ми готуватимемося всю весну.|Малыш должен родиться в мае, так что мы будем готовиться всю весну.
+due|2|MAY|The rent may be due on Friday.|Оренду, можливо, треба сплатити в п’ятницю.|Арендную плату, возможно, нужно внести в пятницу.
+eastern|1|PPC|They've been traveling around eastern Europe.|Вони подорожують Східною Європою.|Они путешествуют по Восточной Европе.
+edge|1|HADB|You'd better not stand so close to the edge.|Тобі краще не стояти так близько до краю.|Тебе лучше не стоять так близко к краю.
+educated|1|REL|They're people who are well educated.|Це добре освічені люди.|Это хорошо образованные люди.
+educational|1|ASAS|This game is as educational as it is fun.|Ця гра настільки ж пізнавальна, наскільки весела.|Эта игра настолько же познавательная, насколько весёлая.
+effectively|1|VTO|We need to learn to work more effectively.|Нам треба навчитися працювати ефективніше.|Нам нужно научиться работать эффективнее.
+effort|1|PASTP|They succeeded because they had made a big effort.|Їм вдалося, бо вони доклали великих зусиль.|Им удалось, потому что они приложили большие усилия.
+embarrassing|1|SOSUCH|It was such an embarrassing moment!|Це був такий незручний момент!|Это был такой неловкий момент!
+emotion|1|REL|It's hard to describe the emotions that we felt.|Важко описати емоції, які ми відчули.|Трудно описать эмоции, которые мы испытали.
+encourage|1|PPC|Their parents have been encouraging them to study.|Батьки заохочують їх до навчання.|Родители поощряют их учиться.
+enemy|1|USED|The two countries used to be enemies.|Колись ці дві країни були ворогами.|Когда-то эти две страны были врагами.
+entrance|1|WHERE|Meet us at the entrance where the big sign is.|Зустрінемося біля входу, де велика вивіска.|Встретимся у входа, где большая вывеска.
+entry|1|MAY|Entry may be free on Sundays.|У неділю вхід може бути безкоштовним.|По воскресеньям вход может быть бесплатным.
+entry|2|C2|If you wrote an entry every day, your diary would be full.|Якби ви щодня робили запис, щоденник був би повний.|Если бы вы каждый день делали запись, дневник был бы полон.
+expected|1|ASAS|The trip wasn't as expensive as expected.|Поїздка була не така дорога, як очікувалося.|Поездка была не такой дорогой, как ожидалось.
+expedition|1|FC|This time next year they'll be going on an expedition.|Наступного року в цей час вони вирушатимуть в експедицію.|В следующем году в это время они будут отправляться в экспедицию.
+experienced|1|REL|We need a driver who is experienced.|Нам потрібен досвідчений водій.|Нам нужен опытный водитель.
+explode|1|MAY|The bottle might explode in the heat.|Пляшка може вибухнути на спеці.|Бутылка может взорваться на жаре.
+explosion|1|PASS|An explosion was heard in the city center.|У центрі міста чули вибух.|В центре города слышали взрыв.
+export|1|PPC|Exports have been growing this year.|Цього року експорт зростає.|В этом году экспорт растёт.
+fighting|1|VING|The kids couldn't stop fighting.|Діти ніяк не могли перестати битися.|Дети никак не могли перестать драться.
+fixed|1|REP|They told us the price was fixed.|Нам сказали, що ціна фіксована.|Нам сказали, что цена фиксированная.
+flag|1|PASS|The flag is raised every morning.|Прапор піднімають щоранку.|Флаг поднимают каждое утро.
+flow|1|USED|The river used to flow through the town.|Колись річка текла через місто.|Раньше река текла через город.
+folk|1|VBOTH|They love singing folk songs.|Вони обожнюють співати народні пісні.|Они обожают петь народные песни.
+force|1|C2|If you used force, the door would break.|Якби ви застосували силу, двері зламалися б.|Если бы вы применили силу, дверь бы сломалась.
+frame|1|VTO|We want to put the photo in a frame.|Ми хочемо вставити фото в рамку.|Мы хотим вставить фото в рамку.
+frequently|1|PPC|It's been raining frequently this month.|Цього місяця часто йдуть дощі.|В этом месяце часто идут дожди.
+frighten|1|MAY|The loud music might frighten the dog.|Гучна музика може налякати пса.|Громкая музыка может напугать собаку.
+frightening|1|SOSUCH|The film was so frightening that we turned it off.|Фільм був такий страшний, що ми його вимкнули.|Фильм был таким страшным, что мы его выключили.
+fuel|1|PPC|Fuel prices have been going up.|Ціни на пальне зростають.|Цены на топливо растут.
+fur|1|REL|We don't buy clothes that are made of real fur.|Ми не купуємо одягу зі справжнього хутра.|Мы не покупаем одежду из настоящего меха.
+gentleman|1|REL|The gentleman who helped us was very kind.|Пан, який нам допоміг, був дуже добрий.|Господин, который нам помог, был очень добр.
+ghost|1|INDQ|The kids asked whether ghosts are real.|Діти запитали, чи існують привиди.|Дети спросили, существуют ли привидения.
+giant|1|PASS|A giant tree was cut down in the park.|У парку зрубали величезне дерево.|В парке срубили огромное дерево.
+glove|1|PASTP|She realized she had lost a glove.|Вона зрозуміла, що загубила рукавичку.|Она поняла, что потеряла перчатку.
+grain|1|PASS|Grain is grown in this region.|У цьому регіоні вирощують зерно.|В этом регионе выращивают зерно.
+growth|1|REP|The report said growth was slow.|У звіті сказано, що зростання повільне.|В отчёте сказано, что рост медленный.
+heavily|1|PPC|It's been snowing heavily all night.|Усю ніч сильно сніжить.|Всю ночь сильно снежит.
+highlight|1|REL|The highlight of the trip was a boat ride that we took at sunset.|Найкращим моментом поїздки була прогулянка човном на заході сонця.|Главным событием поездки была прогулка на лодке на закате.
+highly|1|PASS|This book is highly recommended.|Цю книжку дуже радять.|Эту книгу очень рекомендуют.
+historic|1|SOSUCH|It was such a historic day for the country.|Це був такий історичний день для країни.|Это был такой исторический день для страны.
+historical|1|VBOTH|She likes reading historical novels.|Їй подобається читати історичні романи.|Ей нравится читать исторические романы.
+host|1|PASS|The party was hosted by our neighbors.|Вечірку влаштували наші сусіди.|Вечеринку устроили наши соседи.
+identity|1|C2|If we knew his identity, we would call the police.|Якби ми знали, хто він, то викликали б поліцію.|Если бы мы знали, кто он, мы бы вызвали полицию.
+identity|2|MAY|You may need to show your identity card.|Можливо, знадобиться показати посвідчення особи.|Возможно, понадобится показать удостоверение личности.
+imaginary|1|USED|As a child, she used to have an imaginary friend.|У дитинстві в неї був уявний друг.|В детстве у неё был воображаемый друг.
+immigrant|1|REL|Many immigrants who came here found work quickly.|Багато іммігрантів, які сюди приїхали, швидко знайшли роботу.|Многие иммигранты, которые сюда приехали, быстро нашли работу.
+import|1|PPC|Imports have been falling.|Імпорт скорочується.|Импорт сокращается.
+importance|1|REP|The teacher explained the importance of sleep.|Учитель пояснив, наскільки важливий сон.|Учитель объяснил, насколько важен сон.
+impression|1|PASTP|We had already formed a good impression of the hotel before we arrived.|Ще до приїзду в нас склалося добре враження про готель.|Ещё до приезда у нас сложилось хорошее впечатление об отеле.

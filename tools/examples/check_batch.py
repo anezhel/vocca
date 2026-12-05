@@ -77,6 +77,17 @@ for f, n, l in rows.values():
                 'FREQ': lambda: re.search(r'\b(always|usually|often|sometimes|never|rarely)\b', low), 'PPLACE': lambda: re.search(r'\b(in|on|at|under|behind|next to|above|between|near)\b', low),
                 'PTIME': lambda: re.search(r'\b(in|on|at)\b', low), 'MUCH': lambda: re.search(r'\b(much|many)\b', low), 'SOME': lambda: re.search(r'\b(some|any|something|anything)\b', low),
                 'YN': lambda: low.rstrip().endswith('?'), 'AAN': lambda: re.search(r'\b(a|an)\b', low), 'THE': lambda: re.search(r'\bthe\b', low),
+                'PASS': lambda: any(h.startswith('PASS') for h in hs) or re.search(r"\b(is|are|was|were|be|been|being|'s|'re)\s+(\w+ly\s+)?\w+(ed|en|wn|ght|ld|nt|ne|ung|un|ade|id|it)\b", low),
+                'REL': lambda: 'REL' in hs or re.search(r'\b(who|which|that)\b', low), 'C2': lambda: 'C2' in hs or (re.search(r'\bif\b', low) and re.search(r"\b(would|'d|could|wouldn't|couldn't)\b", low)),
+                'PPC': lambda: 'PPC' in hs or re.search(r"\bbeen \w+ing\b", low), 'PASTP': lambda: 'PASTP' in hs or re.search(r"\b(had|'d) (already |just |never |not )?\w+(ed|en|wn|ght|ne|ung|un|ade|id|it|lt|pt|ft|ld|ot|ad)\b", low),
+                'MAY': lambda: re.search(r'\b(may|might)\b', low), 'REP': lambda: re.search(r'\b(said|told|asked|explained|promised|replied|says|tells|advised|warned|suggested|admitted|insisted|mentioned|announced|reported|agreed)\b', low),
+                'VTO': lambda: re.search(r'\b\w+ (to) \w+', low), 'VING': lambda: re.search(r'\b\w+ing\b', low), 'USED': lambda: re.search(r'\bused to\b', low),
+                'FC': lambda: re.search(r"\b(will|'ll|won't) (\w+ )?be \w+ing\b", low), 'ASAS': lambda: re.search(r'\bas (\w+ )?\w+ as\b', low), 'SOSUCH': lambda: re.search(r'\b(so|such)\b', low),
+                'INDQ': lambda: re.search(r'\b(know|knows|matter|depends|tell|wonder|ask|asked|idea|sure|remember|explain|show|understand|figure|find|check|see|decide|guess|forget|forgot|knew)\b.*\b(where|what|if|whether|when|how|why|who|which)\b', low),
+                'WHERE': lambda: re.search(r'\b(where|whose)\b', low), 'QTAG': lambda: re.search(r",\s*(isn't|aren't|don't|doesn't|didn't|won't|can't|wasn't|weren't|haven't|hasn't|shouldn't|is|are|do|does|did|will|can|was|were|have|has)\s+(it|he|she|they|we|you|there|i)\?", low),
+                'HADB': lambda: re.search(r"\b(had|'d) better\b", low), 'BOTH': lambda: re.search(r'\b(both|either|neither)\b', low), 'ALL': lambda: re.search(r'\b(all|every|each)\b', low),
+                'SODO': lambda: re.search(r'\b(so|neither|nor) (do|does|did|am|is|are|can|have|has|was|were|will|would) (i|we|they|he|she|you|the|my|our|\w+)\b', low),
+                'VBOTH': lambda: re.search(r'\b(start|began|begin|like|love|hate|continue|prefer)\w* (to \w+|\w+ing)\b', low), 'WHOLE': lambda: 'whole' in low,
                 'ADV': lambda: re.search(r"\b\w{3,}ly\b|\b(well|hard|fast|late|early)\b", low)}.get(rule)
         if need and not need(): w(f'правила {rule} не видно в примере: {en}')
         if g > LV[level] and (word.lower(), why) not in ALLOW.get(level, set()) and not (why == 'PASS_PRES' and re.search(r'\b(is|are) (closed|broken|open|made|done)\b', en.lower()) and level == 'A1'): w(f'грамматика выше уровня ({why}): {en}')
