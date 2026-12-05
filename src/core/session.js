@@ -24,7 +24,7 @@ export function myLevel(p) {
 // старые 'hard' / 'almost' → 'review'.
 export const PRACTICE_KINDS = ['new', 'groups', 'review'];
 // Какие статусы слов входят в тип
-export const KIND_BUCKETS = { new: ['new'], review: ['hard', 'almost'] };
+export const KIND_BUCKETS = { new: ['new'], review: ['learned'] };   // «Повторити вивчені» — слова «Уже знаю»
 const OLD_KINDS = { hard: 'review', almost: 'review' };
 export function practicePrefs(course) {
   const p = progress(course.id);
@@ -59,13 +59,16 @@ function shuffled(list, rnd) {
 }
 function pickFresh(course, p, quota, chosen) {
   const out = [];
-  for (const id of p.queue) { if (out.length >= quota) return out; if (!p.cards[id] && wordById(course, id)) out.push(id); }
+  const isNew = (id) => bucket(p.cards[id]) === 'new';
+  for (const id of p.queue) { if (out.length >= quota) return out; if (isNew(id) && !p.cards[id] && wordById(course, id)) out.push(id); }
   const levels = LEVELS.filter((l) => chosen.includes(l));
   if (!levels.length) return out;
+  // По кругу (решение дизайнера, 05.12.2026): сначала ещё не виденные слова уровня (от частых), потом виденные — от давно виденных
   const sk = p.skipped || {};
+  const seen = (id) => Math.max((p.cards[id] && (p.cards[id].at || p.cards[id].last)) || 0, sk[id] || 0);
   const pools = levels.map((l) => {
-    const ids = course.words.filter((w) => w.lvl === l && !p.cards[w.id] && !out.includes(w.id)).map((w) => w.id);
-    return [...ids.filter((id) => !sk[id]), ...ids.filter((id) => sk[id]).sort((a, b) => sk[a] - sk[b])];
+    const ids = course.words.filter((w) => w.lvl === l && isNew(w.id) && !out.includes(w.id)).map((w) => w.id);
+    return [...ids.filter((id) => !seen(id)), ...ids.filter((id) => seen(id)).sort((a, b) => seen(a) - seen(b))];
   });
   const rnd = seeded(course.id + dayKey());
   const next = levels.map(() => 0);
@@ -102,7 +105,7 @@ export function levelCounts(course, kinds) {
 // Сколько слов найдётся под выбор — для подписи и пустого состояния
 export function countFor(course, prefs) {
   const p = progress(course.id);
-  return { new: pickFresh(course, p, 1, prefs.levels).length, hard: known(course, p, 'hard', prefs.levels).length, almost: known(course, p, 'almost', prefs.levels).length };
+  return { new: pickFresh(course, p, 1, prefs.levels).length, learned: known(course, p, 'learned', prefs.levels).length };
 }
 
 // Очередь занятия: выбранные группы слов поровну (по одному по кругу), потом по порядку — «Важкі», «Майже вивчені», «Нові»
@@ -110,7 +113,7 @@ export function buildQueue(course, prefs) {
   const p = progress(course.id);
   const N = prefs.size === 'all' ? CONFIG.practiceAllCap : prefs.size;
   const kinds = kindsOf(prefs);
-  const order = ['hard', 'almost', 'new'].filter((k) => kinds.includes(k));
+  const order = ['learned', 'new'].filter((k) => kinds.includes(k));
   const pools = Object.fromEntries(order.map((k) => [k, k === 'new' ? pickFresh(course, p, N, prefs.levels) : known(course, p, k, prefs.levels)]));
   const take = Object.fromEntries(order.map((k) => [k, 0]));
   let total = 0;
@@ -219,7 +222,7 @@ export function dayGoal(course, now = Date.now()) {
   const fresh = (d.fresh || 0) + (d.knownNew || 0);
   const reviews = (d.reviews || 0) + (d.practice || 0);
   let toRepeat = 0;
-  for (const [id, c] of Object.entries(p.cards)) { const b = bucket(c); if ((b === 'hard' || b === 'almost') && wordById(course, id)) toRepeat++; }
+  for (const [id, c] of Object.entries(p.cards)) { const b = bucket(c); if (b === 'learned' && wordById(course, id)) toRepeat++; }
   const repeatNeed = Math.min(p.repeatGoal, reviews + toRepeat);
   return { fresh, reviews, newGoal: p.newGoal, repeatGoal: p.repeatGoal, done: fresh >= p.newGoal && reviews >= repeatNeed };
 }

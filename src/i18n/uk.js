@@ -79,7 +79,7 @@ export default {
     grammar: 'Граматика',
     mark: { hard: 'Важко', easy: 'Легко', learned: 'Вивчено' },
     recall: 'Згадай {lang}', sayAloud: 'Скажи вголос {lang} · {n} с', sayAloudGo: 'Скажи вголос {lang}', show: 'Показати відповідь', whatMeans: 'Що це означає?',
-    newWord: 'Нове слово · {n} / {total}', cardNew: 'Нове слово', cardReview: 'Повторення', meaning: 'Пояснення слова', compare: 'Порівняй', difference: 'У чому різниця', formsLink: '3 форми дієслова', synonymsLink: 'синоніми', skipToNew: 'Перейти до нових слів', skip: 'Пізніше', backToLearning: 'Вивчати знов', alreadyKnow: 'Уже знаю', prevWord: 'Попереднє слово', nextWord: 'Наступне слово',
+    newWord: 'Нове слово · {n} / {total}', cardNew: 'Нове слово', cardReview: 'Повторення', meaning: 'Пояснення слова', compare: 'Порівняй', difference: 'У чому різниця', formsLink: '3 форми дієслова', synonymsLink: 'синоніми', skipToNew: 'Перейти до нових слів', skip: 'Пізніше', backToNew: 'Повернути в нові', alreadyKnow: 'Уже знаю', prevWord: 'Попереднє слово', nextWord: 'Наступне слово',
     reviewDone: 'Повторення готово', reviewDoneCap: '{w} повторено', reviewDoneNext: 'Тепер — {x}.', examples: 'Приклади', synonyms: 'Синоніми',
     english: 'По-англійськи', native: 'Українською', rememberQ: 'Пам’ятаєш це слово?', firstLetter: 'Перша буква: {x}',
     rate: { again: 'Не пам’ятаю', againShort: 'Забуто', hard: 'Важко', good: 'Знаю', easy: 'Легко', remember: 'Пам’ятаю', dontKnow: 'Не знаю', forgot: 'Забуто', known: 'Знаю це слово', knownSub: 'у вивчені' },
@@ -126,7 +126,7 @@ export default {
   words: {
     title: 'Слова', inCourse: '{n} у курсі', all: 'Усі', learning: 'Вчу', learned: 'Вивчено', fresh: 'Нові',
     status: { learning: 'вчу', learned: 'вивчено', fresh: 'нове', reinforcing: 'закріплюється' },
-    empty: 'Тут поки порожньо', search: 'Пошук слова', clearSearch: 'Очистити пошук', notFound: 'Нічого не знайдено за «{q}»', returnToLearning: 'Повернути у вивчення', returned: '{w} — знову у вивченні', examples: 'Приклади',
+    empty: 'Тут поки порожньо', search: 'Пошук слова', clearSearch: 'Очистити пошук', notFound: 'Нічого не знайдено за «{q}»', returnToLearning: 'Повернути в нові', returned: '{w} — знову в нових', examples: 'Приклади',
     returnText: 'Слово у вивчених і більше не показується. Повернути його у вивчення? Воно знову з’явиться в заняттях зі статусом «вчу».', learnedOf: '{a} з {b}',
   },
   settings: {
