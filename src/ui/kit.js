@@ -420,7 +420,9 @@ function openGrammar(ex) {
     const items = gramItems(gramOf(ex.en), uiLang());
     render(html`<${Modal} cls="gram-modal" onClose=${close}>
       <div class="gram-modal__head"><div class="t-heading-h2">${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
-      <div class="gram-modal__ex"><div class="t-body-18-medium"><${Mark} text=${ex.en} /></div><div class="t-label-14 muted">${L(ex)}</div></div>
+      ${/* при «Сховати переклад» перевод примера скрыт и здесь; нажатие на пример — показать (05.12.2026) */ ''}
+      <div class=${cx('gram-modal__ex', getState().hideTr && 'hide-tr')} onClick=${(e) => { const x = e.currentTarget.querySelector('.tr'); if (x) x.classList.add('tr--shown'); }}>
+        <div class="t-body-18-medium"><${Mark} text=${ex.en} /></div><div class="t-label-14 muted tr">${L(ex)}</div></div>
       <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong">${it.title}</div><div class="t-body-15">${it.text}</div></div>`)}</div>
     </${Modal}>`, gramHost);
   });

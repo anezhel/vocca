@@ -103,7 +103,13 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
         : html`<${Button} variant="secondary" label=${t('lesson.backToLearning')} onClick=${() => onAnswer('hard')} />`}
       <button class="nav-arrow" onClick=${onNext} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`;
   // «Сховати переклад» (меню «⋯», 04.12.2026): переводы размыты, нажатие на размытый — показать
-  const reveal = (e) => { const el = e.target.closest && e.target.closest('.tr'); if (el && getState().hideTr) el.classList.toggle('tr--shown'); };
+  // «Сховати переклад» (05.12.2026): переводов не видно совсем; нажатие на пример — перевод этого примера,
+  // на другую карточку (слово, связанные слова) — переводы этой карточки. Остальные остаются скрытыми.
+  const reveal = (e) => {
+    if (!getState().hideTr || !e.target.closest) return;
+    const box = e.target.closest('.example') || e.target.closest('.card');
+    if (box) box.querySelectorAll('.tr').forEach((x) => x.classList.add('tr--shown'));
+  };
   return html`<${Screen} cls=${cx('screen--lesson screen--grey', getState().hideTr && 'hide-tr', enterCls(enter))} tone="today" bottom=${bottom} onClick=${reveal}>
     <${TopBar} onClose=${bar.onClose} total=${bar.total} done=${bar.done + 1} count=${bar.count || counter(lesson)} sound menu=${bar.menu} />
     <div class="word-pair">
