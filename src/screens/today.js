@@ -156,7 +156,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast 
         </div>`)}</div>`}
       </div>`;
   };
-  // строка и раскрытые темы — одной группой: между ними 2 px, как в макете 2.1a (а не 20, как между блоками экрана)
+  // строка и раскрытые темы — одной группой: между ними 1 px (с 05.12.2026; было 2), как в макете 2.1a (а не 20, как между блоками экрана)
   return html`<div class="colls-wrap"><button class=${cx('choice-row', tone && 'choice-row--' + tone, open && 'is-open')} aria-expanded=${open} onClick=${tap}>
       <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
       <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
