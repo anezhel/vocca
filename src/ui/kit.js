@@ -288,8 +288,18 @@ export function SearchField({ value, onInput, placeholder, clearLabel }) {
   </label>`;
 }
 
+// Пока открыт лист или окно, страница под ним не прокручивается (просьба дизайнера, 05.12.2026).
+// На iPhone overflow: hidden у body не держит прокрутку пальцем — поэтому body закрепляется (position: fixed) на текущем месте,
+// а после закрытия возвращается туда же. Прокручивается только содержимое окна.
+let locks = 0, savedY = 0;
+function lockScroll() {
+  if (locks++ === 0) { savedY = scrollY; Object.assign(document.body.style, { position: 'fixed', top: `-${savedY}px`, left: '0', right: '0', overflow: 'hidden' }); }
+  return () => { if (--locks === 0) { Object.assign(document.body.style, { position: '', top: '', left: '', right: '', overflow: '' }); scrollTo(0, savedY); } };
+}
+
 // Нижний лист (bottom sheet)
 export function Sheet({ onClose, children, cls }) {
+  useEffect(lockScroll, []);
   useEffect(() => { const k = (e) => e.key === 'Escape' && onClose && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
   return html`<div class="sheet-wrap" onClick=${onClose}>
     <div class=${cx('sheet', cls)} role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}><div class="sheet__grab"></div>${children}</div>
@@ -298,6 +308,7 @@ export function Sheet({ onClose, children, cls }) {
 
 // Модальное окно по центру экрана (например, «20 слів пройдено» в группах)
 export function Modal({ onClose, children, cls }) {
+  useEffect(lockScroll, []);
   useEffect(() => { const k = (e) => e.key === 'Escape' && onClose && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
   return html`<div class="modal-wrap" onClick=${onClose}>
     <div class=${cx('modal', cls)} role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}>${children}</div>
