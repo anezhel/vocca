@@ -39,7 +39,7 @@ const sfx = (w) => (/(ss|sh|ch|x|z|o)es$/i.test(w) ? '-es' : /[^aeiou]ies$/i.tes
 const BEN = { am: 'am', "'m": 'am', is: 'is', "'s": 'is', are: 'are', "'re": 'are', was: 'was', were: 'were' };
 const NG = { can: 'can’t', could: 'couldn’t', must: 'mustn’t', should: 'shouldn’t', would: 'wouldn’t', may: 'may not', might: 'might not', shall: 'shall not' };
 
-// Подробнее о временах (решение дизайнера, 05.12.2026): у времени три строки — «Здесь» (фраза из примера и смысл),
+// Подробнее о временах (решение дизайнера, 05.12.2026): у времени три строки — без подписи фраза из примера и смысл (подпись «Здесь» убрана по просьбе дизайнера),
 // «Формула» (с глаголом из примера), «Когда» (когда используем). Фраза — шестое поле кода (tools/gram/analyze.py).
 const base3 = (w) => { const x = w.toLowerCase(); return { has: 'have', does: 'do', goes: 'go', is: 'be' }[x] || (/[^aeiou]ies$/.test(x) ? x.slice(0, -3) + 'y' : /(ss|sh|ch|x|z|o)es$/.test(x) ? x.slice(0, -2) : x.replace(/s$/, '')); };
 const s3 = (w) => { const x = w.toLowerCase(); return { have: 'has', do: 'does', go: 'goes', be: 'is' }[x] || (/[^aeiou]y$/.test(x) ? x.slice(0, -1) + 'ies' : /(s|sh|ch|x|z|o)$/.test(x) ? x + 'es' : x + 's'); };
@@ -48,7 +48,7 @@ function tense(c, lang) {
   const T = (uk, ru) => (lang === 'ru' ? ru : uk);
   const q = (q0 || [a, b].filter(Boolean).join(' ')).replace(/'/g, '’');
   const Q = q ? `«${q.charAt(0).toUpperCase() + q.slice(1)}» — ` : '';
-  const L = (here, formula, when) => [[T('Тут:', 'Здесь:'), Q + here], [T('Формула:', 'Формула:'), formula], [T('Коли:', 'Когда:'), when]];
+  const L = (here, formula, when) => [['', Q + here], [T('Формула:', 'Формула:'), formula], [T('Коли:', 'Когда:'), when]];
   const all = T('для всіх осіб', 'для всех лиц');
   const wPS = T('звички й повторювані дії, факти, постійні стани, розклади: always, usually, every day.', 'привычки и повторяющиеся действия, факты, постоянные состояния, расписания: always, usually, every day.');
   const wPAST = T('завершені дії в минулому: yesterday, last year, ago, in 2020.', 'законченные действия в прошлом: yesterday, last year, ago, in 2020.');

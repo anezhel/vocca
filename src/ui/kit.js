@@ -423,7 +423,7 @@ function openGrammar(ex) {
       ${/* при «Сховати переклад» перевод примера скрыт и здесь; нажатие на пример — показать (05.12.2026) */ ''}
       <div class=${cx('gram-modal__ex', getState().hideTr && 'hide-tr')} onClick=${(e) => { const x = e.currentTarget.querySelector('.tr'); if (x) x.classList.add('tr--shown'); }}>
         <div class="t-body-18-medium"><${Mark} text=${ex.en} /></div><div class="t-label-14 muted tr">${L(ex)}</div></div>
-      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => html`<div class="t-body-15 gram-item__line"><b>${l}</b> ${t}</div>`) : html`<div class="t-body-15">${it.text}</div>`}</div>`)}</div>
+      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => html`<div class="t-body-15 gram-item__line">${l && html`<b>${l}</b> `}${t}</div>`) : html`<div class="t-body-15">${it.text}</div>`}</div>`)}</div>
     </${Modal}>`, gramHost);
   });
 }
