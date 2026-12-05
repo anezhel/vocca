@@ -1,0 +1,79 @@
+secure|1|WISH|We wish our job were more secure.|Шкода, що наша робота не надійніша.|Жаль, что наша работа не надёжнее.
+seeker|1|NDEF|Job seekers, who often wait for months, need support.|Шукачі роботи, які часто чекають місяцями, потребують підтримки.|Ищущие работу, которые часто ждут месяцами, нуждаются в поддержке.
+selection|1|SHDH|They should have made a better selection of songs.|Їм слід було краще дібрати пісні.|Им стоило лучше подобрать песни.
+self|1|ASIF|After the holiday, he felt as if he were his old self again.|Після відпустки він почувався так, ніби знову став собою.|После отпуска он чувствовал себя так, будто снова стал собой.
+senior|1|MUSTH|The senior staff must have known about it.|Мабуть, старші працівники про це знали.|Наверное, старшие сотрудники об этом знали.
+sequence|1|MIGHTH|The numbers might have been in the wrong sequence.|Можливо, числа йшли в неправильній послідовності.|Возможно, числа шли в неправильной последовательности.
+session|1|PASTPC|They had been training for an hour when the session ended.|Вони тренувалися годину, коли заняття скінчилося.|Они тренировались час, когда занятие закончилось.
+settle|1|C3|If they had settled the problem earlier, nobody would have left.|Якби вони вирішили проблему раніше, ніхто б не пішов.|Если бы они решили проблему раньше, никто бы не ушёл.
+settle|2|FP|By next summer, they will have settled in Canada.|До наступного літа вони оселяться в Канаді.|К следующему лету они поселятся в Канаде.
+settler|1|BEUSED|The first settlers were used to hard work.|Перші поселенці звикли до тяжкої праці.|Первые поселенцы привыкли к тяжёлому труду.
+shadow|1|MUSTH|It must have been just a shadow on the wall.|Мабуть, то була лише тінь на стіні.|Наверное, это была просто тень на стене.
+shallow|1|SHDH|You shouldn't have jumped into such shallow water.|Тобі не слід було стрибати в таку мілку воду.|Тебе не стоило прыгать в такую мелкую воду.
+shaped|1|HAVEDONE|We had a cake shaped like a heart made for the party.|Нам спекли торт у формі серця для вечірки.|Нам испекли торт в форме сердца для вечеринки.
+shelter|1|WISHPP|The hikers wish they had found shelter before the storm.|Туристи шкодують, що не знайшли укриття до бурі.|Туристы жалеют, что не нашли укрытие до бури.
+shocking|1|C3|If we had known the shocking truth, we wouldn't have trusted him.|Якби ми знали шокуючу правду, то не довіряли б йому.|Если бы мы знали шокирующую правду, мы бы ему не доверяли.
+shooting|1|PASTPC|The crew had been shooting the film for months.|Знімальна група знімала фільм кілька місяців.|Съёмочная группа снимала фильм несколько месяцев.
+shooting|2|MIGHTH|The noise might have been from a shooting nearby.|Можливо, шум був від стрілянини поблизу.|Возможно, шум был от стрельбы неподалёку.
+shore|1|RATHER|We'd rather walk along the shore.|Ми воліли б прогулятися берегом.|Мы бы лучше прогулялись по берегу.
+short-term|1|SHDH|They should have thought beyond short-term profit.|Їм слід було думати не лише про короткострокову вигоду.|Им стоило думать не только о краткосрочной выгоде.
+shortly|1|FP|By the time you arrive, we will have left shortly before.|Коли ви приїдете, ми вже поїдемо незадовго до того.|Когда вы приедете, мы уже уедем незадолго до этого.
+shot|1|IFONLY|If only he had taken that shot!|Якби ж він тоді вдарив по м’ячу!|Если бы только он тогда ударил!
+shot|2|HAVEDONE|We had the best shots printed.|Нам надрукували найкращі знімки.|Нам напечатали лучшие снимки.
+sibling|1|NDEF|Her siblings, who live abroad, came for the wedding.|Її брати й сестри, які живуть за кордоном, приїхали на весілля.|Её братья и сёстры, которые живут за границей, приехали на свадьбу.
+signature|1|MUSTH|Someone must have copied his signature.|Мабуть, хтось підробив його підпис.|Наверное, кто-то подделал его подпись.
+significantly|1|THEMORE|The more you practice, the more significantly you improve.|Що більше практикуєшся, то значніший прогрес.|Чем больше практикуешься, тем значительнее прогресс.
+silence|1|ASIF|There was a long silence, as if nobody knew what to say.|Запала довга тиша, ніби ніхто не знав, що сказати.|Повисла долгая тишина, будто никто не знал, что сказать.
+skilled|1|WISH|We wish we were more skilled at cooking.|Шкода, що ми не вправніші в кулінарії.|Жаль, что мы не умелее в кулинарии.
+skull|1|MIGHTH|The skull could have been thousands of years old.|Черепу могло бути тисячі років.|Черепу могло быть тысячи лет.
+slave|1|NDEF|The slaves, who worked on farms, had no rights.|Раби, які працювали на фермах, не мали прав.|Рабы, которые работали на фермах, не имели прав.
+slight|1|MUSTH|There must have been a slight mistake.|Мабуть, сталася незначна помилка.|Наверное, произошла небольшая ошибка.
+slip|1|SHDH|They should have warned people they could slip on the ice.|Їм слід було попередити людей, що можна послизнутися на льоду.|Им стоило предупредить людей, что можно поскользнуться на льду.
+so-called|1|C3|If the so-called expert had checked, we wouldn't have lost money.|Якби так званий експерт перевірив, ми не втратили б гроші.|Если бы так называемый эксперт проверил, мы бы не потеряли деньги.
+somehow|1|MUSTH|The dog must have got out somehow.|Мабуть, пес якось вибрався.|Наверное, собака как-то выбралась.
+sometime|1|WISH|We wish we could meet sometime soon.|Шкода, що ми не можемо скоро зустрітися.|Жаль, что мы не можем скоро встретиться.
+soul|1|ASIF|She sang as if her soul were in every word.|Вона співала так, ніби в кожне слово вкладала душу.|Она пела так, будто в каждое слово вкладывала душу.
+speculation|1|BEUSED|Actors are used to speculation about their lives.|Актори звикли до чуток про своє життя.|Актёры привыкли к слухам о своей жизни.
+spiritual|1|MIGHTH|The trip might have been a spiritual experience.|Можливо, подорож стала духовним досвідом.|Возможно, поездка стала духовным опытом.
+spite|1|C3|In spite of the rain, we would have gone if the car had started.|Попри дощ, ми б поїхали, якби машина завелася.|Несмотря на дождь, мы бы поехали, если бы машина завелась.
+spoil|1|SHDH|You shouldn't have spoiled the ending of the film.|Тобі не слід було розповідати, чим закінчиться фільм.|Тебе не стоило рассказывать, чем закончится фильм.
+spoil|2|WISHPP|Their grandparents wish they hadn't spoiled the kids so much.|Бабуся з дідусем шкодують, що так балували дітей.|Бабушка с дедушкой жалеют, что так баловали детей.
+spokesperson|1|PASTPC|The spokesperson had been answering questions all morning.|Речник увесь ранок відповідав на запитання.|Пресс-секретарь всё утро отвечал на вопросы.
+sponsor|1|FP|By March, we will have found a new sponsor.|До березня ми знайдемо нового спонсора.|К марту мы найдём нового спонсора.
+sponsorship|1|MIGHTH|Without sponsorship, the team could have closed.|Без спонсорства команда могла б закритися.|Без спонсорства команда могла бы закрыться.
+sporting|1|BEUSED|The town isn't used to big sporting events.|Місто не звикло до великих спортивних подій.|Город не привык к крупным спортивным событиям.
+stall|1|NDEF|The stall, which sells fresh fruit, opens at seven.|Ятка, де продають свіжі фрукти, відкривається о сьомій.|Ларёк, где продают свежие фрукты, открывается в семь.
+starve|1|C3|If the rescuers hadn't come, the animals would have starved.|Якби рятувальники не прийшли, тварини померли б з голоду.|Если бы спасатели не пришли, животные бы умерли от голода.
+steam|1|MUSTH|The window must have been covered in steam.|Мабуть, вікно запітніло.|Наверное, окно запотело.
+steel|1|SHDH|They should have used steel instead of wood.|Їм слід було використати сталь замість дерева.|Им стоило использовать сталь вместо дерева.
+sticky|1|WISH|The kids wish their hands weren't so sticky.|Діти хотіли б, щоб їхні руки не були такі липкі.|Дети хотели бы, чтобы их руки не были такими липкими.
+stiff|1|ASIF|He walked as if his legs were stiff.|Він ішов так, ніби в нього затерпли ноги.|Он шёл так, будто у него затекли ноги.
+stiff|2|PASTPC|Our necks were stiff because we had been sitting at the computer all day.|У нас затерпли шиї, бо ми цілий день сиділи за комп’ютером.|У нас затекли шеи, потому что мы весь день сидели за компьютером.
+stroke|1|MIGHTH|He could have had a stroke.|У нього міг статися інсульт.|У него мог случиться инсульт.
+stroke|2|GETDONE|She got the last brush strokes added by the artist.|Останні мазки за неї додав художник.|Последние мазки за неё добавил художник.
+stunning|1|C3|If you had come, you would have seen the stunning view.|Якби ви прийшли, то побачили б приголомшливий краєвид.|Если бы вы пришли, вы бы увидели потрясающий вид.
+subsequently|1|PASTPC|They had been working together and subsequently became friends.|Вони працювали разом, а згодом стали друзями.|Они работали вместе, а позже стали друзьями.
+suffering|1|SHDH|They should have done more to stop the suffering.|Їм слід було зробити більше, щоб припинити страждання.|Им стоило сделать больше, чтобы прекратить страдания.
+sum|1|MUSTH|The repairs must have cost a large sum.|Мабуть, ремонт коштував чималу суму.|Наверное, ремонт стоил большую сумму.
+super|1|IFONLY|If only the weather were this super every day!|Якби ж щодня була така чудова погода!|Если бы только каждый день была такая чудесная погода!
+surrounding|1|NDEF|The surrounding hills, which are covered in forest, are beautiful.|Навколишні пагорби, вкриті лісом, дуже гарні.|Окрестные холмы, которые покрыты лесом, очень красивы.
+survival|1|BEUSED|People in the desert are used to fighting for survival.|Люди в пустелі звикли боротися за виживання.|Люди в пустыне привыкли бороться за выживание.
+survivor|1|MIGHTH|There might have been more survivors.|Можливо, вижило більше людей.|Возможно, выжило больше людей.
+swear|1|SHDH|He shouldn't have sworn in front of the kids.|Йому не слід було лаятися при дітях.|Ему не стоило ругаться при детях.
+swear|2|WISHPP|They wish they hadn't sworn to keep the secret.|Вони шкодують, що присягнулися берегти таємницю.|Они жалеют, что поклялись хранить тайну.
+sympathetic|1|WISH|We wish the manager were more sympathetic.|Шкода, що керівник не співчутливіший.|Жаль, что руководитель не отзывчивее.
+tag|1|HAVEDONE|We had the name tags printed for the guests.|Нам надрукували бейджі з іменами для гостей.|Нам напечатали бейджи с именами для гостей.
+tale|1|ASIF|Their trip sounded as if it were a fairy tale.|Їхня подорож звучала, як казка.|Их поездка звучала, будто сказка.
+tank|1|MUSTH|The tank must have been empty.|Мабуть, бак був порожній.|Наверное, бак был пуст.
+tank|2|GETDONE|We got the water tank cleaned.|Нам почистили резервуар для води.|Нам почистили резервуар для воды.
+tap|1|SHDH|You should have turned off the tap.|Тобі слід було закрити кран.|Тебе стоило закрыть кран.
+tear|1|C3|If he had been more careful, he wouldn't have torn his jacket.|Якби він був обережнішим, то не порвав би куртки.|Если бы он был осторожнее, он бы не порвал куртку.
+technological|1|FP|By 2040, technological progress will have changed our lives.|До 2040 року технологічний прогрес змінить наше життя.|К 2040 году технологический прогресс изменит нашу жизнь.
+teens|1|WISHPP|She wishes she had travelled more in her teens.|Вона шкодує, що мало подорожувала в підлітковому віці.|Она жалеет, что мало путешествовала в подростковом возрасте.
+temple|1|MIGHTH|The temple could have been built by the Romans.|Храм могли збудувати римляни.|Храм могли построить римляне.
+terms|1|RATHER|We'd rather discuss the terms first.|Ми воліли б спочатку обговорити умови.|Мы бы предпочли сначала обсудить условия.
+terms|2|PASTPC|They had been negotiating the terms for weeks.|Вони тижнями узгоджували умови.|Они неделями согласовывали условия.
+terribly|1|MUSTH|They must have been terribly worried.|Мабуть, вони страшенно хвилювалися.|Наверное, они ужасно волновались.
+terrify|1|BEUSED|Spiders used to terrify him, but he's used to them now.|Колись павуки жахали його, але тепер він до них звик.|Раньше пауки его пугали, но теперь он к ним привык.
+territory|1|NDEF|The territory, which once belonged to Spain, is now independent.|Територія, що колись належала Іспанії, тепер незалежна.|Территория, которая когда-то принадлежала Испании, теперь независима.
+terror|1|ASIF|The child screamed in terror, as if he had seen a ghost.|Дитина закричала від жаху, ніби побачила привида.|Ребёнок закричал от ужаса, будто увидел привидение.

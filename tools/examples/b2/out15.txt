@@ -1,0 +1,82 @@
+former|1|NDEF|His former boss, who now lives in Spain, called him.|Його колишній начальник, який тепер живе в Іспанії, подзвонив йому.|Его бывший начальник, который теперь живёт в Испании, позвонил ему.
+formerly|1|MUSTH|The building must have formerly been a factory.|Мабуть, раніше ця будівля була заводом.|Наверное, раньше это здание было заводом.
+fortune|1|C3|If he had invested wisely, he would have made a fortune.|Якби він розумно вклав гроші, то заробив би статок.|Если бы он разумно вложил деньги, он бы заработал состояние.
+fortune|2|WISH|We wish we could tell our fortune.|Шкода, що ми не можемо дізнатися свою долю.|Жаль, что мы не можем узнать свою судьбу.
+forum|1|SHDH|You should have asked on the forum.|Тобі слід було запитати на форумі.|Тебе стоило спросить на форуме.
+fossil|1|MIGHTH|The fossil might have been millions of years old.|Скам’янілість могла мати мільйони років.|Окаменелости могли быть миллионы лет.
+found|1|NDEF|The school, which was founded in 1900, is the oldest in town.|Школа, заснована в 1900 році, — найстаріша в місті.|Школа, которую основали в 1900 году, — старейшая в городе.
+foundation|1|HAVEDONE|We had the foundation of the house checked.|Нам перевірили фундамент будинку.|Нам проверили фундамент дома.
+foundation|2|WISHPP|The foundation wishes it had raised more money.|Фонд шкодує, що не зібрав більше грошей.|Фонд жалеет, что не собрал больше денег.
+founder|1|PASTPC|The founder had been running the company for forty years.|Засновник керував компанією сорок років.|Основатель руководил компанией сорок лет.
+fraction|1|BEUSED|Kids aren't used to working with fractions.|Діти не звикли працювати з дробами.|Дети не привыкли работать с дробями.
+fraction|2|MUSTH|Only a fraction of people must have known the truth.|Мабуть, лише частка людей знала правду.|Наверное, лишь небольшая часть людей знала правду.
+fragment|1|C3|If they hadn't found that fragment, they wouldn't have understood the story.|Якби вони не знайшли того фрагмента, то не зрозуміли б історії.|Если бы они не нашли тот фрагмент, они бы не поняли историю.
+fraud|1|SHDH|The bank should have noticed the fraud.|Банкові слід було помітити шахрайство.|Банку стоило заметить мошенничество.
+freely|1|WISH|We wish we could travel freely.|Шкода, що ми не можемо вільно подорожувати.|Жаль, что мы не можем свободно путешествовать.
+frequency|1|THEMORE|The higher the frequency, the higher the sound.|Що вища частота, то вищий звук.|Чем выше частота, тем выше звук.
+fully|1|FP|By next week, she will have fully recovered.|До наступного тижня вона повністю одужає.|К следующей неделе она полностью выздоровеет.
+fundamental|1|MIGHTH|There might have been a fundamental mistake in the plan.|Можливо, у плані була принципова помилка.|Возможно, в плане была фундаментальная ошибка.
+fundamentally|1|ASIF|They behave as if they were fundamentally different.|Вони поводяться так, ніби вони принципово різні.|Они ведут себя так, будто они принципиально разные.
+funding|1|C3|If the project had got funding, it would have continued.|Якби проєкт отримав фінансування, він тривав би.|Если бы проект получил финансирование, он бы продолжался.
+furious|1|MUSTH|She must have been furious when she found out.|Мабуть, вона розлютилася, коли дізналася.|Наверное, она была в ярости, когда узнала.
+gaming|1|RATHER|He'd rather spend money on gaming than on clothes.|Він волів би витрачати гроші на ігри, ніж на одяг.|Он бы лучше тратил деньги на игры, чем на одежду.
+gang|1|PASTPC|The gang had been stealing cars for months.|Банда місяцями крала машини.|Банда месяцами угоняла машины.
+gang|2|IFONLY|If only the whole gang could come to the party!|Якби ж уся компанія могла прийти на вечірку!|Если бы только вся компания могла прийти на вечеринку!
+gender|1|SHDH|The form shouldn't have asked about gender.|Бланк не мав питати про стать.|Бланку не стоило спрашивать о поле.
+gene|1|MIGHTH|A single gene could have caused the disease.|Хворобу міг спричинити один ген.|Болезнь мог вызвать один ген.
+genetic|1|BEUSED|Doctors are used to doing genetic tests now.|Лікарі вже звикли робити генетичні тести.|Врачи уже привыкли делать генетические тесты.
+gig|1|C3|If we had bought tickets earlier, we would have gone to the gig.|Якби ми купили квитки раніше, то пішли б на концерт.|Если бы мы купили билеты раньше, мы бы пошли на концерт.
+globalization|1|NDEF|Globalization, which has changed the world, has good and bad sides.|Глобалізація, яка змінила світ, має добрі й погані сторони.|Глобализация, которая изменила мир, имеет хорошие и плохие стороны.
+globe|1|WISH|The kids wish they had a globe in their room.|Діти хотіли б мати глобус у кімнаті.|Дети хотели бы иметь глобус в комнате.
+globe|2|FP|By the end of the trip, they will have traveled across the globe.|До кінця подорожі вони об’їдуть усю земну кулю.|К концу путешествия они объедут весь земной шар.
+golden|1|ASIF|The sand looked golden, as if it were made of gold.|Пісок здавався золотим, ніби був із золота.|Песок казался золотым, будто был из золота.
+goodness|1|MUSTH|Her goodness must have touched everyone.|Мабуть, її доброта зворушила всіх.|Наверное, её доброта тронула всех.
+goodness|2|C3|Goodness, if we had known, we would have helped!|Боже, якби ми знали, то допомогли б!|Боже, если бы мы знали, мы бы помогли!
+govern|1|SHDH|The new party should have governed better.|Новій партії слід було керувати краще.|Новой партии стоило править лучше.
+governor|1|NDEF|The governor, who was elected last year, visited our school.|Губернатор, обраний торік, відвідав нашу школу.|Губернатор, которого избрали в прошлом году, посетил нашу школу.
+grand|1|WISHPP|We wish we had seen the grand opening.|Шкода, що ми не бачили урочистого відкриття.|Жаль, что мы не видели торжественного открытия.
+grant|1|C3|If she hadn't got the grant, she couldn't have studied abroad.|Якби вона не отримала гранту, то не змогла б навчатися за кордоном.|Если бы она не получила грант, она не смогла бы учиться за границей.
+graphic|1|HAVEDONE|We had our logo made by a graphic designer.|Логотип нам зробив графічний дизайнер.|Логотип нам сделал графический дизайнер.
+graphics|1|WISH|Gamers wish the graphics were better.|Гравці хотіли б кращої графіки.|Игроки хотели бы лучшую графику.
+greatly|1|MUSTH|The news must have greatly surprised them.|Мабуть, новина їх дуже здивувала.|Наверное, новость их очень удивила.
+greenhouse|1|PASTPC|Grandpa had been growing tomatoes in the greenhouse for years.|Дідусь роками вирощував помідори в теплиці.|Дедушка годами выращивал помидоры в теплице.
+grocery|1|RATHER|We'd rather go to the small grocery near our house.|Ми воліли б піти в маленький продуктовий біля дому.|Мы бы лучше пошли в маленький продуктовый у дома.
+grocery|2|GETDONE|We got our grocery shopping delivered.|Нам доставили продукти.|Нам доставили продукты.
+harbor|1|NDEF|The harbor, where the fishing boats stay, is very old.|Гавань, де стоять рибальські човни, дуже стара.|Гавань, где стоят рыбацкие лодки, очень старая.
+harm|1|MIGHTH|The chemicals might have caused harm to the fish.|Хімікати могли зашкодити рибі.|Химикаты могли навредить рыбе.
+healthcare|1|WISH|Many people wish healthcare were free.|Багато хто хотів би, щоб медицина була безкоштовною.|Многие хотели бы, чтобы здравоохранение было бесплатным.
+hearing|1|SHDH|He should have had his hearing tested.|Йому слід було перевірити слух.|Ему стоило проверить слух.
+heaven|1|ASIF|The cake tasted as if it had come from heaven.|Торт був на смак, ніби з небес.|Торт был на вкус как будто с небес.
+heel|1|MUSTH|She must have hurt her heel when she fell.|Мабуть, вона забила п’ятку, коли впала.|Наверное, она ушибла пятку, когда упала.
+heel|2|HAVEDONE|She had the heel of her shoe fixed.|Їй полагодили підбор.|Ей починили каблук.
+hell|1|C3|If we had stayed longer, it would have been hell.|Якби ми залишилися довше, це було б пекло.|Если бы мы остались дольше, это был бы ад.
+helmet|1|SHDH|He should have worn a helmet.|Йому слід було вдягнути шолом.|Ему стоило надеть шлем.
+hidden|1|PASTPC|The hidden cat had been sleeping under the bed all day.|Схований кіт цілий день спав під ліжком.|Спрятавшийся кот весь день спал под кроватью.
+hip|1|C3|If she hadn't fallen, she wouldn't have broken her hip.|Якби вона не впала, то не зламала б стегно.|Если бы она не упала, она бы не сломала бедро.
+historian|1|NDEF|The historian, who studied the war for years, wrote a new book.|Історик, який роками вивчав війну, написав нову книжку.|Историк, который годами изучал войну, написал новую книгу.
+hollow|1|MUSTH|The tree must have been hollow inside.|Мабуть, дерево було порожнисте всередині.|Наверное, дерево было полым внутри.
+holy|1|BEUSED|Pilgrims are used to walking to holy places.|Паломники звикли ходити до святих місць пішки.|Паломники привыкли ходить к святым местам пешком.
+honor|1|WISH|We wish we had the honor of meeting her.|Шкода, що ми не мали честі з нею познайомитися.|Жаль, что у нас нет чести с ней познакомиться.
+hook|1|MIGHTH|The fish could have escaped from the hook.|Риба могла зірватися з гачка.|Рыба могла сорваться с крючка.
+household|1|THEMORE|The bigger the household, the higher the bills.|Що більша сім’я, то більші рахунки.|Чем больше семья, тем больше счета.
+housing|1|WISH|Young people wish housing were cheaper.|Молодь хотіла б, щоб житло було дешевшим.|Молодёжь хотела бы, чтобы жильё было дешевле.
+humorous|1|ASIF|He told the story as if it were humorous, but it was sad.|Він розповів історію так, ніби вона гумористична, а вона була сумна.|Он рассказал историю так, будто она юмористическая, а она была грустной.
+humor|1|IFONLY|If only he had a better sense of humor!|Якби ж у нього було краще почуття гумору!|Если бы только у него было лучше чувство юмора!
+hunger|1|PASTPC|People had been suffering from hunger for months.|Люди місяцями страждали від голоду.|Люди месяцами страдали от голода.
+hunting|1|WISHPP|He wishes he had never gone hunting.|Він шкодує, що пішов на полювання.|Он жалеет, что пошёл на охоту.
+icon|1|SHDH|You should have clicked the blue icon.|Тобі слід було натиснути синю іконку.|Тебе стоило нажать синюю иконку.
+icon|2|NDEF|The singer, who is a style icon, has millions of fans.|Співачка, ікона стилю, має мільйони шанувальників.|Певица, икона стиля, имеет миллионы поклонников.
+ID|1|C3|If you had brought your ID, they would have let you in.|Якби ви взяли посвідчення, вас пустили б.|Если бы вы взяли удостоверение, вас бы пустили.
+illustration|1|HAVEDONE|We had the illustrations done by a famous artist.|Ілюстрації нам зробив відомий художник.|Иллюстрации нам сделал известный художник.
+immigration|1|MUSTH|The line at immigration must have been very long.|Мабуть, черга на паспортному контролі була дуже довга.|Наверное, очередь на паспортном контроле была очень длинной.
+immigration|2|FP|By 2030, immigration will have changed the city.|До 2030 року імміграція змінить місто.|К 2030 году иммиграция изменит город.
+immune|1|MIGHTH|She might have been immune to the virus.|Можливо, вона була несприйнятлива до вірусу.|Возможно, у неё был иммунитет к вирусу.
+immune|2|BEUSED|Our bodies get used to it and become immune.|Організм звикає й стає несприйнятливим.|Организм привыкает и становится невосприимчивым.
+implication|1|SHDH|They should have thought about the implications.|Їм слід було подумати про наслідки.|Им стоило подумать о последствиях.
+implication|2|ASIF|He smiled as if there were some implication in her words.|Він усміхнувся, ніби в її словах був натяк.|Он улыбнулся, будто в её словах был намёк.
+imply|1|MUSTH|She must have implied that she was unhappy.|Мабуть, вона натякала, що незадоволена.|Наверное, она намекала, что недовольна.
+impose|1|C3|If the city hadn't imposed new rules, the traffic would have got worse.|Якби місто не запровадило нових правил, затори посилилися б.|Если бы город не ввёл новые правила, пробки бы усилились.
+inch|1|MIGHTH|One more inch, and the car could have hit the wall.|Ще дюйм — і машина могла б ударитися об стіну.|Ещё дюйм — и машина могла бы удариться о стену.
+incident|1|NDEF|The incident, which happened at night, is being investigated.|Інцидент, що стався вночі, розслідують.|Инцидент, который произошёл ночью, расследуют.
+incorrect|1|WISHPP|He wishes he hadn't given incorrect information.|Він шкодує, що дав неправильну інформацію.|Он жалеет, что дал неправильную информацию.
+independence|1|PASTPC|The country had been fighting for independence for years.|Країна роками боролася за незалежність.|Страна годами боролась за независимость.

@@ -1,0 +1,82 @@
+miner|1|PASTPC|The miners had been working underground for ten hours.|Шахтарі працювали під землею десять годин.|Шахтёры работали под землёй десять часов.
+mineral|1|MUSTH|The water must have contained a lot of minerals.|Мабуть, вода містила багато мінералів.|Наверное, вода содержала много минералов.
+minister|1|SHDH|The minister should have resigned.|Міністрові слід було піти у відставку.|Министру стоило уйти в отставку.
+minor|1|MIGHTH|It might have been a minor mistake.|Можливо, це була дрібна помилка.|Возможно, это была незначительная ошибка.
+miserable|1|C3|If it hadn't rained all week, the holiday wouldn't have been so miserable.|Якби цілий тиждень не йшов дощ, відпустка не була б такою жалюгідною.|Если бы всю неделю не шёл дождь, отпуск не был бы таким ужасным.
+mission|1|FP|By next year, the mission will have reached Mars.|До наступного року місія досягне Марса.|К следующему году миссия достигнет Марса.
+mode|1|SHDH|You should have put your phone in silent mode.|Тобі слід було ввімкнути беззвучний режим.|Тебе стоило включить беззвучный режим.
+modify|1|HAVEDONE|We had the car modified for the race.|Машину нам переробили для перегонів.|Машину нам переделали для гонок.
+monster|1|ASIF|The kids screamed as if they had seen a monster.|Діти закричали, ніби побачили чудовисько.|Дети закричали, будто увидели чудовище.
+monthly|1|WISH|We wish our monthly bills were lower.|Шкода, що щомісячні рахунки такі великі.|Жаль, что ежемесячные счета такие большие.
+moral|1|NDEF|The story, whose moral is simple, is popular with kids.|Історія з простою мораллю подобається дітям.|История, мораль которой проста, нравится детям.
+mosque|1|MUSTH|The mosque must have been built centuries ago.|Мабуть, мечеть збудували кілька століть тому.|Наверное, мечеть построили несколько веков назад.
+motion|1|BEUSED|Sailors are used to the motion of the ship.|Моряки звикли до хитавиці.|Моряки привыкли к качке.
+motor|1|GETDONE|We got the boat motor repaired.|Нам полагодили мотор човна.|Нам починили мотор лодки.
+mount|1|PASTPC|Pressure had been mounting for weeks.|Тиск зростав тижнями.|Давление нарастало неделями.
+mount|2|HAVEDONE|We had the TV mounted on the wall.|Нам повісили телевізор на стіну.|Нам повесили телевизор на стену.
+moving|1|C3|If you had seen the film, you would have cried — it was so moving.|Якби ви бачили фільм, то заплакали б — він такий зворушливий.|Если бы вы видели фильм, вы бы заплакали — он такой трогательный.
+multiple|1|MIGHTH|There could have been multiple reasons.|Могло бути кілька причин.|Могло быть несколько причин.
+multiply|1|BEUSED|The kids are used to multiplying in their heads.|Діти звикли множити в умі.|Дети привыкли умножать в уме.
+myth|1|ASIF|He told the story as if it were an old myth.|Він розповідав історію, ніби давній міф.|Он рассказывал историю, будто древний миф.
+naked|1|WISHPP|He wishes he hadn't walked around naked when the neighbors could see.|Він шкодує, що ходив голяка, коли його могли бачити сусіди.|Он жалеет, что ходил голым, когда его могли видеть соседи.
+navigation|1|C3|If the navigation had worked, we wouldn't have got lost.|Якби навігація працювала, ми б не заблукали.|Если бы навигация работала, мы бы не заблудились.
+nearby|1|RATHER|We'd rather stay at a hotel nearby.|Ми воліли б зупинитися в готелі поблизу.|Мы бы лучше остановились в отеле неподалёку.
+necessity|1|SHDH|They should have seen the necessity of a backup plan.|Їм слід було побачити необхідність запасного плану.|Им стоило увидеть необходимость запасного плана.
+nerve|1|MUSTH|It must have taken a lot of nerve to say that.|Мабуть, щоб це сказати, знадобилося чимало сміливості.|Наверное, чтобы это сказать, понадобилось немало смелости.
+newly|1|NDEF|The newly opened café, which serves great coffee, is always full.|Нове кафе, де подають чудову каву, завжди повне.|Новое кафе, где подают отличный кофе, всегда полно.
+norm|1|BEUSED|We're used to it — here it's the norm.|Ми звикли — тут це норма.|Мы привыкли — здесь это норма.
+notion|1|WISH|We wish we had some notion of what to expect.|Шкода, що ми не уявляємо, чого чекати.|Жаль, что мы не представляем, чего ожидать.
+novelist|1|PASTPC|The novelist had been writing the book for ten years.|Письменник писав книжку десять років.|Писатель писал книгу десять лет.
+nursing|1|WISHPP|She wishes she had chosen nursing.|Вона шкодує, що не обрала медсестринство.|Она жалеет, что не выбрала профессию медсестры.
+nursing|2|MIGHTH|Good nursing could have saved him.|Добрий догляд міг його врятувати.|Хороший уход мог его спасти.
+obey|1|SHDH|The dog should have obeyed the command.|Пес мав послухатися команди.|Собаке стоило послушаться команды.
+obligation|1|NDEF|Taxes, which are an obligation, must be paid every year.|Податки, наш обов’язок, треба сплачувати щороку.|Налоги, которые являются обязанностью, нужно платить каждый год.
+observation|1|FP|By the end of the study, they will have made a thousand observations.|До кінця дослідження вони зроблять тисячу спостережень.|К концу исследования они сделают тысячу наблюдений.
+observer|1|MUSTH|A careful observer must have noticed the change.|Мабуть, уважний спостерігач помітив зміну.|Наверное, внимательный наблюдатель заметил изменение.
+occupation|1|C3|If he had chosen a different occupation, he would have been happier.|Якби він обрав іншу професію, то був би щасливішим.|Если бы он выбрал другую профессию, он был бы счастливее.
+occupation|2|PASTPC|People had been living under occupation for years.|Люди роками жили під окупацією.|Люди годами жили под оккупацией.
+offense|1|SHDH|He should have known it was an offense.|Йому слід було знати, що це правопорушення.|Ему стоило знать, что это правонарушение.
+offense|2|ASIF|She looked at him as if he had caused great offense.|Вона подивилася на нього так, ніби він її глибоко образив.|Она посмотрела на него так, будто он её сильно обидел.
+offend|1|WISHPP|We wish we hadn't offended her.|Шкода, що ми її образили.|Жаль, что мы её обидели.
+offender|1|MIGHTH|The offender could have gone to prison.|Правопорушник міг потрапити до в’язниці.|Правонарушитель мог попасть в тюрьму.
+offensive|1|SHDH|He shouldn't have made such an offensive joke.|Йому не слід було так образливо жартувати.|Ему не стоило так оскорбительно шутить.
+opening|1|C3|If we had come earlier, we would have seen the opening.|Якби ми прийшли раніше, то побачили б відкриття.|Если бы мы пришли раньше, мы бы увидели открытие.
+opening|2|MUSTH|The mouse must have come in through a small opening.|Мабуть, миша пролізла крізь маленький отвір.|Наверное, мышь пролезла через маленькое отверстие.
+openly|1|WISH|We wish they talked more openly.|Шкода, що вони не говорять відвертіше.|Жаль, что они не говорят откровеннее.
+operator|1|HAVEDONE|We had our call transferred by the operator.|Наш дзвінок переключив оператор.|Наш звонок переключил оператор.
+opposed|1|NDEF|The neighbors, who were opposed to the plan, wrote a letter.|Сусіди, які були проти плану, написали листа.|Соседи, которые были против плана, написали письмо.
+opposition|1|FP|By the election, the opposition will have grown stronger.|До виборів опозиція посилиться.|К выборам оппозиция усилится.
+organ|1|MIGHTH|The organ could have been damaged in the accident.|Орган міг бути пошкоджений в аварії.|Орган мог быть повреждён в аварии.
+organ|2|BEUSED|She's used to playing the organ in church.|Вона звикла грати на органі в церкві.|Она привыкла играть на органе в церкви.
+outer|1|IFONLY|If only we could travel to outer space!|Якби ж ми могли полетіти у відкритий космос!|Если бы только мы могли полететь в открытый космос!
+outline|1|SHDH|You should have written an outline first.|Тобі слід було спершу скласти план.|Тебе стоило сначала составить план.
+outline|2|ASIF|We could see the outline of the mountains, as if they were drawn in pencil.|Ми бачили контур гір, ніби намальований олівцем.|Мы видели контур гор, будто нарисованный карандашом.
+output|1|THEMORE|The more machines we have, the higher the output.|Що більше в нас верстатів, то більший обсяг виробництва.|Чем больше у нас станков, тем выше объём производства.
+overseas|1|WISHPP|They wish they had worked overseas when they were young.|Вони шкодують, що не працювали за кордоном замолоду.|Они жалеют, что не работали за границей в молодости.
+ownership|1|C3|If they had checked the ownership, they wouldn't have bought the house.|Якби вони перевірили право власності, то не купили б будинку.|Если бы они проверили право собственности, они бы не купили дом.
+oxygen|1|MUSTH|The climbers must have needed extra oxygen.|Мабуть, альпіністам знадобився додатковий кисень.|Наверное, альпинистам понадобился дополнительный кислород.
+pace|1|RATHER|We'd rather walk at a slower pace.|Ми воліли б іти повільніше.|Мы бы лучше шли помедленнее.
+packet|1|SHDH|You should have read the instructions on the packet.|Тобі слід було прочитати інструкцію на пачці.|Тебе стоило прочитать инструкцию на пачке.
+palm|1|PASTPC|Her palms had been sweating all through the interview.|Під час усієї співбесіди в неї пітніли долоні.|Во время всего собеседования у неё потели ладони.
+palm|2|WISH|We wish we were lying under a palm tree now.|Шкода, що ми зараз не лежимо під пальмою.|Жаль, что мы сейчас не лежим под пальмой.
+panel|1|GETDONE|We got the solar panels installed last month.|Нам встановили сонячні панелі минулого місяця.|Нам установили солнечные панели в прошлом месяце.
+panel|2|NDEF|The panel, which included three judges, chose the winner.|Журі, до якого входили троє суддів, обрало переможця.|Жюри, в которое входили три судьи, выбрало победителя.
+parade|1|MIGHTH|The parade could have been cancelled because of the rain.|Парад могли скасувати через дощ.|Парад могли отменить из-за дождя.
+parallel|1|BEUSED|They aren't used to parking parallel to the road.|Вони не звикли паркуватися паралельно до дороги.|Они не привыкли парковаться параллельно дороге.
+parliament|1|SHDH|Parliament should have passed the law last year.|Парламентові слід було ухвалити закон торік.|Парламенту стоило принять закон в прошлом году.
+participant|1|FP|By Friday, all participants will have registered.|До п’ятниці всі учасники зареєструються.|К пятнице все участники зарегистрируются.
+participation|1|C3|Without your participation, the event wouldn't have been a success if we had done it alone.|Без вашої участі захід не вдався б, якби ми робили все самі.|Без вашего участия мероприятие не удалось бы, если бы мы делали всё сами.
+partly|1|MUSTH|It must have been partly our fault.|Мабуть, частково це була наша провина.|Наверное, частично это была наша вина.
+passage|1|HAVEDONE|We had the passage translated by a professional.|Уривок нам переклав професіонал.|Отрывок нам перевёл профессионал.
+passage|2|ASIF|The narrow passage felt as if it would never end.|Здавалося, що вузький прохід ніколи не скінчиться.|Казалось, что узкий проход никогда не кончится.
+pause|1|SHDH|You should have paused the video.|Тобі слід було поставити відео на паузу.|Тебе стоило поставить видео на паузу.
+perception|1|WISH|We wish people's perception of us were different.|Шкода, що люди сприймають нас саме так.|Жаль, что люди воспринимают нас именно так.
+permanently|1|FP|By the end of the year, they will have moved abroad permanently.|До кінця року вони назавжди переїдуть за кордон.|К концу года они навсегда переедут за границу.
+permit|1|C3|If they had had a permit, they could have built the house.|Якби в них був дозвіл, вони могли б збудувати будинок.|Если бы у них было разрешение, они могли бы построить дом.
+phenomenon|1|MIGHTH|The strange lights might have been a natural phenomenon.|Дивні вогні могли бути природним явищем.|Странные огни могли быть природным явлением.
+pile|1|PASTPC|The papers had been piling up on his desk for weeks.|Папери тижнями накопичувалися на його столі.|Бумаги неделями накапливались на его столе.
+pitch|1|MUSTH|The pitch must have been wet after the rain.|Мабуть, поле після дощу було мокре.|Наверное, поле после дождя было мокрым.
+pitch|2|THEMORE|The higher the pitch, the harder it is to sing.|Що вища нота, то важче співати.|Чем выше нота, тем труднее петь.
+placement|1|WISHPP|She wishes she had done her placement abroad.|Вона шкодує, що не пройшла стажування за кордоном.|Она жалеет, что не прошла стажировку за границей.
+placement|2|SHDH|They should have thought about the placement of the furniture.|Їм слід було подумати, як розставити меблі.|Им стоило подумать о расстановке мебели.
+pointed|1|IFONLY|If only these shoes weren't so pointed!|Якби ж ці черевики не були такі гострокінцеві!|Если бы только эти туфли не были такими острыми!
