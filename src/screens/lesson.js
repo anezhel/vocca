@@ -9,7 +9,6 @@ import { bucket } from '../core/srs.js';
 import { startLesson, answer, reanswer, finishLesson, practicePrefs } from '../core/session.js';
 import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { WordMenu, ReportSheet } from './word-menu.js';
 import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 import { VerbCard, VerbExamples } from '../groups/irregular.js';
@@ -37,10 +36,9 @@ export function Lesson({ course, route, go, back , toast }) {
 
   useEffect(() => { if (!item && !lesson.finished && lesson.total) { lesson.finished = true; finishLesson(lesson); redraw((n) => n + 1); } }, [item]);
   if (!lesson.total) return html`<${Empty} go=${go} />`;
-  const bar = { onClose: () => (lesson.done ? setSheet('exit') : back()), total: lesson.total, menu: () => setSheet('menu') };
+  const bar = { onClose: () => (lesson.done ? setSheet('exit') : back()), total: lesson.total, eye: true };
   // «⋯» — меню слова: обране, сховати переклад, повідомити про помилку (решение дизайнера, 04.12.2026; макеты 2.4d, 2.4e)
-  const menus = (w) => html`${sheet === 'menu' && html`<${WordMenu} course=${course} w=${w} onClose=${() => setSheet(null)} onReport=${() => setSheet('report')} toast=${toast} />`}
-    ${sheet === 'report' && html`<${ReportSheet} course=${course} w=${w} onClose=${() => setSheet(null)} toast=${toast} />`}`;
+  const menus = () => null;   // меню «⋯» убрано 05.12.2026: вместо него кнопка «Сховати / Показати переклад», «Повідомити про помилку» — в настройках
   const exit = sheet === 'exit' && html`<${ConfirmSheet} title=${t('lesson.exitTitle')} text=${t('lesson.exitText')} yes=${t('lesson.exit')} no=${t('lesson.stay')}
       onYes=${() => { lesson.finished = true; finishLesson(lesson); go('today', {}, true); }} onNo=${() => setSheet(null)} />`;
 
@@ -111,7 +109,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
     if (box) box.querySelectorAll('.tr').forEach((x) => x.classList.add('tr--shown'));
   };
   return html`<${Screen} cls=${cx('screen--lesson screen--grey', getState().hideTr && 'hide-tr', enterCls(enter))} tone="today" bottom=${bottom} onClick=${reveal}>
-    <${TopBar} onClose=${bar.onClose} total=${bar.total} done=${bar.done + 1} count=${bar.count || counter(lesson)} sound menu=${bar.menu} />
+    <${TopBar} onClose=${bar.onClose} total=${bar.total} done=${bar.done + 1} count=${bar.count || counter(lesson)} sound eye=${bar.eye} />
     <div class="word-pair">
       <div class="card word-main">
         ${/* у нового слова рядом с уровнем подписи нет — только тег (решение дизайнера, 03.12.2026); у повторения «ПОВТОРЕННЯ» осталось */ ''}
