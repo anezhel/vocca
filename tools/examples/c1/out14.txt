@@ -1,0 +1,70 @@
+prosecution|1|ITCLEFT|It was the prosecution that called the new witness.|Нового свідка викликала саме сторона обвинувачення.|Нового свидетеля вызвала именно сторона обвинения.
+prosecutor|1|FUTPAST|The prosecutor said he would ask for a longer sentence.|Прокурор сказав, що вимагатиме довшого строку.|Прокурор сказал, что потребует более длительного срока.
+prospective|1|PRESPART|Showing prospective buyers around, the agent praised the view.|Показуючи потенційним покупцям будинок, агент хвалив краєвид.|Показывая дом потенциальным покупателям, агент хвалил вид.
+protective|1|SHDH|You should have worn protective gloves.|Тобі слід було вдягти захисні рукавички.|Тебе стоило надеть защитные перчатки.
+protocol|1|PASSINF|The safety protocol has to be followed at all times.|Протоколу безпеки треба дотримуватися завжди.|Протоколу безопасности нужно следовать всегда.
+province|1|NDEF|The province, which is in the north, is famous for its lakes.|Провінція на півночі славиться своїми озерами.|Провинция, которая на севере, славится своими озёрами.
+provincial|1|WISH|We wish the town weren't so provincial.|Шкода, що містечко таке провінційне.|Жаль, что городок такой провинциальный.
+provision|1|MIXED|If they had made provision for winter, they wouldn't be hungry now.|Якби вони запаслися на зиму, то зараз не голодували б.|Если бы они запаслись на зиму, они бы сейчас не голодали.
+psychiatric|1|PASTPC|She had been working in a psychiatric hospital for years.|Вона роками працювала в психіатричній лікарні.|Она годами работала в психиатрической больнице.
+pulse|1|MUSTH|His pulse must have been very fast.|Мабуть, у нього був дуже швидкий пульс.|Наверное, у него был очень быстрый пульс.
+pump|1|GETDONE|We got the water pump fixed.|Нам полагодили водяний насос.|Нам починили водяной насос.
+punch|1|NEGINV|Never had he punched anyone before.|Він ніколи раніше нікого не бив кулаком.|Он никогда раньше никого не бил кулаком.
+query|1|PASTPART|Received by email, all queries are answered within a day.|На всі запити, отримані поштою, відповідають протягом дня.|На все запросы, полученные по почте, отвечают в течение дня.
+quest|1|PRESPART|Continuing their quest for the perfect pizza, they went to Naples.|Продовжуючи пошуки ідеальної піци, вони поїхали до Неаполя.|Продолжая поиски идеальной пиццы, они поехали в Неаполь.
+quota|1|C3|If they hadn't met the quota, they wouldn't have got a bonus.|Якби вони не виконали квоти, то не отримали б премії.|Если бы они не выполнили квоту, они бы не получили премию.
+radar|1|ITCLEFT|It was the radar that spotted the plane.|Літак помітив саме радар.|Самолёт заметил именно радар.
+radical|1|WHATCLEFT|What the company needs is a radical change.|Компанії потрібна саме радикальна зміна.|Компании нужна именно радикальная перемена.
+rage|1|ASIF|He shouted as if he were in a rage.|Він кричав, ніби в люті.|Он кричал, будто в ярости.
+raid|1|IMPPASS|The police are reported to have raided the building.|Повідомляють, що поліція здійснила рейд у будівлі.|Сообщается, что полиция провела рейд в здании.
+rally|1|PASTPC|Thousands of people had been gathering for the rally since morning.|Тисячі людей збиралися на мітинг з самого ранку.|Тысячи людей собирались на митинг с самого утра.
+ranking|1|THEMORE|The higher the ranking, the more students apply.|Що вищий рейтинг, то більше студентів вступає.|Чем выше рейтинг, тем больше студентов поступает.
+ratio|1|MIXED|If the teacher ratio were better, the results would have improved.|Якби співвідношення вчителів і учнів було кращим, результати покращилися б.|Если бы соотношение учителей и учеников было лучше, результаты бы улучшились.
+ray|1|NEGINV|Hardly had the first ray of light appeared when we set off.|Щойно з’явився перший промінь світла, як ми вирушили.|Едва появился первый луч света, как мы отправились в путь.
+realization|1|ITCLEFT|It was the realization that we were lost that scared us.|Нас налякало саме усвідомлення, що ми заблукали.|Нас напугало именно осознание, что мы заблудились.
+realm|1|FUTPAST|Back then, we thought a trip to Mars would stay in the realm of fantasy.|Тоді ми думали, що політ на Марс так і лишиться у сфері фантастики.|Тогда мы думали, что полёт на Марс так и останется в сфере фантастики.
+rear|1|RATHER|We'd rather sit at the rear of the bus.|Ми воліли б сісти в задній частині автобуса.|Мы бы лучше сели в задней части автобуса.
+reasoning|1|WHATCLEFT|What we didn't understand was his reasoning.|Ми не зрозуміли саме його логіки.|Мы не поняли именно его логику.
+rebel|1|PASS|The rebels were defeated after a long fight.|Повстанців розбили після довгої боротьби.|Повстанцев разбили после долгой борьбы.
+rebellion|1|IMPPASS|The rebellion is believed to have started in the south.|Вважають, що повстання почалося на півдні.|Считается, что восстание началось на юге.
+reconstruction|1|FPCONT|By 2030, the city will have been doing reconstruction for ten years.|До 2030 року місто вже десять років проводитиме реконструкцію.|К 2030 году город будет вести реконструкцию уже десять лет.
+recount|1|PRESPART|Recounting his adventures, grandpa made us laugh.|Розповідаючи про свої пригоди, дідусь нас смішив.|Рассказывая о своих приключениях, дедушка нас смешил.
+referendum|1|MIXED|If the referendum had passed, the country would be independent now.|Якби референдум пройшов, країна зараз була б незалежною.|Если бы референдум прошёл, страна сейчас была бы независимой.
+reflection|1|ASIF|The lake was so still, as if it were a mirror with a perfect reflection.|Озеро було таке спокійне, ніби дзеркало з ідеальним відображенням.|Озеро было таким спокойным, будто зеркало с идеальным отражением.
+reform|1|ITSTIME|It's time the government introduced a real reform.|Час урядові запровадити справжню реформу.|Пора правительству провести настоящую реформу.
+refuge|1|PASTPART|Given refuge by a local family, they stayed for a year.|Отримавши притулок у місцевої родини, вони прожили там рік.|Получив убежище у местной семьи, они прожили там год.
+refusal|1|WISHPP|He wishes he hadn't taken her refusal so personally.|Він шкодує, що так болісно сприйняв її відмову.|Он жалеет, что так болезненно воспринял её отказ.
+regain|1|EMPHDO|He did regain his strength after the illness.|Після хвороби він таки відновив сили.|После болезни он всё-таки восстановил силы.
+regime|1|PASTPC|The regime had been controlling the press for years.|Режим роками контролював пресу.|Режим годами контролировал прессу.
+regulator|1|IMPPASS|The regulator is expected to fine the bank.|Очікують, що регулятор оштрафує банк.|Ожидается, что регулятор оштрафует банк.
+regulatory|1|SHDH|They should have got regulatory approval first.|Їм слід було спершу отримати дозвіл регулятора.|Им стоило сначала получить одобрение регулятора.
+rehabilitation|1|C3|If he hadn't done rehabilitation, he wouldn't have walked again.|Якби він не пройшов реабілітацію, то знову не ходив би.|Если бы он не прошёл реабилитацию, он бы снова не ходил.
+reign|1|NEGINV|Never had the country been so rich as during her reign.|Ніколи країна не була такою багатою, як за її правління.|Никогда страна не была такой богатой, как в её правление.
+rejection|1|BEUSED|Writers are used to rejection.|Письменники звикли до відмов.|Писатели привыкли к отказам.
+reliability|1|WHATCLEFT|What we value most in a car is reliability.|У машині ми найбільше цінуємо саме надійність.|В машине мы больше всего ценим именно надёжность.
+remainder|1|PASSINF|The remainder of the money is to be paid in June.|Решту грошей мають сплатити в червні.|Остаток денег должны заплатить в июне.
+remains|1|PASTPART|Found under the church, the remains were very old.|Рештки, знайдені під церквою, були дуже давні.|Найденные под церковью останки были очень древними.
+reminder|1|MIGHTH|We might have missed the reminder.|Можливо, ми пропустили нагадування.|Возможно, мы пропустили напоминание.
+removal|1|PASTPC|Workers had been planning the removal of the old tree for weeks.|Робітники тижнями планували прибрати старе дерево.|Рабочие неделями планировали убрать старое дерево.
+render|1|FUTPAST|We knew the news would render him speechless.|Ми знали, що новина позбавить його мови.|Мы знали, что новость лишит его дара речи.
+renew|1|MIXED|If we had renewed our passports, we could travel now.|Якби ми поновили паспорти, то могли б зараз подорожувати.|Если бы мы обновили паспорта, мы бы могли сейчас путешествовать.
+replacement|1|NDEF|The replacement, who started on Monday, is doing well.|Новий працівник на заміну, який почав у понеділок, добре справляється.|Сменщик, который начал в понедельник, хорошо справляется.
+reportedly|1|PASTP|The singer had reportedly cancelled the tour.|Як повідомляють, співак скасував тур.|Как сообщается, певец отменил тур.
+representation|1|WISH|We wish there were more representation of women in politics.|Шкода, що в політиці так мало жінок.|Жаль, что в политике так мало женщин.
+reproduce|1|IMPPASS|These fish are known to reproduce very quickly.|Відомо, що ці риби дуже швидко розмножуються.|Известно, что эти рыбы очень быстро размножаются.
+reproduction|1|ITCLEFT|It's only a reproduction that hangs in the hall.|У залі висить лише копія.|В зале висит всего лишь копия.
+republic|1|FP|By 2030, the republic will have celebrated its 100th birthday.|До 2030 року республіка відсвяткує сторіччя.|К 2030 году республика отпразднует столетие.
+residence|1|PRESPART|Taking up residence in Rome, the artist painted every day.|Оселившись у Римі, художник малював щодня.|Поселившись в Риме, художник рисовал каждый день.
+residue|1|SHDH|You should have cleaned off the residue.|Тобі слід було відчистити осад.|Тебе стоило отчистить осадок.
+resignation|1|NEGINV|Not until the scandal broke did he offer his resignation.|Він подав у відставку лише тоді, коли вибухнув скандал.|Он подал в отставку лишь тогда, когда разразился скандал.
+resistance|1|PASSINF|The plan is likely to be greeted with resistance.|План, імовірно, наштовхнеться на опір.|План, скорее всего, встретит сопротивление.
+respective|1|THEMORE|The longer they stayed in their respective jobs, the more they earned.|Що довше вони працювали на своїх посадах, то більше заробляли.|Чем дольше они работали на своих должностях, тем больше зарабатывали.
+respectively|1|PASS|The first and second prizes were won by Anna and Tom respectively.|Перший і другий призи виграли відповідно Анна і Том.|Первый и второй призы выиграли Анна и Том соответственно.
+restoration|1|FPCONT|By next year, they will have been working on the restoration for five years.|До наступного року вони працюватимуть над реставрацією вже п’ять років.|К следующему году они будут работать над реставрацией уже пять лет.
+restraint|1|EMPHDO|She did show great restraint during the argument.|Під час суперечки вона справді виявила велику стриманість.|Во время спора она действительно проявила большую сдержанность.
+retreat|1|WISH|We wish we could go on a quiet retreat.|Шкода, що ми не можемо поїхати на тихе усамітнення.|Жаль, что мы не можем уехать в тихое уединение.
+revelation|1|ITSTIME|It's time the full truth came out — it will be a revelation.|Час розкрити всю правду — це стане одкровенням.|Пора раскрыть всю правду — это станет откровением.
+revenge|1|MIXED|If he hadn't wanted revenge, he wouldn't be in trouble now.|Якби він не хотів помсти, то не мав би зараз проблем.|Если бы он не хотел мести, у него бы сейчас не было проблем.
+revival|1|PASTPART|Inspired by the revival of old music, the band recorded an album.|Натхненний відродженням старої музики, гурт записав альбом.|Вдохновлённая возрождением старой музыки, группа записала альбом.
+revolutionary|1|IMPPASS|The idea was considered revolutionary at the time.|Свого часу ідею вважали революційною.|В своё время идею считали революционной.
+rhetoric|1|C3|If his rhetoric had been calmer, the crowd wouldn't have got angry.|Якби його риторика була спокійнішою, натовп не розлютився б.|Если бы его риторика была спокойнее, толпа бы не разозлилась.

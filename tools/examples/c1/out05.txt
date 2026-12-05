@@ -1,0 +1,70 @@
+assemble|1|HAVEDONE|We had the furniture assembled by a professional.|Меблі нам зібрав професіонал.|Мебель нам собрал профессионал.
+assembly|1|ITCLEFT|It was at the morning assembly that the news was announced.|Новину оголосили саме на ранкових зборах.|Новость объявили именно на утреннем собрании.
+assertion|1|MIXED|If his assertion had been true, we would be rich now.|Якби його твердження було правдою, ми б зараз були багаті.|Если бы его утверждение было правдой, мы бы сейчас были богаты.
+assurance|1|C3|If they had given us an assurance, we would have signed.|Якби вони дали нам гарантію, ми б підписали.|Если бы они дали нам гарантию, мы бы подписали.
+asylum|1|PASTPC|The family had been waiting for asylum for two years.|Родина два роки чекала на притулок.|Семья два года ждала убежища.
+attorney|1|SHDH|You should have called an attorney.|Тобі слід було зателефонувати адвокатові.|Тебе стоило позвонить адвокату.
+audit|1|WHATCLEFT|What revealed the problem was the annual audit.|Проблему виявив саме щорічний аудит.|Проблему выявила именно ежегодная проверка.
+authorize|1|MUSTH|Someone must have authorized the payment.|Мабуть, хтось дозволив цей платіж.|Наверное, кто-то разрешил этот платёж.
+auto|1|NDEF|The auto industry, which employs thousands, is in trouble.|Автопром, де працюють тисячі людей, у скрутному становищі.|Автопром, в котором работают тысячи людей, в трудном положении.
+autonomy|1|WISH|Teenagers wish they had more autonomy.|Підлітки хотіли б більше самостійності.|Подростки хотели бы больше самостоятельности.
+availability|1|MIGHTH|The availability of tickets might have been limited.|Можливо, квитків було обмаль.|Возможно, билетов было мало.
+backdrop|1|PRESPART|Using the mountains as a backdrop, they took wedding photos.|Використавши гори як тло, вони зробили весільні фото.|Используя горы как фон, они сделали свадебные фото.
+backing|1|MIXED|If we hadn't had our parents' backing, we wouldn't own this business now.|Якби не підтримка батьків, у нас зараз не було б цього бізнесу.|Если бы не поддержка родителей, у нас сейчас не было бы этого бизнеса.
+bail|1|PASS|He was released on bail.|Його відпустили під заставу.|Его отпустили под залог.
+ballot|1|FP|By noon, most people will have cast their ballots.|До полудня більшість людей уже проголосує.|К полудню большинство людей уже проголосует.
+banner|1|BEUSED|The fans are used to bringing banners to every game.|Фанати звикли приносити транспаранти на кожен матч.|Фанаты привыкли приносить баннеры на каждый матч.
+bare|1|WISHPP|The kids wish they hadn't walked on the hot sand in bare feet.|Діти шкодують, що ходили по гарячому піску босоніж.|Дети жалеют, что ходили по горячему песку босиком.
+barrel|1|PASTPART|Stored in oak barrels, the wine tastes better.|Вино, яке зберігають у дубових бочках, смачніше.|Вино, хранящееся в дубовых бочках, вкуснее.
+bass|1|EMPHDO|He does play the bass really well.|Він справді дуже добре грає на басу.|Он действительно очень хорошо играет на басу.
+battlefield|1|IMPPASS|The battlefield is said to be haunted.|Кажуть, що на полі бою водяться привиди.|Говорят, что на поле боя водятся привидения.
+bay|1|RATHER|We'd rather swim in the bay than in the pool.|Ми воліли б плавати в затоці, ніж у басейні.|Мы бы лучше плавали в заливе, чем в бассейне.
+beam|1|NEGINV|Hardly had the sun's first beam appeared when the birds started singing.|Щойно з’явився перший сонячний промінь, як заспівали птахи.|Едва появился первый луч солнца, как запели птицы.
+beast|1|ASIF|He ate as if he were a hungry beast.|Він їв, як голодний звір.|Он ел, будто голодный зверь.
+behalf|1|ITCLEFT|It's on behalf of the whole team that I'd like to thank you.|Саме від імені всієї команди хочу вам подякувати.|Именно от имени всей команды хочу вас поблагодарить.
+beloved|1|PASTP|They had lost their beloved dog the year before.|Рік тому вони втратили улюбленого пса.|За год до этого они потеряли любимую собаку.
+benchmark|1|FUTPAST|We knew the results would become a benchmark.|Ми знали, що ці результати стануть еталоном.|Мы знали, что эти результаты станут эталоном.
+beneath|1|MIXED|If we had looked beneath the bed, we would have the keys now.|Якби ми зазирнули під ліжко, ключі вже були б у нас.|Если бы мы заглянули под кровать, ключи уже были бы у нас.
+beneficiary|1|NDEF|The main beneficiary, whose name is secret, gets the house.|Головний бенефіціар, чиє ім’я тримають у таємниці, отримує будинок.|Главный бенефициар, чьё имя держат в секрете, получает дом.
+bind|1|THEMORE|The more problems they face, the more they bind together.|Що більше проблем вони мають, то міцніше згуртовуються.|Чем больше проблем они встречают, тем крепче сплачиваются.
+biography|1|WHATCLEFT|What surprised us in the biography was his childhood.|Нас у біографії здивувало саме його дитинство.|Нас в биографии удивило именно его детство.
+bishop|1|PASTPC|The bishop had been serving the church for forty years.|Єпископ служив церкві сорок років.|Епископ служил церкви сорок лет.
+blade|1|SHDH|You should have been careful with that blade.|Тобі слід було обережніше поводитися з тим лезом.|Тебе стоило быть осторожнее с тем лезвием.
+blast|1|C3|If the windows had been open, the blast wouldn't have broken them.|Якби вікна були відчинені, вибух не розбив би їх.|Если бы окна были открыты, взрыв не разбил бы их.
+bless|1|IFONLY|If only my grandmother were here to bless us!|Якби ж бабуся була тут, щоб нас благословити!|Если бы только бабушка была здесь, чтобы нас благословить!
+blessing|1|ITCLEFT|It was a blessing that nobody was hurt.|Яке щастя, що ніхто не постраждав.|Какое счастье, что никто не пострадал.
+boom|1|MIXED|If they hadn't invested during the boom, they wouldn't be so rich now.|Якби вони не інвестували під час буму, то зараз не були б такими багатими.|Если бы они не вложились во время бума, они бы сейчас не были такими богатыми.
+bounce|1|PRESPART|Bouncing off the wall, the ball hit the window.|Відскочивши від стіни, м’яч влучив у вікно.|Отскочив от стены, мяч попал в окно.
+bow|1|FPCONT|By the end of the show, the actors will have been bowing for ten minutes.|До кінця вистави актори кланятимуться вже десять хвилин.|К концу спектакля актёры будут кланяться уже десять минут.
+breach|1|MUSTH|There must have been a breach of security.|Мабуть, сталося порушення безпеки.|Наверное, произошло нарушение безопасности.
+breakdown|1|GETDONE|After the breakdown, we got the car towed to a garage.|Після поломки нашу машину відбуксирували в гараж.|После поломки нашу машину отбуксировали в гараж.
+breed|1|INDQ|Do you know what breed the dog is?|Ви знаєте, якої породи цей пес?|Вы знаете, какой породы эта собака?
+broadband|1|ITSTIME|It's time the village got broadband.|Час підключити село до широкосмугового інтернету.|Пора подключить деревню к широкополосному интернету.
+brutal|1|NEGINV|Rarely has the winter been so brutal.|Зима рідко буває такою жорстокою.|Зима редко бывает такой суровой.
+buck|1|WISH|We wish we had a few more bucks.|Шкода, що в нас немає ще кількох доларів.|Жаль, что у нас нет ещё нескольких долларов.
+buddy|1|FUTPAST|We knew our old buddy would come to help.|Ми знали, що наш давній друзяка прийде допомогти.|Мы знали, что наш старый приятель придёт помочь.
+buffer|1|SHDH|We should have left a buffer of time between meetings.|Нам слід було залишити запас часу між зустрічами.|Нам стоило оставить запас времени между встречами.
+bulk|1|EMPHDO|The bulk of the work did get done on time.|Більшу частину роботи таки зробили вчасно.|Большую часть работы всё-таки сделали вовремя.
+burial|1|PASSINF|He wanted his burial to be held in his home village.|Він хотів, щоб його поховали в рідному селі.|Он хотел, чтобы его похоронили в родной деревне.
+burst|1|MIXED|If the pipe hadn't burst, we wouldn't be living in a hotel now.|Якби труба не лопнула, ми б зараз не жили в готелі.|Если бы труба не лопнула, мы бы сейчас не жили в отеле.
+cabinet|1|NDEF|The cabinet, which we bought last year, is already broken.|Шафа, яку ми купили торік, уже зламана.|Шкаф, который мы купили в прошлом году, уже сломан.
+calculation|1|PASTPART|Based on our calculation, the trip will cost $500.|За нашими обчисленнями, поїздка коштуватиме 500 доларів.|По нашим расчётам, поездка будет стоить 500 долларов.
+canvas|1|ASIF|The sky looked as if it were painted on canvas.|Небо виглядало так, ніби намальоване на полотні.|Небо выглядело так, будто нарисовано на холсте.
+capitalism|1|WHATCLEFT|What they criticize is not capitalism itself.|Вони критикують зовсім не сам капіталізм.|Они критикуют вовсе не сам капитализм.
+capitalist|1|MIGHTH|The country might have become a capitalist state.|Країна могла стати капіталістичною державою.|Страна могла стать капиталистическим государством.
+cargo|1|PASTPART|Loaded with cargo, the ship left the port.|Навантажене судно вийшло з порту.|Гружёный корабль вышел из порта.
+carriage|1|ITCLEFT|It was in the last carriage that we found seats.|Місця ми знайшли саме в останньому вагоні.|Места мы нашли именно в последнем вагоне.
+carve|1|PASTPC|He had been carving the statue for months.|Він місяцями вирізав статую.|Он месяцами вырезал статую.
+casino|1|C3|If he hadn't gone to the casino, he wouldn't have lost his savings.|Якби він не пішов у казино, то не втратив би заощаджень.|Если бы он не пошёл в казино, он бы не потерял сбережения.
+casualty|1|NEGINV|At no point were there any casualties, luckily.|На щастя, постраждалих не було жодного разу.|К счастью, пострадавших не было ни разу.
+catalog|1|BEUSED|We're used to ordering from the catalog.|Ми звикли замовляти з каталогу.|Мы привыкли заказывать по каталогу.
+cater|1|MIXED|If the hotel catered for kids, we would have booked it.|Якби готель обслуговував дітей, ми б його забронювали.|Если бы отель был рассчитан на детей, мы бы его забронировали.
+cattle|1|PASTPC|The farmers had been raising cattle for generations.|Фермери поколіннями розводили худобу.|Фермеры поколениями разводили скот.
+cemetery|1|PRESPART|Walking past the old cemetery, we felt a little scared.|Проходячи повз старе кладовище, ми трохи злякалися.|Проходя мимо старого кладбища, мы немного испугались.
+chamber|1|PASS|The meeting was held in the main chamber.|Засідання провели в головній палаті.|Заседание провели в главной палате.
+characterize|1|ITSTIME|It's time we characterized the problem properly.|Час нам як слід описати проблему.|Пора нам как следует охарактеризовать проблему.
+charm|1|WISHPP|He wishes he hadn't relied only on his charm.|Він шкодує, що покладався лише на свою чарівність.|Он жалеет, что полагался только на своё обаяние.
+charter|1|FP|By June, the members will have signed the new charter.|До червня члени підпишуть новий статут.|К июню члены подпишут новый устав.
+chunk|1|THEMORE|The bigger the chunks, the longer they take to cook.|Що більші шматки, то довше вони готуються.|Чем крупнее куски, тем дольше они готовятся.
+circulate|1|IMPPASS|Rumors are said to be circulating online.|Кажуть, що в інтернеті ширяться чутки.|Говорят, что в интернете распространяются слухи.
+circulation|1|MIXED|If he exercised more, his circulation would have improved by now.|Якби він більше рухався, кровообіг уже покращився б.|Если бы он больше двигался, кровообращение уже улучшилось бы.

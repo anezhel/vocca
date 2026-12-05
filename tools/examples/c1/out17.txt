@@ -1,0 +1,50 @@
+tribute|1|PASTPART|Written as a tribute to his mother, the song moved everyone.|Пісня, написана на честь його матері, всіх зворушила.|Песня, написанная в честь его матери, всех тронула.
+trio|1|ITCLEFT|It was a jazz trio that played at the wedding.|На весіллі грало саме джазове тріо.|На свадьбе играло именно джазовое трио.
+triumph|1|NEGINV|Never had the small team enjoyed such a triumph.|Маленька команда ще ніколи не мала такого тріумфу.|Маленькая команда никогда ещё не переживала такого триумфа.
+troubled|1|MIXED|If he hadn't had a troubled childhood, he would be more confident now.|Якби в нього не було важкого дитинства, він був би зараз упевненішим.|Если бы у него не было трудного детства, он был бы сейчас увереннее.
+trustee|1|PASS|The money is managed by a trustee.|Грошима розпоряджається довірена особа.|Деньгами управляет доверенное лицо.
+turnout|1|IMPPASS|The turnout is expected to be high.|Очікують, що явка буде високою.|Ожидается, что явка будет высокой.
+turnover|1|THEMORE|The higher the turnover, the bigger the bonus.|Що більший оборот, то більша премія.|Чем больше оборот, тем больше премия.
+twist|1|WHATCLEFT|What made the film great was the twist at the end.|Фільм чудовим зробив саме несподіваний поворот наприкінці.|Фильм отличным сделал именно неожиданный поворот в конце.
+unify|1|FUTPAST|They hoped the new leader would unify the country.|Вони сподівалися, що новий лідер об’єднає країну.|Они надеялись, что новый лидер объединит страну.
+unveil|1|PASSINF|The statue is to be unveiled on Sunday.|Пам’ятник мають відкрити в неділю.|Памятник должны открыть в воскресенье.
+utility|1|WISH|We wish our utility bills were lower.|Шкода, що рахунки за комунальні послуги такі великі.|Жаль, что счета за коммунальные услуги такие большие.
+utterly|1|PASTPART|Utterly exhausted, the runners lay on the grass.|Цілковито виснажені, бігуни лежали на траві.|Совершенно измотанные, бегуны лежали на траве.
+validity|1|PASS|The validity of the test was questioned by experts.|Експерти поставили під сумнів обґрунтованість тесту.|Эксперты поставили под сомнение обоснованность теста.
+variable|1|PRESPART|Changing one variable at a time, the scientists ran the test again.|Змінюючи по одній змінній, науковці повторили експеримент.|Меняя по одной переменной, учёные повторили эксперимент.
+varied|1|NDEF|The menu, which is very varied, changes every week.|Меню, дуже різноманітне, змінюється щотижня.|Меню, которое очень разнообразное, меняется каждую неделю.
+vein|1|MUSTH|The nurse must have missed the vein.|Мабуть, медсестра не влучила у вену.|Наверное, медсестра не попала в вену.
+venture|1|MIXED|If the venture hadn't failed, we would be running a big company now.|Якби підприємство не провалилося, ми б зараз керували великою компанією.|Если бы предприятие не провалилось, мы бы сейчас руководили крупной компанией.
+verbal|1|ITCLEFT|It was only a verbal agreement that we had.|У нас була лише усна домовленість.|У нас была лишь устная договорённость.
+verdict|1|FPCONT|By the time of the verdict, the trial will have been going on for a year.|До ухвалення вироку суд триватиме вже рік.|К вынесению приговора суд будет идти уже год.
+verse|1|C3|If we had learned the second verse, we would have sung the whole song.|Якби ми вивчили другий куплет, то заспівали б усю пісню.|Если бы мы выучили второй куплет, мы бы спели всю песню.
+vessel|1|PASTPC|The vessel had been sailing for weeks before it reached land.|Судно пливло тижнями, перш ніж дісталося суходолу.|Судно плыло неделями, прежде чем добралось до суши.
+veteran|1|PRESPART|Having served for twenty years, the veteran now teaches history.|Прослуживши двадцять років, ветеран тепер викладає історію.|Прослужив двадцать лет, ветеран теперь преподаёт историю.
+vice|1|FUTPAST|We knew the vice president would take over.|Ми знали, що віцепрезидент перебере повноваження.|Мы знали, что вице-президент возьмёт на себя полномочия.
+vicious|1|NEGINV|Rarely has a dog been so vicious.|Рідко пес бував таким злим.|Редко собака бывала такой злобной.
+villager|1|BEUSED|The villagers are used to long winters.|Селяни звикли до довгих зим.|Сельские жители привыкли к долгим зимам.
+violation|1|EMPHDO|It does count as a violation of the rules.|Це справді вважається порушенням правил.|Это действительно считается нарушением правил.
+virtue|1|WHATCLEFT|What she values most is the virtue of patience.|Вона найбільше цінує саме таку чесноту, як терпіння.|Она больше всего ценит именно такую добродетель, как терпение.
+vocal|1|SHDH|They should have been more vocal about the problem.|Їм слід було голосніше говорити про проблему.|Им стоило громче говорить о проблеме.
+vow|1|ITSTIME|It's time we kept our vow to visit grandma more often.|Час виконати обітницю частіше навідувати бабусю.|Пора выполнить обещание чаще навещать бабушку.
+vulnerability|1|ITCLEFT|It's her vulnerability that makes the character real.|Персонаж справжній саме завдяки її вразливості.|Персонаж настоящий именно благодаря её уязвимости.
+ward|1|HAVEDONE|We had our son moved to a quieter ward.|Нашого сина перевели в тихішу палату.|Нашего сына перевели в более тихую палату.
+warehouse|1|PASTPART|Stored in a warehouse for years, the paintings were forgotten.|Картини, що роками лежали на складі, забули.|Хранившиеся годами на складе, картины были забыты.
+warfare|1|IMPPASS|Modern warfare is said to depend on drones.|Кажуть, що сучасна війна залежить від дронів.|Говорят, что современная война зависит от дронов.
+warrant|1|MIXED|If the police had had a warrant, they would have searched the house.|Якби в поліції був ордер, вона б обшукала будинок.|Если бы у полиции был ордер, она бы обыскала дом.
+warrior|1|ASIF|He fought as if he were an ancient warrior.|Він бився, ніби давній воїн.|Он сражался, будто древний воин.
+weave|1|PASTPC|The women had been weaving carpets all winter.|Жінки всю зиму ткали килими.|Женщины всю зиму ткали ковры.
+weed|1|GETDONE|We got the garden weeded while we were away.|Поки нас не було, нам пропололи сад.|Пока нас не было, нам пропололи сад.
+whatsoever|1|NEGINV|At no point did they show any interest whatsoever.|Вони жодного разу не виявили ані найменшого інтересу.|Они ни разу не проявили ни малейшего интереса.
+whereby|1|NDEF|They set up a system whereby everyone gets a turn, which seems fair.|Вони запровадили систему, за якою кожен отримує свою чергу, і це здається справедливим.|Они ввели систему, по которой каждый получает свою очередь, что кажется справедливым.
+whilst|1|PRESPART|Whilst waiting for the bus, we chatted with a neighbor.|Чекаючи на автобус, ми побалакали із сусідом.|Ожидая автобус, мы поболтали с соседом.
+whip|1|PASSINF|The cream needs to be whipped until it's thick.|Вершки треба збити до густоти.|Сливки нужно взбить до густоты.
+wholly|1|WISHPP|We wish we hadn't relied wholly on one supplier.|Шкода, що ми повністю покладалися на одного постачальника.|Жаль, что мы полностью полагались на одного поставщика.
+widen|1|FP|By next year, the city will have widened the main road.|До наступного року місто розширить головну дорогу.|К следующему году город расширит главную дорогу.
+widow|1|PASTP|She had become a widow at forty.|Вона овдовіла в сорок років.|Она овдовела в сорок лет.
+width|1|WHATCLEFT|What we forgot to measure was the width of the door.|Ми забули виміряти саме ширину дверей.|Мы забыли измерить именно ширину двери.
+wipe|1|SHDH|You should have wiped your feet.|Тобі слід було витерти ноги.|Тебе стоило вытереть ноги.
+wit|1|MIXED|If he didn't have such a quick wit, he wouldn't have won the debate.|Якби він не був такий дотепний, то не виграв би дебатів.|Если бы он не был таким остроумным, он бы не выиграл дебаты.
+withdrawal|1|IMPPASS|The withdrawal of troops is expected next month.|Виведення військ очікують наступного місяця.|Вывод войск ожидается в следующем месяце.
+worship|1|PRESPART|Gathering to worship, the villagers filled the small church.|Зібравшись на молитву, селяни заповнили маленьку церкву.|Собравшись на молитву, жители деревни заполнили маленькую церковь.
+youngster|1|FUTPAST|The coach knew the youngster would become a star.|Тренер знав, що юнак стане зіркою.|Тренер знал, что юноша станет звездой.

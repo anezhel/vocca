@@ -1,0 +1,74 @@
+reverse|1|NEGINV|Only after the protests did the government reverse its decision.|Лише після протестів уряд скасував своє рішення.|Только после протестов правительство отменило своё решение.
+reverse|2|PASSINF|The car needs to be reversed into the garage.|Машину треба заїхати в гараж задом.|Машину нужно заехать в гараж задним ходом.
+revive|1|IMPPASS|The old festival is expected to revive tourism.|Очікують, що давній фестиваль пожвавить туризм.|Ожидается, что старый фестиваль оживит туризм.
+ridiculous|1|MIXED|If we hadn't laughed at his ridiculous hat, he wouldn't be angry now.|Якби ми не сміялися з його безглуздого капелюха, він би зараз не сердився.|Если бы мы не смеялись над его нелепой шляпой, он бы сейчас не сердился.
+rigorous|1|PASTPART|Tested in rigorous trials, the vaccine proved safe.|Вакцина, перевірена в суворих випробуваннях, виявилася безпечною.|Проверенная в строгих испытаниях, вакцина оказалась безопасной.
+rival|1|ITCLEFT|It was their old rival who won the final.|Фінал виграв саме їхній давній суперник.|Финал выиграл именно их старый соперник.
+robust|1|WHATCLEFT|What we need is a more robust system.|Нам потрібна саме надійніша система.|Нам нужна именно более надёжная система.
+sacrifice|1|C3|If they hadn't made so many sacrifices, their kids wouldn't have gone to university.|Якби вони не пішли на стільки жертв, їхні діти не вступили б до університету.|Если бы они не пошли на столько жертв, их дети не поступили бы в университет.
+scope|1|SHDH|They should have defined the scope of the project.|Їм слід було визначити межі проєкту.|Им стоило определить рамки проекта.
+scrutiny|1|PASSINF|Nobody enjoys being placed under scrutiny.|Нікому не подобається, коли його ретельно перевіряють.|Никому не нравится, когда его тщательно проверяют.
+seemingly|1|ASIF|The task was seemingly easy, as if anyone could do it.|Завдання на перший погляд було легке, ніби кожен міг з ним впоратися.|Задание на первый взгляд было лёгким, будто любой мог с ним справиться.
+seize|1|PRESPART|Seizing the opportunity, she asked for a raise.|Скориставшись нагодою, вона попросила підвищення.|Воспользовавшись случаем, она попросила повышения.
+seize|2|PASTP|The police had seized the drugs before the sale.|Поліція вилучила наркотики до продажу.|Полиция изъяла наркотики до продажи.
+seldom|1|NEGINV|Seldom do we get such a chance.|Такий шанс у нас буває рідко.|Такой шанс у нас бывает редко.
+sentiment|1|MUSTH|The public sentiment must have changed.|Мабуть, настрої в суспільстві змінилися.|Наверное, настроения в обществе изменились.
+severely|1|PASTPART|Severely damaged by the storm, the roof had to be replaced.|Дах, сильно пошкоджений бурею, довелося замінити.|Сильно повреждённую бурей крышу пришлось заменить.
+shortage|1|MIXED|If they had trained more nurses, there wouldn't be a shortage now.|Якби вони підготували більше медсестер, зараз не було б нестачі.|Если бы они подготовили больше медсестёр, сейчас не было бы нехватки.
+significance|1|FUTPAST|Nobody realized the find would have such significance.|Ніхто не усвідомлював, що знахідка матиме таке значення.|Никто не осознавал, что находка будет иметь такое значение.
+simultaneously|1|PRESPART|Talking and driving simultaneously, he missed the turn.|Розмовляючи й водночас кермуючи, він проґавив поворот.|Разговаривая и одновременно ведя машину, он пропустил поворот.
+skeptical|1|WISH|We wish they weren't so skeptical about the idea.|Шкода, що вони так скептично ставляться до ідеї.|Жаль, что они так скептически относятся к идее.
+solely|1|ITCLEFT|It's solely your decision that matters here.|Тут має значення лише твоє рішення.|Здесь имеет значение исключительно твоё решение.
+spare|1|NDEF|The spare key, which we keep under the mat, was gone.|Запасний ключ, який ми тримаємо під килимком, зник.|Запасной ключ, который мы держим под ковриком, пропал.
+specify|1|EMPHDO|The contract does specify the date of payment.|У договорі таки зазначено дату оплати.|В договоре действительно указана дата оплаты.
+spectacular|1|NEGINV|Never had we seen such a spectacular sunset.|Ми ніколи не бачили такого видовищного заходу сонця.|Мы никогда не видели такого потрясающего заката.
+speculate|1|IMPPASS|It is widely speculated that the CEO will resign.|Багато хто припускає, що генеральний директор піде у відставку.|Многие предполагают, что генеральный директор уйдёт в отставку.
+stability|1|WHATCLEFT|What the country needs now is stability.|Країні зараз потрібна саме стабільність.|Стране сейчас нужна именно стабильность.
+stance|1|PASTPC|They had been changing their stance for months.|Вони місяцями змінювали свою позицію.|Они месяцами меняли свою позицию.
+steadily|1|FPCONT|By 2030, prices will have been rising steadily for twenty years.|До 2030 року ціни стабільно зростатимуть уже двадцять років.|К 2030 году цены будут стабильно расти уже двадцать лет.
+stereotype|1|MIXED|If we didn't believe stereotypes, we would have judged him differently.|Якби ми не вірили стереотипам, то оцінили б його інакше.|Если бы мы не верили стереотипам, мы бы оценили его иначе.
+stimulate|1|PASSINF|Kids need to be stimulated, not just entertained.|Дітей треба стимулювати, а не лише розважати.|Детей нужно стимулировать, а не только развлекать.
+strain|1|BEUSED|Doctors are used to working under a lot of strain.|Лікарі звикли працювати під великим навантаженням.|Врачи привыкли работать под большим напряжением.
+strengthen|1|THEMORE|The more you train, the more you strengthen your muscles.|Що більше тренуєшся, то сильніше зміцнюєш м’язи.|Чем больше тренируешься, тем сильнее укрепляешь мышцы.
+strictly|1|NEGINV|Under no circumstances is photography allowed — it's strictly forbidden.|Фотографувати не можна за жодних умов — це суворо заборонено.|Фотографировать нельзя ни при каких условиях — это строго запрещено.
+strive|1|PRESPART|Striving for perfection, she rewrote the essay five times.|Прагнучи досконалості, вона переписала есе п’ять разів.|Стремясь к совершенству, она переписала эссе пять раз.
+subsequent|1|FUTPAST|We had no idea the subsequent weeks would be so hard.|Ми й гадки не мали, що наступні тижні будуть такими важкими.|Мы и не подозревали, что последующие недели будут такими трудными.
+substantial|1|C3|If we hadn't saved a substantial amount, we couldn't have bought the flat.|Якби ми не відклали значну суму, то не змогли б купити квартиру.|Если бы мы не отложили значительную сумму, мы бы не смогли купить квартиру.
+substitute|1|MIGHTH|We could have used honey as a substitute for sugar.|Ми могли б замінити цукор медом.|Мы могли бы заменить сахар мёдом.
+sufficiently|1|MIXED|If we had prepared sufficiently, we wouldn't be so nervous now.|Якби ми достатньо підготувалися, то зараз не нервували б так.|Если бы мы достаточно подготовились, мы бы сейчас так не нервничали.
+supervise|1|HAVEDONE|We had the work supervised by an engineer.|Роботу нам наглядав інженер.|Работу у нас контролировал инженер.
+supplement|1|SHDH|You should have taken the vitamin supplements.|Тобі слід було приймати вітамінні добавки.|Тебе стоило принимать витаминные добавки.
+supplement|2|NDEF|The weekend supplement, which comes with the paper, is free.|Вихідний додаток, що йде разом із газетою, безкоштовний.|Приложение выходного дня, которое идёт вместе с газетой, бесплатное.
+supposedly|1|IMPPASS|The house is supposed to be haunted — supposedly.|Кажуть, що в будинку живуть привиди — нібито.|Говорят, что в доме водятся привидения — якобы.
+suppress|1|PRESPART|Suppressing a laugh, he turned away.|Стримуючи сміх, він відвернувся.|Сдерживая смех, он отвернулся.
+surge|1|ITCLEFT|It was the surge in demand that raised the prices.|Ціни підняв саме сплеск попиту.|Цены подняло именно резкое увеличение спроса.
+surplus|1|FP|By the end of the year, the company will have built up a surplus.|До кінця року компанія накопичить надлишок.|К концу года компания накопит излишек.
+suspend|1|PASSINF|The player is likely to be suspended for three games.|Гравця, мабуть, дискваліфікують на три матчі.|Игрока, скорее всего, дисквалифицируют на три матча.
+suspicion|1|MIXED|If he hadn't lied before, there wouldn't be any suspicion now.|Якби він не брехав раніше, зараз не було б жодної підозри.|Если бы он не врал раньше, сейчас не было бы никаких подозрений.
+temporarily|1|PASS|The museum is temporarily closed.|Музей тимчасово зачинено.|Музей временно закрыт.
+tempt|1|WISHPP|We wish we hadn't been tempted by the cake.|Шкода, що ми спокусилися тортом.|Жаль, что мы соблазнились тортом.
+terminate|1|PASTPART|Terminated without warning, the contract left us with nothing.|Договір розірвали без попередження, і ми лишилися ні з чим.|Договор расторгли без предупреждения, и мы остались ни с чем.
+thereby|1|WHATCLEFT|What they did was cut costs, thereby saving jobs.|Вони скоротили витрати, тим самим зберігши робочі місця.|Они сократили расходы, тем самым сохранив рабочие места.
+thoroughly|1|ITSTIME|It's time we cleaned the house thoroughly.|Час нам ретельно прибрати в будинку.|Пора нам тщательно убрать в доме.
+threshold|1|NEGINV|Not until we crossed the threshold did we notice the smell.|Лише переступивши поріг, ми відчули запах.|Только переступив порог, мы почувствовали запах.
+thrive|1|ITCLEFT|It's in warm climates that these plants thrive.|Ці рослини добре ростуть саме в теплому кліматі.|Эти растения хорошо растут именно в тёплом климате.
+tolerance|1|REL|We need people who show tolerance to others.|Нам потрібні люди, які толерантні до інших.|Нам нужны люди, которые толерантны к другим.
+tolerance|2|MIGHTH|His body might have built up a tolerance to the drug.|Можливо, у його організму виробилася стійкість до ліків.|Возможно, у его организма выработалась устойчивость к лекарству.
+trace|1|NEGINV|Not a single trace of the thief was found.|Не знайшли жодного сліду злодія.|Не нашли ни одного следа вора.
+trait|1|WHATCLEFT|What we admire most is her honesty — her best trait.|Найбільше ми захоплюємося її чесністю — її найкращою рисою.|Больше всего мы восхищаемся её честностью — её лучшей чертой.
+transaction|1|IMPPASS|The transaction is believed to have been illegal.|Вважають, що операція була незаконною.|Считается, что операция была незаконной.
+transparent|1|ITSTIME|It's time the government became more transparent.|Час урядові стати прозорішим.|Пора правительству стать более прозрачным.
+trigger|1|PRESPART|Triggering a huge debate, the article went viral.|Спричинивши гучну дискусію, стаття стала вірусною.|Вызвав огромную дискуссию, статья стала вирусной.
+uncertainty|1|BEUSED|Freelancers are used to living with uncertainty.|Фрилансери звикли жити в невизначеності.|Фрилансеры привыкли жить в неопределённости.
+undergo|1|FUTPAST|He was told he would undergo surgery the next day.|Йому сказали, що наступного дня його прооперують.|Ему сказали, что на следующий день ему сделают операцию.
+underlying|1|MIXED|If they had found the underlying cause, the problem wouldn't keep coming back.|Якби вони знайшли глибинну причину, проблема не поверталася б знову й знову.|Если бы они нашли основную причину, проблема не возвращалась бы снова и снова.
+undertake|1|PASTPC|They had been undertaking the research for two years.|Вони проводили дослідження два роки.|Они проводили исследование два года.
+unfold|1|EMPHDO|The story did unfold slowly, but the ending was great.|Сюжет таки розгортався повільно, але кінцівка чудова.|Сюжет действительно развивался медленно, но концовка отличная.
+upcoming|1|PASTPART|Delayed by the rain, the upcoming match will start at six.|Найближчий матч, відкладений через дощ, почнеться о шостій.|Ближайший матч, отложенный из-за дождя, начнётся в шесть.
+uphold|1|IMPPASS|The court is expected to uphold the decision.|Очікують, що суд підтримає рішення.|Ожидается, что суд оставит решение в силе.
+utilize|1|C3|If we had utilized the space better, we wouldn't have needed a bigger office.|Якби ми краще використали простір, то не потребували б більшого офісу.|Если бы мы лучше использовали пространство, нам бы не понадобился офис побольше.
+vague|1|SHDH|His answer shouldn't have been so vague.|Його відповідь не мала бути такою розпливчастою.|Его ответ не должен был быть таким расплывчатым.
+verify|1|PASSINF|All the facts have to be verified before we publish.|Усі факти треба перевірити до публікації.|Все факты нужно проверить до публикации.
+versus|1|ASIF|It felt like us versus the world, as if nobody understood us.|Здавалося, що ми проти всього світу, ніби нас ніхто не розуміє.|Казалось, что мы против всего мира, будто нас никто не понимает.
+viable|1|MIXED|If the idea weren't viable, investors wouldn't have put money in it.|Якби ідея не була життєздатною, інвестори не вклали б у неї гроші.|Если бы идея не была жизнеспособной, инвесторы не вложили бы в неё деньги.
+vibrant|1|FUTPAST|We knew the city would be vibrant at night.|Ми знали, що вночі місто буде жвавим.|Мы знали, что ночью город будет оживлённым.

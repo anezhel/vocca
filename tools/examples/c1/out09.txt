@@ -1,0 +1,70 @@
+enthusiast|1|PRESPART|Being a car enthusiast, he spends every weekend in the garage.|Будучи автомобільним ентузіастом, він проводить кожні вихідні в гаражі.|Будучи автолюбителем, он проводит все выходные в гараже.
+entitle|1|PASS|Every worker is entitled to a paid holiday.|Кожен працівник має право на оплачувану відпустку.|Каждый работник имеет право на оплачиваемый отпуск.
+entity|1|MIXED|If the two firms hadn't merged, they would still be separate entities.|Якби дві фірми не об’єдналися, вони й досі були б окремими організаціями.|Если бы две фирмы не объединились, они бы до сих пор были отдельными организациями.
+equation|1|NEGINV|Never had the students seen such a long equation.|Студенти ніколи не бачили такого довгого рівняння.|Студенты никогда не видели такого длинного уравнения.
+erect|1|PASTPART|Erected in 1900, the tower is a symbol of the city.|Вежа, зведена 1900 року, — символ міста.|Возведённая в 1900 году, башня — символ города.
+escalate|1|FUTPAST|Nobody thought the argument would escalate so fast.|Ніхто не думав, що суперечка так швидко загостриться.|Никто не думал, что спор так быстро обострится.
+essence|1|WHATCLEFT|What matters is the essence of the story, not the details.|Важить саме суть історії, а не деталі.|Важна именно суть истории, а не детали.
+establishment|1|SHDH|They should have closed the establishment earlier.|Заклад слід було закрити раніше.|Заведение стоило закрыть раньше.
+eternal|1|ASIF|The wait seemed eternal, as if time had stopped.|Чекання здавалося вічним, ніби час зупинився.|Ожидание казалось вечным, будто время остановилось.
+evacuate|1|IMPPASS|About 2,000 people are reported to have been evacuated.|Повідомляють, що евакуювали близько 2000 людей.|Сообщается, что эвакуировали около 2000 человек.
+evoke|1|ITCLEFT|It's the smell of fresh bread that evokes our childhood.|Саме запах свіжого хліба нагадує нам дитинство.|Именно запах свежего хлеба вызывает воспоминания о детстве.
+evolutionary|1|PASTPC|Scientists had been studying evolutionary changes for years.|Науковці роками вивчали еволюційні зміни.|Учёные годами изучали эволюционные изменения.
+excellence|1|EMPHDO|The school does strive for excellence.|Школа справді прагне досконалості.|Школа действительно стремится к совершенству.
+excess|1|C3|If we hadn't eaten to excess, we wouldn't have felt sick.|Якби ми не переїли, нам не було б погано.|Если бы мы не переели, нам бы не было плохо.
+exclusion|1|MIXED|If he hadn't broken the rules, his exclusion from the team wouldn't be happening now.|Якби він не порушив правил, його б зараз не виключали з команди.|Если бы он не нарушил правила, его бы сейчас не исключали из команды.
+exclusive|1|NDEF|The club, which is very exclusive, has only 200 members.|Клуб, дуже ексклюзивний, має лише 200 членів.|Клуб, который очень элитный, насчитывает всего 200 членов.
+exclusively|1|ITCLEFT|It's exclusively for members that the pool is open.|Басейн відкритий виключно для членів клубу.|Бассейн открыт исключительно для членов клуба.
+execute|1|PASSINF|The plan has to be executed perfectly.|План треба виконати бездоганно.|План нужно выполнить безупречно.
+execution|1|WHATCLEFT|What failed was not the idea but its execution.|Провалилася не ідея, а саме її виконання.|Провалилась не идея, а именно её исполнение.
+exert|1|PRESPART|Exerting a lot of pressure, the boss got what he wanted.|Чинячи сильний тиск, начальник домігся свого.|Оказывая сильное давление, начальник добился своего.
+exile|1|PASTPC|The writer had been living in exile for twenty years.|Письменник двадцять років жив у вигнанні.|Писатель двадцать лет жил в изгнании.
+expenditure|1|THEMORE|The bigger the city, the higher the expenditure.|Що більше місто, то вищі витрати.|Чем больше город, тем выше расходы.
+experimental|1|MIGHTH|The treatment might have been too experimental.|Можливо, лікування було надто експериментальним.|Возможно, лечение было слишком экспериментальным.
+expire|1|MIXED|If we had checked the passport, it wouldn't be expired now.|Якби ми перевірили паспорт, він би зараз не був простроченим.|Если бы мы проверили паспорт, он бы сейчас не был просрочен.
+explicitly|1|NEGINV|Not once did the contract explicitly mention the fee.|Договір жодного разу прямо не згадував про оплату.|Договор ни разу прямо не упоминал о плате.
+exploitation|1|IMPPASS|The exploitation of workers is known to be common in the industry.|Відомо, що експлуатація працівників поширена в галузі.|Известно, что эксплуатация работников распространена в отрасли.
+explosive|1|PASTPART|Hidden in a bag, the explosives were found by a dog.|Вибухівку, сховану в сумці, знайшов пес.|Спрятанную в сумке взрывчатку нашла собака.
+extremist|1|PASS|The group was banned as extremist.|Угруповання заборонили як екстремістське.|Группировку запретили как экстремистскую.
+faction|1|FUTPAST|Everyone knew the two factions would never agree.|Усі знали, що дві фракції ніколи не домовляться.|Все знали, что две фракции никогда не договорятся.
+faculty|1|BEUSED|The faculty is used to working with foreign students.|Факультет звик працювати з іноземними студентами.|Факультет привык работать с иностранными студентами.
+fairness|1|ITSTIME|It's time we talked about fairness in pay.|Час поговорити про справедливу оплату.|Пора поговорить о справедливой оплате.
+fatal|1|C3|If the driver hadn't stopped, the accident would have been fatal.|Якби водій не зупинився, аварія була б смертельною.|Если бы водитель не остановился, авария была бы смертельной.
+fate|1|PRESPART|Believing in fate, she never made plans.|Вірячи в долю, вона ніколи не будувала планів.|Веря в судьбу, она никогда не строила планов.
+favorable|1|IMPPASS|The weather is expected to be favorable for the race.|Очікують, що погода буде сприятливою для перегонів.|Ожидается, что погода будет благоприятной для гонки.
+feat|1|NEGINV|Rarely has anyone achieved such a feat.|Рідко комусь вдавалося таке досягнення.|Редко кому удавалось такое достижение.
+feminist|1|ITCLEFT|It was a feminist writer who started the debate.|Дискусію почала саме письменниця-феміністка.|Дискуссию начала именно писательница-феминистка.
+fiber|1|SHDH|We should have eaten more fiber.|Нам слід було їсти більше клітковини.|Нам стоило есть больше клетчатки.
+filmmaker|1|FPCONT|By next year, the filmmaker will have been working on the movie for a decade.|До наступного року режисер працюватиме над фільмом уже десять років.|К следующему году режиссёр будет работать над фильмом уже десять лет.
+filter|1|HAVEDONE|We had a water filter installed in the kitchen.|Нам встановили фільтр для води на кухні.|Нам установили фильтр для воды на кухне.
+firearm|1|PASSINF|Firearms are not allowed to be carried in the building.|Вогнепальну зброю в будівлю приносити не можна.|Огнестрельное оружие в здание проносить нельзя.
+fixture|1|GETDONE|We got the old light fixtures replaced.|Нам замінили старі світильники.|Нам заменили старые светильники.
+flawed|1|MIXED|If the study weren't flawed, we would have trusted the results.|Якби дослідження не мало вад, ми б довіряли результатам.|Если бы исследование не было ошибочным, мы бы доверились результатам.
+flee|1|PRESPART|Fleeing the war, the family crossed the border.|Тікаючи від війни, родина перетнула кордон.|Спасаясь от войны, семья пересекла границу.
+fleet|1|EMPHDO|The company does have a large fleet of trucks.|Компанія справді має великий автопарк вантажівок.|У компании действительно большой парк грузовиков.
+flesh|1|WHATCLEFT|What we eat is the flesh of the fruit, not the skin.|Ми їмо саме м’якоть фрукта, а не шкірку.|Мы едим именно мякоть фрукта, а не кожуру.
+flexibility|1|WISH|We wish our jobs offered more flexibility.|Шкода, що наша робота не дає більшої гнучкості.|Жаль, что наша работа не даёт больше гибкости.
+fluid|1|MUSTH|The fluid must have leaked from the engine.|Мабуть, рідина витекла з двигуна.|Наверное, жидкость вытекла из двигателя.
+footage|1|PASTPART|Recorded by a tourist, the footage went viral.|Відео, зняте туристом, стало вірусним.|Видео, снятое туристом, стало вирусным.
+foreigner|1|FUTPAST|We knew foreigners would find the language hard.|Ми знали, що іноземцям мова здасться складною.|Мы знали, что иностранцам язык покажется сложным.
+forge|1|IMPPASS|The signature is believed to have been forged.|Вважають, що підпис підробили.|Считается, что подпись подделали.
+formulate|1|PASTP|They had formulated a plan before the meeting.|Вони сформулювали план до наради.|Они сформулировали план до совещания.
+forth|1|PRESPART|Walking back and forth, he waited for the call.|Ходячи туди-сюди, він чекав на дзвінок.|Ходя туда-сюда, он ждал звонка.
+forthcoming|1|NDEF|The forthcoming book, which comes out in May, is already popular.|Майбутня книжка, що вийде в травні, уже популярна.|Предстоящая книга, которая выйдет в мае, уже популярна.
+franchise|1|MIXED|If they had bought the franchise, they would own a café now.|Якби вони купили франшизу, у них зараз було б кафе.|Если бы они купили франшизу, у них сейчас было бы кафе.
+frustrating|1|ASIF|It was frustrating, as if nobody listened.|Це дратувало, ніби ніхто не слухав.|Это раздражало, будто никто не слушал.
+functional|1|NEGINV|Only after the repair was the lift functional again.|Ліфт знову запрацював лише після ремонту.|Лифт снова заработал только после ремонта.
+fundraising|1|FP|By December, the fundraising will have brought in $10,000.|До грудня збір коштів принесе 10 000 доларів.|К декабрю сбор средств принесёт 10 000 долларов.
+gallon|1|RATHER|We'd rather buy a gallon of water than small bottles.|Ми воліли б купити галон води, ніж маленькі пляшки.|Мы бы лучше купили галлон воды, чем маленькие бутылки.
+gambling|1|WISHPP|He wishes he had never started gambling.|Він шкодує, що взагалі почав грати в азартні ігри.|Он жалеет, что вообще начал играть в азартные игры.
+gathering|1|PRESPART|Attending a family gathering, we met cousins we'd never seen.|Прийшовши на родинне зібрання, ми познайомилися з двоюрідними, яких ніколи не бачили.|Придя на семейное собрание, мы познакомились с двоюродными, которых никогда не видели.
+gaze|1|PASTPC|She had been gazing at the sea for an hour.|Вона годину пильно дивилася на море.|Она час пристально смотрела на море.
+gear|1|SHDH|We should have packed more camping gear.|Нам слід було взяти більше туристичного спорядження.|Нам стоило взять больше туристического снаряжения.
+generic|1|IMPPASS|Generic drugs are said to work just as well.|Кажуть, що непатентовані ліки діють так само добре.|Говорят, что дженерики действуют так же хорошо.
+glorious|1|FUTPAST|They promised it would be a glorious day.|Вони пообіцяли, що день буде чудовим.|Они пообещали, что день будет чудесным.
+glory|1|WHATCLEFT|What the players want is glory.|Гравці прагнуть саме слави.|Игроки хотят именно славы.
+governance|1|PASSINF|Good governance needs to be taught to young leaders.|Доброго управління треба навчати молодих лідерів.|Хорошему управлению нужно учить молодых лидеров.
+grace|1|PRESPART|Moving with grace, the dancer crossed the stage.|Граційно рухаючись, танцівниця перетнула сцену.|Двигаясь с грацией, танцовщица пересекла сцену.
+grave|1|MIXED|If we had visited the grave last year, we wouldn't feel so guilty now.|Якби ми торік відвідали могилу, то не почувалися б зараз такими винними.|Если бы мы в прошлом году посетили могилу, мы бы сейчас не чувствовали себя такими виноватыми.
+gravity|1|EMPHDO|Gravity does affect time, as strange as it sounds.|Гравітація справді впливає на час, хоч як дивно це звучить.|Гравитация действительно влияет на время, как бы странно это ни звучало.
+grid|1|FPCONT|By winter, the town will have been using the new grid for a year.|До зими місто користуватиметься новою енергомережею вже рік.|К зиме город будет пользоваться новой энергосетью уже год.
