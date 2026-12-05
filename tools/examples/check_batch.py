@@ -5,7 +5,7 @@
 в переводах нет «я / ти / ты» с прошедшим временем или словами с родом (гендерно-нейтральные тексты)."""
 import os, re, sys, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gram'))
-from rules import RULES, code_level, LV
+from rules import RULES, code_level, LV, OWN_SHARE
 from analyze import analyze, nlp
 
 level, files = sys.argv[1], sys.argv[2:]
@@ -52,7 +52,9 @@ for f, n, l in rows.values():
         word, slot, rule, en, uk, ru = p
         r = RULES.get(rule)
         if not r: w(f'нет правила {rule}'); continue
-        if r[1] != level: w(f'правило {rule} уровня {r[1]}, а не {level}')
+        if level in OWN_SHARE:
+            if LV[r[1]] > LV[level] or LV[r[1]] < LV[level] - 2: w(f'правило {rule} уровня {r[1]}: у {level} — свой уровень или до двух ниже')
+        elif r[1] != level: w(f'правило {rule} уровня {r[1]}, а не {level}')
         cnt[rule] += 1
         toks = set(re.findall(r"[a-z']+", en.lower().replace('’', "'")))
         fw = forms(word)
@@ -80,7 +82,7 @@ for f, n, l in rows.values():
                 'PASS': lambda: any(h.startswith('PASS') for h in hs) or re.search(r"\b(is|are|was|were|be|been|being|'s|'re)\s+(\w+ly\s+)?\w+(ed|en|wn|ght|ld|nt|ne|ung|un|ade|id|it)\b", low),
                 'REL': lambda: 'REL' in hs or re.search(r'\b(who|which|that)\b', low), 'C2': lambda: 'C2' in hs or (re.search(r'\bif\b', low) and re.search(r"\b(would|'d|could|wouldn't|couldn't)\b", low)),
                 'PPC': lambda: 'PPC' in hs or re.search(r"\bbeen \w+ing\b", low), 'PASTP': lambda: 'PASTP' in hs or re.search(r"\b(had|'d) (already |just |never |not )?\w+(ed|en|wn|ght|ne|ung|un|ade|id|it|lt|pt|ft|ld|ot|ad)\b", low),
-                'MAY': lambda: re.search(r'\b(may|might)\b', low), 'REP': lambda: re.search(r'\b(said|told|asked|explained|promised|replied|says|tells|advised|warned|suggested|admitted|insisted|mentioned|announced|reported|agreed)\b', low),
+                'MAY': lambda: re.search(r'\b(may|might)\b', low), 'REP': lambda: re.search(r'\b(said|told|asked|explained|promised|replied|says|tells|advised|warned|suggested|admitted|insisted|mentioned|announced|reported|agreed|asserted|claimed|stated|denied|confirmed|argued|complained|revealed|conceded|acknowledged|contended|maintained|claims|insists|argues|remarked|noted|added)\b', low),
                 'VTO': lambda: re.search(r'\b\w+ (to) \w+', low), 'VING': lambda: re.search(r'\b\w+ing\b', low), 'USED': lambda: re.search(r'\bused to\b', low),
                 'FC': lambda: re.search(r"\b(will|'ll|won't) (\w+ )?be \w+ing\b", low), 'ASAS': lambda: re.search(r'\bas (\w+ )?\w+ as\b', low), 'SOSUCH': lambda: re.search(r'\b(so|such)\b', low),
                 'INDQ': lambda: re.search(r'\b(know|knows|matter|depends|tell|wonder|ask|asked|idea|sure|remember|explain|show|understand|figure|find|check|see|decide|guess|forget|forgot|knew)\b.*\b(where|what|if|whether|when|how|why|who|which)\b', low),
@@ -98,6 +100,18 @@ for f, n, l in rows.values():
                 'GETDONE': lambda: re.search(r"\b(get|got|getting|gets)\b (my|our|the|their|his|her|its|a|an|your|it|them) (\w+ ){0,4}\w+(ed|en|ut|ne|wn|ght|t|id|de)\b", low),
                 'WISHPP': lambda: re.search(r"\bwish(es|ed)?\b.*\b(had|hadn't) \w+", low), 'RATHER': lambda: re.search(r"\b(would|'d) rather\b", low),
                 'ASIF': lambda: re.search(r'\bas (if|though)\b', low), 'IFONLY': lambda: 'if only' in low, 'THEMORE': lambda: re.search(r'\bthe (more|less|\w+er)\b.*,\s*the (more|less|\w+er)\b', low),
+                'MIXED': lambda: re.search(r'\bif\b', low) and (re.search(r"\b(would|could|might|'d|wouldn't|couldn't) (not |still |\w+ly )?(be|have|know|live|feel|work|need|own|speak|understand|\w+)\b(?! have)", low) and re.search(r"\b(if|unless)\b[^,]*\b(had|hadn't|'d) (\w+ )?\w+", low) or re.search(r"\b(would|could|might|'d|wouldn't|couldn't) (not )?have \w+", low) and re.search(r"\bif (\w+ ){1,3}(were|was|weren't|wasn't|knew|had|didn't|did|could|spoke|lived|\w+ed)\b", low)),
+                'NEGINV': lambda: re.match(r"\s*(never|rarely|seldom|hardly|scarcely|barely|no sooner|not only|not until|only (when|after|then|by|once|if|in|later)|little|under no|at no|in no|on no|nowhere|not once|not a single|no longer|only recently|not since)\b.*\b(had|have|has|did|do|does|was|were|is|are|will|would|could|can|should|must|might)\b", low),
+                'PRESPART': lambda: re.match(r"\s*(not |while |whilst |when |after |before |having )?\w+ing\b[^,]*,", low) or re.search(r",\s*\w+ing\b", low),
+                'ITCLEFT': lambda: re.match(r"\s*(it|it's|it was|it is|it wasn't|it isn't|was it|is it)\b.*\b(that|who|which|when|where|until|before)\b", low),
+                'WHATCLEFT': lambda: re.match(r"\s*(what|all|the (thing|reason|place|person|one thing|only thing)|where|why|how)\b[^,]*\b(is|was|are|were|'s)\b", low),
+                'IMPPASS': lambda: re.search(r"\b(it is|it's|it was|it has been|is|are|was|were|has been|have been) (widely |generally |often |now |still |commonly |once )?(said|believed|thought|reported|known|expected|claimed|estimated|considered|rumou?red|alleged|understood|assumed|supposed|feared|hoped|agreed|felt|argued|suggested|predicted|presumed|accepted|speculated|recognized|acknowledged|regarded|seen)\b( that| to)?", low),
+                'PASTPART': lambda: re.match(r"\s*(once |when |if |unless |though |although |as )?(\w+ly )?\w+(ed|en|wn|ght|ne|ung|un|ade|id|it|lt|pt|ft|ld|ot|ad|ost|und|eld)\b( \w+){0,8},", low) or re.search(r",\s*\w+(ed|en|wn|ght|ung|ade|lt|pt|ft)\b (by|in|with|from|at|for|to|on)\b", low) or re.search(r"\b(the|a|an) \w+ \w+(ed|en|wn|ght)\b (by|in|at|from|for|on) ", low),
+                'PASSINF': lambda: re.search(r"\b(to be|to have been|being|having been) (\w+ly )?\w+(ed|en|wn|ght|ne|ung|un|ade|id|it|lt|pt|ft|ld|ot|ad|ost|ard)\b", low),
+                'FUTPAST': lambda: re.search(r"\b(would|was going to|were going to|was to|were to|was about to|were about to|wouldn't|was due to|were due to|'d) ", low) and re.search(r"\b(knew|thought|said|told|was|were|didn't|had|promised|expected|hoped|guessed|believed|realized|realised|felt|seemed|decided|planned|wondered|assumed)\b", low),
+                'EMPHDO': lambda: re.search(r"\b(do|does|did)( \w+ly)? (\w+)\b", low) and not re.search(r"\b(do|does|did) (you|we|they|he|she|it|i|not|n't)\b|\?", low) and not re.search(r"\b(do|does|did)n't\b", low) or re.search(r"\b(do|does|did) (really|actually|indeed) \w+", low),
+                'ITSTIME': lambda: re.search(r"\bit'?s? (is )?(high |about )?time\b", low) or re.search(r"\bit is (high |about )?time\b", low),
+                'FPCONT': lambda: re.search(r"\b(will|'ll|won't) (\w+ )?have been \w+ing\b", low),
                 'ADV': lambda: re.search(r"\b\w{3,}ly\b|\b(well|hard|fast|late|early)\b", low)}.get(rule)
         if need and not need(): w(f'правила {rule} не видно в примере: {en}')
         if g > LV[level] and (word.lower(), why) not in ALLOW.get(level, set()) and not (why == 'PASS_PRES' and re.search(r'\b(is|are) (closed|broken|open|made|done)\b', en.lower()) and level == 'A1'): w(f'грамматика выше уровня ({why}): {en}')
@@ -106,4 +120,9 @@ for f, n, l in rows.values():
             if GEND.search(tr): w(f'проверь род ({lang}): {tr}')
 tot = sum(cnt.values())
 print(f'Строк: {tot}, замечаний: {bad}')
+if level in OWN_SHARE and tot:
+    own = sum(v for k, v in cnt.items() if RULES[k][1] == level)
+    print(f'  своего уровня {level}: {own} ({100 * own / tot:.0f} %, цель {OWN_SHARE[level]} %)')
+    for k, v in sorted(((k, v) for k, v in cnt.items() if RULES[k][1] == level), key=lambda x: -x[1]):
+        print(f'    {k:9} {v:4}  {100 * v / own:4.1f} % (цель {RULES[k][2]} %)')
 for k, v in cnt.most_common(): print(f'  {k:6} {v:4}  {RULES[k][0]}')

@@ -1,0 +1,70 @@
+coordinator|1|ITCLEFT|It was the coordinator who found us a new venue.|Нове місце нам знайшов саме координатор.|Новое место нам нашёл именно координатор.
+cop|1|MUSTH|A cop must have seen the accident.|Мабуть, якийсь коп бачив аварію.|Наверное, какой-то коп видел аварию.
+copper|1|PASTPART|Made of copper, the pot heats up quickly.|Мідна каструля швидко нагрівається.|Сделанная из меди, кастрюля быстро нагревается.
+copyright|1|MIXED|If they had checked the copyright, they wouldn't be in court now.|Якби вони перевірили авторське право, то не судилися б зараз.|Если бы они проверили авторские права, они бы сейчас не судились.
+correction|1|HAVEDONE|We had a few corrections made to the text.|У тексті нам зробили кілька виправлень.|В тексте нам сделали несколько исправлений.
+correlate|1|IMPPASS|Sleep is known to correlate with mood.|Відомо, що сон пов’язаний з настроєм.|Известно, что сон связан с настроением.
+correlation|1|WHATCLEFT|What the study found was a strong correlation.|Дослідження виявило саме сильний зв’язок.|Исследование выявило именно сильную корреляцию.
+correspond|1|NEGINV|Rarely do the photos correspond to reality.|Фото рідко відповідають дійсності.|Фото редко соответствуют действительности.
+correspondence|1|PASTPC|They had been keeping up a correspondence for years.|Вони роками листувалися.|Они годами переписывались.
+correspondent|1|PRESPART|Reporting from the border, the correspondent described the chaos.|Ведучи репортаж із кордону, кореспондент описав хаос.|Ведя репортаж с границы, корреспондент описал хаос.
+corresponding|1|FUTPAST|We expected that prices would rise by a corresponding amount.|Ми очікували, що ціни зростуть на відповідну суму.|Мы ожидали, что цены вырастут на соответствующую сумму.
+corrupt|1|WISH|We wish the officials weren't so corrupt.|Шкода, що чиновники такі корумповані.|Жаль, что чиновники такие коррумпированные.
+corruption|1|IMPPASS|Corruption is said to be widespread there.|Кажуть, що корупція там поширена.|Говорят, что коррупция там распространена.
+councilor|1|NDEF|The councilor, who lives on our street, promised to help.|Член ради, який живе на нашій вулиці, пообіцяв допомогти.|Член совета, который живёт на нашей улице, обещал помочь.
+counseling|1|C3|If they had gone to counseling earlier, they wouldn't have split up.|Якби вони раніше звернулися до консультанта, то не розійшлися б.|Если бы они раньше обратились к консультанту, они бы не расстались.
+counselor|1|ITCLEFT|It was the school counselor who noticed the problem.|Проблему помітив саме шкільний психолог.|Проблему заметил именно школьный психолог.
+counterpart|1|PASTP|The minister had met his counterpart the day before.|Міністр зустрівся зі своїм колегою напередодні.|Министр встретился со своим коллегой накануне.
+coup|1|FUTPAST|Nobody thought the coup would succeed.|Ніхто не думав, що переворот вдасться.|Никто не думал, что переворот удастся.
+courtesy|1|SHDH|He should have shown more courtesy.|Йому слід було бути ввічливішим.|Ему стоило проявить больше вежливости.
+crawl|1|MIXED|If the baby had started crawling earlier, she would be walking by now.|Якби дитина почала повзати раніше, вона б уже ходила.|Если бы малышка начала ползать раньше, она бы уже ходила.
+creator|1|WHATCLEFT|What the creator wanted was a simple app.|Автор хотів саме простий застосунок.|Автор хотел именно простое приложение.
+credibility|1|NEGINV|Not only did the scandal hurt his career, but it also ruined his credibility.|Скандал не лише зашкодив його кар’єрі, а й зруйнував довіру до нього.|Скандал не только навредил его карьере, но и разрушил доверие к нему.
+creep|1|PRESPART|Creeping into the kitchen, the kids took some cookies.|Прокравшись на кухню, діти взяли печива.|Прокравшись на кухню, дети взяли печенье.
+critique|1|PASSINF|Every essay is to be returned with a short critique.|Кожне есе мають повернути з коротким критичним оглядом.|Каждое эссе должны вернуть с кратким критическим отзывом.
+crown|1|THEMORE|The older the crown, the more valuable it is.|Що старіша корона, то вона цінніша.|Чем старше корона, тем она ценнее.
+crude|1|MIGHTH|The price of crude oil might have fallen.|Можливо, ціна на сиру нафту впала.|Возможно, цена на сырую нефть упала.
+crush|1|EMPHDO|We did crush the garlic, but the sauce was still bland.|Ми таки подрібнили часник, але соус усе одно був прісний.|Мы всё-таки раздавили чеснок, но соус всё равно был пресный.
+crystal|1|ASIF|The water was as clear as if it were crystal.|Вода була прозора, мов кришталь.|Вода была прозрачной, будто хрусталь.
+cult|1|IMPPASS|The group is believed to be a cult.|Вважають, що ця група — культ.|Считается, что эта группа — культ.
+cultivate|1|PASTPC|The family had been cultivating rice for centuries.|Родина століттями вирощувала рис.|Семья веками выращивала рис.
+custody|1|PASSINF|The kids wanted to be placed in their grandmother's custody.|Діти хотіли, щоб їх передали під опіку бабусі.|Дети хотели, чтобы их передали под опеку бабушки.
+cutting|1|WISHPP|She wishes she hadn't made such a cutting remark.|Вона шкодує, що зробила таке різке зауваження.|Она жалеет, что сделала такое резкое замечание.
+dam|1|MIXED|If they hadn't built the dam, the town would be under water now.|Якби не збудували греблю, місто зараз було б під водою.|Если бы не построили дамбу, город сейчас был бы под водой.
+damaging|1|NEGINV|Seldom has a rumor been so damaging.|Чутки рідко бували такими шкідливими.|Слухи редко бывали такими вредными.
+dawn|1|PRESPART|Waking up at dawn, we watched the sunrise.|Прокинувшись на світанку, ми дивилися, як сходить сонце.|Проснувшись на рассвете, мы смотрели на восход.
+debris|1|PASTPART|Covered in debris, the road was closed for hours.|Дорогу, засипану уламками, закрили на кілька годин.|Засыпанную обломками дорогу закрыли на несколько часов.
+debut|1|ITCLEFT|It was her debut that made her famous.|Славу їй приніс саме дебют.|Славу ей принёс именно дебют.
+decision-making|1|BEUSED|Managers are used to quick decision-making.|Керівники звикли швидко ухвалювати рішення.|Руководители привыкли быстро принимать решения.
+declaration|1|NDEF|The declaration, which was signed in 1776, is on display.|Декларацію, підписану 1776 року, виставлено для огляду.|Декларация, которая была подписана в 1776 году, выставлена на обозрение.
+dedication|1|WHATCLEFT|What we admire is her dedication to the team.|Ми захоплюємося саме її відданістю команді.|Мы восхищаемся именно её преданностью команде.
+deed|1|FP|By the end of the day, the scouts will have done a good deed.|До кінця дня скаути зроблять добрий вчинок.|К концу дня скауты совершат доброе дело.
+default|1|SHDH|You shouldn't have changed the default settings.|Тобі не слід було змінювати налаштування за замовчуванням.|Тебе не стоило менять настройки по умолчанию.
+defect|1|IMPPASS|The cars are reported to have a serious defect.|Повідомляють, що машини мають серйозний дефект.|Сообщается, что у машин серьёзный дефект.
+defensive|1|ASIF|He got defensive, as if we had accused him of something.|Він почав захищатися, ніби ми його в чомусь звинуватили.|Он начал защищаться, будто мы его в чём-то обвинили.
+deficiency|1|MIXED|If he had eaten more vegetables, he wouldn't have a vitamin deficiency now.|Якби він їв більше овочів, у нього зараз не було б нестачі вітамінів.|Если бы он ел больше овощей, у него сейчас не было бы дефицита витаминов.
+defy|1|PRESPART|Defying the rules, the students stayed out late.|Порушивши правила, студенти загулялися допізна.|Нарушив правила, студенты гуляли допоздна.
+delegation|1|FUTPAST|We were told the delegation would arrive at ten.|Нам сказали, що делегація прибуде о десятій.|Нам сказали, что делегация прибудет в десять.
+demon|1|MUSTH|The old woman must have believed in demons.|Мабуть, стара жінка вірила в демонів.|Наверное, пожилая женщина верила в демонов.
+denial|1|NEGINV|Never has he issued a denial so quickly.|Він ніколи ще так швидко не робив спростувань.|Он никогда ещё так быстро не делал опровержений.
+denounce|1|PASS|The plan was denounced by the opposition.|Опозиція засудила план.|Оппозиция осудила план.
+dense|1|THEMORE|The denser the forest, the darker it gets.|Що густіший ліс, то темніше в ньому.|Чем гуще лес, тем темнее в нём.
+density|1|IMPPASS|The city is considered to have the highest density in Europe.|Вважають, що це місто має найвищу щільність населення в Європі.|Считается, что у этого города самая высокая плотность населения в Европе.
+dependence|1|WISH|We wish our dependence on phones weren't so strong.|Шкода, що ми так залежимо від телефонів.|Жаль, что мы так зависим от телефонов.
+depict|1|PASTPART|Depicted as a hero, the general was in fact cruel.|Генерал, зображений героєм, насправді був жорстоким.|Изображённый героем, генерал на самом деле был жестоким.
+deploy|1|C3|If they hadn't deployed more troops, they would have lost the city.|Якби вони не розгорнули більше військ, то втратили б місто.|Если бы они не развернули больше войск, они бы потеряли город.
+deployment|1|FPCONT|By March, the soldiers will have been serving on this deployment for a year.|До березня солдати служитимуть у цьому розгортанні вже рік.|К марту солдаты будут служить в этом развёртывании уже год.
+deputy|1|ITSTIME|It's time the deputy took over.|Час заступникові взяти справи на себе.|Пора заместителю взять дела на себя.
+descend|1|PRESPART|Descending the mountain, we saw a bear.|Спускаючись із гори, ми побачили ведмедя.|Спускаясь с горы, мы увидели медведя.
+descent|1|ITCLEFT|It's through his mother that he's of Irish descent.|Ірландське походження в нього саме по матері.|Ирландское происхождение у него именно по матери.
+designate|1|PASSINF|This area is going to be designated a nature reserve.|Цю територію збираються оголосити заповідником.|Эту территорию собираются объявить заповедником.
+desirable|1|MIXED|If the flat were in a more desirable area, we would have bought it.|Якби квартира була в бажанішому районі, ми б її купили.|Если бы квартира была в более желанном районе, мы бы её купили.
+desktop|1|PASTPC|He had been saving files on his desktop for years.|Він роками зберігав файли на робочому столі.|Он годами сохранял файлы на рабочем столе.
+destructive|1|WHATCLEFT|What made the storm so destructive was the wind.|Буря була такою руйнівною саме через вітер.|Буря была такой разрушительной именно из-за ветра.
+detain|1|PASS|Two men were detained at the airport.|В аеропорту затримали двох чоловіків.|В аэропорту задержали двух мужчин.
+detection|1|EMPHDO|Early detection does save lives.|Раннє виявлення справді рятує життя.|Раннее выявление действительно спасает жизни.
+detention|1|SHDH|The student shouldn't have got detention.|Учня не слід було залишати після уроків.|Ученика не стоило оставлять после уроков.
+devastate|1|PASTPART|Devastated by the news, she couldn't speak.|Приголомшена новиною, вона не могла говорити.|Опустошённая новостью, она не могла говорить.
+devil|1|IFONLY|If only we hadn't listened to that little devil!|Якби ж ми не послухали того бісеняти!|Если бы только мы не послушали этого чертёнка!
+devise|1|NEGINV|Only by working together could we devise a plan.|Лише працюючи разом, ми змогли розробити план.|Только работая вместе, мы смогли разработать план.
+dictate|1|FUTPAST|We knew the weather would dictate our plans.|Ми знали, що погода диктуватиме наші плани.|Мы знали, что погода будет диктовать наши планы.

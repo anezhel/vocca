@@ -2,6 +2,7 @@
 построен на правиле того же уровня, правила распределены по важности. Уровни — из тем «Граматика» / «Часи» приложения
 (src/content/en/groups/*.tsv, колонка level). Код правила (PP, FUT…) пишется в колонку rule / rule2 / rule3 words.tsv.
 code_level — уровень кода разборщика (analyze.py) по тем же темам: так видно, нет ли в примере грамматики выше уровня."""
+OWN_SHARE = {'C1': 60, 'C2': 60}   # у C1, C2 — доля примеров на правилах своего уровня, остальное — ниже
 LV = {'A1': 1, 'A2': 2, 'B1': 3, 'B2': 4, 'C1': 5, 'C2': 6}
 
 # код → (тема/правило в приложении, уровень, доля по важности в %)
@@ -45,6 +46,19 @@ RULES = {
     'GETDONE': ('causative/Get something done', 'B2', 3),
     'IFONLY': ('wish/If only', 'B2', 3),
     'THEMORE': ('emphasis/The more … the more', 'B2', 2),
+    # C1 — у слов C1 ~60 % примеров на этих правилах, ~40 % — на правилах ниже (B2, B1); доли — внутри своих 60 %
+    'MIXED': ('conditionals/Mixed Conditional', 'C1', 14),
+    'NEGINV': ('inversion/Negative Inversion', 'C1', 11),
+    'PRESPART': ('participle/Present Participle Clauses', 'C1', 11),
+    'ITCLEFT': ('cleft/It-cleft', 'C1', 10),
+    'WHATCLEFT': ('cleft/What-cleft', 'C1', 9),
+    'IMPPASS': ('passive-adv/Impersonal Passive', 'C1', 9),
+    'PASTPART': ('participle/Past Participle Clauses', 'C1', 8),
+    'PASSINF': ('passive-adv/Passive Infinitive & Gerund', 'C1', 8),
+    'FUTPAST': ('future-past/Future in the Past', 'C1', 7),
+    'EMPHDO': ('emphasis/Emphatic Do', 'C1', 5),
+    'ITSTIME': ('subjunctive/It’s time', 'C1', 4),
+    'FPCONT': ('tenses-future/Future Perfect Continuous', 'C1', 4),
     # B1
     'PASS': ('passive-reported/Passive Voice', 'B1', 11),
     'REL': ('relative/Who / Which / That', 'B1', 10),

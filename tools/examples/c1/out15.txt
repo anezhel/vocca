@@ -1,0 +1,70 @@
+rifle|1|PASS|The rifle was kept in a locked cabinet.|Гвинтівку тримали в замкненій шафі.|Винтовку держали в запертом шкафу.
+riot|1|IMPPASS|The riot is believed to have started after the match.|Вважають, що заворушення почалися після матчу.|Считается, что беспорядки начались после матча.
+rip|1|C3|If he had been more careful, he wouldn't have ripped his jeans.|Якби він був обережнішим, то не порвав би джинсів.|Если бы он был осторожнее, он бы не порвал джинсы.
+ritual|1|PRESPART|Following an old ritual, the family lit candles.|Дотримуючись давнього ритуалу, родина запалила свічки.|Следуя старому ритуалу, семья зажгла свечи.
+rod|1|BEUSED|Grandpa is used to taking his fishing rod everywhere.|Дідусь звик усюди брати з собою вудку.|Дедушка привык везде брать с собой удочку.
+rotate|1|ITCLEFT|It's the Earth that rotates around the Sun, not the other way round.|Саме Земля обертається навколо Сонця, а не навпаки.|Именно Земля вращается вокруг Солнца, а не наоборот.
+rotation|1|PASSINF|The crops are supposed to be planted in rotation.|Культури мають висаджувати по черзі, у сівозміні.|Культуры положено высаживать в севообороте.
+ruling|1|FUTPAST|They hoped the court's ruling would be fair.|Вони сподівалися, що рішення суду буде справедливим.|Они надеялись, что решение суда будет справедливым.
+sack|1|MIXED|If he hadn't been sacked, he would still be working there.|Якби його не звільнили, він і досі там працював би.|Если бы его не уволили, он бы до сих пор там работал.
+sacred|1|NDEF|The mountain, which is sacred to local people, is closed to climbers.|Гора, священна для місцевих, закрита для альпіністів.|Гора, которая священна для местных, закрыта для альпинистов.
+saint|1|ASIF|She was so patient, as if she were a saint.|Вона була така терпляча, ніби свята.|Она была такой терпеливой, будто святая.
+sake|1|WHATCLEFT|What we did was for the sake of the kids.|Усе, що ми зробили, було саме заради дітей.|Всё, что мы сделали, было именно ради детей.
+sanction|1|IMPPASS|New sanctions are expected to be announced.|Очікують, що оголосять нові санкції.|Ожидается, что объявят новые санкции.
+scattered|1|PASTPART|Scattered across the floor, the toys made the room a mess.|Іграшки, розкидані по підлозі, перетворили кімнату на безлад.|Разбросанные по полу игрушки превратили комнату в беспорядок.
+screw|1|SHDH|You should have used longer screws.|Тобі слід було взяти довші шурупи.|Тебе стоило взять шурупы подлиннее.
+seal|1|PASSINF|All letters have to be sealed before posting.|Усі листи треба запечатати перед відправленням.|Все письма нужно запечатать перед отправкой.
+secular|1|NEGINV|Not only is the school secular, but it's also free.|Школа не лише світська, а й безкоштовна.|Школа не только светская, но и бесплатная.
+segment|1|THEMORE|The smaller the segment, the easier it is to learn.|Що менша частина, то легше її вивчити.|Чем меньше часть, тем легче её выучить.
+selective|1|WISH|We wish the school weren't so selective.|Шкода, що школа така вибіркова.|Жаль, что школа такая избирательная.
+senator|1|PASTPC|The senator had been working in politics for thirty years.|Сенатор тридцять років працював у політиці.|Сенатор тридцать лет работал в политике.
+sensation|1|PRESPART|Feeling a strange sensation in his arm, he called a doctor.|Відчувши дивне відчуття в руці, він викликав лікаря.|Почувствовав странное ощущение в руке, он вызвал врача.
+sensitivity|1|ITSTIME|It's time we showed more sensitivity to other cultures.|Час виявляти більше чуйності до інших культур.|Пора проявлять больше чуткости к другим культурам.
+separation|1|MIGHTH|The separation might have been good for both of them.|Можливо, розлучення пішло на користь обом.|Возможно, расставание пошло на пользу обоим.
+serial|1|MUSTH|Someone must have written down the serial number.|Мабуть, хтось записав серійний номер.|Наверное, кто-то записал серийный номер.
+set-up|1|HAVEDONE|We had the sound set-up checked before the show.|Звукове обладнання нам перевірили перед виступом.|Звуковое оборудование нам проверили перед выступлением.
+settlement|1|MIXED|If they had reached a settlement, they wouldn't be in court now.|Якби вони дійшли згоди, то зараз не судилися б.|Если бы они пришли к соглашению, они бы сейчас не судились.
+shareholder|1|ITCLEFT|It was the shareholders who voted against the plan.|Проти плану проголосували саме акціонери.|Против плана проголосовали именно акционеры.
+shatter|1|PASTPART|Shattered by the news, she didn't leave her room for days.|Приголомшена новиною, вона кілька днів не виходила з кімнати.|Сломленная новостью, она несколько дней не выходила из комнаты.
+shed|1|FP|By the weekend, we will have built the new shed.|До вихідних ми збудуємо новий сарай.|К выходным мы построим новый сарай.
+sheer|1|NEGINV|Seldom have we seen such sheer joy on a child's face.|Ми рідко бачили таку чисту радість на дитячому обличчі.|Мы редко видели такую чистую радость на детском лице.
+shipping|1|IFONLY|If only shipping weren't so expensive!|Якби ж доставка не була такою дорогою!|Если бы только доставка не была такой дорогой!
+shrug|1|PRESPART|Shrugging his shoulders, he said he didn't know.|Знизавши плечима, він сказав, що не знає.|Пожав плечами, он сказал, что не знает.
+simulate|1|WHATCLEFT|What the program does is simulate a real flight.|Програма саме імітує справжній політ.|Программа именно имитирует настоящий полёт.
+simulation|1|FPCONT|By the end of the course, pilots will have been training in simulation for months.|До кінця курсу пілоти тренуватимуться на симуляторі вже кілька місяців.|К концу курса пилоты будут тренироваться на симуляторе уже несколько месяцев.
+sin|1|IMPPASS|Wasting food is considered a sin in many cultures.|У багатьох культурах марнування їжі вважають гріхом.|Во многих культурах выбрасывание еды считается грехом.
+situated|1|PASTPART|Situated on a hill, the hotel has amazing views.|Готель, розташований на пагорбі, має чудові краєвиди.|Расположенный на холме, отель имеет потрясающие виды.
+sketch|1|PASTP|The artist had made a quick sketch before painting.|Художник зробив швидкий начерк, перш ніж писати картину.|Художник сделал быстрый набросок, прежде чем писать картину.
+slam|1|WISHPP|She wishes she hadn't slammed the door.|Вона шкодує, що грюкнула дверима.|Она жалеет, что хлопнула дверью.
+slap|1|FUTPAST|We knew the fine would be a slap in the face.|Ми знали, що штраф стане ляпасом.|Мы знали, что штраф станет пощёчиной.
+slash|1|MIXED|If they hadn't slashed prices, the shop would be empty now.|Якби вони різко не знизили ціни, крамниця зараз була б порожня.|Если бы они резко не снизили цены, магазин сейчас был бы пуст.
+slavery|1|PASS|Slavery was abolished in 1865.|Рабство скасували 1865 року.|Рабство отменили в 1865 году.
+slot|1|EMPHDO|The coin did go into the slot, but nothing happened.|Монета таки увійшла в проріз, але нічого не сталося.|Монета всё-таки вошла в щель, но ничего не произошло.
+smash|1|C3|If the kids hadn't played ball inside, they wouldn't have smashed the vase.|Якби діти не гралися м’ячем у кімнаті, то не розбили б вази.|Если бы дети не играли в мяч в доме, они бы не разбили вазу.
+snap|1|NEGINV|Hardly had he stepped on the branch when it snapped.|Щойно він ступив на гілку, як вона з тріском зламалася.|Едва он наступил на ветку, как она с треском сломалась.
+soak|1|PASSINF|The beans need to be soaked overnight.|Квасолю треба замочити на ніч.|Фасоль нужно замочить на ночь.
+soar|1|IMPPASS|Prices are expected to soar this winter.|Очікують, що цієї зими ціни різко зростуть.|Ожидается, что этой зимой цены резко вырастут.
+socialist|1|PASTPC|The country had been following socialist ideas for decades.|Країна десятиліттями дотримувалася соціалістичних ідей.|Страна десятилетиями следовала социалистическим идеям.
+sole|1|ITCLEFT|It was the sole survivor who told the story.|Цю історію розповів саме єдиний, хто вижив.|Эту историю рассказал именно единственный выживший.
+solicitor|1|SHDH|You should have asked a solicitor.|Тобі слід було звернутися до юриста.|Тебе стоило обратиться к юристу.
+solidarity|1|PRESPART|Showing solidarity, the workers joined the strike.|Виявивши солідарність, працівники долучилися до страйку.|Проявив солидарность, работники присоединились к забастовке.
+solo|1|RATHER|She'd rather travel solo than with a group.|Вона воліла б подорожувати сама, ніж із групою.|Она бы предпочла путешествовать одна, чем с группой.
+sovereignty|1|WHATCLEFT|What the country is fighting for is its sovereignty.|Країна бореться саме за свій суверенітет.|Страна борется именно за свой суверенитет.
+span|1|NDEF|The bridge, which has a span of 500 meters, is the longest here.|Міст із прольотом 500 метрів — найдовший тут.|Мост, пролёт которого 500 метров, — самый длинный здесь.
+spark|1|MIXED|If there hadn't been a spark, the house wouldn't be in ruins now.|Якби не іскра, будинок зараз не лежав би в руїнах.|Если бы не было искры, дом бы сейчас не лежал в руинах.
+specialized|1|FUTPAST|We were told a specialized team would come.|Нам сказали, що приїде спеціалізована команда.|Нам сказали, что приедет специализированная команда.
+specification|1|MUSTH|They must have changed the specifications.|Мабуть, вони змінили характеристики.|Наверное, они изменили характеристики.
+specimen|1|PASTPART|Collected in the jungle, the specimens were sent to a lab.|Зразки, зібрані в джунглях, відправили до лабораторії.|Собранные в джунглях образцы отправили в лабораторию.
+spectacle|1|ASIF|The fireworks were a spectacle, as if the sky were on fire.|Феєрверк був видовищем, ніби небо палало.|Фейерверк был зрелищем, будто небо горело.
+spectrum|1|IMPPASS|The new drug is said to work across a broad spectrum.|Кажуть, що нові ліки діють у широкому спектрі.|Говорят, что новое лекарство действует в широком спектре.
+sphere|1|ITCLEFT|It's a perfect sphere that the artist wanted to make.|Митець хотів створити саме ідеальну кулю.|Художник хотел создать именно идеальную сферу.
+spin|1|PRESPART|Spinning around, the dancer smiled at the crowd.|Крутнувшись, танцівниця всміхнулася публіці.|Покружившись, танцовщица улыбнулась публике.
+spine|1|NEGINV|Only after the X-ray did the doctor see the problem with his spine.|Лише після рентгену лікар побачив проблему з хребтом.|Только после рентгена врач увидел проблему с позвоночником.
+spotlight|1|BEUSED|Celebrities are used to being in the spotlight.|Знаменитості звикли бути в центрі уваги.|Знаменитости привыкли быть в центре внимания.
+spy|1|PASTPC|The spy had been working for both sides.|Шпигун працював на обидві сторони.|Шпион работал на обе стороны.
+squad|1|FPCONT|By May, the squad will have been training together for a year.|До травня загін тренуватиметься разом уже рік.|К маю отряд будет тренироваться вместе уже год.
+squeeze|1|EMPHDO|We did squeeze the oranges ourselves.|Ми справді самі вичавили апельсини.|Мы действительно сами выжали апельсины.
+stab|1|PASS|The man was stabbed in the leg but survived.|Чоловіка поранили ножем у ногу, але він вижив.|Мужчину ранили ножом в ногу, но он выжил.
+stabilize|1|ITSTIME|It's time prices stabilized.|Час, щоб ціни стабілізувалися.|Пора ценам стабилизироваться.
+stake|1|MIXED|If we hadn't sold our stake, we would be rich now.|Якби ми не продали свою частку, то зараз були б багаті.|Если бы мы не продали свою долю, мы бы сейчас были богаты.
+standing|1|WISHPP|He wishes he hadn't damaged his standing in the company.|Він шкодує, що зіпсував собі репутацію в компанії.|Он жалеет, что подпортил своё положение в компании.

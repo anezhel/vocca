@@ -19,10 +19,10 @@ NOTE_ALWAYS = {'synonyms.tsv'}
 NOTE_OPTIONAL = {'phrasal.tsv'}
 problems = 0
 # Уровни, у которых примеры слов уже переписаны под правила своего уровня (A1, A2, B1 — 05.12.2026); дальше — B2, C1–C2
-RULE_LEVELS = {'A1', 'A2', 'B1', 'B2'}
+RULE_LEVELS = {'A1', 'A2', 'B1', 'B2', 'C1'}
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gram'))
-from rules import RULES
-shares = {}
+from rules import RULES, OWN_SHARE, LV
+shares, lower = {}, {}
 
 
 def warn(file, line, text):
@@ -78,6 +78,9 @@ for lang in sorted(os.listdir(CONTENT)):
                     if not r.get('example' + sfx): continue
                     rule = RULES.get(r.get('rule' + sfx, ''))
                     if not rule: warn(words, n, f'«{r.get("word")}»: у примера {sfx or "1"} нет правила (колонка rule{sfx}) — tools/gram/rules.py')
+                    elif r['level'] in OWN_SHARE and LV[rule[1]] < LV[r['level']]:
+                        if LV[rule[1]] < LV[r['level']] - 2: warn(words, n, f'«{r.get("word")}»: правило {r["rule" + sfx]} уровня {rule[1]} — у {r["level"]} можно на два уровня ниже')
+                        lower[r['level']] = lower.get(r['level'], 0) + 1
                     elif rule[1] != r['level']: warn(words, n, f'«{r.get("word")}»: правило {r["rule" + sfx]} уровня {rule[1]}, а слово {r["level"]}')
                     else: shares.setdefault(r['level'], {}).setdefault(r['rule' + sfx], 0); shares[r['level']][r['rule' + sfx]] += 1
         print(f'  words.tsv: {len(rows)} слов')
@@ -86,6 +89,8 @@ for lang in sorted(os.listdir(CONTENT)):
             off = [f'{k} {100 * v / tot:.0f}% (цель {RULES[k][2]}%)' for k, v in cnt.items() if abs(100 * v / tot - RULES[k][2]) > 3]
             off += [f'{k} 0% (цель {w[2]}%)' for k, w in RULES.items() if w[1] == lv and k not in cnt and w[2] >= 3]
             if off: warn(words, 0, f'{lv}: доли правил далеко от цели (±3%): ' + ', '.join(off))
+            if lv in OWN_SHARE and abs(100 * tot / (tot + lower.get(lv, 0)) - OWN_SHARE[lv]) > 5:
+                warn(words, 0, f'{lv}: правил своего уровня {100 * tot / (tot + lower.get(lv, 0)):.0f}% (цель {OWN_SHARE[lv]}% ±5)')
     gdir = os.path.join(folder, 'groups')
     for f in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
         if not f.endswith('.tsv'):
