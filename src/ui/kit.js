@@ -425,6 +425,8 @@ export function Example({ ex, hl, pre, gram }) {
 // с пунктирным подчёркиванием; по нажатию — модальное окно со всеми правилами предложения. Окно рендерится в body
 // (внутри карточек есть transform от свайпа — position: fixed там не работает).
 let gramHost = null;
+// «Формула» и «Когда» — подзаголовки (просьба дизайнера, 05.12.2026); формула — каждая часть до «;» (и после «.» / «?») с новой строки, без точки в конце
+const gramParts = (l, t) => (l === 'Формула' ? t.split(/;\s+|(?<=[.?])\s+/).map((x) => x.replace(/\.$/, '')) : [t]);
 function openGrammar(ex) {
   loadGrammar().then(() => {
     if (!gramHost) { gramHost = document.createElement('div'); document.body.appendChild(gramHost); }
@@ -435,7 +437,7 @@ function openGrammar(ex) {
       ${/* при «Сховати переклад» перевод примера скрыт и здесь; нажатие на пример — показать (05.12.2026) */ ''}
       <div class=${cx('gram-modal__ex', getState().hideTr && 'hide-tr')} onClick=${(e) => { const x = e.currentTarget.querySelector('.tr'); if (x) x.classList.add('tr--shown'); }}>
         <div class="t-body-18-medium"><${Mark} text=${ex.en} /></div><div class="t-label-14 muted tr">${L(ex)}</div></div>
-      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => html`<div class="t-body-15 gram-item__line">${l && html`<b>${l}</b> `}${t}</div>`) : html`<div class="t-body-15">${it.text}</div>`}</div>`)}</div>
+      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => (l ? html`<div class="gram-item__sub">${l}</div>${gramParts(l, t).map((x) => html`<div class="t-body-15">${x}</div>`)}` : html`<div class="t-body-15">${t}</div>`)) : html`<div class="t-body-15">${it.text}</div>`}</div>`)}</div>
     </${Modal}>`, gramHost);
   });
 }
