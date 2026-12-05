@@ -46,9 +46,8 @@ const s3 = (w) => { const x = w.toLowerCase(); return { have: 'has', do: 'does',
 function tense(c, lang) {
   const [k, a = '', b = '', d = '', e = '', q0 = ''] = c;
   const T = (uk, ru) => (lang === 'ru' ? ru : uk);
-  const q = (q0 || [a, b].filter(Boolean).join(' ')).replace(/'/g, '’');
-  const Q = q ? `«${q.charAt(0).toUpperCase() + q.slice(1)}» — ` : '';
-  const L = (here, formula, when) => [['', Q + here], ['Формула', formula], [T('Коли', 'Когда'), when]];
+  // Пояснение — без фрагмента фразы («They bought» — …): просьба дизайнера, 05.12.2026
+  const L = (here, formula, when) => [['', here.charAt(0).toUpperCase() + here.slice(1)], ['Формула', formula], [T('Коли', 'Когда'), when]];
   const all = T('для всіх осіб', 'для всех лиц');
   const wPS = T('звички й повторювані дії, факти, постійні стани, розклади: always, usually, every day.', 'привычки и повторяющиеся действия, факты, постоянные состояния, расписания: always, usually, every day.');
   const wPAST = T('завершені дії в минулому: yesterday, last year, ago, in 2020.', 'законченные действия в прошлом: yesterday, last year, ago, in 2020.');

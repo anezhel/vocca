@@ -434,12 +434,17 @@ function openGrammar(ex) {
     const items = gramItems(gramOf(ex.en), uiLang());
     render(html`<${Modal} cls="gram-modal" onClose=${close}>
       <div class="gram-modal__head"><div class="t-heading-h2">${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
-      ${/* при «Сховати переклад» перевод примера скрыт и здесь; нажатие на пример — показать (05.12.2026) */ ''}
-      <div class=${cx('gram-modal__ex', getState().hideTr && 'hide-tr')} onClick=${(e) => { const x = e.currentTarget.querySelector('.tr'); if (x) x.classList.add('tr--shown'); }}>
-        <div class="t-body-18-medium"><${Mark} text=${ex.en} /></div><div class="t-label-14 muted tr">${L(ex)}</div></div>
-      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => (l ? html`<div class="gram-item__sub">${l}</div>${gramParts(l, t).map((x) => html`<div class="t-body-15">${x}</div>`)}` : html`<div class="t-body-15">${t}</div>`)) : html`<div class="t-body-15">${it.text}</div>`}</div>`)}</div>
+      <${GramEx} ex=${ex} />
+      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong gram-item__title">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => (l ? html`<div class="gram-item__sub t-overline">${l}</div>${l === 'Формула' ? html`<div class="gram-formula">${gramParts(l, t).map((x) => html`<div class="t-label-15-medium">${x}</div>`)}</div>` : html`<div class="t-body-15">${t}</div>`}` : html`<div class="t-body-15">${t}</div>`)) : html`<div class="t-body-15">${it.text}</div>`}</div>`)}</div>
     </${Modal}>`, gramHost);
   });
+}
+// Пример в окне: слова нажимаются — тултип с переводом, как в карточке (просьба дизайнера, 05.12.2026).
+// При «Сховати переклад» перевод примера скрыт и здесь; нажатие на пример — показать.
+function GramEx({ ex }) {
+  const w = useWordTip();
+  return html`<div class=${cx('gram-modal__ex', getState().hideTr && 'hide-tr')} ref=${w.box} onClick=${(e) => { const x = e.currentTarget.querySelector('.tr'); if (x) x.classList.add('tr--shown'); }}>
+    <div class="t-body-18-medium"><${Mark} text=${ex.en} tap active=${w.active} onTap=${w.onTap} /></div><div class="t-label-14 muted tr">${L(ex)}</div>${w.view}</div>`;
 }
 const GramLink = ({ ex }) => html`<button class="gram-link t-label-14" onClick=${(e) => { e.stopPropagation(); openGrammar(ex); }}>${t('lesson.grammar')}</button>`;
 
