@@ -1,0 +1,27 @@
+surreptitious|1|PRESPART|Taking a surreptitious look at his phone, he smiled.|Потайки зазирнувши в телефон, він усміхнувся.|Украдкой взглянув на телефон, он улыбнулся.
+sycophant|1|BUTFOR|Were it not for the sycophants around him, the king would hear the truth.|Якби не підлабузники довкола, король чув би правду.|Если бы не подхалимы вокруг, король слышал бы правду.
+tacit|1|OTHERWISE|There was a tacit agreement; otherwise, they would have argued.|Була негласна домовленість, інакше вони б посварилися.|Было негласное соглашение, иначе они бы поссорились.
+taciturn|1|ELLIP|Her father was taciturn; her mother wasn't.|Її батько був мовчазний, а мати — ні.|Её отец был молчалив, а мать — нет.
+tangible|1|SUBJ|The investors demanded that the project show tangible results.|Інвестори вимагали, щоб проєкт показав відчутні результати.|Инвесторы потребовали, чтобы проект показал ощутимые результаты.
+tantalizing|1|ITCLEFT|It was the tantalizing smell of bread that drew us in.|Нас заманив саме спокусливий запах хліба.|Нас заманил именно дразнящий запах хлеба.
+tantamount|1|INVCOND|Were we to accept, it would be tantamount to admitting guilt.|Якби ми погодилися, це було б рівнозначно визнанню провини.|Если бы мы согласились, это было бы равносильно признанию вины.
+tedious|1|NOMIN|The completion of the tedious forms took all morning.|Заповнення нудних анкет забрало весь ранок.|Заполнение нудных анкет заняло всё утро.
+tenet|1|SUBJ|A key tenet of the club requires that every member be treated equally.|Ключовий принцип клубу вимагає, щоб до кожного члена ставилися однаково.|Ключевой принцип клуба требует, чтобы к каждому члену относились одинаково.
+terse|1|PASTPART|Written in a terse style, the letter sounded cold.|Лист, написаний сухим стилем, звучав холодно.|Написанное сухим стилем, письмо звучало холодно.
+torrent|1|SOTHAT|Such was the torrent of rain that the streets flooded.|Злива була така сильна, що вулиці затопило.|Ливень был таким сильным, что улицы затопило.
+transient|1|IMPPASS|The pain is thought to be transient.|Вважають, що біль минущий.|Считается, что боль временная.
+trepidation|1|BUTFOR|But for her trepidation, she would have spoken up.|Якби не тривога, вона б заговорила.|Если бы не трепет, она бы высказалась.
+trivial|1|OTHERWISE|The problem is trivial, provided we fix it now.|Проблема дріб’язкова за умови, що ми розв’яжемо її зараз.|Проблема пустяковая при условии, что мы решим её сейчас.
+turmoil|1|ONLYINV|Only after the elections did the political turmoil end.|Лише після виборів політичне сум’яття вщухло.|Лишь после выборов политический хаос закончился.
+unscrupulous|1|MIXED|If the dealer weren't so unscrupulous, we wouldn't have lost our money.|Якби дилер не був таким безпринципним, ми б не втратили грошей.|Если бы дилер не был таким бессовестным, мы бы не потеряли деньги.
+unwieldy|1|SUBJ|The designers proposed that the unwieldy menu be simplified.|Дизайнери запропонували спростити громіздке меню.|Дизайнеры предложили, чтобы громоздкое меню упростили.
+usurp|1|FUTPAST|The king feared his brother would usurp the throne.|Король боявся, що брат узурпує трон.|Король боялся, что брат узурпирует трон.
+venerable|1|PASTPC|The venerable professor had been teaching there for fifty years.|Шанований професор викладав там п’ятдесят років.|Почтенный профессор преподавал там пятьдесят лет.
+verbatim|1|OTHERWISE|You can quote him, as long as it's verbatim.|Можете його цитувати, якщо дослівно.|Можете его цитировать, если дословно.
+verbose|1|NOMIN|The reduction of verbose sentences made the text clearer.|Скорочення багатослівних речень зробило текст зрозумілішим.|Сокращение многословных предложений сделало текст понятнее.
+vindicate|1|INVCOND|Should the tests vindicate her, she will get her job back.|Якщо аналізи підтвердять її правоту, їй повернуть роботу.|Если анализы подтвердят её правоту, ей вернут работу.
+vindictive|1|WHATCLEFT|What worried us was his vindictive tone.|Нас турбував саме його мстивий тон.|Нас беспокоил именно его мстительный тон.
+vivacious|1|IMPPASS|Her mother is said to have been vivacious and charming.|Кажуть, її мати була життєрадісною й чарівною.|Говорят, её мать была жизнерадостной и очаровательной.
+voracious|1|SUBJ|The librarian recommended that the voracious reader try the classics.|Бібліотекарка порадила завзятому читачеві спробувати класику.|Библиотекарь посоветовала, чтобы заядлый читатель попробовал классику.
+wistful|1|PRESPART|Looking at the old photos, she felt wistful.|Переглядаючи старі фото, вона сумно замріялася.|Глядя на старые фото, она загрустила.
+zealous|1|BUTFOR|But for the zealous volunteers, the festival wouldn't have happened.|Якби не завзяті волонтери, фестиваль не відбувся б.|Если бы не усердные волонтёры, фестиваль бы не состоялся.

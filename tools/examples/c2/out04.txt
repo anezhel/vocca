@@ -1,0 +1,70 @@
+indifferent|1|MIXED|If he weren't so indifferent, he would have helped us.|Якби він не був такий байдужий, то допоміг би нам.|Если бы он не был таким равнодушным, он бы нам помог.
+indignant|1|PASTPART|Shocked and indignant, the customers left the shop.|Шоковані й обурені, покупці вийшли з крамниці.|Шокированные и возмущённые, покупатели ушли из магазина.
+indolent|1|WISH|We wish our cat weren't so indolent.|Шкода, що наш кіт такий лінивий.|Жаль, что наш кот такой ленивый.
+innate|1|INVCOND|Were her talent not innate, she couldn't play like that at five.|Якби її талант не був уродженим, вона не могла б так грати в п’ять років.|Не будь её талант врождённым, она не могла бы так играть в пять лет.
+innocuous|1|ITCLEFT|It was an innocuous comment that started the argument.|Суперечку почав саме безневинний коментар.|Спор начал именно безобидный комментарий.
+innuendo|1|NEEDNT|You needn't have used such innuendo.|Не треба було вдаватися до таких натяків.|Не нужно было прибегать к таким намёкам.
+insatiable|1|FUTPAST|We knew his appetite for success would be insatiable.|Ми знали, що його жага успіху буде ненаситною.|Мы знали, что его жажда успеха будет ненасытной.
+insidious|1|IMPPASS|The disease is said to be insidious.|Кажуть, що ця хвороба підступна.|Говорят, что эта болезнь коварна.
+insinuate|1|PRESPART|Insinuating that we were lying, he left the room.|Натякнувши, що ми брешемо, він вийшов з кімнати.|Намекнув, что мы лжём, он вышел из комнаты.
+insipid|1|SOTHAT|So insipid was the soup that nobody finished it.|Суп був такий прісний, що ніхто його не доїв.|Суп был таким пресным, что никто его не доел.
+insurmountable|1|ONLYINV|Only later did the problem seem insurmountable.|Лише згодом проблема здалася непереборною.|Лишь позже проблема показалась непреодолимой.
+intrepid|1|WHATCLEFT|What the expedition needed was an intrepid leader.|Експедиції потрібен був саме безстрашний лідер.|Экспедиции нужен был именно бесстрашный лидер.
+inundate|1|PASTPART|Inundated with orders, the bakery hired more staff.|Засипана замовленнями, пекарня найняла більше працівників.|Заваленная заказами, пекарня наняла больше сотрудников.
+irate|1|BUTFOR|But for the manager's apology, the irate customer would have left.|Якби не вибачення керівника, розлючений клієнт пішов би.|Если бы не извинения менеджера, разгневанный клиент бы ушёл.
+irrevocable|1|BETO|The decision is to be considered irrevocable.|Рішення слід вважати безповоротним.|Решение следует считать бесповоротным.
+jargon|1|SUBJ|The editor insisted that all jargon be removed.|Редактор наполягав, щоб увесь жаргон прибрали.|Редактор настаивал, чтобы весь жаргон убрали.
+jubilant|1|PASTPC|The jubilant fans had been singing since the final whistle.|Радісні фанати співали від самого фінального свистка.|Ликующие фанаты пели с самого финального свистка.
+juxtapose|1|PASSINF|The two photos need to be juxtaposed to see the change.|Дві фотографії треба поставити поруч, щоб побачити зміну.|Две фотографии нужно сопоставить, чтобы увидеть изменение.
+laconic|1|ELLIP|He gave a laconic answer; his wife didn't.|Він відповів лаконічно, а його дружина — ні.|Он ответил лаконично, а его жена — нет.
+lament|1|EMPHDO|Older people do lament the loss of the old shops.|Літні люди справді шкодують за старими крамницями.|Пожилые люди действительно сожалеют об утрате старых магазинов.
+languid|1|CONCAS|Languid as the afternoon was, we didn't want to move.|День був такий млявий, що рухатися не хотілося.|Каким бы томным ни был день, двигаться не хотелось.
+lavish|1|MIXED|If they hadn't had such a lavish wedding, they wouldn't be in debt now.|Якби вони не влаштували такого розкішного весілля, то зараз не мали б боргів.|Если бы они не устроили такую пышную свадьбу, у них бы сейчас не было долгов.
+legible|1|OTHERWISE|Write clearly; otherwise, your answers won't be legible.|Пишіть чітко, інакше відповіді не буде розібрати.|Пишите чётко, иначе ответы будет не разобрать.
+lethargic|1|MUSTH|He must have been lethargic because of the medicine.|Мабуть, він був млявий через ліки.|Наверное, он был вялым из-за лекарства.
+lofty|1|SPOKEN|Well, his goals are a bit lofty.|Ну, його цілі трохи захмарні.|Ну, его цели немного заоблачные.
+lucid|1|ITCLEFT|It was her lucid explanation that helped us understand.|Нам допомогло зрозуміти саме її ясне пояснення.|Нам помогло понять именно её ясное объяснение.
+lucrative|1|INVCOND|Had the deal been more lucrative, we would have signed it.|Якби угода була прибутковішою, ми б її підписали.|Будь сделка прибыльнее, мы бы её подписали.
+magnanimous|1|FRONT|Magnanimous in victory, the champion praised his rival.|Великодушний у перемозі, чемпіон похвалив суперника.|Великодушный в победе, чемпион похвалил соперника.
+malevolent|1|NEGINV|Never had the villagers seen such a malevolent look.|Селяни ніколи не бачили такого злісного погляду.|Жители деревни никогда не видели такого злобного взгляда.
+malicious|1|IMPPASS|The software is thought to be malicious.|Вважають, що програма шкідлива.|Считается, что программа вредоносная.
+maverick|1|FUTPAST|Everyone knew the maverick would break the rules.|Усі знали, що бунтар порушить правила.|Все знали, что бунтарь нарушит правила.
+melancholy|1|PRESPART|Feeling a little melancholy, she looked at old photos.|Відчуваючи легкий смуток, вона переглядала старі фото.|Чувствуя лёгкую грусть, она рассматривала старые фото.
+misnomer|1|FACTTHAT|Given that it isn't free, "free trial" is a misnomer.|Оскільки це не безкоштовно, «безкоштовна пробна версія» — невдала назва.|Учитывая, что это не бесплатно, «бесплатная пробная версия» — неудачное название.
+morose|1|PASTPART|Left alone, the old man became morose.|Залишившись сам, старий став похмурим.|Оставшись один, старик стал угрюмым.
+myriad|1|WHATCLEFT|What surprised us was the myriad of stars.|Нас здивувала саме безліч зірок.|Нас удивило именно бесчисленное множество звёзд.
+nebulous|1|MIXED|If the plan weren't so nebulous, investors would have supported it.|Якби план не був таким туманним, інвестори б його підтримали.|Если бы план не был таким туманным, инвесторы бы его поддержали.
+negligent|1|SHDH|The company shouldn't have been so negligent.|Компанії не слід було бути такою недбалою.|Компании не стоило быть такой небрежной.
+nemesis|1|ITCLEFT|It was his old nemesis who beat him in the final.|У фіналі його переміг саме давній суперник.|В финале его победил именно давний соперник.
+nonchalant|1|ASIF|He walked in, nonchalant, as if nothing had happened.|Він увійшов безтурботно, ніби нічого не сталося.|Он вошёл беззаботно, будто ничего не случилось.
+notwithstanding|1|FORMAL|Notwithstanding the rain, the match went ahead.|Незважаючи на дощ, матч відбувся.|Несмотря на дождь, матч состоялся.
+novice|1|NEEDNT|As a novice, she didn't need to pay for the course.|Як новачок, вона не мусила платити за курс.|Как новичку, ей не нужно было платить за курс.
+noxious|1|C3|If the windows had been open, the noxious fumes wouldn't have built up.|Якби вікна були відчинені, отруйні випари не накопичилися б.|Если бы окна были открыты, ядовитые пары не скопились бы.
+obdurate|1|CONCAS|Obdurate though he was, he finally agreed.|Хоч який він був упертий, зрештою погодився.|Каким бы упрямым он ни был, в итоге он согласился.
+obfuscate|1|IMPPASS|The report is believed to obfuscate the real figures.|Вважають, що звіт заплутує справжні цифри.|Считается, что отчёт запутывает реальные цифры.
+oblivious|1|PRESPART|Listening to music, he was oblivious to the noise.|Слухаючи музику, він не помічав шуму.|Слушая музыку, он не замечал шума.
+obsequious|1|SOTHAT|Such was his obsequious manner that nobody trusted him.|Він так підлещувався, що ніхто йому не довіряв.|Он так угодничал, что никто ему не доверял.
+obstinate|1|WISHPP|She wishes she hadn't been so obstinate.|Вона шкодує, що була такою впертою.|Она жалеет, что была такой упрямой.
+onerous|1|NOMIN|The removal of onerous rules helped small businesses.|Скасування обтяжливих правил допомогло малому бізнесу.|Отмена обременительных правил помогла малому бизнесу.
+opulent|1|PASTPART|Decorated in an opulent style, the hotel looked like a palace.|Оздоблений у розкішному стилі готель скидався на палац.|Отделанный в роскошном стиле, отель напоминал дворец.
+ordeal|1|ONLYINV|Only after the ordeal was over did we realize how tired we were.|Лише коли випробування скінчилося, ми зрозуміли, як утомилися.|Лишь когда испытание закончилось, мы поняли, как устали.
+ostentatious|1|FUTPAST|We knew the house would be ostentatious.|Ми знали, що будинок буде показним.|Мы знали, что дом будет показным.
+overt|1|BETO|There is to be no overt criticism of the plan.|Відкритої критики плану не має бути.|Открытой критики плана быть не должно.
+panacea|1|SPOKEN|Let's face it, money isn't a panacea.|Визнаймо: гроші — не панацея.|Будем честны: деньги — не панацея.
+paradox|1|IMPPASS|It is widely seen as a paradox.|Це широко вважають парадоксом.|Это широко считается парадоксом.
+paramount|1|SUBJ|It is vital that safety be paramount.|Украй важливо, щоб безпека була першорядною.|Крайне важно, чтобы безопасность была превыше всего.
+pariah|1|PASTPC|He had been living as a pariah for years.|Він роками жив як ізгой.|Он годами жил как изгой.
+partake|1|RATHER|We'd rather partake in the local customs than stay in the hotel.|Ми воліли б долучитися до місцевих звичаїв, ніж сидіти в готелі.|Мы бы лучше приобщились к местным обычаям, чем сидели в отеле.
+partisan|1|PASTPART|Written by a partisan journalist, the article was one-sided.|Стаття, написана упередженим журналістом, була однобокою.|Написанная пристрастным журналистом, статья была однобокой.
+paucity|1|BUTFOR|But for the paucity of evidence, he would be in prison.|Якби не нестача доказів, він сидів би у в’язниці.|Если бы не скудость улик, он сидел бы в тюрьме.
+pedantic|1|WISH|We wish the teacher weren't so pedantic.|Шкода, що вчитель такий педантичний.|Жаль, что учитель такой педантичный.
+penchant|1|EMPHDO|She does have a penchant for expensive shoes.|Вона справді має слабкість до дорогого взуття.|У неё действительно слабость к дорогой обуви.
+perfunctory|1|NEGINV|Rarely had we heard such a perfunctory apology.|Ми рідко чули такі формальні вибачення.|Мы редко слышали такие формальные извинения.
+peripheral|1|FACTTHAT|The fact that the issue is peripheral doesn't mean it's unimportant.|Те, що питання другорядне, не означає, що воно неважливе.|То, что вопрос второстепенный, не значит, что он неважный.
+pernicious|1|MIXED|If the rumor hadn't spread, its pernicious effects wouldn't be felt now.|Якби чутка не поширилася, її згубні наслідки зараз не відчувалися б.|Если бы слух не распространился, его пагубные последствия сейчас не ощущались бы.
+perpetuate|1|PASSINF|These myths shouldn't continue to be perpetuated.|Ці міфи не слід і далі підтримувати.|Эти мифы не следует и дальше поддерживать.
+perseverance|1|WHATCLEFT|What got her to the top was perseverance.|На вершину її привела саме наполегливість.|На вершину её привела именно настойчивость.
+philanthropy|1|OTHERWISE|He gave much to philanthropy, provided his name stayed secret.|Він багато жертвував на благодійність за умови, що його ім’я лишалося таємницею.|Он много жертвовал на благотворительность при условии, что его имя оставалось в тайне.
+pivotal|1|INVCOND|Had she not made that pivotal decision, the company would have failed.|Якби вона не ухвалила того ключового рішення, компанія провалилася б.|Не прими она того ключевого решения, компания бы провалилась.
+placate|1|PRESPART|Trying to placate the kids, dad bought ice cream.|Щоб заспокоїти дітей, тато купив морозиво.|Пытаясь успокоить детей, папа купил мороженое.
+plagiarize|1|NEEDNT|He needn't have plagiarized — his own ideas were good.|Йому не треба було вдаватися до плагіату — його власні ідеї були добрі.|Ему не нужно было заниматься плагиатом — его собственные идеи были хорошими.

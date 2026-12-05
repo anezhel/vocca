@@ -1,0 +1,70 @@
+plethora|1|SOTHAT|Such a plethora of options was there that we couldn't choose.|Варіантів було так багато, що ми не могли обрати.|Вариантов было такое множество, что мы не могли выбрать.
+potent|1|BETO|The medicine is potent and is to be taken only once a day.|Ліки сильнодіючі, їх слід приймати лише раз на день.|Лекарство сильнодействующее, его следует принимать только раз в день.
+precocious|1|CONCAS|Precocious as she was, she was still just a child.|Хоч яка вона була розвинена не по роках, вона все ж була дитиною.|Какой бы развитой не по годам она ни была, она всё же оставалась ребёнком.
+predicament|1|INVCOND|Had we planned ahead, we wouldn't be in this predicament.|Якби ми спланували наперед, то не потрапили б у таку скруту.|Спланируй мы заранее, мы бы не оказались в таком положении.
+preposterous|1|SPOKEN|Honestly, the idea is preposterous.|Чесно, ця ідея безглузда.|Честно, эта идея нелепа.
+prerogative|1|FACTTHAT|The fact that it's her prerogative doesn't make it right.|Те, що це її право, не робить це правильним.|То, что это её прерогатива, не делает это правильным.
+presumptuous|1|NEEDNT|You needn't have been so presumptuous.|Тобі не треба було бути таким самовпевненим.|Тебе не нужно было быть таким самонадеянным.
+pretentious|1|SUBST|We wanted a simple restaurant, not a pretentious one.|Ми хотіли простий ресторан, а не претензійний.|Мы хотели простой ресторан, а не претенциозный.
+prevalent|1|IMPPASS|The belief is said to be prevalent among young people.|Кажуть, що це переконання поширене серед молоді.|Говорят, что это убеждение распространено среди молодёжи.
+pristine|1|OTHERWISE|You can swim here, provided you keep the beach pristine.|Тут можна плавати за умови, що пляж лишиться чистим.|Здесь можно плавать при условии, что пляж останется нетронутым.
+proclivity|1|BUTFOR|But for his proclivity for risk, he would be rich now.|Якби не його схильність до ризику, він був би зараз багатий.|Если бы не его склонность к риску, он был бы сейчас богат.
+procrastinate|1|SUBJ|The tutor suggested that he not procrastinate.|Репетитор порадив йому не відкладати на потім.|Репетитор посоветовал, чтобы он не откладывал на потом.
+prodigious|1|ONLYINV|Only with prodigious effort did they finish on time.|Лише неймовірними зусиллями вони закінчили вчасно.|Лишь невероятными усилиями они закончили вовремя.
+prohibitive|1|INVCOND|Were the costs not so prohibitive, we would build a new school.|Якби витрати не були такими непомірними, ми б збудували нову школу.|Не будь расходы такими непомерными, мы бы построили новую школу.
+proliferate|1|IMPPASS|Fake news is known to proliferate fast online.|Відомо, що фейкові новини швидко поширюються в мережі.|Известно, что фейковые новости быстро распространяются в сети.
+prolific|1|FRONT|Prolific and popular, the writer published a book every year.|Плідний і популярний, письменник щороку видавав книжку.|Плодовитый и популярный, писатель каждый год выпускал книгу.
+propensity|1|ITCLEFT|It's his propensity to exaggerate that annoys people.|Людей дратує саме його схильність перебільшувати.|Людей раздражает именно его склонность преувеличивать.
+propriety|1|SUBJ|The school demands that propriety be observed at all times.|Школа вимагає, щоб пристойності дотримувалися завжди.|Школа требует, чтобы приличия соблюдались всегда.
+prosaic|1|ELLIP|The explanation was prosaic, but the story wasn't.|Пояснення було буденним, а історія — ні.|Объяснение было прозаичным, а история — нет.
+provocative|1|PASTPART|Banned for being provocative, the film became famous.|Заборонений за провокаційність, фільм прославився.|Запрещённый за провокационность, фильм прославился.
+proximity|1|FACTTHAT|Given that the sea is in close proximity, the air is fresh.|Оскільки море зовсім близько, повітря свіже.|Учитывая, что море совсем близко, воздух свежий.
+quaint|1|SOTHAT|So quaint was the village that we stayed an extra day.|Село було таке чарівне, що ми залишилися ще на день.|Деревня была такой очаровательной, что мы остались ещё на день.
+quandary|1|NEGINV|Never had she been in such a quandary.|Вона ніколи ще не була в такій скруті.|Она никогда ещё не была в таком затруднении.
+quell|1|INVCOND|Should the police fail to quell the riot, the army will be called.|Якщо поліція не придушить заворушення, викличуть армію.|Если полиция не подавит беспорядки, вызовут армию.
+querulous|1|SPOKEN|Mind you, he gets querulous when he's tired.|Щоправда, коли він утомлений, то стає буркотливим.|Впрочем, когда он устаёт, он становится ворчливым.
+ramification|1|ONLYINV|Not until later did we see all the ramifications.|Лише згодом ми побачили всі наслідки.|Лишь позже мы увидели все последствия.
+ratify|1|BETO|The treaty is to be ratified next month.|Договір мають ратифікувати наступного місяця.|Договор должны ратифицировать в следующем месяце.
+rebuke|1|NEEDNT|The boss didn't need to rebuke him in front of everyone.|Начальникові не треба було робити йому догану при всіх.|Начальнику не нужно было делать ему выговор при всех.
+recalcitrant|1|BUTFOR|Were it not for one recalcitrant member, the vote would be unanimous.|Якби не один непокірний член, голосування було б одностайним.|Если бы не один непокорный член, голосование было бы единогласным.
+reciprocate|1|MIXED|If she had reciprocated his feelings, they would be married now.|Якби вона відповіла на його почуття взаємністю, вони б зараз були одружені.|Если бы она ответила ему взаимностью, они бы сейчас были женаты.
+reclusive|1|IMPPASS|The writer is known to be reclusive.|Відомо, що письменник веде відлюдне життя.|Известно, что писатель ведёт затворнический образ жизни.
+rectify|1|OTHERWISE|Rectify the mistake now, or else it will get worse.|Виправте помилку зараз, інакше буде гірше.|Исправьте ошибку сейчас, иначе будет хуже.
+recuperate|1|FRONT|At home, he recuperated much faster.|Удома він одужував набагато швидше.|Дома он поправлялся гораздо быстрее.
+redundant|1|NEEDNT|The extra check was redundant; we needn't have done it.|Додаткова перевірка була зайвою — можна було її не робити.|Дополнительная проверка была лишней — можно было её не делать.
+refute|1|FORMAL|The data, moreover, refute his claim.|Крім того, дані спростовують його твердження.|Более того, данные опровергают его утверждение.
+relinquish|1|SUBJ|The court ordered that he relinquish control of the company.|Суд постановив, щоб він відмовився від контролю над компанією.|Суд постановил, чтобы он отказался от контроля над компанией.
+reminisce|1|PRESPART|Reminiscing about school, the old friends laughed for hours.|Згадуючи шкільні роки, давні друзі годинами сміялися.|Вспоминая школьные годы, старые друзья часами смеялись.
+remnant|1|FRONT|Of the old castle, only a remnant remains.|Від старого замку лишився тільки залишок.|От старого замка остался лишь фрагмент.
+remorse|1|CONCAS|Sorry as he said he was, he showed no real remorse.|Хоч він і казав, що шкодує, справжнього каяття не виявив.|Как бы он ни говорил, что сожалеет, настоящего раскаяния он не проявил.
+renounce|1|INVCOND|Were he to renounce his title, his brother would inherit it.|Якби він зрікся титулу, його успадкував би брат.|Если бы он отрёкся от титула, его унаследовал бы брат.
+reprehensible|1|ITCLEFT|It's his behavior, not his words, that is reprehensible.|Гідна осуду саме його поведінка, а не слова.|Достойно осуждения именно его поведение, а не слова.
+reprimand|1|PASTPART|Reprimanded by the coach, the player apologized.|Отримавши догану від тренера, гравець вибачився.|Получив выговор от тренера, игрок извинился.
+repudiate|1|SOTHAT|So strongly did she repudiate the claims that the press backed down.|Вона так рішуче відкинула звинувачення, що преса відступила.|Она так решительно отвергла обвинения, что пресса отступила.
+resilient|1|WHATCLEFT|What makes the city special is its resilient people.|Місто особливе саме завдяки стійким людям.|Город особенный именно благодаря стойким людям.
+respite|1|FUTPAST|We hoped the weekend would bring some respite.|Ми сподівалися, що вихідні дадуть трохи перепочинку.|Мы надеялись, что выходные дадут немного передышки.
+retaliate|1|INVCOND|Should they attack, we will retaliate.|Якщо вони нападуть, ми відповімо.|Если они нападут, мы ответим ударом.
+reticent|1|ELLIP|She was reticent about her past; her sister wasn't.|Вона мовчала про своє минуле, а її сестра — ні.|Она была сдержанна насчёт своего прошлого, а её сестра — нет.
+reverence|1|PASTPC|People had been treating the old tree with reverence for centuries.|Століттями люди ставилися до старого дерева з благоговінням.|Веками люди относились к старому дереву с благоговением.
+rhetorical|1|SPOKEN|Look, it was just a rhetorical question.|Слухай, це було просто риторичне запитання.|Слушай, это был просто риторический вопрос.
+rustic|1|SUBST|We like rustic chairs more than the modern ones.|Сільські стільці нам подобаються більше, ніж сучасні.|Деревенские стулья нам нравятся больше, чем современные.
+sacrosanct|1|FACTTHAT|The fact that the weekend is sacrosanct means no work emails.|Вихідні недоторканні, тож жодних робочих листів.|То, что выходные неприкосновенны, означает: никаких рабочих писем.
+sanguine|1|NEGINV|Rarely is the minister so sanguine about the economy.|Міністр рідко буває таким оптимістичним щодо економіки.|Министр редко бывает так оптимистичен насчёт экономики.
+scathing|1|BUTFOR|But for that scathing review, the play would still be running.|Якби не та нищівна рецензія, виставу досі показували б.|Если бы не та разгромная рецензия, спектакль до сих пор бы шёл.
+scrutinize|1|BETO|Every application is to be scrutinized carefully.|Кожну заявку треба ретельно вивчити.|Каждую заявку следует тщательно изучить.
+sedentary|1|OTHERWISE|Take regular breaks; otherwise, a sedentary job can hurt your back.|Робіть регулярні перерви, інакше сидяча робота може зашкодити спині.|Делайте регулярные перерывы, иначе сидячая работа может навредить спине.
+shrewd|1|PRESPART|Making a shrewd investment, she doubled her money.|Вклавши гроші з розумом, вона подвоїла їх.|Сделав проницательное вложение, она удвоила деньги.
+sluggish|1|MIXED|If they had cut interest rates, the economy wouldn't be so sluggish now.|Якби знизили відсоткові ставки, економіка зараз не була б такою млявою.|Если бы снизили процентные ставки, экономика сейчас не была бы такой вялой.
+solace|1|ITCLEFT|It was in music that she found solace.|Розраду вона знайшла саме в музиці.|Утешение она нашла именно в музыке.
+solicit|1|NEEDNT|We didn't need to solicit donations — people gave anyway.|Нам не треба було просити пожертв — люди й так давали.|Нам не нужно было просить пожертвования — люди и так давали.
+sordid|1|NOMIN|The publication of the sordid details shocked the public.|Публікація мерзенних подробиць шокувала суспільство.|Публикация грязных подробностей шокировала общество.
+spurious|1|IMPPASS|The claims are thought to be spurious.|Вважають, що ці твердження хибні.|Считается, что эти утверждения ложные.
+squander|1|WISHPP|He wishes he hadn't squandered his savings.|Він шкодує, що змарнував заощадження.|Он жалеет, что растратил сбережения.
+staunch|1|CONCAS|Staunch as his support was, it wasn't enough.|Хоч якою непохитною була його підтримка, її забракло.|Какой бы стойкой ни была его поддержка, её оказалось недостаточно.
+steadfast|1|WHATCLEFT|What we needed was a steadfast friend.|Нам потрібен був саме вірний друг.|Нам нужен был именно верный друг.
+stoic|1|FRONT|Stoic to the end, she never complained.|Стоїчна до кінця, вона ніколи не скаржилася.|Стоическая до конца, она никогда не жаловалась.
+strenuous|1|SUBJ|The doctor advised that she avoid strenuous exercise.|Лікар порадив їй уникати важких фізичних навантажень.|Врач посоветовал, чтобы она избегала тяжёлых нагрузок.
+subordinate|1|FORMAL|The manager, by contrast, listened to her subordinates.|Натомість керівниця прислухалася до підлеглих.|Руководитель, напротив, прислушивалась к подчинённым.
+succumb|1|ONLYINV|Only after a long fight did he succumb to the illness.|Лише після довгої боротьби він піддався хворобі.|Лишь после долгой борьбы он поддался болезни.
+superficial|1|SUBST|The wound was superficial — the doctor said so.|Рана була поверхова — так сказав лікар.|Рана была поверхностной — так сказал врач.
+surmise|1|PASTPC|We had been surmising for weeks what the problem was.|Ми тижнями здогадувалися, у чому проблема.|Мы неделями гадали, в чём проблема.
