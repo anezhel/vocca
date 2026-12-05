@@ -1,0 +1,83 @@
+quality|1|ASAS|The quality of the new phone is as good as the old one.|Якість нового телефона така ж добра, як у старого.|Качество нового телефона такое же хорошее, как у старого.
+attention|1|PASTP|Nobody had paid attention to the sign.|Ніхто не звернув уваги на знак.|Никто не обратил внимания на знак.
+attention|2|REP|The teacher told us to pay attention.|Учитель сказав нам бути уважними.|Учитель сказал нам быть внимательными.
+whenever|1|USED|Whenever it rained, we used to stay inside.|Щоразу, коли йшов дощ, ми зазвичай сиділи вдома.|Всякий раз, когда шёл дождь, мы обычно сидели дома.
+natural|1|REL|They sell soap that is completely natural.|Вони продають мило, яке повністю натуральне.|Они продают мыло, которое полностью натуральное.
+stage|1|PASS|The band was welcomed on stage.|Гурт тепло зустріли на сцені.|Группу тепло встретили на сцене.
+stage|2|MAY|At this stage, we might change the plan.|На цьому етапі ми ще можемо змінити план.|На этом этапе мы ещё можем изменить план.
+complete|1|VTO|We need to complete the form in English.|Нам треба заповнити бланк англійською.|Нам нужно заполнить бланк по-английски.
+complete|2|SOSUCH|It was such a complete surprise!|Це була така повна несподіванка!|Это была такая полная неожиданность!
+decision|1|PASTP|They had made their decision before the meeting.|Вони ухвалили рішення ще до зустрічі.|Они приняли решение ещё до встречи.
+even though|1|PPC|Even though he's been training a lot, he still feels tired.|Хоча він багато тренується, він усе одно втомлюється.|Хотя он много тренируется, он всё равно устаёт.
+article|1|REL|This is the article that everyone is talking about.|Це стаття, про яку всі говорять.|Это статья, о которой все говорят.
+article|2|INDQ|We never know when to use the article "the".|Ми ніколи не знаємо, коли вживати артикль «the».|Мы никогда не знаем, когда употреблять артикль «the».
+technology|1|PPC|Technology has been changing our lives.|Технології змінюють наше життя.|Технологии меняют нашу жизнь.
+attack|1|PASS|The village was attacked at night.|Уночі на село напали.|Ночью на деревню напали.
+attack|2|REP|The news said there had been an attack.|У новинах повідомили, що стався напад.|В новостях сообщили, что произошло нападение.
+release|1|PASS|The new film will be released in May.|Новий фільм випустять у травні.|Новый фильм выпустят в мае.
+due to|1|PASS|The flight was cancelled due to bad weather.|Рейс скасували через погану погоду.|Рейс отменили из-за плохой погоды.
+entire|1|PPC|It's been raining the entire week.|Дощ іде весь тиждень.|Дождь идёт всю неделю.
+staff|1|PASS|The staff were told about the changes.|Персоналу повідомили про зміни.|Персоналу сообщили об изменениях.
+code|1|INDQ|Can you remember what the door code is?|Пам’ятаєш, який код на дверях?|Помнишь, какой код на двери?
+continue|1|VBOTH|The rain continued falling all night.|Дощ не вщухав усю ніч.|Дождь продолжал идти всю ночь.
+according to|1|PASS|According to the news, the road will be closed.|За даними новин, дорогу закриють.|Согласно новостям, дорогу закроют.
+increase|1|PPC|Prices have been increasing all year.|Ціни зростають увесь рік.|Цены растут весь год.
+increase|2|REP|They said there was an increase in sales.|Вони сказали, що продажі зросли.|Они сказали, что продажи выросли.
+legal|1|INDQ|We're not sure whether this is legal.|Ми не впевнені, чи це законно.|Мы не уверены, законно ли это.
+currently|1|FC|We're currently living with our parents, but next month we'll be moving.|Зараз ми живемо з батьками, але наступного місяця переїжджатимемо.|Сейчас мы живём с родителями, но в следующем месяце будем переезжать.
+simply|1|C2|If you simply asked, we would help.|Якби ви просто попросили, ми б допомогли.|Если бы вы просто попросили, мы бы помогли.
+success|1|PASTP|Their success came after they had worked hard for years.|Успіх прийшов до них після років наполегливої праці.|Успех пришёл к ним после многих лет упорной работы.
+professional|1|REL|We need a photographer who is really professional.|Нам потрібен фотограф, який справді професійний.|Нам нужен фотограф, который действительно профессионален.
+professional|2|USED|He used to be a professional football player.|Колись він був професійним футболістом.|Когда-то он был профессиональным футболистом.
+risk|1|SOSUCH|It's such a big risk.|Це такий великий ризик.|Это такой большой риск.
+risk|2|VTO|They don't want to risk losing money.|Вони не хочуть ризикувати грошима.|Они не хотят рисковать деньгами.
+district|1|WHERE|This is the district where the best schools are.|Це район, де найкращі школи.|Это район, где лучшие школы.
+recent|1|PASS|A recent study was published online.|Нещодавнє дослідження опублікували онлайн.|Недавнее исследование опубликовали онлайн.
+respect|1|PASS|She is respected by everyone.|Її всі поважають.|Её все уважают.
+respect|2|REL|Respect is something that you have to earn.|Повага — це те, що треба заслужити.|Уважение — это то, что нужно заслужить.
+charge|1|REP|The hotel told us they would charge extra for parking.|У готелі нам сказали, що за парковку братимуть додаткову плату.|В отеле нам сказали, что за парковку будут брать дополнительную плату.
+charge|2|HADB|You'd better charge your phone before the trip.|Тобі краще зарядити телефон перед поїздкою.|Тебе лучше зарядить телефон перед поездкой.
+create|1|PASS|The website was created by a student.|Сайт створив студент.|Сайт создал студент.
+limited|1|MAY|Places may be limited, so book early.|Кількість місць може бути обмежена, тож бронюйте заздалегідь.|Количество мест может быть ограничено, так что бронируйте заранее.
+recently|1|PPC|We've been feeling tired recently.|Останнім часом ми почуваємося втомленими.|В последнее время мы чувствуем себя уставшими.
+peace|1|PPC|The two countries have been living in peace for years.|Дві країни роками живуть у мирі.|Две страны годами живут в мире.
+peace|2|VTO|We just want to have some peace and quiet.|Ми просто хочемо трохи тиші й спокою.|Мы просто хотим немного тишины и покоя.
+conference|1|FC|This time next week we'll be flying to the conference.|Наступного тижня в цей час ми летітимемо на конференцію.|На следующей неделе в это время мы будем лететь на конференцию.
+population|1|PPC|The population of the city has been growing.|Населення міста зростає.|Население города растёт.
+treatment|1|PASTP|The treatment had worked well.|Лікування добре подіяло.|Лечение хорошо помогло.
+expect|1|VTO|We expect to finish by Friday.|Ми розраховуємо закінчити до п’ятниці.|Мы рассчитываем закончить к пятнице.
+expect|2|PASTP|The test was easier than we had expected.|Тест був легшим, ніж ми очікували.|Тест был легче, чем мы ожидали.
+credit|1|MAY|You might get credit from the bank.|Можливо, ти отримаєш кредит у банку.|Возможно, ты получишь кредит в банке.
+credit|2|PASS|The credit was given to the whole team.|Заслугу віддали всій команді.|Заслугу отдали всей команде.
+focus|1|REP|The coach told the players to focus.|Тренер сказав гравцям зосередитися.|Тренер сказал игрокам сосредоточиться.
+focus|2|INDQ|We need to know what the focus of the project is.|Нам треба знати, на чому фокус проєкту.|Нам нужно знать, на чём фокус проекта.
+region|1|WHERE|It's the region where the best wine is made.|Це регіон, де роблять найкраще вино.|Это регион, где делают лучшее вино.
+previous|1|PASTP|They had lived in Paris in their previous job.|На попередній роботі вони жили в Парижі.|На предыдущей работе они жили в Париже.
+certainly|1|QTAG|You'll certainly come to the party, won't you?|Ти ж точно прийдеш на вечірку?|Ты ведь точно придёшь на вечеринку?
+nearly|1|PASTP|We had nearly finished when the lights went out.|Ми майже закінчили, коли згасло світло.|Мы почти закончили, когда погас свет.
+completely|1|PASTP|She had completely forgotten about the meeting.|Вона геть забула про зустріч.|Она совсем забыла о встрече.
+fair|1|REP|They said the decision wasn't fair.|Вони сказали, що рішення несправедливе.|Они сказали, что решение несправедливое.
+contact|1|MAY|We may contact you next week.|Можливо, ми зв’яжемося з вами наступного тижня.|Возможно, мы свяжемся с вами на следующей неделе.
+contact|2|PPC|They've been trying to contact us all day.|Вони цілий день намагаються з нами зв’язатися.|Они весь день пытаются с нами связаться.
+consider|1|VING|We're considering moving abroad.|Ми обмірковуємо переїзд за кордон.|Мы обдумываем переезд за границу.
+consider|2|PASS|She is considered the best teacher in the school.|Її вважають найкращою вчителькою в школі.|Её считают лучшей учительницей в школе.
+positive|1|SOSUCH|The results were so positive that we celebrated.|Результати були такі позитивні, що ми святкували.|Результаты были такими положительными, что мы праздновали.
+additional|1|PASS|Additional information will be sent by email.|Додаткову інформацію надішлють поштою.|Дополнительную информацию пришлют по почте.
+extra|1|HADB|We'd better take an extra blanket.|Нам краще взяти додаткову ковдру.|Нам лучше взять дополнительное одеяло.
+immediately|1|REP|The doctor told him to come immediately.|Лікар сказав йому прийти негайно.|Врач сказал ему прийти немедленно.
+absolutely|1|ASAS|The new version is absolutely as good as the old one.|Нова версія абсолютно така ж добра, як стара.|Новая версия совершенно такая же хорошая, как старая.
+absolutely|2|QTAG|You'll help us, won't you? — Absolutely!|Ти ж нам допоможеш? — Звісно!|Ты ведь нам поможешь? — Конечно!
+income|1|PPC|Their income has been growing.|Їхній дохід зростає.|Их доход растёт.
+episode|1|PPC|We've been waiting for the new episode all week.|Ми цілий тиждень чекаємо на нову серію.|Мы всю неделю ждём новую серию.
+construction|1|PASS|The bridge is still under construction and will be finished next year.|Міст ще будують, його завершать наступного року.|Мост ещё строят, его закончат в следующем году.
+knowledge|1|REL|People who have good knowledge of English find jobs faster.|Люди, які добре знають англійську, швидше знаходять роботу.|Люди, которые хорошо знают английский, быстрее находят работу.
+collection|1|PASS|The collection was given to the museum.|Колекцію передали музею.|Коллекцию передали музею.
+wide|1|ASAS|The river is as wide as a lake here.|Тут річка широка, як озеро.|Здесь река широкая, как озеро.
+definitely|1|FC|We'll definitely be watching the match tonight.|Сьогодні ввечері ми точно дивитимемося матч.|Сегодня вечером мы точно будем смотреть матч.
+fear|1|REL|It's a fear that many people have.|Це страх, який мають багато людей.|Это страх, который есть у многих людей.
+opportunity|1|C2|If we had the opportunity, we would travel more.|Якби ми мали можливість, то більше подорожували б.|Если бы у нас была возможность, мы бы больше путешествовали.
+leader|1|PASS|A new leader was chosen last year.|Торік обрали нового лідера.|В прошлом году выбрали нового лидера.
+product|1|PASS|This product is made in Italy.|Цей продукт виготовлено в Італії.|Этот продукт сделан в Италии.
+author|1|REL|The author who wrote this book lives in London.|Автор, який написав цю книжку, живе в Лондоні.|Автор, который написал эту книгу, живёт в Лондоне.
+judge|1|SOSUCH|It's so hard to judge people by their faces.|Так важко судити людей за обличчям.|Так трудно судить людей по лицу.
+judge|2|REP|The judge said the man was guilty.|Суддя сказав, що чоловік винен.|Судья сказал, что мужчина виновен.

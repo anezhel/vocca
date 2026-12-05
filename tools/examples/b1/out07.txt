@@ -1,0 +1,73 @@
+romantic|1|C2|If we had more money, we would go on a romantic trip.|Якби в нас було більше грошей, ми б поїхали в романтичну подорож.|Если бы у нас было больше денег, мы бы поехали в романтическое путешествие.
+plain|1|VBOTH|She prefers to wear plain clothes.|Вона воліє носити простий одяг.|Она предпочитает носить простую одежду.
+disappointed|1|C2|If they didn't come, we would feel disappointed.|Якби вони не прийшли, ми були б розчаровані.|Если бы они не пришли, мы были бы разочарованы.
+anger|1|VING|He couldn't stop shouting in anger.|Він не міг перестати кричати від злості.|Он не мог перестать кричать от злости.
+skill|1|REL|Cooking is a skill that everyone should learn.|Готування — це навичка, якої варто навчитися кожному.|Готовка — это навык, которому стоит научиться каждому.
+lab|1|PPC|The scientists have been working in the lab all night.|Науковці працюють у лабораторії всю ніч.|Учёные работают в лаборатории всю ночь.
+virus|1|MAY|It might be a virus.|Можливо, це вірус.|Возможно, это вирус.
+soil|1|USED|The soil here used to be very rich.|Колись ґрунт тут був дуже родючий.|Когда-то почва здесь была очень плодородной.
+ordinary|1|USED|It used to be an ordinary town.|Колись це було звичайне містечко.|Когда-то это был обычный городок.
+promotion|1|C2|If she got a promotion, she would earn more.|Якби її підвищили, вона заробляла б більше.|Если бы её повысили, она бы зарабатывала больше.
+promotion|2|VING|They're thinking about doing a promotion on social media.|Вони думають про просування в соцмережах.|Они думают о продвижении в соцсетях.
+remote|1|VBOTH|They like working from a remote village.|Їм подобається працювати з віддаленого села.|Им нравится работать из отдалённой деревни.
+dust|1|HADB|We'd better clean the dust before the guests arrive.|Нам краще прибрати пил до приходу гостей.|Нам лучше убрать пыль до прихода гостей.
+dust|2|VING|Dad hates dusting the shelves.|Тато ненавидить витирати пил з полиць.|Папа ненавидит вытирать пыль с полок.
+illness|1|MAY|Stress may cause illness.|Стрес може спричинити хворобу.|Стресс может вызвать болезнь.
+root|1|REL|We need to find the root of the problem that we have.|Нам треба знайти корінь проблеми, яку ми маємо.|Нам нужно найти корень проблемы, которая у нас есть.
+lately|1|PPC|We've been sleeping badly lately.|Останнім часом ми погано спимо.|В последнее время мы плохо спим.
+poetry|1|USED|She used to write poetry when she was young.|У молодості вона писала вірші.|В молодости она писала стихи.
+delay|1|REP|They told us there would be a delay.|Нам сказали, що буде затримка.|Нам сказали, что будет задержка.
+delay|2|MAY|The storm may delay our flight.|Буря може затримати наш рейс.|Буря может задержать наш рейс.
+organic|1|ASAS|Organic food isn't always as healthy as people think.|Органічна їжа не завжди така корисна, як думають люди.|Органическая еда не всегда такая полезная, как думают люди.
+friendship|1|REL|It's a friendship that has lasted for years.|Це дружба, яка триває роками.|Это дружба, которая длится годами.
+silly|1|QTAG|That was a silly question, wasn't it?|Це було дурне питання, правда ж?|Это был глупый вопрос, правда?
+compete|1|FC|Ten teams will be competing in the final.|У фіналі змагатимуться десять команд.|В финале будут соревноваться десять команд.
+physics|1|USED|He used to teach physics.|Колись він викладав фізику.|Когда-то он преподавал физику.
+discover|1|C2|If you discovered a new planet, what would you call it?|Якби ви відкрили нову планету, як би ви її назвали?|Если бы вы открыли новую планету, как бы вы её назвали?
+translation|1|BOTH|Both translations are correct.|Обидва переклади правильні.|Оба перевода правильные.
+broadcast|1|FC|They'll be broadcasting the match live.|Матч транслюватимуть наживо.|Матч будут транслировать в прямом эфире.
+broadcast|2|REP|The news said the broadcast would start at nine.|У новинах сказали, що трансляція почнеться о дев’ятій.|В новостях сказали, что трансляция начнётся в девять.
+abroad|1|C2|If we could work abroad, we would go to Canada.|Якби ми могли працювати за кордоном, то поїхали б до Канади.|Если бы мы могли работать за границей, мы бы поехали в Канаду.
+fitness|1|VING|She's thinking about joining a fitness club.|Вона думає записатися у фітнес-клуб.|Она думает записаться в фитнес-клуб.
+medal|1|PASS|The medal was given to the best runner.|Медаль вручили найкращому бігунові.|Медаль вручили лучшему бегуну.
+bother|1|INDQ|Do you know if the noise bothers them?|Ти не знаєш, чи заважає їм шум?|Ты не знаешь, мешает ли им шум?
+refuse|1|REP|He said he refused to help.|Він сказав, що відмовляється допомагати.|Он сказал, что отказывается помогать.
+narrow|1|SOSUCH|The street is so narrow that cars can't pass.|Вулиця така вузька, що машини не можуть проїхати.|Улица такая узкая, что машины не могут проехать.
+experiment|1|PASS|The experiment was done in the lab.|Експеримент провели в лабораторії.|Эксперимент провели в лаборатории.
+resident|1|ALL|All the residents are invited to the meeting.|Усіх мешканців запрошують на збори.|Всех жителей приглашают на собрание.
+funeral|1|PASTP|We arrived after the funeral had started.|Ми приїхали, коли похорон уже почався.|Мы приехали, когда похороны уже начались.
+summary|1|VTO|We need to write a short summary of the book.|Нам треба написати стислий виклад книжки.|Нам нужно написать краткое изложение книги.
+instructions|1|C2|If we read the instructions, we wouldn't have so many problems.|Якби ми читали інструкції, у нас не було б стільки проблем.|Если бы мы читали инструкции, у нас не было бы столько проблем.
+currency|1|INDQ|Do you know what currency they use in Poland?|Ти знаєш, яка валюта в Польщі?|Ты знаешь, какая валюта в Польше?
+resort|1|WHERE|This is the resort where we spent our honeymoon.|Це курорт, де ми провели медовий місяць.|Это курорт, где мы провели медовый месяц.
+tongue|1|VING|Stop sticking your tongue out!|Перестань показувати язика!|Перестань показывать язык!
+seed|1|PASS|The seeds were planted in spring.|Насіння посадили навесні.|Семена посадили весной.
+exhibition|1|MAY|We might go to the exhibition on Sunday.|Можливо, у неділю ми підемо на виставку.|Возможно, в воскресенье мы пойдём на выставку.
+regret|1|VING|They regret selling their old house.|Вони шкодують, що продали старий будинок.|Они жалеют, что продали старый дом.
+regret|2|REL|It's a decision that we have no regrets about.|Це рішення, про яке ми не шкодуємо.|Это решение, о котором мы не жалеем.
+remind|1|C2|If you reminded us, we wouldn't forget.|Якби ви нам нагадали, ми б не забули.|Если бы вы нам напомнили, мы бы не забыли.
+divorce|1|PASTP|They had been married for ten years before the divorce.|До розлучення вони були одружені десять років.|До развода они были женаты десять лет.
+divorce|2|REP|They told their friends they were getting a divorce.|Вони сказали друзям, що розлучаються.|Они сказали друзьям, что разводятся.
+landscape|1|SOSUCH|The landscape was so beautiful that we stopped the car.|Краєвид був такий гарний, що ми зупинили машину.|Пейзаж был таким красивым, что мы остановили машину.
+automatic|1|ASAS|The automatic coffee machine is as fast as the old one.|Автоматична кавоварка така ж швидка, як стара.|Автоматическая кофемашина такая же быстрая, как старая.
+chemistry|1|BOTH|Neither of us was good at chemistry.|Ніхто з нас двох не був сильний у хімії.|Никто из нас двоих не был силён в химии.
+wolf|1|PASTP|The wolf had gone before the hunters came.|Вовк утік ще до того, як прийшли мисливці.|Волк ушёл ещё до того, как пришли охотники.
+stretch|1|HADB|You'd better stretch before you run.|Тобі краще розім’ятися перед бігом.|Тебе лучше размяться перед бегом.
+leather|1|ASAS|This bag is as soft as real leather.|Ця сумка така ж м’яка, як справжня шкіра.|Эта сумка такая же мягкая, как настоящая кожа.
+fancy|1|C2|If we were rich, we would eat at fancy restaurants.|Якби ми були багаті, то їли б у шикарних ресторанах.|Если бы мы были богаты, мы бы ели в шикарных ресторанах.
+impressed|1|SODO|They were impressed by the show, and so were we.|Шоу їх вразило, і нас теж.|Шоу их впечатлило, и нас тоже.
+deny|1|VING|He denied taking the money.|Він заперечував, що взяв гроші.|Он отрицал, что взял деньги.
+flood|1|PASS|The village was hit by a flood last year.|Торік село постраждало від повені.|В прошлом году деревня пострадала от наводнения.
+tail|1|PPC|The dog has been wagging its tail all morning.|Пес цілий ранок махає хвостом.|Собака всё утро виляет хвостом.
+brave|1|REL|She's a girl who is very brave.|Вона дуже смілива дівчинка.|Она очень смелая девочка.
+infection|1|MAY|You may have an infection.|Можливо, у вас інфекція.|Возможно, у вас инфекция.
+wildlife|1|VBOTH|They love watching wildlife in the park.|Вони обожнюють спостерігати за тваринами в парку.|Они обожают наблюдать за животными в парке.
+pretend|1|VTO|The kids pretended to be asleep.|Діти вдавали, що сплять.|Дети притворялись, что спят.
+aggressive|1|USED|The dog used to be aggressive, but now it's calm.|Колись пес був агресивний, а тепер спокійний.|Раньше собака была агрессивной, а теперь спокойная.
+cure|1|PPC|Scientists have been looking for a cure for years.|Науковці роками шукають ліки.|Учёные годами ищут лекарство.
+cure|2|C2|If we could cure this disease, we would save millions of lives.|Якби ми могли вилікувати цю хворобу, то врятували б мільйони життів.|Если бы мы могли вылечить эту болезнь, мы бы спасли миллионы жизней.
+painful|1|ASAS|The injection wasn't as painful as we thought.|Укол був не такий болючий, як ми думали.|Укол был не такой болезненный, как мы думали.
+presentation|1|FC|This time tomorrow she'll be giving a presentation.|Завтра в цей час вона виступатиме з презентацією.|Завтра в это время она будет выступать с презентацией.
+announcement|1|PASS|The announcement was made this morning.|Оголошення зробили сьогодні вранці.|Объявление сделали сегодня утром.
+praise|1|USED|Teachers used to praise her a lot.|Колись учителі її багато хвалили.|Раньше учителя её много хвалили.
+praise|2|REL|It was praise that she really deserved.|Це була похвала, на яку вона справді заслужила.|Это была похвала, которую она действительно заслужила.

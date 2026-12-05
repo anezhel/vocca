@@ -1,0 +1,83 @@
+global|1|REL|Climate change is a global problem that affects everyone.|Зміна клімату — світова проблема, яка стосується всіх.|Изменение климата — мировая проблема, которая касается всех.
+regular|1|USED|They used to have regular meetings on Mondays.|Раніше вони регулярно збиралися по понеділках.|Раньше они регулярно собирались по понедельникам.
+regular|2|ASAS|This coffee is as cheap as regular coffee.|Ця кава така ж дешева, як звичайна.|Этот кофе такой же дешёвый, как обычный.
+contract|1|HADB|You'd better read the contract carefully.|Тобі краще уважно прочитати контракт.|Тебе лучше внимательно прочитать контракт.
+annual|1|FC|We'll be having our annual meeting next week.|Наступного тижня в нас буде щорічні збори.|На следующей неделе у нас будет ежегодное собрание.
+physical|1|VING|He enjoys doing physical work.|Йому подобається фізична праця.|Ему нравится физический труд.
+seriously|1|C2|If we took it seriously, we would win.|Якби ми поставилися до цього серйозно, то виграли б.|Если бы мы отнеслись к этому серьёзно, мы бы выиграли.
+independent|1|VTO|Kids need to learn to be independent.|Дітям треба вчитися бути самостійними.|Детям нужно учиться быть самостоятельными.
+direction|1|INDQ|Can you tell us which direction the station is?|Скажіть, у якому напрямку вокзал?|Скажите, в каком направлении вокзал?
+cancer|1|REL|She works at a hospital that treats cancer.|Вона працює в лікарні, яка лікує рак.|Она работает в больнице, которая лечит рак.
+wonder|1|INDQ|We wonder what they are doing now.|Нам цікаво, що вони зараз роблять.|Интересно, что они сейчас делают.
+worst|1|PASTP|It was the worst day they had ever had.|Це був найгірший день у їхньому житті.|Это был худший день в их жизни.
+operation|1|MAY|He may need an operation.|Можливо, йому знадобиться операція.|Возможно, ему понадобится операция.
+protect|1|VTO|We want to protect the forest.|Ми хочемо захистити ліс.|Мы хотим защитить лес.
+imagine|1|C2|Imagine what you would do if you won a million.|Уявіть, що б ви робили, якби виграли мільйон.|Представьте, что бы вы делали, если бы выиграли миллион.
+competition|1|SOSUCH|The competition is so strong this year.|Цього року конкуренція така сильна.|В этом году конкуренция такая сильная.
+competition|2|PPC|They've been preparing for the competition for months.|Вони місяцями готуються до змагання.|Они месяцами готовятся к соревнованию.
+necessary|1|MAY|It may be necessary to wait.|Можливо, доведеться почекати.|Возможно, придётся подождать.
+anyway|1|REP|She said it was raining but she went out anyway.|Вона сказала, що йде дощ, але все одно вийшла.|Она сказала, что идёт дождь, но всё равно вышла.
+anyway|2|C2|Anyway, if we had more time, we would visit you.|У будь-якому разі, якби в нас було більше часу, ми б до вас приїхали.|В любом случае, если бы у нас было больше времени, мы бы к вам приехали.
+disease|1|REL|It's a disease that affects older people.|Це хвороба, яка вражає людей похилого віку.|Это болезнь, которая поражает пожилых людей.
+damage|1|PASTP|The storm had damaged the roof.|Буря пошкодила дах.|Буря повредила крышу.
+damage|2|SOSUCH|There was so much damage after the storm.|Після бурі було так багато руйнувань.|После бури было так много разрушений.
+doubt|1|INDQ|We don't know whether they will come — we doubt it.|Ми не знаємо, чи вони прийдуть, — сумніваємося.|Мы не знаем, придут ли они, — сомневаемся.
+doubt|2|REP|He told us he had no doubts.|Він сказав нам, що не має сумнівів.|Он сказал нам, что у него нет сомнений.
+directly|1|VTO|We prefer to talk to the manager directly.|Ми воліємо говорити з менеджером безпосередньо.|Мы предпочитаем говорить с менеджером напрямую.
+crime|1|PPC|Crime has been falling in our city.|У нашому місті злочинність знижується.|В нашем городе преступность снижается.
+crime|2|REL|The police caught the man who did the crime.|Поліція впіймала чоловіка, який скоїв злочин.|Полиция поймала мужчину, который совершил преступление.
+basic|1|ALL|Every student should know basic grammar.|Кожен учень має знати базову граматику.|Каждый ученик должен знать базовую грамматику.
+effective|1|ASAS|This medicine is as effective as the expensive one.|Ці ліки такі ж дієві, як дорогі.|Это лекарство такое же эффективное, как дорогое.
+worse|1|PASTP|The weather was worse than we had expected.|Погода була гіршою, ніж ми очікували.|Погода была хуже, чем мы ожидали.
+responsible|1|REL|We need someone who is responsible.|Нам потрібна людина, яка відповідальна.|Нам нужен человек, который ответственен.
+challenge|1|C2|If it were easy, it wouldn't be a challenge.|Якби це було легко, це не було б викликом.|Если бы это было легко, это не было бы вызовом.
+agreement|1|USED|They used to have an agreement with the bank.|Колись у них була угода з банком.|Когда-то у них было соглашение с банком.
+agreement|2|BOTH|Both sides are in agreement.|Обидві сторони згодні.|Обе стороны согласны.
+comment|1|REP|He said he had no comment.|Він сказав, що не має коментарів.|Он сказал, что у него нет комментариев.
+equipment|1|HADB|You'd better check the equipment before the hike.|Тобі краще перевірити спорядження перед походом.|Тебе лучше проверить снаряжение перед походом.
+otherwise|1|HADB|We'd better leave now, otherwise we'll miss the train.|Нам краще вийти зараз, інакше ми спізнимося на потяг.|Нам лучше выйти сейчас, иначе мы опоздаем на поезд.
+economy|1|PPC|The economy has been growing slowly.|Економіка повільно зростає.|Экономика медленно растёт.
+coast|1|USED|They used to live on the coast.|Колись вони жили на узбережжі.|Когда-то они жили на побережье.
+therefore|1|MAY|It's late; therefore, we might stay at a hotel.|Уже пізно, тож ми, можливо, зупинимося в готелі.|Уже поздно, поэтому мы, возможно, остановимся в отеле.
+heat|1|VTO|Remember to heat the soup before dinner.|Не забудь розігріти суп перед вечерею.|Не забудь разогреть суп перед ужином.
+heat|2|SOSUCH|The heat was so strong that we stayed inside.|Спека була така сильна, що ми сиділи вдома.|Жара была такой сильной, что мы сидели дома.
+complex|1|SOSUCH|The problem is so complex that nobody can solve it.|Проблема така складна, що ніхто не може її розв’язати.|Проблема такая сложная, что никто не может её решить.
+exchange|1|VTO|We'd like to exchange this shirt for a bigger size.|Ми хотіли б обміняти цю сорочку на більший розмір.|Мы хотели бы обменять эту рубашку на размер побольше.
+exchange|2|REL|It was an exchange that helped both sides.|Це був обмін, який допоміг обом сторонам.|Это был обмен, который помог обеим сторонам.
+channel|1|INDQ|Do you know which channel the match is on?|Ти знаєш, на якому каналі матч?|Ты знаешь, на каком канале матч?
+species|1|PASS|Many species are protected by law.|Багато видів охороняються законом.|Многие виды охраняются законом.
+attempt|1|PASTP|They had made several attempts before they succeeded.|Вони зробили кілька спроб, перш ніж їм вдалося.|Они сделали несколько попыток, прежде чем им удалось.
+attempt|2|VTO|We attempted to call them, but nobody answered.|Ми намагалися їм подзвонити, але ніхто не відповів.|Мы пытались им позвонить, но никто не ответил.
+solution|1|MAY|This might be the best solution.|Можливо, це найкраще рішення.|Возможно, это лучшее решение.
+owner|1|WHERE|We met the owner whose dog was lost.|Ми зустріли власника, чий пес загубився.|Мы встретили владельца, чья собака потерялась.
+brand|1|ASAS|This brand is as popular as Nike.|Цей бренд такий же популярний, як Nike.|Этот бренд такой же популярный, как Nike.
+score|1|QTAG|The score was 2–1, wasn't it?|Рахунок був 2:1, так?|Счёт был 2:1, да?
+score|2|PPC|He's been scoring a lot of goals this season.|Цього сезону він забиває багато голів.|В этом сезоне он забивает много голов.
+digital|1|USED|People used to take photos on film, not digital cameras.|Колись люди фотографували на плівку, а не на цифрові камери.|Когда-то люди фотографировали на плёнку, а не на цифровые камеры.
+remain|1|C2|If you remained calm, everything would be fine.|Якби ви зберігали спокій, усе було б добре.|Если бы вы сохраняли спокойствие, всё было бы хорошо.
+separate|1|VTO|We need to separate the plastic from the paper.|Нам треба відокремити пластик від паперу.|Нам нужно отделить пластик от бумаги.
+separate|2|C2|If we had separate rooms, we would sleep better.|Якби в нас були окремі кімнати, ми спали б краще.|Если бы у нас были отдельные комнаты, мы бы спали лучше.
+mostly|1|USED|We used to eat mostly at home.|Раніше ми здебільшого їли вдома.|Раньше мы в основном ели дома.
+totally|1|PASTP|They had totally forgotten about the meeting.|Вони геть забули про зустріч.|Они совсем забыли о встрече.
+generation|1|ASAS|Our generation isn't as patient as our parents'.|Наше покоління не таке терпляче, як покоління наших батьків.|Наше поколение не такое терпеливое, как поколение наших родителей.
+weird|1|SOSUCH|It was such a weird dream.|Це був такий дивний сон.|Это был такой странный сон.
+waste|1|VING|Stop wasting time and start working.|Перестань марнувати час і берися до роботи.|Перестань тратить время и начинай работать.
+waste|2|REL|This is the bin that we use for kitchen waste.|Це смітник, який ми використовуємо для кухонних відходів.|Это ведро, которое мы используем для кухонных отходов.
+at first|1|PASTP|At first we didn't know that they had moved.|Спочатку ми не знали, що вони переїхали.|Сначала мы не знали, что они переехали.
+gain|1|PPC|He's been gaining weight since he stopped running.|Відколи він перестав бігати, він набирає вагу.|С тех пор как он перестал бегать, он набирает вес.
+rise|1|FC|Prices will be rising next year.|Наступного року ціни зростатимуть.|В следующем году цены будут расти.
+rise|2|REP|The news said there was a rise in prices.|У новинах сказали, що ціни зросли.|В новостях сказали, что цены выросли.
+spread|1|PPC|The news has been spreading fast.|Новина швидко поширюється.|Новость быстро распространяется.
+spread|2|VTO|Don't forget to spread butter on the bread.|Не забудь намастити хліб маслом.|Не забудь намазать хлеб маслом.
+memory|1|SOSUCH|She has such a good memory!|У неї така добра пам’ять!|У неё такая хорошая память!
+memory|2|REL|It's a memory that we'll never forget.|Це спогад, який ми ніколи не забудемо.|Это воспоминание, которое мы никогда не забудем.
+method|1|BOTH|Both methods work well.|Обидва методи добре працюють.|Оба метода хорошо работают.
+apparently|1|REP|Apparently, she said she was moving to London.|Схоже, вона сказала, що переїжджає до Лондона.|Судя по всему, она сказала, что переезжает в Лондон.
+obviously|1|MAY|Obviously, it might take some time.|Очевидно, це може забрати трохи часу.|Очевидно, это может занять какое-то время.
+handle|1|C2|How would you handle the situation if you were the boss?|Як би ви впоралися з ситуацією, якби були начальником?|Как бы вы справились с ситуацией, если бы были начальником?
+handle|2|VTO|You need to learn to handle the knife carefully.|Треба навчитися обережно поводитися з ножем.|Нужно научиться осторожно обращаться с ножом.
+handle|3|PASTP|The handle had broken before we noticed.|Ручка зламалася ще до того, як ми помітили.|Ручка сломалась ещё до того, как мы заметили.
+prevent|1|VING|Washing your hands helps prevent getting sick.|Миття рук допомагає не захворіти.|Мытьё рук помогает не заболеть.
+negative|1|ASAS|The result wasn't as negative as we thought.|Результат був не таким негативним, як ми думали.|Результат был не таким негативным, как мы думали.
+extremely|1|QTAG|It's extremely hot today, isn't it?|Сьогодні надзвичайно спекотно, правда ж?|Сегодня крайне жарко, правда?
+proud|1|REL|They have a son who they are very proud of.|У них є син, яким вони дуже пишаються.|У них есть сын, которым они очень гордятся.

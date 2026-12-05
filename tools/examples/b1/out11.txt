@@ -1,0 +1,68 @@
+monument|1|PASS|The monument was built in 1900.|Пам’ятник збудували в 1900 році.|Памятник построили в 1900 году.
+utilities|1|PPC|Utilities have been getting more expensive.|Комунальні послуги дорожчають.|Коммунальные услуги дорожают.
+frog|1|PASS|A frog was found in the pool.|У басейні знайшли жабу.|В бассейне нашли лягушку.
+browser|1|VTO|You need to update your browser.|Тобі треба оновити браузер.|Тебе нужно обновить браузер.
+gossip|1|REL|It's just gossip that nobody believes.|Це просто плітки, яким ніхто не вірить.|Это просто сплетни, которым никто не верит.
+gossip|2|VING|They spent the evening gossiping about their neighbors.|Вони провели вечір, пліткуючи про сусідів.|Они провели вечер, сплетничая о соседях.
+sadness|1|REL|There was a sadness in her eyes that we couldn't explain.|У її очах був смуток, якого ми не могли пояснити.|В её глазах была грусть, которую мы не могли объяснить.
+qualification|1|C2|If he had the right qualifications, he would get the job.|Якби він мав потрібну кваліфікацію, то отримав би цю роботу.|Если бы у него была нужная квалификация, он бы получил эту работу.
+intersection|1|WHERE|Turn left at the intersection where the bank is.|Поверніть ліворуч на перехресті, де банк.|Поверните налево на перекрёстке, где банк.
+coconut|1|VBOTH|The kids like drinking coconut water.|Дітям подобається пити кокосову воду.|Детям нравится пить кокосовую воду.
+attachment|1|PASS|The photos were sent as an attachment.|Фото надіслали вкладенням.|Фото отправили вложением.
+backyard|1|USED|We used to play football in the backyard.|Колись ми грали у футбол на задньому дворі.|Раньше мы играли в футбол на заднем дворе.
+messy|1|SOSUCH|Their room is so messy that you can't see the floor.|Їхня кімната така неприбрана, що підлоги не видно.|Их комната такая неубранная, что пола не видно.
+roast|1|PASS|The chicken was roasted with potatoes.|Курку запекли з картоплею.|Курицу запекли с картошкой.
+appetite|1|PPC|He hasn't been eating much — he's lost his appetite.|Він мало їсть — утратив апетит.|Он мало ест — потерял аппетит.
+owl|1|PASS|An owl was heard in the forest.|У лісі чули сову.|В лесу слышали сову.
+calculate|1|VTO|We need to calculate the total cost.|Нам треба розрахувати загальну вартість.|Нам нужно рассчитать общую стоимость.
+swallow|1|PASTP|The dog had swallowed a sock.|Пес проковтнув шкарпетку.|Собака проглотила носок.
+coupon|1|C2|If we had a coupon, we would get a discount.|Якби в нас був купон, ми б отримали знижку.|Если бы у нас был купон, мы бы получили скидку.
+ant|1|PASS|The cake was covered with ants.|Торт був обліплений мурахами.|Торт был облеплен муравьями.
+referee|1|REP|The referee said it was a goal.|Суддя сказав, що це гол.|Судья сказал, что это гол.
+porch|1|PPC|They've been sitting on the porch all evening.|Вони весь вечір сидять на ґанку.|Они весь вечер сидят на крыльце.
+yell|1|VING|Stop yelling at the kids.|Перестань кричати на дітей.|Перестань кричать на детей.
+social media|1|PPC|Teenagers have been spending hours on social media.|Підлітки проводять години в соцмережах.|Подростки проводят часы в соцсетях.
+advertisement|1|PASS|The advertisement was shown on TV.|Рекламу показали по телебаченню.|Рекламу показали по телевизору.
+elbow|1|PASTP|He had hurt his elbow playing tennis.|Він пошкодив лікоть, граючи в теніс.|Он повредил локоть, играя в теннис.
+grill|1|FC|This time tomorrow we'll be grilling in the garden.|Завтра в цей час ми смажитимемо на грилі в саду.|Завтра в это время мы будем жарить на гриле в саду.
+grill|2|PASS|The fish was cooked on the grill.|Рибу приготували на грилі.|Рыбу приготовили на гриле.
+pumpkin|1|PASS|The pumpkins were grown on our farm.|Гарбузи виростили на нашій фермі.|Тыквы вырастили на нашей ферме.
+afterward|1|MAY|We'll eat first; afterward, we might go for a walk.|Спочатку поїмо, а потім, можливо, підемо гуляти.|Сначала поедим, а потом, возможно, пойдём гулять.
+niece|1|REL|Our niece is the girl who is wearing a red dress.|Наша племінниця — дівчинка в червоній сукні.|Наша племянница — девочка в красном платье.
+persuade|1|VTO|We tried to persuade them to stay.|Ми намагалися вмовити їх залишитися.|Мы пытались уговорить их остаться.
+decoration|1|PASS|The decorations were put up in December.|Прикраси повісили в грудні.|Украшения повесили в декабре.
+tornado|1|PASS|Many houses were damaged by the tornado.|Торнадо пошкодило багато будинків.|Торнадо повредило много домов.
+sunrise|1|C2|If we got up early, we would see the sunrise.|Якби ми встали рано, то побачили б схід сонця.|Если бы мы встали рано, мы бы увидели восход солнца.
+suburb|1|USED|They used to live in the suburbs.|Колись вони жили в передмісті.|Раньше они жили в пригороде.
+homemade|1|ASAS|Shop bread isn't as good as homemade bread.|Магазинний хліб не такий добрий, як домашній.|Магазинный хлеб не такой хороший, как домашний.
+get married|1|PASTP|They had known each other for years before they got married.|Вони знали одне одного роками, перш ніж одружилися.|Они знали друг друга годами, прежде чем поженились.
+peel|1|VBOTH|She started peeling the potatoes.|Вона почала чистити картоплю.|Она начала чистить картошку.
+peel|2|PASS|The orange peel was thrown away.|Апельсинову шкірку викинули.|Апельсиновую кожуру выбросили.
+kindergarten|1|FC|Next year our son will be going to kindergarten.|Наступного року наш син ходитиме в дитячий садок.|В следующем году наш сын будет ходить в детский сад.
+surround|1|PASS|The house is surrounded by trees.|Будинок оточений деревами.|Дом окружён деревьями.
+allergic|1|MAY|She might be allergic to nuts.|У неї може бути алергія на горіхи.|У неё может быть аллергия на орехи.
+chop|1|HADB|You'd better chop the onions first.|Тобі краще спершу нарізати цибулю.|Тебе лучше сначала нарезать лук.
+herb|1|REL|Basil is a herb that grows well in summer.|Базилік — це зелень, яка добре росте влітку.|Базилик — это зелень, которая хорошо растёт летом.
+accountant|1|REL|We need an accountant who knows about taxes.|Нам потрібен бухгалтер, який знається на податках.|Нам нужен бухгалтер, который разбирается в налогах.
+diploma|1|PASS|The diplomas were given out in June.|Дипломи вручили в червні.|Дипломы вручили в июне.
+volcano|1|PASTP|The volcano had been quiet for a hundred years.|Вулкан мовчав сто років.|Вулкан молчал сто лет.
+attach|1|VTO|Don't forget to attach the photo.|Не забудь прикріпити фото.|Не забудь прикрепить фото.
+frightened|1|PASTP|The kids were frightened because they had heard a noise.|Діти перелякалися, бо почули шум.|Дети испугались, потому что услышали шум.
+whisper|1|VBOTH|They began whispering so the baby wouldn't wake up.|Вони почали шепотіти, щоб не розбудити малюка.|Они начали шептать, чтобы не разбудить малыша.
+overweight|1|C2|If the dog weren't overweight, it would run faster.|Якби пес не мав зайвої ваги, то бігав би швидше.|Если бы у собаки не было лишнего веса, она бы бегала быстрее.
+ingredient|1|ALL|All the ingredients are in the fridge.|Усі інгредієнти в холодильнику.|Все ингредиенты в холодильнике.
+offline|1|MAY|You might not be able to use the app offline.|Можливо, застосунком не вийде користуватися офлайн.|Возможно, приложением не получится пользоваться офлайн.
+rumor|1|REP|They said the rumor wasn't true.|Вони сказали, що чутка неправдива.|Они сказали, что слух неправдивый.
+greet|1|PASS|We were greeted at the door.|Нас привітали біля дверей.|Нас встретили у двери.
+aisle|1|INDQ|Do you know which aisle the bread is in?|Ти знаєш, у якому ряду хліб?|Ты знаешь, в каком ряду хлеб?
+bleed|1|PPC|His nose has been bleeding for ten minutes.|Із носа в нього йде кров уже десять хвилин.|У него идёт кровь из носа уже десять минут.
+hopeless|1|SOSUCH|The situation seemed so hopeless.|Ситуація здавалася такою безнадійною.|Ситуация казалась такой безнадёжной.
+pedestrian|1|PASS|The street is used only by pedestrians.|Вулицею ходять лише пішоходи.|Улицей пользуются только пешеходы.
+bracelet|1|REL|She wears a bracelet that her grandmother gave her.|Вона носить браслет, який їй подарувала бабуся.|Она носит браслет, который ей подарила бабушка.
+wallpaper|1|PASS|The wallpaper was chosen by the kids.|Шпалери вибрали діти.|Обои выбрали дети.
+mustard|1|SODO|They don't like mustard, and neither does Tom.|Вони не люблять гірчиці, і Том теж.|Они не любят горчицу, и Том тоже.
+feather|1|ASAS|The pillow is as light as a feather.|Подушка легка, як пір’їна.|Подушка лёгкая, как перо.
+squirrel|1|QTAG|The squirrels are cute, aren't they?|Білки милі, правда ж?|Белки милые, правда?
+carry-on|1|MAY|You may take one carry-on bag.|Можна взяти одну сумку ручної поклажі.|Можно взять одну сумку ручной клади.
+heart attack|1|PASTP|He had had a heart attack before, so he was careful.|Він уже переніс серцевий напад, тож був обережний.|Он уже перенёс сердечный приступ, поэтому был осторожен.
+scenery|1|WHOLE|We enjoyed the scenery the whole way.|Ми милувалися краєвидами всю дорогу.|Мы любовались пейзажами всю дорогу.

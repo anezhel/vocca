@@ -1,0 +1,66 @@
+reliable|1|REL|We need a car that is reliable.|Нам потрібна машина, яка надійна.|Нам нужна машина, которая надёжна.
+appointment|1|PASTP|She had already made an appointment with the doctor.|Вона вже записалася на прийом до лікаря.|Она уже записалась на приём к врачу.
+schedule|1|PASS|The new schedule was sent to everyone.|Новий розклад надіслали всім.|Новое расписание отправили всем.
+commute|1|USED|Their commute used to take an hour.|Раніше дорога на роботу забирала в них годину.|Раньше дорога на работу занимала у них час.
+deadline|1|PPC|We've been working all week to meet the deadline.|Ми працюємо весь тиждень, щоб устигнути до дедлайну.|Мы работаем всю неделю, чтобы успеть к дедлайну.
+coworker|1|REP|My coworker said she would be late.|Колега сказала, що запізниться.|Коллега сказала, что опоздает.
+experience|1|C2|If she had more experience, she would get the job.|Якби в неї було більше досвіду, вона отримала б цю роботу.|Если бы у неё было больше опыта, она получила бы эту работу.
+resume|1|PASS|Your resume will be read by the manager.|Твоє резюме прочитає менеджер.|Твоё резюме прочитает менеджер.
+apply|1|VTO|They decided to apply for the job.|Вони вирішили подати заявку на цю роботу.|Они решили подать заявку на эту работу.
+hire|1|PASS|Two new workers were hired last week.|Минулого тижня найняли двох нових працівників.|На прошлой неделе наняли двух новых работников.
+raise|1|REP|The boss told him he would get a raise.|Начальник сказав йому, що він отримає підвищення зарплати.|Начальник сказал ему, что он получит повышение зарплаты.
+career|1|REL|She wants a career that she really enjoys.|Вона хоче кар’єру, яка їй справді подобається.|Она хочет карьеру, которая ей действительно нравится.
+manage|1|VTO|Somehow we managed to finish on time.|Якось ми впоралися закінчити вчасно.|Как-то мы смогли закончить вовремя.
+improve|1|PPC|Their English has been improving all year.|Їхня англійська покращується весь рік.|Их английский улучшается весь год.
+figure out|1|INDQ|We can't figure out how this machine works.|Ми не можемо розібратися, як працює цей апарат.|Мы не можем разобраться, как работает этот аппарат.
+decide|1|MAY|We might decide to stay another week.|Можливо, ми вирішимо залишитися ще на тиждень.|Возможно, мы решим остаться ещё на неделю.
+prepare|1|FC|This time tomorrow we'll be preparing for the party.|Завтра в цей час ми готуватимемося до вечірки.|Завтра в это время мы будем готовиться к вечеринке.
+solve|1|PASTP|By lunchtime they had solved the problem.|До обіду вони розв’язали проблему.|К обеду они решили проблему.
+avoid|1|VING|They try to avoid driving in the rush hour.|Вони намагаються не їздити в годину пік.|Они стараются не ездить в час пик.
+notice|1|PASTP|We hadn't noticed the mistake before.|Раніше ми не помічали цієї помилки.|Раньше мы не замечали этой ошибки.
+realize|1|PASTP|She realized that she had left her keys at home.|Вона зрозуміла, що залишила ключі вдома.|Она поняла, что оставила ключи дома.
+explain|1|INDQ|Can you explain how this works?|Можеш пояснити, як це працює?|Можешь объяснить, как это работает?
+describe|1|C2|If you had to describe your perfect day, what would you say?|Якби вам довелося описати свій ідеальний день, що б ви сказали?|Если бы вам пришлось описать свой идеальный день, что бы вы сказали?
+suggest|1|VING|She suggested going to the beach.|Вона запропонувала піти на пляж.|Она предложила пойти на пляж.
+agree|1|SODO|They agree with the plan, and so do we.|Вони згодні з планом, і ми теж.|Они согласны с планом, и мы тоже.
+opinion|1|ASAS|Her opinion is as important as yours.|Її думка така ж важлива, як і твоя.|Её мнение так же важно, как и твоё.
+advice|1|HADB|You'd better follow the doctor's advice.|Тобі краще послухатися поради лікаря.|Тебе лучше последовать совету врача.
+complain|1|PPC|The neighbors have been complaining about the noise.|Сусіди скаржаться на шум.|Соседи жалуются на шум.
+apologize|1|REP|He said he wanted to apologize.|Він сказав, що хоче вибачитися.|Он сказал, что хочет извиниться.
+recommend|1|PASS|This restaurant was recommended by a friend.|Цей ресторан порадив друг.|Этот ресторан посоветовал друг.
+guess|1|C2|If you had to guess, what would you say?|Якби довелося вгадувати, що б ви сказали?|Если бы пришлось угадывать, что бы вы сказали?
+prefer|1|VBOTH|They prefer walking to driving.|Вони воліють ходити пішки, ніж їздити.|Они предпочитают ходить пешком, а не ездить.
+look forward to|1|VING|We're looking forward to seeing you.|Ми з нетерпінням чекаємо на зустріч із тобою.|Мы с нетерпением ждём встречи с тобой.
+confident|1|SOSUCH|She was so confident that everyone believed her.|Вона була така впевнена, що всі їй повірили.|Она была так уверена, что все ей поверили.
+honest|1|REL|We need someone who is honest.|Нам потрібна людина, яка чесна.|Нам нужен человек, который честен.
+patient|1|QTAG|The new teacher is very patient, isn't she?|Нова вчителька дуже терпляча, правда ж?|Новая учительница очень терпеливая, правда?
+polite|1|REP|Mom told us to be polite.|Мама сказала нам бути ввічливими.|Мама сказала нам быть вежливыми.
+generous|1|SOSUCH|They're such generous people.|Вони такі щедрі люди.|Они такие щедрые люди.
+rude|1|C2|It would be rude if we didn't say thank you.|Було б грубо, якби ми не подякували.|Было бы грубо, если бы мы не сказали спасибо.
+environment|1|PASS|The environment is damaged by plastic.|Пластик шкодить довкіллю.|Пластик вредит окружающей среде.
+recycle|1|PASS|Glass and paper are recycled here.|Тут переробляють скло й папір.|Здесь перерабатывают стекло и бумагу.
+insurance|1|MAY|You may need travel insurance.|Можливо, тобі знадобиться туристична страховка.|Возможно, тебе понадобится туристическая страховка.
+emergency|1|C2|What would you do in an emergency if the phone didn't work?|Що б ви робили в надзвичайній ситуації, якби телефон не працював?|Что бы вы делали в экстренном случае, если бы телефон не работал?
+pain|1|PPC|He has been feeling pain in his back for a week.|Він уже тиждень відчуває біль у спині.|Он уже неделю чувствует боль в спине.
+relax|1|USED|They used to relax by the sea every summer.|Раніше вони щоліта відпочивали біля моря.|Раньше они каждое лето отдыхали у моря.
+customer|1|REL|The customer who called yesterday wants a refund.|Клієнт, який дзвонив учора, хоче повернення грошей.|Клиент, который звонил вчера, хочет вернуть деньги.
+receipt|1|HADB|You'd better keep the receipt.|Тобі краще зберегти чек.|Тебе лучше сохранить чек.
+refund|1|PASS|The money will be refunded in five days.|Гроші повернуть за п’ять днів.|Деньги вернут через пять дней.
+discount|1|REP|The shop assistant said there was a discount.|Продавець сказав, що є знижка.|Продавец сказал, что есть скидка.
+afford|1|C2|If we could afford it, we would buy a house.|Якби ми могли собі дозволити, то купили б будинок.|Если бы мы могли себе позволить, мы бы купили дом.
+available|1|INDQ|Do you know if the room is available?|Ти не знаєш, чи вільна кімната?|Ты не знаешь, свободна ли комната?
+comfortable|1|ASAS|This sofa is as comfortable as a bed.|Цей диван такий самий зручний, як ліжко.|Этот диван такой же удобный, как кровать.
+convenient|1|MAY|Tuesday might be more convenient for everyone.|Вівторок, можливо, буде зручніший для всіх.|Вторник, возможно, будет удобнее для всех.
+traffic|1|PASTP|The traffic had already started when we left.|Коли ми виїхали, затори вже почалися.|Когда мы выехали, пробки уже начались.
+parking lot|1|WHERE|This is the parking lot where we left the car.|Це парковка, де ми залишили машину.|Это парковка, где мы оставили машину.
+highway|1|PASS|The highway was closed because of snow.|Шосе закрили через сніг.|Шоссе закрыли из-за снега.
+crowded|1|SOSUCH|The bus was so crowded that we walked.|Автобус був такий переповнений, що ми пішли пішки.|Автобус был так переполнен, что мы пошли пешком.
+rarely|1|USED|We used to rarely eat out.|Раніше ми рідко їли в кафе.|Раньше мы редко ели в кафе.
+probably|1|FC|They'll probably be sleeping when we arrive.|Мабуть, вони спатимуть, коли ми приїдемо.|Вероятно, они будут спать, когда мы приедем.
+actually|1|REP|He said he was tired, but actually he was bored.|Він сказав, що втомився, але насправді йому було нудно.|Он сказал, что устал, но на самом деле ему было скучно.
+although|1|PPC|Although it's been raining all day, the kids are happy.|Хоча цілий день іде дощ, діти щасливі.|Хотя весь день идёт дождь, дети счастливы.
+however|1|MAY|The plan is good. However, it might be too expensive.|План хороший. Однак він може бути задорогим.|План хороший. Однако он может оказаться слишком дорогим.
+instead|1|C2|If we were you, we would take the train instead.|На твоєму місці ми б натомість поїхали потягом.|На твоём месте мы бы поехали поездом вместо этого.
+public|1|PASS|The park is used by the public.|Парком користуються всі охочі.|Парком пользуются все желающие.
+point|1|REL|She pointed at the house that was on the hill.|Вона вказала на будинок, який стояв на пагорбі.|Она указала на дом, который стоял на холме.
+point|2|INDQ|We don't understand what the point of this meeting is.|Ми не розуміємо, який сенс цієї зустрічі.|Мы не понимаем, в чём смысл этой встречи.

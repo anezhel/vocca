@@ -1,0 +1,79 @@
+portion|1|SOSUCH|The portions here are so big that we can't finish them.|Порції тут такі великі, що ми не можемо їх доїсти.|Порции здесь такие большие, что мы не можем их доесть.
+solar|1|MAY|We might put solar panels on the roof.|Можливо, ми встановимо на дах сонячні панелі.|Возможно, мы установим на крышу солнечные панели.
+attractive|1|REL|They found a flat that is very attractive.|Вони знайшли дуже привабливу квартиру.|Они нашли очень привлекательную квартиру.
+hardly|1|PASTP|We had hardly started when it began to rain.|Ми ледве почали, як пішов дощ.|Мы едва начали, как пошёл дождь.
+engaged|1|REP|They told us they were engaged.|Вони сказали нам, що заручилися.|Они сказали нам, что помолвлены.
+principal|1|REL|The principal is the person who runs the school.|Директор — це людина, яка керує школою.|Директор — это человек, который руководит школой.
+breath|1|VTO|Try to take a deep breath.|Спробуй глибоко вдихнути.|Попробуй глубоко вдохнуть.
+chest|1|PPC|He's been having pain in his chest.|У нього болить у грудях.|У него болит в груди.
+destroy|1|PASS|The old bridge was destroyed in the storm.|Старий міст зруйнувала буря.|Старый мост разрушила буря.
+recognize|1|PASTP|We didn't recognize her because she had changed so much.|Ми не впізнали її, бо вона дуже змінилася.|Мы не узнали её, потому что она сильно изменилась.
+recognize|2|C2|If they recognized the problem, they would fix it.|Якби вони визнали проблему, то виправили б її.|Если бы они признали проблему, они бы её исправили.
+survive|1|C2|Could you survive a week without your phone if you had to?|Ви змогли б прожити тиждень без телефона, якби довелося?|Вы смогли бы прожить неделю без телефона, если бы пришлось?
+brief|1|REP|She gave a brief answer and said she was busy.|Вона коротко відповіла й сказала, що зайнята.|Она коротко ответила и сказала, что занята.
+immediate|1|PASS|Immediate help was needed after the accident.|Після аварії потрібна була негайна допомога.|После аварии была нужна немедленная помощь.
+childhood|1|USED|In our childhood we used to play outside all day.|У дитинстві ми цілими днями гралися надворі.|В детстве мы целыми днями играли на улице.
+aim|1|REL|Our aim is to find a job that we enjoy.|Наша мета — знайти роботу, яка нам подобається.|Наша цель — найти работу, которая нам нравится.
+aim|2|VTO|They aim to finish the project by May.|Вони прагнуть завершити проєкт до травня.|Они стремятся завершить проект к маю.
+fee|1|MAY|There may be an extra fee for parking.|За паркування може бути додаткова плата.|За парковку может быть дополнительная плата.
+campus|1|WHERE|This is the campus where they first met.|Це кампус, де вони вперше зустрілися.|Это кампус, где они впервые встретились.
+plastic|1|VING|We should stop using so much plastic.|Нам варто перестати використовувати стільки пластику.|Нам стоит перестать использовать столько пластика.
+plastic|2|ASAS|Plastic bottles aren't as good as glass ones.|Пластикові пляшки не такі добрі, як скляні.|Пластиковые бутылки не такие хорошие, как стеклянные.
+suspect|1|MAY|We suspect they might be lying.|Ми підозрюємо, що вони можуть брехати.|Мы подозреваем, что они могут лгать.
+suspect|2|PASS|The suspect was caught yesterday.|Підозрюваного впіймали вчора.|Подозреваемого поймали вчера.
+exact|1|INDQ|We don't remember the exact time when it happened.|Ми не пам’ятаємо, коли саме це сталося.|Мы не помним, когда именно это произошло.
+valuable|1|C2|If the ring were valuable, we would keep it in a safe.|Якби каблучка була цінна, ми тримали б її в сейфі.|Если бы кольцо было ценным, мы бы хранили его в сейфе.
+wise|1|REL|Grandpa is a man who is very wise.|Дідусь — дуже мудра людина.|Дедушка — очень мудрый человек.
+employee|1|ALL|Every employee gets a day off on their birthday.|Кожен працівник отримує вихідний на день народження.|Каждый сотрудник получает выходной в день рождения.
+graduate|1|FC|Next June she'll be graduating from university.|Наступного червня вона закінчуватиме університет.|В июне следующего года она будет оканчивать университет.
+graduate|2|REL|He's a graduate who found a job quickly.|Він випускник, який швидко знайшов роботу.|Он выпускник, который быстро нашёл работу.
+contain|1|MAY|This food may contain nuts.|Цей продукт може містити горіхи.|Этот продукт может содержать орехи.
+lift|1|C2|If the box weren't so heavy, we would lift it.|Якби коробка не була така важка, ми б її підняли.|Если бы коробка не была такой тяжёлой, мы бы её подняли.
+operate|1|VTO|You need training to operate this machine.|Щоб керувати цим апаратом, треба пройти навчання.|Чтобы управлять этим аппаратом, нужно пройти обучение.
+operate|2|USED|The old factory used to operate day and night.|Колись старий завод працював удень і вночі.|Когда-то старый завод работал днём и ночью.
+operate|3|FC|The doctors will be operating on him tomorrow.|Завтра лікарі його оперуватимуть.|Завтра врачи будут его оперировать.
+fairly|1|ASAS|The test was fairly easy — as easy as last time.|Тест був досить легкий — такий самий легкий, як минулого разу.|Тест был довольно лёгкий — такой же лёгкий, как в прошлый раз.
+celebrate|1|FC|This time tomorrow we'll be celebrating.|Завтра в цей час ми святкуватимемо.|Завтра в это время мы будем праздновать.
+rough|1|SOSUCH|The sea was so rough that the boats stayed in the port.|Море було таке бурхливе, що човни лишилися в порту.|Море было таким бурным, что лодки остались в порту.
+rough|2|INDQ|Can you give us a rough idea of how much it costs?|Можете приблизно сказати, скільки це коштує?|Можете примерно сказать, сколько это стоит?
+rough|3|PPC|They've been having a rough time recently.|Останнім часом їм важко.|В последнее время им тяжело.
+relative|1|REL|We're staying with a relative who lives in Rome.|Ми зупинилися в родича, який живе в Римі.|Мы остановились у родственника, который живёт в Риме.
+ignore|1|PASTP|They had ignored all our messages.|Вони ігнорували всі наші повідомлення.|Они игнорировали все наши сообщения.
+rescue|1|PASS|The climbers were rescued by helicopter.|Альпіністів урятували гелікоптером.|Альпинистов спасли на вертолёте.
+rescue|2|REP|The news said the rescue had been a success.|У новинах сказали, що порятунок пройшов успішно.|В новостях сказали, что спасение прошло успешно.
+rush|1|HADB|We'd better not rush — we have time.|Нам краще не поспішати — час є.|Нам лучше не торопиться — время есть.
+rush|2|PASTP|In the rush, they had forgotten the tickets.|У поспіху вони забули квитки.|В спешке они забыли билеты.
+practical|1|REL|We need a car that is practical for a family.|Нам потрібна машина, практична для сім’ї.|Нам нужна машина, которая практична для семьи.
+meanwhile|1|FC|Meanwhile, we'll be cooking dinner.|Тим часом ми готуватимемо вечерю.|Тем временем мы будем готовить ужин.
+confused|1|PASTP|The kids were confused because nobody had explained the rules.|Діти були розгублені, бо ніхто не пояснив правил.|Дети были растеряны, потому что никто не объяснил правила.
+tears|1|PASTP|She was in tears because she had lost her dog.|Вона плакала, бо загубила пса.|Она плакала, потому что потеряла собаку.
+parking|1|INDQ|Do you know where the parking is?|Ти знаєш, де парковка?|Ты знаешь, где парковка?
+occur|1|PASTP|The accident had occurred before the police arrived.|Аварія сталася ще до приїзду поліції.|Авария произошла ещё до приезда полиции.
+complicated|1|SOSUCH|It's such a complicated story.|Це така заплутана історія.|Это такая запутанная история.
+impressive|1|QTAG|The new building is impressive, isn't it?|Нова будівля вражає, правда ж?|Новое здание впечатляет, правда?
+argue|1|USED|They used to argue all the time.|Колись вони постійно сварилися.|Когда-то они постоянно ссорились.
+sensitive|1|REL|He's a person who is very sensitive.|Він дуже вразлива людина.|Он очень ранимый человек.
+package|1|PASS|The package was left at the door.|Посилку залишили біля дверей.|Посылку оставили у двери.
+adventure|1|C2|If we had more time, we would go on an adventure.|Якби в нас було більше часу, ми вирушили б у пригоду.|Если бы у нас было больше времени, мы бы отправились в приключение.
+loose|1|ASAS|This shirt isn't as loose as the old one.|Ця сорочка не така вільна, як стара.|Эта рубашка не такая свободная, как старая.
+loose|2|PASTP|The wheel had come loose.|Колесо розхиталося.|Колесо разболталось.
+curious|1|INDQ|The kids were curious and wanted to know how it worked.|Діти були допитливі й хотіли знати, як це працює.|Дети были любопытны и хотели знать, как это работает.
+discovery|1|PASS|The discovery was made by a student.|Відкриття зробив студент.|Открытие сделал студент.
+photography|1|VBOTH|She started learning photography last year.|Торік вона почала вчитися фотографії.|В прошлом году она начала учиться фотографии.
+formal|1|HADB|You'd better wear something formal.|Тобі краще вдягти щось офіційне.|Тебе лучше надеть что-то официальное.
+compare|1|VTO|We decided to compare prices online.|Ми вирішили порівняти ціни онлайн.|Мы решили сравнить цены онлайн.
+select|1|PASS|Ten students were selected for the trip.|Для поїздки відібрали десятьох учнів.|Для поездки отобрали десять учеников.
+suffer|1|PPC|Many people have been suffering from the heat.|Багато людей страждає від спеки.|Многие люди страдают от жары.
+innocent|1|REP|She said the man was innocent.|Вона сказала, що чоловік невинний.|Она сказала, что мужчина невиновен.
+innocent|2|REL|It was an innocent question that nobody understood.|Це було безневинне питання, якого ніхто не зрозумів.|Это был невинный вопрос, который никто не понял.
+unusual|1|SOSUCH|It's so unusual to see snow in May.|Так незвично бачити сніг у травні.|Так необычно видеть снег в мае.
+pleased|1|REP|They told us they were pleased with the results.|Вони сказали нам, що задоволені результатами.|Они сказали нам, что довольны результатами.
+mood|1|C2|If you were in a better mood, we would go out.|Якби в тебе був кращий настрій, ми б кудись пішли.|Если бы у тебя было настроение получше, мы бы куда-нибудь пошли.
+happiness|1|REL|Money isn't the only thing that brings happiness.|Гроші — не єдине, що приносить щастя.|Деньги — не единственное, что приносит счастье.
+wage|1|PPC|Wages have been rising slowly.|Зарплати повільно зростають.|Зарплаты медленно растут.
+guarantee|1|PASS|The phone is sold with a two-year guarantee.|Телефон продають із гарантією на два роки.|Телефон продают с гарантией на два года.
+guarantee|2|MAY|Nobody can guarantee the weather — it might rain.|Погоду ніхто не може гарантувати — може піти дощ.|Погоду никто не может гарантировать — может пойти дождь.
+arrival|1|PASTP|By the time of our arrival, the shops had closed.|На час нашого прибуття магазини вже зачинилися.|К моменту нашего прибытия магазины уже закрылись.
+muscle|1|VING|Running is good for building muscle.|Біг добре допомагає наростити м’язи.|Бег хорошо помогает нарастить мышцы.
+horrible|1|SOSUCH|The weather was so horrible that we stayed in.|Погода була така жахлива, що ми сиділи вдома.|Погода была такой ужасной, что мы сидели дома.
+ideal|1|C2|If you could live anywhere, what would be your ideal place?|Якби ви могли жити будь-де, яке місце було б для вас ідеальним?|Если бы вы могли жить где угодно, какое место было бы для вас идеальным?

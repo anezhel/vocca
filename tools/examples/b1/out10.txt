@@ -1,0 +1,69 @@
+laundry|1|HADB|We'd better do the laundry today.|Нам краще сьогодні випрати.|Нам лучше сегодня постирать.
+laundry|2|PASS|The laundry was left in the machine.|Білизну залишили в пральній машині.|Бельё оставили в стиральной машине.
+cheer|1|FC|We'll be cheering for our team on Saturday.|У суботу ми вболіватимемо за нашу команду.|В субботу мы будем болеть за нашу команду.
+observe|1|PPC|Scientists have been observing the birds for months.|Науковці місяцями спостерігають за птахами.|Учёные месяцами наблюдают за птицами.
+embarrassed|1|C2|She would be embarrassed if everyone saw her.|Їй було б ніяково, якби всі її побачили.|Ей было бы неловко, если бы все её увидели.
+retire|1|REP|He told us he was going to retire next year.|Він сказав нам, що наступного року виходить на пенсію.|Он сказал нам, что в следующем году выходит на пенсию.
+apology|1|REL|It was an apology that came too late.|Це було вибачення, яке прийшло надто пізно.|Это было извинение, которое пришло слишком поздно.
+spam|1|PASS|Most of these emails are sent by robots as spam.|Більшість цих листів розсилають роботи як спам.|Большинство этих писем рассылают роботы как спам.
+divorced|1|REP|She told us her parents were divorced.|Вона сказала нам, що її батьки розлучені.|Она сказала нам, что её родители в разводе.
+only child|1|C2|If he weren't an only child, he wouldn't feel lonely.|Якби він не був єдиною дитиною, то не почувався б самотнім.|Если бы он не был единственным ребёнком, он бы не чувствовал себя одиноким.
+workplace|1|REL|It's a workplace where everyone feels safe.|Це робоче місце, де всі почуваються в безпеці.|Это рабочее место, где все чувствуют себя в безопасности.
+invention|1|PASS|This invention was made by a student.|Цей винахід зробив студент.|Это изобретение сделал студент.
+flavor|1|INDQ|Can you tell us what flavor this is?|Можете сказати, який це смак?|Можете сказать, какой это вкус?
+collar|1|PASS|The collar was made of silk.|Комір був шовковий.|Воротник был шёлковый.
+collar|2|WHERE|We found a dog whose collar had our phone number.|Ми знайшли пса, на нашийнику якого був наш номер.|Мы нашли собаку, на ошейнике которой был наш номер.
+modest|1|REL|He's a person who is very modest about his success.|Він людина, дуже скромна щодо свого успіху.|Он человек, очень скромный в отношении своего успеха.
+semester|1|FC|Next semester we'll be studying biology.|Наступного семестру ми вивчатимемо біологію.|В следующем семестре мы будем изучать биологию.
+paragraph|1|VTO|You need to write one more paragraph.|Тобі треба написати ще один абзац.|Тебе нужно написать ещё один абзац.
+headline|1|PASS|The headline was written in big letters.|Заголовок написали великими літерами.|Заголовок написали большими буквами.
+ladder|1|C2|If we had a ladder, we could reach the roof.|Якби в нас була драбина, ми могли б дістати до даху.|Если бы у нас была стремянка, мы могли бы достать до крыши.
+GPS|1|USED|We used to use paper maps before GPS.|До GPS ми користувалися паперовими мапами.|До GPS мы пользовались бумажными картами.
+insist|1|REP|She insisted and said that she was fine.|Вона наполягала й казала, що з нею все гаразд.|Она настаивала и говорила, что с ней всё в порядке.
+warn|1|PASS|We were warned about the storm.|Нас попередили про бурю.|Нас предупредили о буре.
+subscribe|1|VTO|We decided to subscribe to the magazine.|Ми вирішили підписатися на журнал.|Мы решили подписаться на журнал.
+workout|1|PPC|She's been doing this workout every morning.|Вона щоранку робить це тренування.|Она каждое утро делает эту тренировку.
+nephew|1|PASS|Our nephew was born in May.|Наш племінник народився в травні.|Наш племянник родился в мае.
+wrist|1|PASTP|She had hurt her wrist before the match.|Вона пошкодила зап’ясток ще до матчу.|Она повредила запястье ещё до матча.
+kindness|1|REL|We'll never forget the kindness that they showed us.|Ми ніколи не забудемо доброти, яку вони нам виявили.|Мы никогда не забудем доброту, которую они нам проявили.
+arrange|1|PASS|The meeting was arranged for Monday.|Зустріч призначили на понеділок.|Встречу назначили на понедельник.
+arrange|2|VTO|She likes to arrange the books by color.|Вона любить розставляти книжки за кольором.|Она любит расставлять книги по цвету.
+vaccine|1|PASS|The vaccine was developed in a year.|Вакцину розробили за рік.|Вакцину разработали за год.
+prescription|1|MAY|You may need a prescription for this medicine.|Можливо, на ці ліки потрібен рецепт.|Возможно, на это лекарство нужен рецепт.
+puppy|1|C2|If we had a garden, we would get a puppy.|Якби в нас був сад, ми б завели цуценя.|Если бы у нас был сад, мы бы завели щенка.
+honesty|1|REL|Honesty is something that we value a lot.|Чесність — це те, що ми дуже цінуємо.|Честность — это то, что мы очень ценим.
+colleague|1|REP|A colleague told me the meeting was cancelled.|Колега сказав мені, що нараду скасували.|Коллега сказал мне, что совещание отменили.
+sensible|1|C2|A sensible person wouldn't drive in this weather if they could stay home.|Розсудлива людина не їхала б у таку погоду, якби могла лишитися вдома.|Разумный человек не поехал бы в такую погоду, если бы мог остаться дома.
+organize|1|PASS|The party was organized by the students.|Вечірку організували студенти.|Вечеринку организовали студенты.
+lawn|1|HADB|We'd better cut the lawn before it rains.|Нам краще покосити газон, поки не пішов дощ.|Нам лучше подстричь газон, пока не пошёл дождь.
+pond|1|WHERE|This is the pond where we used to fish.|Це ставок, де ми колись рибалили.|Это пруд, где мы раньше рыбачили.
+lungs|1|PASS|His lungs were damaged by smoking.|Його легені пошкодило куріння.|Его лёгкие повредило курение.
+ankle|1|PASTP|He had twisted his ankle during the game.|Під час гри він підвернув щиколотку.|Во время игры он подвернул лодыжку.
+harmful|1|MAY|Too much sun may be harmful.|Забагато сонця може бути шкідливо.|Слишком много солнца может быть вредно.
+fortunately|1|PASTP|Fortunately, someone had found our wallet.|На щастя, хтось знайшов наш гаманець.|К счастью, кто-то нашёл наш кошелёк.
+cheek|1|VBOTH|The baby started touching Mom's cheek.|Малюк почав торкатися маминої щоки.|Малыш начал трогать мамину щёку.
+stir|1|VBOTH|Continue stirring the soup for five minutes.|Помішуй суп ще п’ять хвилин.|Продолжай помешивать суп ещё пять минут.
+melt|1|PPC|The snow has been melting all week.|Сніг тане весь тиждень.|Снег тает всю неделю.
+annoyed|1|REP|She said she was annoyed with the noise.|Вона сказала, що її дратує шум.|Она сказала, что её раздражает шум.
+ambitious|1|REL|They're looking for people who are ambitious.|Вони шукають амбітних людей.|Они ищут целеустремлённых людей.
+bargain|1|SOSUCH|The jacket was such a bargain!|Ця куртка — така вигідна покупка!|Эта куртка — такая выгодная покупка!
+reservation|1|PASS|The reservation was made online.|Бронювання зробили онлайн.|Бронирование сделали онлайн.
+vegan|1|BOTH|Both of them eat only vegan food.|Обоє їдять лише веганську їжу.|Оба едят только веганскую еду.
+vegan|2|USED|She used to eat meat, but now she's vegan.|Колись вона їла м’ясо, а тепер веганка.|Раньше она ела мясо, а теперь веганка.
+accessories|1|VING|She's interested in making accessories.|Вона захоплюється виготовленням аксесуарів.|Она увлекается изготовлением аксессуаров.
+punish|1|PASS|The players were punished for being late.|Гравців покарали за запізнення.|Игроков наказали за опоздание.
+terrified|1|USED|She used to be terrified of dogs.|Колись вона страшенно боялася собак.|Раньше она до смерти боялась собак.
+overtime|1|PPC|They've been working overtime all month.|Вони весь місяць працюють понаднормово.|Они весь месяц работают сверхурочно.
+fare|1|INDQ|Do you know how much the bus fare is?|Ти знаєш, скільки коштує проїзд в автобусі?|Ты знаешь, сколько стоит проезд в автобусе?
+spice|1|C2|If you added more spice, it would taste better.|Якби ви додали більше спецій, було б смачніше.|Если бы вы добавили больше специй, было бы вкуснее.
+float|1|VBOTH|The kids love floating in the pool.|Діти обожнюють триматися на воді в басейні.|Дети обожают держаться на воде в бассейне.
+threaten|1|PASS|The forest is threatened by fires.|Лісові загрожують пожежі.|Лесу угрожают пожары.
+sleeve|1|ASAS|This sleeve isn't as long as the other one.|Цей рукав не такий довгий, як інший.|Этот рукав не такой длинный, как другой.
+sculpture|1|PASS|The sculpture was made from wood.|Скульптуру зробили з дерева.|Скульптуру сделали из дерева.
+board game|1|VING|We spent the evening playing board games.|Ми провели вечір за настільними іграми.|Мы провели вечер за настольными играми.
+notification|1|MAY|You might get a notification when it's ready.|Можливо, ти отримаєш сповіщення, коли буде готово.|Возможно, ты получишь уведомление, когда будет готово.
+luckily|1|PASTP|Luckily, the rain had stopped before the wedding.|На щастя, дощ припинився ще до весілля.|К счастью, дождь прекратился ещё до свадьбы.
+amazed|1|REP|They said they were amazed by the view.|Вони сказали, що вражені краєвидом.|Они сказали, что поражены видом.
+compliment|1|REL|It was the nicest compliment that anyone had ever given her.|Це був найприємніший комплімент, який їй будь-коли робили.|Это был самый приятный комплимент, который ей когда-либо делали.
+turtle|1|ASAS|The turtle isn't as slow as people think.|Черепаха не така повільна, як думають люди.|Черепаха не такая медленная, как думают люди.
+unemployed|1|PPC|He's been looking for work since he became unemployed.|Відколи він став безробітним, він шукає роботу.|С тех пор как он стал безработным, он ищет работу.
