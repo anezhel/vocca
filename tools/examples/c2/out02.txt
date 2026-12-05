@@ -1,0 +1,70 @@
+antagonize|1|NEEDNT|You needn't have antagonized the neighbors.|Тобі не варто було настроювати сусідів проти себе.|Не нужно было настраивать соседей против себя.
+antithesis|1|SOTHAT|So different were the brothers that one was the antithesis of the other.|Брати були такі різні, що один був протилежністю іншого.|Братья были настолько разными, что один был противоположностью другого.
+apathy|1|FACTTHAT|The fact that so few people voted shows real apathy.|Те, що проголосувало так мало людей, свідчить про справжню байдужість.|То, что проголосовало так мало людей, говорит о настоящей апатии.
+appease|1|INVCOND|Had they tried to appease the crowd, the protest might have ended.|Якби вони спробували заспокоїти натовп, протест, можливо, скінчився б.|Попытайся они успокоить толпу, протест, возможно, закончился бы.
+archaic|1|PASTPART|Written in archaic English, the text is hard to read.|Текст, написаний архаїчною англійською, важко читати.|Написанный на архаичном английском, текст трудно читать.
+ascertain|1|BETO|The cause of the fire is yet to be ascertained.|Причину пожежі ще мають з’ясувати.|Причину пожара ещё предстоит выяснить.
+assiduous|1|ITCLEFT|It was her assiduous work that got her the promotion.|Підвищення їй принесла саме старанна праця.|Повышение ей принесла именно усердная работа.
+assimilate|1|OTHERWISE|Newcomers assimilate quickly, provided they learn the language.|Новоприбулі швидко засвоюються за умови, що вчать мову.|Приезжие быстро ассимилируются при условии, что учат язык.
+atone|1|PRESPART|Trying to atone for his mistake, he worked all weekend.|Намагаючись спокутувати помилку, він працював усі вихідні.|Пытаясь искупить свою ошибку, он работал все выходные.
+augment|1|SUBJ|The board proposed that the budget be augmented.|Правління запропонувало збільшити бюджет.|Правление предложило, чтобы бюджет был увеличен.
+avarice|1|BUTFOR|But for his avarice, he would still have friends.|Якби не його жадібність, у нього досі були б друзі.|Если бы не его жадность, у него до сих пор были бы друзья.
+bane|1|SPOKEN|Honestly, traffic is the bane of my life.|Чесно, затори — це прокляття мого життя.|Честно, пробки — это проклятие моей жизни.
+belligerent|1|IMPPASS|The country is considered to be belligerent.|Цю країну вважають войовничою.|Эту страну считают воинственной.
+benign|1|NEEDNT|The tumor was benign, so she didn't need to have surgery.|Пухлина виявилася доброякісною, тож операція їй не знадобилася.|Опухоль оказалась доброкачественной, так что операция ей не понадобилась.
+bequeath|1|FUTPAST|She knew her grandfather would bequeath the house to her.|Вона знала, що дідусь заповість їй будинок.|Она знала, что дедушка завещает ей дом.
+bewilder|1|ONLYINV|Only when we read the note did the bewildering events make sense.|Лише прочитавши записку, ми зрозуміли ці спантеличливі події.|Лишь прочитав записку, мы поняли эти сбивающие с толку события.
+blatant|1|FRONT|Blatant though the lie was, nobody said a word.|Хоч яка кричуща була брехня, ніхто не сказав ані слова.|Какой бы откровенной ни была ложь, никто не сказал ни слова.
+bleak|1|MIXED|If the economy had recovered, the future wouldn't look so bleak now.|Якби економіка відновилася, майбутнє зараз не здавалося б таким похмурим.|Если бы экономика восстановилась, будущее сейчас не казалось бы таким мрачным.
+boisterous|1|SUBST|The kids were boisterous, and the parents even more so.|Діти галасували, а батьки — тим паче.|Дети шумели, а родители — тем более.
+brusque|1|ELLIP|She was brusque with us, though she needn't have been.|Вона була з нами різкою, хоч і не мусила.|Она была с нами резкой, хотя и не должна была.
+cajole|1|PASTPC|They had been cajoling him for weeks before he agreed.|Вони тижнями його вмовляли, перш ніж він погодився.|Они неделями его уговаривали, прежде чем он согласился.
+callous|1|NOMIN|The callousness of his remark shocked everyone.|Черствість його зауваження всіх шокувала.|Бессердечность его замечания всех шокировала.
+camaraderie|1|WHATCLEFT|What we miss most about the team is the camaraderie.|У команді нам найбільше бракує саме дружного духу.|В команде нам больше всего не хватает именно товарищества.
+capricious|1|CONCAS|Capricious as the weather is here, we still go hiking.|Хоч яка тут примхлива погода, ми все одно ходимо в походи.|Какой бы капризной ни была здесь погода, мы всё равно ходим в походы.
+caustic|1|ITSTIME|It's time he stopped making such caustic remarks.|Час йому припинити такі уїдливі зауваження.|Пора ему перестать делать такие язвительные замечания.
+censure|1|INVCOND|Were the minister to lie again, he would face censure.|Якби міністр знову збрехав, на нього чекав би осуд.|Если бы министр снова солгал, его бы ждало порицание.
+chagrin|1|FORMAL|To their chagrin, the plan failed; consequently, they lost money.|На їхню прикрість, план провалився; відтак вони втратили гроші.|К их досаде, план провалился; следовательно, они потеряли деньги.
+circumspect|1|SUBJ|The lawyer advised that we be circumspect in our replies.|Юрист порадив нам бути обачними у відповідях.|Юрист посоветовал, чтобы мы были осмотрительны в ответах.
+coerce|1|PASTPART|Coerced into signing, she later went to court.|Згодом вона, яку змусили підписати, звернулася до суду.|Принуждённая подписать, она позже обратилась в суд.
+cogent|1|SOTHAT|Such a cogent argument did she make that everyone agreed.|Вона навела такий переконливий аргумент, що всі погодилися.|Она привела такой убедительный довод, что все согласились.
+cognizant|1|FUTPAST|They were cognizant that the change would take time.|Вони усвідомлювали, що зміни потребуватимуть часу.|Они осознавали, что перемены потребуют времени.
+coherent|1|OTHERWISE|Your essay will pass, as long as it's coherent.|Ваше есе зарахують, якщо воно буде логічним.|Ваше эссе засчитают, если оно будет логичным.
+commensurate|1|BETO|Salary is to be commensurate with experience.|Зарплата має відповідати досвіду.|Зарплата должна соответствовать опыту.
+conciliatory|1|PRESPART|Adopting a conciliatory tone, the manager apologized.|Узявши примирливий тон, керівник вибачився.|Взяв примирительный тон, руководитель извинился.
+concoct|1|NEGINV|Never had we heard such a concocted story.|Ми ніколи не чули такої вигаданої історії.|Мы никогда не слышали такой выдуманной истории.
+condescending|1|BUTFOR|Were it not for his condescending tone, we would listen to him.|Якби не його зверхній тон, ми б його слухали.|Если бы не его снисходительный тон, мы бы его слушали.
+condone|1|FACTTHAT|The fact that we understand his reasons doesn't mean we condone it.|Те, що ми розуміємо його причини, не означає, що ми це виправдовуємо.|То, что мы понимаем его причины, не значит, что мы это оправдываем.
+conjecture|1|IMPPASS|It is widely held that the theory is mere conjecture.|Широко вважають, що ця теорія — лише припущення.|Широко считается, что эта теория — лишь догадка.
+connoisseur|1|ITCLEFT|It's only a true connoisseur who can taste the difference.|Різницю відчує лише справжній знавець.|Разницу почувствует лишь настоящий знаток.
+conscientious|1|NEEDNT|She's so conscientious that we didn't need to check her work.|Вона така сумлінна, що нам не треба було перевіряти її роботу.|Она такая добросовестная, что нам не нужно было проверять её работу.
+contrite|1|SPOKEN|Mind you, he did seem contrite afterwards.|Щоправда, згодом він справді здавався розкаяним.|Впрочем, потом он действительно казался раскаивающимся.
+credulous|1|ONLYINV|Only a very credulous person would believe that.|Лише дуже легковірна людина в це повірила б.|Только очень легковерный человек в это поверил бы.
+culpable|1|INVCOND|Should the company be found culpable, it will pay a huge fine.|Якщо компанію визнають винною, вона сплатить величезний штраф.|Если компанию признают виновной, она заплатит огромный штраф.
+debacle|1|MIXED|If they had listened to the experts, the debacle wouldn't be in the news now.|Якби вони послухали експертів, про це фіаско зараз не писали б у новинах.|Если бы они послушали экспертов, об этом фиаско сейчас не писали бы в новостях.
+debilitate|1|PASTPART|Debilitated by the long illness, he could hardly walk.|Виснажений тривалою хворобою, він ледве ходив.|Истощённый долгой болезнью, он едва мог ходить.
+decipher|1|WHATCLEFT|What we couldn't decipher was the last line.|Ми не змогли розшифрувати саме останній рядок.|Мы не смогли расшифровать именно последнюю строчку.
+decorum|1|SUBJ|The headmaster insisted that decorum be maintained.|Директор наполягав, щоб пристойності дотримувалися.|Директор настаивал, чтобы приличия соблюдались.
+deference|1|FRONT|Out of deference to her age, we let her speak first.|З поваги до її віку ми дали їй слово першою.|Из уважения к её возрасту мы дали ей слово первой.
+deft|1|NOMIN|The deftness of her movements amazed the audience.|Глядачів вразила вправність її рухів.|Зрителей поразила ловкость её движений.
+deleterious|1|IMPPASS|Smoking is known to have deleterious effects.|Відомо, що куріння має шкідливі наслідки.|Известно, что курение имеет вредные последствия.
+deluge|1|SOTHAT|Such was the deluge of emails that she stopped reading them.|Потік листів був такий, що вона перестала їх читати.|Поток писем был таким, что она перестала их читать.
+deplore|1|EMPHDO|We do deplore what happened.|Ми справді засуджуємо те, що сталося.|Мы действительно сожалеем о случившемся.
+deride|1|PASSINF|Nobody likes being derided in public.|Нікому не подобається, коли його висміюють прилюдно.|Никому не нравится, когда его высмеивают публично.
+desolate|1|PRESPART|Walking through the desolate streets, we felt uneasy.|Ідучи безлюдними вулицями, ми почувалися незатишно.|Идя по пустынным улицам, мы чувствовали себя неуютно.
+despondent|1|ONLYINV|Not until the doctor called did he stop feeling despondent.|Лише після дзвінка лікаря він перестав почуватися зневіреним.|Только после звонка врача он перестал чувствовать себя подавленным.
+deter|1|OTHERWISE|Cameras deter thieves; otherwise, more cars would be stolen.|Камери відлякують злодіїв, інакше крали б більше машин.|Камеры отпугивают воров, иначе угоняли бы больше машин.
+deviate|1|BETO|You are not to deviate from the route.|Вам не можна відхилятися від маршруту.|Вам нельзя отклоняться от маршрута.
+dichotomy|1|FORMAL|There is, moreover, a false dichotomy between work and life.|Крім того, протиставлення роботи й життя хибне.|Кроме того, противопоставление работы и жизни ложное.
+didactic|1|NEGINV|Rarely is a children's book so didactic.|Дитячі книжки рідко бувають такими повчальними.|Детские книги редко бывают такими поучительными.
+digress|1|SPOKEN|Anyway, I digress — let's get back to the plan.|Утім, я відволікся — повернімося до плану.|Впрочем, я отвлёкся — вернёмся к плану.
+diligent|1|BUTFOR|But for her diligent work, the project would have failed.|Якби не її старанна праця, проєкт провалився б.|Если бы не её усердная работа, проект провалился бы.
+discord|1|FUTPAST|We feared the decision would cause discord in the family.|Ми боялися, що рішення посіє розбрат у родині.|Мы боялись, что решение посеет раздор в семье.
+disdain|1|ASIF|She looked at the food with disdain, as if it were poison.|Вона дивилася на їжу зі зневагою, ніби на отруту.|Она смотрела на еду с презрением, будто на яд.
+disillusioned|1|PASTPART|Disillusioned with politics, he stopped voting.|Розчарований у політиці, він перестав голосувати.|Разочаровавшись в политике, он перестал голосовать.
+dismal|1|INVCOND|Had the results not been so dismal, the coach would have stayed.|Якби результати не були такими жалюгідними, тренер залишився б.|Не будь результаты такими плачевными, тренер бы остался.
+disparate|1|ITCLEFT|It's the disparate styles that make the album interesting.|Альбом цікавий саме різнорідними стилями.|Альбом интересен именно разнородными стилями.
+dispel|1|WHATCLEFT|What finally dispelled our fears was the doctor's call.|Наші страхи остаточно розвіяв саме дзвінок лікаря.|Наши страхи окончательно развеял именно звонок врача.
+disseminate|1|FACTTHAT|Given that the news was disseminated so fast, nobody could stop it.|Оскільки новина поширилася так швидко, ніхто не міг її зупинити.|Учитывая, что новость распространилась так быстро, никто не мог её остановить.
+dissent|1|ELLIP|Most agreed with the plan, but a few expressed dissent; we didn't.|Більшість погодилася з планом, дехто висловив незгоду, а ми — ні.|Большинство согласилось с планом, некоторые выразили несогласие, а мы — нет.
+dissuade|1|NEEDNT|We tried to dissuade him, but we needn't have bothered.|Ми намагалися його відмовити, але могли й не старатися.|Мы пытались его отговорить, но могли и не стараться.

@@ -19,7 +19,7 @@ NOTE_ALWAYS = {'synonyms.tsv'}
 NOTE_OPTIONAL = {'phrasal.tsv'}
 problems = 0
 # Уровни, у которых примеры слов уже переписаны под правила своего уровня (A1, A2, B1 — 05.12.2026); дальше — B2, C1–C2
-RULE_LEVELS = {'A1', 'A2', 'B1', 'B2', 'C1'}
+RULE_LEVELS = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gram'))
 from rules import RULES, OWN_SHARE, LV
 shares, lower = {}, {}

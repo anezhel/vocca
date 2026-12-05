@@ -1,0 +1,72 @@
+erratic|1|INVCOND|Were his behavior less erratic, we would trust him more.|Якби його поведінка була менш непередбачуваною, ми б йому більше довіряли.|Будь его поведение менее непредсказуемым, мы бы ему больше доверяли.
+erroneous|1|IMPPASS|The report is now known to have been erroneous.|Тепер відомо, що звіт був помилковим.|Теперь известно, что отчёт был ошибочным.
+exemplary|1|SUBJ|The school requires that every student's behavior be exemplary.|Школа вимагає, щоб поведінка кожного учня була зразковою.|Школа требует, чтобы поведение каждого ученика было образцовым.
+exhaustive|1|NEEDNT|We needn't have done such an exhaustive search — the keys were in the car.|Даремно ми так ретельно шукали — ключі були в машині.|Зря мы так тщательно искали — ключи были в машине.
+expedite|1|OTHERWISE|We'll expedite your order provided that you pay today.|Ми пришвидшимо ваше замовлення за умови, що ви сплатите сьогодні.|Мы ускорим ваш заказ при условии, что вы оплатите сегодня.
+frugal|1|PRESPART|Living a frugal life, they saved enough to buy a house.|Живучи ощадливо, вони накопичили на будинок.|Живя скромно, они накопили на дом.
+galvanize|1|ITCLEFT|It was the flood that galvanized the town into action.|Саме повінь спонукала місто до дій.|Именно наводнение подтолкнуло город к действиям.
+gregarious|1|CONCAS|Gregarious as she is, she sometimes needs time alone.|Хоч яка вона товариська, іноді їй потрібна самотність.|Какой бы общительной она ни была, иногда ей нужно побыть одной.
+hamper|1|BUTFOR|But for the bad weather, which hampered the search, they would have been found sooner.|Якби не негода, що завадила пошукам, їх знайшли б раніше.|Если бы не непогода, помешавшая поискам, их бы нашли раньше.
+haphazard|1|MIXED|If the planning hadn't been so haphazard, we wouldn't be behind schedule now.|Якби планування не було таким хаотичним, ми б зараз не відставали від графіка.|Если бы планирование не было таким хаотичным, мы бы сейчас не отставали от графика.
+hindsight|1|FRONT|In hindsight, we should have left earlier.|Тепер ясно, що нам слід було поїхати раніше.|Задним числом понятно, что нам стоило уехать раньше.
+impetus|1|NOMIN|The introduction of new rules gave fresh impetus to the project.|Запровадження нових правил дало проєктові новий поштовх.|Введение новых правил дало проекту новый толчок.
+impromptu|1|PASTPART|Organized at the last minute, the impromptu party was a success.|Імпровізована вечірка, влаштована в останню хвилину, вдалася.|Организованная в последнюю минуту, спонтанная вечеринка удалась.
+incessant|1|SOTHAT|So incessant was the noise that nobody could sleep.|Шум був такий безперервний, що ніхто не міг заснути.|Шум был таким непрерывным, что никто не мог уснуть.
+indispensable|1|FACTTHAT|The fact that she speaks five languages makes her indispensable.|Те, що вона знає п’ять мов, робить її незамінною.|То, что она говорит на пяти языках, делает её незаменимой.
+inept|1|WISH|We wish the new manager weren't so inept.|Шкода, що новий керівник такий невмілий.|Жаль, что новый руководитель такой неумелый.
+intermittent|1|BETO|Intermittent showers are to be expected all weekend.|На всі вихідні слід очікувати дощів із перервами.|На все выходные следует ожидать прерывистых дождей.
+jeopardize|1|INVCOND|Should anything jeopardize the deal, call me at once.|Якщо щось поставить угоду під загрозу, негайно телефонуйте мені.|Если что-то поставит сделку под угрозу, немедленно звоните мне.
+judicious|1|SUBJ|It is essential that the money be spent in a judicious way.|Украй важливо, щоб гроші витрачали розсудливо.|Крайне важно, чтобы деньги тратились разумно.
+latent|1|NEGINV|Not until he was forty did his latent talent appear.|Його прихований талант виявився лише в сорок.|Его скрытый талант проявился лишь в сорок.
+negligible|1|NEEDNT|The risk was negligible, so we didn't need to worry.|Ризик був мізерний, тож хвилюватися нам не було потреби.|Риск был ничтожным, так что нам не нужно было волноваться.
+obscure|1|PASTPC|The scientist had been working in an obscure lab for years.|Науковець роками працював у маловідомій лабораторії.|Учёный годами работал в малоизвестной лаборатории.
+obscure|2|SPOKEN|Frankly, the instructions were pretty obscure.|Відверто кажучи, інструкції були доволі незрозумілі.|Честно говоря, инструкции были довольно непонятными.
+ominous|1|ONLYINV|Only later did we realize how ominous the silence had been.|Лише згодом ми зрозуміли, якою зловісною була тиша.|Лишь позже мы поняли, какой зловещей была тишина.
+opaque|1|ITCLEFT|It's the opaque pricing that annoys customers.|Клієнтів дратує саме незрозуміле ціноутворення.|Клиентов раздражает именно непрозрачное ценообразование.
+palpable|1|WHATCLEFT|What we felt in the room was palpable tension.|У кімнаті ми відчули саме відчутну напругу.|В комнате мы почувствовали именно ощутимое напряжение.
+pertinent|1|OTHERWISE|You may ask questions, as long as they're pertinent.|Можете ставити запитання, якщо вони доречні.|Можете задавать вопросы, если они уместны.
+poignant|1|IMPPASS|The film is said to be very poignant.|Кажуть, що фільм дуже зворушливий.|Говорят, что фильм очень трогательный.
+precarious|1|BUTFOR|Were it not for her parents' help, her situation would be even more precarious.|Якби не допомога батьків, її становище було б ще хиткішим.|Если бы не помощь родителей, её положение было бы ещё более шатким.
+prerequisite|1|FACTTHAT|Given that the course has no prerequisites, anyone can join.|Оскільки курс не має обов’язкових умов, долучитися може кожен.|Учитывая, что у курса нет обязательных условий, присоединиться может любой.
+prudent|1|SUBJ|The adviser recommended that we be prudent with our savings.|Консультант порадив нам бути обачними із заощадженнями.|Консультант посоветовал, чтобы мы были осмотрительны со сбережениями.
+rampant|1|PASTPART|Left unchecked, corruption became rampant.|Без контролю корупція стала нестримною.|Оставшись без контроля, коррупция стала повсеместной.
+rapport|1|PRESPART|Having built a good rapport with the kids, the teacher had no problems.|Налагодивши добрий контакт із дітьми, вчителька не мала проблем.|Наладив хороший контакт с детьми, учительница не имела проблем.
+relentless|1|SOTHAT|Such was the relentless heat that the roads melted.|Спека була така нестерпна, що плавилися дороги.|Жара была такой беспощадной, что плавились дороги.
+reminiscent|1|FUTPAST|We had no idea the trip would be so reminiscent of our childhood.|Ми й гадки не мали, що поїздка так нагадуватиме нам дитинство.|Мы и не подозревали, что поездка так будет напоминать нам детство.
+repercussion|1|INVCOND|Had we known the repercussions, we would never have agreed.|Якби ми знали про наслідки, то ніколи б не погодилися.|Знай мы о последствиях, мы бы никогда не согласились.
+retrospect|1|FRONT|In retrospect, the decision was a good one.|Якщо озирнутися назад, рішення було вдалим.|Оглядываясь назад, решение было удачным.
+rudimentary|1|SUBST|His French is rudimentary, and ours is even more so.|Його французька елементарна, а наша — тим паче.|Его французский элементарный, а наш — тем более.
+scrupulous|1|PASTPC|The accountant had been keeping scrupulous records for years.|Бухгалтер роками вів скрупульозний облік.|Бухгалтер годами вёл скрупулёзный учёт.
+serendipity|1|ITCLEFT|It was pure serendipity that we met on that train.|Те, що ми зустрілися в тому потязі, — щасливий випадок.|То, что мы встретились в том поезде, — чистая случайность.
+sporadic|1|ONLYINV|Only occasionally were there sporadic outbreaks of violence.|Лише зрідка траплялися поодинокі спалахи насильства.|Лишь изредка случались единичные вспышки насилия.
+stagnant|1|MIXED|If the economy hadn't been stagnant for years, more people would have jobs now.|Якби економіка роками не була в застої, зараз більше людей мали б роботу.|Если бы экономика годами не стояла на месте, сейчас у большего числа людей была бы работа.
+stringent|1|BETO|Stringent new safety rules are to be introduced next year.|Наступного року мають запровадити суворі нові правила безпеки.|В следующем году должны ввести строгие новые правила безопасности.
+susceptible|1|IMPPASS|Older people are thought to be more susceptible to the virus.|Вважають, що літні люди вразливіші до вірусу.|Считается, что пожилые люди более восприимчивы к вирусу.
+tenacious|1|CONCAS|Tenacious though he was, he couldn't win the final.|Хоч який він був наполегливий, фінал він виграти не зміг.|Каким бы упорным он ни был, финал он выиграть не смог.
+tentative|1|PASSINF|A tentative date has been set, but it needs to be confirmed.|Попередню дату вже призначили, але її треба підтвердити.|Предварительную дату уже назначили, но её нужно подтвердить.
+tentative|2|NEGINV|Rarely had the child taken even a tentative step towards the water.|Дитина рідко робила хоча б несміливий крок до води.|Ребёнок редко делал хотя бы робкий шаг к воде.
+unanimous|1|NOMIN|The decision of the committee was unanimous.|Рішення комітету було одностайним.|Решение комитета было единогласным.
+unwavering|1|WHATCLEFT|What kept him going was her unwavering support.|Йому не давала опустити руки саме її непохитна підтримка.|Его держала на плаву именно её непоколебимая поддержка.
+vehement|1|EMPHDO|They did make a vehement protest, but nothing changed.|Вони таки палко протестували, але нічого не змінилося.|Они действительно горячо протестовали, но ничего не изменилось.
+volatile|1|OTHERWISE|Markets are volatile, so invest carefully; otherwise, you may lose money.|Ринки нестабільні, тож інвестуйте обережно, інакше можете втратити гроші.|Рынки нестабильны, так что инвестируйте осторожно, иначе можете потерять деньги.
+wane|1|FPCONT|By spring, interest in the show will have been waning for months.|До весни інтерес до шоу згасатиме вже кілька місяців.|К весне интерес к шоу будет угасать уже несколько месяцев.
+whimsical|1|SUBST|We wanted a simple design, but she chose a whimsical one.|Ми хотіли простий дизайн, а вона обрала химерний.|Мы хотели простой дизайн, а она выбрала причудливый.
+abate|1|ONLYINV|Not until the storm abated could the boats leave.|Човни змогли вийти лише тоді, коли буря вщухла.|Лодки смогли выйти лишь тогда, когда буря утихла.
+aberration|1|FORMAL|The bad result was an aberration; nevertheless, we checked the data.|Поганий результат був відхиленням; проте ми перевірили дані.|Плохой результат был отклонением; тем не менее мы проверили данные.
+abhor|1|SPOKEN|Actually, I abhor cruelty to animals.|Насправді мені гидка жорстокість до тварин.|Вообще-то я не выношу жестокости к животным.
+abject|1|PASTPART|Forced to live in abject poverty, the family had no hope.|Змушена жити в цілковитих злиднях, родина не мала надії.|Вынужденная жить в крайней нищете, семья не имела надежды.
+abrasive|1|BUTFOR|But for his abrasive manner, he would have more friends.|Якби не його різкість, у нього було б більше друзів.|Если бы не его резкость, у него было бы больше друзей.
+accolade|1|ITCLEFT|It was this accolade that made the architect famous.|Саме ця нагорода прославила архітектора.|Именно эта награда прославила архитектора.
+acquiesce|1|INVCOND|Were the board to acquiesce, the plan would go ahead.|Якби правління мовчки погодилося, план утілили б.|Если бы правление согласилось, план бы осуществили.
+acrimonious|1|FACTTHAT|Despite the fact that the divorce was acrimonious, they stayed polite.|Попри те, що розлучення було запеклим, вони лишалися ввічливими.|Несмотря на то, что развод был ожесточённым, они оставались вежливыми.
+adage|1|FUTPAST|As the old adage says, we knew time would heal everything.|Як каже давня приказка, ми знали, що час усе вилікує.|Как гласит старая пословица, мы знали, что время всё вылечит.
+adherent|1|PASTPC|The movement had been gaining adherents for years.|Рух роками здобував прихильників.|Движение годами приобретало сторонников.
+admonish|1|NEEDNT|The teacher needn't have admonished him so harshly.|Учителеві не було потреби так суворо його картати.|Учителю не нужно было так строго его отчитывать.
+adroit|1|PRESPART|Handling the questions in an adroit way, she impressed the panel.|Вправно відповідаючи на запитання, вона вразила комісію.|Ловко отвечая на вопросы, она впечатлила комиссию.
+affable|1|SOTHAT|So affable was the host that we felt at home.|Господар був такий привітний, що ми почувалися як удома.|Хозяин был так приветлив, что мы чувствовали себя как дома.
+affinity|1|FRONT|With animals, she has always had a special affinity.|До тварин вона завжди мала особливе тяжіння.|К животным у неё всегда была особая тяга.
+aloof|1|ELLIP|He seemed aloof at first, but he isn't.|Спершу він здавався відстороненим, але він не такий.|Сначала он казался отстранённым, но он не такой.
+amalgamate|1|IMPPASS|The two schools are expected to amalgamate next year.|Очікують, що наступного року дві школи об’єднаються.|Ожидается, что в следующем году две школы объединятся.
+ameliorate|1|SUBJ|The report proposed that the government act to ameliorate conditions.|У звіті пропонували, щоб уряд ужив заходів для покращення умов.|В отчёте предлагалось, чтобы правительство приняло меры для улучшения условий.
+amicable|1|MIXED|If the split hadn't been amicable, they wouldn't still be working together.|Якби розрив не був мирним, вони б досі не працювали разом.|Если бы расставание не было мирным, они бы до сих пор не работали вместе.
+anecdotal|1|PASSINF|The claims, being anecdotal, need to be checked properly.|Ці твердження засновані на окремих історіях, тож їх треба як слід перевірити.|Эти утверждения основаны на отдельных историях, поэтому их нужно как следует проверить.
