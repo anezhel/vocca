@@ -41,7 +41,23 @@ def subj_of(v):
     for c in v.children:
         if c.dep_ in ('nsubj', 'nsubjpass', 'expl'): return c
     return None
+# Подробнее о временах (05.12.2026): к кодам времён шестым полем — фраза из предложения «подлежащее + глагол»
+# (They live, I am reading, She hasn't eaten, Do you know) для строки «Здесь».
+TENSES = {'PS', 'PS3', 'PS_DO', 'PAST', 'PAST_DO', 'PC', 'PASTC', 'PP', 'PPC', 'PASTP', 'PASTPC', 'FUT', 'FC', 'FP', 'FPC', 'BE', 'THERE'}
+def quote(v, doc):
+    s = subj_of(v)
+    toks = verb_group(v) + [v] + ([s] if s is not None else [])
+    st = min([t.i for t in toks] + ([min(t.i for t in s.subtree)] if s is not None and len(list(s.subtree)) <= 3 else []))
+    if v.i - st > 7: st = min(t.i for t in verb_group(v) + [v])
+    en = max([v.i] + [c.i for c in v.children if c.dep_ == 'neg' and c.i <= v.i + 2])
+    q = doc[st:en + 1].text
+    return q.replace(':', '').replace(';', '').replace('’', "'")
 def analyze_clause(v, doc):
+    c = analyze_clause0(v, doc)
+    if c and c[0] in TENSES:
+        c = (list(c) + [''] * 5)[:5] + [quote(v, doc)]
+    return c
+def analyze_clause0(v, doc):
     """returns code for verb group of clause headed by v"""
     aux = verb_group(v)
     auxw = [low(a.text) for a in aux if a.dep_ != 'neg']
@@ -74,9 +90,9 @@ def analyze_clause(v, doc):
         if m == 'ca': m = 'can'
         if m == "'d": m = 'would'
         if m == 'will':
-            if 'been' in auxw and tag == 'VBG': return ['FPC', sw]
-            if 'have' in auxw and tag == 'VBN': return ['FP', sw]
-            if 'be' in auxw and tag == 'VBG': return ['FC', sw]
+            if 'been' in auxw and tag == 'VBG': return ['FPC', sw, v.text]
+            if 'have' in auxw and tag == 'VBN': return ['FP', sw, v.text]
+            if 'be' in auxw and tag == 'VBG': return ['FC', sw, v.text]
             if pas: return ['PASS_FUT', v.text]
             return ['FUT', sw, v.text, '1' if neg else '']
         if m == 'would' and 'have' in auxw: return ['MODPERF', m]
@@ -88,11 +104,11 @@ def analyze_clause(v, doc):
         nxt = doc[v.i + 1] if v.i + 1 < len(doc) else None
         if lem == 'go' and nxt is not None and low(nxt.text) == 'to' and v.i + 2 < len(doc) and doc[v.i + 2].tag_ == 'VB':
             return ['GOING', sw, doc[v.i + 2].text]
-        if 'been' in auxw: return ['PPC', sw]
+        if 'been' in auxw: return ['PPC', sw, v.text]
         return ['PC', sw, v.text]
     if tag == 'VBG' and any(low(a.text) in ('was', 'were') for a in aux): return ['PASTC', sw, v.text]
     if tag == 'VBG' and 'been' in auxw:
-        return ['PASTPC', sw] if 'had' in auxw or "'d" in auxw else ['PPC', sw]
+        return ['PASTPC', sw, v.text] if 'had' in auxw or "'d" in auxw else ['PPC', sw, v.text]
     if pas:
         be = [a for a in aux if a.dep_ == 'auxpass']
         t = low(be[0].text) if be else ''

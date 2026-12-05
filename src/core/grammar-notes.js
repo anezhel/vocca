@@ -37,40 +37,90 @@ const MK = {
 };
 const sfx = (w) => (/(ss|sh|ch|x|z|o)es$/i.test(w) ? '-es' : /[^aeiou]ies$/i.test(w) ? '-ies (y → ies)' : '-s');
 const BEN = { am: 'am', "'m": 'am', is: 'is', "'s": 'is', are: 'are', "'re": 'are', was: 'was', were: 'were' };
-const BENEG = { am: 'am not', is: 'isn’t', are: 'aren’t', was: 'wasn’t', were: 'weren’t' };
 const NG = { can: 'can’t', could: 'couldn’t', must: 'mustn’t', should: 'shouldn’t', would: 'wouldn’t', may: 'may not', might: 'might not', shall: 'shall not' };
 
-// код → [заголовок, пояснение]
+// Подробнее о временах (решение дизайнера, 05.12.2026): у времени три строки — без подписи фраза из примера и смысл (подпись «Здесь» убрана по просьбе дизайнера),
+// «Формула» (с глаголом из примера), «Когда» (когда используем). Фраза — шестое поле кода (tools/gram/analyze.py).
+const base3 = (w) => { const x = w.toLowerCase(); return { has: 'have', does: 'do', goes: 'go', is: 'be' }[x] || (/[^aeiou]ies$/.test(x) ? x.slice(0, -3) + 'y' : /(ss|sh|ch|x|z|o)es$/.test(x) ? x.slice(0, -2) : x.replace(/s$/, '')); };
+const s3 = (w) => { const x = w.toLowerCase(); return { have: 'has', do: 'does', go: 'goes', be: 'is' }[x] || (/[^aeiou]y$/.test(x) ? x.slice(0, -1) + 'ies' : /(s|sh|ch|x|z|o)$/.test(x) ? x + 'es' : x + 's'); };
+function tense(c, lang) {
+  const [k, a = '', b = '', d = '', e = '', q0 = ''] = c;
+  const T = (uk, ru) => (lang === 'ru' ? ru : uk);
+  const q = (q0 || [a, b].filter(Boolean).join(' ')).replace(/'/g, '’');
+  const Q = q ? `«${q.charAt(0).toUpperCase() + q.slice(1)}» — ` : '';
+  const L = (here, formula, when) => [['', Q + here], [T('Формула:', 'Формула:'), formula], [T('Коли:', 'Когда:'), when]];
+  const all = T('для всіх осіб', 'для всех лиц');
+  const wPS = T('звички й повторювані дії, факти, постійні стани, розклади: always, usually, every day.', 'привычки и повторяющиеся действия, факты, постоянные состояния, расписания: always, usually, every day.');
+  const wPAST = T('завершені дії в минулому: yesterday, last year, ago, in 2020.', 'законченные действия в прошлом: yesterday, last year, ago, in 2020.');
+  switch (k) {
+    case 'PS': case 'PS3': { const v = k === 'PS' ? b.toLowerCase() : base3(b);
+      return ['Present Simple', L(T('звичайна дія, факт або постійний стан.', 'обычное действие, факт или постоянное состояние.'),
+        `I / you / we / they + ${v}; he / she / it + ${s3(v)}.`, wPS)]; }
+    case 'PS_DO': return e === 'n'
+      ? [T('Present Simple: заперечення', 'Present Simple: отрицание'), L(T('заперечення в Present Simple.', 'отрицание в Present Simple.'),
+        T(`I / you / we / they + don’t + ${d}; he / she / it + doesn’t + ${d}. Після do / does дієслово без -s.`, `I / you / we / they + don’t + ${d}; he / she / it + doesn’t + ${d}. После do / does глагол без -s.`), wPS)]
+      : [T('Present Simple: питання', 'Present Simple: вопрос'), L(T('питання в Present Simple.', 'вопрос в Present Simple.'),
+        T(`Do + I / you / we / they + ${d}? Does + he / she / it + ${d}? Дієслово без -s.`, `Do + I / you / we / they + ${d}? Does + he / she / it + ${d}? Глагол без -s.`),
+        T('питаємо про звички, факти, постійні стани.', 'спрашиваем о привычках, фактах, постоянных состояниях.'))];
+    case 'PAST': return ['Past Simple', L(T('дія завершилася в минулому.', 'действие завершилось в прошлом.'),
+      e === 'r' ? T(`${d} + -ed → ${b}: правильне дієслово; одна форма ${all}.`, `${d} + -ed → ${b}: правильный глагол; одна форма ${all}.`)
+        : T(`${d} → ${b}: неправильне дієслово, друга форма; одна форма ${all}.`, `${d} → ${b}: неправильный глагол, вторая форма; одна форма ${all}.`), wPAST)];
+    case 'PAST_DO': return d === 'q'
+      ? [T('Past Simple: питання', 'Past Simple: вопрос'), L(T('питання про минуле.', 'вопрос о прошлом.'),
+        T(`Did + підмет + ${b}? Після did дієслово в першій формі.`, `Did + подлежащее + ${b}? После did глагол в первой форме.`), wPAST)]
+      : [T('Past Simple: заперечення', 'Past Simple: отрицание'), L(T('заперечення в минулому.', 'отрицание в прошлом.'),
+        T(`didn’t + ${b} ${all}; після did дієслово в першій формі.`, `didn’t + ${b} ${all}; после did глагол в первой форме.`), wPAST)];
+    case 'PC': return ['Present Continuous', L(T('дія в процесі: зараз або в цей період.', 'действие в процессе: сейчас или в этот период.'),
+      `I + am + ${b}; he / she / it + is + ${b}; you / we / they + are + ${b}.`,
+      T('зараз, у цей момент; тимчасові ситуації; домовленості на найближче майбутнє: now, at the moment, today.', 'сейчас, в этот момент; временные ситуации; договорённости на ближайшее будущее: now, at the moment, today.'))];
+    case 'PASTC': return ['Past Continuous', L(T('дія тривала в певний момент у минулому.', 'действие длилось в определённый момент в прошлом.'),
+      `I / he / she / it + was + ${b}; you / we / they + were + ${b}.`,
+      T('процес у певний момент минулого або тло для іншої дії: I was reading when the phone rang.', 'процесс в определённый момент прошлого или фон для другого действия: I was reading when the phone rang.'))];
+    case 'PP': return ['Present Perfect', L(T('дія в минулому, а результат чи досвід важливі зараз.', 'действие в прошлом, а результат или опыт важны сейчас.'),
+      d ? T(`I / you / we / they + haven’t + ${b}; he / she / it + hasn’t + ${b} (третя форма).`, `I / you / we / they + haven’t + ${b}; he / she / it + hasn’t + ${b} (третья форма).`)
+        : T(`I / you / we / they + have + ${b}; he / she / it + has + ${b} (третя форма).`, `I / you / we / they + have + ${b}; he / she / it + has + ${b} (третья форма).`),
+      T('досвід (ever, never), результат зараз (already, just, yet), дія досі (for, since).', 'опыт (ever, never), результат сейчас (already, just, yet), действие до сих пор (for, since).'))];
+    case 'PPC': return ['Present Perfect Continuous', L(T('дія почалася в минулому й триває досі або щойно скінчилася.', 'действие началось в прошлом и длится до сих пор или только что закончилось.'),
+      `I / you / we / they + have been + ${b || 'V-ing'}; he / she / it + has been + ${b || 'V-ing'}.`,
+      T('скільки часу триває дія: for, since, how long, all day.', 'сколько времени длится действие: for, since, how long, all day.'))];
+    case 'PASTP': return ['Past Perfect', L(T('дія сталася раніше за іншу дію в минулому.', 'действие случилось раньше другого действия в прошлом.'),
+      T(`had + ${b} (третя форма) ${all}.`, `had + ${b} (третья форма) ${all}.`),
+      T('розповідаємо про минуле й повертаємося ще далі назад: before, after, by the time, already.', 'рассказываем о прошлом и возвращаемся ещё дальше назад: before, after, by the time, already.'))];
+    case 'PASTPC': return ['Past Perfect Continuous', L(T('дія тривала до певного моменту в минулому.', 'действие длилось до определённого момента в прошлом.'),
+      `had been + ${b || 'V-ing'} ${all}.`, T('як довго тривала дія до іншої події в минулому: for, since, before.', 'как долго длилось действие до другого события в прошлом: for, since, before.'))];
+    case 'FUT': return ['Future Simple', L(d ? T('«не буде»: обіцянка чи прогноз.', '«не будет»: обещание или прогноз.') : T('рішення, обіцянка чи прогноз на майбутнє.', 'решение, обещание или прогноз на будущее.'),
+      T(`will + ${b} ${all}; заперечення — won’t + ${b}.`, `will + ${b} ${all}; отрицание — won’t + ${b}.`),
+      T('рішення в момент мовлення, обіцянка, прогноз, пропозиція допомогти: tomorrow, next week, I think…', 'решение в момент речи, обещание, прогноз, предложение помочь: tomorrow, next week, I think…'))];
+    case 'FC': return ['Future Continuous', L(T('дія буде в процесі в певний момент у майбутньому.', 'действие будет в процессе в определённый момент в будущем.'),
+      `will be + ${b || 'V-ing'} ${all}.`, T('що відбуватиметься в цей момент: this time tomorrow, at 8 tonight.', 'что будет происходить в этот момент: this time tomorrow, at 8 tonight.'))];
+    case 'FP': return ['Future Perfect', L(T('дія завершиться до певного моменту в майбутньому.', 'действие завершится к определённому моменту в будущем.'),
+      T(`will have + ${b || 'V3'} (третя форма) ${all}.`, `will have + ${b || 'V3'} (третья форма) ${all}.`), T('до якого терміну щось буде зроблено: by Friday, by the end of the year.', 'к какому сроку что-то будет сделано: by Friday, by the end of the year.'))];
+    case 'FPC': return ['Future Perfect Continuous', L(T('скільки триватиме дія до певного моменту в майбутньому.', 'сколько будет длиться действие к определённому моменту в будущем.'),
+      `will have been + ${b || 'V-ing'} ${all}.`, T('тривалість до моменту в майбутньому: for two hours by 6 pm.', 'длительность к моменту в будущем: for two hours by 6 pm.'))];
+    case 'BE': { const v = BEN[b.toLowerCase()]; if (!v) return null; const past = /^(was|were)$/.test(v);
+      if (d) return [(past ? 'Past Simple' : 'Present Simple') + T(': to be, заперечення', ': to be, отрицание'), L(T('заперечення з to be.', 'отрицание с to be.'),
+        past ? T('wasn’t (was not), weren’t (were not): not стоїть після was / were.', 'wasn’t (was not), weren’t (were not): not стоит после was / were.')
+          : T('am not, isn’t (is not), aren’t (are not): not стоїть після am / is / are.', 'am not, isn’t (is not), aren’t (are not): not стоит после am / is / are.'),
+        past ? T('яким, де чи ким щось не було в минулому.', 'каким, где или кем что-то не было в прошлом.') : T('хто, який, де — і кажемо, що це не так.', 'кто, какой, где — и говорим, что это не так.'))];
+      return past ? ['Past Simple: to be', L(T('to be в минулому: був, була, було, були.', 'to be в прошлом: был, была, было, были.'), 'I / he / she / it + was; you / we / they + were.',
+          T('яким, де чи ким щось було в минулому: It was cold yesterday.', 'каким, где или кем что-то было в прошлом: It was cold yesterday.'))]
+        : ['Present Simple: to be', L(T('дієслово to be: бути, перебувати, бути кимось.', 'глагол to be: быть, находиться, являться.'), 'I + am; he / she / it + is; you / we / they + are.',
+          T('хто, який, де, скільки років — українською дієслово часто не потрібне: It is cold — Холодно.', 'кто, какой, где, сколько лет — по-русски глагол часто не нужен: It is cold — Холодно.'))]; }
+    case 'THERE': return /^(was|were)$/.test(a)
+      ? ['Past Simple: there was / were', L(T('щось було, знаходилося.', 'что-то было, находилось.'), T('There was + один предмет або незлічуване; There were + кілька.', 'There was + один предмет или неисчисляемое; There were + несколько.'),
+        T('кажемо, що колись десь щось було: There was a cinema here.', 'говорим, что когда-то где-то что-то было: There was a cinema here.'))]
+      : ['Present Simple: there is / are', L(T('щось є, знаходиться.', 'что-то есть, находится.'), T('There is + один предмет або незлічуване; There are + кілька.', 'There is + один предмет или неисчисляемое; There are + несколько.'),
+        T('уперше кажемо, що десь щось є: There is a park near my house.', 'впервые говорим, что где-то что-то есть: There is a park near my house.'))];
+    default: return null;
+  }
+}
+// код → [заголовок, пояснение (строка или строки [метка, текст])]
 function item(c, lang) {
+  const tn = tense(c, lang); if (tn) return tn;
   const [k, a = '', b = '', d = '', e = ''] = c;
   const T = (uk, ru) => (lang === 'ru' ? ru : uk);
   const S = (x) => (x ? x + ' ' : '');
   switch (k) {
-    case 'PS3': return ['Present Simple', /^has$/i.test(b) ? T(`${S(a)}→ has: з he / she / it have стає has.`, `${S(a)}→ has: с he / she / it have становится has.`)
-      : T(`${S(a)}→ ${b}: звичайна дія, факт або стан; з he / she / it до дієслова додаємо ${sfx(b)}.`, `${S(a)}→ ${b}: обычное действие, факт или состояние; с he / she / it к глаголу добавляем ${sfx(b)}.`)];
-    case 'PS': return ['Present Simple', T(`${S(a)}${b}: звичайна дія, факт або стан; з I / you / we / they дієслово без -s.`, `${S(a)}${b}: обычное действие, факт или состояние; с I / you / we / they глагол без -s.`)];
-    case 'PS_DO': return e === 'n' ? [T('Present Simple: заперечення', 'Present Simple: отрицание'), T(`${b === 'does' ? 'doesn’t' : 'don’t'} + ${d}: після do / does дієслово без -s.`, `${b === 'does' ? 'doesn’t' : 'don’t'} + ${d}: после do / does глагол без -s.`)]
-      : [T('Present Simple: питання', 'Present Simple: вопрос'), T(`${b.charAt(0).toUpperCase() + b.slice(1)} + ${a || '…'} + ${d}? Do — з I / you / we / they, does — з he / she / it; дієслово без -s.`, `${b.charAt(0).toUpperCase() + b.slice(1)} + ${a || '…'} + ${d}? Do — с I / you / we / they, does — с he / she / it; глагол без -s.`)];
-    case 'PAST': return ['Past Simple', e === 'r' ? T(`${d} → ${b}: правильне дієслово, додаємо -ed. Дія завершилася в минулому.`, `${d} → ${b}: правильный глагол, добавляем -ed. Действие завершилось в прошлом.`)
-      : T(`${d} → ${b}: неправильне дієслово, друга форма. Дія завершилася в минулому.`, `${d} → ${b}: неправильный глагол, вторая форма. Действие завершилось в прошлом.`)];
-    case 'PAST_DO': return d === 'q' ? [T('Past Simple: питання', 'Past Simple: вопрос'), T(`Did + ${a || '…'} + ${b}? Після did дієслово в першій формі.`, `Did + ${a || '…'} + ${b}? После did глагол в первой форме.`)]
-      : [T('Past Simple: заперечення', 'Past Simple: отрицание'), T(`didn’t + ${b}: після did дієслово в першій формі.`, `didn’t + ${b}: после did глагол в первой форме.`)];
-    case 'BE': { const v = BEN[b]; if (!v) return null;
-      if (d) return [(/^(was|were)$/.test(v) ? 'Past Simple' : 'Present Simple') + T(': to be, заперечення', ': to be, отрицание'), T(`${S(a)}→ ${BENEG[v]}: not стоїть після am / is / are / was / were.`, `${S(a)}→ ${BENEG[v]}: not стоит после am / is / are / was / were.`)];
-      return /^(was|were)$/.test(v) ? ['Past Simple: to be', T(`${S(a)}→ ${v}: was — з I / he / she / it, were — з you / we / they.`, `${S(a)}→ ${v}: was — с I / he / she / it, were — с you / we / they.`)]
-        : ['Present Simple: to be', T(`${S(a)}→ ${v}: am — з I, is — з he / she / it, are — з you / we / they.`, `${S(a)}→ ${v}: am — с I, is — с he / she / it, are — с you / we / they.`)]; }
-    case 'THERE': return [/^(was|were)$/.test(a) ? 'Past Simple: there was / were' : 'Present Simple: there is / are', /^(was|were)$/.test(a) ? T(`There ${a} — «був / були»: was для одного, were для кількох.`, `There ${a} — «был / были»: was для одного, were для нескольких.`)
-      : T(`There ${a} — кажемо, що щось є: is для одного, are для кількох.`, `There ${a} — говорим, что что-то есть: is для одного, are для нескольких.`)];
-    case 'PC': return ['Present Continuous', T(`am / is / are + ${b}: дія відбувається зараз або тимчасово.`, `am / is / are + ${b}: действие происходит сейчас или временно.`)];
-    case 'PASTC': return ['Past Continuous', T(`was / were + ${b}: дія тривала в певний момент у минулому.`, `was / were + ${b}: действие длилось в определённый момент в прошлом.`)];
-    case 'PP': return ['Present Perfect', T(`have / has + ${b} (третя форма): дія в минулому, а результат важливий зараз.`, `have / has + ${b} (третья форма): действие в прошлом, а результат важен сейчас.`)];
-    case 'PPC': return ['Present Perfect Continuous', T('have / has been + -ing: дія триває досі або щойно скінчилася.', 'have / has been + -ing: действие длится до сих пор или только что закончилось.')];
-    case 'PASTP': return ['Past Perfect', T(`had + ${b}: дія сталася раніше за іншу дію в минулому.`, `had + ${b}: действие случилось раньше другого действия в прошлом.`)];
-    case 'PASTPC': return ['Past Perfect Continuous', T('had been + -ing: дія тривала до певного моменту в минулому.', 'had been + -ing: действие длилось до определённого момента в прошлом.')];
-    case 'FUT': return ['Future Simple', d ? T(`won’t + ${b}: «не буде» — обіцянка чи прогноз.`, `won’t + ${b}: «не будет» — обещание или прогноз.`) : T(`will + ${b}: рішення, обіцянка чи прогноз на майбутнє.`, `will + ${b}: решение, обещание или прогноз на будущее.`)];
-    case 'FC': return ['Future Continuous', T('will be + -ing: дія триватиме в певний момент у майбутньому.', 'will be + -ing: действие будет длиться в определённый момент в будущем.')];
-    case 'FP': return ['Future Perfect', T('will have + третя форма: дія завершиться до певного моменту.', 'will have + третья форма: действие завершится к определённому моменту.')];
-    case 'FPC': return ['Future Perfect Continuous', T('will have been + -ing: скільки часу триватиме дія до певного моменту.', 'will have been + -ing: сколько времени будет длиться действие к определённому моменту.')];
     case 'HAVETO': return /not|n't/.test(a) && !/will not|won't/.test(a)
       ? [T('Present Simple: have to, заперечення', 'Present Simple: have to, отрицание'), T(`${a.replace("'", '’')} to ${b}: не обов’язково, можна не робити (≠ mustn’t — не можна).`, `${a.replace("'", '’')} to ${b}: не обязательно, можно не делать (≠ mustn’t — нельзя).`)]
       : /^(had|did)/.test(a) ? ['Past Simple: had to', T(`had to + ${b}: довелося, треба було.`, `had to + ${b}: пришлось, нужно было.`)]
@@ -119,7 +169,7 @@ function item(c, lang) {
 const TENSE = /^(Present|Past|Future|Майбутнє|Будущее|Теперішній|Настоящее)/;
 export function gramItems(code, lang) {
   const rank = (x) => (x.mk ? 1 : TENSE.test(x.title) ? 0 : 2);
-  return gramList(code, lang).map((x, i) => [x, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1]).map(([x]) => ({ title: x.title, text: x.text }));
+  return gramList(code, lang).map((x, i) => [x, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1]).map(([x]) => ({ title: x.title, text: x.text, lines: x.lines }));
 }
 function gramList(code, lang) {
   if (!code) return [];
@@ -133,7 +183,7 @@ function gramList(code, lang) {
       continue;
     }
     const it = item(c, lang);
-    if (it) out.push({ title: it[0], text: it[1] });
+    if (it) out.push(Array.isArray(it[1]) ? { title: it[0], lines: it[1] } : { title: it[0], text: it[1] });
   }
   return out;
 }
