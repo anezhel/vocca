@@ -1,11 +1,10 @@
 // Занятие «Вчити слова» (с 18.11.2026): очередь собирается по выбору на 2.2 «Що тренуємо».
-// 2.3 — новое слово («Пізніше» / «Знаю» / «Вчити» в один ряд), 2.4 — повторение («Важко» / «Легко» / «Вивчено»), в конце 2.5 итог.
+// 2.3 — новое слово (‹ · «Уже знаю» · ›; › — слово остаётся новым и уходит в конец круга), 2.4 — повторение выученных (‹ · «Повернути в нові» · ›), в конце 2.5 итог.
 // Свайп вправо — предыдущая карточка (и с итога 2.5 — последняя), влево — обратно вперёд. На пройденной карточке выбранный
 // ответ ярче, остальные бледнее; другой ответ меняет статус слова (reanswer) и ведёт к следующей карточке.
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { t, L, plural } from '../i18n/index.js';
-import { getState, progress } from '../core/store.js';
-import { bucket } from '../core/srs.js';
+import { getState } from '../core/store.js';
 import { startLesson, answer, reanswer, finishLesson, practicePrefs } from '../core/session.js';
 import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
@@ -28,7 +27,7 @@ export function Lesson({ course, route, go, back , toast }) {
   // Ответ на текущую карточку; dir — откуда въедет следующая ('right' — свайпом / стрелкой ›)
   const answerCur = (st, dir = null) => { answer(course, lesson, item, st); lesson.queue.shift(); setEnter(dir); redraw((n) => n + 1); scrollTo(0, 0); };
   // › и свайп влево на текущей карточке — одно и то же: новое слово → Важкі, повторение → на ступень выше
-  const forward = () => answerCur(item.kind === 'new' ? 'hard' : stepUp(course, item.id), 'right');
+  const forward = () => answerCur(item.kind === 'new' ? 'new' : 'learned', 'right');   // новое — остаётся новым и уходит в конец круга; повторение — «помню»
   // Свайп в обе стороны без ограничений (решение дизайнера, 25.11.2026): вперёд можно и с карточки, которую ещё не прошли —
   // как ›. Раньше вперёд листались только уже пройденные карточки.
   useSwipe(at > 0 && !sheet ? () => show(at - 1, 'left') : null,
@@ -63,7 +62,6 @@ export function Lesson({ course, route, go, back , toast }) {
 }
 
 // › на повторении — «помню»: статус на ступень выше (Важкі → Майже вивчені → Вивчено)
-const stepUp = (course, id) => (bucket(progress(course.id).cards[id]) === 'hard' ? 'almost' : 'learned');
 
 // Под выбор на «Що тренуємо» слов не нашлось
 const Empty = ({ go }) => html`<${Screen} bottom=${html`<div class="done-actions"><${Button} label=${t('practice.change')} onClick=${() => go('practice', {}, true)} />
@@ -98,7 +96,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
   const bottom = html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${!onPrev} onClick=${onPrev} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
       ${isNew ? html`<${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => onAnswer('learned')} />`
-        : html`<${Button} variant="secondary" label=${t('lesson.backToLearning')} onClick=${() => onAnswer('hard')} />`}
+        : html`<${Button} variant="secondary" label=${t('lesson.backToNew')} onClick=${() => onAnswer('new')} />`}
       <button class="nav-arrow" onClick=${onNext} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`;
   // «Сховати переклад» (меню «⋯», 04.12.2026): переводы размыты, нажатие на размытый — показать
   // «Сховати переклад» (05.12.2026): переводов не видно совсем; нажатие на пример — перевод этого примера,

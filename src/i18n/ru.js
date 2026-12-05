@@ -79,7 +79,7 @@ export default {
     grammar: 'Грамматика',
     mark: { hard: 'Трудно', easy: 'Легко', learned: 'Выучено' },
     recall: 'Вспомни {lang}', sayAloud: 'Скажи вслух {lang} · {n} с', sayAloudGo: 'Скажи вслух {lang}', show: 'Показать ответ', whatMeans: 'Что это значит?',
-    newWord: 'Новое слово · {n} / {total}', cardNew: 'Новое слово', cardReview: 'Повторение', meaning: 'Объяснение слова', compare: 'Сравни', difference: 'В чём разница', formsLink: '3 формы глагола', synonymsLink: 'синонимы', skipToNew: 'Перейти к новым словам', skip: 'Позже', backToLearning: 'Учить снова', alreadyKnow: 'Уже знаю', prevWord: 'Предыдущее слово', nextWord: 'Следующее слово',
+    newWord: 'Новое слово · {n} / {total}', cardNew: 'Новое слово', cardReview: 'Повторение', meaning: 'Объяснение слова', compare: 'Сравни', difference: 'В чём разница', formsLink: '3 формы глагола', synonymsLink: 'синонимы', skipToNew: 'Перейти к новым словам', skip: 'Позже', backToNew: 'Вернуть в новые', alreadyKnow: 'Уже знаю', prevWord: 'Предыдущее слово', nextWord: 'Следующее слово',
     reviewDone: 'Повторение готово', reviewDoneCap: '{w} повторено', reviewDoneNext: 'Теперь — {x}.', examples: 'Примеры', synonyms: 'Синонимы',
     english: 'По-английски', native: 'По-русски', rememberQ: 'Помнишь это слово?', firstLetter: 'Первая буква: {x}',
     rate: { again: 'Не помню', againShort: 'Забыто', hard: 'Трудно', good: 'Знаю', easy: 'Легко', remember: 'Помню', dontKnow: 'Не знаю', forgot: 'Забыто', known: 'Знаю это слово', knownSub: 'в выученные' },
@@ -126,7 +126,7 @@ export default {
   words: {
     title: 'Слова', inCourse: '{n} в курсе', all: 'Все', learning: 'Учу', learned: 'Выучено', fresh: 'Новые',
     status: { learning: 'учу', learned: 'выучено', fresh: 'новое', reinforcing: 'закрепляется' },
-    empty: 'Здесь пока пусто', search: 'Поиск слова', clearSearch: 'Очистить поиск', notFound: 'Ничего не найдено по запросу «{q}»', returnToLearning: 'Вернуть в изучение', returned: '{w} — снова в изучении', examples: 'Примеры',
+    empty: 'Здесь пока пусто', search: 'Поиск слова', clearSearch: 'Очистить поиск', notFound: 'Ничего не найдено по запросу «{q}»', returnToLearning: 'Вернуть в новые', returned: '{w} — снова в новых', examples: 'Примеры',
     returnText: 'Слово в выученных и больше не показывается. Вернуть его в изучение? Оно снова появится в занятиях со статусом «учу».', learnedOf: '{a} из {b}',
   },
   settings: {
