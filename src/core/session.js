@@ -122,7 +122,7 @@ export function buildQueue(course, prefs) {
 
 export function startLesson(course, prefs) {
   const queue = buildQueue(course, prefs);
-  return { queue, total: queue.length, done: 0, history: [], prefs, startedAt: Date.now(), stats: { reviews: 0, fresh: 0, learned: 0, skipped: 0 } };
+  return { queue, total: queue.length, done: 0, history: [], prefs, startedAt: Date.now(), sec: 0, tick: Date.now(), stats: { reviews: 0, fresh: 0, learned: 0, skipped: 0 } };
 }
 
 // «Додано у вивчені» за день (вызывать внутри update)
@@ -150,7 +150,16 @@ export function knowWords(course, texts) {
   });
 }
 const setSkipped = (p, id, on) => { p.skipped = p.skipped || {}; if (on) p.skipped[id] = Date.now(); else delete p.skipped[id]; };
+// Время занятия — только активное (решение 05.12.2026): между двумя действиями засчитываем не больше IDLE_MAX секунд.
+// Раньше считали от начала до конца занятия, и занятие, оставленное открытым на ночь, давало сотни минут.
+const IDLE_MAX = 120;
+function tick(lesson, now = Date.now()) {
+  lesson.sec = (lesson.sec || 0) + Math.min(IDLE_MAX, Math.max(0, (now - (lesson.tick || now)) / 1000));
+  lesson.tick = now;
+}
+
 export function answer(course, lesson, item, st) {
+  tick(lesson);
   let prev = null;
   const skip = st === 'skip';
   update(() => {
@@ -175,6 +184,7 @@ export function answer(course, lesson, item, st) {
 // Число пройденных карточек не растёт (карточка та же); меняется «вивчено», если ответ стал или перестал быть «Вивчено»,
 // а «Пізніше» ↔ ответ — ещё «слова за день» и итог: пропущенное слово снова без карточки, отвеченное — с карточкой.
 export function reanswer(course, lesson, entry, st) {
+  tick(lesson);
   if (entry.st === st) return;
   const wasSkip = entry.st === 'skip', nowSkip = st === 'skip';
   update(() => {
@@ -195,7 +205,8 @@ export function reanswer(course, lesson, entry, st) {
 }
 
 export function finishLesson(lesson) {
-  const sec = Math.round((Date.now() - lesson.startedAt) / 1000);
+  tick(lesson);
+  const sec = Math.round(lesson.sec);
   lesson.sec = sec;
   update(() => { const d = dayLog(dayKey()); d.sec = (d.sec || 0) + sec; d.lessons = (d.lessons || 0) + 1; });
 }

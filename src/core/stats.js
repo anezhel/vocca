@@ -31,7 +31,8 @@ export function learnedStats(course) {
 const dayWords = (d) => (d.reviews || 0) + (d.fresh || 0) + (d.practice || 0) + (d.knownNew || 0);
 export function todayStats(now = Date.now()) {
   const d = getState().log[dayKey(now)] || {};
-  const sec = d.sec || 0;
+  // не больше 2 минут на пройденное слово — так старые записи (время от начала до конца занятия) тоже показываются разумно
+  const sec = Math.min(d.sec || 0, Math.max(dayWords(d), 1) * 120);
   return { words: dayWords(d), minutes: sec > 0 ? Math.max(1, Math.round(sec / 60)) : 0 };
 }
 
