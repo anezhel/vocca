@@ -1,0 +1,86 @@
+architecture|1|WISHPP|She wishes she had studied architecture.|Вона шкодує, що не вивчала архітектуру.|Она жалеет, что не изучала архитектуру.
+assist|1|C3|If a nurse hadn't assisted the doctor, the operation would have taken longer.|Якби медсестра не допомагала лікареві, операція тривала б довше.|Если бы медсестра не помогала врачу, операция длилась бы дольше.
+capture|1|MUSTH|The photographer must have captured the moment perfectly.|Мабуть, фотограф ідеально закарбував цю мить.|Наверное, фотограф идеально запечатлел этот момент.
+capture|2|C3|If the police hadn't captured him, he would have escaped abroad.|Якби поліція його не схопила, він утік би за кордон.|Если бы полиция его не схватила, он бы сбежал за границу.
+participate|1|WISH|We wish more students would participate.|Шкода, що мало студентів беруть участь.|Жаль, что мало студентов участвуют.
+odd|1|ASIF|He was acting as if nothing odd had happened.|Він поводився так, ніби нічого дивного не сталося.|Он вёл себя так, будто ничего странного не произошло.
+odd|2|C3|If we had chosen an odd number, we would have won.|Якби ми вибрали непарне число, то виграли б.|Если бы мы выбрали нечётное число, мы бы выиграли.
+essentially|1|MIGHTH|Essentially, it could have been worse.|По суті, могло бути й гірше.|По сути, могло быть и хуже.
+priority|1|SHDH|Health should have been our first priority.|Здоров’я мало бути нашим першим пріоритетом.|Здоровье должно было быть нашим первым приоритетом.
+minority|1|NDEF|The minority, who disagreed, left the meeting.|Меншість, яка не погоджувалася, пішла із зібрання.|Меньшинство, которое не соглашалось, ушло с собрания.
+boost|1|HAVEDONE|We had our internet speed boosted.|Нам збільшили швидкість інтернету.|Нам увеличили скорость интернета.
+boost|2|C3|If the coach hadn't given them a boost, they would have lost.|Якби тренер їх не підбадьорив, вони програли б.|Если бы тренер их не подбодрил, они бы проиграли.
+dramatic|1|FP|By next year, prices will have seen a dramatic rise.|До наступного року ціни різко зростуть.|К следующему году цены резко вырастут.
+dramatic|2|ASIF|She always speaks as if everything were dramatic.|Вона завжди говорить так, ніби все драматично.|Она всегда говорит так, будто всё драматично.
+aspect|1|WISHPP|We wish we had thought about every aspect.|Шкода, що ми не продумали кожного аспекту.|Жаль, что мы не продумали каждый аспект.
+confirm|1|SHDH|You should have confirmed the booking.|Тобі слід було підтвердити бронювання.|Тебе стоило подтвердить бронирование.
+decent|1|WISH|We wish we had a decent coffee machine.|Шкода, що в нас немає пристойної кавоварки.|Жаль, что у нас нет приличной кофемашины.
+decent|2|MUSTH|He must have been a decent man.|Мабуть, він був порядною людиною.|Наверное, он был порядочным человеком.
+conclusion|1|C3|If we had read the whole report, we would have reached a different conclusion.|Якби ми прочитали весь звіт, то дійшли б іншого висновку.|Если бы мы прочитали весь отчёт, мы бы пришли к другому выводу.
+decline|1|WISHPP|She wishes she hadn't declined the offer.|Вона шкодує, що відхилила пропозицію.|Она жалеет, что отклонила предложение.
+decline|2|PASTPC|Sales had been declining for months.|Продажі знижувалися місяцями.|Продажи снижались месяцами.
+obtain|1|GETDONE|We got the documents translated to obtain a visa.|Щоб отримати візу, ми замовили переклад документів.|Чтобы получить визу, мы заказали перевод документов.
+recall|1|MIGHTH|You might have recalled her name if you had tried.|Можливо, ви пригадали б її ім’я, якби постаралися.|Возможно, вы бы вспомнили её имя, если бы постарались.
+resource|1|THEMORE|The more resources we have, the more we can do.|Що більше в нас ресурсів, то більше ми можемо зробити.|Чем больше у нас ресурсов, тем больше мы можем сделать.
+citizen|1|NDEF|Our citizens, who are proud of their city, keep it clean.|Наші мешканці, які пишаються своїм містом, тримають його в чистоті.|Наши граждане, которые гордятся своим городом, поддерживают в нём чистоту.
+disaster|1|C3|If we hadn't checked the plane, it would have been a disaster.|Якби ми не перевірили літак, була б катастрофа.|Если бы мы не проверили самолёт, была бы катастрофа.
+reflect|1|BEUSED|We're used to seeing the mountains reflected in the lake.|Ми звикли бачити, як гори відображаються в озері.|Мы привыкли видеть, как горы отражаются в озере.
+reflect|2|SHDH|We should have reflected more before deciding.|Нам слід було більше поміркувати, перш ніж вирішувати.|Нам стоило больше подумать, прежде чем решать.
+intense|1|PASTPC|They had been training so intensely that they were exhausted.|Вони тренувалися так інтенсивно, що геть знесилилися.|Они тренировались так интенсивно, что совсем выбились из сил.
+visible|1|MUSTH|The mark must have been visible to everyone.|Мабуть, позначку бачили всі.|Наверное, отметку видели все.
+equally|1|WISH|Kids wish their parents treated them equally.|Діти хочуть, щоб батьки ставилися до них однаково.|Дети хотят, чтобы родители относились к ним одинаково.
+occasionally|1|BEUSED|We're used to occasionally working on weekends.|Ми звикли іноді працювати на вихідних.|Мы привыкли иногда работать по выходным.
+efficiency|1|THEMORE|The higher the efficiency, the lower the costs.|Що вища ефективність, то нижчі витрати.|Чем выше эффективность, тем ниже затраты.
+enterprise|1|FP|By the end of the year, the enterprise will have hired fifty people.|До кінця року підприємство найме п’ятдесят людей.|К концу года предприятие наймёт пятьдесят человек.
+rapid|1|C3|If the rapid response hadn't come, the house would have burned down.|Якби не швидка реакція, будинок згорів би.|Если бы не быстрая реакция, дом бы сгорел.
+suitable|1|SHDH|You should have worn suitable shoes.|Тобі слід було взути відповідне взуття.|Тебе стоило надеть подходящую обувь.
+valid|1|MIGHTH|Your ticket might not have been valid.|Можливо, твій квиток був недійсний.|Возможно, твой билет был недействителен.
+valid|2|C3|If his argument had been valid, we would have agreed.|Якби його аргумент був обґрунтований, ми б погодилися.|Если бы его довод был обоснован, мы бы согласились.
+increasingly|1|PASTPC|It had been getting increasingly difficult to find a flat.|Знайти квартиру ставало дедалі важче.|Найти квартиру становилось всё труднее.
+occasion|1|RATHER|We'd rather save this wine for a special occasion.|Ми воліли б зберегти це вино для особливої нагоди.|Мы бы лучше сохранили это вино для особого случая.
+genuine|1|ASIF|She smiled as if her smile were genuine.|Вона всміхнулася так, ніби її усмішка була щирою.|Она улыбнулась так, будто её улыбка была искренней.
+genuine|2|MUSTH|The painting must have been genuine.|Мабуть, картина була справжня.|Наверное, картина была подлинной.
+programming|1|WISHPP|He wishes he had learned programming earlier.|Він шкодує, що не навчився програмування раніше.|Он жалеет, что не научился программированию раньше.
+monitor|1|HAVEDONE|We had a new monitor installed in the office.|Нам установили новий монітор в офісі.|Нам установили новый монитор в офисе.
+monitor|2|PASTPC|Doctors had been monitoring his heart for weeks.|Лікарі тижнями стежили за його серцем.|Врачи неделями следили за его сердцем.
+agriculture|1|NDEF|Agriculture, which employs many people here, is changing.|Сільське господарство, яке дає роботу багатьом людям тут, змінюється.|Сельское хозяйство, в котором здесь работает много людей, меняется.
+merely|1|SHDH|You should have merely said no.|Тобі слід було просто відмовитися.|Тебе стоило просто отказаться.
+achievement|1|C3|If she hadn't worked so hard, this achievement wouldn't have been possible.|Якби вона так наполегливо не працювала, це досягнення було б неможливим.|Если бы она так усердно не работала, это достижение было бы невозможным.
+headquarters|1|FP|By next year, the company will have moved its headquarters.|До наступного року компанія перенесе головний офіс.|К следующему году компания перенесёт штаб-квартиру.
+objective|1|MIGHTH|Our objective might have been too ambitious.|Можливо, наша мета була надто амбітною.|Возможно, наша цель была слишком амбициозной.
+objective|2|SHDH|The judge should have been more objective.|Суддя мав бути об’єктивнішим.|Судья должен был быть объективнее.
+privacy|1|WISH|We wish we had more privacy in our flat.|Шкода, що в нашій квартирі мало приватності.|Жаль, что в нашей квартире мало уединения.
+logic|1|ASIF|He explained it as if it were simple logic.|Він пояснив це так, ніби це проста логіка.|Он объяснил это так, будто это простая логика.
+extraordinary|1|NDEF|Her voice, which is extraordinary, filled the hall.|Її голос, надзвичайний, заповнив залу.|Её голос, который был необыкновенным, наполнил зал.
+roughly|1|FP|By the end of the trip, we'll have spent roughly half of the money.|До кінця поїздки ми витратимо приблизно половину грошей.|К концу поездки мы потратим примерно половину денег.
+expand|1|C3|If they had expanded the shop, they would have sold more.|Якби вони розширили магазин, то продали б більше.|Если бы они расширили магазин, они бы продали больше.
+outcome|1|MIGHTH|The outcome could have been very different.|Результат міг бути зовсім іншим.|Результат мог быть совсем другим.
+reporter|1|MUSTH|The reporter must have been there all night.|Мабуть, репортер пробув там цілу ніч.|Наверное, репортёр пробыл там всю ночь.
+luxury|1|RATHER|We'd rather stay in a simple hotel than a luxury one.|Ми воліли б зупинитися в простому готелі, ніж у розкішному.|Мы бы предпочли остановиться в простом отеле, а не в роскошном.
+luxury|2|IFONLY|If only we could afford this luxury!|Якби ж ми могли дозволити собі цю розкіш!|Если бы только мы могли позволить себе эту роскошь!
+lyrics|1|WISH|We wish we knew all the lyrics of this song.|Шкода, що ми не знаємо всіх слів цієї пісні.|Жаль, что мы не знаем все слова этой песни.
+indicate|1|MUSTH|The signs must have indicated the way.|Мабуть, знаки вказували дорогу.|Наверное, знаки указывали дорогу.
+gorgeous|1|NDEF|The bride, who looked gorgeous, smiled all day.|Наречена, яка мала розкішний вигляд, усміхалася цілий день.|Невеста, которая выглядела потрясающе, улыбалась весь день.
+contribute|1|SHDH|Everyone should have contributed to the project.|Усім слід було зробити внесок у проєкт.|Всем стоило внести вклад в проект.
+contribute|2|C3|If more people had contributed, we would have built the school.|Якби більше людей пожертвували, ми б збудували школу.|Если бы больше людей пожертвовали, мы бы построили школу.
+contribution|1|THEMORE|The bigger the contribution, the more we can help.|Що більший внесок, то більше ми можемо допомогти.|Чем больше вклад, тем больше мы можем помочь.
+punishment|1|C3|If he had told the truth, the punishment wouldn't have been so hard.|Якби він сказав правду, покарання не було б таким суворим.|Если бы он сказал правду, наказание не было бы таким суровым.
+principle|1|BEUSED|He's used to living by his principles.|Він звик жити за своїми принципами.|Он привык жить по своим принципам.
+reader|1|NDEF|Our readers, who come from all over the world, send us letters.|Наші читачі, які живуть у всьому світі, надсилають нам листи.|Наши читатели, которые живут по всему миру, присылают нам письма.
+extend|1|HAVEDONE|We had our visa extended.|Нам продовжили візу.|Нам продлили визу.
+in case|1|MIGHTH|Take an umbrella in case it rains — it might have stopped by then, though.|Візьми парасольку на випадок дощу — хоча до того часу він може вже закінчитися.|Возьми зонт на случай дождя — хотя к тому времени он, может, уже закончится.
+genius|1|ASIF|He talks as if he were a genius.|Він говорить так, ніби він геній.|Он говорит так, будто он гений.
+satellite|1|FP|By 2030, they will have launched a hundred satellites.|До 2030 року вони запустять сто супутників.|К 2030 году они запустят сто спутников.
+pregnancy|1|BEUSED|During her pregnancy, she got used to sleeping on her side.|Під час вагітності вона звикла спати на боці.|Во время беременности она привыкла спать на боку.
+conservation|1|SHDH|The government should have spent more on nature conservation.|Урядові слід було більше витрачати на охорону природи.|Правительству стоило больше тратить на охрану природы.
+residential|1|NDEF|This area, which is mostly residential, is very quiet.|Цей район, переважно житловий, дуже тихий.|Этот район, в основном жилой, очень тихий.
+commit|1|MUSTH|He must have committed a mistake.|Мабуть, він припустився помилки.|Наверное, он допустил ошибку.
+commit|2|WISHPP|They wish they hadn't committed to the project.|Вони шкодують, що взялися за цей проєкт.|Они жалеют, что взялись за этот проект.
+reward|1|C3|If you had found the dog, they would have rewarded you.|Якби ви знайшли пса, вас би винагородили.|Если бы вы нашли собаку, вас бы вознаградили.
+reward|2|PASTPC|They had been waiting for a reward for years.|Вони роками чекали на нагороду.|Они годами ждали награду.
+trap|1|MIGHTH|They might have walked into a trap.|Можливо, вони потрапили в пастку.|Возможно, они попали в ловушку.
+trap|2|GETDONE|We got the mouse trap set in the kitchen.|Ми поставили мишоловку на кухні.|Мы поставили мышеловку на кухне.
+intention|1|SHDH|You should have told us your intentions.|Тобі слід було сказати нам про свої наміри.|Тебе стоило сказать нам о своих намерениях.
+innovation|1|THEMORE|The more innovation, the faster the company grows.|Що більше інновацій, то швидше росте компанія.|Чем больше инноваций, тем быстрее растёт компания.
+invest|1|WISHPP|We wish we had invested in this company.|Шкода, що ми не вклалися в цю компанію.|Жаль, что мы не вложились в эту компанию.
+feedback|1|GETDONE|We got our work checked and received useful feedback.|Ми віддали роботу на перевірку й отримали корисний відгук.|Мы отдали работу на проверку и получили полезный отзыв.

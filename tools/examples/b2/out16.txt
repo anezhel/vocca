@@ -1,0 +1,79 @@
+index|1|SHDH|You should have checked the index at the back of the book.|Тобі слід було переглянути покажчик наприкінці книжки.|Тебе стоило посмотреть указатель в конце книги.
+indication|1|MUSTH|There must have been some indication of the problem.|Мабуть, була якась ознака проблеми.|Наверное, был какой-то признак проблемы.
+industrial|1|PASTPC|The industrial area had been growing for decades.|Промислова зона десятиліттями розросталася.|Промышленная зона десятилетиями росла.
+inevitably|1|FP|Inevitably, by next year prices will have gone up.|Неминуче до наступного року ціни зростуть.|Неизбежно к следующему году цены вырастут.
+info|1|WISH|We wish we had more info about the trip.|Шкода, що в нас мало інформації про поїздку.|Жаль, что у нас мало информации о поездке.
+infrastructure|1|C3|If the infrastructure had been better, the city would have grown faster.|Якби інфраструктура була кращою, місто розвивалося б швидше.|Если бы инфраструктура была лучше, город бы развивался быстрее.
+inhabitant|1|NDEF|The island's inhabitants, who are mostly fishermen, speak their own language.|Мешканці острова, здебільшого рибалки, мають власну мову.|Жители острова, которые в основном рыбаки, говорят на своём языке.
+initiative|1|SHDH|You should have taken the initiative.|Тобі слід було виявити ініціативу.|Тебе стоило проявить инициативу.
+ink|1|MIGHTH|The printer might have run out of ink.|Можливо, у принтері закінчилося чорнило.|Возможно, в принтере закончились чернила.
+inner|1|WISH|We wish we had more inner peace.|Шкода, що нам бракує внутрішнього спокою.|Жаль, что нам не хватает внутреннего спокойствия.
+input|1|WISHPP|We wish we had asked for your input earlier.|Шкода, що ми не попросили твоєї думки раніше.|Жаль, что мы не спросили твоё мнение раньше.
+input|2|MUSTH|There must have been a mistake in the data input.|Мабуть, під час введення даних сталася помилка.|Наверное, при вводе данных произошла ошибка.
+insert|1|SHDH|You should have inserted the card the other way.|Тобі слід було вставити картку іншим боком.|Тебе стоило вставить карту другой стороной.
+inspector|1|C3|If the inspector had checked the building, the accident wouldn't have happened.|Якби інспектор перевірив будівлю, аварії не сталося б.|Если бы инспектор проверил здание, аварии бы не случилось.
+installation|1|HAVEDONE|We had the new windows installed in one day — the installation was quick.|Нові вікна нам установили за один день — установлення було швидким.|Новые окна нам установили за один день — установка была быстрой.
+instant|1|RATHER|We'd rather have real coffee than instant.|Ми воліли б справжню каву, ніж розчинну.|Мы бы лучше выпили настоящий кофе, а не растворимый.
+instant|2|ASIF|It was an instant success, as if everyone had been waiting for it.|Це був миттєвий успіх, ніби всі на це чекали.|Это был мгновенный успех, будто все этого ждали.
+instantly|1|MUSTH|He must have recognized her instantly.|Мабуть, він миттєво її впізнав.|Наверное, он мгновенно её узнал.
+institute|1|PASTPC|She had been working at the institute for twenty years.|Вона працювала в інституті двадцять років.|Она работала в институте двадцать лет.
+institution|1|NDEF|The bank, which is an old institution, has many customers.|Банк, давня установа, має багато клієнтів.|Банк, который является старым учреждением, имеет много клиентов.
+integrate|1|BEUSED|New students soon get used to the school and integrate.|Нові учні швидко звикають до школи й інтегруються.|Новые ученики быстро привыкают к школе и интегрируются.
+intellectual|1|ASIF|He talks as if he were a great intellectual.|Він говорить так, ніби великий інтелектуал.|Он говорит так, будто великий интеллектуал.
+intended|1|MIGHTH|The gift might have been intended for someone else.|Можливо, подарунок був призначений комусь іншому.|Возможно, подарок предназначался кому-то другому.
+intended|2|C3|If things had gone as intended, we would have finished in May.|Якби все пішло за планом, ми закінчили б у травні.|Если бы всё пошло как задумано, мы бы закончили в мае.
+interaction|1|WISH|Teachers wish there were more interaction in class.|Учителі хотіли б більше взаємодії на уроці.|Учителя хотели бы больше взаимодействия на уроке.
+internal|1|SHDH|The company should have done an internal check.|Компанії слід було провести внутрішню перевірку.|Компании стоило провести внутреннюю проверку.
+interpretation|1|MIGHTH|Your interpretation might have been wrong.|Можливо, твоє тлумачення було хибним.|Возможно, твоя интерпретация была неверной.
+interval|1|RATHER|We'd rather buy drinks during the interval.|Ми воліли б купити напої в перерві.|Мы бы лучше купили напитки в антракте.
+invade|1|PASTPC|Insects had been invading the kitchen all summer.|Комахи все літо навідувалися на кухню.|Насекомые всё лето вторгались на кухню.
+invasion|1|C3|If the invasion hadn't happened, they wouldn't have left their home.|Якби не вторгнення, вони не покинули б свого дому.|Если бы не вторжение, они бы не покинули свой дом.
+jet|1|MUSTH|A jet must have flown over the house.|Мабуть, над будинком пролетів реактивний літак.|Наверное, над домом пролетел реактивный самолёт.
+joint|1|FP|By December, we will have opened a joint account.|До грудня ми відкриємо спільний рахунок.|К декабрю мы откроем совместный счёт.
+journalism|1|WISHPP|She wishes she had studied journalism.|Вона шкодує, що не вивчала журналістику.|Она жалеет, что не изучала журналистику.
+judgment|1|SHDH|You should have trusted your own judgment.|Тобі слід було довіритися власному судженню.|Тебе стоило довериться собственному суждению.
+judgment|2|NDEF|The judgment, which surprised everyone, was final.|Рішення суду, яке всіх здивувало, було остаточним.|Решение суда, которое всех удивило, было окончательным.
+junior|1|BEUSED|Junior doctors are used to working long hours.|Молодші лікарі звикли працювати довгими змінами.|Младшие врачи привыкли работать длинными сменами.
+kit|1|C3|If we had taken the first aid kit, we would have helped him.|Якби ми взяли аптечку, то допомогли б йому.|Если бы мы взяли аптечку, мы бы ему помогли.
+labor|1|PASTPC|The workers had been doing hard labor for years.|Робітники роками виконували важку працю.|Рабочие годами выполняли тяжёлый труд.
+landing|1|MIGHTH|The landing could have been smoother.|Посадка могла бути м’якшою.|Посадка могла быть мягче.
+lane|1|SHDH|You should have stayed in your lane.|Тобі слід було триматися своєї смуги.|Тебе стоило держаться своей полосы.
+lane|2|NDEF|The house, which is on a quiet lane, is very old.|Будинок, що стоїть у тихому провулку, дуже старий.|Дом, который стоит в тихом переулке, очень старый.
+leaflet|1|GETDONE|We got the leaflets printed yesterday.|Нам надрукували листівки вчора.|Нам напечатали листовки вчера.
+league|1|FP|By the end of the season, our team will have won the league.|До кінця сезону наша команда виграє лігу.|К концу сезона наша команда выиграет лигу.
+legend|1|ASIF|They talked about him as if he were a legend.|Про нього говорили так, ніби він легенда.|О нём говорили так, будто он легенда.
+license|1|C3|If he had had a license, he wouldn't have got a fine.|Якби він мав посвідчення, то не отримав би штрафу.|Если бы у него было удостоверение, он бы не получил штраф.
+license|2|HAVEDONE|The café had its license renewed.|Кафе продовжили ліцензію.|Кафе продлили лицензию.
+lifetime|1|MUSTH|It must have been the trip of a lifetime.|Мабуть, це була подорож усього життя.|Наверное, это было путешествие всей жизни.
+lighting|1|WISH|We wish the lighting in the kitchen were brighter.|Шкода, що освітлення на кухні не яскравіше.|Жаль, что освещение на кухне не ярче.
+limitation|1|BEUSED|He's used to living with some limitations.|Він звик жити з певними обмеженнями.|Он привык жить с некоторыми ограничениями.
+literary|1|NDEF|The literary festival, which takes place every May, is very popular.|Літературний фестиваль, що відбувається щотравня, дуже популярний.|Литературный фестиваль, который проходит каждый май, очень популярен.
+liter|1|SHDH|We should have bought two liters of milk.|Нам слід було купити два літри молока.|Нам стоило купить два литра молока.
+litter|1|WISH|We wish people didn't leave litter in the park.|Шкода, що люди лишають сміття в парку.|Жаль, что люди оставляют мусор в парке.
+load|1|MIGHTH|The truck could have carried a bigger load.|Вантажівка могла б везти більший вантаж.|Грузовик мог бы везти больший груз.
+load|2|PASTPC|We had been doing loads of work all week.|Ми весь тиждень робили купу роботи.|Мы всю неделю делали кучу работы.
+logo|1|HAVEDONE|We had the new logo printed on T-shirts.|Новий логотип нам надрукували на футболках.|Новый логотип нам напечатали на футболках.
+long-term|1|SHDH|They should have thought about long-term goals.|Їм слід було подумати про довгострокові цілі.|Им стоило подумать о долгосрочных целях.
+lord|1|NDEF|The lord, who owned the castle, lived alone.|Лорд, якому належав замок, жив сам.|Лорд, которому принадлежал замок, жил один.
+lottery|1|C3|If we had won the lottery, we would have bought a house.|Якби ми виграли в лотерею, то купили б будинок.|Если бы мы выиграли в лотерею, мы бы купили дом.
+lower|1|RATHER|We'd rather sleep on the lower bed.|Ми воліли б спати на нижньому ліжку.|Мы бы лучше спали на нижней кровати.
+lung|1|MUSTH|The smoke must have damaged his lungs.|Мабуть, дим пошкодив йому легені.|Наверное, дым повредил ему лёгкие.
+lyric|1|WISHPP|He wishes he had written that lyric.|Він шкодує, що не він написав цей текст.|Он жалеет, что не он написал этот текст.
+make-up|1|IFONLY|If only she didn't wear so much make-up!|Якби ж вона не робила такого яскравого макіяжу!|Если бы только она не делала такой яркий макияж!
+making|1|PASTPC|They had been working on the making of the film for years.|Вони роками працювали над створенням фільму.|Они годами работали над созданием фильма.
+manufacturing|1|C3|If manufacturing hadn't moved abroad, many people wouldn't have lost their jobs.|Якби виробництво не перенесли за кордон, багато людей не втратили б роботу.|Если бы производство не перенесли за границу, многие люди не потеряли бы работу.
+margin|1|SHDH|You should have left a wider margin.|Тобі слід було залишити ширше поле.|Тебе стоило оставить поле пошире.
+margin|2|MIGHTH|They could have won by a bigger margin.|Вони могли виграти з більшим відривом.|Они могли выиграть с большим отрывом.
+marker|1|HAVEDONE|We had the names written with a marker.|Імена нам написали маркером.|Имена нам написали маркером.
+martial|1|BEUSED|He's used to practicing martial arts every morning.|Він звик щоранку займатися бойовими мистецтвами.|Он привык каждое утро заниматься боевыми искусствами.
+mass|1|NDEF|The mass of people, who had been waiting all day, finally went in.|Маса людей, які чекали цілий день, нарешті зайшла.|Масса людей, которые ждали весь день, наконец вошла.
+mass|2|THEMORE|The greater the mass, the stronger the gravity.|Що більша маса, то сильніше тяжіння.|Чем больше масса, тем сильнее притяжение.
+master|1|FP|By the end of the year, she will have mastered the guitar.|До кінця року вона опанує гітару.|К концу года она освоит гитару.
+matching|1|WISH|She wishes she had matching shoes.|Вона хотіла б мати черевики в тон.|Она хотела бы туфли в тон.
+mate|1|MUSTH|His mates must have helped him move.|Мабуть, приятелі допомогли йому переїхати.|Наверное, приятели помогли ему переехать.
+means|1|C3|If we had had the means, we would have traveled more.|Якби в нас були кошти, ми б більше подорожували.|Если бы у нас были средства, мы бы больше путешествовали.
+measurement|1|SHDH|You should have taken the measurements first.|Тобі слід було спершу зняти мірки.|Тебе стоило сначала снять мерки.
+mechanical|1|MIGHTH|There could have been a mechanical problem.|Могла бути механічна несправність.|Могла быть механическая неисправность.
+membership|1|GETDONE|We got our gym membership renewed.|Нам продовжили абонемент у спортзал.|Нам продлили абонемент в спортзал.
+metaphor|1|ASIF|He talks in metaphors, as if he were a poet.|Він говорить метафорами, ніби поет.|Он говорит метафорами, будто поэт.
+military|1|PASTPC|Her father had been serving in the military for years.|Її батько роками служив у війську.|Её отец годами служил в армии.

@@ -1,0 +1,75 @@
+detour|1|C3|If we hadn't taken the detour, we would have arrived on time.|Якби ми не поїхали в об’їзд, то приїхали б вчасно.|Если бы мы не поехали в объезд, мы бы приехали вовремя.
+exaggerate|1|MUSTH|He must have exaggerated the story.|Мабуть, він перебільшив цю історію.|Наверное, он преувеличил эту историю.
+nutritious|1|WISH|We wish school lunches were more nutritious.|Шкода, що шкільні обіди не поживніші.|Жаль, что школьные обеды не питательнее.
+self-confident|1|C3|If she had been more self-confident, she would have spoken up.|Якби вона була впевненішою в собі, то висловилася б.|Если бы она была увереннее в себе, она бы высказалась.
+overpriced|1|SHDH|We shouldn't have bought such overpriced shoes.|Нам не слід було купувати таке задороге взуття.|Нам не стоило покупать такую слишком дорогую обувь.
+touchscreen|1|BEUSED|Kids are used to touchscreens and try to touch the TV.|Діти звикли до сенсорних екранів і пробують торкатися телевізора.|Дети привыкли к сенсорным экранам и пытаются трогать телевизор.
+pastime|1|NDEF|Fishing, which is his favorite pastime, relaxes him.|Риболовля, його улюблене заняття, допомагає йому розслабитися.|Рыбалка, его любимое занятие, помогает ему расслабиться.
+sociable|1|WISH|He wishes he were more sociable.|Він хотів би бути товариськішим.|Он хотел бы быть общительнее.
+talkative|1|ASIF|She was so talkative, as if she hadn't spoken to anyone for weeks.|Вона була така балакуча, ніби тижнями ні з ким не говорила.|Она была такой разговорчивой, будто неделями ни с кем не говорила.
+open-minded|1|THEMORE|The more open-minded you are, the more you learn.|Що відкритіший ти до нового, то більше дізнаєшся.|Чем более ты открыт новому, тем больше узнаёшь.
+immune system|1|MIGHTH|Stress might have weakened her immune system.|Можливо, стрес послабив її імунну систему.|Возможно, стресс ослабил её иммунную систему.
+artificial intelligence|1|FP|By 2030, artificial intelligence will have changed many jobs.|До 2030 року штучний інтелект змінить багато професій.|К 2030 году искусственный интеллект изменит многие профессии.
+appetizer|1|RATHER|We'd rather share an appetizer than order two.|Ми воліли б поділити одну закуску, ніж замовляти дві.|Мы бы лучше разделили одну закуску, чем заказывали две.
+brainstorm|1|SHDH|We should have brainstormed more ideas.|Нам слід було провести мозковий штурм і придумати більше ідей.|Нам стоило провести мозговой штурм и придумать больше идей.
+heatwave|1|PASTPC|It had been getting hotter for days before the heatwave.|Кілька днів перед аномальною спекою ставало дедалі гарячіше.|Несколько дней перед аномальной жарой становилось всё жарче.
+punctual|1|WISH|We wish he were more punctual.|Шкода, що він не пунктуальніший.|Жаль, что он не пунктуальнее.
+in other words|1|MUSTH|In other words, they must have known all along.|Іншими словами, вони, мабуть, знали весь час.|Иными словами, они, наверное, знали всё это время.
+as a result|1|PASTPC|He had been working too much and, as a result, got ill.|Він забагато працював і в результаті захворів.|Он слишком много работал и в результате заболел.
+narrow-minded|1|ASIF|He reacted as if he were very narrow-minded.|Він відреагував так, ніби в нього дуже вузькі погляди.|Он отреагировал так, будто у него очень узкие взгляды.
+fossil fuel|1|FP|By 2050, many countries will have stopped using fossil fuels.|До 2050 року багато країн відмовиться від викопного палива.|К 2050 году многие страны откажутся от ископаемого топлива.
+layover|1|C3|If the layover had been shorter, we would have arrived earlier.|Якби пересадка була коротша, ми б прибули раніше.|Если бы пересадка была короче, мы бы прибыли раньше.
+easygoing|1|NDEF|Our new boss, who is very easygoing, lets us work from home.|Наш новий начальник, дуже поступливий, дозволяє нам працювати з дому.|Наш новый начальник, который очень лёгкий в общении, разрешает нам работать из дома.
+fall in love|1|MUSTH|They must have fallen in love at first sight.|Мабуть, вони закохалися з першого погляду.|Наверное, они влюбились с первого взгляда.
+steering wheel|1|HAVEDONE|We had the steering wheel fixed.|Нам полагодили кермо.|Нам починили руль.
+master's degree|1|WISHPP|She wishes she had done a master's degree.|Вона шкодує, що не здобула ступеня магістра.|Она жалеет, что не получила степень магистра.
+greenhouse effect|1|SHDH|We should have done more to stop the greenhouse effect.|Нам слід було зробити більше, щоб зупинити парниковий ефект.|Нам стоило сделать больше, чтобы остановить парниковый эффект.
+entrée|1|RATHER|We'd rather skip the entrée and have dessert.|Ми воліли б пропустити основну страву й узяти десерт.|Мы бы лучше пропустили основное блюдо и взяли десерт.
+maternity leave|1|FP|By next spring, she will have returned from maternity leave.|До наступної весни вона повернеться з декретної відпустки.|К следующей весне она вернётся из декретного отпуска.
+bachelor's degree|1|C3|If he hadn't got a bachelor's degree, he wouldn't have found this job.|Якби він не здобув ступеня бакалавра, то не знайшов би цієї роботи.|Если бы он не получил степень бакалавра, он бы не нашёл эту работу.
+from time to time|1|BEUSED|We're used to working late from time to time.|Ми звикли час від часу працювати допізна.|Мы привыкли время от времени работать допоздна.
+carbon footprint|1|WISH|We wish our carbon footprint were smaller.|Шкода, що наш вуглецевий слід не менший.|Жаль, что наш углеродный след не меньше.
+sooner or later|1|FP|Sooner or later, they will have found out the truth.|Рано чи пізно вони дізнаються правду.|Рано или поздно они узнают правду.
+on the other hand|1|MIGHTH|On the other hand, it could have been worse.|З іншого боку, могло бути й гірше.|С другой стороны, могло быть и хуже.
+all of a sudden|1|PASTPC|We had been walking for an hour when, all of a sudden, it started to rain.|Ми йшли вже годину, коли раптом пішов дощ.|Мы шли уже час, когда вдруг пошёл дождь.
+as far as I know|1|MUSTH|As far as I know, they must have left already.|Наскільки я знаю, вони, мабуть, уже поїхали.|Насколько я знаю, они, наверное, уже уехали.
+absolute|1|IFONLY|If only we had absolute silence for an hour!|Якби ж у нас була годинка абсолютної тиші!|Если бы только у нас был час абсолютной тишины!
+acceptable|1|SHDH|His behavior wasn't acceptable — he should have said sorry.|Його поведінка була неприйнятна — йому слід було вибачитися.|Его поведение было неприемлемым — ему стоило извиниться.
+accidentally|1|MUSTH|Someone must have accidentally deleted the file.|Мабуть, хтось випадково видалив файл.|Наверное, кто-то случайно удалил файл.
+accompany|1|WISH|We wish we could accompany you to the airport.|Шкода, що ми не можемо провести тебе до аеропорту.|Жаль, что мы не можем проводить тебя в аэропорт.
+accurately|1|C3|If he had measured it accurately, the table would have fit.|Якби він точно виміряв, стіл би помістився.|Если бы он точно измерил, стол бы поместился.
+acid|1|MIGHTH|The acid could have damaged the floor.|Кислота могла пошкодити підлогу.|Кислота могла повредить пол.
+acquire|1|FP|By the end of the course, you will have acquired new skills.|До кінця курсу ти набудеш нових навичок.|К концу курса ты приобретёшь новые навыки.
+activate|1|SHDH|You should have activated the card first.|Тобі слід було спершу активувати картку.|Тебе стоило сначала активировать карту.
+actual|1|ASIF|The actual price was higher, as if they had added taxes.|Фактична ціна була вищою, ніби до неї додали податки.|Фактическая цена была выше, будто к ней добавили налоги.
+addiction|1|C3|If he hadn't got help, his addiction would have got worse.|Якби він не отримав допомоги, його залежність посилилася б.|Если бы он не получил помощь, его зависимость бы усилилась.
+additionally|1|GETDONE|Additionally, we got the windows cleaned.|Крім того, нам помили вікна.|Кроме того, нам помыли окна.
+adequately|1|SHDH|The staff should have been trained adequately.|Персонал мали належно навчити.|Персонал должны были надлежащим образом обучить.
+administration|1|NDEF|The administration, which is new, wants to change everything.|Адміністрація, нова, хоче все змінити.|Администрация, которая новая, хочет всё изменить.
+administration|2|PASTPC|She had been working in hospital administration for years.|Вона роками працювала в адміністрації лікарні.|Она годами работала в администрации больницы.
+adopt|1|C3|If they hadn't adopted her, she would have stayed in the orphanage.|Якби вони не вдочерили її, вона залишилася б у дитячому будинку.|Если бы они её не удочерили, она бы осталась в детском доме.
+adopt|2|WISHPP|The school wishes it had adopted the new rules earlier.|Школа шкодує, що не прийняла нових правил раніше.|Школа жалеет, что не приняла новые правила раньше.
+advance|1|THEMORE|The greater the advance in technology, the easier life becomes.|Що більший прогрес у технологіях, то легшим стає життя.|Чем больше прогресс в технологиях, тем легче становится жизнь.
+affair|1|MUSTH|It must have been a private affair.|Мабуть, це була особиста справа.|Наверное, это было личное дело.
+affair|2|WISHPP|He wishes he had never had the affair.|Він шкодує, що завів той роман.|Он жалеет, что завёл тот роман.
+afterwards|1|PASTPC|They had been arguing all day, but afterwards they apologized.|Вони сварилися цілий день, але згодом перепросили.|Они ссорились весь день, но потом извинились.
+agency|1|HAVEDONE|We had our trip organized by an agency.|Поїздку нам організувало агентство.|Поездку нам организовало агентство.
+aid|1|C3|If they hadn't received aid, many people would have died.|Якби вони не отримали допомоги, багато людей загинуло б.|Если бы они не получили помощь, многие люди погибли бы.
+aircraft|1|MIGHTH|The aircraft might have had a technical problem.|Можливо, у літака була технічна несправність.|Возможно, у самолёта была техническая неисправность.
+alien|1|ASIF|He looked at the phone as if it were an alien object.|Він дивився на телефон так, ніби це був інопланетний предмет.|Он смотрел на телефон так, будто это инопланетный предмет.
+amusing|1|NDEF|The story, which was very amusing, made everyone laugh.|Історія, дуже кумедна, розсмішила всіх.|История, которая была очень забавной, всех рассмешила.
+analyst|1|PASTPC|The analyst had been studying the data for weeks.|Аналітик тижнями вивчав дані.|Аналитик неделями изучал данные.
+ancestor|1|MUSTH|Our ancestors must have lived in this valley.|Мабуть, наші предки жили в цій долині.|Наверное, наши предки жили в этой долине.
+angle|1|SHDH|You should have taken the photo from a different angle.|Тобі слід було зробити фото з іншого ракурсу.|Тебе стоило сделать фото с другого ракурса.
+angle|2|BEUSED|Builders are used to measuring every angle.|Будівельники звикли вимірювати кожен кут.|Строители привыкли измерять каждый угол.
+animation|1|WISH|We wish we could make animation like that.|Шкода, що ми не вміємо робити такої анімації.|Жаль, что мы не умеем делать такую анимацию.
+anniversary|1|FP|By our next anniversary, we will have been married for ten years.|До нашої наступної річниці ми будемо в шлюбі десять років.|К нашей следующей годовщине мы будем женаты десять лет.
+appropriately|1|SHDH|You should have dressed appropriately for the interview.|Тобі слід було вдягтися доречно для співбесіди.|Тебе стоило одеться подобающе для собеседования.
+approval|1|GETDONE|We finally got the plan checked, and it received approval.|Нам нарешті перевірили план, і його схвалили.|Нам наконец проверили план, и его одобрили.
+arise|1|MIGHTH|Problems could have arisen at any time.|Проблеми могли виникнути будь-коли.|Проблемы могли возникнуть в любой момент.
+armed|1|C3|If the guards had been armed, the robbers wouldn't have come in.|Якби охоронці були озброєні, грабіжники не зайшли б.|Если бы охранники были вооружены, грабители бы не вошли.
+arms|1|WISH|We wish countries spent less on arms.|Шкода, що країни витрачають стільки на зброю.|Жаль, что страны тратят столько на оружие.
+arrow|1|BEUSED|We're used to following the arrows in the airport.|Ми звикли йти за стрілками в аеропорту.|Мы привыкли идти по стрелкам в аэропорту.
+artistic|1|IFONLY|If only we were as artistic as she is!|Якби ж ми були такі ж творчі, як вона!|Если бы только мы были такими же творческими, как она!
+artwork|1|HAVEDONE|We had the artwork framed.|Нам оформили твір мистецтва в рамку.|Нам оформили произведение искусства в раму.
+artwork|2|NDEF|The book's artwork, which is beautiful, was done by a student.|Ілюстрації до книжки, чудові, зробив студент.|Иллюстрации к книге, которые очень красивые, сделал студент.

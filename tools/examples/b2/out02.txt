@@ -1,0 +1,86 @@
+alternative|1|RATHER|We'd rather find an alternative route.|Ми воліли б знайти альтернативний маршрут.|Мы бы предпочли найти альтернативный маршрут.
+alternative|2|SHDH|We should have looked for an alternative.|Нам слід було пошукати альтернативу.|Нам стоило поискать альтернативу.
+capacity|1|NDEF|The stadium, which has a capacity of 50,000, was full.|Стадіон, що вміщує 50 000 людей, був заповнений.|Стадион, который вмещает 50 000 человек, был полон.
+capacity|2|WISH|We wish we had his capacity for hard work.|Шкода, що ми не маємо його здатності наполегливо працювати.|Жаль, что у нас нет его способности усердно работать.
+intelligence|1|ASIF|He spoke to us as if we had no intelligence.|Він говорив із нами так, ніби ми зовсім не тямимо.|Он говорил с нами так, будто у нас нет ума.
+environmental|1|SHDH|The factory should have thought about environmental problems.|Заводові слід було подумати про екологічні проблеми.|Заводу стоило подумать об экологических проблемах.
+crew|1|PASTPC|The crew had been working for twelve hours.|Екіпаж працював дванадцять годин.|Экипаж работал двенадцать часов.
+ensure|1|HAVEDONE|To ensure safety, we had the car checked.|Щоб гарантувати безпеку, ми віддали машину на перевірку.|Чтобы обеспечить безопасность, мы отдали машину на проверку.
+survey|1|FP|By Friday, we'll have finished the survey.|До п’ятниці ми завершимо опитування.|К пятнице мы закончим опрос.
+user|1|BEUSED|Users are used to getting free updates.|Користувачі звикли отримувати безкоштовні оновлення.|Пользователи привыкли получать бесплатные обновления.
+launch|1|FP|By June, they will have launched the new app.|До червня вони запустять новий застосунок.|К июню они запустят новое приложение.
+launch|2|C3|If the launch had gone wrong, the company would have lost millions.|Якби запуск пішов не так, компанія втратила б мільйони.|Если бы запуск пошёл не так, компания потеряла бы миллионы.
+originally|1|MUSTH|The house must have originally been a school.|Мабуть, спочатку будинок був школою.|Наверное, изначально дом был школой.
+originally|2|NDEF|Anna, who is originally from Kyiv, now lives in Berlin.|Анна, родом із Києва, тепер живе в Берліні.|Анна, которая родом из Киева, теперь живёт в Берлине.
+minimum|1|SHDH|They should have paid at least the minimum.|Їм слід було заплатити хоча б мінімум.|Им стоило заплатить хотя бы минимум.
+minimum|2|WISH|Workers wish the minimum wage were higher.|Працівники хотіли б, щоб мінімальна зарплата була вищою.|Работники хотели бы, чтобы минимальная зарплата была выше.
+transport|1|HAVEDONE|We had our furniture transported to the new flat.|Нам перевезли меблі до нової квартири.|Нам перевезли мебель в новую квартиру.
+transport|2|THEMORE|The better the public transport, the fewer cars there are.|Що кращий громадський транспорт, то менше машин.|Чем лучше общественный транспорт, тем меньше машин.
+scientific|1|NDEF|The study, which was very scientific, surprised everyone.|Дослідження, дуже наукове, усіх здивувало.|Исследование, которое было очень научным, всех удивило.
+appeal|1|MIGHTH|The idea might have appealed to younger people.|Можливо, ідея сподобалася б молодшим людям.|Возможно, идея понравилась бы людям помоложе.
+appeal|2|C3|If they had appealed for help, we would have come.|Якби вони звернулися по допомогу, ми б прийшли.|Если бы они обратились за помощью, мы бы пришли.
+factor|1|MUSTH|The weather must have been an important factor.|Мабуть, погода була важливим чинником.|Наверное, погода была важным фактором.
+payment|1|SHDH|You should have made the payment on time.|Тобі слід було здійснити платіж вчасно.|Тебе стоило внести платёж вовремя.
+sector|1|PASTPC|She had been working in the public sector for years.|Вона роками працювала в державному секторі.|Она годами работала в государственном секторе.
+strike|1|C3|If the workers hadn't gone on strike, the trains would have run.|Якби працівники не застрайкували, потяги ходили б.|Если бы работники не забастовали, поезда бы ходили.
+strike|2|MIGHTH|Lightning might have struck the tree.|Можливо, у дерево влучила блискавка.|Возможно, в дерево ударила молния.
+concern|1|NDEF|The problem, which concerns everyone, must be solved.|Проблему, яка стосується всіх, треба розв’язати.|Проблему, которая касается всех, нужно решить.
+concern|2|ASIF|He looked at us as if something concerned him.|Він дивився на нас так, ніби щось його турбувало.|Он смотрел на нас так, как будто что-то его беспокоило.
+concern|3|SHDH|They should have listened to our concerns.|Їм слід було прислухатися до нашого занепокоєння.|Им стоило прислушаться к нашим опасениям.
+relatively|1|BEUSED|We're relatively used to living in a small flat.|Ми порівняно звиклися жити в маленькій квартирі.|Мы относительно привыкли жить в маленькой квартире.
+finance|1|WISHPP|She wishes she had studied finance.|Вона шкодує, що не вивчала фінанси.|Она жалеет, что не изучала финансы.
+confidence|1|THEMORE|The more you practice, the more confidence you have.|Що більше практикуєшся, то більше впевненості.|Чем больше практикуешься, тем больше уверенности.
+urban|1|RATHER|They'd rather live in an urban area.|Вони воліли б жити в місті.|Они бы предпочли жить в городе.
+maintain|1|SHDH|They should have maintained the bridge better.|Їм слід було краще доглядати міст.|Им стоило лучше обслуживать мост.
+maintain|2|PASTPC|He had been maintaining that he was innocent for years.|Він роками стверджував, що невинний.|Он годами утверждал, что невиновен.
+split|1|C3|If we had split the bill, it would have been cheaper.|Якби ми розділили рахунок, було б дешевше.|Если бы мы разделили счёт, было бы дешевле.
+split|2|HAVEDONE|We had the wood split for the fire.|Нам накололи дров для багаття.|Нам раскололи дрова для костра.
+numerous|1|PASTPC|They had been trying numerous times before they succeeded.|Вони пробували безліч разів, поки не вдалося.|Они пробовали много раз, пока не получилось.
+specifically|1|SHDH|You should have asked specifically for a window seat.|Тобі слід було спеціально попросити місце біля вікна.|Тебе стоило специально попросить место у окна.
+revenue|1|FP|By the end of the year, revenue will have doubled.|До кінця року дохід подвоїться.|К концу года выручка удвоится.
+conflict|1|MIGHTH|The conflict could have been avoided.|Конфлікту можна було уникнути.|Конфликта можно было избежать.
+talent|1|IFONLY|If only we had her talent!|Якби ж у нас був її талант!|Если бы только у нас был её талант!
+approximately|1|FP|By then, approximately 500 people will have signed up.|На той час зареєструються приблизно 500 людей.|К тому времени зарегистрируются примерно 500 человек.
+phase|1|NDEF|The first phase, which took a year, is finished.|Перший етап, який тривав рік, завершено.|Первый этап, который занял год, завершён.
+determine|1|MUSTH|The police must have determined the cause by now.|Мабуть, поліція вже визначила причину.|Наверное, полиция уже определила причину.
+display|1|HAVEDONE|The museum had the paintings displayed in a new hall.|Музей виставив картини в новій залі.|Музей выставил картины в новом зале.
+display|2|WISH|We wish the phone had a bigger display.|Шкода, що в телефона не більший дисплей.|Жаль, что у телефона не больше дисплей.
+context|1|SHDH|You should have explained the context.|Тобі слід було пояснити контекст.|Тебе стоило объяснить контекст.
+crisis|1|C3|If the bank had been more careful, the crisis wouldn't have happened.|Якби банк був обережнішим, криза не сталася б.|Если бы банк был осторожнее, кризиса бы не случилось.
+jail|1|PASTPC|He had been waiting in jail for two years before the trial.|До суду він чекав у в’язниці два роки.|До суда он ждал в тюрьме два года.
+mayor|1|NDEF|The mayor, who was elected last year, opened the park.|Мер, обраний торік, відкрив парк.|Мэр, которого избрали в прошлом году, открыл парк.
+editor|1|HAVEDONE|We had the text checked by an editor.|Текст нам перевірив редактор.|Текст нам проверил редактор.
+capable|1|MIGHTH|He could have been capable of much more.|Він міг би бути здатним на значно більше.|Он мог бы быть способен на гораздо большее.
+desire|1|ASIF|She spoke with such desire, as if her life depended on it.|Вона говорила з таким бажанням, ніби від цього залежало її життя.|Она говорила с таким желанием, как будто от этого зависела её жизнь.
+seek|1|SHDH|They should have sought help earlier.|Їм слід було звернутися по допомогу раніше.|Им стоило обратиться за помощью раньше.
+essential|1|BEUSED|Kids are used to having essential things at hand.|Діти звикли мати все необхідне під рукою.|Дети привыкли иметь всё необходимое под рукой.
+relevant|1|MIGHTH|This information might have been relevant.|Ця інформація могла бути доречною.|Эта информация могла быть уместной.
+largely|1|NDEF|The town, which is largely Spanish-speaking, has its own festival.|Містечко, де здебільшого говорять іспанською, має власний фестиваль.|Городок, где в основном говорят по-испански, проводит свой фестиваль.
+statistics|1|MUSTH|The statistics must have been wrong.|Мабуть, статистика була неправильна.|Наверное, статистика была неверной.
+threat|1|C3|If they had seen the threat, they would have left.|Якби вони побачили загрозу, то поїхали б.|Если бы они увидели угрозу, они бы уехали.
+extreme|1|BEUSED|People in the north are used to extreme cold.|Люди на півночі звикли до сильного холоду.|Люди на севере привыкли к сильному холоду.
+maximum|1|FP|By the end of the day, we'll have reached the maximum.|До кінця дня ми досягнемо максимуму.|К концу дня мы достигнем максимума.
+maximum|2|SHDH|They should have set a maximum price.|Їм слід було встановити максимальну ціну.|Им стоило установить максимальную цену.
+corporation|1|PASTPC|The corporation had been growing for decades.|Корпорація десятиліттями розросталася.|Корпорация десятилетиями росла.
+bond|1|NDEF|The bond between the sisters, which is very strong, never changed.|Зв’язок між сестрами, дуже міцний, ніколи не змінювався.|Связь между сёстрами, которая очень крепкая, никогда не менялась.
+deserve|1|MUSTH|She must have deserved the prize.|Мабуть, вона заслужила нагороду.|Наверное, она заслужила награду.
+register|1|SHDH|You should have registered online.|Тобі слід було зареєструватися онлайн.|Тебе стоило зарегистрироваться онлайн.
+reasonable|1|WISH|We wish he were more reasonable.|Шкода, що він не розсудливіший.|Жаль, что он не рассудительнее.
+reasonable|2|GETDONE|We got the car painted at a reasonable price.|Нам пофарбували машину за прийнятну ціну.|Нам покрасили машину по приемлемой цене.
+instance|1|MIGHTH|For instance, you could have called.|Наприклад, можна було подзвонити.|Например, можно было позвонить.
+dedicated|1|NDEF|The nurses, who are very dedicated, worked all night.|Медсестри, дуже віддані справі, працювали всю ніч.|Медсёстры, которые очень преданы делу, работали всю ночь.
+definition|1|SHDH|You should have checked the definition.|Тобі слід було перевірити визначення.|Тебе стоило проверить определение.
+plot|1|WISHPP|We wish we hadn't read the plot before watching the film.|Шкода, що ми прочитали сюжет до перегляду фільму.|Жаль, что мы прочитали сюжет до просмотра фильма.
+represent|1|NDEF|The flag, which represents freedom, is red and white.|Прапор, що символізує свободу, червоно-білий.|Флаг, который символизирует свободу, красно-белый.
+possibility|1|MIGHTH|There might have been a possibility to change it.|Можливо, була змога це змінити.|Возможно, была возможность это изменить.
+academic|1|PASTPC|She had been doing academic research for years.|Вона роками займалася науковими дослідженнями.|Она годами занималась академическими исследованиями.
+storage|1|HAVEDONE|We had our furniture put into storage.|Наші меблі віддали на зберігання.|Нашу мебель отдали на хранение.
+storage|2|WISH|We wish our phone had more storage.|Шкода, що в нашому телефоні мало пам’яті.|Жаль, что в нашем телефоне мало памяти.
+accurate|1|SHDH|The report should have been more accurate.|Звіт мав би бути точнішим.|Отчёт должен был быть точнее.
+permanent|1|RATHER|She'd rather have a permanent job.|Вона воліла б мати постійну роботу.|Она бы предпочла постоянную работу.
+ultimately|1|FP|Ultimately, we'll have saved a lot of money.|Зрештою ми заощадимо чимало грошей.|В итоге мы сэкономим немало денег.
+category|1|MUSTH|This book must have been in the wrong category.|Мабуть, ця книжка була не в тій категорії.|Наверное, эта книга была не в той категории.
+employment|1|C3|If he had found employment, he wouldn't have moved.|Якби він знайшов роботу, то не переїхав би.|Если бы он нашёл работу, он бы не переехал.
+consumer|1|BEUSED|Consumers are used to fast delivery.|Споживачі звикли до швидкої доставки.|Потребители привыкли к быстрой доставке.
+victim|1|NDEF|The victim, who was 20, is now in hospital.|Потерпілий, якому 20 років, зараз у лікарні.|Пострадавший, которому 20 лет, сейчас в больнице.
+depression|1|MIGHTH|His tiredness could have been a sign of depression.|Його втома могла бути ознакою депресії.|Его усталость могла быть признаком депрессии.

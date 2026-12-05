@@ -1,0 +1,82 @@
+comprise|1|MUSTH|The team must have comprised ten people.|Мабуть, команда складалася з десяти людей.|Наверное, команда состояла из десяти человек.
+concentration|1|C3|If he hadn't lost concentration, he would have won.|Якби він не втратив зосередженості, то виграв би.|Если бы он не потерял концентрацию, он бы выиграл.
+concerned|1|NDEF|Her parents, who were concerned, called the police.|Її батьки, стурбовані, викликали поліцію.|Её родители, которые были обеспокоены, вызвали полицию.
+concrete|1|WISH|We wish we had more concrete evidence.|Шкода, що в нас немає конкретніших доказів.|Жаль, что у нас нет более конкретных доказательств.
+concrete|2|HAVEDONE|We had the garden path covered with concrete.|Нам залили садову доріжку бетоном.|Нам залили садовую дорожку бетоном.
+conduct|1|PASTPC|Scientists had been conducting the study for years.|Науковці роками проводили дослідження.|Учёные годами проводили исследование.
+conduct|2|ASIF|He waved his hands as if he were conducting an orchestra.|Він махав руками, ніби диригував оркестром.|Он махал руками, будто дирижировал оркестром.
+confusing|1|C3|If the signs hadn't been so confusing, we wouldn't have got lost.|Якби знаки не були такі заплутані, ми б не заблукали.|Если бы знаки не были такими запутанными, мы бы не заблудились.
+confusion|1|MIGHTH|The confusion might have been caused by the new schedule.|Можливо, плутанину спричинив новий розклад.|Возможно, путаницу вызвало новое расписание.
+conscious|1|MUSTH|He must have been conscious when they found him.|Мабуть, він був при тямі, коли його знайшли.|Наверное, он был в сознании, когда его нашли.
+conservative|1|BEUSED|Older voters are used to conservative ideas.|Старші виборці звикли до консервативних ідей.|Пожилые избиратели привыкли к консервативным идеям.
+consideration|1|SHDH|They should have given the plan more consideration.|Їм слід було ретельніше розглянути план.|Им стоило тщательнее рассмотреть план.
+consideration|2|WISHPP|We wish we had taken the weather into consideration.|Шкода, що ми не врахували погоди.|Жаль, что мы не учли погоду.
+conspiracy|1|ASIF|He talks as if everything were a conspiracy.|Він говорить так, ніби все — змова.|Он говорит так, будто всё — заговор.
+constantly|1|PASTPC|The phone had been ringing constantly all morning.|Телефон постійно дзвонив цілий ранок.|Телефон постоянно звонил всё утро.
+construct|1|FP|By 2030, they will have constructed a new airport.|До 2030 року вони збудують новий аеропорт.|К 2030 году они построят новый аэропорт.
+consultant|1|HAVEDONE|We had our business plan checked by a consultant.|Наш бізнес-план перевірив консультант.|Наш бизнес-план проверил консультант.
+contemporary|1|RATHER|We'd rather see contemporary art than old paintings.|Ми воліли б подивитися сучасне мистецтво, ніж старі картини.|Мы бы лучше посмотрели современное искусство, чем старые картины.
+controversial|1|SHDH|The minister shouldn't have made such a controversial statement.|Міністрові не слід було робити такої суперечливої заяви.|Министру не стоило делать такое спорное заявление.
+convenience|1|WISH|We wish we had the convenience of a car.|Шкода, що в нас немає машини — це так зручно.|Жаль, что у нас нет удобства машины.
+convention|1|C3|If we had gone to the convention, we would have met the author.|Якби ми поїхали на конференцію, то познайомилися б з автором.|Если бы мы поехали на конференцию, мы бы познакомились с автором.
+convention|2|BEUSED|They aren't used to our social conventions yet.|Вони ще не звикли до наших суспільних звичаїв.|Они ещё не привыкли к нашим общественным обычаям.
+conventional|1|MIGHTH|A conventional method might have worked better.|Можливо, традиційний метод спрацював би краще.|Возможно, традиционный метод сработал бы лучше.
+convinced|1|NDEF|Tom, who was convinced he was right, didn't listen.|Том, переконаний у своїй правоті, не слухав.|Том, который был убеждён в своей правоте, не слушал.
+convincing|1|THEMORE|The more convincing your argument, the more people agree.|Що переконливіший твій аргумент, то більше людей погоджуються.|Чем убедительнее твой довод, тем больше людей соглашаются.
+core|1|MUSTH|The core of the problem must have been money.|Мабуть, суть проблеми була в грошах.|Наверное, суть проблемы была в деньгах.
+corporate|1|WISHPP|She wishes she hadn't left her corporate job.|Вона шкодує, що пішла з корпоративної роботи.|Она жалеет, что ушла с корпоративной работы.
+corridor|1|PASTPC|They had been waiting in the corridor for an hour.|Вони чекали в коридорі годину.|Они ждали в коридоре час.
+council|1|SHDH|The council should have fixed the road.|Раді слід було відремонтувати дорогу.|Совету стоило отремонтировать дорогу.
+counter|1|RATHER|We'd rather pay at the counter.|Ми воліли б заплатити на касі.|Мы бы лучше заплатили на стойке.
+county|1|NDEF|The county, which is mostly farmland, has few towns.|В окрузі, переважно сільськогосподарському, мало міст.|В округе, который в основном сельскохозяйственный, мало городов.
+coverage|1|WISH|We wish the news coverage were more balanced.|Шкода, що висвітлення в новинах не збалансованіше.|Жаль, что освещение в новостях не сбалансированнее.
+coverage|2|C3|If there had been better phone coverage, we would have called.|Якби було краще покриття, ми б подзвонили.|Если бы было лучше покрытие, мы бы позвонили.
+crack|1|MUSTH|The crack must have appeared after the earthquake.|Мабуть, тріщина з’явилася після землетрусу.|Наверное, трещина появилась после землетрясения.
+creation|1|FP|By the end of the year, the creation of the park will have finished.|До кінця року створення парку завершиться.|К концу года создание парка завершится.
+criterion|1|SHDH|They should have used a different criterion.|Їм слід було використати інший критерій.|Им стоило использовать другой критерий.
+critic|1|MIGHTH|The critics might have been too harsh.|Можливо, критики були надто суворі.|Возможно, критики были слишком суровы.
+critical|1|ASIF|She looked at my work as if she were very critical.|Вона дивилася на мою роботу так, ніби дуже критично її оцінювала.|Она смотрела на мою работу так, будто очень критически её оценивала.
+critical|2|C3|If the doctors hadn't acted at that critical moment, he would have died.|Якби лікарі не діяли в той вирішальний момент, він би помер.|Если бы врачи не действовали в тот решающий момент, он бы умер.
+critically|1|SHDH|You should have thought more critically about the offer.|Тобі слід було критичніше подумати про пропозицію.|Тебе стоило критичнее подумать о предложении.
+critically|2|NDEF|The driver, who was critically injured, is in hospital.|Водій, тяжко травмований, у лікарні.|Водитель, который тяжело травмирован, в больнице.
+cue|1|MIGHTH|The actor might have missed his cue.|Можливо, актор пропустив свою репліку.|Возможно, актёр пропустил свою реплику.
+curve|1|C3|If he had slowed down on the curve, he wouldn't have crashed.|Якби він пригальмував на повороті, то не розбився б.|Если бы он притормозил на повороте, он бы не разбился.
+curved|1|WISH|We wish the sofa were curved.|Шкода, що диван не вигнутий.|Жаль, что диван не изогнутый.
+darkness|1|BEUSED|Our eyes weren't used to the darkness.|Наші очі не звикли до темряви.|Наши глаза не привыкли к темноте.
+deadly|1|MUSTH|The snake must have been deadly.|Мабуть, змія була смертельно небезпечна.|Наверное, змея была смертельно опасна.
+dealer|1|HAVEDONE|We had the car checked by the dealer.|Машину нам перевірив дилер.|Машину нам проверил дилер.
+deck|1|PASTPC|The passengers had been sitting on the deck all afternoon.|Пасажири сиділи на палубі весь день.|Пассажиры сидели на палубе весь день.
+deck|2|IFONLY|If only we had a deck of cards!|Якби ж у нас була колода карт!|Если бы только у нас была колода карт!
+declare|1|SHDH|You should have declared the goods at customs.|Тобі слід було задекларувати товари на митниці.|Тебе стоило задекларировать товары на таможне.
+defense|1|WISHPP|The team wishes it had played better defense.|Команда шкодує, що не грала краще в обороні.|Команда жалеет, что не играла лучше в обороне.
+defender|1|C3|If the defender had stopped him, they wouldn't have lost.|Якби захисник його зупинив, вони не програли б.|Если бы защитник его остановил, они бы не проиграли.
+deliberate|1|MUSTH|It must have been a deliberate mistake.|Мабуть, це була навмисна помилка.|Наверное, это была намеренная ошибка.
+delighted|1|NDEF|Grandma, who was delighted with the gift, hugged everyone.|Бабуся, у захваті від подарунка, всіх обійняла.|Бабушка, которая была в восторге от подарка, всех обняла.
+democratic|1|WISH|They wish their country were more democratic.|Вони хотіли б, щоб їхня країна була демократичнішою.|Они хотели бы, чтобы их страна была демократичнее.
+demonstration|1|PASTPC|People had been preparing for the demonstration for weeks.|Люди тижнями готувалися до демонстрації.|Люди неделями готовились к демонстрации.
+demonstration|2|MIGHTH|The demonstration of the product could have been better.|Показ продукту міг бути кращим.|Показ продукта мог быть лучше.
+depart|1|FP|By the time we arrive, the train will have departed.|Поки ми приїдемо, потяг уже відправиться.|Пока мы приедем, поезд уже отправится.
+dependent|1|BEUSED|Kids are used to being dependent on their parents.|Діти звикли залежати від батьків.|Дети привыкли зависеть от родителей.
+depressing|1|ASIF|The weather was so depressing, as if winter would never end.|Погода була така гнітюча, ніби зима ніколи не скінчиться.|Погода была такой гнетущей, будто зима никогда не кончится.
+depth|1|MIGHTH|The depth of the lake might have been more than 50 meters.|Глибина озера могла сягати понад 50 метрів.|Глубина озера могла превышать 50 метров.
+desperately|1|WISH|They desperately wish they had a house of their own.|Вони дуже хотіли б мати власний будинок.|Они очень хотели бы иметь собственный дом.
+destruction|1|C3|If the storm had been stronger, the destruction would have been worse.|Якби буря була сильнішою, руйнування були б більші.|Если бы буря была сильнее, разрушения были бы больше.
+detailed|1|SHDH|You should have given a more detailed answer.|Тобі слід було дати детальнішу відповідь.|Тебе стоило дать более подробный ответ.
+determination|1|MUSTH|It must have taken great determination.|Мабуть, для цього потрібна була велика рішучість.|Наверное, для этого понадобилась большая решимость.
+differ|1|MIGHTH|Their opinions might have differed.|Можливо, їхні думки різнилися.|Возможно, их мнения расходились.
+disability|1|NDEF|Anna, who has a disability, works as a teacher.|Анна, яка має інвалідність, працює вчителькою.|Анна, у которой инвалидность, работает учительницей.
+disabled|1|SHDH|The building should have had access for disabled people.|Будівля мала б мати доступ для людей з інвалідністю.|В здании должен был быть доступ для людей с инвалидностью.
+disagreement|1|WISHPP|They wish they hadn't had that disagreement.|Вони шкодують, що тоді посперечалися.|Они жалеют, что тогда поспорили.
+disappoint|1|C3|If he had failed, he would have disappointed his parents.|Якби він провалився, то розчарував би батьків.|Если бы он провалился, он бы разочаровал родителей.
+disk|1|HAVEDONE|We had the old disk replaced with a new one.|Нам замінили старий диск на новий.|Нам заменили старый диск на новый.
+disorder|1|MIGHTH|His sleep disorder might have caused the accident.|Можливо, аварію спричинив його розлад сну.|Возможно, аварию вызвало его расстройство сна.
+disorder|2|ASIF|The room was in disorder, as if a storm had passed through it.|У кімнаті був безлад, ніби там пронеслася буря.|В комнате был беспорядок, будто там пронеслась буря.
+distant|1|RATHER|We'd rather visit distant countries than stay home.|Ми воліли б відвідувати далекі країни, ніж сидіти вдома.|Мы бы лучше посещали далёкие страны, чем сидели дома.
+distribute|1|FP|By Friday, we'll have distributed all the leaflets.|До п’ятниці ми роздамо всі листівки.|К пятнице мы раздадим все листовки.
+distribution|1|SHDH|The distribution of food should have been fairer.|Розподіл їжі мав бути справедливішим.|Распределение еды должно было быть справедливее.
+diversity|1|THEMORE|The greater the diversity, the richer the culture.|Що більше різноманіття, то багатша культура.|Чем больше разнообразие, тем богаче культура.
+division|1|PASTPC|She had been working in the sales division for years.|Вона роками працювала у відділі продажів.|Она годами работала в отделе продаж.
+division|2|BEUSED|The kids aren't used to doing division yet.|Діти ще не звикли до ділення.|Дети ещё не привыкли к делению.
+domestic|1|WISH|We wish we didn't have to do so much domestic work.|Шкода, що нам доводиться стільки працювати по дому.|Жаль, что нам приходится столько работать по дому.
+domestic|2|C3|If we had taken a domestic flight, it would have been cheaper.|Якби ми полетіли внутрішнім рейсом, було б дешевше.|Если бы мы полетели внутренним рейсом, было бы дешевле.
+dominate|1|MUSTH|The team must have dominated the whole game.|Мабуть, команда домінувала всю гру.|Наверное, команда доминировала всю игру.

@@ -88,6 +88,16 @@ for f, n, l in rows.values():
                 'HADB': lambda: re.search(r"\b(had|'d) better\b", low), 'BOTH': lambda: re.search(r'\b(both|either|neither)\b', low), 'ALL': lambda: re.search(r'\b(all|every|each)\b', low),
                 'SODO': lambda: re.search(r'\b(so|neither|nor) (do|does|did|am|is|are|can|have|has|was|were|will|would) (i|we|they|he|she|you|the|my|our|\w+)\b', low),
                 'VBOTH': lambda: re.search(r'\b(start|began|begin|like|love|hate|continue|prefer)\w* (to \w+|\w+ing)\b', low), 'WHOLE': lambda: 'whole' in low,
+                'C3': lambda: 'C3' in hs or (re.search(r'\bif\b', low) and re.search(r"\b(would|could|might|wouldn't|couldn't|'d) (not )?have\b", low)),
+                'SHDH': lambda: re.search(r"\bshould(n't)? (not )?have\b", low), 'MUSTH': lambda: re.search(r"\b(must|can't|cannot|couldn't|mustn't) (not |\w+ )?have\b", low),
+                'MIGHTH': lambda: re.search(r"\b(might|may|could)( not| \w+)? have\b", low), 'WISH': lambda: re.search(r'\bwish(es|ed)?\b', low),
+                'NDEF': lambda: re.search(r',\s*(who|which|whose|where|whom|when)\b', low), 'PASTPC': lambda: re.search(r"\b(had|'d) (not |\w+ )?been \w+ing\b", low),
+                'FP': lambda: re.search(r"\b(will|'ll|won't) (\w+ )?have \w+", low),
+                'BEUSED': lambda: re.search(r"\b(am|is|are|was|were|'m|'s|'re|be|been|get|got|getting|gets|aren't|isn't|wasn't|weren't) (\w+ ){0,2}used to\b", low),
+                'HAVEDONE': lambda: re.search(r"\b(have|has|had|having|'ve)\b (my|our|the|their|his|her|its|a|an|your|it|them) (\w+ ){0,4}\w+(ed|en|ut|ne|wn|ght|t|id|de)\b", low),
+                'GETDONE': lambda: re.search(r"\b(get|got|getting|gets)\b (my|our|the|their|his|her|its|a|an|your|it|them) (\w+ ){0,4}\w+(ed|en|ut|ne|wn|ght|t|id|de)\b", low),
+                'WISHPP': lambda: re.search(r"\bwish(es|ed)?\b.*\b(had|hadn't) \w+", low), 'RATHER': lambda: re.search(r"\b(would|'d) rather\b", low),
+                'ASIF': lambda: re.search(r'\bas (if|though)\b', low), 'IFONLY': lambda: 'if only' in low, 'THEMORE': lambda: re.search(r'\bthe (more|less|\w+er)\b.*,\s*the (more|less|\w+er)\b', low),
                 'ADV': lambda: re.search(r"\b\w{3,}ly\b|\b(well|hard|fast|late|early)\b", low)}.get(rule)
         if need and not need(): w(f'правила {rule} не видно в примере: {en}')
         if g > LV[level] and (word.lower(), why) not in ALLOW.get(level, set()) and not (why == 'PASS_PRES' and re.search(r'\b(is|are) (closed|broken|open|made|done)\b', en.lower()) and level == 'A1'): w(f'грамматика выше уровня ({why}): {en}')

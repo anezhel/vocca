@@ -1,0 +1,62 @@
+terrorism|1|NDEF|Terrorism, which affects many countries, is a global problem.|Тероризм, від якого потерпає багато країн, — глобальна проблема.|Терроризм, от которого страдают многие страны, — глобальная проблема.
+terrorist|1|MIGHTH|The attack could have been planned by terrorists.|Напад могли спланувати терористи.|Нападение могли спланировать террористы.
+testing|1|SHDH|They should have done more testing before the launch.|Їм слід було більше тестувати перед запуском.|Им стоило больше тестировать перед запуском.
+theft|1|HAVEDONE|After the theft, we had the locks changed.|Після крадіжки нам поміняли замки.|После кражи нам поменяли замки.
+therapist|1|WISHPP|He wishes he had seen a therapist earlier.|Він шкодує, що не звернувся до психотерапевта раніше.|Он жалеет, что не обратился к психотерапевту раньше.
+timing|1|MUSTH|The timing must have been wrong.|Мабуть, час обрали невдало.|Наверное, время выбрали неудачно.
+tissue|1|WISH|We wish we had a tissue right now.|Шкода, що в нас зараз немає серветки.|Жаль, что у нас сейчас нет салфетки.
+tissue|2|MIGHTH|The tissue could have been damaged.|Тканина могла бути пошкоджена.|Ткань могла быть повреждена.
+ton|1|ASIF|The bag felt as if it weighed a ton.|Сумка була така важка, ніби важила тонну.|Сумка была такой тяжёлой, будто весила тонну.
+ton|2|PASTPC|We had been doing tons of homework all week.|Ми цілий тиждень робили купу домашніх завдань.|Мы всю неделю делали кучу домашних заданий.
+trading|1|BEUSED|They're used to trading online.|Вони звикли торгувати онлайн.|Они привыкли торговать онлайн.
+tragedy|1|C3|If they had listened, the tragedy wouldn't have happened.|Якби вони послухали, трагедії не сталося б.|Если бы они послушали, трагедии бы не произошло.
+tragic|1|SHDH|The tragic accident should have been prevented.|Трагічній аварії мали б запобігти.|Трагическую аварию стоило предотвратить.
+transition|1|FP|By next year, the company will have completed the transition.|До наступного року компанія завершить перехід.|К следующему году компания завершит переход.
+transmit|1|MUSTH|The virus must have been transmitted through water.|Мабуть, вірус передався через воду.|Наверное, вирус передался через воду.
+transportation|1|WISH|We wish public transportation were cheaper.|Шкода, що громадський транспорт не дешевший.|Жаль, что общественный транспорт не дешевле.
+treasure|1|IFONLY|If only we could find the treasure!|Якби ж ми могли знайти скарб!|Если бы только мы могли найти клад!
+tribe|1|NDEF|The tribe, whose members live by the river, fish every day.|Плем’я, яке живе біля річки, щодня рибалить.|Племя, члены которого живут у реки, рыбачит каждый день.
+trillion|1|THEMORE|The more the country borrows, the closer the debt gets to a trillion.|Що більше країна позичає, то ближче борг до трильйона.|Чем больше страна занимает, тем ближе долг к триллиону.
+troop|1|PASTPC|The troops had been marching for two days.|Війська марширували два дні.|Войска маршировали два дня.
+tropical|1|RATHER|We'd rather spend the winter on a tropical island.|Ми воліли б провести зиму на тропічному острові.|Мы бы лучше провели зиму на тропическом острове.
+truly|1|WISHPP|We truly wish we had come.|Нам щиро шкода, що ми не прийшли.|Нам искренне жаль, что мы не пришли.
+tsunami|1|C3|If the warning had come earlier, the tsunami wouldn't have killed so many people.|Якби попередження надійшло раніше, цунамі не забрало б стільки життів.|Если бы предупреждение пришло раньше, цунами не унесло бы столько жизней.
+tune|1|BEUSED|We're used to hearing the same tune every morning.|Ми звикли щоранку чути ту саму мелодію.|Мы привыкли каждое утро слышать одну и ту же мелодию.
+tunnel|1|MIGHTH|The workers could have been trapped in the tunnel.|Робітники могли опинитися в пастці в тунелі.|Рабочие могли оказаться в ловушке в туннеле.
+unacceptable|1|SHDH|They should have said it was unacceptable.|Їм слід було сказати, що це неприйнятно.|Им стоило сказать, что это неприемлемо.
+unconscious|1|MUSTH|He must have been unconscious for a few minutes.|Мабуть, він кілька хвилин був непритомний.|Наверное, он несколько минут был без сознания.
+unexpected|1|ASIF|The news was so unexpected, as if it had come from nowhere.|Новина була така несподівана, ніби взялася нізвідки.|Новость была такой неожиданной, будто взялась из ниоткуда.
+unfortunate|1|WISHPP|We wish we hadn't made that unfortunate choice.|Шкода, що ми зробили той невдалий вибір.|Жаль, что мы сделали тот неудачный выбор.
+unity|1|C3|If there had been more unity, the team would have won.|Якби було більше єдності, команда перемогла б.|Если бы было больше единства, команда бы победила.
+universal|1|WISH|We wish there were a universal charger.|Шкода, що немає універсального зарядного.|Жаль, что нет универсальной зарядки.
+universe|1|FP|By then, the universe will have existed for 14 billion years.|На той час всесвіт існуватиме 14 мільярдів років.|К тому времени вселенная будет существовать 14 миллиардов лет.
+unknown|1|NDEF|The painter, whose name is unknown, lived in the 15th century.|Художник, чиє ім’я невідоме, жив у XV столітті.|Художник, чьё имя неизвестно, жил в XV веке.
+upper|1|GETDONE|We got the upper floor painted.|Нам пофарбували верхній поверх.|Нам покрасили верхний этаж.
+upwards|1|MIGHTH|Prices might have moved upwards.|Можливо, ціни пішли вгору.|Возможно, цены пошли вверх.
+usage|1|SHDH|You should have checked your data usage.|Тобі слід було перевірити використання трафіку.|Тебе стоило проверить расход трафика.
+variation|1|MUSTH|There must have been some variation in temperature.|Мабуть, температура трохи коливалася.|Наверное, температура немного колебалась.
+vertical|1|HAVEDONE|We had the vertical blinds installed.|Нам установили вертикальні жалюзі.|Нам установили вертикальные жалюзи.
+via|1|RATHER|We'd rather fly via Warsaw.|Ми воліли б летіти через Варшаву.|Мы бы лучше полетели через Варшаву.
+victory|1|C3|If they had scored, they would have celebrated a victory.|Якби вони забили, то святкували б перемогу.|Если бы они забили, они бы праздновали победу.
+vision|1|HAVEDONE|We had our vision tested.|Нам перевірили зір.|Нам проверили зрение.
+vision|2|WISH|We wish the company had a clearer vision.|Шкода, що компанія не має чіткішого бачення.|Жаль, что у компании нет более чёткого видения.
+visual|1|ASIF|The film looked as if it were a visual poem.|Фільм виглядав, наче візуальна поема.|Фильм выглядел, будто визуальная поэма.
+vital|1|SHDH|They should have known the meeting was vital.|Їм слід було знати, що зустріч життєво важлива.|Им стоило знать, что встреча жизненно важна.
+voting|1|FP|By evening, most people will have finished voting.|До вечора більшість людей проголосує.|К вечеру большинство людей проголосует.
+warming|1|THEMORE|The warmer the planet gets, the faster the ice melts — that's global warming.|Що тепліша планета, то швидше тане лід — це глобальне потепління.|Чем теплее планета, тем быстрее тает лёд — это глобальное потепление.
+weakness|1|MIGHTH|His weakness could have been caused by the illness.|Його слабкість могла бути спричинена хворобою.|Его слабость могла быть вызвана болезнью.
+wealth|1|NDEF|His wealth, which he made in oil, is huge.|Його статок, здобутий на нафті, величезний.|Его состояние, которое он заработал на нефти, огромно.
+wealthy|1|WISH|They wish they were wealthy.|Вони хотіли б бути заможними.|Они хотели бы быть богатыми.
+weekly|1|BEUSED|We're used to our weekly meetings.|Ми звикли до щотижневих зустрічей.|Мы привыкли к еженедельным встречам.
+welfare|1|MUSTH|The government must have cared about their welfare.|Мабуть, уряд дбав про їхній добробут.|Наверное, правительство заботилось об их благополучии.
+welfare|2|C3|Without welfare, the family would have struggled if the parents had lost their jobs.|Без соціальної допомоги родині було б важко, якби батьки втратили роботу.|Без социальной помощи семье было бы трудно, если бы родители потеряли работу.
+wheat|1|PASTPC|Farmers had been growing wheat here for centuries.|Фермери вирощували тут пшеницю століттями.|Фермеры выращивали здесь пшеницу веками.
+wherever|1|ASIF|Wherever we went, people looked at us as if we were famous.|Куди б ми не пішли, люди дивилися на нас, ніби ми знаменитості.|Куда бы мы ни пошли, люди смотрели на нас, будто мы знаменитости.
+whoever|1|MUSTH|Whoever did this must have had a key.|Хто б це не зробив, у нього, мабуть, був ключ.|Кто бы это ни сделал, у него, наверное, был ключ.
+whom|1|NDEF|The woman, whom we met yesterday, is a doctor.|Жінка, з якою ми вчора познайомилися, — лікарка.|Женщина, с которой мы вчера познакомились, — врач.
+widely|1|SHDH|They should have advertised the event more widely.|Їм слід було ширше рекламувати подію.|Им стоило шире рекламировать мероприятие.
+willing|1|C3|If they had been willing to help, we would have finished sooner.|Якби вони були готові допомогти, ми б закінчили раніше.|Если бы они были готовы помочь, мы бы закончили раньше.
+wire|1|GETDONE|We got the wires hidden behind the wall.|Нам сховали дроти в стіну.|Нам спрятали провода в стену.
+workforce|1|FP|By 2030, the workforce will have doubled.|До 2030 року кількість працівників подвоїться.|К 2030 году количество работников удвоится.
+worm|1|BEUSED|The kids are used to finding worms in the garden.|Діти звикли знаходити черв’яків у саду.|Дети привыкли находить червей в саду.
+zone|1|WISHPP|They wish they hadn't parked in the no-parking zone.|Вони шкодують, що припаркувалися в забороненій зоні.|Они жалеют, что припарковались в запрещённой зоне.

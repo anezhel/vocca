@@ -1,0 +1,77 @@
+tolerate|1|BEUSED|We're used to the noise, but we can't tolerate it at night.|Ми звикли до шуму, але вночі не можемо його терпіти.|Мы привыкли к шуму, но ночью не можем его терпеть.
+thoughtful|1|MUSTH|It must have been very thoughtful of her to bring flowers.|Мабуть, це було дуже дбайливо з її боку — принести квіти.|Наверное, это было очень заботливо с её стороны — принести цветы.
+thoughtful|2|ASIF|He looked thoughtful, as if he were remembering something.|Він мав задумливий вигляд, ніби щось пригадував.|Он выглядел задумчивым, будто что-то вспоминал.
+entertain|1|HAVEDONE|We had the kids entertained by a clown.|Дітей нам розважав клоун.|Детей нам развлекал клоун.
+entertain|2|WISH|We wish we had a bigger flat to entertain guests.|Шкода, що в нас немає більшої квартири, щоб приймати гостей.|Жаль, что у нас нет квартиры побольше, чтобы принимать гостей.
+straightforward|1|C3|If the instructions had been more straightforward, we wouldn't have got lost.|Якби інструкції були простіші, ми б не заплуталися.|Если бы инструкции были проще, мы бы не запутались.
+straightforward|2|WISH|We wish he were more straightforward with us.|Шкода, що він не прямолінійніший із нами.|Жаль, что он не прямее с нами.
+despair|1|PASTPC|They had been searching for days and were close to despair.|Вони шукали кілька днів і були близькі до відчаю.|Они искали несколько дней и были близки к отчаянию.
+confess|1|SHDH|He should have confessed earlier.|Йому слід було зізнатися раніше.|Ему стоило признаться раньше.
+competitor|1|MIGHTH|A competitor might have copied our idea.|Можливо, конкурент скопіював нашу ідею.|Возможно, конкурент скопировал нашу идею.
+spoiled|1|IFONLY|If only the kids weren't so spoiled!|Якби ж діти не були такі розпещені!|Если бы только дети не были так избалованы!
+spoiled|2|MUSTH|The milk must have spoiled in the heat.|Мабуть, молоко зіпсувалося на спеці.|Наверное, молоко испортилось на жаре.
+obesity|1|THEMORE|The more sugar kids eat, the higher the risk of obesity.|Що більше цукру їдять діти, то вищий ризик ожиріння.|Чем больше сахара едят дети, тем выше риск ожирения.
+cuisine|1|BEUSED|They aren't used to spicy cuisine.|Вони не звикли до гострої кухні.|Они не привыкли к острой кухне.
+melody|1|WISH|We wish we could remember the melody.|Шкода, що ми не можемо пригадати мелодію.|Жаль, что мы не можем вспомнить мелодию.
+absorb|1|C3|If the ground had absorbed the water, there wouldn't have been a flood.|Якби земля вбрала воду, повені не було б.|Если бы земля впитала воду, наводнения бы не было.
+interpret|1|GETDONE|We got the speech interpreted into English.|Промову нам переклали англійською.|Речь нам перевели на английский.
+in addition|1|FP|In addition, by May we'll have opened two new shops.|Крім того, до травня ми відкриємо два нові магазини.|Кроме того, к маю мы откроем два новых магазина.
+epidemic|1|MIGHTH|The epidemic could have been stopped earlier.|Епідемію можна було зупинити раніше.|Эпидемию можно было остановить раньше.
+wardrobe|1|HAVEDONE|We had a new wardrobe built in the bedroom.|Нам зробили нову шафу в спальні.|Нам сделали новый шкаф в спальне.
+wardrobe|2|WISH|She wishes she had a bigger wardrobe.|Вона хотіла б більший гардероб.|Она хотела бы больший гардероб.
+confront|1|SHDH|She should have confronted him about the lie.|Їй слід було поговорити з ним віч-на-віч про брехню.|Ей стоило поговорить с ним начистоту о лжи.
+restrict|1|RATHER|We'd rather not restrict the kids too much.|Ми воліли б не обмежувати дітей надто сильно.|Мы бы предпочли не ограничивать детей слишком сильно.
+cooperate|1|C3|If they had cooperated, they would have finished faster.|Якби вони співпрацювали, то закінчили б швидше.|Если бы они сотрудничали, они бы закончили быстрее.
+cautious|1|NDEF|My dad, who is very cautious, always drives slowly.|Мій тато, дуже обережний, завжди їздить повільно.|Мой папа, который очень осторожный, всегда ездит медленно.
+hygiene|1|BEUSED|Doctors are used to strict hygiene rules.|Лікарі звикли до суворих правил гігієни.|Врачи привыкли к строгим правилам гигиены.
+negotiation|1|PASTPC|The negotiations had been going on for weeks.|Переговори тривали тижнями.|Переговоры шли неделями.
+ecosystem|1|MUSTH|The new species must have damaged the ecosystem.|Мабуть, новий вид пошкодив екосистему.|Наверное, новый вид повредил экосистему.
+tenant|1|SHDH|The tenant should have paid the rent on time.|Орендареві слід було сплатити оренду вчасно.|Арендатору стоило заплатить за аренду вовремя.
+exclude|1|WISHPP|They wish they hadn't excluded him from the game.|Вони шкодують, що виключили його з гри.|Они жалеют, что исключили его из игры.
+viewer|1|MIGHTH|Some viewers might have found the film too long.|Деяким глядачам фільм міг здатися задовгим.|Некоторым зрителям фильм мог показаться слишком длинным.
+embarrassment|1|ASIF|He turned red with embarrassment, as if everyone were laughing at him.|Він почервонів від ніяковості, ніби всі з нього сміялися.|Он покраснел от смущения, будто все над ним смеялись.
+seminar|1|FP|By Friday, we'll have attended three seminars.|До п’ятниці ми відвідаємо три семінари.|К пятнице мы посетим три семинара.
+stubborn|1|WISH|We wish he weren't so stubborn.|Шкода, що він такий упертий.|Жаль, что он такой упрямый.
+cancellation|1|C3|If we had known about the cancellation, we wouldn't have gone to the airport.|Якби ми знали про скасування, то не поїхали б в аеропорт.|Если бы мы знали об отмене, мы бы не поехали в аэропорт.
+greedy|1|MUSTH|He must have been very greedy to take all the money.|Мабуть, він був дуже жадібний, якщо забрав усі гроші.|Наверное, он был очень жадным, раз забрал все деньги.
+naive|1|WISHPP|We wish we hadn't been so naive.|Шкода, що ми були такі наївні.|Жаль, что мы были такими наивными.
+telescope|1|IFONLY|If only we had a telescope to see the stars!|Якби ж у нас був телескоп, щоб бачити зірки!|Если бы только у нас был телескоп, чтобы видеть звёзды!
+vivid|1|ASIF|She remembers it as if it were a vivid dream.|Вона пам’ятає це, ніби яскравий сон.|Она помнит это, будто яркий сон.
+arrogant|1|NDEF|The new manager, who is quite arrogant, doesn't listen to anyone.|Новий менеджер, досить зарозумілий, нікого не слухає.|Новый менеджер, который довольно высокомерен, никого не слушает.
+vain|1|RATHER|He'd rather look good than feel comfortable — he's so vain.|Він волів би мати гарний вигляд, ніж почуватися зручно, — такий самозакоханий.|Он бы лучше хорошо выглядел, чем удобно себя чувствовал, — такой самовлюблённый.
+jealousy|1|C3|If it hadn't been for his jealousy, they would have stayed together.|Якби не його ревнощі, вони залишилися б разом.|Если бы не его ревность, они бы остались вместе.
+jealousy|2|WISH|She wishes she didn't feel jealousy towards her sister.|Вона хотіла б не заздрити сестрі.|Она хотела бы не завидовать сестре.
+baggage|1|GETDONE|We got our baggage sent to the hotel.|Наш багаж відправили до готелю.|Наш багаж отправили в отель.
+renovation|1|FP|By summer, the renovation will have finished.|До літа ремонт завершиться.|К лету ремонт завершится.
+worthwhile|1|MIGHTH|The trip might have been worthwhile after all.|Можливо, поїздка все-таки була того варта.|Возможно, поездка всё-таки того стоила.
+bankrupt|1|C3|If they hadn't got a loan, the company would have gone bankrupt.|Якби вони не отримали кредит, компанія збанкрутувала б.|Если бы они не получили кредит, компания бы обанкротилась.
+sorrow|1|ASIF|She spoke with sorrow, as if she had lost everything.|Вона говорила зі смутком, ніби втратила все.|Она говорила с печалью, будто потеряла всё.
+shrink|1|MUSTH|The sweater must have shrunk in the wash.|Мабуть, светр сів після прання.|Наверное, свитер сел после стирки.
+slogan|1|SHDH|They should have chosen a shorter slogan.|Їм слід було обрати коротше гасло.|Им стоило выбрать более короткий слоган.
+insecure|1|BEUSED|He's insecure and isn't used to speaking in public.|Він невпевнений у собі й не звик виступати на публіці.|Он неуверен в себе и не привык выступать на публике.
+body language|1|MIGHTH|Her body language might have shown she was nervous.|Її мова тіла могла показати, що вона нервує.|Её язык тела мог показать, что она нервничает.
+disadvantage|1|WISH|We wish the plan didn't have so many disadvantages.|Шкода, що план має стільки недоліків.|Жаль, что у плана столько недостатков.
+energetic|1|IFONLY|If only we were as energetic as the kids!|Якби ж ми були такі енергійні, як діти!|Если бы только мы были такими энергичными, как дети!
+respectful|1|SHDH|The fans should have been more respectful.|Уболівальникам слід було поводитися шанобливіше.|Болельщикам стоило вести себя уважительнее.
+predator|1|PASTPC|The predator had been following the deer for hours.|Хижак годинами переслідував оленя.|Хищник часами преследовал оленя.
+accuse|1|WISHPP|She wishes she hadn't accused him.|Вона шкодує, що звинуватила його.|Она жалеет, что обвинила его.
+distract|1|MUSTH|Something must have distracted the driver.|Мабуть, щось відволікло водія.|Наверное, что-то отвлекло водителя.
+illustrate|1|HAVEDONE|They had the book illustrated by a famous artist.|Книжку їм проілюстрував відомий художник.|Книгу им проиллюстрировал известный художник.
+delegate|1|C3|If he had delegated some tasks, he wouldn't have been so tired.|Якби він доручив комусь частину завдань, то не втомився б так.|Если бы он поручил кому-то часть задач, он бы так не устал.
+misunderstanding|1|MIGHTH|It might have been a misunderstanding.|Можливо, це було непорозуміння.|Возможно, это было недоразумение.
+moody|1|NDEF|Teenagers, who are often moody, need patience.|Підліткам, які часто бувають похмурі, потрібне терпіння.|Подросткам, которые часто бывают угрюмы, нужно терпение.
+side effect|1|SHDH|The doctor should have told us about the side effects.|Лікареві слід було сказати нам про побічні ефекти.|Врачу стоило рассказать нам о побочных эффектах.
+beverage|1|RATHER|We'd rather have a hot beverage.|Ми воліли б гарячий напій.|Мы бы предпочли горячий напиток.
+freelance|1|BEUSED|She's used to working freelance from home.|Вона звикла працювати на фрилансі з дому.|Она привыкла работать на фрилансе из дома.
+pandemic|1|PASTPC|People had been working from home since the pandemic started.|Люди працювали з дому відтоді, як почалася пандемія.|Люди работали из дома с тех пор, как началась пандемия.
+drown|1|MIGHTH|The kid could have drowned.|Дитина могла потонути.|Ребёнок мог утонуть.
+drown|2|ASIF|He felt as if he were drowning in work.|Він почувався так, ніби тоне в роботі.|Он чувствовал себя так, будто тонет в работе.
+unpredictable|1|THEMORE|The more unpredictable the weather, the harder it is to plan.|Що непередбачуваніша погода, то важче планувати.|Чем непредсказуемее погода, тем труднее планировать.
+on purpose|1|MUSTH|He must have done it on purpose.|Мабуть, він зробив це навмисно.|Наверное, он сделал это нарочно.
+intern|1|FP|By the end of the summer, the intern will have learned a lot.|До кінця літа стажер багато чого навчиться.|К концу лета стажёр многому научится.
+tutor|1|HAVEDONE|They had their son tutored in math.|Синові найняли репетитора з математики.|Сыну наняли репетитора по математике.
+mist|1|C3|If there hadn't been mist, we would have seen the mountains.|Якби не серпанок, ми побачили б гори.|Если бы не дымка, мы бы увидели горы.
+groceries|1|GETDONE|We got our groceries delivered.|Нам доставили продукти.|Нам доставили продукты.
+confuse|1|MIGHTH|The new signs might have confused the drivers.|Можливо, нові знаки заплутали водіїв.|Возможно, новые знаки запутали водителей.
+chew|1|SHDH|You should have chewed the food slowly.|Тобі слід було жувати їжу повільно.|Тебе стоило жевать еду медленно.
+forbid|1|WISHPP|They wish they hadn't forbidden the kids to go out.|Вони шкодують, що заборонили дітям виходити.|Они жалеют, что запретили детям выходить.
