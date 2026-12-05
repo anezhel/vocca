@@ -1,0 +1,77 @@
+homework|1|PP|Have you finished your homework?|Домашнє завдання вже зроблене?|Домашнее задание уже сделано?
+exam|1|C1|If we study hard, we'll pass the exam.|Якщо ми добре вчитимемося, то складемо іспит.|Если мы будем хорошо учиться, мы сдадим экзамен.
+understand|1|ADV|Please speak slowly so we can understand.|Будь ласка, говоріть повільно, щоб ми могли зрозуміти.|Пожалуйста, говорите медленно, чтобы мы могли понять.
+remember|1|MUST|You must remember your password.|Свій пароль треба пам’ятати.|Свой пароль нужно помнить.
+forget|1|PP|They have forgotten the keys again.|Вони знову забули ключі.|Они снова забыли ключи.
+easy|1|CMP|This test is easier than the last one.|Цей тест легший за попередній.|Этот тест легче предыдущего.
+difficult|1|SUP|This is the most difficult question.|Це найскладніше питання.|Это самый трудный вопрос.
+quiet|1|ADV|The kids are playing quietly in their room.|Діти тихо граються у своїй кімнаті.|Дети тихо играют в своей комнате.
+different|1|CMP|Our new flat is different and much bigger than the old one.|Наша нова квартира інша й набагато більша за стару.|Наша новая квартира другая и гораздо больше старой.
+dangerous|1|TOO|This road is too dangerous at night.|Уночі ця дорога надто небезпечна.|Ночью эта дорога слишком опасна.
+bored|1|PASTC|The kids were getting bored in the car.|Дітям у машині ставало нудно.|Детям в машине становилось скучно.
+angry|1|C1|If you're late again, the teacher will be angry.|Якщо ти знову запізнишся, учитель розсердиться.|Если ты снова опоздаешь, учитель рассердится.
+worried|1|PASTC|Her parents were feeling worried all evening.|Її батьки хвилювалися весь вечір.|Её родители волновались весь вечер.
+favorite|1|STAT|Pizza is my favorite food, and I love it.|Піца — моя улюблена їжа, і я її обожнюю.|Пицца — моя любимая еда, и я её обожаю.
+hobby|1|GO|My new hobby is going to be photography.|Моїм новим хобі буде фотографія.|Моим новым хобби будет фотография.
+soccer|1|FUT|We'll play soccer after school.|Після школи ми гратимемо у футбол.|После школы мы будем играть в футбол.
+concert|1|WAS|There were a lot of people at the concert.|На концерті було багато людей.|На концерте было много людей.
+swim|1|ADV|She swims very fast.|Вона дуже швидко плаває.|Она очень быстро плавает.
+neighbor|1|WHOSE|Whose dog is that? — It's our neighbor's.|Чий це пес? — Нашого сусіда.|Чья это собака? — Нашего соседа.
+husband|1|PASTC|Her husband was cooking dinner when she came home.|Коли вона прийшла додому, її чоловік готував вечерю.|Когда она пришла домой, её муж готовил ужин.
+wife|1|GO|His wife is going to start a new job.|Його дружина збирається почати нову роботу.|Его жена собирается начать новую работу.
+kid|1|SHD|Kids should go to bed early.|Дітям варто лягати спати рано.|Детям стоит ложиться спать рано.
+maybe|1|FUT|Maybe it will rain tomorrow.|Можливо, завтра буде дощ.|Может быть, завтра будет дождь.
+enough|1|TOO|We don't have enough time.|У нас недостатньо часу.|У нас недостаточно времени.
+just|1|PP|The train has just left.|Потяг щойно пішов.|Поезд только что ушёл.
+just|2|SHD|You should just call him.|Тобі варто просто йому подзвонити.|Тебе стоит просто ему позвонить.
+just|3|FEW|We just need a little more time.|Нам потрібно лише трохи більше часу.|Нам нужно только немного больше времени.
+way|1|SUP|What's the fastest way to the station?|Який найшвидший шлях до вокзалу?|Какой самый быстрый путь до вокзала?
+way|2|CMP|This way is easier than the old one.|Цей спосіб легший за старий.|Этот способ легче старого.
+even|1|PP|She has even learned Japanese.|Вона навіть вивчила японську.|Она даже выучила японский.
+still|1|PASTC|At midnight they were still working.|Опівночі вони все ще працювали.|В полночь они всё ещё работали.
+as|1|FUT|As we said, we'll meet at six.|Як ми й казали, зустрінемося о шостій.|Как мы и говорили, встретимся в шесть.
+as|2|FUT|As it's raining, we'll stay at home.|Оскільки йде дощ, ми залишимося вдома.|Так как идёт дождь, мы останемся дома.
+high|1|SUP|This is the highest building in the city.|Це найвища будівля в місті.|Это самое высокое здание в городе.
+own|1|GO|They're going to open their own café.|Вони збираються відкрити власне кафе.|Они собираются открыть собственное кафе.
+end|1|FUT|The film will end at ten.|Фільм закінчиться о десятій.|Фильм закончится в десять.
+end|2|PASTC|At the end of the day, everyone was feeling tired.|Наприкінці дня всі почувалися втомленими.|В конце дня все чувствовали себя уставшими.
+team|1|PP|Our team has won three games.|Наша команда виграла три матчі.|Наша команда выиграла три матча.
+than|1|CMP|My brother is taller than me.|Мій брат вищий за мене.|Мой брат выше меня.
+sure|1|STAT|We're sure he knows the answer.|Ми впевнені, що він знає відповідь.|Мы уверены, что он знает ответ.
+sure|2|FUT|Sure, I'll help you.|Звісно, я тобі допоможу.|Конечно, я тебе помогу.
+keep|1|SHD|You should keep the receipt.|Тобі варто зберегти чек.|Тебе стоит сохранить чек.
+keep|2|MUST|We have to keep trying.|Ми мусимо пробувати далі.|Нам нужно продолжать пытаться.
+ever|1|PP|Have you ever been to London?|Ви коли-небудь бували в Лондоні?|Вы когда-нибудь бывали в Лондоне?
+company|1|SUP|It's one of the biggest companies in the country.|Це одна з найбільших компаній у країні.|Это одна из крупнейших компаний в стране.
+any|1|C0|If you have any questions, you write to the teacher.|Якщо є будь-які питання, пишеш учителеві.|Если есть какие-нибудь вопросы, пишешь учителю.
+any|2|WILLB|Will there be any food at the party?|На вечірці буде якась їжа?|На вечеринке будет какая-нибудь еда?
+let|1|FUT|My parents won't let me go to the party.|Батьки не дозволять мені піти на вечірку.|Родители не разрешат мне пойти на вечеринку.
+let|2|SHD|You should let the kids play outside.|Тобі варто дозволити дітям погратися надворі.|Тебе стоит разрешить детям поиграть на улице.
+real|1|STAT|We don't believe that story is real.|Ми не віримо, що ця історія справжня.|Мы не верим, что эта история настоящая.
+group|1|GO|We're going to work in groups of three.|Ми працюватимемо в групах по троє.|Мы будем работать в группах по три человека.
+business|1|PP|His business has grown a lot this year.|Цього року його бізнес дуже виріс.|В этом году его бизнес очень вырос.
+business|2|C1|If the business does well, they'll open a second shop.|Якщо підприємство буде успішним, вони відкриють другий магазин.|Если предприятие будет успешным, они откроют второй магазин.
+most|1|PASTC|Most people were waiting outside.|Більшість людей чекали надворі.|Большинство людей ждали на улице.
+most|2|SUP|Which sport do you like the most?|Який спорт тобі подобається найбільше?|Какой спорт тебе нравится больше всего?
+already|1|PP|We have already eaten.|Ми вже поїли.|Мы уже поели.
+change|1|PP|The city has changed a lot.|Місто дуже змінилося.|Город очень изменился.
+change|2|FEW|She gave me a little change.|Вона дала мені трохи дрібняків.|Она дала мне немного мелочи.
+yet|1|PP|The bus hasn't come yet.|Автобус ще не прийшов.|Автобус ещё не пришёл.
+yet|2|PP|Has the movie started yet?|Фільм уже почався?|Фильм уже начался?
+full|1|TOO|The bus was too full, so we walked.|Автобус був переповнений, тож ми пішли пішки.|Автобус был слишком полный, поэтому мы пошли пешком.
+full|2|FEW|We're full — just a little tea, please.|Ми ситі — лише трохи чаю, будь ласка.|Мы сыты — только немного чая, пожалуйста.
+through|1|PASTC|We were driving through the forest.|Ми їхали крізь ліс.|Мы ехали через лес.
+mean|1|STAT|What does this word mean?|Що означає це слово?|Что значит это слово?
+mean|2|STACT|Sorry, I don't think he meant that.|Вибач, не думаю, що він це мав на увазі.|Извини, не думаю, что он это имел в виду.
+once|1|WAS|Once there was a small café on this street.|Колись на цій вулиці було маленьке кафе.|Когда-то на этой улице было маленькое кафе.
+once|2|SHD|You should check your email once a day.|Тобі варто перевіряти пошту раз на день.|Тебе стоит проверять почту раз в день.
+believe|1|STAT|We believe she is right.|Ми вважаємо, що вона має рацію.|Мы считаем, что она права.
+order|1|GO|We're going to order a pizza.|Ми збираємося замовити піцу.|Мы собираемся заказать пиццу.
+order|2|PP|Your order has arrived.|Ваше замовлення прибуло.|Ваш заказ прибыл.
+such|1|PP|We have never seen such a big dog.|Ми ніколи не бачили такого великого пса.|Мы никогда не видели такой большой собаки.
+later|1|FUT|I'll call you later.|Я подзвоню тобі пізніше.|Я позвоню тебе позже.
+season|1|SUP|Summer is the busiest season for hotels.|Літо — найгарячіший сезон для готелів.|Лето — самый загруженный сезон для гостиниц.
+thank|1|SHD|We should thank them for their help.|Нам варто подякувати їм за допомогу.|Нам стоит поблагодарить их за помощь.
+together|1|GO|We're going to travel together.|Ми збираємося подорожувати разом.|Мы собираемся путешествовать вместе.
+something|1|FUT|Wait, I'll get you something to drink.|Зачекай, я принесу тобі щось попити.|Подожди, я принесу тебе что-нибудь попить.
+whole|1|PASTC|It was raining the whole day.|Дощ ішов цілий день.|Дождь шёл весь день.

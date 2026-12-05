@@ -1,0 +1,63 @@
+basket|1|FEW|There are a few apples in the basket.|У кошику кілька яблук.|В корзине несколько яблок.
+shorts|1|TOO|It's too cold for shorts today.|Сьогодні надто холодно для шортів.|Сегодня слишком холодно для шорт.
+motorcycle|1|CMP|A motorcycle is faster than a bike.|Мотоцикл швидший за велосипед.|Мотоцикл быстрее велосипеда.
+toe|1|PP|He has broken his toe.|Він зламав палець на нозі.|Он сломал палец на ноге.
+fried|1|SHD|You shouldn't eat so much fried food.|Тобі не варто їсти стільки смаженого.|Тебе не стоит есть столько жареного.
+ambulance|1|FUT|Don't worry, the ambulance will be here soon.|Не хвилюйся, швидка скоро буде.|Не волнуйся, скорая скоро будет.
+smartphone|1|GO|They're going to buy a new smartphone.|Вони збираються купити новий смартфон.|Они собираются купить новый смартфон.
+shout|1|MUST|You mustn't shout in the library.|У бібліотеці не можна кричати.|В библиотеке нельзя кричать.
+doll|1|WHOSE|Whose doll is this? — It's my sister's.|Чия це лялька? — Моєї сестри.|Чья это кукла? — Моей сестры.
+lamp|1|C1|If you turn on the lamp, you'll see better.|Якщо ввімкнеш лампу, краще бачитимеш.|Если включишь лампу, будешь лучше видеть.
+tent|1|MUST|We have to put up the tent before dark.|Нам треба поставити намет до темряви.|Нам нужно поставить палатку до темноты.
+rabbit|1|ADV|The rabbit ran away quickly.|Кролик швидко втік.|Кролик быстро убежал.
+freezing|1|C1|If it's freezing tomorrow, we'll stay at home.|Якщо завтра буде дуже холодно, ми залишимося вдома.|Если завтра будет очень холодно, мы останемся дома.
+video game|1|SUP|This is the most popular video game this year.|Це найпопулярніша відеогра цього року.|Это самая популярная видеоигра этого года.
+oven|1|C0|If the oven is too hot, the cake burns.|Якщо духовка надто гаряча, пиріг підгорає.|Если духовка слишком горячая, пирог подгорает.
+tablet|1|PP|We have bought the kids a tablet.|Ми купили дітям планшет.|Мы купили детям планшет.
+tablet|2|MUST|You have to take one tablet after meals.|Після їжі треба випити одну таблетку.|После еды нужно выпить одну таблетку.
+soda|1|CMP|Water is better for you than soda.|Вода корисніша для тебе, ніж газована вода.|Вода полезнее для тебя, чем газировка.
+sunset|1|FUT|We'll watch the sunset from the beach.|Ми дивитимемося на захід сонця з пляжу.|Мы будем смотреть на закат с пляжа.
+gloves|1|SHD|You should wear gloves — it's freezing.|Тобі варто вдягнути рукавички — дуже холодно.|Тебе стоит надеть перчатки — очень холодно.
+Thanksgiving|1|GO|We're going to visit Grandma for Thanksgiving.|На День подяки ми збираємося до бабусі.|На День благодарения мы собираемся к бабушке.
+pork|1|STAT|They don't eat pork.|Вони не їдять свинини.|Они не едят свинину.
+fork|1|FUT|Wait, I'll get you a fork.|Зачекай, я принесу тобі виделку.|Подожди, я принесу тебе вилку.
+pill|1|C1|If you take this pill, you'll feel better.|Якщо вип’єш цю пігулку, тобі стане краще.|Если выпьешь эту таблетку, тебе станет лучше.
+shelf|1|FEW|There are only a few books on the shelf.|На полиці лише кілька книжок.|На полке только несколько книг.
+dictionary|1|SHD|You should use a dictionary.|Тобі варто користуватися словником.|Тебе стоит пользоваться словарём.
+lamb|1|FUT|We'll cook lamb for Easter.|На Великдень ми приготуємо баранину.|На Пасху мы приготовим баранину.
+lamb|2|PASTC|A little lamb was running after its mother.|Маленьке ягня бігло за мамою.|Маленький ягнёнок бежал за мамой.
+visitor|1|WILLB|There will be a lot of visitors at the museum on Sunday.|У неділю в музеї буде багато відвідувачів.|В воскресенье в музее будет много посетителей.
+relaxed|1|CMP|Everyone is more relaxed on holiday.|У відпустці всі спокійніші.|В отпуске все спокойнее.
+musician|1|PASTC|A musician was playing in the street.|На вулиці грав музикант.|На улице играл музыкант.
+sail|1|GO|We're going to sail around the island.|Ми збираємося обпливти острів.|Мы собираемся обойти остров на паруснике.
+vitamin|1|SHD|You should take vitamins in winter.|Узимку тобі варто приймати вітаміни.|Зимой тебе стоит принимать витамины.
+thumb|1|PP|She has cut her thumb.|Вона порізала великий палець.|Она порезала большой палец.
+salmon|1|CMP|Salmon is more expensive than other fish.|Лосось дорожчий за іншу рибу.|Лосось дороже другой рыбы.
+flour|1|FEW|We need a little more flour.|Нам потрібно трохи більше борошна.|Нам нужно немного больше муки.
+camping|1|GO|We're going to go camping this summer.|Цього літа ми збираємося в похід із наметами.|Этим летом мы собираемся в поход с палатками.
+spelling|1|ADV|Check your spelling carefully.|Уважно перевір правопис.|Внимательно проверь правописание.
+slice|1|FUT|Would you like a slice of cake? I'll cut it.|Хочеш шматок торта? Я відріжу.|Хочешь кусок торта? Я отрежу.
+dancer|1|ADV|The dancer moves beautifully.|Танцівниця гарно рухається.|Танцовщица красиво двигается.
+sore|1|C0|If you talk too much, your throat gets sore.|Якщо багато говорити, горло починає боліти.|Если много говорить, горло начинает болеть.
+upload|1|PP|We have uploaded the photos.|Ми завантажили фото в інтернет.|Мы загрузили фото в интернет.
+whale|1|SUP|The blue whale is the biggest animal in the world.|Синій кит — найбільша тварина у світі.|Синий кит — самое большое животное в мире.
+geography|1|NOART|Geography is my favorite subject.|Географія — мій улюблений предмет.|География — мой любимый предмет.
+cart|1|TOO|The cart is too full.|Візок переповнений.|Тележка слишком полная.
+circus|1|GO|We're going to take the kids to the circus.|Ми збираємося повести дітей у цирк.|Мы собираемся сводить детей в цирк.
+headache|1|C1|If you don't sleep, you'll get a headache.|Якщо не спатимеш, болітиме голова.|Если не будешь спать, будет болеть голова.
+steak|1|STACT|We're having steak for dinner tonight.|Сьогодні на вечерю в нас стейк.|Сегодня на ужин у нас стейк.
+video call|1|FUT|We'll have a video call at six.|О шостій у нас буде відеодзвінок.|В шесть у нас будет видеозвонок.
+pillow|1|CMP|This pillow is better for your neck.|Ця подушка краща для шиї.|Эта подушка лучше для шеи.
+toast|1|PASTC|The toast was burning while we were talking.|Поки ми розмовляли, тост підгорав.|Пока мы разговаривали, тост подгорал.
+flu|1|PP|Half of the class has got the flu.|Половина класу захворіла на грип.|Половина класса заболела гриппом.
+underwear|1|MUST|You have to pack enough underwear.|Тобі треба спакувати достатньо білизни.|Тебе нужно упаковать достаточно белья.
+puzzle|1|PASTC|The kids were doing a puzzle.|Діти складали пазл.|Дети собирали пазл.
+hike|1|GO|We're going to hike in the mountains.|Ми збираємося в похід у гори.|Мы собираемся в поход в горы.
+purse|1|PP|She has left her purse in the car.|Вона залишила сумочку в машині.|Она оставила сумочку в машине.
+cough|1|SHD|You should drink warm tea for your cough.|Від кашлю тобі варто пити теплий чай.|От кашля тебе стоит пить тёплый чай.
+cough|2|PASTC|The baby was coughing all night.|Малюк кашляв усю ніч.|Малыш кашлял всю ночь.
+ballet|1|WILLB|There will be a ballet at the theater on Saturday.|У суботу в театрі буде балет.|В субботу в театре будет балет.
+towel|1|FUT|I'll get you a clean towel.|Я принесу тобі чистий рушник.|Я принесу тебе чистое полотенце.
+chess|1|ADV|He plays chess very well.|Він дуже добре грає в шахи.|Он очень хорошо играет в шахматы.
+butterfly|1|WAS|There were butterflies in the garden.|У саду були метелики.|В саду были бабочки.
+translate|1|FUT|Don't worry, we'll translate it for you.|Не хвилюйся, ми тобі це перекладемо.|Не волнуйся, мы тебе это переведём.

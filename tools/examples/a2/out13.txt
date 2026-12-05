@@ -1,0 +1,60 @@
+you're welcome|1|FUT|Thanks for your help! — You're welcome, we'll help again.|Дякуємо за допомогу! — Будь ласка, ми ще допоможемо.|Спасибо за помощь! — Пожалуйста, мы ещё поможем.
+fast food|1|SHD|You shouldn't eat fast food every day.|Тобі не варто щодня їсти фастфуд.|Тебе не стоит каждый день есть фастфуд.
+folder|1|PP|We have put all the files in one folder.|Ми поклали всі файли в одну теку.|Мы положили все файлы в одну папку.
+grapes|1|CMP|Green grapes are sweeter than red ones.|Зелений виноград солодший за червоний.|Зелёный виноград слаще красного.
+popcorn|1|GO|We're going to make popcorn and watch a film.|Ми збираємося зробити попкорн і подивитися фільм.|Мы собираемся сделать попкорн и посмотреть фильм.
+downstairs|1|STACT|Mom is downstairs — she's making breakfast.|Мама внизу — готує сніданок.|Мама внизу — готовит завтрак.
+strawberry|1|SUP|These are the biggest strawberries at the market.|Це найбільші полуниці на ринку.|Это самая крупная клубника на рынке.
+hallway|1|WAS|There was a big mirror in the hallway.|У передпокої було велике дзеркало.|В прихожей было большое зеркало.
+unhealthy|1|CMP|Fast food is more unhealthy than home food.|Фастфуд шкідливіший за домашню їжу.|Фастфуд вреднее домашней еды.
+sunglasses|1|SHD|You should wear sunglasses at the beach.|На пляжі тобі варто носити сонцезахисні окуляри.|На пляже тебе стоит носить солнечные очки.
+microphone|1|C1|If you speak into the microphone, everyone will hear you.|Якщо говоритимеш у мікрофон, усі тебе почують.|Если будешь говорить в микрофон, все тебя услышат.
+stove|1|MUST|You mustn't touch the stove — it's hot.|Не можна торкатися плити — вона гаряча.|Нельзя трогать плиту — она горячая.
+noodles|1|FUT|We'll cook noodles for dinner.|На вечерю ми зваримо локшину.|На ужин мы сварим лапшу.
+scarf|1|SHD|You should wear a scarf — it's windy.|Тобі варто вдягти шарф — вітряно.|Тебе стоит надеть шарф — ветрено.
+sleepy|1|C0|If the kids go to bed late, they're sleepy in the morning.|Якщо діти лягають пізно, уранці вони сонні.|Если дети ложатся поздно, утром они сонные.
+good luck|1|FUT|Good luck! You'll do great.|Удачі! У тебе все чудово вийде.|Удачи! У тебя всё отлично получится.
+noisy|1|CMP|The city is noisier than the village.|У місті галасливіше, ніж у селі.|В городе шумнее, чем в деревне.
+bakery|1|WILLB|There will be a new bakery on our street.|На нашій вулиці буде нова пекарня.|На нашей улице будет новая пекарня.
+gardening|1|NOART|Gardening is his favorite hobby.|Садівництво — його улюблене хобі.|Садоводство — его любимое хобби.
+pronounce|1|ADV|Pronounce the word slowly.|Вимов слово повільно.|Произнеси слово медленно.
+curtains|1|GO|We're going to buy new curtains.|Ми збираємося купити нові штори.|Мы собираемся купить новые шторы.
+seafood|1|STAT|They love seafood.|Вони обожнюють морепродукти.|Они обожают морепродукты.
+peas|1|FEW|Add a few peas to the soup.|Додай у суп трохи горошку.|Добавь в суп немного горошка.
+police officer|1|PASTC|A police officer was standing at the corner.|На розі стояв поліцейський.|На углу стоял полицейский.
+tuna|1|FUT|We'll make a tuna salad.|Ми зробимо салат із тунцем.|Мы сделаем салат с тунцом.
+charger|1|PP|We have forgotten the charger at home.|Ми забули зарядку вдома.|Мы забыли зарядку дома.
+police station|1|SUP|The nearest police station is on Main Street.|Найближча поліцейська дільниця — на Мейн-стріт.|Ближайший полицейский участок — на Мейн-стрит.
+mushroom|1|MUST|You mustn't eat this mushroom.|Цей гриб не можна їсти.|Этот гриб нельзя есть.
+yogurt|1|CMP|Yogurt is healthier than ice cream.|Йогурт корисніший за морозиво.|Йогурт полезнее мороженого.
+barbecue|1|C1|If the weather is nice, we'll have a barbecue.|Якщо буде гарна погода, влаштуємо барбекю.|Если будет хорошая погода, устроим барбекю.
+earrings|1|WHOSE|Whose earrings are these?|Чиї це сережки?|Чьи это серьги?
+refrigerator|1|FEW|There's only a little milk in the refrigerator.|У холодильнику лише трохи молока.|В холодильнике только немного молока.
+waiter|1|FUT|The waiter will bring the menu.|Офіціант принесе меню.|Официант принесёт меню.
+department store|1|SUP|It's the biggest department store in the city.|Це найбільший універмаг у місті.|Это самый большой универмаг в городе.
+granddaughter|1|PP|Their granddaughter has learned to swim.|Їхня онука навчилася плавати.|Их внучка научилась плавать.
+librarian|1|ADV|The librarian answered us politely.|Бібліотекар ввічливо нам відповів.|Библиотекарь вежливо нам ответил.
+scissors|1|MUST|Kids mustn't play with scissors.|Дітям не можна гратися з ножицями.|Детям нельзя играть с ножницами.
+shampoo|1|GO|We're going to buy shampoo and soap.|Ми збираємося купити шампунь і мило.|Мы собираемся купить шампунь и мыло.
+pineapple|1|CMP|Fresh pineapple is better than pineapple from a can.|Свіжий ананас кращий за консервований.|Свежий ананас лучше консервированного.
+windy|1|FUT|It will be windy tomorrow.|Завтра буде вітряно.|Завтра будет ветрено.
+cashier|1|PASTC|The cashier was counting the money.|Касир рахував гроші.|Кассир считал деньги.
+calculator|1|MUST|You mustn't use a calculator in the test.|На тесті не можна користуватися калькулятором.|На тесте нельзя пользоваться калькулятором.
+programmer|1|GO|She's going to be a programmer.|Вона збирається стати програмісткою.|Она собирается стать программистом.
+lettuce|1|FEW|Add a little lettuce to the sandwich.|Додай до сендвіча трохи салату.|Добавь в сэндвич немного салата.
+waitress|1|ADV|The waitress smiled at us kindly.|Офіціантка привітно нам усміхнулася.|Официантка приветливо нам улыбнулась.
+suitcase|1|TOO|This suitcase is too big for the plane.|Ця валіза завелика для літака.|Этот чемодан слишком большой для самолёта.
+cloudy|1|FUT|It will be cloudy in the morning.|Уранці буде хмарно.|Утром будет облачно.
+cabbage|1|CMP|Cabbage is cheaper than broccoli.|Капуста дешевша за броколі.|Капуста дешевле брокколи.
+kite|1|PASTC|The kids were flying a kite on the beach.|Діти запускали повітряного змія на пляжі.|Дети запускали воздушного змея на пляже.
+kettle|1|FUT|Wait, I'll put the kettle on.|Зачекай, я поставлю чайник.|Подожди, я поставлю чайник.
+vase|1|PP|The cat has broken the vase.|Кіт розбив вазу.|Кот разбил вазу.
+striped|1|STAT|We like the striped shirt more.|Нам більше подобається смугаста сорочка.|Нам больше нравится полосатая рубашка.
+traffic light|1|MUST|You must stop at a red traffic light.|На червоне світло світлофора треба зупинитися.|На красный свет светофора нужно остановиться.
+credit card|1|C0|If you pay by credit card, you get points.|Якщо платиш кредитною карткою, отримуєш бали.|Если платишь кредитной картой, получаешь баллы.
+gas station|1|C1|If we see a gas station, we'll stop.|Якщо побачимо заправку, зупинимося.|Если увидим заправку, остановимся.
+broccoli|1|SHD|You should eat more broccoli.|Тобі варто їсти більше броколі.|Тебе стоит есть больше брокколи.
+kangaroo|1|ADV|Kangaroos jump very fast.|Кенгуру стрибають дуже швидко.|Кенгуру прыгают очень быстро.
+pear|1|CMP|This pear is softer than that apple.|Ця груша м’якша за те яблуко.|Эта груша мягче того яблока.
+sandals|1|GO|We're going to buy sandals for the beach.|Ми збираємося купити сандалі для пляжу.|Мы собираемся купить сандалии для пляжа.
+ketchup|1|TOO|You put too much ketchup on your fries.|Ти кладеш забагато кетчупу на картоплю фрі.|Ты кладёшь слишком много кетчупа на картошку фри.

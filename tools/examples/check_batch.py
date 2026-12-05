@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Проверка пачки новых примеров (tools/examples/<level>/outNN.txt) перед вливанием в words.tsv.
+Строка: word|slot|rule|en|uk|ru.  Запуск:  python3 tools/examples/check_batch.py A2 out00.txt [out01.txt …]
+Проверяет: слово есть в примере; правило — из списка уровня; разборщик не видит грамматики выше уровня;
+в переводах нет «я / ти / ты» с прошедшим временем или словами с родом (гендерно-нейтральные тексты)."""
+import os, re, sys, collections
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gram'))
+from rules import RULES, code_level, LV
+from analyze import analyze, nlp
+
+level, files = sys.argv[1], sys.argv[2:]
+here = os.path.join(os.path.dirname(os.path.abspath(__file__)), level.lower())
+bad = 0; cnt = collections.Counter()
+
+
+def forms(w):
+    out = set()
+    for t in re.findall(r"[a-z']+", w.lower()):
+        b = t[:-1] if t.endswith('e') else t
+        b2 = t[:-1] if t.endswith('y') else t
+        out |= {t, t + 's', t + 'es', t + 'd', t + 'ed', b + 'ing', t + 'er', t + 'est', b + 'ed', b2 + 'ies', b2 + 'ied', b2 + 'ier', b2 + 'iest', t + t[-1] + 'ed', t + t[-1] + 'ing', t + t[-1] + 'er', t + t[-1] + 'est'}
+    return out
+
+
+GEND = re.compile(r"(^|[\s«—,])(я|ти|ты|Я|Ти|Ты)\s+(\S+\s+)?\S*(в|ла|л|вся|лась|лся|ний|на|ен|ена|ний|ный|ная|ій|ий|ый|ая|ен|ов|ова|ад|ада|ят|ята)([\s,.!?]|$)")
+
+
+ALLOW = {'A1': {('if', 'C1'), ('little', 'QA'), ('mom', 'REL'), ('try', 'QA'), ('why', 'PASS_PRES')}}
+
+
+def gram_level(text):
+    codes = analyze(text)
+    if re.search(r"\b(has|have|'s|'ve) got\b", text): codes = [c for c in codes if not c[0].startswith('PASS')]
+    m, why = 1, ''
+    for c in codes:
+        v = code_level(c)
+        if v > m: m, why = v, c[0]
+    return m, why, codes
+
+
+rows = {}
+for f in files:
+    for n, l in enumerate(open(os.path.join(here, f), encoding='utf-8'), 1):
+        l = l.rstrip('\n')
+        if l.strip(): rows['|'.join(l.split('|')[:2])] = (f, n, l)
+for f, n, l in rows.values():
+    if True:
+        p = l.split('|')
+        def w(msg):
+            global bad; bad += 1; print(f'  {f}:{n} {p[0] if p else ""}: {msg}')
+        if len(p) != 6: w(f'{len(p)} полей вместо 6'); continue
+        word, slot, rule, en, uk, ru = p
+        r = RULES.get(rule)
+        if not r: w(f'нет правила {rule}'); continue
+        if r[1] != level: w(f'правило {rule} уровня {r[1]}, а не {level}')
+        cnt[rule] += 1
+        toks = set(re.findall(r"[a-z']+", en.lower().replace('’', "'")))
+        fw = forms(word)
+        main = [t for t in re.findall(r"[a-z']+", word.lower()) if len(t) > 2] or re.findall(r"[a-z']+", word.lower())
+        lem = {t.lemma_.lower() for t in nlp(en)}
+        if not any(any(x in toks for x in forms(t)) or t in lem for t in main) and word.lower() not in en.lower():
+            w(f'слова нет в примере: {en}')
+        g, why, codes = gram_level(en)
+        heads = {(c[0], str(c[1]).lower() if len(c) > 1 else '') for c in codes}
+        hs = {h for h, _ in heads}; low = en.lower()
+        need = {'PP': lambda: 'PP' in hs or re.match(r'(have|has)\b', low) or re.search(r"\b(have|has|'ve)(n't)?\s+(never|just|already|ever|not|always|been|\w+(ed|en|wn|ne|ung|um|ot|ut|ught|ade|ld|nt|ft|pt|id))\b", low), 'FUT': lambda: 'FUT' in hs or "'ll" in low or 'will ' in low, 'GO': lambda: 'GOING' in hs or 'going to' in low,
+                'CMP': lambda: 'CMP' in hs or ' than ' in low or re.search(r'\b(better|worse|\w{3,}(ier|er))\b', low) or re.search(r'\bmore\b', low), 'SUP': lambda: 'SUP' in hs or re.search(r'\b(most|best|worst)\b|est\b', low),
+                'MUST': lambda: re.search(r"\b(must|mustn't|have to|has to|had to|don't have to|doesn't have to)\b", low), 'SHD': lambda: re.search(r"\bshould(n't)?\b", low),
+                'PASTC': lambda: 'PASTC' in hs, 'C1': lambda: 'C1' in hs or (low.startswith('if ') or ' if ' in low or 'when ' in low) and ("'ll" in low or 'will' in low or "won't" in low or re.match(r'.*\b(if|when)\b.*,\s*(\w+\s)?(stay|ask|call|take|go|come|tell|let|don|be|wear|try|use|turn|put|bring|wait)\b', low)),
+                'C0': lambda: re.search(r'\b(if|when)\b', low), 'WAS': lambda: re.search(r'\bthere (was|were|wasn\'t|weren\'t)\b', low),
+                'WILLB': lambda: re.search(r"\bthere('ll| will| won't) be\b|\bwill there be\b", low), 'TOO': lambda: re.search(r'\b(too|enough)\b', low),
+                'FEW': lambda: re.search(r'\b(a few|a little|few|little)\b', low), 'WHOSE': lambda: 'whose' in low,
+                'PC': lambda: 'PC' in hs or re.search(r"\b(am|is|are|'m|'s|'re) \w+ing\b", low), 'PAST': lambda: hs & {'PAST', 'PAST_DO'}, 'WASW': lambda: re.search(r"\b(was|were|wasn't|weren't)\b", low),
+                'THERE': lambda: re.search(r"\bthere (is|are|'s|isn't|aren't)\b|\b(is|are) there\b|there's", low), 'HGOT': lambda: re.search(r"\bgot\b", low),
+                'WLIKE': lambda: re.search(r"\b(would|'d)( you| they| we| he| she)? like\b", low), 'CAN': lambda: re.search(r"\b(can|could|can't|cannot|couldn't)\b", low),
+                'POSS': lambda: 'POSS' in hs or re.search(r"\b[A-Za-z]+(?<!it|he|at|re)'s\b(?! (a|an|the|very|not|\w+ing)\b)|\w+s' ", en.replace('’', "'")),
+                'FREQ': lambda: re.search(r'\b(always|usually|often|sometimes|never|rarely)\b', low), 'PPLACE': lambda: re.search(r'\b(in|on|at|under|behind|next to|above|between|near)\b', low),
+                'PTIME': lambda: re.search(r'\b(in|on|at)\b', low), 'MUCH': lambda: re.search(r'\b(much|many)\b', low), 'SOME': lambda: re.search(r'\b(some|any|something|anything)\b', low),
+                'YN': lambda: low.rstrip().endswith('?'), 'AAN': lambda: re.search(r'\b(a|an)\b', low), 'THE': lambda: re.search(r'\bthe\b', low),
+                'ADV': lambda: re.search(r"\b\w{3,}ly\b|\b(well|hard|fast|late|early)\b", low)}.get(rule)
+        if need and not need(): w(f'правила {rule} не видно в примере: {en}')
+        if g > LV[level] and (word.lower(), why) not in ALLOW.get(level, set()) and not (why == 'PASS_PRES' and re.search(r'\b(is|are) (closed|broken|open|made|done)\b', en.lower()) and level == 'A1'): w(f'грамматика выше уровня ({why}): {en}')
+        if LV[level] < 3 and re.search(r'\bas \w+ as\b', en.lower()): w(f'as … as — это B1: {en}')
+        for tr, lang in ((uk, 'uk'), (ru, 'ru')):
+            if GEND.search(tr): w(f'проверь род ({lang}): {tr}')
+tot = sum(cnt.values())
+print(f'Строк: {tot}, замечаний: {bad}')
+for k, v in cnt.most_common(): print(f'  {k:6} {v:4}  {RULES[k][0]}')

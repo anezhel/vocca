@@ -1,0 +1,62 @@
+drums|1|ADV|He plays the drums very loudly.|Він дуже гучно грає на барабанах.|Он очень громко играет на барабанах.
+printer|1|PP|The printer has stopped working.|Принтер перестав працювати.|Принтер перестал работать.
+painter|1|SUP|He is the most famous painter in Spain.|Він найвідоміший художник Іспанії.|Он самый известный художник Испании.
+painter|2|FUT|The painter will come on Monday.|Маляр прийде в понеділок.|Маляр придёт в понедельник.
+jar|1|FEW|There are only a few cookies left in the jar.|У банці лишилося лише кілька печивок.|В банке осталось только несколько печенек.
+lend|1|FUT|Don't worry, we'll lend you some money.|Не хвилюйся, ми позичимо тобі трохи грошей.|Не волнуйся, мы одолжим тебе немного денег.
+garlic|1|FEW|Add a little garlic to the sauce.|Додай до соусу трохи часнику.|Добавь в соус немного чеснока.
+bake|1|GO|We're going to bake a cake for her birthday.|На її день народження ми збираємося спекти торт.|На её день рождения мы собираемся испечь торт.
+post office|1|MUST|We have to go to the post office.|Нам треба піти на пошту.|Нам нужно сходить на почту.
+wool|1|CMP|Wool socks are warmer than cotton ones.|Вовняні шкарпетки тепліші за бавовняні.|Шерстяные носки теплее хлопковых.
+fountain|1|WAS|There was a fountain in the middle of the square.|Посеред площі був фонтан.|Посреди площади был фонтан.
+snack|1|SHD|You should take a snack for the trip.|Тобі варто взяти перекус у дорогу.|Тебе стоит взять перекус в дорогу.
+fog|1|C1|If there's fog, the plane won't land.|Якщо буде туман, літак не приземлиться.|Если будет туман, самолёт не приземлится.
+vet|1|MUST|We have to take the dog to the vet.|Нам треба відвезти пса до ветеринара.|Нам нужно отвезти собаку к ветеринару.
+balloon|1|PASTC|The kids were playing with balloons.|Діти гралися з повітряними кульками.|Дети играли с воздушными шариками.
+onion|1|ADV|Cut the onion slowly and carefully.|Ріж цибулю повільно й обережно.|Режь лук медленно и аккуратно.
+fry|1|FUT|We'll fry some eggs for breakfast.|На сніданок ми посмажимо яйця.|На завтрак мы пожарим яйца.
+umbrella|1|SHD|You should take an umbrella.|Тобі варто взяти парасольку.|Тебе стоит взять зонт.
+grandparents|1|GO|We're going to visit our grandparents on Sunday.|У неділю ми збираємося до бабусі й дідуся.|В воскресенье мы собираемся к бабушке и дедушке.
+spoon|1|FUT|Wait, I'll get you a spoon.|Зачекай, я принесу тобі ложку.|Подожди, я принесу тебе ложку.
+headphones|1|CMP|These headphones are better than my old ones.|Ці навушники кращі за мої старі.|Эти наушники лучше моих старых.
+candle|1|PASTC|A candle was burning on the table.|На столі горіла свічка.|На столе горела свеча.
+sour|1|TOO|These apples are too sour.|Ці яблука надто кислі.|Эти яблоки слишком кислые.
+upstairs|1|STACT|The kids are upstairs — they're playing.|Діти нагорі — граються.|Дети наверху — играют.
+hiking|1|NOART|Hiking is good exercise.|Піші походи — гарне фізичне навантаження.|Пешие походы — хорошая физическая нагрузка.
+dentist|1|SHD|You should see a dentist twice a year.|Тобі варто ходити до стоматолога двічі на рік.|Тебе стоит ходить к стоматологу два раза в год.
+envelope|1|MUST|You have to write the address on the envelope.|На конверті треба написати адресу.|На конверте нужно написать адрес.
+grandson|1|PP|Their grandson has started school.|Їхній онук пішов до школи.|Их внук пошёл в школу.
+ATM|1|WILLB|Will there be an ATM at the station?|На вокзалі буде банкомат?|На вокзале будет банкомат?
+volleyball|1|FUT|We'll play volleyball on the beach.|Ми гратимемо у волейбол на пляжі.|Мы будем играть в волейбол на пляже.
+necklace|1|CMP|This necklace is prettier than that one.|Це намисто гарніше за те.|Это ожерелье красивее того.
+tasty|1|SUP|This is the tastiest soup we know.|Це найсмачніший суп, який ми знаємо.|Это самый вкусный суп, который мы знаем.
+dessert|1|C1|If you finish your dinner, you'll get dessert.|Якщо доїси вечерю, отримаєш десерт.|Если доешь ужин, получишь десерт.
+boil|1|C0|If you boil water, it gets very hot.|Якщо кип’ятити воду, вона дуже нагрівається.|Если кипятить воду, она сильно нагревается.
+pardon|1|ADV|Pardon? Could you speak more slowly?|Перепрошую? Можете говорити повільніше?|Простите? Можете говорить медленнее?
+vocabulary|1|C1|If you read more, your vocabulary will grow.|Якщо більше читатимеш, твій словниковий запас збільшиться.|Если будешь больше читать, твой словарный запас вырастет.
+quiz|1|WILLB|There will be a quiz on Friday.|У п’ятницю буде вікторина.|В пятницу будет викторина.
+roommate|1|WHOSE|Whose cup is this? — It's my roommate's.|Чия це чашка? — Мого сусіда по квартирі.|Чья это чашка? — Моего соседа по квартире.
+fries|1|TOO|You eat too many fries.|Ти їси забагато картоплі фрі.|Ты ешь слишком много картошки фри.
+microwave|1|C0|If you put metal in the microwave, it can catch fire.|Якщо покласти метал у мікрохвильовку, може статися пожежа.|Если положить металл в микроволновку, может случиться пожар.
+sausage|1|FUT|We'll have sausages for lunch.|На обід у нас будуть сосиски.|На обед у нас будут сосиски.
+spicy|1|CMP|Mexican food is spicier than Italian food.|Мексиканська їжа гостріша за італійську.|Мексиканская еда острее итальянской.
+picnic|1|C1|If it's sunny, we'll have a picnic.|Якщо буде сонячно, влаштуємо пікнік.|Если будет солнечно, устроим пикник.
+luggage|1|TOO|We have too much luggage.|У нас забагато багажу.|У нас слишком много багажа.
+playground|1|PASTC|The kids were playing at the playground.|Діти гралися на дитячому майданчику.|Дети играли на детской площадке.
+mechanic|1|FUT|The mechanic will fix the car tomorrow.|Механік полагодить машину завтра.|Механик починит машину завтра.
+shrimp|1|STAT|My son hates shrimp.|Мій син ненавидить креветки.|Мой сын ненавидит креветки.
+balcony|1|GO|We're going to have breakfast on the balcony.|Ми збираємося поснідати на балконі.|Мы собираемся позавтракать на балконе.
+vegetarian|1|PP|She has been a vegetarian for five years.|Вона вегетаріанка вже п’ять років.|Она вегетарианка уже пять лет.
+vegetarian|2|SUP|This is the best vegetarian restaurant in town.|Це найкращий вегетаріанський ресторан у місті.|Это лучший вегетарианский ресторан в городе.
+backpack|1|TOO|This backpack is too heavy for a kid.|Цей рюкзак надто важкий для дитини.|Этот рюкзак слишком тяжёлый для ребёнка.
+drawer|1|PP|We have put the keys in the drawer.|Ми поклали ключі в шухляду.|Мы положили ключи в ящик.
+textbook|1|MUST|You have to bring your textbook to class.|На урок треба приносити підручник.|На урок нужно приносить учебник.
+peach|1|CMP|Peaches are sweeter in summer.|Улітку персики солодші.|Летом персики слаще.
+insect|1|WAS|There were a lot of insects near the lake.|Біля озера було багато комах.|У озера было много насекомых.
+username|1|SHD|You should choose a simple username.|Тобі варто обрати просте ім’я користувача.|Тебе стоит выбрать простое имя пользователя.
+perfume|1|SUP|It's the most expensive perfume in the shop.|Це найдорожчі парфуми в магазині.|Это самые дорогие духи в магазине.
+selfie|1|GO|We're going to take a selfie by the tower.|Ми збираємося зробити селфі біля вежі.|Мы собираемся сделать селфи у башни.
+cereal|1|STACT|The kids are having cereal for breakfast.|Діти їдять на сніданок пластівці.|Дети едят на завтрак хлопья.
+salty|1|TOO|The soup is too salty.|Суп надто солоний.|Суп слишком солёный.
+thirsty|1|C0|If you're thirsty, you drink water.|Коли хочеться пити, п’єш воду.|Когда хочется пить, пьёшь воду.
+skate|1|ADV|She skates really well.|Вона дуже добре катається на ковзанах.|Она очень хорошо катается на коньках.

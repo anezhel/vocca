@@ -1,0 +1,79 @@
+kind|1|CMP|She is kinder than her sister.|Вона добріша за свою сестру.|Она добрее своей сестры.
+kind|2|SUP|What's the best kind of coffee for mornings?|Який найкращий сорт кави для ранку?|Какой лучший сорт кофе для утра?
+president|1|FUT|The president will speak on TV tonight.|Сьогодні ввечері президент виступить по телебаченню.|Сегодня вечером президент выступит по телевизору.
+hope|1|FUT|We hope the weather will be nice.|Ми сподіваємося, що погода буде гарна.|Мы надеемся, что погода будет хорошей.
+hope|2|MUST|We must never lose hope.|Ми ніколи не повинні втрачати надію.|Мы никогда не должны терять надежду.
+both|1|CMP|Both phones are good, but this one is cheaper.|Обидва телефони хороші, але цей дешевший.|Оба телефона хорошие, но этот дешевле.
+course|1|GO|She's going to take an English course.|Вона збирається піти на курс англійської.|Она собирается пойти на курс английского.
+news|1|PASTC|We were watching the news when the phone rang.|Ми дивилися новини, коли задзвонив телефон.|Мы смотрели новости, когда зазвонил телефон.
+health|1|NOART|Health is more important than money.|Здоров’я важливіше за гроші.|Здоровье важнее денег.
+information|1|FEW|We need a little more information.|Нам потрібно трохи більше інформації.|Нам нужно немного больше информации.
+around|1|PASTC|The kids were running around the house.|Діти бігали навколо будинку.|Дети бегали вокруг дома.
+around|2|FUT|We'll arrive around six.|Ми приїдемо близько шостої.|Мы приедем около шести.
+post|1|PP|She has posted new photos.|Вона опублікувала нові фото.|Она опубликовала новые фото.
+post|2|SUP|This is his most popular post.|Це його найпопулярніший допис.|Это его самый популярный пост.
+ago|1|WAS|There was a cinema here ten years ago.|Десять років тому тут був кінотеатр.|Десять лет назад здесь был кинотеатр.
+single|1|STAT|Her brother is single and doesn't want a family yet.|Її брат неодружений і поки не хоче сім’ї.|Её брат холост и пока не хочет семьи.
+single|2|PASTC|Not a single person was listening.|Жодна людина не слухала.|Ни один человек не слушал.
+level|1|CMP|Your English level is higher than mine.|Твій рівень англійської вищий за мій.|Твой уровень английского выше моего.
+another|1|SHD|You should take another piece of cake.|Тобі варто взяти ще шматок торта.|Тебе стоит взять ещё кусок торта.
+another|2|GO|They're going to look for another flat.|Вони збираються шукати іншу квартиру.|Они собираются искать другую квартиру.
+half|1|FUT|The trip will take half an hour.|Поїздка триватиме пів години.|Поездка займёт полчаса.
+guy|1|ADV|That guy dances really well.|Той хлопець дуже добре танцює.|Тот парень очень хорошо танцует.
+south|1|CMP|The south of the country is warmer than the north.|Південь країни тепліший за північ.|Юг страны теплее севера.
+become|1|GO|She's going to become a doctor.|Вона збирається стати лікаркою.|Она собирается стать врачом.
+during|1|MUST|You mustn't use your phone during the exam.|Під час іспиту не можна користуватися телефоном.|Во время экзамена нельзя пользоваться телефоном.
+true|1|STAT|We know the story is true.|Ми знаємо, що ця історія правдива.|Мы знаем, что эта история правдивая.
+lost|1|PP|He has lost his wallet.|Він загубив гаманець.|Он потерял кошелёк.
+lost|2|C1|If we feel lost, we will ask someone for help.|Якщо ми заблукаємо, попросимо когось допомогти.|Если мы заблудимся, попросим кого-нибудь помочь.
+university|1|GO|My sister is going to study at university.|Моя сестра збирається вчитися в університеті.|Моя сестра собирается учиться в университете.
+history|1|NOART|History is my favorite subject at school.|Історія — мій улюблений предмет у школі.|История — мой любимый предмет в школе.
+each|1|MUST|Each student has to bring a book.|Кожен учень має принести книжку.|Каждый ученик должен принести книгу.
+win|1|C1|If our team wins, we'll celebrate.|Якщо наша команда виграє, ми святкуватимемо.|Если наша команда выиграет, мы будем праздновать.
+almost|1|PP|We have almost finished.|Ми майже закінчили.|Мы почти закончили.
+else|1|FUT|Who else will come to the party?|Хто ще прийде на вечірку?|Кто ещё придёт на вечеринку?
+hit|1|PASTC|The ball hit the window while we were playing.|М’яч ударив у вікно, поки ми гралися.|Мяч ударил в окно, пока мы играли.
+someone|1|PP|Someone has taken my umbrella.|Хтось узяв мою парасольку.|Кто-то взял мой зонт.
+past|1|SHD|You shouldn't think about the past so much.|Тобі не варто так багато думати про минуле.|Тебе не стоит так много думать о прошлом.
+possible|1|FUT|We'll help you if it's possible.|Ми допоможемо тобі, якщо це можливо.|Мы поможем тебе, если это возможно.
+north|1|WAS|There was a lot of snow in the north.|На півночі було багато снігу.|На севере было много снега.
+special|1|GO|We're going to cook something special for her birthday.|На її день народження ми збираємося приготувати щось особливе.|На её день рождения мы собираемся приготовить что-то особенное.
+until|1|MUST|We have to wait until Monday.|Нам доведеться чекати до понеділка.|Нам придётся ждать до понедельника.
+light|1|C0|If you turn off the light, the room gets dark.|Якщо вимкнути світло, у кімнаті стає темно.|Если выключить свет, в комнате становится темно.
+light|2|CMP|This bag is lighter than that one.|Ця сумка легша за ту.|Эта сумка легче той.
+light|3|SHD|You should paint the walls a light color.|Тобі варто пофарбувати стіни у світлий колір.|Тебе стоит покрасить стены в светлый цвет.
+million|1|PP|The video has got a million views.|Відео набрало мільйон переглядів.|Видео набрало миллион просмотров.
+stay|1|C1|If it rains, we'll stay at home.|Якщо піде дощ, ми залишимося вдома.|Если пойдёт дождь, мы останемся дома.
+stay|2|GO|We're going to stay at a hotel near the beach.|Ми збираємося зупинитися в готелі біля пляжу.|Мы собираемся остановиться в отеле у пляжа.
+future|1|FUT|Nobody knows what will happen in the future.|Ніхто не знає, що станеться в майбутньому.|Никто не знает, что случится в будущем.
+few|1|PASTC|Few people were waiting at the bus stop.|На зупинці чекало мало людей.|На остановке ждало мало людей.
+few|2|FEW|We're going to stay a few days.|Ми збираємося залишитися на кілька днів.|Мы собираемся остаться на несколько дней.
+low|1|TOO|The price is low enough for us.|Ціна для нас досить низька.|Цена для нас достаточно низкая.
+either|1|PP|They haven't seen the film, and we haven't either.|Вони не бачили цього фільму, і ми теж.|Они не видели этот фильм, и мы тоже.
+either|2|SHD|Both dates are fine — you should choose either.|Обидві дати підходять — обери будь-яку.|Обе даты подходят — выбери любую.
+report|1|MUST|We have to finish the report by Friday.|Нам треба закінчити звіт до п’ятниці.|Нам нужно закончить отчёт к пятнице.
+report|2|FUT|The TV will report the news at nine.|О дев’ятій по телебаченню повідомлять новини.|В девять по телевизору сообщат новости.
+turn|1|C1|If you turn left, you'll see the bank.|Якщо повернеш ліворуч, побачиш банк.|Если повернёшь налево, увидишь банк.
+turn|2|C0|When it gets cold, the leaves turn yellow.|Коли холоднішає, листя стає жовтим.|Когда холодает, листья становятся жёлтыми.
+anything|1|PP|Has anyone said anything about the meeting?|Хтось щось казав про нараду?|Кто-нибудь что-то говорил о совещании?
+anything|2|FUT|Don't worry, we'll eat anything.|Не хвилюйся, ми їстимемо будь-що.|Не волнуйся, мы будем есть что угодно.
+soon|1|FUT|The bus will be here soon.|Автобус скоро буде.|Автобус скоро будет.
+heart|1|SHD|You should listen to your heart.|Тобі варто слухати своє серце.|Тебе стоит слушать своё сердце.
+fun|1|SUP|It was the best fun of the summer.|Це була найкраща розвага літа.|Это было лучшее развлечение лета.
+fun|2|CMP|This game is more fun than the old one.|Ця гра веселіша за стару.|Эта игра веселее старой.
+fire|1|PASTC|We were sitting around the fire.|Ми сиділи навколо вогню.|Мы сидели вокруг огня.
+fire|2|C0|If there is a fire, you call 911.|Якщо пожежа, телефонуєш 911.|Если пожар, звонишь 911.
+nothing|1|PP|We have done nothing today.|Сьогодні ми нічого не зробили.|Сегодня мы ничего не сделали.
+building|1|SUP|It's the oldest building in the city.|Це найстаріша будівля в місті.|Это самое старое здание в городе.
+market|1|WAS|There were fresh vegetables at the market.|На ринку були свіжі овочі.|На рынке были свежие овощи.
+west|1|GO|They're going to drive west next week.|Наступного тижня вони збираються поїхати на захід.|На следующей неделе они собираются поехать на запад.
+plan|1|PP|We haven't made a plan yet.|Ми ще не склали план.|Мы ещё не составили план.
+plan|2|GO|What are you going to do? — We plan to rest.|Що ви збираєтеся робити? — Плануємо відпочити.|Что вы собираетесь делать? — Планируем отдохнуть.
+everything|1|ADV|She explained everything clearly.|Вона все чітко пояснила.|Она всё чётко объяснила.
+art|1|NOART|Art helps kids to be creative.|Мистецтво допомагає дітям бути творчими.|Искусство помогает детям быть творческими.
+art|2|ADV|He draws beautifully in art class.|На уроці малювання він гарно малює.|На уроке рисования он красиво рисует.
+quite|1|TOO|The room is quite big, but not big enough for six.|Кімната досить велика, але не настільки, щоб умістити шістьох.|Комната довольно большая, но недостаточно большая для шестерых.
+education|1|NOART|Education is very important for kids.|Освіта дуже важлива для дітей.|Образование очень важно для детей.
+list|1|SHD|You should make a shopping list.|Тобі варто скласти список покупок.|Тебе стоит составить список покупок.
+less|1|SHD|You should eat less sugar.|Тобі варто їсти менше цукру.|Тебе стоит есть меньше сахара.
+college|1|PP|Their son has just started college.|Їхній син щойно вступив до коледжу.|Их сын только что поступил в колледж.

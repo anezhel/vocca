@@ -1,0 +1,77 @@
+match|1|FUT|The match will start at seven.|Матч почнеться о сьомій.|Матч начнётся в семь.
+match|2|MUST|Kids mustn't play with matches.|Дітям не можна гратися із сірниками.|Детям нельзя играть со спичками.
+science|1|SUP|Science is the most interesting subject for him.|Наука — найцікавіший предмет для нього.|Наука — самый интересный предмет для него.
+science|2|NOART|Science helps kids to understand nature.|Природознавство допомагає дітям розуміти природу.|Естествознание помогает детям понимать природу.
+style|1|STAT|We love her style.|Нам дуже подобається її стиль.|Нам очень нравится её стиль.
+send|1|FUT|I'll send you the photos tonight.|Я надішлю тобі фото сьогодні ввечері.|Я пришлю тебе фото сегодня вечером.
+serious|1|ADV|You should take this seriously.|Тобі варто поставитися до цього серйозно.|Тебе стоит отнестись к этому серьёзно.
+oil|1|FEW|Add a little oil to the pan.|Додай трохи олії на сковорідку.|Добавь немного масла на сковороду.
+oil|2|CMP|Oil is more expensive this year.|Цього року нафта дорожча.|В этом году нефть дороже.
+blood|1|MUST|You have to give blood before breakfast.|Кров треба здавати до сніданку.|Кровь нужно сдавать до завтрака.
+amazing|1|PP|We have had an amazing day.|У нас був дивовижний день.|У нас был потрясающий день.
+title|1|SHD|You should write the title in big letters.|Тобі варто написати заголовок великими літерами.|Тебе стоит написать заголовок большими буквами.
+born|1|WAS|There were three babies born in the village this year.|Цього року в селі народилося троє немовлят.|В этом году в деревне родилось трое малышей.
+enjoy|1|PP|Have you enjoyed the trip?|Вам сподобалася поїздка?|Вам понравилась поездка?
+poor|1|CMP|The north of the country is poorer than the south.|Північ країни бідніша за південь.|Север страны беднее юга.
+website|1|GO|We're going to make a website for the shop.|Ми збираємося зробити сайт для магазину.|Мы собираемся сделать сайт для магазина.
+kill|1|C0|If you don't water plants, you kill them.|Якщо не поливати рослини, вони гинуть.|Если не поливать растения, они погибают.
+add|1|SHD|You should add some salt.|Тобі варто додати трохи солі.|Тебе стоит добавить немного соли.
+perhaps|1|FUT|Perhaps they'll come tomorrow.|Можливо, вони прийдуть завтра.|Возможно, они придут завтра.
+foreign|1|GO|She's going to learn a foreign language.|Вона збирається вивчати іноземну мову.|Она собирается учить иностранный язык.
+race|1|PASTC|The kids were watching the race on TV.|Діти дивилися перегони по телевізору.|Дети смотрели гонку по телевизору.
+lose|1|C1|If we lose this game, we'll be out.|Якщо ми програємо цю гру, то вибуємо.|Если мы проиграем эту игру, мы вылетим.
+lose|2|SHD|You shouldn't lose your ticket.|Тобі не варто губити квиток.|Тебе не стоит терять билет.
+cover|1|ADV|Cover the pot tightly.|Щільно накрий каструлю.|Плотно накрой кастрюлю.
+cover|2|SUP|This book has the most beautiful cover.|У цієї книжки найгарніша обкладинка.|У этой книги самая красивая обложка.
+pick|1|MUST|You have to pick one color.|Тобі треба вибрати один колір.|Тебе нужно выбрать один цвет.
+pick|2|PASTC|We were picking apples in the garden.|Ми збирали яблука в саду.|Мы собирали яблоки в саду.
+sign|1|MUST|You must sign the form here.|Тут треба підписати бланк.|Здесь нужно подписать бланк.
+sign|2|WAS|There was a big sign on the door.|На дверях була велика вивіска.|На двери была большая вывеска.
+seem|1|STAT|The new teacher seems nice.|Новий учитель здається приємним.|Новый учитель кажется приятным.
+simple|1|CMP|This recipe is simpler than the last one.|Цей рецепт простіший за попередній.|Этот рецепт проще предыдущего.
+die|1|C0|If plants don't get water, they die.|Якщо рослини не отримують води, вони гинуть.|Если растения не получают воды, они погибают.
+crazy|1|PP|The weather has been crazy this week.|Цього тижня погода просто божевільна.|На этой неделе погода просто сумасшедшая.
+daily|1|SHD|You should do daily exercise.|Тобі варто робити щоденні вправи.|Тебе стоит делать ежедневные упражнения.
+daily|2|FUT|We'll check the email daily.|Ми щодня перевірятимемо пошту.|Мы будем ежедневно проверять почту.
+safe|1|SUP|This is the safest place in the city.|Це найбезпечніше місце в місті.|Это самое безопасное место в городе.
+popular|1|CMP|Soccer is more popular than tennis here.|Футбол тут популярніший за теніс.|Футбол здесь популярнее тенниса.
+modern|1|GO|They're going to build a modern school.|Вони збираються збудувати сучасну школу.|Они собираются построить современную школу.
+voice|1|ADV|She speaks in a quiet voice, so we listen carefully.|Вона говорить тихим голосом, тож ми уважно слухаємо.|Она говорит тихим голосом, поэтому мы внимательно слушаем.
+writing|1|MUST|We have to practice writing every day.|Нам треба щодня тренувати письмо.|Нам нужно каждый день тренировать письмо.
+earth|1|FUT|Will the Earth be warmer in 50 years?|Чи буде Земля теплішою через 50 років?|Будет ли Земля теплее через 50 лет?
+earth|2|PASTC|The kids were digging in the earth.|Діти копалися в землі.|Дети копались в земле.
+practice|1|C1|If you practice every day, you'll play better.|Якщо щодня тренуватимешся, гратимеш краще.|Если будешь тренироваться каждый день, будешь играть лучше.
+practice|2|SHD|You should practice speaking more.|Тобі варто більше практикуватися в розмові.|Тебе стоит больше практиковаться в разговоре.
+goal|1|PP|He has scored two goals.|Він забив два голи.|Он забил два гола.
+goal|2|GO|Our goal is going to be a new house.|Нашою метою буде новий будинок.|Нашей целью будет новый дом.
+huge|1|WAS|There was a huge line at the museum.|У музеї була величезна черга.|В музее была огромная очередь.
+pass|1|C1|If you study, you'll pass the exam.|Якщо вчитимешся, складеш іспит.|Если будешь учиться, сдашь экзамен.
+pass|2|PASTC|We were passing the bank when it started to rain.|Ми проходили повз банк, коли почався дощ.|Мы проходили мимо банка, когда начался дождь.
+pass|3|SHD|You should pass the ball to your friend.|Тобі варто передати м’яч другові.|Тебе стоит передать мяч другу.
+offer|1|PP|They have offered us a lift.|Вони запропонували нас підвезти.|Они предложили нас подвезти.
+offer|2|SUP|This is the best offer in the shop.|Це найкраща пропозиція в магазині.|Это лучшее предложение в магазине.
+deep|1|TOO|The water is too deep for kids.|Вода надто глибока для дітей.|Вода слишком глубокая для детей.
+truth|1|SHD|You should tell the truth.|Тобі варто сказати правду.|Тебе стоит сказать правду.
+straight|1|C1|If you go straight, you'll see the park.|Якщо підеш прямо, побачиш парк.|Если пойдёшь прямо, увидишь парк.
+note|1|PP|She has left a note on the table.|Вона залишила записку на столі.|Она оставила записку на столе.
+percent|1|PP|Prices have gone up ten percent.|Ціни зросли на десять відсотків.|Цены выросли на десять процентов.
+build|1|GO|They're going to build a new bridge.|Вони збираються збудувати новий міст.|Они собираются построить новый мост.
+dark|1|CMP|It gets darker earlier in winter.|Узимку темніє раніше.|Зимой темнеет раньше.
+piece|1|FEW|Can I have a little piece of cake?|Можна мені маленький шматочок торта?|Можно мне маленький кусочек торта?
+card|1|FUT|We'll send her a birthday card.|Ми надішлемо їй листівку на день народження.|Мы отправим ей открытку на день рождения.
+card|2|C0|If you pay by card, you don't need cash.|Якщо платиш карткою, готівка не потрібна.|Если платишь картой, наличные не нужны.
+married|1|GO|They're going to get married in May.|Вони збираються одружитися в травні.|Они собираются пожениться в мае.
+rock|1|PASTC|The kids were sitting on a big rock.|Діти сиділи на великому камені.|Дети сидели на большом камне.
+rock|2|STAT|My dad loves rock music.|Мій тато обожнює рок.|Мой папа обожает рок.
+weight|1|GO|He's going to lose some weight.|Він збирається трохи схуднути.|Он собирается немного похудеть.
+century|1|WAS|There were no cars in the 18th century.|У XVIII столітті не було машин.|В XVIII веке не было машин.
+capital|1|SUP|London is the biggest capital in Europe.|Лондон — найбільша столиця Європи.|Лондон — самая большая столица Европы.
+island|1|WILLB|There will be a new hotel on the island.|На острові буде новий готель.|На острове будет новая гостиница.
+text|1|FUT|I'll text you when I get home.|Я напишу тобі, коли буду вдома.|Я напишу тебе, когда буду дома.
+text|2|TOO|This text is too long to read now.|Цей текст надто довгий, щоб читати його зараз.|Этот текст слишком длинный, чтобы читать его сейчас.
+normal|1|C0|If you feel tired after work, that's normal.|Якщо після роботи відчуваєш утому, це нормально.|Если после работы чувствуешь усталость, это нормально.
+on time|1|MUST|We have to be at the airport on time.|Нам треба бути в аеропорту вчасно.|Нам нужно быть в аэропорту вовремя.
+ice|1|C0|If water gets very cold, it turns into ice.|Якщо вода дуже холоне, вона перетворюється на лід.|Если вода очень охлаждается, она превращается в лёд.
+cross|1|ADV|Cross the road carefully.|Переходь дорогу обережно.|Переходи дорогу осторожно.
+join|1|C1|If you join the club, you'll meet new friends.|Якщо вступиш до клубу, знайдеш нових друзів.|Если вступишь в клуб, найдёшь новых друзей.
+speed|1|TOO|The car was going at too high a speed.|Машина їхала на надто високій швидкості.|Машина ехала на слишком высокой скорости.

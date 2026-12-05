@@ -1,0 +1,79 @@
+tour|1|GO|We're going to take a tour of the old town.|Ми збираємося на екскурсію старим містом.|Мы собираемся на экскурсию по старому городу.
+sale|1|WILLB|There will be a big sale next week.|Наступного тижня буде великий розпродаж.|На следующей неделе будет большая распродажа.
+sale|2|PP|They have put the house up for sale.|Вони виставили будинок на продаж.|Они выставили дом на продажу.
+drop|1|ADV|Hold the glass carefully — don't drop it.|Тримай склянку обережно — не впусти її.|Держи стакан осторожно — не урони его.
+drop|2|C0|When the sun goes down, the temperature drops.|Коли сонце сідає, температура падає.|Когда солнце садится, температура падает.
+drop|3|FEW|Add a few drops of lemon juice.|Додай кілька крапель лимонного соку.|Добавь несколько капель лимонного сока.
+link|1|FUT|I'll send you the link.|Я надішлю тобі посилання.|Я пришлю тебе ссылку.
+link|2|STAT|We know there is a link between sleep and health.|Ми знаємо, що між сном і здоров’ям є зв’язок.|Мы знаем, что между сном и здоровьем есть связь.
+nature|1|NOART|We love nature and walk in the forest every weekend.|Ми любимо природу й щовихідних гуляємо лісом.|Мы любим природу и каждые выходные гуляем по лесу.
+quick|1|CMP|The train is quicker than the bus.|Потягом швидше, ніж автобусом.|На поезде быстрее, чем на автобусе.
+manager|1|MUST|You have to talk to the manager.|Тобі треба поговорити з менеджером.|Тебе нужно поговорить с менеджером.
+spend|1|SHD|You shouldn't spend so much money.|Тобі не варто витрачати стільки грошей.|Тебе не стоит тратить столько денег.
+spend|2|GO|We're going to spend the summer by the sea.|Ми збираємося провести літо біля моря.|Мы собираемся провести лето у моря.
+subject|1|SUP|Math is the hardest subject for her.|Математика для неї — найважчий предмет.|Математика для неё — самый трудный предмет.
+subject|2|SHD|We should change the subject.|Нам варто змінити тему.|Нам стоит сменить тему.
+coach|1|PASTC|The coach was shouting at the players.|Тренер кричав на гравців.|Тренер кричал на игроков.
+search|1|PASTC|They were searching for the keys all morning.|Вони шукали ключі цілий ранок.|Они искали ключи всё утро.
+search|2|C0|If you type a word in the search, you get a list.|Якщо вводиш слово в пошук, отримуєш список.|Если вводишь слово в поиск, получаешь список.
+heavy|1|TOO|This box is too heavy for one person.|Ця коробка надто важка для однієї людини.|Эта коробка слишком тяжёлая для одного человека.
+lady|1|WHOSE|Whose bag is this? — It's that lady's.|Чия це сумка? — Тієї пані.|Чья это сумка? — Той дамы.
+interested|1|PP|They have always been interested in art.|Вони завжди цікавилися мистецтвом.|Они всегда интересовались искусством.
+fit|1|STAT|These jeans don't fit me anymore.|Ці джинси мені вже не пасують за розміром.|Эти джинсы мне уже не подходят по размеру.
+secretary|1|FUT|The secretary will call you back.|Секретар вам передзвонить.|Секретарь вам перезвонит.
+stupid|1|SHD|You shouldn't say stupid things.|Тобі не варто казати дурниць.|Тебе не стоит говорить глупостей.
+bar|1|WAS|There was a small bar next to the hotel.|Біля готелю був маленький бар.|Рядом с отелем был маленький бар.
+degree|1|FUT|It will be twenty degrees tomorrow.|Завтра буде двадцять градусів.|Завтра будет двадцать градусов.
+rule|1|MUST|We must follow the rules.|Ми мусимо дотримуватися правил.|Мы должны соблюдать правила.
+hurt|1|PP|He has hurt his leg.|Він забив ногу.|Он ушиб ногу.
+hurt|2|C1|If you fall, you'll hurt yourself.|Якщо впадеш, то заб’єшся.|Если упадёшь, то ушибёшься.
+brain|1|SHD|You should give your brain a rest.|Тобі варто дати мозку відпочити.|Тебе стоит дать мозгу отдохнуть.
+ship|1|SUP|It's the biggest ship in the port.|Це найбільший корабель у порту.|Это самый большой корабль в порту.
+cash|1|MUST|You have to pay in cash here.|Тут треба платити готівкою.|Здесь нужно платить наличными.
+band|1|GO|Their band is going to play on Saturday.|Їхній гурт гратиме в суботу.|Их группа будет играть в субботу.
+fan|1|PASTC|The fans were singing all through the game.|Уболівальники співали всю гру.|Болельщики пели всю игру.
+fan|2|SHD|You should turn on the fan — it's hot.|Тобі варто ввімкнути вентилятор — спекотно.|Тебе стоит включить вентилятор — жарко.
+secret|1|FUT|Don't worry, we won't tell your secret.|Не хвилюйся, ми не розкажемо твого секрету.|Не волнуйся, мы не расскажем твой секрет.
+secret|2|SUP|What's the biggest secret of the universe?|Яка найбільша таємниця Всесвіту?|Какая самая большая тайна Вселенной?
+rich|1|CMP|They are richer than their neighbors.|Вони багатші за своїх сусідів.|Они богаче своих соседей.
+skin|1|C0|If you stay in the sun too long, your skin gets red.|Якщо надто довго бути на сонці, шкіра червоніє.|Если слишком долго быть на солнце, кожа краснеет.
+dream|1|PASTC|The baby was smiling in a dream.|Малюк усміхався уві сні.|Малыш улыбался во сне.
+dream|2|FUT|One day your dream will come true.|Одного дня твоя мрія здійсниться.|Однажды твоя мечта сбудется.
+dream|3|PP|She has always dreamed of Paris.|Вона завжди мріяла про Париж.|Она всегда мечтала о Париже.
+choose|1|MUST|You have to choose one.|Тобі треба вибрати одне.|Тебе нужно выбрать одно.
+touch|1|MUST|You mustn't touch the paintings.|Картини не можна торкатися.|Картины трогать нельзя.
+Christmas|1|GO|We're going to spend Christmas with our family.|Ми збираємося провести Різдво з родиною.|Мы собираемся провести Рождество с семьёй.
+glad|1|STAT|We're glad you like the gift.|Ми раді, що тобі подобається подарунок.|Мы рады, что тебе нравится подарок.
+professor|1|PASTC|The professor was speaking too fast.|Професор говорив надто швидко.|Профессор говорил слишком быстро.
+closed|1|CMP|Closed windows keep the room warmer.|Із зачиненими вікнами в кімнаті тепліше.|С закрытыми окнами в комнате теплее.
+machine|1|ADV|This machine works perfectly.|Цей апарат працює бездоганно.|Этот аппарат работает идеально.
+grow|1|ADV|Kids grow so quickly!|Діти так швидко ростуть!|Дети так быстро растут!
+grow|2|GO|We're going to grow tomatoes this year.|Цього року ми збираємося вирощувати помідори.|В этом году мы собираемся выращивать помидоры.
+plant|1|SHD|You should water the plants every day.|Тобі варто щодня поливати рослини.|Тебе стоит каждый день поливать растения.
+plant|2|FUT|We'll plant some trees in spring.|Навесні ми посадимо кілька дерев.|Весной мы посадим несколько деревьев.
+carry|1|FUT|Don't worry, I'll carry your bag.|Не хвилюйся, я понесу твою сумку.|Не волнуйся, я понесу твою сумку.
+block|1|C1|If you walk two blocks, you'll see the station.|Якщо пройдеш два квартали, побачиш вокзал.|Если пройдёшь два квартала, увидишь вокзал.
+broken|1|PP|Someone has broken the chair.|Хтось зламав стілець.|Кто-то сломал стул.
+meaning|1|PP|Have you found the meaning of this word?|Ви знайшли значення цього слова?|Вы нашли значение этого слова?
+catch|1|ADV|He catches the ball easily.|Він легко ловить м’яч.|Он легко ловит мяч.
+catch|2|C1|If we run, we'll catch the train.|Якщо побіжимо, встигнемо на потяг.|Если побежим, успеем на поезд.
+queen|1|SUP|She was the most famous queen in history.|Вона була найвідомішою королевою в історії.|Она была самой известной королевой в истории.
+app|1|PP|We have downloaded a new app.|Ми завантажили новий застосунок.|Мы скачали новое приложение.
+screen|1|CMP|The new phone has a bigger screen.|У нового телефона більший екран.|У нового телефона больше экран.
+receive|1|FUT|You'll receive an email tomorrow.|Завтра ти отримаєш лист.|Завтра ты получишь письмо.
+serve|1|PASTC|The waiter was serving drinks.|Офіціант подавав напої.|Официант подавал напитки.
+wonderful|1|PP|We have had a wonderful time.|Ми чудово провели час.|Мы чудесно провели время.
+see you|1|FUT|See you tomorrow — we'll meet at nine.|Побачимося завтра — зустрінемося о дев’ятій.|Увидимся завтра — встретимся в девять.
+fat|1|TOO|This food has too much fat.|У цій їжі забагато жиру.|В этой еде слишком много жира.
+fat|2|CMP|The cat is fatter than last year.|Кіт товстіший, ніж торік.|Кот толще, чем в прошлом году.
+square|1|WAS|There were a lot of people in the square.|На площі було багато людей.|На площади было много людей.
+square|2|SHD|You should draw a square here.|Тобі варто намалювати тут квадрат.|Тебе стоит нарисовать здесь квадрат.
+wind|1|C1|If the wind is strong, we won't go sailing.|Якщо буде сильний вітер, ми не підемо під вітрилом.|Если будет сильный ветер, мы не пойдём под парусом.
+worry|1|SHD|You shouldn't worry so much.|Тобі не варто так хвилюватися.|Тебе не стоит так волноваться.
+lie|1|PASTC|The cat was lying on the sofa.|Кіт лежав на дивані.|Кот лежал на диване.
+lie|2|SHD|You shouldn't lie to your friends.|Тобі не варто брехати друзям.|Тебе не стоит лгать друзьям.
+twice|1|PP|We have been to Spain twice.|Ми двічі бували в Іспанії.|Мы дважды были в Испании.
+famous|1|SUP|He is the most famous actor in the country.|Він найвідоміший актор у країні.|Он самый известный актёр в стране.
+partner|1|FUT|My partner will help us.|Мій партнер нам допоможе.|Мой партнёр нам поможет.
+partner|2|GO|She's going to move in with her partner.|Вона збирається з’їхатися зі своїм партнером.|Она собирается съехаться со своим партнёром.
+wedding|1|WILLB|There will be a hundred guests at the wedding.|На весіллі буде сто гостей.|На свадьбе будет сто гостей.

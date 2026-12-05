@@ -18,6 +18,11 @@ NOTE_ALWAYS = {'synonyms.tsv'}
 # где есть что-то кроме перевода (разница, грамматика, «звучить грубо»…)
 NOTE_OPTIONAL = {'phrasal.tsv'}
 problems = 0
+# Уровни, у которых примеры слов уже переписаны под правила своего уровня (A1, A2 — 05.12.2026); дальше — B1, B2, C1–C2
+RULE_LEVELS = {'A1', 'A2'}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gram'))
+from rules import RULES
+shares = {}
 
 
 def warn(file, line, text):
@@ -67,7 +72,20 @@ for lang in sorted(os.listdir(CONTENT)):
                 warn(words, n, f'слово «{r.get("word")}» уже есть в строке {seen[key]} (прогресс у них общий не будет)')
             seen.setdefault(key, n)
             brackets(words, n, r)
+            # грамматика примеров (решение дизайнера, 05.12.2026): у слова уровня из RULE_LEVELS каждый пример — на правиле того же уровня
+            if lang == 'en' and r.get('level') in RULE_LEVELS:
+                for sfx in ('', '2', '3'):
+                    if not r.get('example' + sfx): continue
+                    rule = RULES.get(r.get('rule' + sfx, ''))
+                    if not rule: warn(words, n, f'«{r.get("word")}»: у примера {sfx or "1"} нет правила (колонка rule{sfx}) — tools/gram/rules.py')
+                    elif rule[1] != r['level']: warn(words, n, f'«{r.get("word")}»: правило {r["rule" + sfx]} уровня {rule[1]}, а слово {r["level"]}')
+                    else: shares.setdefault(r['level'], {}).setdefault(r['rule' + sfx], 0); shares[r['level']][r['rule' + sfx]] += 1
         print(f'  words.tsv: {len(rows)} слов')
+        for lv, cnt in sorted(shares.items()):
+            tot = sum(cnt.values())
+            off = [f'{k} {100 * v / tot:.0f}% (цель {RULES[k][2]}%)' for k, v in cnt.items() if abs(100 * v / tot - RULES[k][2]) > 3]
+            off += [f'{k} 0% (цель {w[2]}%)' for k, w in RULES.items() if w[1] == lv and k not in cnt and w[2] >= 3]
+            if off: warn(words, 0, f'{lv}: доли правил далеко от цели (±3%): ' + ', '.join(off))
     gdir = os.path.join(folder, 'groups')
     for f in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
         if not f.endswith('.tsv'):
