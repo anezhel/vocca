@@ -8,6 +8,7 @@ import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
 import { LevelsSheet, ReminderRows } from './onboarding.js';
+import { ReportSheet } from './word-menu.js';
 import { REL_ORDER } from './lesson.js';
 
 // «Показувати до слова» (решение дизайнера, 29.11.2026; макет 4.2c): «3 форми дієслів» и все добірки, которые бывают в карточке слова
@@ -46,6 +47,8 @@ const SECTIONS = [
   ]],
   ['data', [
     { id: 'howItWorks', icon: 'info', sheet: 'how' },
+    // «Повідомити про помилку» — перенесено из меню «⋯» занятия (решение дизайнера, 05.12.2026)
+    { id: 'report', icon: 'flag', sheet: 'report' },
   ]],
   ['about', [
     { id: 'terms', icon: 'doc', show: () => !!CONFIG.links.terms, link: 'terms' },
@@ -54,7 +57,7 @@ const SECTIONS = [
   ]],
 ];
 
-export function Settings({ course, route, go }) {
+export function Settings({ course, route, go, toast }) {
   const s = getState(), p = progress(course.id);
   const enter = fromSub ? 'screen--from-left' : null; fromSub = false;
   const [open, setOpen] = useState(route.pick || null);
@@ -84,6 +87,7 @@ export function Settings({ course, route, go }) {
     ${open === 'levels' && html`<${LevelsSheet} course=${course} value=${p.levels} testLevel=${p.testLevel} onClose=${close}
       onApply=${(v) => set((st, c) => { c.levels = LEVELS.filter((l) => v.includes(l)); })} />`}
     ${open === 'reminder' && html`<${ReminderSheet} onClose=${close} />`}
+    ${open === 'report' && html`<${ReportSheet} course=${course} onClose=${close} toast=${toast} />`}
     ${open === 'how' && html`<${Sheet} onClose=${close}><div class="sheet__head"><div class="t-heading-h2">${t('settings.howTitle')}</div></div>
       <p class="t-body-16 pre-line">${t('settings.howTextV2')}</p><${Button} variant="dark" label=${t('common.gotIt')} onClick=${close} /></${Sheet}>`}
     ${open === 'reset' && html`<${ConfirmSheet} title=${t('settings.resetTitle')} text=${t('settings.resetText')} yes=${t('settings.resetYes')} no=${t('common.cancel')} danger

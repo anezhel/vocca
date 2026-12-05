@@ -171,7 +171,7 @@ export function SoundToggle() {
 }
 
 // sound — справа от счётчика кнопка звука (экраны со словами: занятие, добірки, карточки глаголов)
-export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound, menu }) => html`<div class="top-bar">
+export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound, eye }) => html`<div class="top-bar">
   ${onClose && html`<${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} />`}
   ${onBack && html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
   <div class=${cx('top-bar__mid', total != null && 'top-bar__mid--line')}>${label && html`<div class="t-label-13 muted">${label}</div>`}${total != null && html`<${Steps} total=${total} done=${done} solid=${!!count} />`}</div>
@@ -179,7 +179,8 @@ export const TopBar = ({ onClose, onBack, label, total, done, right, count, soun
   ${/* при счётчике правого блока нет совсем — иначе лишний отступ 12 между линией и кнопкой звука (04.12.2026) */ ''}
   ${!count && html`<div class="top-bar__right">${right || ''}</div>`}
   ${sound && html`<${SoundToggle} />`}
-  ${menu && html`<${IconButton} icon="more" cls="sound-toggle" onClick=${menu} label=${t('menu.title')} />`}
+  ${eye && html`<${IconButton} icon=${getState().hideTr ? 'eye-off' : 'eye'} cls="sound-toggle" label=${t(getState().hideTr ? 'menu.showTr' : 'menu.hideTr')}
+    onClick=${() => { document.querySelectorAll('.tr--shown').forEach((x) => x.classList.remove('tr--shown')); update((s) => { s.hideTr = !s.hideTr; }); }} />`}
 </div>`;
 
 export const Counter = ({ children }) => html`<span class="counter t-label-13-medium">${children}</span>`;
