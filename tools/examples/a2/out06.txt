@@ -1,0 +1,78 @@
+smart|1|CMP|She is smarter than she thinks.|Вона розумніша, ніж думає.|Она умнее, чем думает.
+fresh|1|CMP|Vegetables from the market are fresher than from the shop.|Овочі з ринку свіжіші, ніж із магазину.|Овощи с рынка свежее, чем из магазина.
+cent|1|MUST|You have to pay fifty cents for a bag.|За пакет треба заплатити п’ятдесят центів.|За пакет нужно заплатить пятьдесят центов.
+throw|1|MUST|You mustn't throw stones at the dog.|Не можна кидати камінням у собаку.|Нельзя бросать камни в собаку.
+count|1|ADV|Count slowly to ten.|Повільно порахуй до десяти.|Медленно посчитай до десяти.
+village|1|WAS|There was only one shop in the village.|У селі був лише один магазин.|В деревне был только один магазин.
+seat|1|C1|If we come early, we'll get good seats.|Якщо прийдемо рано, займемо хороші місця.|Если придём рано, займём хорошие места.
+hill|1|SUP|This is the highest hill around here.|Це найвищий пагорб у цій місцевості.|Это самый высокий холм в округе.
+fashion|1|NOART|Fashion changes every year.|Мода змінюється щороку.|Мода меняется каждый год.
+click|1|C0|If you click here, the page opens.|Якщо клацнути тут, сторінка відкривається.|Если кликнуть здесь, страница открывается.
+push|1|ADV|Push the door gently.|Обережно штовхни двері.|Осторожно толкни дверь.
+push|2|C1|If you push this button, the machine will stop.|Якщо натиснеш цю кнопку, апарат зупиниться.|Если нажмёшь эту кнопку, аппарат остановится.
+pull|1|MUST|You have to pull the door, not push it.|Двері треба тягнути, а не штовхати.|Дверь нужно тянуть, а не толкать.
+ring|1|PP|He has bought her a ring.|Він купив їй каблучку.|Он купил ей кольцо.
+ring|2|PASTC|The phone was ringing when we came in.|Коли ми зайшли, дзвонив телефон.|Когда мы вошли, звонил телефон.
+enter|1|MUST|You must enter through the side door.|Заходити треба через бічні двері.|Входить нужно через боковую дверь.
+enter|2|C1|If you enter the wrong password, the app will close.|Якщо введеш неправильний пароль, застосунок закриється.|Если введёшь неправильный пароль, приложение закроется.
+adult|1|MUST|Kids have to come with an adult.|Діти мають приходити з дорослим.|Дети должны приходить со взрослым.
+stone|1|CMP|Stone houses are colder than wooden ones.|Кам’яні будинки холодніші за дерев’яні.|Каменные дома холоднее деревянных.
+wild|1|FEW|We saw a few wild horses.|Ми бачили кілька диких коней.|Мы видели несколько диких лошадей.
+artist|1|PP|The artist has painted a new picture.|Художник намалював нову картину.|Художник нарисовал новую картину.
+artist|2|SUP|She's the best artist in our town.|Вона найкраща художниця в нашому місті.|Она лучшая художница в нашем городе.
+grade|1|C1|If you study, you'll get a better grade.|Якщо вчитимешся, отримаєш кращу оцінку.|Если будешь учиться, получишь оценку получше.
+grade|2|GO|Our daughter is going to start second grade.|Наша донька піде в другий клас.|Наша дочь пойдёт во второй класс.
+correct|1|STACT|We think your answer is correct.|Ми вважаємо, що твоя відповідь правильна.|Мы считаем, что твой ответ правильный.
+gift|1|GO|We're going to buy her a gift.|Ми збираємося купити їй подарунок.|Мы собираемся купить ей подарок.
+shut|1|SHD|You should shut the window — it's cold.|Тобі варто зачинити вікно — холодно.|Тебе стоит закрыть окно — холодно.
+impossible|1|STAT|It seems impossible, but we'll try.|Здається неможливим, але ми спробуємо.|Кажется невозможным, но мы попробуем.
+van|1|CMP|A van is bigger than a car.|Фургон більший за легковик.|Фургон больше легковой машины.
+lucky|1|SUP|It was the luckiest day of the year.|Це був найщасливіший день року.|Это был самый удачный день года.
+bridge|1|WILLB|There will be a new bridge over the river.|Через річку буде новий міст.|Через реку будет новый мост.
+copy|1|MUST|You have to make a copy of your passport.|Тобі треба зробити копію паспорта.|Тебе нужно сделать копию паспорта.
+copy|2|FUT|I'll copy the file for you.|Я скопіюю тобі файл.|Я скопирую тебе файл.
+dear|1|PASTC|Dear Anna, we were thinking of you all week.|Дорога Анно, ми думали про тебе весь тиждень.|Дорогая Анна, мы думали о тебе всю неделю.
+cards|1|PASTC|They were playing cards all evening.|Вони цілий вечір грали в карти.|Они весь вечер играли в карты.
+wake|1|FUT|Don't worry, I'll wake you at seven.|Не хвилюйся, я розбуджу тебе о сьомій.|Не волнуйся, я разбужу тебя в семь.
+wake|2|C0|When the sun comes up, the birds wake up.|Коли сходить сонце, птахи прокидаються.|Когда встаёт солнце, птицы просыпаются.
+alive|1|STAT|The plant is still alive, but it needs water.|Рослина ще жива, але їй потрібна вода.|Растение ещё живое, но ему нужна вода.
+surprise|1|GO|We're going to make a surprise for Mom.|Ми збираємося зробити мамі сюрприз.|Мы собираемся сделать маме сюрприз.
+surprise|2|PP|The news has surprised everyone.|Новина всіх здивувала.|Новость всех удивила.
+corner|1|WAS|There was a little café on the corner.|На розі було маленьке кафе.|На углу было маленькое кафе.
+guide|1|ADV|Our guide speaks English fluently.|Наш гід вільно розмовляє англійською.|Наш гид свободно говорит по-английски.
+guide|2|SHD|You should buy a guide to the city.|Тобі варто купити путівник містом.|Тебе стоит купить путеводитель по городу.
+file|1|PP|We have sent you the file.|Ми надіслали тобі файл.|Мы отправили тебе файл.
+file|2|FEW|There are a few papers in the file.|У теці кілька паперів.|В папке несколько бумаг.
+fix|1|FUT|Don't worry, we'll fix your bike.|Не хвилюйся, ми полагодимо твій велосипед.|Не волнуйся, мы починим твой велосипед.
+conversation|1|PASTC|They were having a long conversation.|Вони довго розмовляли.|Они долго разговаривали.
+excited|1|C1|The kids will be very excited if we go to the zoo.|Діти будуть у захваті, якщо ми підемо в зоопарк.|Дети будут в восторге, если мы пойдём в зоопарк.
+iron|1|CMP|The new iron is better than the old one.|Нова праска краща за стару.|Новый утюг лучше старого.
+iron|2|MUST|We have to iron the shirts.|Нам треба випрасувати сорочки.|Нам нужно погладить рубашки.
+wine|1|TOO|This wine is too sweet.|Це вино надто солодке.|Это вино слишком сладкое.
+dry|1|C0|If you leave bread out, it gets dry.|Якщо залишити хліб відкритим, він черствіє.|Если оставить хлеб открытым, он черствеет.
+dry|2|ADV|Dry your hair carefully.|Ретельно висуши волосся.|Тщательно высуши волосы.
+magazine|1|PP|We have read this magazine.|Ми прочитали цей журнал.|Мы прочитали этот журнал.
+lovely|1|PP|We have had a lovely evening.|У нас був чудовий вечір.|У нас был прекрасный вечер.
+somewhere|1|GO|We're going to go somewhere warm.|Ми збираємося поїхати кудись, де тепло.|Мы собираемся поехать куда-нибудь, где тепло.
+taste|1|STAT|This soup tastes great.|Цей суп чудовий на смак.|Этот суп отличный на вкус.
+taste|2|STACT|The cook is tasting the soup.|Кухар куштує суп.|Повар пробует суп.
+taste|3|SUP|This cake has the best taste.|У цього торта найкращий смак.|У этого торта лучший вкус.
+excellent|1|CMP|The food here is excellent — better than at home.|Їжа тут відмінна — краща, ніж удома.|Еда здесь превосходная — лучше, чем дома.
+ill|1|C1|If you go out in the rain, you'll get ill.|Якщо підеш під дощ, захворієш.|Если выйдешь под дождь, заболеешь.
+festival|1|WILLB|There will be a music festival in June.|У червні буде музичний фестиваль.|В июне будет музыкальный фестиваль.
+kick|1|ADV|He kicked the ball hard.|Він сильно вдарив по м’ячу.|Он сильно ударил по мячу.
+quarter|1|FUT|The train will leave in a quarter of an hour.|Потяг відправиться за чверть години.|Поезд отправится через четверть часа.
+flat|1|CMP|The land here is flatter than in the north.|Земля тут рівніша, ніж на півночі.|Земля здесь ровнее, чем на севере.
+flat|2|MUST|We have to change the flat tire.|Нам треба замінити спущене колесо.|Нам нужно заменить спущенное колесо.
+useful|1|SUP|This is the most useful app on my phone.|Це найкорисніший застосунок на моєму телефоні.|Это самое полезное приложение на моём телефоне.
+electric|1|GO|They're going to buy an electric car.|Вони збираються купити електромобіль.|Они собираются купить электромобиль.
+accident|1|PASTC|We were driving home when we saw an accident.|Ми їхали додому, коли побачили аварію.|Мы ехали домой, когда увидели аварию.
+accident|2|C1|If we're not careful, there will be an accident.|Якщо ми не будемо обережні, станеться нещасний випадок.|Если мы не будем осторожны, случится несчастный случай.
+bear|1|WAS|There were bears in this forest.|У цьому лісі були ведмеді.|В этом лесу были медведи.
+promise|1|FUT|We promise we'll be on time.|Обіцяємо, що будемо вчасно.|Обещаем, что будем вовремя.
+promise|2|SHD|You should keep your promise.|Тобі варто дотримати обіцянки.|Тебе стоит сдержать обещание.
+mix|1|ADV|Mix the eggs and sugar well.|Добре змішай яйця й цукор.|Хорошо смешай яйца и сахар.
+terrible|1|PP|The weather has been terrible all week.|Погода весь тиждень жахлива.|Погода всю неделю ужасная.
+fantastic|1|PP|We have had a fantastic holiday.|У нас була фантастична відпустка.|У нас был фантастический отпуск.
+anywhere|1|PP|Have you seen my keys anywhere?|Ви ніде не бачили моїх ключів?|Вы нигде не видели моих ключей?
+anywhere|2|C1|If you want, we'll go anywhere you like.|Якщо хочеш, поїдемо будь-куди, куди тобі заманеться.|Если хочешь, поедем куда угодно.

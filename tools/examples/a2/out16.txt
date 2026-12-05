@@ -1,0 +1,71 @@
+happily|1|ADV|The kids were playing happily.|Діти радісно гралися.|Дети радостно играли.
+height|1|CMP|His height is greater than his father's now.|Тепер його зріст більший, ніж у тата.|Теперь его рост больше, чем у папы.
+height|2|SUP|What's the height of the highest building here?|Яка висота найвищої будівлі тут?|Какая высота у самого высокого здания здесь?
+hero|1|PP|The firefighter has become a hero.|Пожежник став героєм.|Пожарный стал героем.
+hole|1|WAS|There was a hole in my sock.|У моїй шкарпетці була дірка.|В моём носке была дырка.
+human|1|CMP|Dogs hear better than human ears.|Собаки чують краще за людське вухо.|Собаки слышат лучше человеческого уха.
+image|1|SHD|You should use a bigger image.|Тобі варто взяти більше зображення.|Тебе стоит взять изображение побольше.
+image|2|STAT|The city has a modern image.|Місто має сучасний образ.|У города современный образ.
+included|1|CMP|With breakfast included, this hotel is cheaper.|Якщо врахувати сніданок, цей готель дешевший.|Если учесть завтрак, эта гостиница дешевле.
+including|1|FUT|Everyone will come, including the kids.|Прийдуть усі, включно з дітьми.|Придут все, включая детей.
+individual|1|SHD|Every student should get individual help.|Кожен учень має отримувати індивідуальну допомогу.|Каждый ученик должен получать индивидуальную помощь.
+introduction|1|MUST|You have to write a short introduction.|Тобі треба написати короткий вступ.|Тебе нужно написать короткое введение.
+introduction|2|FUT|After the introductions, we'll start the meeting.|Після знайомства ми почнемо зустріч.|После знакомства мы начнём встречу.
+jazz|1|STAT|My grandfather loves jazz.|Мій дідусь обожнює джаз.|Мой дедушка обожает джаз.
+learning|1|C0|If learning is fun, kids remember more.|Якщо навчання цікаве, діти запам’ятовують більше.|Если обучение интересное, дети запоминают больше.
+least|1|SHD|You should sleep at least eight hours.|Тобі варто спати принаймні вісім годин.|Тебе стоит спать по крайней мере восемь часов.
+listener|1|PP|The radio show has got a lot of new listeners.|У радіошоу з’явилося багато нових слухачів.|У радиошоу появилось много новых слушателей.
+luck|1|PP|We have had good luck this year.|Цього року нам щастило.|В этом году нам везло.
+male|1|WILLB|There will be a male nurse in the clinic.|У клініці буде медбрат.|В клинике будет медбрат.
+manner|1|SHD|Kids should learn good manners.|Дітям варто вчитися гарних манер.|Детям стоит учиться хорошим манерам.
+material|1|CMP|This material is softer than cotton.|Цей матеріал м’якший за бавовну.|Этот материал мягче хлопка.
+mathematics|1|NOART|Mathematics is important in many jobs.|Математика важлива в багатьох професіях.|Математика важна во многих профессиях.
+medical|1|MUST|You have to show your medical card.|Треба показати медичну картку.|Нужно показать медицинскую карту.
+metal|1|CMP|Metal chairs are colder than wooden ones.|Металеві стільці холодніші за дерев’яні.|Металлические стулья холоднее деревянных.
+missing|1|PASTC|The police were looking for the missing dog.|Поліція шукала зниклого пса.|Полиция искала пропавшую собаку.
+movement|1|ADV|The cat watched every movement carefully.|Кіт уважно стежив за кожним рухом.|Кот внимательно следил за каждым движением.
+musical|1|GO|We're going to see a musical in London.|Ми збираємося подивитися мюзикл у Лондоні.|Мы собираемся посмотреть мюзикл в Лондоне.
+normally|1|CMP|Normally the train is faster than the bus.|Зазвичай потяг швидший за автобус.|Обычно поезд быстрее автобуса.
+officer|1|PASTC|The officer was talking to the soldiers.|Офіцер говорив із солдатами.|Офицер говорил с солдатами.
+officer|2|C1|If you see anything strange, an officer will help you.|Якщо побачиш щось дивне, поліцейський тобі допоможе.|Если увидишь что-то странное, полицейский тебе поможет.
+organization|1|PP|The organization has helped many families.|Організація допомогла багатьом родинам.|Организация помогла многим семьям.
+particular|1|STAT|Do you want a particular color?|Ти хочеш якийсь конкретний колір?|Ты хочешь какой-то определённый цвет?
+possession|1|MUST|You have to keep your possessions with you.|Свої речі треба тримати при собі.|Свои вещи нужно держать при себе.
+poster|1|PP|We have put a poster on the wall.|Ми повісили плакат на стіну.|Мы повесили плакат на стену.
+process|1|TOO|The process is too slow.|Процес надто повільний.|Процесс слишком медленный.
+profile|1|SHD|You should add a photo to your profile.|Тобі варто додати фото до профілю.|Тебе стоит добавить фото в профиль.
+purpose|1|STAT|What's the purpose of this meeting?|Яка мета цієї зустрічі?|Какая цель этой встречи?
+rate|1|PP|The rate has gone up.|Ставка зросла.|Ставка выросла.
+rate|2|CMP|The exchange rate is better today than yesterday.|Сьогодні курс кращий, ніж учора.|Сегодня курс лучше, чем вчера.
+reception|1|FUT|The reception will give you the key.|На рецепції вам дадуть ключ.|На ресепшене вам дадут ключ.
+reception|2|WAS|There were a hundred guests at the reception.|На прийомі було сто гостей.|На приёме было сто гостей.
+recording|1|SUP|This is the best recording of the song.|Це найкращий запис цієї пісні.|Это лучшая запись этой песни.
+researcher|1|PASTC|The researchers were working in the lab.|Дослідники працювали в лабораторії.|Исследователи работали в лаборатории.
+response|1|PP|We haven't had a response yet.|Ми ще не отримали відповіді.|Мы ещё не получили ответа.
+role|1|GO|She's going to play the main role.|Вона гратиме головну роль.|Она будет играть главную роль.
+runner|1|SUP|He's the fastest runner in the school.|Він найшвидший бігун у школі.|Он самый быстрый бегун в школе.
+sadly|1|FUT|Sadly, we won't be at the party.|На жаль, нас не буде на вечірці.|К сожалению, нас не будет на вечеринке.
+sailing|1|NOART|Sailing is popular on this lake.|Вітрильний спорт популярний на цьому озері.|Парусный спорт популярен на этом озере.
+scary|1|SUP|It's the scariest film we have ever seen.|Це найстрашніший фільм, який ми бачили.|Это самый страшный фильм, который мы видели.
+scene|1|ADV|The actors played the scene beautifully.|Актори гарно зіграли сцену.|Актёры красиво сыграли сцену.
+scene|2|PASTC|The police were working at the scene.|Поліція працювала на місці події.|Полиция работала на месте происшествия.
+secondly|1|SHD|Secondly, you should check the price.|По-друге, тобі варто перевірити ціну.|Во-вторых, тебе стоит проверить цену.
+shape|1|FEW|We cut the cookies into a few different shapes.|Ми вирізали печиво кількох різних форм.|Мы вырезали печенье нескольких разных форм.
+sheet|1|MUST|We have to change the sheets.|Нам треба змінити простирадла.|Нам нужно сменить простыни.
+sheet|2|FUT|I'll give everyone a sheet of paper.|Я дам кожному аркуш паперу.|Я дам каждому лист бумаги.
+side|1|C1|If you go to the other side of the street, you'll find the bank.|Якщо перейдеш на інший бік вулиці, знайдеш банк.|Если перейдёшь на другую сторону улицы, найдёшь банк.
+silver|1|CMP|Silver is cheaper than gold.|Срібло дешевше за золото.|Серебро дешевле золота.
+singing|1|NOART|Singing makes her happy.|Спів робить її щасливою.|Пение делает её счастливой.
+site|1|PP|We have found the information on their site.|Ми знайшли інформацію на їхньому сайті.|Мы нашли информацию на их сайте.
+site|2|WILLB|There will be a new school on this site.|На цій ділянці буде нова школа.|На этом участке будет новая школа.
+skiing|1|GO|We're going to go skiing in January.|У січні ми збираємося покататися на лижах.|В январе мы собираемся покататься на лыжах.
+smoking|1|NOART|Smoking is bad for your health.|Куріння шкодить здоров’ю.|Курение вредно для здоровья.
+state|1|SUP|Alaska is the biggest state in the USA.|Аляска — найбільший штат США.|Аляска — самый большой штат США.
+state|2|MUST|The state has to help poor families.|Держава мусить допомагати бідним родинам.|Государство должно помогать бедным семьям.
+step|1|ADV|Learn the dance step by step, slowly.|Вивчай танець крок за кроком, повільно.|Учи танец шаг за шагом, медленно.
+step|2|ADV|Walk down the steps carefully.|Обережно спускайся сходинками.|Осторожно спускайся по ступенькам.
+suggestion|1|PP|Has anyone made a better suggestion?|Хтось запропонував щось краще?|Кто-нибудь предложил что-то получше?
+surprising|1|CMP|The results were more surprising than we thought.|Результати були несподіванішими, ніж ми думали.|Результаты оказались неожиданнее, чем мы думали.
+system|1|PP|The school has changed its system.|Школа змінила свою систему.|Школа изменила свою систему.
+teaching|1|NOART|Teaching is a difficult job.|Викладання — складна робота.|Преподавание — сложная работа.
+teenage|1|PASTC|The teenage boys were playing football.|Хлопці-підлітки грали у футбол.|Мальчики-подростки играли в футбол.
