@@ -8,7 +8,7 @@ import { refreshFreezes } from './core/stats.js';
 import { tts } from './core/tts.js';
 import { setUiLang, t } from './i18n/index.js';
 import { Nav, Toast } from './ui/kit.js';
-import { Welcome, Course, Levels, Goal, Reminder, Paywall } from './screens/onboarding.js';
+import { Welcome, Course, Levels, Paywall } from './screens/onboarding.js';
 import { TestIntro, TestRun, TestResult } from './screens/level-test.js';
 import { Today } from './screens/today.js';
 import { Lesson } from './screens/lesson.js';
@@ -21,7 +21,7 @@ import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
 
 export const ROUTES = {
   welcome: Welcome, course: Course, levels: Levels,                   // 1.1–1.3 первый запуск (дизайн v2, 18.11.2026)
-  'goal-new': Goal, 'goal-repeat': Goal, reminder: Reminder, paywall: Paywall, // 1.4–1.7
+  paywall: Paywall, // 1.4 (шаги «цель на день» и «нагадування» убраны 06.12.2026)
   'test-intro': TestIntro, test: TestRun, 'test-result': TestResult,  // 02a–02d
   today: Today, practice: Practice, lesson: Lesson,                   // 2.1 «Практика», 2.2 «Що тренуємо», 2.3–2.5 занятие
   collection: Collection,                                             // 3.1–3.11 занятие по добіркам
