@@ -167,7 +167,7 @@ export default {
     // ── phrases
     { id: 'collocations', topic: 'phrases', type: 'relation', file: 'groups/collocations.tsv',
       title: { uk: 'Сталі вирази', ru: 'Устойчивые фразы' }, chip: { uk: '+ {link}', ru: '+ {link}' },
-      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Чому саме {link}', ru: 'Почему именно {link}' } },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Чому {link}', ru: 'Почему {link}' } },
     { id: 'idioms', topic: 'phrases', type: 'relation', file: 'groups/idioms.tsv', meaning: true,
       title: { uk: 'Ідіоми', ru: 'Идиомы' }, chip: { uk: '= насправді', ru: '= на самом деле' },
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Де так кажуть', ru: 'Где так говорят' } },
