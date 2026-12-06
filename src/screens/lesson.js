@@ -10,7 +10,7 @@ import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
 import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
-import { VerbCard, VerbExamples } from '../groups/irregular.js';
+import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
 import { LEVELS } from '../content/index.js';
 import { phraseForms } from '../core/forms.js';
 
@@ -121,10 +121,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
       ${verb && html`<span class="word-pair__link t-label-12-medium">${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
       ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} />`)}
     </div>
-    ${ownEx && !relEx && html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><div class="card card--lesson"><${Overline}>${t('lesson.basicUse')}</${Overline}>
-      <div class="examples">${w.ex.map((ex) => html`<${Example} ex=${ex} hl=${[w.w]} gram />`)}</div></div></div>`}
-    ${verb && verb.ex.length > 0 && html`<${VerbExamples} v=${verb} gram />`}
-    ${rel.length > 0 ? html`<${RelMore} rel=${rel} w=${w} own=${ownEx && relEx ? w.ex : null} skipBase=${verb && verb.ex.length > 0 ? verb.ex : null} def=${def} />` : def}
+    <${Examples} w=${w} rel=${rel} verb=${verb && verb.ex.length > 0 ? verb : null} own=${ownEx ? w.ex : null} ownCard=${ownEx && !relEx} def=${def} />
   </${Screen}>`;
 }
 
@@ -224,19 +221,26 @@ export function lessonExamples(rel, w, own, skipBase) {
 // с 06.12.2026 «Приклади» — над карточкой, предложения с самим словом — под подзаголовком «Базове використання»;
 // примеры каждой добірки — под своим подзаголовком тем же стилем (Overline): «Фразові дієслова», «Синоніми»…
 // Раньше — один заголовок «Приклади · Порівняй» / «Приклади · Фразові дієслова» над всеми примерами подряд.
-function RelMore({ rel, w, own, skipBase, def }) {
-  const ex = lessonExamples(rel, w, own, skipBase);
+// С 06.12.2026 (просьба дизайнера): один заголовок «Приклади» над всеми примерами, каждый блок — своя карточка через 8:
+// «3 форми дієслова» (если есть) → «Базове використання» → «Синоніми», «Фразові дієслова»… Потом, как обычно,
+// «Пояснення слова» и «У чому різниця» (промежуток между карточками экрана).
+function Examples({ w, rel, verb, own, ownCard, def }) {
+  const ex = rel.length ? lessonExamples(rel, w, own && !ownCard ? own : null, verb ? verb.ex : null) : [];
   const hl = [w.w, ...rel.flatMap((r) => r.targets.map((x) => x.w).filter(Boolean))];
   const notes = rel.flatMap((r) => r.notes);
   const one = rel.length === 1 ? rel[0] : null;
   const noteTitle = one ? L(one.g.note, { link: one.link }) : t('lesson.difference');
-  const mainEx = ex.filter((x) => x.main);
+  const mainEx = ownCard ? own.map((e) => ({ e })) : ex.filter((x) => x.main);
   const groups = rel.map((r) => ({ r, ex: ex.filter((x) => !x.main && x.r === r) })).filter((g) => g.ex.length);
+  const card = (title, list, hlw, extra) => html`<div class="card card--lesson"><${Overline}>${title}</${Overline}>
+    <div class="examples">${list.map(({ e }) => html`<${Example} ex=${e} hl=${hlw} gram />`)}</div></div>`;
+  const cards = [
+    verb && html`<${VerbExamplesCard} v=${verb} gram />`,
+    mainEx.length > 0 && card(t('lesson.basicUse'), mainEx, [w.w]),
+    ...groups.map(({ r, ex: gex }) => card(L(r.g.title), gex, hl)),
+  ].filter(Boolean);
   return html`
-    ${ex.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><div class="card card--lesson">
-      ${mainEx.length > 0 && html`<${Overline}>${t('lesson.basicUse')}</${Overline}><div class="examples">${mainEx.map(({ e }) => html`<${Example} ex=${e} hl=${[w.w]} gram />`)}</div>`}
-      ${groups.map(({ r, ex: gex }, i) => html`<div class=${'ex-group' + (i === 0 && !mainEx.length ? ' ex-group--first' : '')}><${Overline}>${L(r.g.title)}</${Overline}>
-        <div class="examples">${gex.map(({ e }) => html`<${Example} ex=${e} hl=${hl} gram />`)}</div></div>`)}</div></div>`}
+    ${cards.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><div class="ex-cards">${cards}</div></div>`}
     ${def}
     ${notes.length > 0 && html`<div class="card card--lesson card--def"><${Overline}>${noteTitle}</${Overline}>
       ${notes.map((n) => html`<${Note} text=${L(n)} />`)}</div>`}`;
