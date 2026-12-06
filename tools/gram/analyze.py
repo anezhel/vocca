@@ -239,7 +239,13 @@ def analyze(text):
         nxt = low(doc[tok.i + 1].text) if tok.i + 1 < len(doc) else ''
         if low(tok.text) == 'a' and nxt in ('lot', 'few', 'little', 'bit', 'couple'):
             add(['QA', 'a ' + nxt]); continue   # a lot / a few / a little — сталий вираз, не «один»
-        if low(tok.text) in ARTS and tok.dep_ == 'det': add(['ART', low(tok.text), tok.head.text])
+        if low(tok.text) in ARTS and tok.dep_ == 'det':
+            # слово с дефисом (T-shirt, check-up, x-ray) — целиком, а не последняя часть (06.12.2026)
+            h = tok.head; i0 = h.i
+            while i0 - 2 > tok.i and tok.doc[i0 - 1].text == '-': i0 -= 2
+            i1 = h.i
+            while i1 + 2 < len(tok.doc) and tok.doc[i1 + 1].text == '-': i1 += 2
+            add(['ART', low(tok.text), tok.doc[i0:i1 + 1].text.replace(' ', '')])
     for tok in doc:
         if low(tok.text) in PLIRR: add(['PLIRR', tok.text, PLIRR[low(tok.text)]])
     if not any(x[0] not in ('ART', 'MK', 'PLIRR', 'POSS', 'CMP', 'SUP') for x in codes): codes.insert(0, ['FRAG'])
