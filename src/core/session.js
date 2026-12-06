@@ -10,11 +10,13 @@ import { wordById } from './words.js';
 
 export const minutesFor = (nNew, nReview) => Math.max(1, Math.round((nNew * CONFIG.secondsPerNew + nReview * CONFIG.secondsPerReview) / 60));
 
-// «Мій рівень»: уровень по тесту, если он среди выбранных, иначе самый высокий из выбранных
+// «Мій рівень»: уровень по тесту, если он среди выбранных, иначе самый высокий из выбранных.
+// Выбраны все уровни (по умолчанию с 06.12.2026) — самый низкий: новичку начинать с A1, а не с C2.
 export function myLevel(p) {
   const levels = LEVELS.filter((l) => p.levels.includes(l));
   if (!levels.length) return null;
-  return p.testLevel && levels.includes(p.testLevel) ? p.testLevel : levels[levels.length - 1];
+  if (p.testLevel && levels.includes(p.testLevel)) return p.testLevel;
+  return levels.length === LEVELS.length ? levels[0] : levels[levels.length - 1];
 }
 
 // ── 2.2 «Що тренуємо»: выбор человека запоминается; по умолчанию — «Нові слова», «твій рівень», 20 слів ──

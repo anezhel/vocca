@@ -43,7 +43,8 @@ export const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 export function progress(id = state.course) {
   if (!state.courses[id]) state.courses[id] = {};
   const c = state.courses[id];
-  c.levels = c.levels || [];
+  // уровни слов: по умолчанию — все (06.12.2026: шага «Рівні» в онбординге нет, выбор — только в настройках)
+  if (!c.levels || !c.levels.length) c.levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   c.perDay = c.perDay || CONFIG.perDayDefault;
   c.newPerDay = c.newPerDay || CONFIG.newPerDayDefault;
   c.newGoal = c.newGoal || CONFIG.newGoalDefault;        // цель на день: новых слов (1.4)

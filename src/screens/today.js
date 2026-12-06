@@ -31,13 +31,10 @@ export function Today({ course, go, toast, route = {} }) {
   const learned = learnedStats(course);
   const st = streak();
   const day = todayStats();
-  const noLevels = !p.levels.length && !p.queue.length;
   // Заголовков «Час повторити слова» и «Сьогодні план виконано!» нет (19.11.2026): сверху только чип «🔥 B1» справа,
-  // и всё содержимое поднимается выше. Заголовок остался лишь в редком случае, когда уровни не выбраны («Обери рівні»).
-  const levels = () => go('settings-levels');   // страница «Рівні» (29.11.2026; раньше лист в настройках)
+  // и всё содержимое поднимается выше. Состояния «Обери рівні» больше нет (06.12.2026): по умолчанию выбраны все уровни, выбор — в настройках.
   // Главная кнопка ведёт на 2.2 «Що тренуємо». Цель на день выполнена — «Вчити ще», иначе «Вчити слова».
-  const main = noLevels ? html`<${Button} label=${t('today.chooseLevels')} onClick=${levels} />`
-    : html`<${Button} spring label=${t(goal.done ? 'today.learnMore' : 'today.learnWords')} onClick=${() => go('practice')} />`;
+  const main = html`<${Button} spring label=${t(goal.done ? 'today.learnMore' : 'today.learnWords')} onClick=${() => go('practice')} />`;
   const totalWords = course.words.length;
   // доля в процентах: 245 из 3 447 → «7%»; меньше половины процента, но не ноль → «<1%»
   const share = (a, b) => (!a || !b ? 0 : (a / b) * 100);
@@ -53,8 +50,7 @@ export function Today({ course, go, toast, route = {} }) {
   const infoTitle = me ? t('today.levelTitle', { lvl: me }) : t('today.noLevelTitle');
   const infoText = me ? t('today.levelText', { p: pct }) : t('today.noLevelText');
   return html`<${Screen} cls="screen--tab screen--today" tone="today">
-    ${html`<div class=${cx('today-head', noLevels && 'today-head--title')}>
-      ${noLevels && html`<${Title} main=${greeting()} accent=${t('today.noLevels')} />`}
+    ${html`<div class="today-head">
       <button class="level-chip t-label-13" onClick=${() => setInfo(true)} aria-label=${infoTitle}><${Icon} name="flame" size=${18} /><b>${me || '0'}</b></button>
     </div>`}
     ${info && html`<${Modal} cls="level-modal" onClose=${() => setInfo(false)}>
