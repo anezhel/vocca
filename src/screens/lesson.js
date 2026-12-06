@@ -242,8 +242,9 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
   return html`
     ${cards.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><div class="ex-cards">${cards}</div></div>`}
     ${def}
-    ${notes.length > 0 && html`<div class="card card--lesson card--def"><${Overline}>${noteTitle}</${Overline}>
-      ${notes.map((n) => html`<${Note} text=${L(n)} />`)}</div>`}`;
+    ${/* «У чому різниця» (или своя подпись добірки) — над карточкой, как «Приклади»; в карточке заголовка нет (просьба дизайнера, 06.12.2026) */ ''}
+    ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${noteTitle}</${Overline}><div class="card card--lesson card--def">
+      ${notes.map((n) => html`<${Note} text=${L(n)} />`)}</div></div>`}`;
 }
 
 // 2.3b · Новое слово — неправильный глагол (макет 20.11.2026): под карточкой слова чип «3 форми дієслова» и три карточки V1–V3,
