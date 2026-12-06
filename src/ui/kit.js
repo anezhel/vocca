@@ -397,7 +397,9 @@ function useWordTip() {
   const onTap = (k, word, el) => {
     if (tip && tip.k === k) return setTip(null);
     // нажатое слово ещё и произносится (просьба дизайнера, 06.12.2026) — вместо кнопки озвучки всего предложения
-    tts.speak(word.replace(/[^A-Za-z’'-]/g, ''), ttsLang(getCourse('en')));
+    // одиночную заглавную (I) iPhone читает как «capital I» — произносим строчной (06.12.2026)
+    const say = word.replace(/[^A-Za-z’'-]/g, '');
+    tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(getCourse('en')));
     const atStart = !el.previousSibling && !el.parentElement.previousSibling;
     setTip({ k, el, info: lookup(word, uiLang(), atStart) });
   };
