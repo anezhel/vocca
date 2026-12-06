@@ -462,12 +462,14 @@ const NOTE_HEAD = /^(Протилежне до|Противоположное к
 const CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
 export const Note = ({ text, noEx }) => {
   let lines = (text || '').split('\n').flatMap((l) => l.split(/(?<=[.!?])\s+(?=[«A-ZА-ЯЁІЇЄҐ])/));
-  if (noEx) lines = lines.filter((l, i) => i === 0 || CYR.test(l));
+  // пример — английское предложение: с заглавной, без кириллицы и без « — »; пары слов (potato — potatoes) остаются
+  if (noEx) lines = lines.filter((l) => !/^[A-Z][^—]*[.!?]$/.test(l) || CYR.test(l));
   const head = NOTE_HEAD.test(lines[0]) ? lines[0] : null;
   if (head) lines = lines.slice(1);
   // Каждое слово с пояснением и его примером — отдельным блоком с отступом (решение дизайнера, 29.11.2026):
   // новый блок начинается со строки «word — …»; строки без него (пример, «Не кажуть …») остаются в блоке слова.
-  const boldOf = (line) => { const m = /^(.{1,40}?) — /.exec(line); return m && /[A-Za-z]/.test(m[1]) ? m[1] : null; };
+  // жирным — только английское слово или фраза (можно «huge і enormous»), не «Так же tomato» / «Но photo» (06.12.2026)
+  const boldOf = (line) => { const m = /^(.{1,40}?) — /.exec(line); return m && /[A-Za-z]/.test(m[1]) && !CYR.test(m[1].replace(/ (і|и|й|та|or|and) /g, ' ')) ? m[1] : null; };
   const blocks = [];
   for (const line of lines) { if (!blocks.length || boldOf(line)) blocks.push([]); blocks[blocks.length - 1].push(line); }
   return html`<div class="note">${head && html`<p class="t-body-15 note-head">${head}</p>`}
