@@ -232,7 +232,7 @@ const titleBold = (title, link) => {
 function Examples({ w, rel, verb, own, ownCard, def }) {
   const ex = rel.length ? lessonExamples(rel, w, own && !ownCard ? own : null, verb ? verb.ex : null) : [];
   const hl = [w.w, ...rel.flatMap((r) => r.targets.map((x) => x.w).filter(Boolean))];
-  const notes = rel.flatMap((r) => r.notes);
+  const notes = rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.notes);   // lessonNote: false — без пояснений в занятии (числа)
   const one = rel.length === 1 ? rel[0] : null;
   const noteTitle = one ? L(one.g.note, { link: one.link }) : t('lesson.difference');
   const mainEx = ownCard ? own.map((e) => ({ e })) : ex.filter((x) => x.main);

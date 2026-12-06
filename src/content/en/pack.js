@@ -118,7 +118,8 @@ export default {
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Правило', ru: 'Правило' } },
     { id: 'numbers', topic: 'forms', type: 'relation', file: 'groups/numbers.tsv',
       title: { uk: 'Числа, дати й час', ru: 'Числа, даты и время' }, chip: { uk: '→ як читати', ru: '→ как читать' },
-      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як читати', ru: 'Как читать' } },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як читати', ru: 'Как читать' },
+      lessonNote: false },   // в занятии блок «Як читати» не показываем — повторяет карточки выше (решение дизайнера, 06.12.2026)
     { id: 'affixes', topic: 'forms', type: 'relation', file: 'groups/affixes.tsv', ownExamples: false,
       title: { uk: 'Префікси й суфікси', ru: 'Приставки, суффиксы' }, chip: { uk: '+ слова з ним', ru: '+ слова с ним' },
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як утворюється', ru: 'Как образуется' } },
