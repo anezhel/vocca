@@ -149,7 +149,7 @@ function item(c, lang) {
     case 'GER': return [T('Дієслово + -ing', 'Глагол + -ing'), T(`${a} + ${b}: після ${a.toLowerCase()} дієслово з -ing.`, `${a} + ${b}: после ${a.toLowerCase()} глагол с -ing.`)];
     case 'GERP': return [T('Прийменник + -ing', 'Предлог + -ing'), T(`${a} + ${b}: після прийменника дієслово з -ing.`, `${a} + ${b}: после предлога глагол с -ing.`)];
     case 'INF': return [T('Дієслово + to', 'Глагол + to'), T(`${a} to ${b}: після ${a.toLowerCase()} дієслово з to.`, `${a} to ${b}: после ${a.toLowerCase()} глагол с to.`)];
-    case 'POSS': return [T('Присвійний відмінок', 'Притяжательный падеж'), T(`${a}’s — «чий?»: ’s після того, кому належить.`, `${a}’s — «чей?»: ’s после того, кому принадлежит.`)];
+    case 'POSS': return [T('Присвійний відмінок', 'Притяжательный падеж'), T(`${a}${/s$/.test(a) ? '’' : '’s'} — «чий?»: ’s після того, кому належить.`, `${a}${/s$/.test(a) ? '’' : '’s'} — «чей?»: ’s после того, кому принадлежит.`)];
     case 'REL': return [T('Підрядне речення', 'Придаточное предложение'), T(`${a} — сполучне слово: ${{ who: 'про людей', which: 'про речі', that: 'про людей і речі', where: 'про місце', whose: 'чий', whom: 'кого (книжно)' }[a] || ''}.`,
       `${a} — союзное слово: ${{ who: 'о людях', which: 'о вещах', that: 'о людях и вещах', where: 'о месте', whose: 'чей', whom: 'кого (книжно)' }[a] || ''}.`)];
     case 'WH': return [T('Питальне слово', 'Вопросительное слово'), T(`${a.charAt(0).toUpperCase() + a.slice(1)} на початку питання, далі допоміжне дієслово (do / does / did, to be) і підмет.`, `${a.charAt(0).toUpperCase() + a.slice(1)} в начале вопроса, дальше вспомогательный глагол (do / does / did, to be) и подлежащее.`)];
@@ -157,7 +157,7 @@ function item(c, lang) {
       : a === 'an' ? T(`an ${b}: «один, якийсь»; an — перед голосним звуком.`, `an ${b}: «один, какой-то»; an — перед гласным звуком.`) : T(`a ${b}: «один, якийсь», згадуємо вперше; a — перед приголосним звуком.`, `a ${b}: «один, какой-то», упоминаем впервые; a — перед согласным звуком.`)];
     case 'QA': { const M = { 'a lot': U('багато', 'много'), 'a few': U('кілька (злічувані)', 'несколько (исчисляемые)'), 'a little': U('трохи (незлічувані)', 'немного (неисчисляемые)'), 'a bit': U('трохи', 'немного'), 'a couple': U('пара, кілька', 'пара, несколько') }[a];
       return M ? [a, T(`«${M.uk}» — сталий вираз; a тут не означає «один».`, `«${M.ru}» — устойчивое выражение; a здесь не значит «один».`)] : null; }
-    case 'PLIRR': return [T('Особлива множина', 'Особое множественное число'), T(`${b} → ${a}: множина без -s.`, `${b} → ${a}: множественное число без -s.`)];
+    case 'PLIRR': return [T('Особлива множина', 'Особое множественное число'), T(`${a} — множина від ${b}, без -s.`, `${a} — множественное число от ${b}, без -s.`)];
     case 'STAT': return [T('Дієслово стану', 'Глагол состояния'), T(`${a} — описує стан, а не дію, тому Present / Past Simple, а не Continuous (не I’m ${a.replace(/e$/, '')}ing).`, `${a} — описывает состояние, а не действие, поэтому Present / Past Simple, а не Continuous (не I’m ${a.replace(/e$/, '')}ing).`)];
     case 'FRAG': return [T('Коротка фраза', 'Короткая фраза'), T('Речення без дієслова — так кажуть у розмові, на табличках чи у відповідях.', 'Предложение без глагола — так говорят в разговоре, на табличках или в ответах.')];
     default: return null;
@@ -166,9 +166,26 @@ function item(c, lang) {
 // коды → [{ title, text }]: все правила предложения; маркер времени — к своему времени.
 // Порядок (решение дизайнера, 05.12.2026): сначала время (заголовок начинается с названия времени), потом слово-подсказка, потом остальные правила.
 const TENSE = /^(Present|Past|Future|Майбутнє|Будущее|Теперішній|Настоящее)/;
-export function gramItems(code, lang) {
+export function gramItems(code, lang, en = '') {
   const rank = (x) => (x.mk ? 1 : TENSE.test(x.title) ? 0 : 2);
-  return gramList(code, lang).map((x, i) => [x, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1]).map(([x]) => ({ title: x.title, text: x.text, lines: x.lines }));
+  const q = quoteFrag(en);
+  return gramList(code, lang).map((x, i) => [x, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1])
+    .map(([x]) => ({ title: x.title, text: x.text && q(x.text), lines: x.lines && x.lines.map(([l, t]) => [l, l ? t : q(t)]) }));
+}
+// Слово или словосочетание из примера в начале пояснения — в кавычках и через тире, без двоеточия (просьба дизайнера, 06.12.2026):
+// «can + ask: умение…» → «can ask» — умение…; «Wash — глагол…» → «Wash» — глагол…; «the biggest: самый…» → «the biggest» — самый…
+// Формулы, которых нет в примере (if + Present Simple, am / is / are + V3), не трогаем.
+const nrm = (w) => w.toLowerCase().replace(/[’']/g, "'");
+function quoteFrag(en) {
+  const words = (en.replace(/[\[\]]/g, '').match(/[A-Za-zÀ-ÿ’'-]+/g) || []).map(nrm);
+  const inEx = (w) => { const x = nrm(w); return words.some((y) => y === x || (x.length >= 3 && y.startsWith(x))); };
+  return (t) => {
+    const m = /^([^«:—]+?)(: | — )([\s\S]*)$/.exec(t);
+    if (!m || /[А-Яа-яЁёІіЇїЄєҐґ()→/]/.test(m[1])) return t;
+    const toks = m[1].split(/\s+/).filter((w) => w && w !== '+');
+    if (!toks.length || !toks.every(inEx)) return t;
+    return `«${toks.join(' ')}» — ${m[3]}`;
+  };
 }
 function gramList(code, lang) {
   if (!code) return [];

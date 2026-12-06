@@ -239,7 +239,7 @@ key	gram
 06aecc8f	BE:It:'s:::It's;PS3:that:makes:::that makes;REL:that
 06bf3c81	BE:My shoes:are:::My shoes are
 06cb21c6	PAST:They:said:say:i:They said;BE:the rumor:was:1::the rumor wasn't;ART:the:rumor
-06cf909e	BE:My birthday:is:::My birthday is;ART:the:first
+06cf909e	BE:My birthday:is:::My birthday is;ART:the:twenty-first
 06d51765	FUT:I:have:::I'll have
 06d5e9e5	BE:He:is:::He is;ART:an:singer
 06d68d97	BE:This car:is:::This car is
@@ -256,7 +256,7 @@ key	gram
 0702e059	C3;ART:an:assurance
 070d20d2	PPC:They:advertising:::They've been advertising;ART:the:phone
 07114def	PAST_DO:We:realize:n::We didn't realize;STAT:realize;BE:it:was:::it was
-072086bf	PS3:which:helps:::which helps;REL:which;ART:the:profit
+072086bf	PS3:which:helps:::which helps;REL:which;ART:the:non-profit
 0720b1e9	PASTC:The architect:drawing:::The architect was drawing;ART:the:architect;ART:a:house
 0721dcdd	IMP:feed:1;ART:the:animals
 072c4f2f	PASS_PAST:covered;ART:the:table;ART:a:cloth
@@ -572,7 +572,7 @@ key	gram
 108b8baf	MOD:should:wear:;MK:now:today;ART:a:raincoat
 109187f4	PAST:which:surprised:surprise:r:which surprised;BE:judgment:was:::judgment, which surprised everyone, was;REL:which;ART:the:judgment
 10a1596b	PASTPC:He:running:::He had been running;PAST:he:collapsed:collapse:r:he collapsed
-10aad5bc	MOD:may:want:;ART:the:doctor;ART:an:x
+10aad5bc	MOD:may:want:;ART:the:doctor;ART:an:x-ray
 10b41530	PP:She:read:::She has read
 10b44d7f	BE:It:'s:::It's;ART:a:risk
 10bd8a48	PASTPC:Demand:growing:::Demand had been growing;PAST:prices:went:go:i:prices went
@@ -848,7 +848,7 @@ key	gram
 18911021	FUT:I:call:::I'll call
 1892238a	PAST:We:knew:know:i:We knew;STAT:know;MOD:would:reach:1;MK:habit:never;ART:the:committee;ART:a:consensus
 1898bd41	BE:It:'s:::It's;PAST:we:went:go:i:we went;ART:a:outing
-189a3317	MOD:would:go:;ART:a:up
+189a3317	MOD:would:go:;ART:a:check-up
 189e0f76	BE:Drama:is:::Drama is;CMP:more
 189ee35f	PS:We:wish:::We wish;STAT:wish;BE:we:were:1::we weren't;ART:a:burden
 18b4c201	PAST:The agent:said:say:i:The agent said;BE:the round trip:was:::the round trip was;ART:the:agent
@@ -1734,7 +1734,7 @@ key	gram
 31b7f932	C3
 31baf823	PP:we:heard:1::Never have we heard;MK:habit:never;ART:an:excuse
 31c7b4a4	PASTC:Something:moving:::Something was moving;ART:the:bush;ART:an:animal
-31cb2e88	PS:I:wear:::I always wear;MK:habit:always;ART:a:shirt
+31cb2e88	PS:I:wear:::I always wear;MK:habit:always;ART:a:T-shirt
 31dc69c0	PS:I:wish:::I wish;STAT:wish;BE:it:were:::it were
 31e0085f	BE:It:'s:::It's;MOD:would:like:;INF:like:thank;REL:that;ART:the:team
 31efcf72	PS3:She:has:::She has;ART:a:complexion
@@ -3166,7 +3166,7 @@ key	gram
 5a22ccd6	PPC:The athletes:training:::The athletes have been training;MK:perf:since;ART:the:athletes
 5a551667	PS:Many people:wish:::Many people wish;STAT:wish;PASTP:they:known:::they had known;PLIRR:people:person
 5a580493	THERE:is::::There's;ART:the:fridge
-5a84e5d9	BE:It:was:::It was;PAST:that:made:make:i:that made;REL:that;ART:the:up
+5a84e5d9	BE:It:was:::It was;PAST:that:made:make:i:that made;REL:that;ART:the:line-up
 5a86c2d4	BE:it:is:::it is;ART:the:weather
 5a8b51dc	C3;ART:the:way
 5a921e4f	PAST:She:tried:try:r:She tried;INF:tried:tie;ART:the:box
@@ -4271,7 +4271,7 @@ key	gram
 7a6e2c34	MODPERF:should
 7a82c83a	PASTPC:People:living:::People had been living;MK:perf:for years;PLIRR:People:person
 7a83ddc0	FP:prices:risen:::prices will have risen
-7a890384	PAST_DO:ray:see:::ray did the doctor see;ART:the:X
+7a890384	PAST_DO:ray:see:::ray did the doctor see;ART:the:X-ray
 7a8e11c7	PAST:We:got:get:i:We got;ART:the:wires
 7a8f1fca	PS3:The new store:brings:::The new store brings;ART:the:store;QA:a lot
 7a8f8695	PAST:we:felt:feel:i:we felt;ART:the:streets
@@ -8804,7 +8804,7 @@ f88c33db	USEDTO:be;ART:a:player
 f88ce98e	BE:It:was:::It was;ART:a:defeat
 f899fb34	MODPERF:would;ART:the:speech;ART:a:laugh
 f89a8860	PAST:She:looked:look:r:She looked;BE:he:were:::he were;ART:a:child
-f89ad002	PAST:We:had:have:i:We had;ART:the:quote;ART:a:shirt
+f89ad002	PAST:We:had:have:i:We had;ART:the:quote;ART:a:T-shirt
 f8b20623	IMP:Put:;QA:a little;ART:the:pot
 f8b88912	MOD:can:break:;ART:the:record
 f8b9395f	PASS_PERF:said

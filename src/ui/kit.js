@@ -431,7 +431,7 @@ function openGrammar(ex) {
   loadGrammar().then(() => {
     if (!gramHost) { gramHost = document.createElement('div'); document.body.appendChild(gramHost); }
     const close = () => render(null, gramHost);
-    const items = gramItems(gramOf(ex.en), uiLang());
+    const items = gramItems(gramOf(ex.en), uiLang(), ex.en);
     render(html`<${Modal} cls="gram-modal" onClose=${close}>
       <div class="gram-modal__head"><div class="t-heading-h2">${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
       <${GramEx} ex=${ex} />
