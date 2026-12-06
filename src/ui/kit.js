@@ -144,7 +144,7 @@ export const Pill = ({ children, cls, onClick }) => onClick
   ? html`<button class=${cx('pill', cls)} onClick=${onClick}>${children}</button>`
   : html`<span class=${cx('pill', cls)}>${children}</span>`;
 
-export const Overline = ({ children }) => html`<div class="t-overline overline">${children}</div>`;
+export const Overline = ({ children, cls }) => html`<div class=${cx('t-overline overline', cls)}>${children}</div>`;
 
 // Aura/Toggle
 export const Toggle = ({ on, onChange, label }) => html`<button class=${cx('toggle', on && 'toggle--on')} role="switch" aria-checked=${on}

@@ -742,3 +742,7 @@ button.card { width: 100%; text-align: left; }
 /* «Формула» и «Когда» у времени — серые подписи Overline, формула — в серой плашке (решение дизайнера, 05.12.2026; макет 2.4c) */
 .gram-item__sub { margin-top: var(--space-12); margin-bottom: 2px; color: var(--text-secondary); }
 .gram-formula { display: flex; flex-direction: column; gap: var(--space-4); padding: 10px 14px; border-radius: 12px; background: var(--bg-canvas); }
+
+/* Подпись над карточкой («Приклади» над «3 форми дієслова», 06.12.2026; макеты 2.3b, 3.13): Overline, серый, отступ слева 20, до карточки 10, сверху 8 */
+.card-section { display: flex; flex-direction: column; gap: 10px; padding-top: var(--space-8); }
+.card-section__title { margin: 0; padding-left: var(--space-20); color: var(--text-secondary); }
