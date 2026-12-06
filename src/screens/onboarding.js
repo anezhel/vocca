@@ -143,11 +143,11 @@ export function Paywall({ go, toast }) {
     <${Title} main=${t('paywall.title')} accent=${t('paywall.title2')} />
     <div class="t-overline overline">${t('paywall.with')}</div>
     <ul class="benefits">${['b1', 'b2', 'b3'].map((k) => html`<li class="t-label-15-medium"><span class="benefits__check"><${Icon} name="check" size=${14} /></span>${t('paywall.' + k)}</li>`)}</ul>
-    <div class="t-overline overline">${t('paywall.plan')}</div>
+    ${/* «Обери план» убран 06.12.2026 — карточки планов говорят сами за себя */ ''}
     <div class="plans">
       <button class=${cx('plan plan--year', plan === 'year' && 'is-on')} onClick=${() => setPlan('year')}><span class="plan__tag t-label-12-strong">−50%</span><${Radio} on=${plan === 'year'} />
         <span class="t-number-l">12</span><span class="t-title-m">${t('paywall.months')}</span><span class="t-label-13">$29.99 · $2.50/${t('paywall.mo')}</span></button>
-      <button class=${cx('plan card', plan === 'month' && 'is-on')} onClick=${() => setPlan('month')}><${Radio} on=${plan === 'month'} />
+      <button class=${cx('plan plan--month', plan === 'month' && 'is-on')} onClick=${() => setPlan('month')}><${Radio} on=${plan === 'month'} />
         <span class="t-number-l">1</span><span class="t-title-m">${t('paywall.month')}</span><span class="t-label-13">$4.99</span></button>
     </div>
     <p class="t-label-13 muted">${t(plan === 'year' ? 'paywall.noteYear' : 'paywall.noteMonth')}</p>
