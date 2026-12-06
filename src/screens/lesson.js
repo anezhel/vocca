@@ -224,6 +224,11 @@ export function lessonExamples(rel, w, own, skipBase) {
 // С 06.12.2026 (просьба дизайнера): один заголовок «Приклади» над всеми примерами, каждый блок — своя карточка через 8:
 // «3 форми дієслова» (если есть) → «Базове використання» → «Синоніми», «Фразові дієслова»… Потом, как обычно,
 // «Пояснення слова» и «У чому різниця» (промежуток между карточками экрана).
+// В заголовке «Чому take» слово — жирным (06.12.2026)
+const titleBold = (title, link) => {
+  const i = link ? title.indexOf(link) : -1;
+  return i < 0 ? title : html`${title.slice(0, i)}<b class="overline-b">${link}</b>${title.slice(i + link.length)}`;
+};
 function Examples({ w, rel, verb, own, ownCard, def }) {
   const ex = rel.length ? lessonExamples(rel, w, own && !ownCard ? own : null, verb ? verb.ex : null) : [];
   const hl = [w.w, ...rel.flatMap((r) => r.targets.map((x) => x.w).filter(Boolean))];
@@ -243,8 +248,8 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
     ${cards.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><div class="ex-cards">${cards}</div></div>`}
     ${def}
     ${/* «У чому різниця» (или своя подпись добірки) — над карточкой, как «Приклади»; в карточке заголовка нет (просьба дизайнера, 06.12.2026) */ ''}
-    ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${noteTitle}</${Overline}><div class="card card--lesson card--def">
-      ${notes.map((n) => html`<${Note} text=${L(n)} />`)}</div></div>`}`;
+    ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${titleBold(noteTitle, one && one.link)}</${Overline}><div class="card card--lesson card--def">
+      ${notes.map((n) => html`<${Note} text=${L(n)} noEx />`)}</div></div>`}`;
 }
 
 // 2.3b · Новое слово — неправильный глагол (макет 20.11.2026): под карточкой слова чип «3 форми дієслова» и три карточки V1–V3,
