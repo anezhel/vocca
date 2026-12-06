@@ -396,6 +396,8 @@ function useWordTip() {
   });
   const onTap = (k, word, el) => {
     if (tip && tip.k === k) return setTip(null);
+    // нажатое слово ещё и произносится (просьба дизайнера, 06.12.2026) — вместо кнопки озвучки всего предложения
+    tts.speak(word.replace(/[^A-Za-z’'-]/g, ''), ttsLang(getCourse('en')));
     const atStart = !el.previousSibling && !el.parentElement.previousSibling;
     setTip({ k, el, info: lookup(word, uiLang(), atStart) });
   };
@@ -410,9 +412,9 @@ function useWordTip() {
 // gram — показывать ссылку «Граматика» (только в занятии: новое слово и повторение — решение дизайнера, 04.12.2026)
 export function Example({ ex, hl, pre, gram }) {
   const w = useWordTip();
-  // предложение — 18 / 24 Medium (было 16 / 22), справа серая кнопка озвучки 32 (решение дизайнера, 04.12.2026)
-  const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div>
-    <span class="example__say"><${SpeakButton} text=${ex.en.replace(/[\[\]]/g, '')} lang=${ttsLang(getCourse('en'))} size=${32} /></span></div>`;
+  // предложение — 18 / 24 Medium (было 16 / 22). Кнопки озвучки предложения нет (с 06.12.2026; была с 04.12.2026):
+  // нажатие на слово — подсветка, перевод в тултипе и произношение этого слова
+  const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>`;
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
   ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
