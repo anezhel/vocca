@@ -530,7 +530,7 @@ button.card { width: 100%; text-align: left; }
 .tw--on { background: var(--bg-accent); box-shadow: 0 0 0 3px var(--bg-accent); }   /* нажатое слово примера — акцентный жёлтый (04.12.2026) */
 .word-tip { position: absolute; z-index: 20; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--bg-inverse); color: var(--text-on-inverse); box-shadow: var(--shadow-card, 0 4px 16px rgba(0,0,0,.12)); pointer-events: auto; }
 .word-tip__base { opacity: .7; }
-.gram-link { align-self: flex-start; margin-top: var(--space-8); padding: 0; background: none; border: 0; color: var(--text-secondary); text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1.5px; cursor: pointer; }   /* «Граматика» под переводом примера (04.12.2026) */
+.gram-link { align-self: flex-start; margin-top: 10px; padding: 0; background: none; border: 0; color: var(--text-secondary); text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1.5px; cursor: pointer; }   /* «Граматика» под переводом примера (04.12.2026); сверху 10 вместо 8 (06.12.2026) */
 .gram-modal { max-height: 84vh; overflow-y: auto; overscroll-behavior: contain; text-align: left; align-items: stretch; gap: 0; }
 .gram-modal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
 .gram-modal__ex { position: relative; margin-top: var(--space-16); display: flex; flex-direction: column; gap: var(--space-4); }   /* без серого фона, под ним линия (05.12.2026) */
