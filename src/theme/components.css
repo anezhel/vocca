@@ -496,6 +496,7 @@ button.card { width: 100%; text-align: left; }
 .word-main__top .overline { margin: 0; letter-spacing: 0.02em; }   /* «НОВЕ СЛОВО» / «ПОВТОРЕННЯ» — интервал 2 % (у Overline 4 %; 25.11.2026) */
 .word-main .new-head__text { gap: 2px; }
 .word-main .new-head { margin-top: 0; align-items: flex-start; }
+.word-main > .t-translation-m { margin-top: -5px; }   /* транскрипция → перевод 11 (на 1/3 меньше, 06.12.2026; было 16) */
 .new-head > .ib, .drill-card__head > .ib, .test-q__word > .ib { margin-top: 2px; }   /* по верху слова Word/XL */
 .new-head__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .new-head__text .overline { margin: 0; }
