@@ -35,8 +35,9 @@ export function Welcome({ go }) {
   const link = (key, label) => CONFIG.links[key] ? html`<a href=${CONFIG.links[key]} target="_blank" rel="noopener">${label}</a>` : html`<u>${label}</u>`;
   const terms = t('onboarding.terms', { terms: '\u0001', privacy: '\u0002' }).split(/([\u0001\u0002])/).map((p) =>
     p === '\u0001' ? link('terms', t('onboarding.termsLink')) : p === '\u0002' ? link('privacy', t('onboarding.privacyLink')) : p);
-  return html`<${Screen} tone="cool" bottom=${html`<p class="t-label-12 muted terms">${terms}</p>
-      <${Button} variant="dark" label=${t('common.continue')} onClick=${() => go('course')} />`}>
+  // Кнопка над мелким текстом про условия (как в макете 1.1; просьба дизайнера, 06.12.2026)
+  return html`<${Screen} tone="cool" bottom=${html`<${Button} variant="dark" label=${t('common.continue')} onClick=${() => go('course')} />
+      <p class="t-label-12 muted terms">${terms}</p>`}>
     <${Head} n=${1} brand />
     <${Title} main=${t('onboarding.hello')} accent=${t('onboarding.setup')} />
     <div class="t-overline overline">${t('onboarding.uiLang')}</div>
