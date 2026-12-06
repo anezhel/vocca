@@ -1,5 +1,6 @@
-// Первый запуск (дизайн v2, 18.11.2026), 4 шага:
-// 1.1 мова інтерфейсу → 1.2 що вивчаємо → 1.3 рівні слів → 1.4 підписка (заглушка: оплаты нет — всё бесплатно).
+// Первый запуск (дизайн v2, 18.11.2026), 3 шага:
+// 1.1 мова інтерфейсу → 1.2 що вивчаємо → 1.3 підписка (заглушка: оплаты нет — всё бесплатно).
+// Шаг «Рівні слів» убран 06.12.2026: уровни выбираются на экране «Що тренуємо» (по умолчанию — все).
 // Шаги «нових слів на день», «повторень на день» и «нагадування» убраны 06.12.2026 (решение дизайнера):
 // цели на день — по умолчанию; напоминание — в настройках (ReminderRows ниже используется там).
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
@@ -9,7 +10,7 @@ import { t, UI_NAMES, num, pn } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
 import { Screen, Title, Button, Icon, IconButton, Counter, Sheet, SheetHead, ApplyButton, Toggle, cx } from '../ui/kit.js';
 
-const STEPS = 4;
+const STEPS = 3;
 const Head = ({ n, onBack, onClose, brand }) => html`<div class="top-bar">
   ${brand ? html`<span class="t-brand-wordmark brand">Vocca</span>`
     : onClose ? html`<${IconButton} icon="close" size=${48} onClick=${onClose} label=${t('common.close')} />`
@@ -51,7 +52,7 @@ export function Course({ go, back }) {
   const [course, setCourse] = useState(s.course || CONFIG.defaultCourse);
   const cards = [...COURSES, ...PREVIEW.filter((x) => !COURSES.some((c) => c.id === x.id))];
   const real = (id) => (COURSES.some((c) => c.id === id) ? id : CONFIG.defaultCourse);
-  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); }); go('levels'); }} />`}>
+  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); }); paywallOrFinish(go); }} />`}>
     <${Head} n=${2} onBack=${back} />
     <${Title} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')} />
     <div class="course-cards">${cards.map((c) => html`<button class=${cx('course-card', 'card', c.id === course && 'course-card--on')} onClick=${() => setCourse(c.id)}>
@@ -78,18 +79,6 @@ export function LevelCards({ value, onChange, testLevel, counts }) {
   })}</div>`;
 }
 
-// 1.3 · Слова з яких рівнів будемо вчити?
-export function Levels({ go, back }) {
-  const p = progress();
-  const [levels, setLevels] = useState(p.levels.length ? p.levels : ['A1']);
-  const save = () => update(() => { progress().levels = LEVELS.filter((l) => levels.includes(l)); });
-  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.next')} disabled=${!levels.length} onClick=${() => { save(); paywallOrFinish(go); }} />`}>
-    <${Head} n=${3} onBack=${back} />
-    <${Title} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')} />
-    <${LevelCards} value=${levels} onChange=${setLevels} testLevel=${p.testLevel} />
-    <p class="t-label-13 muted ob-hint">${t('onboarding.levelHint')}</p>
-  </${Screen}>`;
-}
 
 // Нагадування (лист в настройках; шаг 1.6 онбординга убран 06.12.2026) Переключатель, три готовых времени и «Свій час» (лист 1.6a с колесом)
 export function ReminderRows({ value, onChange }) {
@@ -139,7 +128,7 @@ export function Paywall({ go, toast }) {
   return html`<${Screen} tone="paywall" bottom=${html`<${Button} label=${t('paywall.try')} onClick=${() => { if (toast) toast(t('paywall.soon')); finish(); }} />
       <button class="link-btn paywall__free" onClick=${finish}><span class="t-title-m">${t('paywall.free')}</span><span class="t-label-13 muted">${t('paywall.freeSub')}</span></button>
       <p class="t-label-12 muted center">${t('paywall.footer')}</p>`}>
-    <${Head} n=${4} onClose=${finish} />
+    <${Head} n=${3} onClose=${finish} />
     <${Title} main=${t('paywall.title')} accent=${t('paywall.title2')} />
     <div class="t-overline overline">${t('paywall.with')}</div>
     <ul class="benefits">${['b1', 'b2', 'b3'].map((k) => html`<li class="t-label-15-medium"><span class="benefits__check"><${Icon} name="check" size=${14} /></span>${t('paywall.' + k)}</li>`)}</ul>
