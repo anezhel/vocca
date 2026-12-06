@@ -519,7 +519,9 @@ button.card { width: 100%; text-align: left; }
 .syn-row__lvl { flex: none; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; padding: var(--space-4) var(--space-6); border-radius: var(--radius-full); color: var(--text-primary); line-height: 13px; }   /* макет 2.4 (26.11.2026): Label/11 Medium, поля 4 / 6, ширина по тексту (было от 30, 12 Semibold), сверху 2 — по верху слова */
 /* 07v · «3 форми дієслова»: форма, транскрипция, озвучка; под ней пример на сером */
 .card--lesson { padding: var(--space-20); border-radius: var(--radius-28); }
-.card--lesson .overline { margin-bottom: var(--space-12); }
+.card--lesson:has(> .examples) { padding-bottom: 25px; }
+.card--lesson:has(> .examples) > .overline { margin-bottom: 15px; }   /* после заголовка и после «Граматика» — на 1/4 больше (12→15, 18→22, 20→25; просьба дизайнера, 06.12.2026) */
+.card--lesson .examples > .example:not(:last-child) { padding-bottom: 4px; }
 .card--lesson .example { gap: 4px; }
 .example { position: relative; }
 .example__line { display: flex; align-items: flex-start; gap: var(--space-12); }
