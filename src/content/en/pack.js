@@ -109,7 +109,8 @@ export default {
     // Дієслова з прийменниками (26.11.2026): arrive in / at, listen to, wait for… — не фразові: прийменник не змінює значення
     { id: 'prepositions', topic: 'verbs', type: 'relation', file: 'groups/prepositions.tsv',
       title: { uk: 'Дієслово + to, at', ru: 'Глагол + to, at' }, chip: { uk: '+ прийменник', ru: '+ предлог' },
-      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' } },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' },
+      lessonTitle: { uk: '{word} + прийменник', ru: '{word} + предлог' } },   // в занятии: «wait + предлог», слово жирным (06.12.2026)
     // ── нові добірки (29.11.2026)
     { id: 'comparatives', topic: 'forms', type: 'relation', file: 'groups/comparatives.tsv',
       title: { uk: 'Ступені порівняння', ru: 'Степени сравнения' }, chip: { uk: '→ ступені', ru: '→ степени' },
@@ -126,7 +127,8 @@ export default {
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як утворюється', ru: 'Как образуется' } },
     { id: 'adj-prepositions', topic: 'phrases', type: 'relation', file: 'groups/adj-prepositions.tsv',
       title: { uk: 'Прикметник + of, at', ru: 'Прилагательное + of' }, chip: { uk: '+ прийменник', ru: '+ предлог' },
-      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' } },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' },
+      lessonTitle: { uk: '{word} + прийменник', ru: '{word} + предлог' } },
     { id: 'linkers', topic: 'phrases', type: 'relation', file: 'groups/linkers.tsv',
       title: { uk: 'Слова-зв’язки', ru: 'Слова-связки' }, chip: { uk: '≈ схожі за змістом', ru: '≈ похожие по смыслу' },
       examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Чим відрізняються', ru: 'Чем отличаются' } },
@@ -136,7 +138,8 @@ export default {
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Коли що казати', ru: 'Когда что говорить' } },
     { id: 'noun-prepositions', topic: 'phrases', type: 'relation', file: 'groups/noun-prepositions.tsv',
       title: { uk: 'Іменник + for, in', ru: 'Существительное + in' }, chip: { uk: '+ прийменник', ru: '+ предлог' },
-      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' } },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'У чому різниця', ru: 'В чём разница' },
+      lessonTitle: { uk: '{word} + прийменник', ru: '{word} + предлог' } },
     { id: 'intensifiers', topic: 'phrases', type: 'relation', file: 'groups/intensifiers.tsv',
       title: { uk: 'Слова-підсилювачі', ru: 'Слова-усилители' }, chip: { uk: '+ з чим уживають', ru: '+ с чем употребляют' },
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'З чим уживають', ru: 'С чем употребляют' } },
