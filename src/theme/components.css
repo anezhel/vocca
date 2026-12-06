@@ -318,7 +318,7 @@ button.card { width: 100%; text-align: left; }
 /* 2.3b (занятие): формы V1–V3 в одной белой карточке, между формами линия — как строки синонимов, отступы 16 (25.11.2026) */
 .verb-stack { display: flex; flex-direction: column; gap: var(--space-16); }   /* 3.13: формы + примеры (25.11.2026) */
 .verb-stack--12 { gap: var(--space-12); }   /* 3.13: между карточками 12 (решение дизайнера, 26.11.2026; было 16) */
-.verb-forms--compact { padding: var(--space-20); border-radius: var(--radius-28); gap: 0; }
+.verb-forms--compact { padding: 22px var(--space-20); border-radius: var(--radius-28); gap: 0; }
 .verb-forms--compact .verb-form { padding: 0; border-radius: 0; }
 .verb-forms--compact .verb-form + .verb-form { border-top: 1px solid var(--border-muted); margin-top: var(--space-16); padding-top: var(--space-16); }   /* 16 вокруг линии (у синонимов 12) */
 .verb-form__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; margin-right: 2px; }
@@ -506,7 +506,7 @@ button.card { width: 100%; text-align: left; }
 .pill--tag { height: 28px; padding: 0 12px; background: transparent; border-color: var(--border-default); font-size: 14px; font-weight: 500; }
 .word-pair__link { position: relative; z-index: 2; align-self: center; margin: -18px 0; height: 28px; padding: 0 12px; display: inline-flex; align-items: center;
   border-radius: var(--radius-full); background: var(--bg-inverse); color: var(--text-on-inverse); }
-.syn-card { padding: var(--space-20); border-radius: var(--radius-28); }
+.syn-card { padding: 22px var(--space-20); border-radius: var(--radius-28); }
 .syn-row { display: flex; align-items: flex-start; gap: var(--space-8); }   /* макет 2.3a (24.11.2026): уровень · слово · озвучка, всё по верху */
 .syn-row + .syn-row { border-top: 1px solid var(--border-muted); margin-top: var(--space-12); padding-top: var(--space-12); }
 /* Кнопка озвучки — верхом по верхней линии слова (решение дизайнера, 26.11.2026; раньше — по центру строки слова, выступала на 9 вверх):
@@ -518,8 +518,8 @@ button.card { width: 100%; text-align: left; }
    Label/12 Semibold, поля 4 / 6, ширина не меньше 30 — слова в столбик ровно. Цвет — из [data-level] */
 .syn-row__lvl { flex: none; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; padding: var(--space-4) var(--space-6); border-radius: var(--radius-full); color: var(--text-primary); line-height: 13px; }   /* макет 2.4 (26.11.2026): Label/11 Medium, поля 4 / 6, ширина по тексту (было от 30, 12 Semibold), сверху 2 — по верху слова */
 /* 07v · «3 форми дієслова»: форма, транскрипция, озвучка; под ней пример на сером */
-.card--lesson { padding: var(--space-20); border-radius: var(--radius-28); }
-.card--lesson:has(> .examples) { padding-bottom: 25px; }
+.card--lesson { padding: 22px var(--space-20); border-radius: var(--radius-28); }   /* карточки под карточкой слова: сверху и снизу +2 (20→22; 06.12.2026) */
+.card--lesson:has(> .examples) { padding-bottom: 27px; }
 .card--lesson:has(> .examples) > .overline { margin-bottom: 15px; }   /* после заголовка и после «Граматика» — на 1/4 больше (12→15, 18→22, 20→25; просьба дизайнера, 06.12.2026) */
 .card--lesson .examples > .example:not(:last-child) { padding-bottom: 4px; }
 .card--lesson .example { gap: 4px; }
