@@ -104,7 +104,8 @@ export default {
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як утворюється', ru: 'Как образуется' } },
     { id: 'make-do', topic: 'verbs', type: 'relation', file: 'groups/make-do.tsv',
       title: { uk: 'Make, do, take, have', ru: 'Make, do, take, have' }, chip: { uk: '+ з чим уживаємо', ru: '+ с чем употребляем' },
-      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Чому саме це дієслово', ru: 'Почему именно этот глагол' } },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Чому саме це дієслово', ru: 'Почему именно этот глагол' },
+      lessonTitle: { uk: 'Сполучення з {word}', ru: 'Сочетания с {word}' } },   // заголовок карточки в занятии: «Сочетания с do» (06.12.2026)
     // Дієслова з прийменниками (26.11.2026): arrive in / at, listen to, wait for… — не фразові: прийменник не змінює значення
     { id: 'prepositions', topic: 'verbs', type: 'relation', file: 'groups/prepositions.tsv',
       title: { uk: 'Дієслово + to, at', ru: 'Глагол + to, at' }, chip: { uk: '+ прийменник', ru: '+ предлог' },

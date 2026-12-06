@@ -242,7 +242,8 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
   const cards = [
     verb && html`<${VerbExamplesCard} v=${verb} gram />`,
     mainEx.length > 0 && card(t('lesson.basicUse'), mainEx, [w.w]),
-    ...groups.map(({ r, ex: gex }) => card(L(r.g.title), gex, hl)),
+    // lessonTitle — своя подпись карточки в занятии вместо названия добірки («Сочетания с do» вместо «Make, do, take, have»); слово — жирным
+    ...groups.map(({ r, ex: gex }) => card(r.g.lessonTitle ? titleBold(L(r.g.lessonTitle, { word: w.w }), w.w) : L(r.g.title), gex, hl)),
   ].filter(Boolean);
   return html`
     ${cards.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><div class="ex-cards">${cards}</div></div>`}
