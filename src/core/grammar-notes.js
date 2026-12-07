@@ -41,6 +41,10 @@ const NG = { can: 'can’t', could: 'couldn’t', must: 'mustn’t', should: 'sh
 
 // Подробнее о временах (решение дизайнера, 05.12.2026): у времени три строки — без подписи фраза из примера и смысл (подпись «Здесь» убрана по просьбе дизайнера),
 // «Формула» (с глаголом из примера), «Когда» (когда используем). Фраза — шестое поле кода (tools/gram/analyze.py).
+// Вопрос (07.12.2026): если в примере вопрос — объясняем, как он строится. Вопрос = «?» в конце и вспомогательное слово
+// в начале (можно после вопросительного слова: What is…, How long have…). Q — текущее предложение (ставит gramItems).
+let Q = '';
+const isQ = (aux) => /\?\s*$/.test(Q) && new RegExp(`^(?:(?:what|where|who|whom|whose|which|why|when|how)(?: \\w+)?(?: \\w+)? )?(?:${aux})\\b`).test(Q);
 const base3 = (w) => { const x = w.toLowerCase(); return { has: 'have', does: 'do', goes: 'go', is: 'be' }[x] || (/[^aeiou]ies$/.test(x) ? x.slice(0, -3) + 'y' : /(ss|sh|ch|x|z|o)es$/.test(x) ? x.slice(0, -2) : x.replace(/s$/, '')); };
 const s3 = (w) => { const x = w.toLowerCase(); return { have: 'has', do: 'does', go: 'goes', be: 'is' }[x] || (/[^aeiou]y$/.test(x) ? x.slice(0, -1) + 'ies' : /(s|sh|ch|x|z|o)$/.test(x) ? x + 'es' : x + 's'); };
 function tense(c, lang) {
@@ -69,43 +73,75 @@ function tense(c, lang) {
         T(`Did + підмет + ${b}? Після did дієслово в першій формі.`, `Did + подлежащее + ${b}? После did глагол в первой форме.`), wPAST)]
       : [T('Past Simple: заперечення', 'Past Simple: отрицание'), L(T('заперечення в минулому.', 'отрицание в прошлом.'),
         T(`didn’t + ${b} ${all}; після did дієслово в першій формі.`, `didn’t + ${b} ${all}; после did глагол в первой форме.`), wPAST)];
-    case 'PC': return ['Present Continuous', L(T('дія в процесі: зараз або в цей період.', 'действие в процессе: сейчас или в этот период.'),
+    case 'PC': if (isQ('am|is|are')) return [T('Present Continuous: питання', 'Present Continuous: вопрос'), L(T('питання про дію, що відбувається зараз.', 'вопрос о действии, которое происходит сейчас.'),
+      T(`Am I + ${b}? Is he / she / it + ${b}? Are you / we / they + ${b}? Am / is / are ставимо перед підметом.`, `Am I + ${b}? Is he / she / it + ${b}? Are you / we / they + ${b}? Am / is / are ставим перед подлежащим.`),
+      T('питаємо, що відбувається зараз або в цей період.', 'спрашиваем, что происходит сейчас или в этот период.'))];
+      return ['Present Continuous', L(T('дія в процесі: зараз або в цей період.', 'действие в процессе: сейчас или в этот период.'),
       `I + am + ${b}; he / she / it + is + ${b}; you / we / they + are + ${b}.`,
       T('зараз, у цей момент; тимчасові ситуації; домовленості на найближче майбутнє: now, at the moment, today.', 'сейчас, в этот момент; временные ситуации; договорённости на ближайшее будущее: now, at the moment, today.'))];
-    case 'PASTC': return ['Past Continuous', L(T('дія тривала в певний момент у минулому.', 'действие длилось в определённый момент в прошлом.'),
+    case 'PASTC': if (isQ('was|were')) return [T('Past Continuous: питання', 'Past Continuous: вопрос'), L(T('питання про дію, що тривала в минулому.', 'вопрос о действии, которое длилось в прошлом.'),
+      T(`Was I / he / she / it + ${b}? Were you / we / they + ${b}? Was / were ставимо перед підметом.`, `Was I / he / she / it + ${b}? Were you / we / they + ${b}? Was / were ставим перед подлежащим.`),
+      T('питаємо, що відбувалося в певний момент минулого.', 'спрашиваем, что происходило в определённый момент прошлого.'))];
+      return ['Past Continuous', L(T('дія тривала в певний момент у минулому.', 'действие длилось в определённый момент в прошлом.'),
       `I / he / she / it + was + ${b}; you / we / they + were + ${b}.`,
       T('процес у певний момент минулого або тло для іншої дії: I was reading when the phone rang.', 'процесс в определённый момент прошлого или фон для другого действия: I was reading when the phone rang.'))];
-    case 'PP': return ['Present Perfect', L(T('дія в минулому, а результат чи досвід важливі зараз.', 'действие в прошлом, а результат или опыт важны сейчас.'),
+    case 'PP': if (isQ('have|has')) return [T('Present Perfect: питання', 'Present Perfect: вопрос'), L(T('питання про досвід або результат.', 'вопрос об опыте или результате.'),
+      T(`Have I / you / we / they + ${b}? Has he / she / it + ${b}? Третя форма; have / has перед підметом.`, `Have I / you / we / they + ${b}? Has he / she / it + ${b}? Третья форма; have / has перед подлежащим.`),
+      T('чи траплялося колись (ever), чи вже зроблено (yet), відколи (how long).', 'случалось ли когда-нибудь (ever), сделано ли уже (yet), с каких пор (how long).'))];
+      return ['Present Perfect', L(T('дія в минулому, а результат чи досвід важливі зараз.', 'действие в прошлом, а результат или опыт важны сейчас.'),
       d ? T(`I / you / we / they + haven’t + ${b}; he / she / it + hasn’t + ${b} (третя форма).`, `I / you / we / they + haven’t + ${b}; he / she / it + hasn’t + ${b} (третья форма).`)
         : T(`I / you / we / they + have + ${b}; he / she / it + has + ${b} (третя форма).`, `I / you / we / they + have + ${b}; he / she / it + has + ${b} (третья форма).`),
       T('досвід (ever, never), результат зараз (already, just, yet), дія досі (for, since).', 'опыт (ever, never), результат сейчас (already, just, yet), действие до сих пор (for, since).'))];
-    case 'PPC': return ['Present Perfect Continuous', L(T('дія почалася в минулому й триває досі або щойно скінчилася.', 'действие началось в прошлом и длится до сих пор или только что закончилось.'),
+    case 'PPC': if (isQ('have|has')) return [T('Present Perfect Continuous: питання', 'Present Perfect Continuous: вопрос'), L(T('питання, як довго триває дія.', 'вопрос, как долго длится действие.'),
+      T(`Have / has + підмет + been + ${b || 'V-ing'}?`, `Have / has + подлежащее + been + ${b || 'V-ing'}?`), T('how long, since when, for how long.', 'how long, since when, for how long.'))];
+      return ['Present Perfect Continuous', L(T('дія почалася в минулому й триває досі або щойно скінчилася.', 'действие началось в прошлом и длится до сих пор или только что закончилось.'),
       `I / you / we / they + have been + ${b || 'V-ing'}; he / she / it + has been + ${b || 'V-ing'}.`,
       T('скільки часу триває дія: for, since, how long, all day.', 'сколько времени длится действие: for, since, how long, all day.'))];
-    case 'PASTP': return ['Past Perfect', L(T('дія сталася раніше за іншу дію в минулому.', 'действие случилось раньше другого действия в прошлом.'),
+    case 'PASTP': if (isQ('had')) return [T('Past Perfect: питання', 'Past Perfect: вопрос'), L(T('питання, чи сталося щось раніше за іншу подію.', 'вопрос, случилось ли что-то раньше другого события.'),
+      T(`Had + підмет + ${b} (третя форма)?`, `Had + подлежащее + ${b} (третья форма)?`), T('before, by the time, already.', 'before, by the time, already.'))];
+      return ['Past Perfect', L(T('дія сталася раніше за іншу дію в минулому.', 'действие случилось раньше другого действия в прошлом.'),
       T(`had + ${b} (третя форма) ${all}.`, `had + ${b} (третья форма) ${all}.`),
       T('розповідаємо про минуле й повертаємося ще далі назад: before, after, by the time, already.', 'рассказываем о прошлом и возвращаемся ещё дальше назад: before, after, by the time, already.'))];
-    case 'PASTPC': return ['Past Perfect Continuous', L(T('дія тривала до певного моменту в минулому.', 'действие длилось до определённого момента в прошлом.'),
+    case 'PASTPC': if (isQ('had')) return [T('Past Perfect Continuous: питання', 'Past Perfect Continuous: вопрос'), L(T('питання, як довго тривала дія до іншої події.', 'вопрос, как долго длилось действие до другого события.'),
+      T(`Had + підмет + been + ${b || 'V-ing'}?`, `Had + подлежащее + been + ${b || 'V-ing'}?`), T('how long, for, since.', 'how long, for, since.'))];
+      return ['Past Perfect Continuous', L(T('дія тривала до певного моменту в минулому.', 'действие длилось до определённого момента в прошлом.'),
       `had been + ${b || 'V-ing'} ${all}.`, T('як довго тривала дія до іншої події в минулому: for, since, before.', 'как долго длилось действие до другого события в прошлом: for, since, before.'))];
-    case 'FUT': return ['Future Simple', L(d ? T('«не буде»: обіцянка чи прогноз.', '«не будет»: обещание или прогноз.') : T('рішення, обіцянка чи прогноз на майбутнє.', 'решение, обещание или прогноз на будущее.'),
+    case 'FUT': if (isQ('will')) return [T('Future Simple: питання', 'Future Simple: вопрос'), L(T('питання про майбутнє або прохання.', 'вопрос о будущем или просьба.'),
+      T(`Will + підмет + ${b}? Will ставимо перед підметом.`, `Will + подлежащее + ${b}? Will ставим перед подлежащим.`),
+      T('питаємо про майбутнє або ввічливо просимо: Will you help me?', 'спрашиваем о будущем или вежливо просим: Will you help me?'))];
+      return ['Future Simple', L(d ? T('«не буде»: обіцянка чи прогноз.', '«не будет»: обещание или прогноз.') : T('рішення, обіцянка чи прогноз на майбутнє.', 'решение, обещание или прогноз на будущее.'),
       T(`will + ${b} ${all}; заперечення — won’t + ${b}.`, `will + ${b} ${all}; отрицание — won’t + ${b}.`),
       T('рішення в момент мовлення, обіцянка, прогноз, пропозиція допомогти: tomorrow, next week, I think…', 'решение в момент речи, обещание, прогноз, предложение помочь: tomorrow, next week, I think…'))];
-    case 'FC': return ['Future Continuous', L(T('дія буде в процесі в певний момент у майбутньому.', 'действие будет в процессе в определённый момент в будущем.'),
+    case 'FC': if (isQ('will')) return [T('Future Continuous: питання', 'Future Continuous: вопрос'), L(T('питання, що відбуватиметься в певний момент.', 'вопрос, что будет происходить в определённый момент.'),
+      T(`Will + підмет + be + ${b || 'V-ing'}?`, `Will + подлежащее + be + ${b || 'V-ing'}?`), T('ввічливо питаємо про плани: Will you be working on Saturday?', 'вежливо спрашиваем о планах: Will you be working on Saturday?'))];
+      return ['Future Continuous', L(T('дія буде в процесі в певний момент у майбутньому.', 'действие будет в процессе в определённый момент в будущем.'),
       `will be + ${b || 'V-ing'} ${all}.`, T('що відбуватиметься в цей момент: this time tomorrow, at 8 tonight.', 'что будет происходить в этот момент: this time tomorrow, at 8 tonight.'))];
-    case 'FP': return ['Future Perfect', L(T('дія завершиться до певного моменту в майбутньому.', 'действие завершится к определённому моменту в будущем.'),
+    case 'FP': if (isQ('will')) return [T('Future Perfect: питання', 'Future Perfect: вопрос'), L(T('питання, чи буде щось зроблено до певного моменту.', 'вопрос, будет ли что-то сделано к определённому моменту.'),
+      T(`Will + підмет + have + ${b || 'V3'} (третя форма)?`, `Will + подлежащее + have + ${b || 'V3'} (третья форма)?`), T('by Friday, by then.', 'by Friday, by then.'))];
+      return ['Future Perfect', L(T('дія завершиться до певного моменту в майбутньому.', 'действие завершится к определённому моменту в будущем.'),
       T(`will have + ${b || 'V3'} (третя форма) ${all}.`, `will have + ${b || 'V3'} (третья форма) ${all}.`), T('до якого терміну щось буде зроблено: by Friday, by the end of the year.', 'к какому сроку что-то будет сделано: by Friday, by the end of the year.'))];
-    case 'FPC': return ['Future Perfect Continuous', L(T('скільки триватиме дія до певного моменту в майбутньому.', 'сколько будет длиться действие к определённому моменту в будущем.'),
+    case 'FPC': if (isQ('will')) return [T('Future Perfect Continuous: питання', 'Future Perfect Continuous: вопрос'), L(T('питання, скільки триватиме дія до моменту в майбутньому.', 'вопрос, сколько будет длиться действие к моменту в будущем.'),
+      T(`Will + підмет + have been + ${b || 'V-ing'}?`, `Will + подлежащее + have been + ${b || 'V-ing'}?`), T('how long, by then.', 'how long, by then.'))];
+      return ['Future Perfect Continuous', L(T('скільки триватиме дія до певного моменту в майбутньому.', 'сколько будет длиться действие к определённому моменту в будущем.'),
       `will have been + ${b || 'V-ing'} ${all}.`, T('тривалість до моменту в майбутньому: for two hours by 6 pm.', 'длительность к моменту в будущем: for two hours by 6 pm.'))];
     case 'BE': { const v = BEN[b.toLowerCase()]; if (!v) return null; const past = /^(was|were)$/.test(v);
-      if (d) return [(past ? 'Past Simple' : 'Present Simple') + T(': to be, заперечення', ': to be, отрицание'), L(T('заперечення з to be.', 'отрицание с to be.'),
+      // в названии времени без «to be» (просьба дизайнера, 07.12.2026)
+      if (isQ(past ? 'was|were' : 'am|is|are')) return [(past ? 'Past Simple' : 'Present Simple') + T(': питання', ': вопрос'), L(T('питання з to be: хто, який, де, чий.', 'вопрос с to be: кто, какой, где, чей.'),
+        past ? T('Was I / he / she / it…? Were you / we / they…? Was / were ставимо перед підметом.', 'Was I / he / she / it…? Were you / we / they…? Was / were ставим перед подлежащим.')
+          : T('Am I…? Is he / she / it…? Are you / we / they…? Am / is / are ставимо перед підметом, do не потрібне.', 'Am I…? Is he / she / it…? Are you / we / they…? Am / is / are ставим перед подлежащим, do не нужен.'),
+        past ? T('питаємо, яким, де чи ким щось було: Was it cold?', 'спрашиваем, каким, где или кем что-то было: Was it cold?') : T('питаємо, хто, який, де чи чий: Is this your phone?', 'спрашиваем, кто, какой, где или чей: Is this your phone?'))];
+      if (d) return [(past ? 'Past Simple' : 'Present Simple') + T(': заперечення', ': отрицание'), L(T('заперечення з to be.', 'отрицание с to be.'),
         past ? T('wasn’t (was not), weren’t (were not): not стоїть після was / were.', 'wasn’t (was not), weren’t (were not): not стоит после was / were.')
           : T('am not, isn’t (is not), aren’t (are not): not стоїть після am / is / are.', 'am not, isn’t (is not), aren’t (are not): not стоит после am / is / are.'),
         past ? T('яким, де чи ким щось не було в минулому.', 'каким, где или кем что-то не было в прошлом.') : T('хто, який, де — і кажемо, що це не так.', 'кто, какой, где — и говорим, что это не так.'))];
-      return past ? ['Past Simple: to be', L(T('to be в минулому: був, була, було, були.', 'to be в прошлом: был, была, было, были.'), 'I / he / she / it + was; you / we / they + were.',
+      return past ? ['Past Simple', L(T('to be в минулому: був, була, було, були.', 'to be в прошлом: был, была, было, были.'), 'I / he / she / it + was; you / we / they + were.',
           T('яким, де чи ким щось було в минулому: It was cold yesterday.', 'каким, где или кем что-то было в прошлом: It was cold yesterday.'))]
-        : ['Present Simple: to be', L(T('дієслово to be: бути, перебувати, бути кимось.', 'глагол to be: быть, находиться, являться.'), 'I + am; he / she / it + is; you / we / they + are.',
+        : ['Present Simple', L(T('дієслово to be: бути, перебувати, бути кимось.', 'глагол to be: быть, находиться, являться.'), 'I + am; he / she / it + is; you / we / they + are.',
           T('хто, який, де, скільки років — українською дієслово часто не потрібне: It is cold — Холодно.', 'кто, какой, где, сколько лет — по-русски глагол часто не нужен: It is cold — Холодно.'))]; }
-    case 'THERE': return /^(was|were)$/.test(a)
+    case 'THERE': if (isQ('is|are|was|were')) return /^(was|were)$/.test(a)
+      ? [T('Past Simple: питання', 'Past Simple: вопрос'), L(T('питання, чи щось було.', 'вопрос, было ли что-то.'), T('Was there + один предмет або незлічуване? Were there + кілька? Was / were ставимо перед there.', 'Was there + один предмет или неисчисляемое? Were there + несколько? Was / were ставим перед there.'), T('питаємо, чи було щось колись десь.', 'спрашиваем, было ли что-то когда-то где-то.'))]
+      : [T('Present Simple: питання', 'Present Simple: вопрос'), L(T('питання, чи щось є.', 'вопрос, есть ли что-то.'), T('Is there + один предмет або незлічуване? Are there + кілька? Is / are ставимо перед there.', 'Is there + один предмет или неисчисляемое? Are there + несколько? Is / are ставим перед there.'), T('питаємо, чи є щось десь: Is there a bank near here?', 'спрашиваем, есть ли что-то где-то: Is there a bank near here?'))];
+      return /^(was|were)$/.test(a)
       ? ['Past Simple: there was / were', L(T('щось було, знаходилося.', 'что-то было, находилось.'), T('There was + один предмет або незлічуване; There were + кілька.', 'There was + один предмет или неисчисляемое; There were + несколько.'),
         T('кажемо, що колись десь щось було: There was a cinema here.', 'говорим, что когда-то где-то что-то было: There was a cinema here.'))]
       : ['Present Simple: there is / are', L(T('щось є, знаходиться.', 'что-то есть, находится.'), T('There is + один предмет або незлічуване; There are + кілька.', 'There is + один предмет или неисчисляемое; There are + несколько.'),
@@ -128,9 +164,13 @@ function item(c, lang) {
     case 'USEDTO': return ['Past Simple: used to', T(`used to + ${a}: так було раніше, а тепер — ні.`, `used to + ${a}: так было раньше, а теперь — нет.`)];
     case 'ABLE': return [(/^(was|were)$/.test(a) ? 'Past Simple: ' : /^(am|is|are|'m|'s|'re)$/.test(a) ? 'Present Simple: ' : /^(will|'ll)$/.test(a) ? 'Future Simple: ' : '') + 'be able to', T(`${a}${d ? ' not' : ''} able to + ${b}: могти, змогти — як can, але в будь-якому часі.`, `${a}${d ? ' not' : ''} able to + ${b}: мочь, суметь — как can, но в любом времени.`)];
     case 'OUGHT': return ['ought to', T(`ought to + ${a}: слід, варто — як should.`, `ought to + ${a}: следует, стоит — как should.`)];
-    case 'GOING': return [T('Майбутнє: be going to', 'Будущее: be going to'), T(`be going to + ${b}: план або намір.`, `be going to + ${b}: план или намерение.`)];
-    case 'MOD': if (a === 'would' && /^like$/i.test(b)) return ['would like', T('Ввічливе «хочу»: I’d like a coffee.', 'Вежливое «хочу»: I’d like a coffee.')];
-      { const m = MOD[a]; if (!m) return null; return [T('Модальне дієслово ', 'Модальный глагол ') + a, T(`${d ? NG[a] : a} + ${b}: ${m.uk}. Після ${a} дієслово без to.`, `${d ? NG[a] : a} + ${b}: ${m.ru}. После ${a} глагол без to.`)]; }
+    case 'GOING': if (isQ('am|is|are')) return [T('Майбутнє: be going to, питання', 'Будущее: be going to, вопрос'), T(`Am / is / are + підмет + going to + ${b}? Питаємо про план.`, `Am / is / are + подлежащее + going to + ${b}? Спрашиваем о плане.`)];
+      return [T('Майбутнє: be going to', 'Будущее: be going to'), T(`be going to + ${b}: план або намір.`, `be going to + ${b}: план или намерение.`)];
+    case 'MOD': if (a === 'would' && /^like$/i.test(b) && isQ('would')) return ['Would you like…?', T('Ввічливо пропонуємо. Would you like + іменник або to + дієслово? Would ставимо перед підметом.', 'Вежливо предлагаем. Would you like + существительное или to + глагол? Would ставим перед подлежащим.')];
+      if (a === 'would' && /^like$/i.test(b)) return ['would like', T('Ввічливе «хочу»: I’d like a coffee.', 'Вежливое «хочу»: I’d like a coffee.')];
+      { const m = MOD[a]; if (!m) return null;
+        if (isQ(a)) return [T('Модальне дієслово ', 'Модальный глагол ') + a + T(': питання', ': вопрос'), T(`${a.charAt(0).toUpperCase() + a.slice(1)} + підмет + ${b}? ${m.uk.charAt(0).toUpperCase() + m.uk.slice(1)}. У питанні ${a} ставимо перед підметом, do не потрібне.`, `${a.charAt(0).toUpperCase() + a.slice(1)} + подлежащее + ${b}? ${m.ru.charAt(0).toUpperCase() + m.ru.slice(1)}. В вопросе ${a} ставим перед подлежащим, do не нужен.`)];
+        return [T('Модальне дієслово ', 'Модальный глагол ') + a, T(`${d ? NG[a] : a} + ${b}: ${m.uk}. Після ${a} дієслово без to.`, `${d ? NG[a] : a} + ${b}: ${m.ru}. После ${a} глагол без to.`)]; }
     case 'MODPERF': { const m = MODPERF[a]; if (!m) return null; return [`${a} have + V3`, T(`Про минуле: ${m.uk}.`, `О прошлом: ${m.ru}.`)]; }
     case 'PASS_PRES': case 'PASS_PAST': case 'PASS_PERF': case 'PASS_FUT': case 'PASS_MOD': case 'PASS': {
       const when = { PASS_PRES: 'am / is / are', PASS_PAST: 'was / were', PASS_PERF: 'have / has been', PASS_FUT: 'will be', PASS_MOD: T('модальне + be', 'модальный + be'), PASS: 'be' }[k];
@@ -169,6 +209,8 @@ const TENSE = /^(Present|Past|Future|Майбутнє|Будущее|Тепер�
 export function gramItems(code, lang, en = '') {
   const rank = (x) => (x.mk ? 1 : TENSE.test(x.title) ? 0 : 2);
   const q = quoteFrag(en);
+  // what's → what is, where're → where are: вопросительное слово со стянутым to be
+  Q = norm(en || '').replace(/\b(what|where|who|how|when|why)'s\b/g, '$1 is').replace(/\b(what|where|who|how|when|why)'re\b/g, '$1 are');
   return gramList(code, lang).map((x, i) => [x, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1])
     .map(([x]) => ({ title: x.title, text: x.text && q(x.text), lines: x.lines && x.lines.map(([l, t]) => [l, l ? t : q(t)]) }));
 }
