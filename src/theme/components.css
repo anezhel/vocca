@@ -749,7 +749,7 @@ button.card { width: 100%; text-align: left; }
 .gram-formula { display: flex; flex-direction: column; gap: var(--space-4); padding: 10px 14px; border-radius: 12px; background: var(--bg-canvas); }
 
 /* Подпись над карточкой «Приклади» (06.12.2026; макеты 2.3, 2.3a, 2.3b, 2.4, 3.13): Overline, серый, отступ слева 20, до карточки 15 (06.12.2026: было 10, потом 20), сверху 8 */
-.card-section { display: flex; flex-direction: column; gap: 15px; padding-top: var(--space-8); }
+.card-section { display: flex; flex-direction: column; gap: 11px; padding-top: var(--space-8); }   /* «Приклади» → карточка 11 (на 1/4 меньше, 07.12.2026; было 15) */
 .ex-cards { display: flex; flex-direction: column; gap: var(--space-8); }   /* карточки примеров под одним «Приклади» — через 8 (06.12.2026) */
 .card-section__title { margin: 0; padding-left: var(--space-20); color: var(--text-secondary); }
 .overline-b { font-weight: 700; color: var(--text-primary); }
