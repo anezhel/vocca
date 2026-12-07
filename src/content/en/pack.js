@@ -120,6 +120,8 @@ export default {
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Правило', ru: 'Правило' } },
     { id: 'numbers', topic: 'forms', type: 'relation', file: 'groups/numbers.tsv',
       title: { uk: 'Числа, дати й час', ru: 'Числа, даты и время' }, chip: { uk: '→ як читати', ru: '→ как читать' },
+      // у самих чисел (two → second, twelve, twenty) — «родственные числа»; «как читать» — у годов, дат, времени, цен (07.12.2026)
+      chipFor: { words: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'twenty', 'hundred', 'thousand'], chip: { uk: '→ споріднені числа', ru: '→ родственные числа' } },
       examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як читати', ru: 'Как читать' },
       lessonNote: false },   // в занятии блок «Як читати» не показываем — повторяет карточки выше (решение дизайнера, 06.12.2026)
     { id: 'affixes', topic: 'forms', type: 'relation', file: 'groups/affixes.tsv', ownExamples: false,
