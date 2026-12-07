@@ -61,7 +61,17 @@ function lemma(c, w) {
   // форма от слова, которое есть только в доп. словаре (reached → reach)
   return tries.find((x) => GLOSS[x]) || null;
 }
-const first = (s) => (s || '').split(';')[0].trim();
+// Слово с несколькими значениями (court — «суд; корт»; 08.12.2026): берём то значение, что есть в переводе примера
+// («Клуб отремонтировал теннисный корт» → корт). Не нашли — первое значение.
+let CTX = '';
+const stem = (w) => { const x = w.toLowerCase().replace(/[^а-яёіїєґa-z’'-]/g, ''); return x.length > 4 ? x.slice(0, Math.max(4, x.length - 2)) : x; };
+const first = (s) => {
+  const senses = (s || '').split(';').map((x) => x.trim()).filter(Boolean);
+  if (senses.length < 2 || !CTX) return senses[0] || '';
+  const ctx = CTX.toLowerCase();
+  const hit = senses.find((sn) => sn.replace(/\([^)]*\)/g, '').split(',').some((part) => { const w = part.trim().split(/\s+/)[0]; return w && stem(w).length >= 3 && ctx.includes(stem(w)); }));
+  return hit || senses[0];
+};
 // → { word, base, tr } или null; base — словарная форма, если отличается (went → go)
 // Фразы целиком (by accident, look for, a lot of; 08.12.2026): слова курса, слова добірок и их цели
 let PHR = null;
@@ -98,8 +108,9 @@ function lookupPhrase(c, raw, lang) {
   for (const b of bases(c, h)) for (const [k, v] of m) { const p = k.split(' '); if (p[0] === b && p[p.length - 1] === last && p.length <= rest.length + 2) return trOf(v, lang); }
   return null;
 }
-export function lookup(token, lang, atStart) {
+export function lookup(token, lang, atStart, ctx) {
   const c = getCourse('en'); if (!c || !c.byText) return null;
+  if (ctx !== undefined) CTX = ctx || '';   // перевод примера — чтобы выбрать нужное значение
   if (/\s/.test(token.trim())) {
     const tr = lookupPhrase(c, token, lang);
     if (tr) return { word: token.trim(), tr };
