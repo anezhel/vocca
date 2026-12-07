@@ -182,6 +182,21 @@ const RelCard = ({ r, lang }) => html`<span class="word-pair__link t-label-12-me
 // Подписи: одна добірка — её собственные («Як запам’ятати», «Чому саме make»…; «Приклади» — с названием добірки,
 // чтобы не путать с примерами слова), несколько добірок — общие «Порівняй» и «У чому різниця».
 // все выделенные куски через пробел: «It's hard to [get] my idea [across]» — это get across, а не get (26.11.2026)
+// Пояснения нескольких добірок: само слово описано один раз (07.12.2026; было «come — прийти…» и «come — двигаться…»).
+// Блок «word — …» (до следующей строки «другое слово — …»); из нескольких блоков про само слово остаётся самый подробный.
+const HEAD = /^[A-Za-z][^—\n]{0,40} — /;
+function oneDef(texts, word) {
+  const key = (word || '').toLowerCase() + ' — ';
+  // «good — better — best» (формы) — не описание слова, его не трогаем
+  const isOwn = (line) => line.toLowerCase().startsWith(key) && !/^[A-Za-z]/.test(line.slice(key.length));
+  const split = (t) => t.split('\n').reduce((bl, line) => { if (!bl.length || HEAD.test(line)) bl.push([]); bl[bl.length - 1].push(line); return bl; }, []);
+  const all = texts.map(split);
+  const own = all.flatMap((bls, i) => bls.map((b, j) => ({ i, j, len: b.join(' ').length, own: isOwn(b[0]) }))).filter((x) => x.own);
+  if (own.length < 2) return texts;
+  const keep = own.reduce((a, b) => (b.len > a.len ? b : a));
+  return all.map((bls, i) => bls.filter((b, j) => !(isOwn(b[0]) && !(i === keep.i && j === keep.j))).map((b) => b.join('\n')).join('\n'))
+    .filter((t) => t.trim());
+}
 const marked = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]).join(' ').toLowerCase();
 // own — свои примеры слова (когда есть и примеры добірок): идут первыми, одинаковые предложения — один раз,
 // заголовок — «Приклади · Порівняй» (одна добірка: «Приклади · <её подпись>», а если подпись и так «Приклади» — «Приклади · <добірка>»).
@@ -252,7 +267,7 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
     ${def}
     ${/* «У чому різниця» (или своя подпись добірки) — над карточкой, как «Приклади»; в карточке заголовка нет (просьба дизайнера, 06.12.2026) */ ''}
     ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${titleBold(noteTitle, one && one.link)}</${Overline}><div class="card card--lesson card--def">
-      ${notes.map((n) => html`<${Note} text=${L(n)} noEx />`)}</div></div>`}`;
+      ${oneDef(notes.map((n) => L(n)), w.w).map((n) => html`<${Note} text=${n} noEx />`)}</div></div>`}`;
 }
 
 // 2.3b · Новое слово — неправильный глагол (макет 20.11.2026): под карточкой слова чип «3 форми дієслова» и три карточки V1–V3,
