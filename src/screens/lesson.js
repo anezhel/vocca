@@ -142,10 +142,17 @@ const exTarget = (e, j, it) => {
   if (it.ex.length === it.targets.length + 1) return j ? it.targets[j - 1] : null;
   return null;
 };
+// Зеркальные добірки (07.12.2026): если house → home «не плутай», то и у home есть карточка «не плутай» с house.
+// Своей строки у слова нет — собираем её из чужих строк, где слово стоит целью: цель — слово той строки,
+// примеры и пояснение — те же. Для «сильніше», «формальніше» и т.п. не зеркалим — там направление важно.
+const MIRROR = new Set(['synonyms', 'antonyms', 'confusing', 'similar', 'word-family']);
+const mirrorItems = (g, word) => (g.items || []).filter((it) => it.targets.some((tg) => (tg.w || '').toLowerCase() === word))
+  .map((it) => ({ ...it, w: word, targets: [{ w: it.w, ipa: it.ipa, lvl: it.lvl, tr: it.tr }] }));
 export function relatedOf(course, w) {
   const word = (w.w || '').toLowerCase();
   return REL_ORDER.map((id) => course.groupList.find((g) => g.id === id)).filter(Boolean).map((g) => {
-    const items = (g.items || []).filter((i) => (i.w || '').toLowerCase() === word);
+    let items = (g.items || []).filter((i) => (i.w || '').toLowerCase() === word);
+    if (!items.length && MIRROR.has(g.id)) items = mirrorItems(g, word);
     if (!items.length) return null;
     const seen = new Map(), targets = [], baseEx = [];
     for (const it of items) for (const tg of it.targets) {
