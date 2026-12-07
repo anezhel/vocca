@@ -189,7 +189,10 @@ export const TopBar = ({ onClose, onBack, label, total, done, right, count, soun
 export const hideTrCls = () => getState().hideTr && 'hide-tr';
 export const revealTr = (e) => {
   if (!getState().hideTr || !e.target.closest) return;
-  const box = e.target.closest('.example') || e.target.closest('.card');
+  // строка связанного слова (фразовые, синонимы…) — только её перевод, не всей длинной карточки (07.12.2026);
+  // нажатие на кнопку озвучки перевод не открывает
+  if (e.target.closest('.speak-btn, button')) return;
+  const box = e.target.closest('.example') || e.target.closest('.syn-row') || e.target.closest('.card');
   if (box) box.querySelectorAll('.tr').forEach((x) => x.classList.add('tr--shown'));
 };
 
