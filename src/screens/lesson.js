@@ -114,7 +114,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
         <div class="t-translation-m tr">${cap(L(w.tr))}</div>
       </div>
       ${verb && html`<span class="word-pair__link t-label-12-medium">${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
-      ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} />`)}
+      ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} w=${w.w} />`)}
     </div>
     <${Examples} w=${w} rel=${rel} verb=${verb && verb.ex.length > 0 ? verb : null} own=${ownEx ? w.ex : null} ownCard=${ownEx && !relEx} def=${def} />
   </${Screen}>`;
@@ -171,7 +171,9 @@ export function relatedOf(course, w) {
   }).filter(Boolean);
 }
 
-const RelCard = ({ r, lang }) => html`<span class="word-pair__link t-label-12-medium">${L(r.g.chip, { link: r.link })}</span>
+// chipFor — своя подпись для части слов добірки (числа: «родственные числа», а не «как читать»; 07.12.2026)
+const chipOf = (r, w) => (r.g.chipFor && r.g.chipFor.words.includes((w || '').toLowerCase()) ? r.g.chipFor.chip : r.g.chip);
+const RelCard = ({ r, lang, w }) => html`<span class="word-pair__link t-label-12-medium">${L(chipOf(r, w), { link: r.link })}</span>
   <div class="card syn-card">${r.targets.map((s) => html`<div class="syn-row">${s.w && s.lvl && html`<span class="syn-row__lvl t-label-11" data-level=${s.lvl}>${s.lvl}</span>`}<div class="syn-row__text">
     <span class="t-word-m">${s.w || L(s.tr)}</span>${s.w && s.ipa && html`<span class="t-label-14 muted">/${s.ipa}/</span>`}
     ${s.w && s.tr && L(s.tr) && html`<span class="t-label-14 muted tr">${L(s.tr)}</span>`}</div>
