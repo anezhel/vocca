@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'src', 'content')
 LEVELS = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}
 # Добірки, где примеры нужны только к связанным словам (give up, make a decision), а не к самому слову (give, decision)
-TARGETS_ONLY = {'strong-adjectives.tsv', 'phrasal.tsv', 'collocations.tsv', 'make-do.tsv', 'intensifiers.tsv', 'affixes.tsv'}   # strong-adjectives: само слово (cold) в пояснении не нужно — только сильные (07.12.2026)
+TARGETS_ONLY = {'prepositions.tsv', 'noun-prepositions.tsv', 'adj-prepositions.tsv', 'strong-adjectives.tsv', 'phrasal.tsv', 'collocations.tsv', 'make-do.tsv', 'intensifiers.tsv', 'affixes.tsv'}   # strong-adjectives: само слово (cold) в пояснении не нужно — только сильные (07.12.2026)
 MAX_EX = 4  # src/groups/relation.js читает ex1–ex4
 # Пояснение обязательно: у синонимов — всегда, у остальных добірок — когда на экране 2–3 связанных слова
 NOTE_ALWAYS = {'synonyms.tsv'}
