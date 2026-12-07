@@ -387,7 +387,9 @@ export function Mark({ text, hl = [], tap, active, onTap }) {
     const k = n++;
     return html`<span class=${cx('tw', active === k && 'tw--on')} data-tw=${k} onClick=${(e) => { e.stopPropagation(); onTap(k, x, e.currentTarget); }}>${x}</span>`;
   });
-  return parts.map((p) => (typeof p === 'string' ? words(p) : html`<b class="mark">${words(p.b)}</b>`));
+  // выделенная фраза из нескольких слов (by accident) — нажимается целиком: подсветка, перевод и озвучка всей фразы (08.12.2026)
+  const whole = (str) => { const k = n++; return html`<span class=${cx('tw', active === k && 'tw--on')} data-tw=${k} onClick=${(e) => { e.stopPropagation(); onTap(k, str, e.currentTarget); }}>${str}</span>`; };
+  return parts.map((p) => (typeof p === 'string' ? words(p) : html`<b class="mark">${/\s/.test(p.b.trim()) ? whole(p.b) : words(p.b)}</b>`));
 }
 
 // Тултип «слово — переклад» над нажатым словом примера (решение дизайнера, 04.12.2026; макет 2.4 «Нове слово»):
@@ -411,7 +413,7 @@ function useWordTip() {
     if (tip && tip.k === k) return setTip(null);
     // нажатое слово ещё и произносится (просьба дизайнера, 06.12.2026) — вместо кнопки озвучки всего предложения
     // одиночную заглавную (I) iPhone читает как «capital I» — произносим строчной (06.12.2026)
-    const say = word.replace(/[^A-Za-z’'-]/g, '');
+    const say = word.replace(/[^A-Za-z’' -]/g, '').trim();
     tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(getCourse('en')));
     const atStart = !el.previousSibling && !el.parentElement.previousSibling;
     setTip({ k, el, info: lookup(word, uiLang(), atStart) });
