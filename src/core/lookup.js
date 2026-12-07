@@ -63,8 +63,54 @@ function lemma(c, w) {
 }
 const first = (s) => (s || '').split(';')[0].trim();
 // → { word, base, tr } или null; base — словарная форма, если отличается (went → go)
+// Фразы целиком (by accident, look for, a lot of; 08.12.2026): слова курса, слова добірок и их цели
+let PHR = null;
+const AUX = new Set(['have', 'has', 'had', "haven't", "hasn't", "hadn't", 'will', "won't", 'would', "wouldn't", "'d", 'be', 'been', 'being', 'is', 'are', 'am', 'was', 'were', "isn't", "aren't", "wasn't", "weren't",
+  'do', 'does', 'did', "don't", "doesn't", "didn't", 'going', 'to', 'not', 'there', 'than', 'more', 'most', 'the', 'a', 'an', 'my', 'our', 'your', 'his', 'her', 'their']);
+const phr = (c) => {
+  if (PHR) return PHR;
+  PHR = new Map();
+  const add = (w, tr) => { const k = nk(w); if (k.includes(' ') && tr && (typeof tr === 'string' || tr.uk || tr.ru) && !PHR.has(k)) PHR.set(k, tr); };
+  for (const w of c.words) add(w.w, w.tr);
+  // парные выражения (safe and sound) — значение в hint; фразы ситуаций (Can I have…?) — без «…?»
+  for (const g of c.groupList) for (const it of g.items || []) { add(it.w, it.tr || it.hint); for (const tg of it.targets || []) add(tg.w, tg.tr); }
+  return PHR;
+};
+const nk = (w) => (w || '').toLowerCase().replace(/’/g, "'").replace(/[…?!.,;:]+/g, ' ').replace(/\s+/g, ' ').trim();
+// возможные словарные формы первого слова фразы: moving → move, dressed → dress, cares → care, laid → lay
+const bases = (c, h) => { const t = [h, irr(c).get(h)];
+  if (/ing$/.test(h)) t.push(h.slice(0, -3), h.slice(0, -3) + 'e', h.slice(0, -4));
+  if (/ied$/.test(h)) t.push(h.slice(0, -3) + 'y');
+  if (/ed$/.test(h)) t.push(h.slice(0, -2), h.slice(0, -1), h.slice(0, -3));
+  if (/ies$/.test(h)) t.push(h.slice(0, -3) + 'y');
+  if (/s$/.test(h)) t.push(h.slice(0, -1), h.slice(0, -2));
+  return t.filter(Boolean); };
+const trOf = (tr, lang) => first(typeof tr === 'string' ? tr : tr[lang] || tr.uk || tr.ru);
+function lookupPhrase(c, raw, lang) {
+  const w = nk(raw), m = phr(c);
+  if (m.has(w)) return trOf(m.get(w), lang);
+  if (GLOSS[w]) return GLOSS[w][lang === 'ru' ? 1 : 0];
+  // looked for → look for, gave up → give up: словарная форма первого слова
+  const [h, ...rest] = w.split(' ');
+  for (const b of bases(c, h)) { const k = [b, ...rest].join(' '); if (m.has(k)) return trOf(m.get(k), lang); }
+  // фраза начинается со слова из добірки (kept his promise → keep a promise): ищем фразу с тем же глаголом и последним словом
+  const last = rest[rest.length - 1];
+  for (const b of bases(c, h)) for (const [k, v] of m) { const p = k.split(' '); if (p[0] === b && p[p.length - 1] === last && p.length <= rest.length + 2) return trOf(v, lang); }
+  return null;
+}
 export function lookup(token, lang, atStart) {
   const c = getCourse('en'); if (!c || !c.byText) return null;
+  if (/\s/.test(token.trim())) {
+    const tr = lookupPhrase(c, token, lang);
+    if (tr) return { word: token.trim(), tr };
+    // форма времени (had left, will be driving, more interesting than): перевод главного слова — последнего не служебного
+    const main = token.trim().split(/\s+/).reverse().find((x) => !AUX.has(x.toLowerCase().replace(/’/g, "'")));
+    // глагол в форме времени: left → leave, driving → drive (а не «налево», «вождение»)
+    const lw = main && main.toLowerCase().replace(/’/g, "'");
+    const vb = lw && (irr(c).get(lw) || (/(ing|ed)$/.test(lw) ? bases(c, lw).slice(1).find((x) => c.byText.has(x) || GLOSS[x]) : null));
+    const r = main ? lookup(vb || main, lang, false) : null;
+    return { word: token.trim(), base: r && (vb || r.base || lw), tr: r ? r.tr : '' };
+  }
   const raw = token.replace(/’/g, "'"), w = raw.toLowerCase();
   if (CONTR[w]) return { word: token, tr: '= ' + CONTR[w] };
   if (FW[w] && !c.byText.has(w)) return { word: token, tr: FW[w][lang] || FW[w].uk };
