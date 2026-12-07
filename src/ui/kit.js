@@ -183,6 +183,16 @@ export const TopBar = ({ onClose, onBack, label, total, done, right, count, soun
     onClick=${() => { document.querySelectorAll('.tr--shown').forEach((x) => x.classList.remove('tr--shown')); update((s) => { s.hideTr = !s.hideTr; }); }} />`}
 </div>`;
 
+// «Сховати переклад» — на всех экранах со словами и примерами (занятие, добірки, неправильні дієслова; 07.12.2026).
+// Переводы — элементы с классом .tr; экран с hideTr получает .hide-tr. Нажатие на пример — перевод этого примера,
+// на другую карточку (слово, связанные слова) — переводы этой карточки; остальные остаются скрытыми.
+export const hideTrCls = () => getState().hideTr && 'hide-tr';
+export const revealTr = (e) => {
+  if (!getState().hideTr || !e.target.closest) return;
+  const box = e.target.closest('.example') || e.target.closest('.card');
+  if (box) box.querySelectorAll('.tr').forEach((x) => x.classList.add('tr--shown'));
+};
+
 export const Counter = ({ children }) => html`<span class="counter t-label-13-medium">${children}</span>`;
 
 // Заголовок экрана: строка + курсивная вторая строка (Heading H1 + H1 Accent)

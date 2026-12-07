@@ -13,7 +13,7 @@ import { t, L, pn } from '../i18n/index.js';
 import { update, progress, getState } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, Pill, LevelTag, cx, useSwipe, enterCls } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, Pill, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr } from '../ui/kit.js';
 import { GroupDone } from './done.js';
 import { knowWords } from '../core/session.js';
 import { addIrregular } from '../core/forms.js';
@@ -112,11 +112,11 @@ export function VerbCard({ v, lang, compact, tr }) {
         <span class="verb-form__tag t-label-11">V${n}</span>
         <div class="verb-form__text"><div class="t-word-m">${form(n)}</div>
           ${v.ipa[n - 1] && html`<div class="t-label-14 muted">/${v.ipa[n - 1]}/</div>`}
-          ${n === 1 && (!compact || tr) && v.tr && html`<div class="t-label-14 muted">${L(v.tr)}</div>`}</div>
+          ${n === 1 && (!compact || tr) && v.tr && html`<div class="t-label-14 muted tr">${L(v.tr)}</div>`}</div>
         <${SpeakButton} text=${form(n).replace(' / ', ', ')} lang=${lang} />
       </div>
       ${ex && !compact && html`<div class="verb-ex__box"><div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${form(n).split(' / ')} /></div>
-        <div class="t-label-14 muted">${L(ex)}</div></div>`}
+        <div class="t-label-14 muted tr">${L(ex)}</div></div>`}
     </div>`;
   })}</div>`;
 }
@@ -137,7 +137,7 @@ function VerbForms({ course, v, lang }) {
         <div class="t-word-xl">${cap(word)}</div>
         ${v.ipa[0] && html`<div class="t-label-16-regular muted">/${v.ipa[0]}/</div>`}</div>
         <${SpeakButton} text=${word} lang=${lang} /></div>
-      <div class="t-translation-m">${cap(L(v.tr))}</div>
+      <div class="t-translation-m tr">${cap(L(v.tr))}</div>
     </div>
     <${VerbCard} v=${v} lang=${lang} compact /><${VerbExamples} v=${v} /></div>`;
 }
@@ -176,11 +176,11 @@ function VerbCards({ course, group, route, back }) {
     update(() => { const cs = cards(course); cs[v.id] = { ...(cs[v.id] || {}), seen: Date.now() }; });
     if (pos + 1 < list.length) { step(pos + 1, dir); setFar(Math.max(far, pos + 1)); } else { setFar(Math.max(far, pos)); setEnter(dir); setDone(true); }
   }
-  return html`<${Screen} key=${start + ':' + pos} cls=${cx('screen--lesson screen--grey', enterCls(enter))} tone="sky" bottom=${html`<div class="row-arrows row-arrows--compact">
+  return html`<${Screen} key=${start + ':' + pos} cls=${cx('screen--lesson screen--grey', hideTrCls(), enterCls(enter))} tone="sky" onClick=${revealTr} bottom=${html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knowWords(course, [v.v1.split(' / ')[0]]); pos < far ? step(pos + 1, 'right') : next('right'); }} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
-    <${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound />
+    <${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound eye />
     <${VerbForms} course=${course} v=${v} lang=${lang} />
   </${Screen}>`;
 }

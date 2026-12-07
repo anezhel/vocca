@@ -8,7 +8,7 @@ import { getState } from '../core/store.js';
 import { startLesson, answer, reanswer, finishLesson, practicePrefs } from '../core/session.js';
 import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
 import { LEVELS } from '../content/index.js';
@@ -101,12 +101,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
   // «Сховати переклад» (меню «⋯», 04.12.2026): переводы размыты, нажатие на размытый — показать
   // «Сховати переклад» (05.12.2026): переводов не видно совсем; нажатие на пример — перевод этого примера,
   // на другую карточку (слово, связанные слова) — переводы этой карточки. Остальные остаются скрытыми.
-  const reveal = (e) => {
-    if (!getState().hideTr || !e.target.closest) return;
-    const box = e.target.closest('.example') || e.target.closest('.card');
-    if (box) box.querySelectorAll('.tr').forEach((x) => x.classList.add('tr--shown'));
-  };
-  return html`<${Screen} cls=${cx('screen--lesson screen--grey', getState().hideTr && 'hide-tr', enterCls(enter))} tone="today" bottom=${bottom} onClick=${reveal}>
+  return html`<${Screen} cls=${cx('screen--lesson screen--grey', hideTrCls(), enterCls(enter))} tone="today" bottom=${bottom} onClick=${revealTr}>
     <${TopBar} onClose=${bar.onClose} total=${bar.total} done=${bar.done + 1} count=${bar.count || counter(lesson)} sound eye=${bar.eye} />
     <div class="word-pair">
       <div class="card word-main">

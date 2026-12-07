@@ -38,7 +38,7 @@ function Item({ group, item }) {
     <div class="card word-main">
       <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
       <div class="t-word-xl">${item.name}</div>
-      ${item.tr && html`<div class="t-translation-m">${L(item.tr)}</div>`}
+      ${item.tr && html`<div class="t-translation-m tr">${L(item.tr)}</div>`}
     </div>
     ${item.use && html`<div class="card card--pad"><${Overline}>${t('grammar.use')}</${Overline}><${Note} text=${L(item.use)} /></div>`}
     ${item.forms.length > 0 && html`<div class="card card--pad rule-forms"><${Overline}>${t('grammar.forms')}</${Overline}>
