@@ -394,7 +394,7 @@ export function Mark({ text, hl = [], tap, active, onTap }) {
 
 // Тултип «слово — переклад» над нажатым словом примера (решение дизайнера, 04.12.2026; макет 2.4 «Нове слово»):
 // чёрная плашка bg/inverse, белый Label/14, поля 8 / 12, скругление 10; над словом через 6, не выходит за края примера.
-function useWordTip() {
+function useWordTip(ctx = '') {   // ctx — перевод предложения: по нему выбираем значение слова (court: суд или корт)
   const [tip, setTip] = useState(null);   // { k, info, el }
   const box = useRef(null), tipRef = useRef(null);
   useEffect(() => {
@@ -416,7 +416,7 @@ function useWordTip() {
     const say = word.replace(/[^A-Za-z’' -]/g, '').trim();
     tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(getCourse('en')));
     const atStart = !el.previousSibling && !el.parentElement.previousSibling;
-    setTip({ k, el, info: lookup(word, uiLang(), atStart) });
+    setTip({ k, el, info: lookup(word, uiLang(), atStart, ctx) });
   };
   const view = tip && tip.info && html`<div class="word-tip t-label-14" ref=${tipRef} style="visibility:hidden">
     ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? ` — ${tip.info.tr}` : ''}</div>`;
@@ -428,7 +428,7 @@ function useWordTip() {
 // было «V1 · » тем же шрифтом, 25.11.2026)
 // gram — показывать ссылку «Граматика» (только в занятии: новое слово и повторение — решение дизайнера, 04.12.2026)
 export function Example({ ex, hl, pre, gram }) {
-  const w = useWordTip();
+  const w = useWordTip(L(ex));
   // предложение — 18 / 24 Medium (было 16 / 22). Кнопки озвучки предложения нет (с 06.12.2026; была с 04.12.2026):
   // нажатие на слово — подсветка, перевод в тултипе и произношение этого слова
   const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>`;
@@ -461,7 +461,7 @@ function openGrammar(ex) {
 // Пример в окне: слова нажимаются — тултип с переводом, как в карточке (просьба дизайнера, 05.12.2026).
 // При «Сховати переклад» перевод примера скрыт и здесь; нажатие на пример — показать.
 function GramEx({ ex }) {
-  const w = useWordTip();
+  const w = useWordTip(L(ex));
   return html`<div class=${cx('gram-modal__ex', getState().hideTr && 'hide-tr')} ref=${w.box} onClick=${(e) => { const x = e.currentTarget.querySelector('.tr'); if (x) x.classList.add('tr--shown'); }}>
     <div class="t-body-18-medium"><${Mark} text=${ex.en} tap active=${w.active} onTap=${w.onTap} /></div><div class="t-label-14 muted tr">${L(ex)}</div>${w.view}</div>`;
 }
