@@ -28,6 +28,8 @@ const CONTR = { "it's": 'it is', "i'm": 'I am', "he's": 'he is', "she's": 'she i
   "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not',
   "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not', "shouldn't": 'should not', "mustn't": 'must not', "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not', "let's": 'let us' };
 const PLUR = { children: 'child', women: 'woman', men: 'man', teeth: 'tooth', feet: 'foot', people: 'person', mice: 'mouse' };
+// Доп. словарь для подсказок (07.12.2026): слова из примеров, которых нет среди слов курса (fridge, sofa, grandma…)
+import { GLOSS } from '../content/en/gloss.js';
 let IRR = null;
 const irr = (c) => IRR || (IRR = new Map(c.groupList.filter((g) => g.type === 'irregular').flatMap((g) => g.items || [])
   .flatMap((v) => [...v.v2.split('/'), ...v.v3.split('/')].map((f) => [f.trim().toLowerCase(), v.v1]))));
@@ -49,7 +51,15 @@ function lemma(c, w) {
   if (/ier$|iest$/.test(w)) tries.push(w.replace(/iest$|ier$/, 'y'));
   if (/er$|est$/.test(w)) tries.push(w.replace(/est$|er$/, ''), w.replace(/st$|r$/, ''));
   if (/'s$/.test(w)) tries.push(w.slice(0, -2));
-  return tries.find(has) || null;
+  // 07.12.2026: bigger / biggest / stopped / running — удвоенная согласная; lying → lie; parents' → parent; thieves → thief
+  if (/([b-df-hj-np-tv-z])\1(er|est|ed|ing)$/.test(w)) tries.push(w.replace(/([b-df-hj-np-tv-z])\1(er|est|ed|ing)$/, '$1'));
+  if (/ying$/.test(w)) tries.push(w.slice(0, -4) + 'ie');
+  if (/s'$/.test(w)) tries.push(w.slice(0, -2), w.slice(0, -1));
+  if (/ves$/.test(w)) tries.push(w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe');
+  const hit = tries.find(has);
+  if (hit) return hit;
+  // форма от слова, которое есть только в доп. словаре (reached → reach)
+  return tries.find((x) => GLOSS[x]) || null;
 }
 const first = (s) => (s || '').split(';')[0].trim();
 // → { word, base, tr } или null; base — словарная форма, если отличается (went → go)
@@ -61,6 +71,8 @@ export function lookup(token, lang, atStart) {
   const l = lemma(c, w);
   if (l && c.byText.has(l)) { const e = c.byText.get(l); return { word: token, base: l !== w ? l : '', tr: first(e.tr[lang] || e.tr.uk) }; }
   if (l && FW[l]) return { word: token, base: l !== w ? l : '', tr: FW[l][lang] || FW[l].uk };
+  const gk = GLOSS[w] ? w : l && GLOSS[l] ? l : null;
+  if (gk) return { word: token, base: gk !== w ? gk : '', tr: GLOSS[gk][lang === 'ru' ? 1 : 0] };
   if (/^[A-Z]/.test(raw) && !atStart) return { word: token, tr: lang === 'ru' ? 'имя собственное' : 'власна назва' };
   return { word: token, tr: '' };
 }
