@@ -470,6 +470,9 @@ const NOTE_HEAD = /^(Протилежне до|Противоположное к
 // noEx — без строк-примеров (английское предложение без кириллицы): в занятии примеры уже в карточках «Приклади» (06.12.2026).
 // Каждая новая мысль — с новой строки: предложения внутри строки разбиваются (просьба дизайнера, 06.12.2026).
 const CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
+// Окончания (-y, -es, -ies, -f, -ves…) в пояснениях — жирным (просьба дизайнера, 07.12.2026):
+// «-» + латиница в начале строки или после пробела / скобки / кавычки; «well-known» не трогаем.
+const ends = (str) => str.split(/((?:^|(?<=[\s(«]))-[a-z]+)/).map((p, i) => (i % 2 ? html`<b>${p}</b>` : p));
 export const Note = ({ text, noEx }) => {
   // неразрывный пробел после точки не разбивает: «було дешево.\u00a0Однак…» — одна ситуация в две фразы (07.12.2026)
   let lines = (text || '').split('\n').flatMap((l) => l.split(/(?<=[.!?])[ \t]+(?=[«A-ZА-ЯЁІЇЄҐ])/));
@@ -486,7 +489,7 @@ export const Note = ({ text, noEx }) => {
   return html`<div class="note">${head && html`<p class="t-body-15 note-head">${head}</p>`}
     ${blocks.map((bl) => html`<p class="t-body-15 pre-line note-text">${bl.map((line, i) => {
       const b = boldOf(line);
-      return html`${i ? '\n' : ''}${b ? html`<b>${b}</b>${line.slice(b.length)}` : line}`;
+      return html`${i ? '\n' : ''}${b ? html`<b>${b}</b>${ends(line.slice(b.length))}` : ends(line)}`;
     })}</p>`)}</div>`;
 };
 
