@@ -6,6 +6,8 @@
 const IRR = new Map();   // v1 → [формы]; заполняет groups/irregular.js при загрузке таблицы
 export const addIrregular = (v1, forms) => IRR.set(v1.toLowerCase(), forms.map((f) => f.toLowerCase()));
 const PLURAL = { child: 'children', man: 'men', woman: 'women', person: 'people', foot: 'feet', tooth: 'teeth', mouse: 'mice', goose: 'geese' };
+// Неправильные формы глаголов, которых нет в таблице «3 форми дієслів», но они есть во фразовых (lay off → [laid off])
+const MORE = { lay: ['laid'], deal: ['dealt'], burn: ['burnt'], show: ['shown'] };
 const V = 'aeiou';
 
 export function wordForms(word) {
@@ -13,6 +15,7 @@ export function wordForms(word) {
   const irr = IRR.get(w);
   if (irr) irr.forEach((f) => out.add(f));
   if (PLURAL[w]) out.add(PLURAL[w]);
+  (MORE[w] || []).forEach((f) => out.add(f));
   if (w.length <= 2) return out;                         // be, go, do, us — только сами и неправильные формы
   const add = (...xs) => xs.forEach((x) => out.add(x));
   add(w + 's', w + 'es', w + 'ing', w + 'er', w + 'est', w + 'ly', w + "'s");

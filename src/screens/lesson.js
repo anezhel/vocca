@@ -137,8 +137,11 @@ const exTarget = (e, j, it) => {
   // разорванный фразовый глагол: «[put] the milk [back]» → put back (все выделенные куски через пробел; 25.11.2026)
   const parts = [...(e.en || '').matchAll(/\[([^\]]+)\]/g)].map((x) => x[1]);
   const key = parts.length ? parts.join(' ').toLowerCase().replace(/’/g, "'") : null;
-  const hit = key ? it.targets.find((tg) => tg.w && phraseForms(tg.w.toLowerCase()).has(key)) : null;
+  // сначала точное совпадение (your / yours), потом формы (gave up → give up)
+  const hit = key ? it.targets.find((tg) => tg.w && tg.w.toLowerCase() === key) || it.targets.find((tg) => tg.w && phraseForms(tg.w.toLowerCase()).has(key)) : null;
   if (hit || key === (it.w || '').toLowerCase()) return hit || null;
+  // выделено, но форма не узналась ([broke the world record] → break a record) — слот из таблицы (groups/relation.js)
+  if (key && !it.mirror && e.slot >= 0 && it.targets[e.slot]) return it.targets[e.slot];
   if (it.ex.length === it.targets.length) return it.targets[j];
   if (it.ex.length === it.targets.length + 1) return j ? it.targets[j - 1] : null;
   return null;
@@ -148,7 +151,7 @@ const exTarget = (e, j, it) => {
 // примеры и пояснение — те же. Для «сильніше», «формальніше» и т.п. не зеркалим — там направление важно.
 const MIRROR = new Set(['synonyms', 'antonyms', 'confusing', 'similar', 'word-family']);
 const mirrorItems = (g, word) => (g.items || []).filter((it) => it.targets.some((tg) => (tg.w || '').toLowerCase() === word))
-  .map((it) => ({ ...it, w: word, targets: [{ w: it.w, ipa: it.ipa, lvl: it.lvl, tr: it.tr }] }));
+  .map((it) => ({ ...it, mirror: true, w: word, targets: [{ w: it.w, ipa: it.ipa, lvl: it.lvl, tr: it.tr }] }));
 export function relatedOf(course, w) {
   const word = (w.w || '').toLowerCase();
   return REL_ORDER.map((id) => course.groupList.find((g) => g.id === id)).filter(Boolean).map((g) => {
