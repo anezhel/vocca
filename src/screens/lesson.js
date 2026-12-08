@@ -224,8 +224,15 @@ export function orderDef(texts, word, targets) {
   const all = texts.map(split);
   const own = all.flatMap((bls) => bls.filter(isOwn));
   // слово из двух добірок (boiling — синоніми и сильні слова) описываем один раз — в первой
+  // описываем только слова, которые есть на странице (само слово и слова карточек; 08.12.2026): в зеркальной карточке
+  // after ↔ before строка before → after, later — later на странице after нет, его описание убираем.
+  // make в «make the bed» — часть слова карточки, остаётся.
+  const tw = targets.map((t) => (t || '').toLowerCase()).filter(Boolean);
+  const shown = (b) => { const h = headOf(b); if (!h || h === key) return true;
+    const words = ' ' + (h.match(/[a-z’']+/g) || []).join(' ') + ' ';   // «quiet /ˈkwaɪ.ət/, quite /kwaɪt/» → quiet quite
+    return words.includes(' ' + key + ' ') || tw.some((t) => words.includes(' ' + t + ' ') || t.split(' ').includes(h)); };
   const seen = new Set();
-  const rest = all.map((bls) => { const here = new Set(); const out = bls.filter((b) => { const h = headOf(b); if (isOwn(b) || (h && seen.has(h))) return false; if (h) here.add(h); return true; }); here.forEach((h) => seen.add(h)); return out; })
+  const rest = all.map((bls) => { const here = new Set(); const out = bls.filter((b) => { const h = headOf(b); if (isOwn(b) || !shown(b) || (h && seen.has(h))) return false; if (h) here.add(h); return true; }); here.forEach((h) => seen.add(h)); return out; })
     .map((bls) => bls.map((b, j) => ({ b, j, k: tix(b) }))
     .sort((a, c) => (a.k < 0 || c.k < 0 ? a.j - c.j : a.k - c.k || a.j - c.j)).map((x) => x.b.join('\n')).join('\n')).filter((t) => t.trim());
   return own.length ? [own.map((b) => b.join('\n')).join('\n'), ...rest] : rest;
