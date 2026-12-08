@@ -189,18 +189,23 @@ const RelCard = ({ r, lang, w }) => html`<span class="word-pair__link t-label-12
 // чтобы не путать с примерами слова), несколько добірок — общие «Порівняй» и «У чому різниця».
 // все выделенные куски через пробел: «It's hard to [get] my idea [across]» — это get across, а не get (26.11.2026)
 // Пояснения нескольких добірок: само слово описано один раз (07.12.2026; было «come — прийти…» и «come — двигаться…»).
-// Блок «word — …» (до следующей строки «другое слово — …»); из нескольких блоков про само слово остаётся самый подробный.
+// Блок «word — …» (до следующей строки «другое слово — …»); описания самого слова берём из одного пояснения — самого подробного.
 const HEAD = /^[A-Za-z][^—\n]{0,40} — /;
-function oneDef(texts, word) {
+export function oneDef(texts, word) {
   const key = (word || '').toLowerCase() + ' — ';
   // «good — better — best» (формы) — не описание слова, его не трогаем
   const isOwn = (line) => line.toLowerCase().startsWith(key) && !/^[A-Za-z]/.test(line.slice(key.length));
   const split = (t) => t.split('\n').reduce((bl, line) => { if (!bl.length || HEAD.test(line)) bl.push([]); bl[bl.length - 1].push(line); return bl; }, []);
   const all = texts.map(split);
   const own = all.flatMap((bls, i) => bls.map((b, j) => ({ i, j, len: b.join(' ').length, own: isOwn(b[0]) }))).filter((x) => x.own);
-  if (own.length < 2) return texts;
-  const keep = own.reduce((a, b) => (b.len > a.len ? b : a));
-  return all.map((bls, i) => bls.filter((b, j) => !(isOwn(b[0]) && !(i === keep.i && j === keep.j))).map((b) => b.join('\n')).join('\n'))
+  // описания из одного пояснения оставляем все (у слова может быть несколько значений: free — свободный, free — бесплатный);
+  // из нескольких пояснений — то, где описание слова подробнее всего
+  if (!own.length) return texts;
+  const sum = new Map(); own.forEach((x) => sum.set(x.i, (sum.get(x.i) || 0) + x.len));
+  const keepI = [...sum].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+  // само слово — первым в своём пояснении (на странице free: сначала free, потом busy; 08.12.2026)
+  const ownFirst = (bls) => [...bls.filter((b) => isOwn(b[0])), ...bls.filter((b) => !isOwn(b[0]))];
+  return all.map((bls, i) => (i === keepI ? ownFirst(bls) : bls.filter((b) => !isOwn(b[0]))).map((b) => b.join('\n')).join('\n'))
     .filter((t) => t.trim());
 }
 const marked = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]).join(' ').toLowerCase();
