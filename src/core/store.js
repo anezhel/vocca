@@ -21,7 +21,7 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) { const s = JSON.parse(raw); if (s && s.app === 'vocca') return Object.assign(fresh(), s); }
-  } catch (e) { console.warn('vocca: cannot read progress', e); }
+  } catch (e) { console.warn('lalis: cannot read progress', e); }
   return fresh();
 }
 
@@ -30,7 +30,7 @@ const subs = new Set();
 let timer;
 
 export const getState = () => state;
-export function flush() { clearTimeout(timer); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('vocca: cannot save', e); } }
+export function flush() { clearTimeout(timer); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('lalis: cannot save', e); } }
 const save = () => { clearTimeout(timer); timer = setTimeout(flush, 200); };
 const emit = () => subs.forEach((f) => f());
 

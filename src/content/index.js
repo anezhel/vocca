@@ -64,7 +64,7 @@ export async function loadCourse(course, groupTypes) {
       const rows = await fetchTable(course, g.file);
       g.items = type.load(rows, g, course);
       if (g.items.length) course.groupList.push(g);
-    } catch (e) { console.warn('vocca: group', g.id, e); }
+    } catch (e) { console.warn('lalis: group', g.id, e); }
   }));
   course.groupList.sort((a, b) => course.groups.indexOf(a) - course.groups.indexOf(b));
   course.loaded = true;
