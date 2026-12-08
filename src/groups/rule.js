@@ -8,6 +8,7 @@ import { tri } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { Overline, Example, Note, LevelTag } from '../ui/kit.js';
 import relation from './relation.js';
+import DETAILS from '../content/en/rule-details.js';
 
 const nl = (s) => s.replace(/¶/g, '\n');
 const two = (r, base) => (r[base + '_uk'] || r[base + '_ru'] ? { uk: nl(r[base + '_uk'] || r[base + '_ru']), ru: nl(r[base + '_ru'] || r[base + '_uk']) } : null);
@@ -22,7 +23,7 @@ function load(rows) {
       forms: [1, 2, 3].map((i) => ({ tag: r[`f${i}_tag`] || '', f: r[`f${i}`] || '', ex: r[`f${i}_ex`] || '' })).filter((x) => x.f),
       markers: (r.markers || '').split('|').map((s) => s.trim()).filter(Boolean),
       ex: [1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en),
-      vs: r.vs || '', note: two(r, 'note'),
+      vs: r.vs || '', note: two(r, 'note'), more: DETAILS[r.name] || null,
     };
   });
 }
@@ -33,7 +34,35 @@ function stats(course, g) {
   return s.status === 'fresh' ? { ...s, subtitle: pn(s.total, 'rules') } : s;
 }
 
+// Подробный текст правила (rule-details.js; макет 3.15, 08.12.2026): случаи с примерами, четыре вида предложений, маркеры с переводом
+const ex1 = (en, tr) => ({ en, uk: tr ? tr.uk : '', ru: tr ? tr.ru : '' });
+const Divided = ({ items }) => items.map((x, i) => html`${i > 0 && html`<div class="rule-div"></div>`}${x}`);
+function More({ group, item, m }) {
+  return html`
+    <div class="card card--pad rule-more"><${Overline}>${t('grammar.use')}</${Overline}>
+      <${Divided} items=${m.uses.map(([h, en, tr]) => html`<div class="rule-case"><div class="t-label-16-strong">${L(h)}</div><${Example} ex=${ex1(en, tr)} hl=${[]} /></div>`)} /></div>
+    <div class="card card--pad rule-more"><${Overline}>${t('grammar.forms')}</${Overline}>
+      <${Divided} items=${m.forms.map((f) => html`<div class="rule-kind">
+        <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${f.tag}</span><span class="t-label-16-strong">${L(f.title)}</span></div>
+        ${f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
+        <div class="gram-formula t-label-15-medium rule-kind__formula">${f.formula}</div>
+        <div class="rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>
+      </div>`)} /></div>
+    ${m.markers && html`<div class="card card--pad"><${Overline}>${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
+      <div class="rule-marks">${m.markers.map(([en, tr]) => html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${en}</span> — <span class="tr">${L(tr)}</span></div>`)}</div></div>`}
+    ${item.note && html`<div class="card card--pad"><${Overline}>${item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference')}</${Overline}><${Note} text=${L(item.note)} /></div>`}`;
+}
+
 function Item({ group, item }) {
+  const m = item.more;
+  if (m) return html`<div class="verb-stack rule">
+    <div class="card word-main">
+      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
+      <div class="t-word-xl">${item.name}</div>
+      <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
+    </div>
+    <${More} group=${group} item=${item} m=${m} />
+  </div>`;
   return html`<div class="verb-stack rule">
     <div class="card word-main">
       <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
