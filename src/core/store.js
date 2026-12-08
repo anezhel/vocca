@@ -1,7 +1,7 @@
 // Весь прогресс хранится на телефоне (localStorage). Сервер не нужен.
 import { CONFIG } from '../config.js';
 
-const KEY = 'vocca:aura:v1';
+const KEY = 'vocca:aura:v1';   // ключ прогресса не меняем при переименовании в Lalis (08.12.2026) — иначе прогресс пропадёт
 
 const fresh = () => ({
   app: 'vocca', v: 2,
