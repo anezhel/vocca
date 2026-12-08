@@ -39,7 +39,8 @@ export function useSwipe(onPrev, onNext) {
   useEffect(() => {
     const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     const edge = app ? 0 : 16;
-    let s = null, raf = 0, busy = false;
+    let s = null, raf = 0, busy = false, tgt = null;
+    const opts = { passive: false };
     const content = () => document.querySelector('.screen__content');
     // сдвиг карточек: --swipe (px) и --swipe-o (прозрачность); mode: '' — за пальцем, 'back' — вернуться, 'out' — уехать
     const set = (x, mode = '') => {
@@ -60,7 +61,13 @@ export function useSwipe(onPrev, onNext) {
       const p = e.touches[0];
       if (p.clientX < edge || p.clientX > innerWidth - edge || e.target.closest('.bottom-bar, .sheet, input, textarea, [data-noswipe]')) return;
       s = { x: p.clientX, y: p.clientY, dir: null, dx: 0, pts: [[p.clientX, e.timeStamp]] };
+      // iOS: если элемент под пальцем перерисуется (первая карточка — озвучка, загрузка голосов), touchmove / touchend
+      // приходят только на старый, уже убранный элемент и до window не доходят — карточка не двигалась (08.12.2026).
+      // Поэтому слушаем движение на самом элементе, где начался жест.
+      tgt = e.target;
+      tgt.addEventListener('touchmove', move, opts); tgt.addEventListener('touchend', end); tgt.addEventListener('touchcancel', end);
     };
+    const untrack = () => { if (tgt) { tgt.removeEventListener('touchmove', move, opts); tgt.removeEventListener('touchend', end); tgt.removeEventListener('touchcancel', end); tgt = null; } };
     const move = (e) => {
       if (!s) return;
       const p = e.touches[0], dx = p.clientX - s.x, dy = p.clientY - s.y;
@@ -73,6 +80,7 @@ export function useSwipe(onPrev, onNext) {
       set(can ? dx : dx / (3 + Math.abs(dx) / 40));   // некуда листать — резинка
     };
     const end = (e) => {
+      untrack();
       if (!s) return;
       const { dx, dir, pts } = s; s = null;
       if (dir !== 'h') return;
@@ -94,16 +102,11 @@ export function useSwipe(onPrev, onNext) {
       const go = e.key === 'ArrowLeft' ? cb.current.onPrev : e.key === 'ArrowRight' ? cb.current.onNext : null;
       if (go) { e.preventDefault(); go(); }
     };
-    const opts = { passive: false };
     addEventListener('touchstart', start, { passive: true });
-    addEventListener('touchmove', move, opts);
-    addEventListener('touchend', end);
-    addEventListener('touchcancel', end);
     addEventListener('keydown', key);
     return () => {
       cancelAnimationFrame(raf); clear();
-      removeEventListener('touchstart', start); removeEventListener('touchmove', move, opts);
-      removeEventListener('touchend', end); removeEventListener('touchcancel', end); removeEventListener('keydown', key);
+      removeEventListener('touchstart', start); untrack(); removeEventListener('keydown', key);
     };
   }, []);
 }
