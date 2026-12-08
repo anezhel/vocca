@@ -208,6 +208,28 @@ export function oneDef(texts, word) {
   return all.map((bls, i) => (i === keepI ? ownFirst(bls) : bls.filter((b) => !isOwn(b[0]))).map((b) => b.join('\n')).join('\n'))
     .filter((t) => t.trim());
 }
+// Порядок в «В чём разница» — как в карточках и примерах (решение дизайнера, 08.12.2026): сначала само слово (все значения),
+// потом связанные слова в том же порядке, что карточки (+ частка → ступені → синоніми → антоніми…, внутри — по уровню).
+// Вступление без «слово — …» остаётся в начале своего пояснения. Слово из двух добірок описано один раз — в первой.
+export function orderDef(texts, word, targets) {
+  const key = (word || '').toLowerCase();
+  const headOf = (b) => { const m = (b[0] || '').match(HEAD); return m ? m[0].slice(0, -3).trim().toLowerCase() : null; };
+  const isOwn = (b) => headOf(b) === key && !/^[A-Za-z]/.test((b[0] || '').slice(key.length + 3));   // «hot — hotter — hottest» — формы, не описание
+  const tix = (b) => {
+    const h = headOf(b); if (!h) return -1;
+    const i = targets.findIndex((t) => { const x = (t || '').toLowerCase(); return h === x || h.split(/ і | и |, | \/ /).includes(x); });
+    return i < 0 ? targets.length : i;
+  };
+  const split = (t) => t.split('\n').reduce((bl, line) => { if (!bl.length || HEAD.test(line)) bl.push([]); bl[bl.length - 1].push(line); return bl; }, []);
+  const all = texts.map(split);
+  const own = all.flatMap((bls) => bls.filter(isOwn));
+  // слово из двух добірок (boiling — синоніми и сильні слова) описываем один раз — в первой
+  const seen = new Set();
+  const rest = all.map((bls) => { const here = new Set(); const out = bls.filter((b) => { const h = headOf(b); if (isOwn(b) || (h && seen.has(h))) return false; if (h) here.add(h); return true; }); here.forEach((h) => seen.add(h)); return out; })
+    .map((bls) => bls.map((b, j) => ({ b, j, k: tix(b) }))
+    .sort((a, c) => (a.k < 0 || c.k < 0 ? a.j - c.j : a.k - c.k || a.j - c.j)).map((x) => x.b.join('\n')).join('\n')).filter((t) => t.trim());
+  return own.length ? [own.map((b) => b.join('\n')).join('\n'), ...rest] : rest;
+}
 const marked = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]).join(' ').toLowerCase();
 // own — свои примеры слова (когда есть и примеры добірок): идут первыми, одинаковые предложения — один раз,
 // заголовок — «Приклади · Порівняй» (одна добірка: «Приклади · <её подпись>», а если подпись и так «Приклади» — «Приклади · <добірка>»).
@@ -278,7 +300,7 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
     ${def}
     ${/* «У чому різниця» (или своя подпись добірки) — над карточкой, как «Приклади»; в карточке заголовка нет (просьба дизайнера, 06.12.2026) */ ''}
     ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${titleBold(noteTitle, one && one.link)}</${Overline}><div class="card card--lesson card--def">
-      ${oneDef(notes.map((n) => L(n)), w.w).map((n) => html`<${Note} text=${n} noEx />`)}</div></div>`}`;
+      ${orderDef(oneDef(notes.map((n) => L(n)), w.w), w.w, rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.targets.map((t) => t.w))).map((n) => html`<${Note} text=${n} noEx />`)}</div></div>`}`;
 }
 
 // 2.3b · Новое слово — неправильный глагол (макет 20.11.2026): под карточкой слова чип «3 форми дієслова» и три карточки V1–V3,
