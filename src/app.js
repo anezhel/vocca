@@ -69,7 +69,7 @@ export function App() {
   const back = () => { setStack(stack.length > 1 ? stack.slice(0, -1) : [{ name: 'today', n: Date.now() }]); scrollTo(0, 0); };
   const toast = (text) => { setMsg(text); clearTimeout(timer.current); timer.current = setTimeout(() => setMsg(null), 2600); };
 
-  if (loading) return html`<div class="loading"><span class="t-brand-wordmark">Vocca</span></div>`;
+  if (loading) return html`<div class="loading"><span class="t-brand-wordmark">Lalis</span></div>`;
   const Screen = ROUTES[route.name] || Today;
   const isTab = tabs().includes(route.name);
   return html`

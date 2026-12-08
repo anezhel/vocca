@@ -12,7 +12,7 @@ import { Screen, Title, Button, Icon, IconButton, Counter, Sheet, SheetHead, App
 
 const STEPS = 3;
 const Head = ({ n, onBack, onClose, brand }) => html`<div class="top-bar">
-  ${brand ? html`<span class="t-brand-wordmark brand">Vocca</span>`
+  ${brand ? html`<span class="t-brand-wordmark brand">Lalis</span>`
     : onClose ? html`<${IconButton} icon="close" size=${48} onClick=${onClose} label=${t('common.close')} />`
     : html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
   <span class="top-bar__mid"></span><${Counter}>${n} / ${STEPS}</${Counter}></div>`;
