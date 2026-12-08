@@ -7,7 +7,7 @@ import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
-import { LevelsSheet, ReminderRows } from './onboarding.js';
+import { ReminderRows } from './onboarding.js';
 import { ReportSheet } from './word-menu.js';
 import { REL_ORDER } from './lesson.js';
 
@@ -33,14 +33,9 @@ const SECTIONS = [
   ]],
   ['sound', [
     { id: 'autoplay', icon: 'speaker', toggle: (s) => s.autoplay, put: (v) => set((s) => { s.autoplay = v; }) },
-    { id: 'aloud', icon: 'mic', sub: true, show: () => feature('speakAloud'), toggle: (s) => s.aloud, put: (v) => set((s) => { s.aloud = v; }) },
     // «Нагадування»: включить / выключить, время — в листе (уведомления пока не приходят: нужен сервер)
     { id: 'reminders', icon: 'bell', show: () => feature('reminders'), toggle: (s) => s.reminder.on, put: (v) => set((s) => { s.reminder = { ...s.reminder, on: v }; }) },
     { id: 'reminderTime', icon: 'clock', show: () => feature('reminders') && getState().reminder.on, value: (s) => s.reminder.time, sheet: 'reminder' },
-  ]],
-  ['look', [
-    { id: 'theme', icon: 'sparkle', show: () => feature('themePicker') && CONFIG.themes.length > 1, value: (s) => t('settings.themes.' + s.theme),
-      pick: () => CONFIG.themes.map((th) => ({ value: th, label: t('settings.themes.' + th) })), get: (s) => s.theme, put: (v) => set((s) => { s.theme = v; }) },
   ]],
   ['account', [
     { id: 'accountRow', icon: 'user', sub: 'accountSub', show: () => feature('account'), soon: true },
@@ -84,8 +79,6 @@ export function Settings({ course, route, go, toast }) {
     <p class="t-label-12 muted center version">${t('settings.version', { v: CONFIG.version })}</p>
 
     ${picker && html`<${PickSheet} title=${t('settings.' + picker.id)} options=${picker.pick(course)} value=${picker.get(s, p)} onPick=${picker.put} onClose=${close} />`}
-    ${open === 'levels' && html`<${LevelsSheet} course=${course} value=${p.levels} testLevel=${p.testLevel} onClose=${close}
-      onApply=${(v) => set((st, c) => { c.levels = LEVELS.filter((l) => v.includes(l)); })} />`}
     ${open === 'reminder' && html`<${ReminderSheet} onClose=${close} />`}
     ${open === 'report' && html`<${ReportSheet} course=${course} onClose=${close} toast=${toast} />`}
     ${open === 'how' && html`<${Sheet} onClose=${close}><div class="sheet__head"><div class="t-heading-h2">${t('settings.howTitle')}</div></div>
@@ -135,7 +128,7 @@ export function LevelsPage({ course, back }) {
     <${TopBar} onBack=${() => { fromSub = true; back(); }} />
     <h1 class="title t-heading-h2">${t('settings.levels')}</h1>
     <div class="card settings-card">${LEVELS.map((l) => html`<${SettingsRow} key=${l} title=${`${l} · ${t('levels.' + l)}`} light trailing="toggle"
-      sub=${html`${p.testLevel === l ? t('onboarding.byTest') : t('levels.desc.' + l)}<br />${pn(counts[l] || 0, 'words')}`}
+      sub=${html`${t('levels.desc.' + l)}<br />${pn(counts[l] || 0, 'words')}`}
       on=${p.levels.includes(l)} onToggle=${(v) => flip(l, v)} />`)}</div>
   </${Screen}>`;
 }

@@ -9,10 +9,8 @@ import { tts } from './core/tts.js';
 import { setUiLang, t } from './i18n/index.js';
 import { Nav, Toast } from './ui/kit.js';
 import { Welcome, Course, Paywall } from './screens/onboarding.js';
-import { TestIntro, TestRun, TestResult } from './screens/level-test.js';
 import { Today } from './screens/today.js';
 import { Lesson } from './screens/lesson.js';
-import { Groups } from './screens/groups.js';
 import { Practice } from './screens/practice.js';
 import { Collection, GroupRoute } from './screens/collection.js';
 import { Words } from './screens/words.js';
@@ -22,11 +20,9 @@ import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
 export const ROUTES = {
   welcome: Welcome, course: Course,                   // 1.1–1.2 первый запуск (дизайн v2, 18.11.2026)
   paywall: Paywall, // 1.3 (шаги «рівні», «цель на день» и «нагадування» убраны 06.12.2026)
-  'test-intro': TestIntro, test: TestRun, 'test-result': TestResult,  // 02a–02d
   today: Today, practice: Practice, lesson: Lesson,                   // 2.1 «Практика», 2.2 «Що тренуємо», 2.3–2.5 занятие
   collection: Collection,                                             // 3.1–3.11 занятие по добіркам
   group: GroupRoute, verbs: GroupRoute,                               // 3.12–3.14 «3 форми дієслів»: групи, картки, тренажер
-  groups: Groups,                                                     // прежний список групп (из меню не открывается)
   words: Words,                                                       // 18
   settings: Settings,                                                 // 10
   'settings-rel': RelShow,                                            // 4.2c «Показувати до слова»

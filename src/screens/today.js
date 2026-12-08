@@ -13,11 +13,6 @@ import { GROUP_TYPES } from '../groups/index.js';
 import { learnedStats, streak, todayStats } from '../core/stats.js';
 import { Screen, Title, Button, Icon, Stat, Modal, cx } from '../ui/kit.js';
 
-function greeting() {
-  const h = new Date().getHours();
-  return t(h < 5 ? 'today.night' : h < 12 ? 'today.morning' : h < 18 ? 'today.day' : 'today.evening');
-}
-
 // Вид «Практика» при возврате (просьба дизайнера, 26.11.2026): открыли добірку из раскрытых «Добірки слів» / «Граматика»,
 // закрыли крестиком — те же блоки и темы раскрыты, прокрутка та же. Помним для этой «Практика» в стеке (route.n): переход
 // с нижнего меню или «Закінчити» создаёт новую — она открывается свёрнутой, как раньше.
@@ -174,31 +169,3 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast 
     </div>`}</div>`;
 }
 
-// Линейный график с точками: прогноз на главной и неделя в итоге занятия
-export function LineChart({ values, labels, sel, onSel, tip, hollowFrom = Infinity, height = 120 }) {
-  const W = 310, H = height, pad = 14, n = values.length;
-  const max = Math.max(1, ...values);
-  const x = (i) => pad + (i * (W - pad * 2)) / Math.max(1, n - 1);
-  const y = (v) => H - 28 - (v / max) * (H - 60);
-  const pts = values.map((v, i) => [x(i), y(v)]);
-  const every = n > 7 ? Math.ceil(n / 6) : 1;          // при 10 и 30 днях подписи не у каждой точки
-  const r = n > 14 ? 3 : 4.5;
-  const upto = Math.min(n, hollowFrom);
-  let d = '';
-  pts.slice(0, upto).forEach(([px, py], i, a) => {
-    if (!i) { d = `M${px},${py}`; return; }
-    const [qx, qy] = a[i - 1], cx = (qx + px) / 2;
-    d += ` C${cx},${qy} ${cx},${py} ${px},${py}`;
-  });
-  return html`<svg class="chart" viewBox=${`0 0 ${W} ${H}`} role="img">
-    ${[0.3, 0.55, 0.8].map((k) => html`<line x1="0" x2=${W} y1=${H * k - 10} y2=${H * k - 10} class="chart__grid" />`)}
-    ${sel != null && html`<line x1=${x(sel)} x2=${x(sel)} y1=${y(values[sel])} y2=${H - 24} class="chart__guide" />`}
-    <path d=${d} class="chart__line" />
-    ${pts.map(([px, py], i) => html`<g onClick=${() => onSel && onSel(i)} class="chart__pt">
-      <circle cx=${px} cy=${i >= hollowFrom ? H - 34 : py} r=${i === sel ? 7 : r} class=${i >= hollowFrom ? 'is-hollow' : i === sel ? 'is-sel' : ''} />
-      <rect x=${px - (W / n) / 2} y="0" width=${W / n} height=${H} fill="transparent" />
-      ${(i % every === 0 || (every === 1 && i === sel)) && html`<text x=${px} y=${H - 4} text-anchor="middle" class=${i === sel ? 'is-sel' : ''}>${labels[i]}</text>`}</g>`)}
-    ${sel != null && tip && values[sel] != null && html`<g class="chart__tip"><rect x=${Math.min(Math.max(x(sel), 34), W - 34) - 32} y=${y(values[sel]) - 34} width="64" height="24" rx="12" />
-      <text x=${Math.min(Math.max(x(sel), 34), W - 34)} y=${y(values[sel]) - 18} text-anchor="middle">${tip(values[sel])}</text></g>`}
-  </svg>`;
-}
