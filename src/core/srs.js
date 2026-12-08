@@ -8,7 +8,6 @@
 // Карточка: { st, at — когда отметили, n — сколько раз отмечали, learnedAt — когда стало «Вивчено» }.
 
 const DAY = 86400;
-export const BUCKETS = ['new', 'learned'];
 
 // Статус карточки. Карточки до 18.11.2026 (интервалы) переводятся так: выучено или интервал от 21 дня — «Вивчено»,
 // от 7 дней — «Майже вивчені», остальные — «Важкі».
@@ -26,7 +25,6 @@ export function mark(card, st, now = Date.now()) {
   if (st === 'learned') c.learnedAt = was === 'learned' && card.learnedAt ? card.learnedAt : now;
   return c;
 }
-export const markKnown = (now = Date.now()) => mark(null, 'learned', now);
 
 export const isLearned = (card) => bucket(card) === 'learned';
 // Для фильтра «Усі / Вчу / Вивчено / Нові» на вкладке «Слова»: «Вчу» — это «Важкі» и «Майже вивчені»

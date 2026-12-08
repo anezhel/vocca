@@ -34,8 +34,6 @@ export function isAdded(course, text) {
   return p.queue.includes(id) || !!p.cards[id];
 }
 
-export const tipSeen = (key) => !!getState().tips[key];
-export const setTipSeen = (key) => update((s) => { s.tips[key] = true; });
 
 // «Повернути у вивчення»: выученное слово снова в «Важкі» и попадёт в занятие, если выбрать «Важкі»
 export function returnToLearning(course, id, now = Date.now()) {

@@ -8,7 +8,6 @@ import { dayKey } from './dates.js';
 import { bucket, mark } from './srs.js';
 import { wordById } from './words.js';
 
-export const minutesFor = (nNew, nReview) => Math.max(1, Math.round((nNew * CONFIG.secondsPerNew + nReview * CONFIG.secondsPerReview) / 60));
 
 // «Мій рівень»: уровень по тесту, если он среди выбранных, иначе самый высокий из выбранных.
 // Выбраны все уровни (по умолчанию с 06.12.2026) — самый низкий: новичку начинать с A1, а не с C2.

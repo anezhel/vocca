@@ -11,7 +11,6 @@ button.card { width: 100%; text-align: left; }
 
 /* ── Заголовок экрана ── */
 .title { margin: var(--space-4) 0 var(--space-6); }
-.title--group { margin-bottom: 2px; }
 .brand { line-height: 44px; }
 
 /* ── Верхняя панель и шаги ── */
@@ -26,7 +25,6 @@ button.card { width: 100%; text-align: left; }
 .steps-bar { width: 100%; max-width: 220px; height: 4px; border-radius: var(--radius-2); background: var(--bg-meter-track); overflow: hidden; }
 .steps-bar--full { max-width: none; border-radius: var(--radius-full); }
 .steps-bar--full i { border-radius: var(--radius-full); }
-.top-bar__right--auto { width: auto; }
 .steps-bar i { display: block; height: 100%; background: var(--bg-meter); transition: width .3s; }
 /* счётчик «4 / 20» — белый, без контура; прозрачная рамка держит прежнюю высоту 36 */
 .counter { padding: var(--space-8) var(--space-14); border-radius: var(--radius-full); background: var(--bg-surface); border: 1px solid transparent; }
@@ -77,10 +75,7 @@ button.card { width: 100%; text-align: left; }
 .pill--glass { background: var(--bg-icon-button); border-color: var(--border-icon-button); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .pill--glass-dark { background: rgba(255, 255, 255, .22); border: 0; color: #fff; padding: 6px 12px; }
 .pill--white { background: var(--bg-surface); border: 0; }
-.pills { display: flex; flex-wrap: wrap; gap: var(--space-8); }
-.badge { display: inline-block; margin-left: var(--space-6); padding: 3px 8px; border-radius: var(--radius-full); background: var(--tint-sky); vertical-align: 2px; }
 .tags { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); }
-.streak-pill { padding: var(--space-8) var(--space-14); }
 
 /* ── Aura/Toggle ── */
 /* Aura/Toggle — как переключатель iOS: зелёная дорожка, белая ручка-капсула */
@@ -129,19 +124,15 @@ button.card { width: 100%; text-align: left; }
 .sheet > div.sheet__scroll:not(.pick-list) { display: flex; flex-direction: column; gap: var(--space-14); }
 .modal-wrap { position: fixed; z-index: 50; inset: 0; background: var(--bg-dim); display: flex; align-items: center; justify-content: center; padding: var(--space-20); animation: fade .2s; }
 .modal { width: 100%; max-width: 390px; background: var(--bg-surface); border-radius: var(--radius-32); padding: var(--space-24); display: flex; flex-direction: column; align-items: center; gap: var(--space-16); text-align: center; animation: pop .2s ease-out; }
-.modal__actions { width: 100%; display: flex; flex-direction: column; gap: var(--space-10); }
 @keyframes pop { from { transform: scale(.94); opacity: 0; } }
 @keyframes up { from { transform: translateY(40px); opacity: .4; } }
 @keyframes fade { from { opacity: 0; } }
 .pick-list { display: flex; flex-direction: column; gap: var(--space-8); }
 .pick { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-14) var(--space-16); border-radius: var(--radius-20); background: var(--bg-surface); width: 100%; }
-.pick__num { width: 44px; color: var(--text-primary); }
 .pick__text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .radio { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-radio); background: var(--bg-surface); display: grid; place-items: center; flex: none; }
 .radio--box { border-radius: var(--radius-8); }
 .radio--on { background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-on-inverse); }
-.check-row { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-6) 0; }
-.note-box { display: flex; gap: var(--space-10); align-items: flex-start; padding: var(--space-14) var(--space-16); border-radius: var(--radius-20); background: var(--tint-lavender); }
 
 /* ── Aura/Tab bar v2 (19.11.2026): стеклянная капсула на ширину контента (экран минус поля 20 + 20) — вкладки делят ширину
    поровну, справа, через 4 px, серый круг настроек 56 px
@@ -207,53 +198,15 @@ button.card { width: 100%; text-align: left; }
 .hero { display: flex; align-items: flex-end; gap: var(--space-14); }
 .hero .t-number-hero, .hero .t-number-xl { line-height: .9; }
 .hero > div:last-child { padding-bottom: var(--space-10); }
-.info-card { display: flex; align-items: center; gap: var(--space-14); padding: var(--space-14) 18px; }
-.learned-card { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-20); border-radius: var(--radius-28); text-align: left; }
-.learned-card__head { display: flex; justify-content: space-between; align-items: flex-start; }
-.learned-card .level-bar { margin-top: 0; }
 .level-bar { display: flex; gap: var(--space-4); height: 44px; margin-top: var(--space-8); }
-.level-bar__seg { border-radius: 10px; display: flex; align-items: center; padding: 0 var(--space-10); min-width: 6px; overflow: hidden; color: var(--text-on-pastel); }
 .chart { width: 100%; height: auto; margin-top: var(--space-10); overflow: visible; }
-.chart__grid { stroke: var(--border-default); stroke-dasharray: 3 5; }
-.chart__guide { stroke: var(--text-tertiary); stroke-dasharray: 2 3; }
-.chart__line { stroke: var(--text-primary); stroke-width: 1.6; fill: none; }
-.chart__pt { cursor: pointer; }
-.chart__pt circle { fill: var(--bg-inverse); }
-.chart__pt circle.is-sel { fill: var(--bg-chart-today); stroke: var(--bg-inverse); stroke-width: 1.5; }
-.chart__pt circle.is-hollow { fill: var(--bg-surface); stroke: var(--border-radio); stroke-width: 1.5; }
-.chart__pt text { font-size: 12px; fill: var(--text-secondary); }
-.chart__pt text.is-sel { fill: var(--text-primary); font-weight: 600; }
-.chart__tip rect { fill: var(--bg-inverse); }
-.chart__tip text { fill: var(--text-on-inverse); font-size: 12px; font-weight: 600; }
-.streak-card { display: flex; align-items: center; gap: var(--space-14); padding: var(--space-14) 18px; background: var(--tint-lavender); box-shadow: none; }
 
 /* ── Карточка слова с градиентом (05, 06) ── */
 .word-card { position: relative; border-radius: var(--radius-32); padding: var(--space-20); color: #fff; overflow: hidden;
   background: radial-gradient(90% 60% at 85% 0%, var(--effect-glow-strong-1) 0%, transparent 70%),
     radial-gradient(80% 60% at 60% 50%, var(--effect-glow-strong-2) 0%, transparent 75%),
     linear-gradient(170deg, var(--effect-glow-strong-1) 0%, var(--effect-glow-strong-2) 45%, var(--effect-glow-strong-3) 100%); }
-.word-card--recall { min-height: 470px; display: flex; flex-direction: column; }
-.word-card__top { display: flex; justify-content: space-between; align-items: center; }
-.word-card__top .level-tag { background: #fff; }
-.word-card .tags .level-tag { background: #fff; }
-.word-card__center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--space-4); padding: var(--space-24) 0; }
-.word-card__voice { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); }
-.word-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-12); }
-.word-card .tags { margin: var(--space-12) 0 var(--space-16); }
-.word-card hr { border-color: rgba(255, 255, 255, .35); margin-bottom: var(--space-16); }
-.word-card__box { display: block; margin-top: var(--space-14); padding: var(--space-16) 18px; border-radius: var(--radius-24); background: rgba(17, 17, 19, .2); }
-.word-card__link { display: flex; align-items: center; gap: var(--space-12); width: 100%; color: #fff; }
-.word-card .mark { text-decoration-color: #fff; }
 .hint { margin-top: var(--space-10); letter-spacing: .15em; }
-.wave { display: flex; align-items: center; gap: 3px; height: 44px; }
-.wave i { width: 3px; height: var(--h); border-radius: 2px; background: #fff; opacity: .85; }
-.wave--on i { animation: wave 1s ease-in-out infinite alternate; }
-.wave--on i:nth-child(3n) { animation-delay: .2s; }
-.wave--on i:nth-child(3n+1) { animation-delay: .45s; }
-@keyframes wave { to { transform: scaleY(.45); } }
-.rates { display: grid; gap: var(--space-8); }
-.rates--4 { grid-template-columns: repeat(4, 1fr); }
-.rates--2 { grid-template-columns: repeat(2, 1fr); }
 .rate[data-r="known"] { grid-column: 1 / -1; }
 .rate { min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: var(--radius-24); padding: var(--space-8) var(--space-4); text-align: center; transition: background .15s, color .15s; }
 .rate:active { background: var(--bg-inverse); color: var(--text-on-inverse); }
@@ -262,9 +215,6 @@ button.card { width: 100%; text-align: left; }
 
 /* ── Новое слово, примеры, объяснение ── */
 .new-head, .explain-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-10); margin-top: var(--space-4); }
-.explain-head > div:first-child { flex: 1; }
-.explain-head .tags { margin-top: var(--space-6); }
-.new-tr { margin: var(--space-2) 0 var(--space-4); }
 .examples { display: flex; flex-direction: column; gap: 18px; }   /* от текста до линии и от линии до текста — 18 (было 12; просьба дизайнера, 04.12.2026) */
 .example { display: flex; flex-direction: column; gap: 2px; }
 .example + .example { border-top: 1px solid var(--border-muted); padding-top: 18px; }
@@ -276,16 +226,10 @@ button.card { width: 100%; text-align: left; }
 .mark { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ── Группы ── */
-.group-list { display: flex; flex-direction: column; gap: var(--space-10); }
-.group-card { padding: var(--space-16) 18px; cursor: pointer; }
-.group-card--fresh, .group-card--done { background: rgba(255, 255, 255, .8); }
-.group-card__head { display: flex; align-items: center; gap: var(--space-12); }
-.group-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
 .meter { height: 5px; border-radius: 3px; background: var(--bg-meter-track); overflow: hidden; margin-top: var(--space-12); flex: 1; }
 .meter i { display: block; height: 100%; background: var(--bg-meter); }
 .meter-row { display: flex; align-items: center; gap: var(--space-10); }
 .meter-row .meter { margin-top: 0; }
-.repeat-btn { display: inline-flex; align-items: center; gap: var(--space-6); padding: 9px var(--space-14); border-radius: var(--radius-full); background: var(--bg-chart-today); white-space: nowrap; flex: none; }
 .rel { display: flex; flex-direction: column; gap: var(--space-16); }
 /* Добірки 3.1–3.10 — по макету 3.1 «Синоніми» (дизайнер, 26.11.2026; на остальных добірках — с того же дня):
    между белой и жёлтой карточкой 8, плашка-связка (28) — по центру промежутка, заходит на 10 на обе карточки; жёлтые через 4.
@@ -341,9 +285,6 @@ button.card { width: 100%; text-align: left; }
 /* 12b · плашка сложности у глагола: Легко — мятная, Середньо — персиковая, Складно — розовая */
 .diff-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-8); height: 28px; padding: 0 var(--space-12);
   border-radius: var(--radius-full); color: var(--text-on-pastel); white-space: nowrap; }
-.diff-tag--easy { background: var(--tint-mint); }
-.diff-tag--medium { background: var(--tint-peach); }
-.diff-tag--hard { background: var(--tint-pink); }
 
 /* 12e · тренажёр трёх форм (Drill из Vocca): V1 дана, V2 и V3 — ячейки в ряд; 6 вариантов в две колонки; итог под вариантами */
 .screen--drill .screen__content { gap: var(--space-16); }
@@ -383,28 +324,12 @@ button.card { width: 100%; text-align: left; }
 .drill-result .pill { padding: 4px 12px; font-size: 13px; font-weight: 600; }
 
 /* ── Первый запуск ── */
-.dropdown { position: relative; }
-.dropdown__btn { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16) 18px; border-radius: var(--radius-24); }
-.dropdown__list { margin-top: var(--space-8); padding: var(--space-6); display: flex; flex-direction: column; }
-.dropdown__item { display: flex; align-items: center; padding: var(--space-12) var(--space-14); border-radius: var(--radius-16); }
-.dropdown__item.is-on { background: var(--bg-surface-2); }
 .course-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10); }
 .course-card { position: relative; min-height: 196px; padding: var(--space-16); border-radius: var(--radius-28); display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
 .course-card .radio { position: absolute; top: var(--space-14); right: var(--space-14); }
 .course-card .t-number-l { margin-bottom: var(--space-12); }
 .course-card--on { background: linear-gradient(160deg, var(--effect-glow-strong-2), var(--tint-peach) 110%); }
 .terms { text-align: center; }
-.level-cards { display: flex; flex-direction: column; gap: var(--space-10); }
-.level-card { display: flex; align-items: center; gap: var(--space-16); padding: 14px var(--space-16) 14px var(--space-20); border-radius: var(--radius-24); } /* v2: все карточки белые, выбор — чекбокс */
-.level-card .t-number-m { width: 58px; }
-.level-card__text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.level-cards--sheet .level-card { padding: var(--space-12) var(--space-16) var(--space-12) var(--space-20); }   /* лист «Обери рівні», макет 4.2b (26.11.2026; было 14 / 16 / 14 / 20) */
-.level-cards--sheet .t-number-xs { flex: none; width: 36px; }   /* одна ширина у A1…C2 — названия ровно в столбик */
-.level-cards--sheet .level-card__text .t-label-12, .level-cards--sheet .level-card__text .t-label-12-medium { line-height: 14px; }   /* как в Figma (Label/12, авто ≈ 14) */
-.level-cards--sheet .checkbox { width: 26px; height: 26px; }
-.level-cards--sheet .checkbox svg { width: 18px; height: 18px; }   /* галочка 18 в квадрате 26 */
-.level-card--on { background: var(--bg-surface); box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
-.test-card { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16) 18px; background: var(--tint-lavender); box-shadow: none; }
 .seg--wide { margin-top: calc(var(--space-4) * -1); }
 .search + .seg--wide { margin-top: 2px; } /* под поиском — 16 px, как в 09 */
 /* 09 · Слова: фильтр статуса ниже — пункты 36 px (вся капсула 44) */
@@ -413,19 +338,7 @@ button.card { width: 100%; text-align: left; }
 /* ── Тест уровня ── */
 .how { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-12); }
 .how li { display: flex; gap: var(--space-12); align-items: flex-start; }
-.how__n { width: 24px; height: 24px; border-radius: 50%; background: var(--bg-inverse); color: var(--text-on-inverse); display: grid; place-items: center; flex: none; }
-.test-q__word { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-12); }
-.answers { display: flex; flex-direction: column; gap: var(--space-10); }
 .answer { padding: 18px var(--space-20); border-radius: var(--radius-24); border: 2px solid transparent; }
-.answer--on { border-color: var(--border-strong); }
-.level-scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
-.level-scale__cell { border-radius: var(--radius-16); padding: var(--space-10) var(--space-12); display: flex; flex-direction: column; gap: 2px; min-height: 58px; background: var(--bg-surface-3) !important; }
-.level-scale__cell.is-known[data-level="A1"] { background: var(--level-a1) !important; }
-.level-scale__cell.is-known[data-level="A2"] { background: var(--level-a2) !important; }
-.level-scale__cell.is-known[data-level="B1"] { background: var(--level-b1) !important; }
-.level-scale__cell.is-known[data-level="B2"] { background: var(--level-b2) !important; }
-.level-scale__cell.is-known[data-level="C1"] { background: var(--level-c1) !important; }
-.level-scale__cell.is-yours { background: var(--bg-inverse) !important; color: var(--text-on-inverse); }
 .chosen { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-16); flex-wrap: wrap; }
 .pill--level { padding: 4px 10px; }
 .link { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; }
@@ -438,14 +351,12 @@ button.card { width: 100%; text-align: left; }
 .done { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 40px; padding-top: 48px; text-align: center; }
 .done::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 120px; width: 560px; height: 440px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--bg-surface), transparent); pointer-events: none; }
 .done__head { display: flex; flex-direction: column; gap: var(--space-8); padding: 0 var(--space-8); }
-.done__words { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8) var(--space-4); }
 .ring { position: relative; width: var(--ring); height: var(--ring); flex: none; }
 .ring svg { display: block; }
 .ring__track { stroke: var(--bg-accent); }
 .ring__bar { stroke: var(--bg-inverse); transition: stroke-dasharray .6s ease-out; }
 .ring__dot { fill: var(--bg-inverse); }
 .ring__mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.counter--dark { background: var(--bg-inverse); color: var(--text-on-inverse); border-color: transparent; }
 .done-actions { display: flex; flex-direction: column; gap: var(--space-8); }
 .link-btn { height: 52px; width: 100%; text-align: center; }
 /* 2.3 новое слово (20.11.2026): ‹ · «Знаю» · «Вчити» · › — стрелки 40 × 40 без фона, кнопки поровну, через 8 */
@@ -475,17 +386,6 @@ button.card { width: 100%; text-align: left; }
 .btn--accent .btn__circle, .btn--circle-white .btn__circle { background: var(--bg-surface); color: var(--text-primary); }
 
 /* 04 · статистика: «Повторено слів» и «Додано у вивчені» — линии, после сегодня пунктир к «Завтра» */
-.level-bar__seg--thin { border-radius: var(--radius-full); padding: 0; }
-.stats-card { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-20); border-radius: var(--radius-28); }
-.stats-card__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); }
-.stats-card__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.stats-card__pill { height: 40px; padding: 0 var(--space-12) 0 var(--space-16); }
-.stats-card .chart { margin-top: 0; }
-.chart--line circle { fill: var(--bg-surface); stroke: var(--text-primary); stroke-width: 1.4; }
-.chart--line circle.is-sel { fill: var(--bg-chart-today); stroke: var(--bg-inverse); stroke-width: 2; }
-.chart--line circle.chart__next { fill: var(--bg-surface); stroke: var(--border-radio); stroke-width: 1.4; }
-.chart__tail { fill: none; stroke: var(--text-tertiary); stroke-width: 1.6; stroke-dasharray: 3 3; }
-.chart__next-label { font-size: 12px; fill: var(--text-secondary); opacity: .6; }
 
 /* 07 · Нове слово / 07p · Повторення: белая карточка слова, синонимы под ней со связкой «≈ синоніми» */
 .screen--lesson .screen__content { gap: var(--space-16); }
@@ -500,7 +400,6 @@ button.card { width: 100%; text-align: left; }
 .new-head > .ib, .drill-card__head > .ib, .test-q__word > .ib { margin-top: 2px; }   /* по верху слова Word/XL */
 .new-head__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .new-head__text .overline { margin: 0; }
-.tags--word { gap: 6px; }
 .tags--word .level-tag, .word-main__top .level-tag { height: 28px; padding: 0 12px; font-size: 14px; font-weight: 600; }
 .word-main__top .level-tag { height: 24px; padding: 0 10px; }   /* в карточке слова поля метки на 2 меньше со всех сторон (06.12.2026; было 28 / 12) */
 .pill--tag { height: 28px; padding: 0 12px; background: transparent; border-color: var(--border-default); font-size: 14px; font-weight: 500; }
@@ -543,8 +442,6 @@ button.card { width: 100%; text-align: left; }
 .gram-item { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-16) 0; }
 .gram-item__title { margin-bottom: 2px; }
 .gram-item + .gram-item { border-top: 1px solid var(--border-muted); }
-.ex-group { border-top: 1px solid var(--border-muted); margin-top: 18px; padding-top: 18px; }   /* подзаголовок добірки над её примерами (29.11.2026); вокруг линии 18 (04.12.2026; было 12 / 16) */
-.ex-group--first { border-top: 0; margin-top: 0; padding-top: 0; }
 .card--def { display: flex; flex-direction: column; gap: var(--space-8); }
 .card--def .overline { margin-bottom: 0; }
 /* 07t · «Повторення готово»: кольцо и заголовок по центру экрана над кнопками */
@@ -556,33 +453,19 @@ button.card { width: 100%; text-align: left; }
 .screen--today .screen__content { gap: var(--space-20); }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
 .today-head { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-12); }
-.today-head--title { align-items: flex-start; justify-content: space-between; }
 .today-head .title { flex: 1; min-width: 0; }
-.today-head--title .level-chip { margin-top: 2px; }
 .today-head .level-chip { flex: none; }
 .screen--today .title { margin: 0; }
-.screen--today .pills { margin-top: calc(var(--space-8) * -1); }
 .screen--today .cta-wrap { margin-top: 0; }
 
 /* 04 · Групи слів: заголовок над блоками «В процесі», «Нові», «Пройдені»; группы — через тонкую линию */
-.groups-home { display: flex; flex-direction: column; gap: var(--space-12); padding-top: var(--space-12); }
-.groups-home h2 { margin: 0; }
-.group-block { padding: var(--space-20) 0 var(--space-4); border-radius: var(--radius-28); }
-.group-block__title { padding: 0 var(--space-20) var(--space-4); }
-.group-row { position: relative; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16) var(--space-20); cursor: pointer; }
-.group-row + .group-row::before { content: ''; position: absolute; top: 0; left: var(--space-20); right: var(--space-20); height: 1px; background: var(--border-muted); }
-.group-row__head { display: flex; align-items: center; gap: var(--space-12); }
-.group-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
-.group-row .meter { height: 4px; border-radius: 2px; margin-top: 0; }
 .pill-btn { flex: none; height: 36px; padding: 0 var(--space-16); border-radius: var(--radius-full); background: var(--bg-canvas); color: var(--text-primary);
   display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
 .pill-btn--learning { background: var(--bg-accent); }
 .pill-btn--fresh { background: var(--tint-lavender); }
 .pill-btn--done { background: var(--tint-mint); }
 /* «Мій рівень A2» справа от логотипа: текст и белый тег уровня; ведёт к выбору уровней */
-.my-level { display: inline-flex; align-items: center; gap: var(--space-8); color: var(--text-primary); white-space: nowrap; }
 .level-tag--white { background: var(--bg-surface) !important; }
-.my-level .level-tag { height: 20px; padding: 0 8px; font-size: 12px; font-weight: 600; }
 
 /* Лист выбора: заголовок слева, крестик справа */
 .sheet__titles { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
@@ -633,10 +516,6 @@ button.card { width: 100%; text-align: left; }
 .opt-toggle { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16) var(--space-16) var(--space-16) var(--space-20); border-radius: var(--radius-24); margin-bottom: var(--space-10); }
 .ob-hint { margin-top: var(--space-4); }
 /* 1.6: превью уведомления */
-.notif { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-14) var(--space-16); border-radius: var(--radius-24); margin-top: var(--space-14); }
-.notif__icon { width: 48px; height: 48px; flex: none; border-radius: 12px; background: var(--bg-inverse); color: var(--text-on-inverse); display: grid; place-items: center; font-weight: 800; font-size: 26px; }
-.notif__text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.notif__top { display: flex; justify-content: space-between; }
 /* 1.6a: колесо часов и минут */
 .wheel { position: relative; height: 200px; display: flex; justify-content: center; align-items: center; gap: var(--space-8); margin: var(--space-8) 0 var(--space-16); }
 .wheel__band { position: absolute; left: 0; right: 0; top: 80px; height: 40px; border-radius: 12px; background: var(--bg-surface-3); }
@@ -678,16 +557,9 @@ button.card { width: 100%; text-align: left; }
 .choice-chip:disabled { opacity: .35; cursor: default; }
 
 /* 2.4: «Важко · Легко · Вивчено» */
-.rate3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
-.rate3__btn { height: 64px; border-radius: var(--radius-24); color: var(--text-primary); text-align: center; transition: transform .12s; }
 /* 2.5: полное лаймовое кольцо */
 .ring--lime .ring__bar { stroke: var(--bg-accent); }
-.rate3__btn:active { transform: scale(.97); }
 /* пройденная карточка (вернулись свайпом): ответ, выбранный тогда, — как обычно, остальные бледнее */
-.bottom-bar .is-other { opacity: .4; }
-.rate3__btn--hard { background: var(--tint-coral); }
-.rate3__btn--almost { background: var(--tint-mint); }
-.rate3__btn--learned { background: var(--bg-cta); color: var(--text-on-cta); }
 
 /* 2.1: «Добірки слів» раскрываются на месте */
 .choice-row .ib--outline svg { display: block; }
@@ -713,7 +585,6 @@ button.card { width: 100%; text-align: left; }
 .coll-level__head + .coll-block { position: relative; }
 .coll-level__head + .coll-block::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--border-muted); }   /* первая тема под заголовком уровня — через линию */
 .coll-block__head { width: 100%; min-height: 64px; display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-14) var(--space-12) var(--space-20); text-align: left; }
-.count-pill { display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 6px; border-radius: var(--radius-full); background: var(--bg-surface-3); color: var(--text-secondary); }   /* число добірок у теми: Label/11 Medium, высота 20, поля 6 (решение дизайнера, 29.11.2026; было 13 px, поля 2 / 8) */
 .coll-row { padding: var(--space-12) var(--space-16) var(--space-12) var(--space-20); }   /* без линий; справа от «Вчити» 16 (макет 2.1c, 25.11.2026) */
 .coll-row__head { display: flex; align-items: center; gap: var(--space-12); }
 .coll-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
@@ -744,8 +615,6 @@ button.card { width: 100%; text-align: left; }
 .level-modal p { margin: 0; color: var(--text-primary); }
 
 /* Меню слова «⋯» и сообщение об ошибке (04.12.2026; макеты 2.4d, 2.4e) */
-.menu-row { gap: var(--space-12); }
-.menu-row__ic { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-surface); display: grid; place-items: center; flex: none; }
 .report-text { width: 100%; margin: var(--space-12) 0; padding: 12px 16px; border-radius: 16px; border: 0; background: var(--bg-surface-2); color: var(--text-primary); resize: none; font-family: inherit; }
 /* «Сховати переклад»: переводы размыты, нажатие — показать */
 .hide-tr .tr:not(.tr--shown) { display: none; }   /* «Сховати переклад»: перевода не видно, нажатие на карточку / пример — показать (05.12.2026; было размытие) */

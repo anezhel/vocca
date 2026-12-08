@@ -43,26 +43,3 @@ export const pn = (n, key) => `${num(n)}\u00a0${plural(n, key)}`;
 // 1240 → «1 240»
 export const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-// Интервал до следующего повтора: «через 15 хв», «завтра», «через 3 дні», «~тиждень»
-export function interval(sec, short = false) {
-  const m = Math.round(sec / 60), h = Math.round(sec / 3600), d = Math.round(sec / 86400);
-  if (sec < 60) return t('when.now');
-  if (m < 60) return t('when.min', { n: m });
-  if (h < 20) return t('when.hours', { n: h, u: plural(h, 'hours') });
-  if (d <= 1) return short ? pn(1, 'days') : t('when.tomorrow');
-  if (d === 7) return t('when.week');
-  if (d > 7 && d % 7 === 0 && d < 30) return short ? pn(d / 7, 'weeks') : t('when.in', { x: pn(d / 7, 'weeks') });
-  if (d >= 28 && d <= 31) return t('when.month');
-  return short ? pn(d, 'days') : t('when.in', { x: pn(d, 'days') });
-}
-
-// Длительность без «через»: «15 хв», «2 год», «3 дні», «1 тиждень», «1 місяць»
-export function dur(sec) {
-  const m = Math.round(sec / 60), h = Math.round(sec / 3600), d = Math.round(sec / 86400);
-  const nb = (x) => x.replace(' ', '\u00a0');
-  if (m < 60) return nb(t('when.minShort', { n: m }));
-  if (h < 24) return nb(t('when.hoursShort', { n: h }));
-  if (d >= 28 && d <= 31) return nb(t('when.monthShort'));
-  if (d % 7 === 0) return pn(d / 7, 'weeks');
-  return pn(d, 'days');
-}
