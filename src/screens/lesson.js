@@ -125,8 +125,8 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
 // со словами — слово, транскрипция, перевод, озвучка. Потом «Приклади» и «Пояснення слова» самого слова, а в самом низу —
 // общие «Порівняй» (примеры из добірок) и «У чому різниця» (пояснения из добірок), см. RelMore. Добірки — все, кроме «Спільнокореневі» (решено так)
 // и «3 форми дієслів» (у неё своя карточка выше). Несколько строк одной добірки для слова (look after, look for…) — в один блок.
-// Порядок карточек (решение дизайнера, 08.12.2026): слово → 3 формы глагола → + частица → синонимы → антонимы → всё остальное
-export const REL_ORDER = ['phrasal', 'synonyms', 'antonyms', 'strong-adjectives', 'formal', 'confusing', 'false-friends', 'similar', 'prepositions', 'make-do', 'adj-prepositions', 'noun-prepositions', 'comparatives', 'plurals', 'numbers', 'linkers', 'collocations', 'intensifiers', 'hedging', 'pronouns', 'idioms'];
+// Порядок карточек (решение дизайнера, 08.12.2026): слово → 3 формы глагола → + частица → степени сравнения → синонимы → антонимы → всё остальное
+export const REL_ORDER = ['phrasal', 'comparatives', 'synonyms', 'antonyms', 'strong-adjectives', 'formal', 'confusing', 'false-friends', 'similar', 'prepositions', 'make-do', 'adj-prepositions', 'noun-prepositions', 'plurals', 'numbers', 'linkers', 'collocations', 'intensifiers', 'hedging', 'pronouns', 'idioms'];
 // Связанные слова одной добірки (из всех её строк для этого слова) — по уровню, от простого к сложному: A1 → C2,
 // без уровня — в конце (решение дизайнера, 25.11.2026; раньше — в порядке строк таблицы: A1, A2, B1, A2…).
 // Примеры — к каждому связанному слову и в том же порядке (раньше — первые 4 из всех строк, и у look из 12 фразовых
