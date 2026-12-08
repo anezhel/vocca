@@ -609,6 +609,18 @@ button.card { width: 100%; text-align: left; }
 .rule-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .rule-chip { padding: 6px 12px; border-radius: var(--radius-full); background: var(--bg-surface-2); color: var(--text-primary); }
 .rule .word-main .t-word-xl { overflow-wrap: anywhere; }
+/* подробное правило (макет 3.15, 08.12.2026): случаи и виды предложений через линию 18, маркеры списком */
+.rule-more .overline { margin-bottom: 16px; }
+.rule-div { height: 1px; background: var(--border-muted); margin: 18px 0; }
+.rule-case { display: flex; flex-direction: column; gap: 8px; }
+.rule-kind { display: flex; flex-direction: column; gap: 12px; }
+.rule-kind__head { display: flex; align-items: flex-start; gap: 8px; }
+.rule-kind__head .verb-form__tag { margin-top: 0; }
+.rule-kind__note { white-space: pre-line; }
+.rule-kind__formula { white-space: pre-line; line-height: 22px; display: block; }
+.rule-kind__ex { display: flex; flex-direction: column; gap: 10px; }
+.rule-marks { display: flex; flex-direction: column; gap: 10px; line-height: 22px; }
+.rule-marks__en { color: var(--text-primary); }
 
 /* Модальное окно уровня на «Практика» (2.1d / 2.1e, 25.11.2026): заголовок Heading/H2 и текст Body/16 по центру, через 8, чёрные */
 .level-modal { gap: var(--space-8); }
