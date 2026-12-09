@@ -74,7 +74,7 @@ for lang in sorted(os.listdir(CONTENT)):
             brackets(words, n, r)
             # грамматика примеров (решение дизайнера, 05.12.2026): у слова уровня из RULE_LEVELS каждый пример — на правиле того же уровня
             if lang == 'en' and r.get('level') in RULE_LEVELS:
-                for sfx in ('', '2', '3'):
+                for sfx in ('', '2', '3', '4'):
                     if not r.get('example' + sfx): continue
                     rule = RULES.get(r.get('rule' + sfx, ''))
                     if not rule: warn(words, n, f'«{r.get("word")}»: у примера {sfx or "1"} нет правила (колонка rule{sfx}) — tools/gram/rules.py')
