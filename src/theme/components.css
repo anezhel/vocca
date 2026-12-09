@@ -621,7 +621,8 @@ button.card { width: 100%; text-align: left; }
 .rule-case .example { gap: 2px; }
 .rule-case .example__en, .rule-case .example .tr { font-size: 16px; font-weight: 400; line-height: 22px; letter-spacing: 0; }
 .rule-case .example__en { color: var(--text-secondary); }   /* пример — как перевод: размер и цвет (09.12.2026) */
-.rule-kind { display: flex; flex-direction: column; gap: 12px; }
+.rule-kind { display: flex; flex-direction: column; gap: 24px; }   /* пояснение → формула → примеры через 24 (09.12.2026; было 12) */
+.rule-kind__head + .rule-kind__note { margin-top: -12px; }   /* заголовок → пояснение — 12 */
 .rule-cards { display: flex; flex-direction: column; gap: 8px; }   /* «Як утворюється» — 4 карточки через 8, как карточка правила и «Коли вживаємо» (09.12.2026) */
 .rule-kind__head { display: flex; align-items: center; gap: 10px; }
 /* метки + ? − be — 28, 15 px, поля 8, не уже 28 (09.12.2026: в PR #313 было 40 / 22 — дизайнер попросила в 1,5 раза меньше; макет 3.15) */
@@ -631,7 +632,6 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__formula { font-weight: 400; }   /* формула — обычным, не жирным (09.12.2026) */   /* заголовок вида предложения — Title/L 18, в одну строку */
 .rule-kind__note { white-space: pre-line; }
 .rule-kind__formula { white-space: pre-line; line-height: 22px; display: block; }
-.rule-kind__ex { display: flex; flex-direction: column; gap: 10px; }
 .rule-marks { display: flex; flex-direction: column; gap: 10px; line-height: 22px; }
 .rule-marks__en { color: var(--text-primary); }
 

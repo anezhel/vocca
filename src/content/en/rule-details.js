@@ -24,13 +24,25 @@ export default {
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
         formula: 'S (I, you, we, they) + Verb\nS (he, she, it) + Verb -s',
-        ex: [['I / you work'], ['He / she / it works']] },
+        ex: [
+          ['I work from home.', u('Я працюю з дому.', 'Я работаю из дома.')],
+          ['She speaks three languages.', u('Вона розмовляє трьома мовами.', 'Она говорит на трёх языках.')],
+          ['They live near the park.', u('Вони живуть біля парку.', 'Они живут возле парка.')],
+        ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Використовуємо допоміжне дієслово do / does.', 'Используем вспомогательный глагол do / does.'),
         formula: 'Do + S (I, you, we, they) + Verb ?\nDoes + S (he, she, it) + Verb ?',
-        ex: [['Do you work?'], ['Does he work?']] },
+        ex: [
+          ['Do you like coffee?', u('Ти любиш каву?', 'Ты любишь кофе?')],
+          ['Does she work here?', u('Вона тут працює?', 'Она здесь работает?')],
+          ['Do they play football?', u('Вони грають у футбол?', 'Они играют в футбол?')],
+        ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово do not (don’t) і does not (doesn’t).', 'Используем вспомогательный глагол do not (don’t) и does not (doesn’t).'),
         formula: 'S (I, you, we, they) + don’t + Verb\nS (he, she, it) + doesn’t + Verb',
-        ex: [['I don’t work.'], ['He doesn’t work.']] },
+        ex: [
+          ['I don’t eat meat.', u('Я не їм м’яса.', 'Я не ем мясо.')],
+          ['He doesn’t drive.', u('Він не водить машину.', 'Он не водит машину.')],
+          ['We don’t watch TV.', u('Ми не дивимося телевізор.', 'Мы не смотрим телевизор.')],
+        ] },
       { tag: 'be', title: u('Речення без дієслова', 'Предложения без глагола'),
         note: u('Вживаємо to be (бути, існувати, знаходитися).\nУ теперішньому часі to be має 3 форми, залежно від особи.', 'Используем to be (быть, существовать, находиться).\nВ настоящем времени у to be 3 формы, в зависимости от лица.'),
         formula: 'I → am\nHe, She, It → is\nWe, You, They → are',
