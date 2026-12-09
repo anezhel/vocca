@@ -6,6 +6,7 @@ import { GROUP_TYPES } from './groups/index.js';
 import { getState, subscribe } from './core/store.js';
 import { refreshFreezes } from './core/stats.js';
 import { tts } from './core/tts.js';
+import { initHaptics } from './core/haptics.js';
 import { setUiLang, t } from './i18n/index.js';
 import { Nav, Toast } from './ui/kit.js';
 import { Welcome, Course, Paywall } from './screens/onboarding.js';
@@ -45,7 +46,7 @@ export function App() {
   const [, force] = useReducer((x) => x + 1, 0);
   useEffect(() => subscribe(force), []);
   useEffect(() => tts.onChange(force), []);
-  useEffect(() => { refreshFreezes(); }, []);
+  useEffect(() => { refreshFreezes(); initHaptics(); }, []);
   const s = getState();
   setUiLang(s.ui);
   useEffect(applyTheme, [s.theme]);
