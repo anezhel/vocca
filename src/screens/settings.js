@@ -1,5 +1,5 @@
 // Экран 10 «Налаштування». Пункты описаны списком SECTIONS: добавить, убрать или переставить пункт — одна строка.
-import { html, useState } from '../../lib/preact-htm.js';
+import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, LEVELS } from '../content/index.js';
 import { t, L, UI_NAMES, pn } from '../i18n/index.js';
@@ -68,8 +68,7 @@ export function Settings({ course, route, go, toast }) {
   const picker = SECTIONS.flatMap(([, rows]) => rows).find((r) => r.id === open && r.pick);
   const close = () => setOpen(null);
   return html`<${Screen} cls=${'screen--tab' + (enter ? ' ' + enter : '')}>
-    <div class="top-space"></div>
-    <${Title} main=${t('settings.title')} />
+    <${CollapsingTitle} text=${t('settings.title')} />
     ${!tts.has(ttsLang(course)) && html`<p class="t-label-13 muted pad-x">${t('settings.noVoice', { lang: L(course.ofLang) })}</p>`}
     ${SECTIONS.map(([name, rows]) => {
       const items = rows.map(row).filter(Boolean);
@@ -131,4 +130,20 @@ export function LevelsPage({ course, back }) {
       sub=${html`${t('levels.desc.' + l)}<br />${pn(counts[l] || 0, 'words')}`}
       on=${p.levels.includes(l)} onToggle=${(v) => flip(l, v)} />`)}</div>
   </${Screen}>`;
+}
+
+// Большой заголовок, как в настройках iPhone (просьба дизайнера, 09.12.2026; макет 4.2e): прокрутили, и он ушёл под верх
+// экрана — сверху появляется полоса с тем же заголовком меньше (Title/M 17) по центру, полупрозрачный фон с размытием и линия снизу.
+function CollapsingTitle({ text }) {
+  const ref = useRef(null);
+  const [small, setSmall] = useState(false);
+  useEffect(() => {
+    const check = () => { const el = ref.current; if (el) setSmall(el.getBoundingClientRect().bottom < 56); };
+    check();
+    addEventListener('scroll', check, { passive: true });
+    return () => removeEventListener('scroll', check);
+  }, []);
+  return html`<div class="top-space"></div>
+    <div ref=${ref}><${Title} main=${text} /></div>
+    <div class=${'nav-small' + (small ? ' nav-small--on' : '')} aria-hidden=${small ? 'false' : 'true'}><span class="t-title-m">${text}</span></div>`;
 }
