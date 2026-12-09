@@ -48,6 +48,10 @@ svg { flex: none; }
    лавандовый слева (tint/lavender) и розовый справа (#ffa2df, 70 %). В CSS размытие вдвое меньше, чем в Figma.
    На главной (tone «today») ещё белое пятно справа за карточками. */
 .backdrop { position: absolute; z-index: 0; inset: 0 0 auto 0; height: 440px; overflow: hidden; pointer-events: none; }
+/* iPhone (09.12.2026): на коротких страницах настроек («Вивчаю», «Мова інтерфейсу») после въезда справа фон с пятнами
+   рисовался кусками. Пятна — своим слоем, чтобы Safari не перерисовывал их вместе с анимацией контента. */
+.backdrop { transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; isolation: isolate; }
+.backdrop i { transform: translateZ(0); }
 .backdrop i { position: absolute; border-radius: 50%; filter: blur(50px); }
 .backdrop i:nth-child(1) { width: 400px; height: 325px; left: -150px; top: -140px; background: var(--tint-lavender); }
 .backdrop i:nth-child(2) { width: 300px; height: 271px; left: 49%; top: -68px; background: var(--glow-pink, #ffa2df); opacity: .7; }
