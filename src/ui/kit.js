@@ -174,9 +174,11 @@ export function SoundToggle() {
 }
 
 // sound — справа от счётчика кнопка звука (экраны со словами: занятие, добірки, карточки глаголов)
-export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound, eye }) => html`<div class="top-bar">
+// title — заголовок страницы в одной строке с «Назад» (страницы настроек, 09.12.2026; макеты 4.2c, 4.2d, 4.2f–4.2h)
+export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound, eye, title }) => html`<div class=${cx('top-bar', title && 'top-bar--titled')}>
   ${onClose && html`<${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} />`}
   ${onBack && html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
+  ${title && html`<h1 class="top-bar__title t-heading-h2">${title}</h1>`}
   <div class=${cx('top-bar__mid', total != null && 'top-bar__mid--line')}>${label && html`<div class="t-label-13 muted">${label}</div>`}${total != null && html`<${Steps} total=${total} done=${done} solid=${!!count} />`}</div>
   ${/* счётчик «13 / 20» убран — только линия прогресса (решение дизайнера, 04.12.2026) */ ''}
   ${/* при счётчике правого блока нет совсем — иначе лишний отступ 12 между линией и кнопкой звука (04.12.2026) */ ''}
