@@ -80,11 +80,10 @@ export function Today({ course, go, toast, route = {} }) {
 // «Добірки слів» и «Граматика» (2.1–2.1c): строка раскрывается на месте, внутри — блоки-темы (course.topics в pack.js:
 // «Дієслова», «Зв’язки слів», «Вирази», «Не плутай»; в «Граматиці» — «Граматичні слова»). Каждый блок тоже свёрнут, пока
 // не нажать; рядом с названием — сколько в теме добірок. Свёрнуто — шеврон вниз, развёрнуто — вверх.
-// В теме сначала добірки в процессе, потом новые, потом пройденные. Все темы — в одной белой карточке, без линий
+// Порядок добірок в теме — как в pack.js (с 09.12.2026; раньше — в процессе, новые, пройденные). Все темы — в одной белой карточке, без линий
 // (решение дизайнера, 25.11.2026); у каждой добірки — «Вивчено: 20 / 34» и жёлтая «Вчити» (раньше «Почати» / «Повторити»
 // и полоска прогресса у тех, что в процессе). Пройденная добірка по «Вчити» начинается заново, как раньше «Повторити».
 const STATUS = { learning: ['learning', 'learn'], due: ['learning', 'learn'], fresh: ['fresh', 'start'], done: ['done', 'repeat'] };
-const RANK = { learning: 0, fresh: 1, done: 2 };
 function topicsOf(course, section) {
   const list = course.groupList.map((g) => ({ g, s: GROUP_TYPES[g.type].stats(course, g) }))
     .map((x) => ({ ...x, k: STATUS[x.s.status][0], btn: STATUS[x.s.status][1] }));
@@ -95,7 +94,8 @@ function topicsOf(course, section) {
   if (section === 'words') blocks.push({ id: 'other', title: t('today.groupsOther'), items: list.filter(({ g }) => !known.has(g.topic)) });
   // уровень темы — самый низкий из её правил / слов (решение дизайнера, 30.11.2026: «Граматика» по уровням A1–C2)
   const lvOf = (items) => LEVELS.find((l) => items.some(({ g, rule }) => (rule ? rule.lvl === l : (g.items || []).some((it) => it.lvl === l)))) || LEVELS[0];
-  return blocks.filter((b) => b.items.length).map((b) => ({ ...b, lvl: lvOf(b.items), items: [...b.items].sort((x, y) => RANK[x.k] - RANK[y.k]) }));
+  // порядок добірок в теме — всегда как в pack.js, от статуса не зависит (просьба дизайнера, 09.12.2026; раньше: в процессе → новые → пройденные)
+  return blocks.filter((b) => b.items.length).map((b) => ({ ...b, lvl: lvOf(b.items) }));
 }
 
 // Названия тем и добірок — Label/16 Semibold (решение дизайнера, 26.11.2026; было Title/L 18 и Title/M 17).
