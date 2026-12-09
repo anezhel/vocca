@@ -24,7 +24,7 @@ export const Check = ({ on }) => html`<span class=${cx('checkbox', on && 'checkb
 // Строка выбора: крупное значение слева, название и подпись, кружок справа (1.1, 1.4, 1.5, 1.6)
 const OptRow = ({ big, unit, title, sub, on, onClick, disabled }) => html`<button class=${cx('opt-row card', on && 'is-on')} onClick=${onClick} disabled=${disabled}>
   <span class="opt-row__big"><span class="t-number-m">${big}</span>${unit && html`<span class="t-label-12 muted">${unit}</span>`}</span>
-  <span class="opt-row__text"><span class="t-title-l">${title}</span>${sub && html`<span class="t-label-13 muted">${sub}</span>`}</span>
+  <span class="opt-row__text"><span class="t-label-16-regular">${title}</span>${sub && html`<span class="t-label-13 muted">${sub}</span>`}</span>
   <${Radio} on=${on} /></button>`;
 
 // 1.1 · Мова інтерфейсу
@@ -71,7 +71,7 @@ export function ReminderRows({ value, onChange }) {
   const own = !presets.includes(value.time);
   const ownTime = own ? value.time : value.custom || '21:30';   // «Свій час» показывает последнее своё время
   const pick = (time) => onChange({ ...value, time });
-  return html`<div class="card opt-toggle"><span class="opt-row__text"><span class="t-title-l">${t('reminder.on')}</span><span class="t-label-13 muted">${t('reminder.onSub')}</span></span>
+  return html`<div class="card opt-toggle"><span class="opt-row__text"><span class="t-label-16-regular">${t('reminder.on')}</span><span class="t-label-13 muted">${t('reminder.onSub')}</span></span>
       <${Toggle} on=${value.on} onChange=${(on) => onChange({ ...value, on })} label=${t('reminder.on')} /></div>
     <div class=${cx('opt-list', !value.on && 'is-dim')}>
       ${CONFIG.reminderTimes.map(([time, name]) => html`<${OptRow} key=${time} big=${time.replace(/^0/, '')} title=${t('reminder.' + name)} sub=${t('reminder.' + name + 'Sub')}

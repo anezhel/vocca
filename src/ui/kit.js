@@ -346,7 +346,7 @@ export function PickSheet({ title, sub, options, value, onPick, onClose, multi, 
     <div class="pick-list sheet__scroll">${options.map((o) => {
       const on = multi ? sel.includes(o.value) : sel === o.value;
       return html`<button key=${o.value} class=${cx('pick', on && 'pick--on')} onClick=${() => toggle(o.value)}>
-        ${o.lead}<span class="pick__text"><span class="t-title-m">${o.label}</span>${o.sub && html`<span class="t-label-13 muted">${o.sub}</span>`}</span>
+        ${o.lead}<span class="pick__text"><span class="t-label-16-regular">${o.label}</span>${o.sub && html`<span class="t-label-13 muted">${o.sub}</span>`}</span>
         <span class=${cx('radio', multi && 'radio--box', on && 'radio--on')}>${on && html`<${Icon} name="check" size=${16} />`}</span></button>`;
     })}</div>
     <${ApplyButton} label=${confirm} disabled=${multi && !allowEmpty && !sel.length} onClick=${() => { onPick(sel); onClose(); }} />
