@@ -36,7 +36,6 @@ function stats(course, g) {
 
 // Подробный текст правила (rule-details.js; макет 3.15, 08.12.2026): случаи с примерами (с 09.12.2026 — маркированный список одним шрифтом, без линий), четыре вида предложений, маркеры с переводом
 const ex1 = (en, tr) => ({ en, uk: tr ? tr.uk : '', ru: tr ? tr.ru : '' });
-const Divided = ({ items }) => items.map((x, i) => html`${i > 0 && html`<div class="rule-div"></div>`}${x}`);
 // + и − — рисуем линиями: знаки шрифта сидят ниже центра метки на ~1,5 px (09.12.2026)
 const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
   ? html`<svg class="rule-tag-ico" width="12" height="12" viewBox="0 0 12 12" aria-label=${tag}><path d=${tag === '+' ? 'M6 1v10M1 6h10' : 'M1 6h10'} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>`
@@ -46,13 +45,12 @@ const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
 function More({ group, item, m }) {
   return html`
     <section class="card-section"><${Overline} cls="card-section__title">${t('grammar.forms')}</${Overline}>
-    <div class="card card--pad rule-more">
-      <${Divided} items=${m.forms.map((f) => html`<div class="rule-kind">
+    <div class="rule-cards">${m.forms.map((f) => html`<div class="card card--pad rule-more rule-kind">
         <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span></div>
         ${f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         <div class="gram-formula t-label-15 rule-kind__formula">${f.formula}</div>
         <div class="rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>
-      </div>`)} /></div></section>
+      </div>`)}</div></section>
     ${m.markers && html`<section class="card-section"><${Overline} cls="card-section__title">${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
       <div class="card card--pad"><div class="rule-marks">${m.markers.map(([en, tr]) => html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${en}</span> — <span class="tr">${L(tr)}</span></div>`)}</div></div></section>`}
     ${item.note && html`<div class="card card--pad"><${Overline}>${item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference')}</${Overline}><${Note} text=${L(item.note)} /></div>`}`;
