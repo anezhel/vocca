@@ -74,7 +74,7 @@ export function Settings({ course, route, go, toast }) {
       const items = rows.map(row).filter(Boolean);
       return items.length ? html`<div class="t-overline overline">${t('settings.' + name)}</div><div class="card settings-card">${items}</div>` : null;
     })}
-    <button class="card danger-btn t-label-16-strong" onClick=${() => setOpen('reset')}><span class="ib ib--white" style="--ib:40px"><${Icon} name="refresh" size=${20} /></span>${t('settings.reset')}</button>
+    <button class="card danger-btn t-label-16-regular" onClick=${() => setOpen('reset')}><span class="ib ib--white" style="--ib:40px"><${Icon} name="refresh" size=${20} /></span>${t('settings.reset')}</button>
     <p class="t-label-12 muted center version">${t('settings.version', { v: CONFIG.version })}</p>
 
     ${picker && html`<${PickSheet} title=${t('settings.' + picker.id)} options=${picker.pick(course)} value=${picker.get(s, p)} onPick=${picker.put} onClose=${close} />`}
