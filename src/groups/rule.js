@@ -41,15 +41,16 @@ const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
       <ul class="rule-cases">${m.uses.map(([h, en, tr]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div><${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
 function More({ group, item, m }) {
   return html`
-    <div class="card card--pad rule-more"><${Overline}>${t('grammar.forms')}</${Overline}>
+    <section class="card-section"><${Overline} cls="card-section__title">${t('grammar.forms')}</${Overline}>
+    <div class="card card--pad rule-more">
       <${Divided} items=${m.forms.map((f) => html`<div class="rule-kind">
-        <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${f.tag}</span><span class="t-label-16-strong">${L(f.title)}</span></div>
+        <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${f.tag}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span></div>
         ${f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         <div class="gram-formula t-label-15-medium rule-kind__formula">${f.formula}</div>
         <div class="rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>
-      </div>`)} /></div>
-    ${m.markers && html`<div class="card card--pad"><${Overline}>${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
-      <div class="rule-marks">${m.markers.map(([en, tr]) => html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${en}</span> — <span class="tr">${L(tr)}</span></div>`)}</div></div>`}
+      </div>`)} /></div></section>
+    ${m.markers && html`<section class="card-section"><${Overline} cls="card-section__title">${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
+      <div class="card card--pad"><div class="rule-marks">${m.markers.map(([en, tr]) => html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${en}</span> — <span class="tr">${L(tr)}</span></div>`)}</div></div></section>`}
     ${item.note && html`<div class="card card--pad"><${Overline}>${item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference')}</${Overline}><${Note} text=${L(item.note)} /></div>`}`;
 }
 

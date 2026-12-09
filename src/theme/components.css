@@ -623,9 +623,10 @@ button.card { width: 100%; text-align: left; }
 .rule-case .example__en, .rule-case .example .tr { font-size: 16px; font-weight: 400; line-height: 22px; letter-spacing: 0; }
 .rule-case .example__en { color: var(--text-secondary); }   /* пример — как перевод: размер и цвет (09.12.2026) */
 .rule-kind { display: flex; flex-direction: column; gap: 12px; }
-.rule-kind__head { display: flex; align-items: center; gap: 12px; }
-/* метки + ? − be — в 2 раза крупнее: 40 в высоту, 22 px, поля 12, не уже 40 (просьба дизайнера, 09.12.2026; макет 3.15) */
-.rule-kind__head .verb-form__tag { margin-top: 0; height: 40px; min-width: 40px; padding: 0 12px; justify-content: center; font-size: 22px; line-height: 1; border-radius: 20px; }
+.rule-kind__head { display: flex; align-items: center; gap: 10px; }
+/* метки + ? − be — 28, 15 px, поля 8, не уже 28 (09.12.2026: в PR #313 было 40 / 22 — дизайнер попросила в 1,5 раза меньше; макет 3.15) */
+.rule-kind__head .verb-form__tag { margin-top: 0; height: 28px; min-width: 28px; padding: 0 8px; justify-content: center; font-size: 15px; line-height: 1; border-radius: 14px; }
+.rule-kind__title { white-space: nowrap; }   /* заголовок вида предложения — Title/L 18, в одну строку */
 .rule-kind__note { white-space: pre-line; }
 .rule-kind__formula { white-space: pre-line; line-height: 22px; display: block; }
 .rule-kind__ex { display: flex; flex-direction: column; gap: 10px; }
