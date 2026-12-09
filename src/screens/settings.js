@@ -93,8 +93,7 @@ export function RelShow({ course, back }) {
   const rest = groups.filter((g) => !blocks.some((b) => b.items.includes(g)));
   if (rest.length) blocks.push({ tp: null, items: rest });
   return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${() => { fromSub = true; back(); }} />
-    <h1 class="title t-heading-h2">${t('settings.relShow')}</h1>   ${'' /* заголовок мельче — H2 24 (решение дизайнера, 29.11.2026; был H1 34) */}
+    <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('settings.relShow')} />   ${'' /* H2 24 (29.11.2026), в строке с «Назад» (09.12.2026) */}
     ${blocks.map(({ tp, items }) => html`${tp && html`<div class="t-overline overline">${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</div>`}
       <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="toggle" light
         on=${!hide.includes(g.id)} onToggle=${(v) => flip(g.id, v)} />`)}</div>`)}
@@ -109,8 +108,7 @@ export function LevelsPage({ course, back }) {
   const flip = (l, on) => { if (!on && p.levels.length === 1 && p.levels[0] === l) return;
     update(() => { const pr = progress(course.id); pr.levels = LEVELS.filter((x) => (x === l ? on : pr.levels.includes(x))); }); };
   return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${() => { fromSub = true; back(); }} />
-    <h1 class="title t-heading-h2">${t('settings.levels')}</h1>
+    <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('settings.levels')} />
     <div class="card settings-card">${LEVELS.map((l) => html`<${SettingsRow} key=${l} title=${`${l} · ${t('levels.' + l)}`} light trailing="toggle"
       sub=${html`${t('levels.desc.' + l)}<br />${pn(counts[l] || 0, 'words')}`}
       on=${p.levels.includes(l)} onToggle=${(v) => flip(l, v)} />`)}</div>
@@ -135,8 +133,7 @@ function CollapsingTitle({ text }) {
 
 // Страница настроек: «Назад», заголовок H2, белые карточки (как 4.2c, 4.2d). Въезжает справа, назад — настройки въезжают слева.
 const SubPage = ({ title, back, children }) => html`<${Screen} cls="screen--tab screen--from-right">
-  <${TopBar} onBack=${() => { fromSub = true; back(); }} />
-  <h1 class="title t-heading-h2">${title}</h1>${children}</${Screen}>`;
+  <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${title} />${children}</${Screen}>`;
 
 // 4.2f «Мова інтерфейсу», «Вивчаю», «Англійська» (09.12.2026; раньше листы снизу): варианты списком, у выбранного — галочка; меняется сразу.
 export function PickPage({ course, route, back }) {
