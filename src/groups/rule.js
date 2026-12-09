@@ -49,7 +49,7 @@ function More({ group, item, m }) {
         <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span></div>
         ${f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         <div class="gram-formula t-label-15 rule-kind__formula">${f.formula}</div>
-        <div class="rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>
+        <div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>
       </div>`)}</div></section>
     ${m.markers && html`<section class="card-section"><${Overline} cls="card-section__title">${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
       <div class="card card--pad"><div class="rule-marks">${m.markers.map(([en, tr]) => html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${en}</span> — <span class="tr">${L(tr)}</span></div>`)}</div></div></section>`}
