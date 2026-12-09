@@ -34,13 +34,13 @@ function stats(course, g) {
   return s.status === 'fresh' ? { ...s, subtitle: pn(s.total, 'rules') } : s;
 }
 
-// Подробный текст правила (rule-details.js; макет 3.15, 08.12.2026): случаи с примерами, четыре вида предложений, маркеры с переводом
+// Подробный текст правила (rule-details.js; макет 3.15, 08.12.2026): случаи с примерами (с 09.12.2026 — маркированный список одним шрифтом, без линий), четыре вида предложений, маркеры с переводом
 const ex1 = (en, tr) => ({ en, uk: tr ? tr.uk : '', ru: tr ? tr.ru : '' });
 const Divided = ({ items }) => items.map((x, i) => html`${i > 0 && html`<div class="rule-div"></div>`}${x}`);
 function More({ group, item, m }) {
   return html`
     <div class="card card--pad rule-more"><${Overline}>${t('grammar.use')}</${Overline}>
-      <${Divided} items=${m.uses.map(([h, en, tr]) => html`<div class="rule-case"><div class="t-label-16-strong">${L(h)}</div><${Example} ex=${ex1(en, tr)} hl=${[]} /></div>`)} /></div>
+      <ul class="rule-cases">${m.uses.map(([h, en, tr]) => html`<li class="rule-case t-body-16"><div>${L(h)}</div><${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>
     <div class="card card--pad rule-more"><${Overline}>${t('grammar.forms')}</${Overline}>
       <${Divided} items=${m.forms.map((f) => html`<div class="rule-kind">
         <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${f.tag}</span><span class="t-label-16-strong">${L(f.title)}</span></div>
