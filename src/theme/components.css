@@ -617,7 +617,7 @@ button.card { width: 100%; text-align: left; }
 .rule-case { position: relative; padding-left: 16px; display: flex; flex-direction: column; gap: 2px; }
 .rule-case::before { content: '•'; position: absolute; left: 0; top: 0; }
 .rule-case__head { font-weight: 600; color: var(--text-primary); }   /* случай — жирным (09.12.2026) */
-.rule-pair { gap: 8px; }   /* карточка правила и «Коли вживаємо» через 8, плашка посередине (заходит на 10 на обе), как «≈ синоніми» */
+/* карточка правила и «Коли вживаємо» — как «≈ синоніми» в .rel__pair: без gap, плашка 28 с полями −10 даёт между карточками 8 */
 .rule-uses { padding-top: 22px; }
 .rule-case .example { gap: 2px; }
 .rule-case .example__en, .rule-case .example .tr { font-size: 16px; font-weight: 400; line-height: 22px; letter-spacing: 0; }
