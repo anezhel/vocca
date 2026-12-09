@@ -16,10 +16,15 @@ import { Screen, Title, Button, Icon, Stat, Modal, cx } from '../ui/kit.js';
 // Вид «Практика» при возврате (просьба дизайнера, 26.11.2026): открыли добірку из раскрытых «Добірки слів» / «Граматика»,
 // закрыли крестиком — те же блоки и темы раскрыты, прокрутка та же. Помним для этой «Практика» в стеке (route.n): переход
 // с нижнего меню или «Закінчити» создаёт новую — она открывается свёрнутой, как раньше.
-const view = { n: null, open: {}, shown: {}, lv: {}, y: 0 };
+const view = { n: null, sec: null, shown: {}, lv: {}, y: 0 };
 
 export function Today({ course, go, toast, route = {} }) {
-  if (view.n !== route.n) Object.assign(view, { n: route.n, open: {}, shown: {}, lv: {}, y: 0 });
+  if (view.n !== route.n) Object.assign(view, { n: route.n, sec: null, shown: {}, lv: {}, y: 0 });
+  // Открыт только один список (просьба дизайнера, 09.12.2026): открыли «Граматику» — «Добірки слів» и «Часи» свернулись.
+  // Свёрнутый список закрывает и всё внутри: при следующем открытии уровни и темы свёрнуты.
+  const [sec, setSec0] = useState(view.sec);
+  const setSec = (v) => { if (view.sec && view.sec !== v) { view.shown[view.sec] = {}; view.lv[view.sec] = {}; } view.sec = v; setSec0(v); };
+  const secProps = (section) => ({ open: sec === section, onOpen: (on) => setSec(on ? section : null) });
   useEffect(() => { if (view.y) { const y = view.y; view.y = 0; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
   const p = progress(course.id);
   const goal = dayGoal(course);
@@ -60,10 +65,10 @@ export function Today({ course, go, toast, route = {} }) {
     </div>
     <div class="cta-wrap">${main}</div>
     <div class="practice-rows">
-      ${feature('groups') && course.groupList?.length > 0 && html`<${Topics} course=${course} go=${go} section="words" icon="grid" title="today.collections" sub="today.groupsSub" toast=${toast} />`}
-      <${Topics} course=${course} go=${go} section="grammar" icon="doc" title="today.grammar" sub="today.grammarSub" tone="mint" soon="today.grammarSoon" toast=${toast} />
+      ${feature('groups') && course.groupList?.length > 0 && html`<${Topics} course=${course} go=${go} section="words" ...${secProps('words')} icon="grid" title="today.collections" sub="today.groupsSub" toast=${toast} />`}
+      <${Topics} course=${course} go=${go} section="grammar" ...${secProps('grammar')} icon="doc" title="today.grammar" sub="today.grammarSub" tone="mint" soon="today.grammarSoon" toast=${toast} />
       ${/* «Часи» — своя карточка после «Граматики», розовая (решение дизайнера, 02.12.2026): Present / Past / Future Tense, внутри Simple … Perfect Continuous */ ''}
-      <${Topics} course=${course} go=${go} section="tenses" icon="clock" title="today.tenses" sub="today.tensesSub" tone="pink" toast=${toast} />
+      <${Topics} course=${course} go=${go} section="tenses" ...${secProps('tenses')} icon="clock" title="today.tenses" sub="today.tensesSub" tone="pink" toast=${toast} />
     </div>
     <div class="card learned-levels">
       <div class="learned-levels__top"><span class="t-label-16-strong">${t('today.stats')}</span></div>
@@ -113,13 +118,14 @@ function ruleRows(list, tp) {
 
 // Строка «Добірки слів» / «Граматика» с раскрывающимися темами. Тем нет — строка показывает тост (soon), если он задан.
 // Под темами — чёрная кнопка «Тренажер» (решение дизайнера, 25.11.2026, макет 2.1c).
-function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast }) {
-  const [open, setOpen0] = useState(!!view.open[section]);
+function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast, open, onOpen }) {
   const [shown, setShown0] = useState(view.shown[section] || {});
   const [lvOpen, setLv0] = useState(view.lv[section] || {});
-  const setLv = (v) => { view.lv[section] = v; setLv0(v); };
-  const setOpen = (v) => { view.open[section] = v; setOpen0(v); };
+  // в каждом списке открыт один пункт: открыли другой — прежний свернулся; свернули уровень — свернулись и его темы (09.12.2026)
   const setShown = (v) => { view.shown[section] = v; setShown0(v); };
+  const setLv = (v) => { view.lv[section] = v; setLv0(v); setShown({}); };
+  const setOpen = (v) => { if (!v) { setShown({}); setLv({}); } onOpen(v); };
+  useEffect(() => { if (!open) { setShown0({}); setLv0({}); } }, [open]);   // свернули (в том числе потому, что открыли другой список)
   const go = (...a) => { view.y = scrollY; go0(...a); };   // запомнить прокрутку перед уходом с «Практика»
   const blocks = topicsOf(course, section);
   const size = practicePrefs(course).size;
@@ -137,7 +143,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast 
   const block = (b) => {
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
-        <button class="coll-block__head" aria-expanded=${on} onClick=${() => setShown({ ...shown, [b.id]: !on })}>
+        <button class="coll-block__head" aria-expanded=${on} onClick=${() => setShown(on ? {} : { [b.id]: true })}>
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
           <span class="ib ib--grey" style="--ib:40px">${chev(on)}</span></button>
         ${on && html`<div class="coll-rows">${b.items.map(({ g, s, k, rule }, i) => html`${rule && rule.head && rule.head !== (b.items[i - 1] || {}).rule?.head && html`<div key=${'h' + rule.head} class="coll-sub t-overline">${rule.head}</div>`}<div key=${rule ? rule.id : g.id} class="coll-row">
@@ -159,7 +165,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast 
       ? html`<div class="coll-levels">${LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => {
         const lo = !!lvOpen[l];
         return html`<div key=${'lv' + l} class="card coll-list coll-level">
-          <button class="coll-block__head coll-level__head" aria-expanded=${lo} onClick=${() => setLv({ ...lvOpen, [l]: !lo })}>
+          <button class="coll-block__head coll-level__head" aria-expanded=${lo} onClick=${() => setLv(lo ? {} : { [l]: true })}>
             <span class="t-label-16-strong">${t('today.level', { l })}</span><span class="grow"></span>
             <span class="ib ib--grey" style="--ib:40px">${chev(lo)}</span></button>
           ${lo && bs.map(block)}</div>`;
