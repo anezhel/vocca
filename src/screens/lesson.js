@@ -211,7 +211,16 @@ export function oneDef(texts, word) {
 // Порядок в «В чём разница» — как в карточках и примерах (решение дизайнера, 08.12.2026): сначала само слово (все значения),
 // потом связанные слова в том же порядке, что карточки (+ частка → ступені → синоніми → антоніми…, внутри — по уровню).
 // Вступление без «слово — …» остаётся в начале своего пояснения. Слово из двух добірок описано один раз — в первой.
-export function orderDef(texts, word, targets) {
+// trs — переводы, которые показаны на странице: { слово: «перевод на карточке» } (09.12.2026). Описываем только эти значения:
+// на странице near у close — только «близкий» (карточка), без «закрывать»; у самого слова — значения из перевода наверху, в том же порядке.
+// Для каждого значения карточки берём лучшие описания: точно то же значение → общее слово → общий корень (4 буквы).
+// Ни одно описание не совпало — оставляем первое.
+const toks = (s) => ((s || '').toLowerCase().match(/[a-zа-яёіїєґ’']{3,}/g) || []);
+const norm = (s) => toks(s).join(' ');
+const tier = (def, m) => (norm(def) === norm(m) ? 3 : toks(def).some((x) => toks(m).includes(x)) ? 2
+  : toks(def).some((x) => toks(m).some((y) => y.slice(0, 4) === x.slice(0, 4))) ? 1 : 0);
+const meaningIx = (def, tr) => { const ms = (tr || '').split(';'); let best = -1, bt = 0; ms.forEach((m, i) => { const t = tier(def, m); if (t > bt) { bt = t; best = i; } }); return best; };
+export function orderDef(texts, word, targets, trs) {
   const key = (word || '').toLowerCase();
   const headOf = (b) => { const m = (b[0] || '').match(HEAD); return m ? m[0].slice(0, -3).trim().toLowerCase() : null; };
   const isOwn = (b) => headOf(b) === key && !/^[A-Za-z]/.test((b[0] || '').slice(key.length + 3));   // «hot — hotter — hottest» — формы, не описание
@@ -221,8 +230,21 @@ export function orderDef(texts, word, targets) {
     return i < 0 ? targets.length : i;
   };
   const split = (t) => t.split('\n').reduce((bl, line) => { if (!bl.length || HEAD.test(line)) bl.push([]); bl[bl.length - 1].push(line); return bl; }, []);
-  const all = texts.map(split);
-  const own = all.flatMap((bls) => bls.filter(isOwn));
+  let all = texts.map(split);
+  const defOf = (b) => (b[0] || '').replace(HEAD, '').replace(/\.\s*$/, '');
+  if (trs) {
+    const heads = {};
+    all.forEach((bls) => bls.forEach((b) => { const h = headOf(b); if (h && trs[h] != null && (h !== key || isOwn(b))) (heads[h] = heads[h] || []).push(b); }));
+    const drop = new Set();
+    for (const [h, bs] of Object.entries(heads)) {
+      const hit = new Set();
+      for (const m of trs[h].split(';')) { const sc = bs.map((b) => tier(defOf(b), m)); const top = Math.max(0, ...sc); if (top) bs.forEach((b, i) => sc[i] === top && hit.add(b)); }
+      (hit.size ? bs.filter((b) => !hit.has(b)) : bs.slice(1)).forEach((b) => drop.add(b));
+    }
+    all = all.map((bls) => bls.filter((b) => !drop.has(b)));
+  }
+  let own = all.flatMap((bls) => bls.filter(isOwn));
+  if (trs && trs[key]) own = own.map((b, j) => ({ b, j, k: meaningIx(defOf(b), trs[key]) })).sort((a, c) => (a.k - c.k) || (a.j - c.j)).map((x) => x.b);
   // слово из двух добірок (boiling — синоніми и сильні слова) описываем один раз — в первой
   // описываем только слова, которые есть на странице (само слово и слова карточек; 08.12.2026): в зеркальной карточке
   // after ↔ before строка before → after, later — later на странице after нет, его описание убираем.
@@ -286,6 +308,13 @@ const titleBold = (title, link) => {
   const i = link ? title.indexOf(link) : -1;
   return i < 0 ? title : html`${title.slice(0, i)}<b class="overline-b">${link}</b>${title.slice(i + link.length)}`;
 };
+// переводы, показанные на странице: само слово (наверху) и слова карточек добірок
+export function shownTr(w, rel, lang) {
+  const tr = (x) => (x ? (lang ? x[lang] : L(x)) || '' : '');
+  const m = { [(w.w || '').toLowerCase()]: tr(w.tr) };
+  for (const r of rel) for (const t of r.targets) if (t.w) { const k = t.w.toLowerCase(); m[k] = [m[k], tr(t.tr)].filter(Boolean).join('; '); }
+  return m;
+}
 function Examples({ w, rel, verb, own, ownCard, def }) {
   const ex = rel.length ? lessonExamples(rel, w, own && !ownCard ? own : null, verb ? verb.ex : null) : [];
   const hl = [w.w, ...rel.flatMap((r) => r.targets.map((x) => x.w).filter(Boolean))];
@@ -307,7 +336,7 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
     ${def}
     ${/* «У чому різниця» (или своя подпись добірки) — над карточкой, как «Приклади»; в карточке заголовка нет (просьба дизайнера, 06.12.2026) */ ''}
     ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${titleBold(noteTitle, one && one.link)}</${Overline}><div class="card card--lesson card--def">
-      ${orderDef(oneDef(notes.map((n) => L(n)), w.w), w.w, rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.targets.map((t) => t.w))).map((n) => html`<${Note} text=${n} noEx />`)}</div></div>`}`;
+      ${orderDef(oneDef(notes.map((n) => L(n)), w.w), w.w, rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.targets.map((t) => t.w)), shownTr(w, rel)).map((n) => html`<${Note} text=${n} noEx />`)}</div></div>`}`;
 }
 
 // 2.3b · Новое слово — неправильный глагол (макет 20.11.2026): под карточкой слова чип «3 форми дієслова» и три карточки V1–V3,
