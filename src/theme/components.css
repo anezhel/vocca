@@ -611,7 +611,6 @@ button.card { width: 100%; text-align: left; }
 .rule .word-main .t-word-xl { overflow-wrap: anywhere; }
 /* подробное правило (макет 3.15, 08.12.2026): случаи и виды предложений через линию 18, маркеры списком */
 .rule-more .overline { margin-bottom: 16px; }
-.rule-div { height: 1px; background: var(--border-muted); margin: 18px 0; }
 /* «Коли вживаємо» — маркированный список одним шрифтом Body/16, без жирного и без линий (просьба дизайнера, 09.12.2026; макет 3.15) */
 .rule-cases { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .rule-case { position: relative; padding-left: 16px; display: flex; flex-direction: column; gap: 2px; }
@@ -623,6 +622,7 @@ button.card { width: 100%; text-align: left; }
 .rule-case .example__en, .rule-case .example .tr { font-size: 16px; font-weight: 400; line-height: 22px; letter-spacing: 0; }
 .rule-case .example__en { color: var(--text-secondary); }   /* пример — как перевод: размер и цвет (09.12.2026) */
 .rule-kind { display: flex; flex-direction: column; gap: 12px; }
+.rule-cards { display: flex; flex-direction: column; gap: 8px; }   /* «Як утворюється» — 4 карточки через 8, как карточка правила и «Коли вживаємо» (09.12.2026) */
 .rule-kind__head { display: flex; align-items: center; gap: 10px; }
 /* метки + ? − be — 28, 15 px, поля 8, не уже 28 (09.12.2026: в PR #313 было 40 / 22 — дизайнер попросила в 1,5 раза меньше; макет 3.15) */
 .rule-kind__head .verb-form__tag { margin-top: 0; height: 28px; min-width: 28px; padding: 0 8px; justify-content: center; font-size: 15px; line-height: 1; border-radius: 14px; }
