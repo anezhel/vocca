@@ -6,7 +6,7 @@ import { Sheet, SheetHead, Button, Icon, cx } from '../ui/kit.js';
 import { update } from '../core/store.js';
 import { t } from '../i18n/index.js';
 
-const KINDS = ['translation', 'example', 'grammar', 'audio', 'other'];
+export const KINDS = ['translation', 'example', 'grammar', 'audio', 'other'];
 export function ReportSheet({ course, onClose, toast }) {
   const [kind, setKind] = useState('translation');
   const [text, setText] = useState('');

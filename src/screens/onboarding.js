@@ -91,7 +91,7 @@ function Wheel({ values, value, onChange }) {
     onClick=${(e) => e.currentTarget.parentNode.scrollTo({ top: values.indexOf(v) * H, behavior: 'smooth' })}>${v}</div>`)}</div>`;
 }
 const pad = (n) => String(n).padStart(2, '0');
-function TimeSheet({ value, onApply, onClose }) {
+export function TimeSheet({ value, onApply, onClose }) {
   const [h, m] = value.split(':');
   const [hh, setH] = useState(h), [mm, setM] = useState(pad(Math.round(+m / 5) * 5 % 60));
   return html`<${Sheet} onClose=${onClose}>
