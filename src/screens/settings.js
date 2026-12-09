@@ -7,8 +7,8 @@ import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
-import { ReminderRows } from './onboarding.js';
-import { ReportSheet } from './word-menu.js';
+import { TimeSheet } from './onboarding.js';
+import { KINDS } from './word-menu.js';
 import { REL_ORDER } from './lesson.js';
 
 // «Показувати до слова» (решение дизайнера, 29.11.2026; макет 4.2c): «3 форми дієслів» и все добірки, которые бывают в карточке слова
@@ -35,15 +35,15 @@ const SECTIONS = [
     { id: 'autoplay', icon: 'speaker', toggle: (s) => s.autoplay, put: (v) => set((s) => { s.autoplay = v; }) },
     // «Нагадування»: включить / выключить, время — в листе (уведомления пока не приходят: нужен сервер)
     { id: 'reminders', icon: 'bell', show: () => feature('reminders'), toggle: (s) => s.reminder.on, put: (v) => set((s) => { s.reminder = { ...s.reminder, on: v }; }) },
-    { id: 'reminderTime', icon: 'clock', show: () => feature('reminders') && getState().reminder.on, value: (s) => s.reminder.time, sheet: 'reminder' },
+    { id: 'reminderTime', icon: 'clock', show: () => feature('reminders') && getState().reminder.on, value: (s) => s.reminder.time, page: 'settings-reminder' },
   ]],
   ['account', [
     { id: 'accountRow', icon: 'user', sub: 'accountSub', show: () => feature('account'), soon: true },
   ]],
   ['data', [
-    { id: 'howItWorks', icon: 'info', sheet: 'how' },
-    // «Повідомити про помилку» — перенесено из меню «⋯» занятия (решение дизайнера, 05.12.2026)
-    { id: 'report', icon: 'flag', sheet: 'report' },
+    // «Як працює повторення» убрано (09.12.2026, решение дизайнера)
+    // «Повідомити про помилку» — перенесено из меню «⋯» занятия (решение дизайнера, 05.12.2026); с 09.12.2026 — страница 4.2h
+    { id: 'report', icon: 'flag', page: 'settings-report' },
   ]],
   ['about', [
     { id: 'terms', icon: 'doc', show: () => !!CONFIG.links.terms, link: 'terms' },
@@ -63,9 +63,9 @@ export function Settings({ course, route, go, toast }) {
     if (r.toggle) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="toggle" on=${r.toggle(s)} onToggle=${r.put} />`;
     if (r.soon) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="soon" dim />`;
     if (r.link) return html`<${SettingsRow} icon=${r.icon} title=${title} trailing="external" onClick=${() => window.open(CONFIG.links[r.link], '_blank')} />`;
-    return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} value=${r.value ? r.value(s, course, p) : null} onClick=${() => (r.page ? go(r.page) : setOpen(r.sheet || r.id))} />`;
+    // все пункты открываются страницей справа, как «Рівні» (решение дизайнера, 09.12.2026; раньше — листы снизу)
+    return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} value=${r.value ? r.value(s, course, p) : null} onClick=${() => (r.page ? go(r.page) : go('settings-pick', { id: r.id }))} />`;
   };
-  const picker = SECTIONS.flatMap(([, rows]) => rows).find((r) => r.id === open && r.pick);
   const close = () => setOpen(null);
   return html`<${Screen} cls=${'screen--tab' + (enter ? ' ' + enter : '')}>
     <${CollapsingTitle} text=${t('settings.title')} />
@@ -77,24 +77,9 @@ export function Settings({ course, route, go, toast }) {
     <button class="card danger-btn t-label-16-regular" onClick=${() => setOpen('reset')}><span class="ib ib--white" style="--ib:40px"><${Icon} name="refresh" size=${20} /></span>${t('settings.reset')}</button>
     <p class="t-label-12 muted center version">${t('settings.version', { v: CONFIG.version })}</p>
 
-    ${picker && html`<${PickSheet} title=${t('settings.' + picker.id)} options=${picker.pick(course)} value=${picker.get(s, p)} onPick=${picker.put} onClose=${close} />`}
-    ${open === 'reminder' && html`<${ReminderSheet} onClose=${close} />`}
-    ${open === 'report' && html`<${ReportSheet} course=${course} onClose=${close} toast=${toast} />`}
-    ${open === 'how' && html`<${Sheet} onClose=${close}><div class="sheet__head"><div class="t-heading-h2">${t('settings.howTitle')}</div></div>
-      <p class="t-body-16 pre-line">${t('settings.howTextV2')}</p><${Button} variant="dark" label=${t('common.gotIt')} onClick=${close} /></${Sheet}>`}
     ${open === 'reset' && html`<${ConfirmSheet} title=${t('settings.resetTitle')} text=${t('settings.resetText')} yes=${t('settings.resetYes')} no=${t('common.cancel')} danger
       onYes=${() => { resetCourse(course.id); update((st) => { st.onboarded = false; }); close(); go('welcome', {}, true); }} onNo=${close} />`}
   </${Screen}>`;
-}
-
-// Лист «Час нагадування»: те же варианты, что на шаге 1.6, применяются кнопкой «Застосувати»
-function ReminderSheet({ onClose }) {
-  const [value, setValue] = useState(() => ({ ...getState().reminder }));
-  return html`<${Sheet} onClose=${onClose}>
-    <${SheetHead} title=${t('settings.reminderTime')} onClose=${onClose} />
-    <div class="sheet__scroll"><${ReminderRows} value=${value} onChange=${setValue} /></div>
-    <${ApplyButton} onClick=${() => { update((s) => { s.reminder = value; }); onClose(); }} />
-  </${Sheet}>`;
 }
 
 // 4.2c «Показувати до слова» (решение дизайнера, 29.11.2026): отдельная страница, въезжает справа, как в настройках iPhone.
@@ -146,4 +131,58 @@ function CollapsingTitle({ text }) {
   return html`<div class="top-space"></div>
     <div ref=${ref}><${Title} main=${text} /></div>
     <div class=${'nav-small' + (small ? ' nav-small--on' : '')} aria-hidden=${small ? 'false' : 'true'}><span class="t-title-m">${text}</span></div>`;
+}
+
+// Страница настроек: «Назад», заголовок H2, белые карточки (как 4.2c, 4.2d). Въезжает справа, назад — настройки въезжают слева.
+const SubPage = ({ title, back, children }) => html`<${Screen} cls="screen--tab screen--from-right">
+  <${TopBar} onBack=${() => { fromSub = true; back(); }} />
+  <h1 class="title t-heading-h2">${title}</h1>${children}</${Screen}>`;
+
+// 4.2f «Мова інтерфейсу», «Вивчаю», «Англійська» (09.12.2026; раньше листы снизу): варианты списком, у выбранного — галочка; меняется сразу.
+export function PickPage({ course, route, back }) {
+  const s = getState(), p = progress(course.id);
+  const r = SECTIONS.flatMap(([, rows]) => rows).find((x) => x.id === route.id && x.pick);
+  if (!r) return null;
+  const cur = r.get(s, p);
+  const title = r.id === 'variant' && course.variantTitle ? L(course.variantTitle) : t('settings.' + r.id);
+  return html`<${SubPage} title=${title} back=${back}>
+    <div class="card settings-card">${r.pick(course).map((o) => html`<${SettingsRow} key=${o.value} title=${o.label} sub=${o.sub} trailing="check" on=${o.value === cur}
+      onClick=${() => o.value !== cur && r.put(o.value)} />`)}</div></${SubPage}>`;
+}
+
+// 4.2g «Час нагадування» (09.12.2026): переключатель «Нагадування», ниже «Час» — Ранок / День / Вечір и «Свій час» (колесо — лист, как раньше).
+export function ReminderPage({ back }) {
+  const r = getState().reminder;
+  const [wheel, setWheel] = useState(false);
+  const put = (patch) => update((s) => { s.reminder = { ...s.reminder, ...patch }; });
+  const presets = CONFIG.reminderTimes.map(([time]) => time);
+  const own = !presets.includes(r.time);
+  const ownTime = own ? r.time : r.custom || '21:30';
+  return html`<${SubPage} title=${t('settings.reminderTime')} back=${back}>
+    <div class="card settings-card"><${SettingsRow} title=${t('reminder.on')} sub=${t('reminder.onSub')} trailing="toggle" on=${r.on} onToggle=${(v) => put({ on: v })} /></div>
+    <div class="t-overline overline">${t('settings.timeHead')}</div>
+    <div class=${'card settings-card' + (r.on ? '' : ' is-dim')}>
+      ${CONFIG.reminderTimes.map(([time, name]) => html`<${SettingsRow} key=${time} title=${t('reminder.' + name)} sub=${time.replace(/^0/, '')} trailing="check" on=${r.time === time} dim=${!r.on}
+        onClick=${() => put({ time })} />`)}
+      <${SettingsRow} title=${t('reminder.own')} sub=${ownTime.replace(/^0/, '')} value=${own ? html`<${Icon} name="check" size=${20} />` : null} dim=${!r.on} onClick=${() => setWheel(true)} />
+    </div>
+    ${wheel && html`<${TimeSheet} value=${ownTime} onApply=${(time) => put({ time, custom: time })} onClose=${() => setWheel(false)} />`}
+  </${SubPage}>`;
+}
+
+// 4.2h «Повідомити про помилку» (09.12.2026; раньше лист): «Що не так?» — варианты с галочкой, комментарий, «Надіслати».
+// Сервера нет — сообщения хранятся на устройстве (state.reports).
+export function ReportPage({ course, back, toast }) {
+  const [kind, setKind] = useState('translation');
+  const [text, setText] = useState('');
+  const send = () => {
+    update((s) => { s.reports = s.reports || []; s.reports.push({ course: course.id, kind, text: text.trim(), at: Date.now() }); });
+    toast && toast(t('menu.reportDone')); fromSub = true; back();
+  };
+  return html`<${SubPage} title=${t('settings.report')} back=${back}>
+    <div class="t-overline overline">${t('menu.reportTitle')}</div>
+    <div class="card settings-card">${KINDS.map((k) => html`<${SettingsRow} key=${k} title=${t('menu.k_' + k)} trailing="check" on=${kind === k} onClick=${() => setKind(k)} />`)}</div>
+    <textarea class="card report-text report-text--page t-label-16" rows="3" placeholder=${t('menu.reportPh')} value=${text} onInput=${(e) => setText(e.target.value)}></textarea>
+    <${Button} variant="dark" label=${t('menu.send')} onClick=${send} />
+  </${SubPage}>`;
 }

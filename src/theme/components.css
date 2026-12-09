@@ -171,6 +171,7 @@ button.card { width: 100%; text-align: left; }
 .srow__value { white-space: nowrap; }
 .srow__chev { color: var(--text-tertiary); display: grid; }
 .srow--dim { opacity: .55; }
+.srow__check { width: 20px; height: 20px; color: var(--text-primary); display: grid; flex: none; }   /* выбранный вариант на странице настроек (09.12.2026) */
 .srow__glyph { font-size: 17px; font-weight: 500; line-height: 1; color: var(--text-primary); }   /* значок добірки (≈, ↔, +, V) — «Показувати до слова» */
 .danger-btn { padding: 18px; text-align: center; background: var(--bg-danger); color: var(--text-danger); box-shadow: none; margin-top: var(--space-8); }
 .version { margin-top: var(--space-4); }
@@ -663,3 +664,5 @@ button.card { width: 100%; text-align: left; }
 /* 09.12.2026: полоса белая (bg/surface; было — фон экрана 85 % с размытием); заголовок проявляется из прозрачного и размытого */
 .nav-small > span { opacity: 0; filter: blur(8px); transform: translateY(4px); transition: opacity .3s ease, filter .3s ease, transform .3s ease; }
 .nav-small--on > span { opacity: 1; filter: blur(0); transform: none; }
+/* «Повідомити про помилку» — страница (09.12.2026; макет 4.2h): комментарий белой карточкой, под ним «Надіслати» */
+.report-text.report-text--page { display: block; width: 100%; margin: var(--space-16) 0; padding: 14px 16px; border: 0; resize: none; background: var(--bg-surface); }

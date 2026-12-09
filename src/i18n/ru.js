@@ -119,6 +119,7 @@ export default {
     returnText: 'Слово в выученных и больше не показывается. Вернуть его в изучение? Оно снова появится в занятиях со статусом «учу».', learnedOf: '{a} из {b}',
   },
   settings: {
+    timeHead: 'Время',
     title: 'Настройки', learning: 'Учёба', sound: 'Звук и напоминания', look: 'Оформление', account: 'Аккаунт', data: 'Данные', about: 'О приложении',
     uiLang: 'Язык интерфейса', course: 'Учу', variant: 'Английский', variantSub: 'произношение и слова', levels: 'Уровни', relShow: 'Показывать к слову', relAll: 'Все', relNone: 'Ничего',
     perDay: 'Слов в день', perDaySub: 'новые и повторения', newPerDay: 'Новых слов', newPerDaySub: 'не больше за день', newGoal: 'Новых слов в день', newGoalSub: 'цель на день', repeatGoal: 'Повторений в день', repeatGoalSub: 'цель на день', reminderTime: 'Время напоминания',

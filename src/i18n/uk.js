@@ -119,6 +119,7 @@ export default {
     returnText: 'Слово у вивчених і більше не показується. Повернути його у вивчення? Воно знову з’явиться в заняттях зі статусом «вчу».', learnedOf: '{a} з {b}',
   },
   settings: {
+    timeHead: 'Час',
     title: 'Налаштування', learning: 'Навчання', sound: 'Звук і нагадування', look: 'Оформлення', account: 'Акаунт', data: 'Дані', about: 'Про застосунок',
     uiLang: 'Мова інтерфейсу', course: 'Вивчаю', variant: 'Англійська', variantSub: 'вимова й слова', levels: 'Рівні', relShow: 'Показувати до слова', relAll: 'Усі', relNone: 'Нічого',
     perDay: 'Слів на день', perDaySub: 'нові й повторення', newPerDay: 'Нових слів', newPerDaySub: 'щонайбільше за день', newGoal: 'Нових слів на день', newGoalSub: 'ціль на день', repeatGoal: 'Повторень на день', repeatGoalSub: 'ціль на день', reminderTime: 'Час нагадування',
