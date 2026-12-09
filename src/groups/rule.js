@@ -41,7 +41,7 @@ const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
   ? html`<svg class="rule-tag-ico" width="12" height="12" viewBox="0 0 12 12" aria-label=${tag}><path d=${tag === '+' ? 'M6 1v10M1 6h10' : 'M1 6h10'} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>`
   : tag);
 const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
-      <ul class="rule-cases">${m.uses.map(([h, en, tr]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div><${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
+      <ul class="rule-cases">${m.uses.map(([h, en, tr, d]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div>${d && html`<div class="rule-case__desc">${L(d)}</div>`}<${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
 function More({ group, item, m }) {
   return html`
     <section class="card-section"><${Overline} cls="card-section__title">${t('grammar.forms')}</${Overline}>
