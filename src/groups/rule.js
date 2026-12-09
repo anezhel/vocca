@@ -37,10 +37,10 @@ function stats(course, g) {
 // Подробный текст правила (rule-details.js; макет 3.15, 08.12.2026): случаи с примерами (с 09.12.2026 — маркированный список одним шрифтом, без линий), четыре вида предложений, маркеры с переводом
 const ex1 = (en, tr) => ({ en, uk: tr ? tr.uk : '', ru: tr ? tr.ru : '' });
 const Divided = ({ items }) => items.map((x, i) => html`${i > 0 && html`<div class="rule-div"></div>`}${x}`);
+const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
+      <ul class="rule-cases">${m.uses.map(([h, en, tr]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div><${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
 function More({ group, item, m }) {
   return html`
-    <div class="card card--pad rule-more"><${Overline}>${t('grammar.use')}</${Overline}>
-      <ul class="rule-cases">${m.uses.map(([h, en, tr]) => html`<li class="rule-case t-body-16"><div>${L(h)}</div><${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>
     <div class="card card--pad rule-more"><${Overline}>${t('grammar.forms')}</${Overline}>
       <${Divided} items=${m.forms.map((f) => html`<div class="rule-kind">
         <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${f.tag}</span><span class="t-label-16-strong">${L(f.title)}</span></div>
@@ -55,11 +55,16 @@ function More({ group, item, m }) {
 
 function Item({ group, item }) {
   const m = item.more;
+  // карточка правила и «Коли вживаємо» — парой через 8 с чёрной плашкой посередине, как «≈ синоніми» в добірках (09.12.2026)
   if (m) return html`<div class="verb-stack rule">
-    <div class="card word-main">
-      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
-      <div class="t-word-xl">${item.name}</div>
-      <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
+    <div class="rel__pair rule-pair">
+      <div class="card word-main">
+        <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
+        <div class="t-word-xl">${item.name}</div>
+        <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
+      </div>
+      <div class="rel__chip t-label-12-strong">${t('grammar.use')}</div>
+      <${Uses} m=${m} />
     </div>
     <${More} group=${group} item=${item} m=${m} />
   </div>`;
