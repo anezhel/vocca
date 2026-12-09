@@ -581,7 +581,7 @@ button.card { width: 100%; text-align: left; }
 .coll-rows { padding: calc(var(--space-6) + 1px) 0 var(--space-12); }
 .coll-sub { padding: var(--space-8) var(--space-16) 0 var(--space-20); color: var(--text-secondary); }   /* «Часи»: PRESENT / PAST / FUTURE (26.11.2026) */
 .coll-row + .coll-sub { padding-top: var(--space-16); }
-.coll-levels { display: flex; flex-direction: column; gap: var(--space-8); }   /* каждый уровень «Граматики» — своя карточка, через 8 (01.12.2026) */
+.coll-levels { display: flex; flex-direction: column; gap: var(--space-4); }   /* уровни «Граматики», темы «Добірок слів» и «Часів» — каждая своя карточка, через 4 (09.12.2026; было 8 и одна карточка) */
 .coll-level__head + .coll-block { position: relative; }
 .coll-level__head + .coll-block::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--border-muted); }   /* первая тема под заголовком уровня — через линию */
 .coll-block__head { width: 100%; min-height: 64px; display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-14) var(--space-12) var(--space-20); text-align: left; }

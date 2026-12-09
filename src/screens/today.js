@@ -155,7 +155,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast 
     ${open && html`<div class=${cx('colls', tone && 'colls--' + tone)}>${section === 'grammar'
       // «Граматика» — по уровням (решение дизайнера, 30.11.2026): заголовок «Рівень A1» со счётчиком тем и шевроном, сворачивается;
       // внутри — темы этого уровня (уровень темы — самый низкий из её правил). Пустые уровни не показываем.
-      // Каждый уровень — своя белая скруглённая карточка, между карточками 8 (решение дизайнера, 01.12.2026; было — одна карточка).
+      // Каждый уровень — своя белая скруглённая карточка, между карточками 4 (09.12.2026; с 01.12.2026 было 8, до того — одна карточка).
       ? html`<div class="coll-levels">${LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => {
         const lo = !!lvOpen[l];
         return html`<div key=${'lv' + l} class="card coll-list coll-level">
@@ -164,7 +164,8 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast 
             <span class="ib ib--grey" style="--ib:40px">${chev(lo)}</span></button>
           ${lo && bs.map(block)}</div>`;
       })}</div>`
-      : html`<div class="card coll-list">${blocks.map(block)}</div>`}
+      // «Добірки слів» и «Часи» — каждая тема своей карточкой, как уровни «Граматики» (просьба дизайнера, 09.12.2026; было — одна карточка с линиями)
+      : html`<div class="coll-levels">${blocks.map((b) => html`<div key=${'c' + b.id} class="card coll-list">${block(b)}</div>`)}</div>`}
       <button class="trainer-btn t-label-16-strong" onClick=${trainer}>${t('today.trainer')}</button>
     </div>`}</div>`;
 }
