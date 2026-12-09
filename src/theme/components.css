@@ -623,6 +623,8 @@ button.card { width: 100%; text-align: left; }
 .rule-case .example__en { color: var(--text-secondary); }   /* пример — как перевод: размер и цвет (09.12.2026) */
 .rule-kind { display: flex; flex-direction: column; gap: 24px; }   /* пояснение → формула → примеры через 24 (09.12.2026; было 12) */
 .rule-kind__head + .rule-kind__note { margin-top: -12px; }   /* заголовок → пояснение — 12 */
+.rule-kind__ex { gap: 9px; }   /* примеры в «Як утворюється»: перевод → линия и линия → пример — 9 (09.12.2026; было 18) */
+.rule-kind__ex .example + .example { padding-top: 9px; }
 .rule-cards { display: flex; flex-direction: column; gap: 8px; }   /* «Як утворюється» — 4 карточки через 8, как карточка правила и «Коли вживаємо» (09.12.2026) */
 .rule-kind__head { display: flex; align-items: center; gap: 10px; }
 /* метки + ? − be — 28, 15 px, поля 8, не уже 28 (09.12.2026: в PR #313 было 40 / 22 — дизайнер попросила в 1,5 раза меньше; макет 3.15) */
