@@ -2,6 +2,7 @@
 // Если у правила есть запись здесь, экран правила (groups/rule.js) показывает её вместо колонок таблицы:
 //   uses    — «Коли вживаємо»: случай (заголовок) + пример с переводом;
 //   forms   — «Як утворюється»: метка, заголовок, пояснение, формула (строки через \n), примеры (перевод — по желанию);
+//             формулы — местоимения + V1 / V2 / V3 / V-ing (I / you / we / they + V1; he / she / it + V1 + s), без S и Verb (09.12.2026)
 //   markers — «Маркери часу»: слово — перевод; markersTitle — свой заголовок блока.
 // Карточка «Приклади» при этом не показывается (примеры — в случаях). «Не плутай з …» — из таблицы.
 // Переводы без рода: «ми», «ви», «вона», «він», имена.
@@ -23,21 +24,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'S (I, you, we, they) + Verb\nS (he, she, it) + Verb -s',
+        formula: 'I / you / we / they + V1\nhe / she / it + V1 + s',
         ex: [
           ['I work from home.', u('Я працюю з дому.', 'Я работаю из дома.')],
           ['She speaks three languages.', u('Вона розмовляє трьома мовами.', 'Она говорит на трёх языках.')],
           ['They live near the park.', u('Вони живуть біля парку.', 'Они живут возле парка.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Використовуємо допоміжне дієслово do / does.', 'Используем вспомогательный глагол do / does.'),
-        formula: 'Do + S (I, you, we, they) + Verb ?\nDoes + S (he, she, it) + Verb ?',
+        formula: 'Do + I / you / we / they + V1?\nDoes + he / she / it + V1?',
         ex: [
           ['Do you like coffee?', u('Ти любиш каву?', 'Ты любишь кофе?')],
           ['Does she work here?', u('Вона тут працює?', 'Она здесь работает?')],
           ['Do they play football?', u('Вони грають у футбол?', 'Они играют в футбол?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово do not (don’t) і does not (doesn’t).', 'Используем вспомогательный глагол do not (don’t) и does not (doesn’t).'),
-        formula: 'S (I, you, we, they) + don’t + Verb\nS (he, she, it) + doesn’t + Verb',
+        formula: 'I / you / we / they + don’t + V1\nhe / she / it + doesn’t + V1',
         ex: [
           ['I don’t eat meat.', u('Я не їм м’яса.', 'Я не ем мясо.')],
           ['He doesn’t drive.', u('Він не водить машину.', 'Он не водит машину.')],
