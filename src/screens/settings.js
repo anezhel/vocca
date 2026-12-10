@@ -41,17 +41,28 @@ const SECTIONS = [
   ['account', [
     { id: 'accountRow', icon: 'user', sub: 'accountSub', show: () => feature('account'), soon: true },
   ]],
-  ['data', [
-    // «Як працює повторення» убрано (09.12.2026, решение дизайнера)
-    // «Повідомити про помилку» — перенесено из меню «⋯» занятия (решение дизайнера, 05.12.2026); с 09.12.2026 — страница 4.2h
-    { id: 'report', icon: 'flag', page: 'settings-report' },
-  ]],
-  ['about', [
-    { id: 'terms', icon: 'doc', show: () => !!CONFIG.links.terms, link: 'terms' },
-    { id: 'privacy', icon: 'shield', show: () => !!CONFIG.links.privacy, link: 'privacy' },
-    { id: 'support', icon: 'chat', show: () => !!CONFIG.links.support, link: 'support' },
+  // Блок «Lalis» (10.12.2026, по образцу дизайнера; Figma 4.2): про застосунок, оцінити, поділитися, техпідтримка, політика.
+  // «Повідомити про помилку» (бывший раздел «Дані») теперь открывается из «Техпідтримка» — та же страница 4.2h.
+  ['app', [
+    { id: 'aboutApp', icon: 'info', page: 'settings-about' },
+    // в App Store приложения пока нет — тост; появится адрес в CONFIG.links.appStore — откроется он
+    { id: 'rate', icon: 'star', act: (toast) => (CONFIG.links.appStore ? window.open(CONFIG.links.appStore, '_blank') : toast && toast(t('settings.rateSoon'))), trailing: 'external' },
+    { id: 'share', icon: 'share', act: (toast) => shareApp(toast), trailing: 'none' },
+    { id: 'support', icon: 'chat', page: 'settings-report' },
+    // своя страница с текстом, пока нет адреса на сайте (CONFIG.links.privacy)
+    { id: 'privacy', icon: 'shield', act: (toast, go) => (CONFIG.links.privacy ? window.open(CONFIG.links.privacy, '_blank') : go('settings-privacy')),
+      trailing: () => (CONFIG.links.privacy ? 'external' : 'chevron') },
   ]],
 ];
+
+// «Поділитися застосунком»: системное меню «Поделиться»; нет его — ссылка копируется
+async function shareApp(toast) {
+  const url = location.origin + location.pathname.replace(/index\.html$/, '');
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Lalis', text: t('settings.shareText'), url }); return; }
+    await navigator.clipboard.writeText(url); toast && toast(t('settings.shareCopied'));
+  } catch (e) { /* закрыли меню «Поделиться» — ничего не делаем */ }
+}
 
 export function Settings({ course, route, go, toast }) {
   const s = getState(), p = progress(course.id);
@@ -63,6 +74,8 @@ export function Settings({ course, route, go, toast }) {
     const title = t('settings.' + r.id);
     if (r.toggle) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="toggle" on=${r.toggle(s)} onToggle=${r.put} />`;
     if (r.soon) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="soon" dim />`;
+    if (r.act) { const tr = typeof r.trailing === 'function' ? r.trailing() : r.trailing;
+      return html`<${SettingsRow} icon=${r.icon} title=${title} trailing=${tr} onClick=${() => r.act(toast, go)} />`; }
     if (r.link) return html`<${SettingsRow} icon=${r.icon} title=${title} trailing="external" onClick=${() => window.open(CONFIG.links[r.link], '_blank')} />`;
     // все пункты открываются страницей справа, как «Рівні» (решение дизайнера, 09.12.2026; раньше — листы снизу)
     return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} value=${r.value ? r.value(s, course, p) : null} onClick=${() => (r.page ? go(r.page) : go('settings-pick', { id: r.id }))} />`;
@@ -183,5 +196,23 @@ export function ReportPage({ course, back, toast }) {
     <div class="card settings-card">${KINDS.map((k) => html`<${SettingsRow} key=${k} title=${t('menu.k_' + k)} trailing="check" on=${kind === k} onClick=${() => setKind(k)} />`)}</div>
     <textarea class="card report-text report-text--page t-label-16" rows="3" placeholder=${t('menu.reportPh')} value=${text} onInput=${(e) => setText(e.target.value)}></textarea>
     <${Button} variant="dark" label=${t('menu.send')} onClick=${send} />
+  </${SubPage}>`;
+}
+
+// «Про застосунок» (10.12.2026): название, версия, коротко о приложении, условия — если есть адрес
+export function AboutPage({ back }) {
+  return html`<${SubPage} title=${t('settings.aboutApp')} back=${back}>
+    <div class="card card--pad about-card"><div class="t-heading-h2">Lalis</div>
+      <p class="t-label-13 muted">${t('settings.version', { v: CONFIG.version })}</p>
+      <p class="t-body-16">${t('settings.aboutText')}</p></div>
+    ${CONFIG.links.terms && html`<div class="card settings-card"><${SettingsRow} icon="doc" title=${t('settings.terms')} trailing="external" onClick=${() => window.open(CONFIG.links.terms, '_blank')} /></div>`}
+  </${SubPage}>`;
+}
+
+// «Політика конфіденційності» (10.12.2026): пока нет страницы на сайте — текст здесь. Правда о том, как работает приложение сейчас:
+// сервера нет, всё хранится на устройстве.
+export function PrivacyPage({ back }) {
+  return html`<${SubPage} title=${t('settings.privacyShort')} back=${back}>
+    <div class="card card--pad privacy-text t-body-16">${t('settings.privacyText').split('\n').map((x) => html`<p>${x}</p>`)}</div>
   </${SubPage}>`;
 }

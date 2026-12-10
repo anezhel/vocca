@@ -697,3 +697,7 @@ button.card { width: 100%; text-align: left; }
 .words-search { position: sticky; z-index: 26; top: calc(env(safe-area-inset-top) + 60px); }
 /* После прокрутки (свёрнутый вид, 10.12.2026; макет 4.1c): поиск и фильтр серые (bg/canvas), без тени */
 .words-search--small .search, .nav-small--words .filter-btn { background: var(--bg-canvas); box-shadow: none; }
+/* «Про застосунок» и «Політика конфіденційності» (10.12.2026) */
+.about-card { display: flex; flex-direction: column; gap: var(--space-8); margin-bottom: var(--space-16); }
+.privacy-text { display: flex; flex-direction: column; gap: var(--space-12); }
+.privacy-text p, .about-card p { margin: 0; }
