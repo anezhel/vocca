@@ -2,7 +2,7 @@
 // Отдельный экран 04a «Вивчені слова» убран 18.11.2026 — выученные показывает фильтр «Вивчено».
 // В строках нет меток статуса: звук и стрелка с примерами; у выученных — «Повернути у вивчення».
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
-import { LEVELS } from '../content/index.js';
+import { LEVELS, exShown } from '../content/index.js';
 import { t, L, num, plural } from '../i18n/index.js';
 import { progress } from '../core/store.js';
 import { status } from '../core/srs.js';
@@ -111,7 +111,7 @@ function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
       <span class="ib ib--grey learned-row__chev" style="--ib:40px" role="button" aria-expanded=${open} aria-label=${t('words.examples')}><${Icon} name="chevron-down" size=${18} /></span>
     </div>
     ${open && html`<div class="learned-row__body">
-      ${w.ex.length > 0 && html`<div class="examples">${w.ex.map((ex) => html`<${Example} ex=${ex} hl=${[w.w]} />`)}</div>`}
+      ${w.ex.length > 0 && html`<div class="examples">${exShown(w).map((ex) => html`<${Example} ex=${ex} hl=${[w.w]} />`)}</div>`}
       ${onReturn && html`<button class="learned-row__back t-label-14-strong" onClick=${onReturn}><${Icon} name="refresh" size=${16} />${t('words.returnToLearning')}</button>`}
     </div>`}
   </div>`;
