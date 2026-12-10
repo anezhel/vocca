@@ -387,7 +387,7 @@ export function Mark({ text, hl = [], tap, active, onTap }) {
   if (!tap) return parts.map((p) => (typeof p === 'string' ? p : html`<b class="mark">${p.b}</b>`));
   // каждое слово нажимается (04.12.2026): <span class="tw"> с номером; нажатое — жёлтое (bg/accent)
   let n = 0;
-  const words = (str) => str.split(/([A-Za-zÀ-ÿ’'][A-Za-zÀ-ÿ’'-]*)/).map((x, i) => {
+  const words = (str) => str.split(/([ap]\.m\.|[A-Za-zÀ-ÿ’'][A-Za-zÀ-ÿ’'-]*)/i).map((x, i) => {   // a.m. / p.m. — одним словом (10.12.2026)
     if (!(i % 2)) return x;
     const k = n++;
     return html`<span class=${cx('tw', active === k && 'tw--on')} data-tw=${k} onClick=${(e) => { e.stopPropagation(); onTap(k, x, e.currentTarget); }}>${x}</span>`;
