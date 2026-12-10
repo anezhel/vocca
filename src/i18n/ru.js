@@ -113,6 +113,9 @@ export default {
   drill: { chip: 'Неправильные глаголы', task: 'Вставьте две формы глагола', right: 'Верно', wrong: 'Ошибка', nextVerb: 'Следующий глагол',
     done: 'Готово: {n} из {total} верно', nothing: 'Все глаголы уже повторены на сегодня' },
   words: {
+    filter: 'Фильтр', statusHead: 'Статус', levelHead: 'Уровень', posHead: 'Часть речи', allLevels: 'Все уровни', allPos: 'Все части речи',
+    posGroup: { noun: 'Существительные', verb: 'Глаголы', adj: 'Прилагательные', adv: 'Наречия', other: 'Другое' },
+    posShort: { noun: 'сущ.', verb: 'гл.', adj: 'прил.', adv: 'нар.', prep: 'предл.', conj: 'союз', pron: 'мест.', num: 'числ.', number: 'числ.', det: 'опр.', int: 'межд.', phr: 'фраза' },
     title: 'Слова', inCourse: '{n} в курсе', all: 'Все', learning: 'Учу', learned: 'Выучено', fresh: 'Новые',
     status: { learning: 'учу', learned: 'выучено', fresh: 'новое', reinforcing: 'закрепляется' },
     empty: 'Здесь пока пусто', search: 'Поиск слова', clearSearch: 'Очистить поиск', notFound: 'Ничего не найдено по запросу «{q}»', returnToLearning: 'Вернуть в новые', returned: '{w} — снова в новых', examples: 'Примеры',

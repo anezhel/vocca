@@ -1,13 +1,13 @@
 // Экран 18 «Слова»: все слова курса с поиском и фильтрами; выученные можно вернуть в изучение.
 // Отдельный экран 04a «Вивчені слова» убран 18.11.2026 — выученные показывает фильтр «Вивчено».
 // В строках нет меток статуса: звук и стрелка с примерами; у выученных — «Повернути у вивчення».
-import { html, useState, useMemo } from '../../lib/preact-htm.js';
+import { html, useState } from '../../lib/preact-htm.js';
 import { LEVELS } from '../content/index.js';
 import { t, L, num, plural } from '../i18n/index.js';
 import { progress } from '../core/store.js';
 import { status } from '../core/srs.js';
 import { shown, ipaOf, ttsLang, returnToLearning } from '../core/words.js';
-import { Screen, Title, Segmented, SearchField, WordRow, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx } from '../ui/kit.js';
+import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx } from '../ui/kit.js';
 
 const PAGE = 60;
 const DAY = 86400;
@@ -44,14 +44,16 @@ export function Words({ course, toast }) {
   const [ask, setAsk] = useState(null);
   const [, redraw] = useState(0);
   const [levels, setLevels] = useState([]);
+  const [pos, setPos] = useState('all');        // часть речи: all · noun · verb · adj · adv · other
+  const [menu, setMenu] = useState(false);
   const [shownN, setShownN] = useState(PAGE);
   const [query, setQuery] = useState('');
   const words = allWords(course);
-  const counts = useMemo(() => Object.fromEntries(LEVELS.map((l) => [l, course.words.filter((w) => w.lvl === l).length])), [course.id]);
   const byStatus = words.filter((w) => {
     const s = status(p.cards[w.id]);
     if (filter === 'learned' && s !== 'learned') return false;
     if (filter === 'fresh' && s === 'learned') return false;   // «Нові» — всё, что не вивчено (и пройденные сегодня)
+    if (pos !== 'all' && posGroup(w.pos) !== pos) return false;
     return !levels.length || levels.includes(w.lvl);
   });
   const q = norm(query);
@@ -65,18 +67,16 @@ export function Words({ course, toast }) {
     setAsk(null); redraw((n) => n + 1);
     if (toast) toast(t('words.returned', { w: shown(course, w) }));
   };
-  const tog = (l) => { setLevels(levels.includes(l) ? levels.filter((x) => x !== l) : [...levels, l]); setShownN(PAGE); };
+  const tog = (l) => { setLevels(l === 'all' ? [] : levels.includes(l) ? levels.filter((x) => x !== l) : [...levels, l]); setShownN(PAGE); };
+  const extra = levels.length + (pos !== 'all' ? 1 : 0);
+  // Заголовок — просто «Слова» (без «5 818 слів у курсі»); фильтры свёрнуты в кнопку справа вверху (решение дизайнера, 10.12.2026; макеты 4.1, 4.1b)
   return html`<${Screen} cls="screen--tab screen--words" tone="words">
-    <div class="top-space"></div>
-    <${Title} main=${t('words.title')} accent=${t('words.inCourse', { n: `${num(course.words.length)} ${plural(course.words.length, 'words')}` })} />
+    <div class="words-top"><button class="filter-btn t-label-16" aria-expanded=${menu} aria-label=${t('words.filter')} onClick=${() => setMenu(!menu)}>
+      <${Icon} name="filter" size=${20} /><span>${t('words.' + filter)}</span>${extra > 0 && html`<span class="filter-btn__n t-label-11">${extra}</span>`}</button>
+      ${menu && html`<${FilterMenu} filter=${filter} levels=${levels} pos=${pos} onClose=${() => setMenu(false)}
+        onFilter=${(v) => { setFilter(v); setShownN(PAGE); }} onLevel=${tog} onPos=${(v) => { setPos(v); setShownN(PAGE); }} />`}</div>
+    <${Title} main=${t('words.title')} />
     <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} />
-    <${Segmented} cls="seg--wide" value=${filter} onChange=${(v) => { setFilter(v); setShownN(PAGE); }}
-      options=${[['all', 'all'], ['learned', 'learned'], ['fresh', 'fresh']].map(([v, k]) => ({ value: v, label: t('words.' + k) }))} />
-    ${'' /* на плитке только уровень, без числа слов (решение дизайнера, 29.11.2026); число — в подписи для диктора */}
-    <div class="level-tiles">${LEVELS.map((l) => html`<button class=${cx('level-tile', levels.includes(l) && 'level-tile--on')} data-level=${l} onClick=${() => tog(l)}
-      aria-pressed=${levels.includes(l)} aria-label=${`${l} · ${num(counts[l])} ${plural(counts[l], 'words')}`}>
-      <span class="t-number-xs">${l}</span>
-      ${levels.includes(l) && html`<span class="level-tile__check"><${Icon} name="check" size=${12} /></span>`}</button>`)}</div>
     <div class="word-list word-list--tight">${list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
       open=${open === w.id} onToggle=${() => setOpen(open === w.id ? null : w.id)}
       onReturn=${status(p.cards[w.id]) === 'learned' ? () => setAsk(w) : null} />`)
@@ -92,7 +92,7 @@ function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
   const word = shown(course, w);
   return html`<div class=${cx('learned-row card', open && 'learned-row--open')}>
     <div class="learned-row__top" onClick=${onToggle}>
-      <div class="word-row__text word-row__text--ipa"><div class="word-row__top"><div class="word-row__head"><span class="t-label-17">${word}</span><${LevelTag} lvl=${w.lvl} /></div>
+      <div class="word-row__text word-row__text--ipa"><div class="word-row__top"><div class="word-row__head"><${LevelTag} lvl=${w.lvl} /><span class="t-label-17">${word}</span>${posShort(w.pos) && html`<span class="word-row__pos t-label-12 muted">${posShort(w.pos)}</span>`}</div>
         ${ipaOf(course, w) && html`<span class="t-label-14 muted word-row__ipa">/${ipaOf(course, w)}/</span>`}</div>
         <div class="t-label-14 muted">${L(w.tr)}</div></div>
       <${SpeakButton} text=${word} lang=${lang} />
@@ -113,4 +113,27 @@ function ReturnSheet({ course, w, onClose, onYes }) {
     <p class="t-body-15 muted">${t('words.returnText')}</p>
     <${Button} variant="dark" label=${t('words.returnToLearning')} onClick=${onYes} />
   </${Sheet}>`;
+}
+
+// Часть речи: в строке — сокращение мелко серым («дієсл.», «ім.»), в фильтре — группы (10.12.2026)
+const POS_GROUPS = ['noun', 'verb', 'adj', 'adv', 'other'];
+const posGroup = (p) => (['noun', 'verb', 'adj', 'adv'].includes(p) ? p : 'other');
+const posShort = (p) => (p && t('words.posShort')[p]) || '';
+
+// Меню фильтров (макет 4.1b): под кнопкой справа, белое, скругление 24, тень. Статус — один; рівні — несколько («Усі рівні» сбрасывает);
+// частина мови — одна. Закрывается нажатием мимо меню.
+function FilterMenu({ filter, levels, pos, onFilter, onLevel, onPos, onClose }) {
+  const item = (on, label, onClick) => html`<button class="fmenu__item t-label-16-regular" aria-pressed=${on} onClick=${onClick}>
+    <span class="fmenu__check">${on && html`<${Icon} name="check" size=${18} />`}</span>${label}</button>`;
+  return html`<div class="fmenu__dim" onClick=${onClose}></div>
+    <div class="fmenu" role="menu">
+      <div class="fmenu__head t-label-13 muted">${t('words.statusHead')}</div>
+      ${['all', 'learned', 'fresh'].map((v) => item(filter === v, t('words.' + v), () => onFilter(v)))}
+      <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted">${t('words.levelHead')}</div>
+      ${item(!levels.length, t('words.allLevels'), () => onLevel('all'))}
+      ${LEVELS.map((l) => item(levels.includes(l), l, () => onLevel(l)))}
+      <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted">${t('words.posHead')}</div>
+      ${item(pos === 'all', t('words.allPos'), () => onPos('all'))}
+      ${POS_GROUPS.map((g) => item(pos === g, t('words.posGroup')[g], () => onPos(g)))}
+    </div>`;
 }
