@@ -97,7 +97,7 @@ export default {
       title: { uk: '3 форми дієслів', ru: '3 формы глаголов' } },
     { id: 'phrasal', topic: 'verbs', type: 'relation', file: 'groups/phrasal.tsv',
       title: { uk: 'Фразові дієслова', ru: 'Фразовые глаголы' }, chip: { uk: '+ частка', ru: '+ частица' },
-      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як це працює', ru: 'Как это работает' } },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Чим відрізняються', ru: 'Чем отличаются' } },
     // ── нові добірки (01.12.2026)
     { id: 'phrasal-nouns', topic: 'verbs', type: 'relation', file: 'groups/phrasal-nouns.tsv', ownExamples: false,
       title: { uk: 'Фразові іменники', ru: 'Слова из фразовых' }, chip: { uk: '→ іменник', ru: '→ существительное' },
