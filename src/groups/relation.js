@@ -141,7 +141,8 @@ function Item({ course, group, item }) {
       </div>
       ${exs.length > 0 && html`<div class="card card--pad"><${Overline}>${L(group.examples)}</${Overline}>
         <div class="examples">${exs.map(({ e, main }) => html`<${Example} ex=${e} hl=${main ? [item.w] : hl} />`)}</div></div>`}
-      ${item.note && html`<div class="card card--pad"><${Overline}>${L(group.note, { link: item.link })}</${Overline}><${Note} text=${L(item.note)} /></div>`}
+      ${'' /* заголовок пояснений — над карточкой, как в занятии (10.12.2026; Figma 3.1–3.17) */}
+      ${item.note && html`<div class="card-section"><${Overline} cls="card-section__title">${L(group.note, { link: item.link })}</${Overline}><div class="card card--pad"><${Note} text=${L(item.note)} /></div></div>`}
     </div>`;
 }
 

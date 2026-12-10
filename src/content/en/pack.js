@@ -157,7 +157,7 @@ export default {
     // ── links
     { id: 'strong-adjectives', topic: 'links', type: 'relation', file: 'groups/strong-adjectives.tsv',
       title: { uk: 'Сильні слова', ru: 'Сильные слова' }, chip: { uk: '↑ сильніше', ru: '↑ сильнее' },
-      examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Як підсилити', ru: 'Как усилить' } },
+      examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Чим відрізняються', ru: 'Чем отличаются' } },
     { id: 'formal', topic: 'links', type: 'relation', file: 'groups/formal.tsv',
       title: { uk: 'Формальні слова', ru: 'Формальные слова' }, chip: { uk: '↗ формальніше', ru: '↗ формальнее' },
       examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Де вживають', ru: 'Где употребляют' } },
