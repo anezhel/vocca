@@ -1,7 +1,7 @@
 // Экран 18 «Слова»: все слова курса с поиском и фильтрами; выученные можно вернуть в изучение.
 // Отдельный экран 04a «Вивчені слова» убран 18.11.2026 — выученные показывает фильтр «Вивчено».
 // В строках нет меток статуса: звук и стрелка с примерами; у выученных — «Повернути у вивчення».
-import { html, useState } from '../../lib/preact-htm.js';
+import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { LEVELS } from '../content/index.js';
 import { t, L, num, plural } from '../i18n/index.js';
 import { progress } from '../core/store.js';
@@ -46,6 +46,15 @@ export function Words({ course, toast }) {
   const [levels, setLevels] = useState([]);
   const [pos, setPos] = useState('all');        // часть речи: all · noun · verb · adj · adv · other
   const [menu, setMenu] = useState(false);
+  // Прокрутили — большой заголовок ушёл: сверху светлая полоса с размытием, «Слова» мелко по центру, кнопка фильтра справа;
+  // поиск закреплён под ней (просьба дизайнера, 10.12.2026; макет 4.1c)
+  const titleRef = useRef(null);
+  const [small, setSmall] = useState(false);
+  useEffect(() => {
+    const check = () => { const el = titleRef.current; if (el) setSmall(el.getBoundingClientRect().bottom < 56); };
+    check(); addEventListener('scroll', check, { passive: true });
+    return () => removeEventListener('scroll', check);
+  }, []);
   const [shownN, setShownN] = useState(PAGE);
   const [query, setQuery] = useState('');
   const words = allWords(course);
@@ -69,14 +78,17 @@ export function Words({ course, toast }) {
   };
   const tog = (l) => { setLevels(l === 'all' ? [] : levels.includes(l) ? levels.filter((x) => x !== l) : [...levels, l]); setShownN(PAGE); };
   const extra = levels.length + (pos !== 'all' ? 1 : 0);
+  const filterBtn = html`<button class="filter-btn t-label-16" aria-expanded=${menu} aria-label=${t('words.filter')} onClick=${() => setMenu(!menu)}>
+      <${Icon} name="filter" size=${20} /><span>${t('words.' + filter)}</span>${extra > 0 && html`<span class="filter-btn__n t-label-11">${extra}</span>`}</button>`;
   // Заголовок — просто «Слова» (без «5 818 слів у курсі»); фильтры свёрнуты в кнопку справа вверху (решение дизайнера, 10.12.2026; макеты 4.1, 4.1b)
   return html`<${Screen} cls="screen--tab screen--words" tone="words">
-    <div class="words-top"><button class="filter-btn t-label-16" aria-expanded=${menu} aria-label=${t('words.filter')} onClick=${() => setMenu(!menu)}>
-      <${Icon} name="filter" size=${20} /><span>${t('words.' + filter)}</span>${extra > 0 && html`<span class="filter-btn__n t-label-11">${extra}</span>`}</button>
-      ${menu && html`<${FilterMenu} filter=${filter} levels=${levels} pos=${pos} onClose=${() => setMenu(false)}
-        onFilter=${(v) => { setFilter(v); setShownN(PAGE); }} onLevel=${tog} onPos=${(v) => { setPos(v); setShownN(PAGE); }} />`}</div>
-    <${Title} main=${t('words.title')} />
-    <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} />
+    <div class="words-top">${filterBtn}</div>
+    <div ref=${titleRef}><${Title} main=${t('words.title')} /></div>
+    <div class=${'nav-small nav-small--words' + (small ? ' nav-small--on' : '')} aria-hidden=${small ? 'false' : 'true'}>
+      <span class="t-title-m">${t('words.title')}</span><div class="nav-small__right">${small && filterBtn}</div></div>
+    ${menu && html`<${FilterMenu} top=${small} filter=${filter} levels=${levels} pos=${pos} onClose=${() => setMenu(false)}
+      onFilter=${(v) => { setFilter(v); setShownN(PAGE); }} onLevel=${tog} onPos=${(v) => { setPos(v); setShownN(PAGE); }} />`}
+    <div class="words-search">    <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} /></div>
     <div class="word-list word-list--tight">${list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
       open=${open === w.id} onToggle=${() => setOpen(open === w.id ? null : w.id)}
       onReturn=${status(p.cards[w.id]) === 'learned' ? () => setAsk(w) : null} />`)
@@ -122,11 +134,11 @@ const posShort = (p) => (p && t('words.posShort')[p]) || '';
 
 // Меню фильтров (макет 4.1b): под кнопкой справа, белое, скругление 24, тень. Статус — один; рівні — несколько («Усі рівні» сбрасывает);
 // частина мови — одна. Закрывается нажатием мимо меню.
-function FilterMenu({ filter, levels, pos, onFilter, onLevel, onPos, onClose }) {
+function FilterMenu({ top, filter, levels, pos, onFilter, onLevel, onPos, onClose }) {
   const item = (on, label, onClick) => html`<button class="fmenu__item t-label-16-regular" aria-pressed=${on} onClick=${onClick}>
     <span class="fmenu__check">${on && html`<${Icon} name="check" size=${18} />`}</span>${label}</button>`;
   return html`<div class="fmenu__dim" onClick=${onClose}></div>
-    <div class="fmenu" role="menu">
+    <div class=${'fmenu' + (top ? ' fmenu--top' : '')} role="menu">
       <div class="fmenu__head t-label-13 muted">${t('words.statusHead')}</div>
       ${['all', 'learned', 'fresh'].map((v) => item(filter === v, t('words.' + v), () => onFilter(v)))}
       <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted">${t('words.levelHead')}</div>
