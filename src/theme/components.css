@@ -692,3 +692,5 @@ button.card { width: 100%; text-align: left; }
 .nav-small--words > span { line-height: 56px; }
 .nav-small__right { position: absolute; right: var(--layout-screen-x); top: calc(env(safe-area-inset-top) + 6px); }
 .words-search { position: sticky; z-index: 26; top: calc(env(safe-area-inset-top) + 60px); }
+/* После прокрутки (свёрнутый вид, 10.12.2026; макет 4.1c): поиск и фильтр серые (bg/canvas), без тени */
+.words-search--small .search, .nav-small--words .filter-btn { background: var(--bg-canvas); box-shadow: none; }
