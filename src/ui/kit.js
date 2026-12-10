@@ -302,18 +302,20 @@ function holdScroll(input) {
   input.focus({ preventScroll: true });
   const back = () => { if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
   const vv = window.visualViewport;
+  const stop = () => { removeEventListener('scroll', back); vv && vv.removeEventListener('resize', back); };
   addEventListener('scroll', back); vv && vv.addEventListener('resize', back);
-  setTimeout(() => { removeEventListener('scroll', back); vv && vv.removeEventListener('resize', back); }, 700);
+  setTimeout(stop, 700);
+  return stop;   // начали печатать — страницу двигает уже список результатов, не держим
 }
 export function SearchField({ value, onInput, placeholder, clearLabel, closeLabel, keepScroll }) {
-  const ref = useRef(null);
+  const ref = useRef(null), hold = useRef(null);
   const [focus, setFocus] = useState(false);
   const field = html`<label class="search">
     <${Icon} name="search" size=${20} />
     <input ref=${ref} class="search__input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off"
       autocapitalize="off" spellcheck="false" placeholder=${placeholder} aria-label=${placeholder} value=${value}
-      onInput=${(e) => onInput(e.currentTarget.value)} onFocus=${() => setFocus(true)}
-      onTouchEnd=${keepScroll ? (e) => { if (document.activeElement !== e.currentTarget) { e.preventDefault(); holdScroll(e.currentTarget); } } : null} onBlur=${() => setFocus(false)}
+      onInput=${(e) => { if (hold.current) { hold.current(); hold.current = null; } onInput(e.currentTarget.value); }} onFocus=${() => setFocus(true)}
+      onTouchEnd=${keepScroll ? (e) => { if (document.activeElement !== e.currentTarget) { e.preventDefault(); hold.current = holdScroll(e.currentTarget); } } : null} onBlur=${() => setFocus(false)}
       onKeyDown=${(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') onInput(''); }} />
     ${value && !(closeLabel && focus) && html`<button type="button" class="search__clear" aria-label=${clearLabel} onClick=${(e) => { e.preventDefault(); onInput(''); ref.current && ref.current.focus(); }}>
       <${Icon} name="close" size=${16} /></button>`}
