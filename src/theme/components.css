@@ -174,6 +174,8 @@ button.card { width: 100%; text-align: left; }
 .srow__value { white-space: nowrap; }
 .srow__chev { color: var(--text-tertiary); display: grid; }
 .srow--dim { opacity: .55; }
+.srow--pick { padding: var(--space-20) 0; }   /* строки с галочкой на страницах выбора — отступы вдвое больше (10.12.2026) */
+.settings-note { margin: var(--space-10) var(--space-20) 0; color: var(--text-secondary); }   /* подпись под карточкой (4.2f) */
 .srow__check { width: 20px; height: 20px; color: var(--text-primary); display: grid; flex: none; }   /* выбранный вариант на странице настроек (09.12.2026) */
 .srow__glyph { font-size: 17px; font-weight: 500; line-height: 1; color: var(--text-primary); }   /* значок добірки (≈, ↔, +, V) — «Показувати до слова» */
 .danger-btn { padding: 18px; text-align: center; background: var(--bg-danger); color: var(--text-danger); box-shadow: none; margin-top: var(--space-8); }

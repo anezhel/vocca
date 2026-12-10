@@ -5,7 +5,7 @@ const KEY = 'vocca:aura:v1';   // ключ прогресса не меняем 
 
 const fresh = () => ({
   app: 'vocca', v: 2,
-  ui: CONFIG.uiLanguages.includes((navigator.language || '').slice(0, 2)) ? navigator.language.slice(0, 2) : CONFIG.uiLanguages[0],
+  ui: 'system',
   theme: CONFIG.themes[0],
   course: null,        // какой язык учим (id пакета)
   onboarded: false,

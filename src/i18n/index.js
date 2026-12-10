@@ -1,13 +1,16 @@
 // Тексты интерфейса. Новый язык интерфейса: файл src/i18n/<код>.js с теми же ключами + строка в UI ниже + код в CONFIG.uiLanguages.
 import uk from './uk.js';
 import ru from './ru.js';
+import en from './en.js';
 
-export const UI = { uk, ru };
-export const UI_NAMES = { uk: 'Українська', ru: 'Русский', en: 'English', lv: 'Latviešu' };
+export const UI = { uk, ru, en };
+export const UI_NAMES = { system: { uk: 'Системна', ru: 'Системный', en: 'System' }, uk: 'Українська', ru: 'Русский', en: 'English', lv: 'Latviešu' };
 
 let code = 'uk';
 let current = uk;
-export const setUiLang = (c) => { code = UI[c] ? c : 'uk'; current = UI[code]; document.documentElement.lang = code; };
+// 'system' — язык телефона, если он есть среди языков интерфейса, иначе украинский (10.12.2026)
+export const systemLang = () => { const d = (navigator.language || '').slice(0, 2); return UI[d] ? d : 'uk'; };
+export const setUiLang = (c) => { if (c === 'system') c = systemLang(); code = UI[c] ? c : 'uk'; current = UI[code]; document.documentElement.lang = code; };
 export const uiLang = () => code;
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
@@ -32,6 +35,7 @@ export const L = (obj, vars) => {
 // Русский и украинский: 1 слово, 2 слова, 5 слов
 export function plural(n, key) {
   const forms = get(current, 'pl.' + key) || get(uk, 'pl.' + key);
+  if (code === 'en') return Math.abs(n) === 1 ? forms[0] : forms[1];
   const a = Math.abs(n) % 100, b = a % 10;
   if (a > 10 && a < 20) return forms[2];
   if (b === 1) return forms[0];
