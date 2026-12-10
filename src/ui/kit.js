@@ -514,14 +514,15 @@ export const Note = ({ text, noEx }) => {
 // «Групи» в меню нет с 16.11.2026. С 18.11.2026 (Aura/Tab bar v2): в капсуле «Практика · Слова» (до 18.11.2026 — «Сьогодні»);
 // третья вкладка — «Статистика» (19.11.2026, раньше «Прогрес»), пока скрыта: CONFIG.features.statsTab. Капсула — на ширину контента. С 19.11.2026 «Налаштування» — внутри капсулы, справа: иконка без подписи в сером круге 56 px. Пузырёк к нему
 // не едет (ездит только между вкладками): когда открыты настройки, пузырька нет, а круг становится розовым, цвета пузырька.
-const TABS = [['today', 'bolt'], ['words', 'cards'], ['stats', 'chart']];
+// С 10.12.2026 «Налаштування» — обычная третья вкладка с подписью: пузырёк ездит и к ней (во всех направлениях, как между «Практикою» и «Словами»).
+const TABS = [['today', 'bolt'], ['words', 'cards'], ['stats', 'chart'], ['settings', 'settings']];
 const PAD = 4, SET = 104 + 4;   // капсула настроек 104 px + 4 px до вкладок (10.12.2026; был круг 56)
 const NavItems = ({ items, cls, set }) => [...items.map(([name, icon]) => html`<span key=${name} class=${cls}><${Icon} name=${icon} size=${24} />
   <span class="nav__label">${t('nav.' + name)}</span></span>`), set && html`<span key="set" class="nav__set-slot"></span>`];
 
 export function Nav({ active, onNav, tabs }) {
   const items = TABS.filter(([n]) => tabs.includes(n));
-  const hasSet = tabs.includes('settings');
+  const hasSet = false;   // отдельной капсулы настроек больше нет — это вкладка (10.12.2026)
   const idx = items.findIndex(([n]) => n === active);   // -1 — открыты «Налаштування»: пузырька в капсуле нет
   const barRef = useRef(null), bubRef = useRef(null), lensRef = useRef(null), st = useRef(null);
   const latest = useRef(null); latest.current = { items, idx, active, onNav, hasSet };
