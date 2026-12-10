@@ -727,4 +727,4 @@ button.card { width: 100%; text-align: left; }
 /* «Слова», раскрытая строка (10.12.2026, Figma 4.1): после слова и перевода — линия; предложение — как слово (Label/17), перевод — как перевод слова (Label/14) */
 .learned-row__body { border-top: 1px solid var(--border-muted); padding-top: var(--space-18, 18px); }
 .learned-row__body .example__en { font-size: 17px; font-weight: 500; line-height: 22px; letter-spacing: -0.01em; }
-.learned-row__body .example { gap: 2px; }
+.learned-row__body .example { gap: 6px; }   /* между предложением и переводом — 6 (в 3 раза больше, 10.12.2026) */
