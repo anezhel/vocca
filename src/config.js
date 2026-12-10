@@ -19,7 +19,7 @@ export const CONFIG = {
   },
 
   // ── Языки ──
-  uiLanguages: ['uk', 'ru'],      // языки интерфейса (файлы в src/i18n). Первый — по умолчанию
+  uiLanguages: ['system', 'uk', 'ru', 'en'],      // языки интерфейса (файлы в src/i18n). Первый — по умолчанию
   defaultCourse: 'en',            // какой язык учим, если пользователь ещё не выбрал
   themes: ['aura'],              // тема оформления (src/theme/tokens.css); тёмная Aura Dusk удалена 08.12.2026
 

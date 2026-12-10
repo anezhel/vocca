@@ -6,7 +6,7 @@
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, PREVIEW, LEVELS } from '../content/index.js';
-import { t, UI_NAMES, num, pn } from '../i18n/index.js';
+import { t, UI_NAMES, num, pn, uiLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
 import { Screen, Title, Button, Icon, IconButton, Counter, Sheet, SheetHead, ApplyButton, Toggle, cx } from '../ui/kit.js';
 
@@ -41,8 +41,8 @@ export function Welcome({ go }) {
     <${Head} n=${1} brand />
     <${Title} main=${t('onboarding.hello')} accent=${t('onboarding.setup')} />
     <div class="t-overline overline">${t('onboarding.uiLang')}</div>
-    <div class="opt-list">${CONFIG.uiLanguages.map((code) => html`<${OptRow} key=${code} big=${UI_CODE[code]} title=${UI_NAMES[code]} sub=${UI_SUB[code]}
-      on=${s.ui === code} onClick=${() => update((st) => { st.ui = code; })} />`)}</div>
+    <div class="opt-list">${CONFIG.uiLanguages.filter((c) => c !== 'system').map((code) => html`<${OptRow} key=${code} big=${UI_CODE[code]} title=${UI_NAMES[code]} sub=${UI_SUB[code]}
+      on=${uiLang() === code} onClick=${() => update((st) => { st.ui = code; })} />`)}</div>
     <p class="t-label-13 muted ob-hint">${t('onboarding.uiHint')}</p>
   </${Screen}>`;
 }
