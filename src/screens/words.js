@@ -50,6 +50,15 @@ export function Words({ course, toast }) {
   // поиск закреплён под ней (просьба дизайнера, 10.12.2026; макет 4.1c)
   const titleRef = useRef(null);
   const [small, setSmall] = useState(false);
+  // iPhone: при открытой клавиатуре Safari сдвигает видимую область вниз (visualViewport.offsetTop), а прокрутка страницы не меняется —
+  // закреплённые полоса и поиск уезжают вверх. Сдвигаем их на столько же (--vv-top), чтобы они оставались вверху экрана (10.12.2026).
+  useEffect(() => {
+    const vv = window.visualViewport; if (!vv) return undefined;
+    const root = document.documentElement.style;
+    const set = () => root.setProperty('--vv-top', Math.max(0, Math.round(vv.offsetTop)) + 'px');
+    vv.addEventListener('resize', set); vv.addEventListener('scroll', set); set();
+    return () => { vv.removeEventListener('resize', set); vv.removeEventListener('scroll', set); root.removeProperty('--vv-top'); };
+  }, []);
   useEffect(() => {
     const check = () => { const el = titleRef.current; if (el) setSmall(el.getBoundingClientRect().bottom < 56); };
     check(); addEventListener('scroll', check, { passive: true });
