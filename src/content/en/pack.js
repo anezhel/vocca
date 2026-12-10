@@ -50,7 +50,7 @@ export default {
     { id: 'conditionals', section: 'grammar', title: { uk: 'Conditionals', ru: 'Conditionals' }, list: 'items', short: 'first' },   // заголовок по-английски, как Present Tense; строки — первое слово, без «Conditional»: Zero · First · Second · Third · Mixed (решение дизайнера, 26.11.2026; было «Умовні речення» и «Zero Conditional»…)
     // нові теми (29.11.2026); short: 'last' — останнє слово (Prepositions of Time → Time)
     { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, list: 'items', short: 'last' },
-    { id: 'articles', section: 'grammar', title: { uk: 'Articles', ru: 'Articles' }, list: 'items' },
+    { id: 'articles', section: 'grammar', title: { uk: 'Articles', ru: 'Articles' }, list: 'items', tabs: true },   // одна кнопка «Вчити» — экран с табами A / An · The · No Article (10.12.2026, Figma 3.16a)
     { id: 'modals', section: 'grammar', title: { uk: 'Modal Verbs', ru: 'Modal Verbs' }, list: 'items' },
     { id: 'countable', section: 'grammar', title: { uk: 'Quantity', ru: 'Quantity' }, list: 'items' },
     { id: 'comparison', section: 'grammar', title: { uk: 'Comparison', ru: 'Comparison' }, list: 'items' },
