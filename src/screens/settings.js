@@ -22,7 +22,8 @@ const SECTIONS = [
   ['learning', [
     { id: 'uiLang', icon: 'globe', value: (s) => L(UI_NAMES[s.ui]), pick: () => CONFIG.uiLanguages.map((c) => ({ value: c, label: L(UI_NAMES[c]) })), get: (s) => s.ui, put: (v) => set((s) => { s.ui = v; }) },
     { id: 'course', icon: 'cards', value: (s, c) => c.name, pick: () => COURSES.map((c) => ({ value: c.id, label: c.name })), get: (s) => s.course, put: (v) => set((s) => { s.course = v; }) },
-    { id: 'variant', icon: 'chat', sub: true, show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),
+    // «Звучання й слова / Звучание и слова» — без названия языка и без подписи (10.12.2026)
+    { id: 'variant', icon: 'chat', show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),
       pick: (c) => c.variants.map((v) => ({ value: v.id, label: L(v.name) })), get: (s, p) => p.variant, put: (v) => set((s, p) => { p.variant = v; }) },
     // «Рівні» — отдельная страница, как «Показувати до слова» (решение дизайнера, 29.11.2026; раньше лист «Обери рівні»)
     { id: 'levels', icon: 'layers', value: (s, c, p) => p.levels.join(', ') || '—', page: 'settings-levels' },
@@ -59,7 +60,7 @@ export function Settings({ course, route, go, toast }) {
   const row = (r) => {
     if (r.show && !r.show(course)) return null;
     const sub = r.sub === true ? t(`settings.${r.id}Sub`) : r.sub ? t('settings.' + r.sub) : null;
-    const title = r.id === 'variant' && course.variantTitle ? L(course.variantTitle) : t('settings.' + r.id);
+    const title = t('settings.' + r.id);
     if (r.toggle) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="toggle" on=${r.toggle(s)} onToggle=${r.put} />`;
     if (r.soon) return html`<${SettingsRow} icon=${r.icon} title=${title} sub=${sub} trailing="soon" dim />`;
     if (r.link) return html`<${SettingsRow} icon=${r.icon} title=${title} trailing="external" onClick=${() => window.open(CONFIG.links[r.link], '_blank')} />`;
@@ -141,7 +142,7 @@ export function PickPage({ course, route, back }) {
   const r = SECTIONS.flatMap(([, rows]) => rows).find((x) => x.id === route.id && x.pick);
   if (!r) return null;
   const cur = r.get(s, p);
-  const title = r.id === 'variant' && course.variantTitle ? L(course.variantTitle) : t('settings.' + r.id);
+  const title = t('settings.' + r.id);
   return html`<${SubPage} title=${title} back=${back}>
     <div class="card settings-card">${r.pick(course).map((o) => html`<${SettingsRow} key=${o.value} title=${o.label} sub=${o.sub} trailing="check" on=${o.value === cur}
       onClick=${() => o.value !== cur && r.put(o.value)} />`)}</div>
