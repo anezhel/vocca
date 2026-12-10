@@ -728,3 +728,9 @@ button.card { width: 100%; text-align: left; }
 .learned-row__body { border-top: 1px solid var(--border-muted); padding-top: var(--space-18, 18px); }
 .learned-row__body .example__en { font-size: 17px; font-weight: 500; line-height: 22px; letter-spacing: -0.01em; }
 .learned-row__body .example { gap: 6px; }   /* между предложением и переводом — 6 (в 3 раза больше, 10.12.2026) */
+
+/* Поиск в фокусе: справа круглый крестик 44 — очистить и закрыть клавиатуру (10.12.2026, Figma 4.1d) */
+.search-row { display: flex; align-items: center; gap: var(--space-8); }
+.search-row > .search { flex: 1; min-width: 0; }
+.search-row__close { flex: none; animation: fade-in .15s ease; }
+@keyframes fade-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
