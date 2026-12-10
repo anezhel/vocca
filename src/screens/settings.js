@@ -6,6 +6,7 @@ import { t, L, UI_NAMES, pn } from '../i18n/index.js';
 import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
+import { learnedStats } from '../core/stats.js';
 import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
 import { TimeSheet } from './onboarding.js';
 import { KINDS } from './word-menu.js';
@@ -38,9 +39,7 @@ const SECTIONS = [
     { id: 'reminders', icon: 'bell', show: () => feature('reminders'), toggle: (s) => s.reminder.on, put: (v) => set((s) => { s.reminder = { ...s.reminder, on: v }; }) },
     { id: 'reminderTime', icon: 'clock', show: () => feature('reminders') && getState().reminder.on, value: (s) => s.reminder.time, page: 'settings-reminder' },
   ]],
-  ['account', [
-    { id: 'accountRow', icon: 'user', sub: 'accountSub', show: () => feature('account'), soon: true },
-  ]],
+  // строка «Акаунт» убрана — аккаунт теперь вверху экрана (AccountBlock, 10.12.2026)
   // Блок «Lalis» (10.12.2026, по образцу дизайнера; Figma 4.2): про застосунок, оцінити, поділитися, техпідтримка, політика.
   // «Повідомити про помилку» (бывший раздел «Дані») теперь открывается из «Техпідтримка» — та же страница 4.2h.
   ['app', [
@@ -83,6 +82,7 @@ export function Settings({ course, route, go, toast }) {
   const close = () => setOpen(null);
   return html`<${Screen} cls=${'screen--tab' + (enter ? ' ' + enter : '')}>
     <${CollapsingTitle} text=${t('settings.title')} />
+    <${AccountBlock} course=${course} toast=${toast} />
     ${!tts.has(ttsLang(course)) && html`<p class="t-label-13 muted pad-x">${t('settings.noVoice', { lang: L(course.ofLang) })}</p>`}
     ${SECTIONS.map(([name, rows]) => {
       const items = rows.map(row).filter(Boolean);
@@ -215,4 +215,28 @@ export function PrivacyPage({ back }) {
   return html`<${SubPage} title=${t('settings.privacyShort')} back=${back}>
     <div class="card card--pad privacy-text t-body-16">${t('settings.privacyText').split('\n').map((x) => html`<p>${x}</p>`)}</div>
   </${SubPage}>`;
+}
+
+// Аккаунт и статистика вверху настроек (10.12.2026, по образцу дизайнера; Figma 4.2). Аккаунтов пока нет (база данных отложена) —
+// «Увійти» показывает тост. Статистика сворачивается: свёрнута — карточка курса с «колодой» под ней, развёрнута — курс и «Додати мову».
+const FLAGS = { us: '🇺🇸', uk: '🇬🇧' };
+function AccountBlock({ course, toast }) {
+  const s = getState();
+  const open = s.statsOpen !== false;
+  const total = course.words.length, learned = learnedStats(course).inCourse;
+  const v = total && learned ? (learned / total) * 100 : 0;
+  const pct = v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`;
+  const flag = FLAGS[(variantOf(course) || {}).id] || '🌐';
+  const courseCard = html`<div class="card lang-card"><span class="lang-card__flag">${flag}</span>
+    <span class="t-label-16-strong grow">${course.name}</span><span class="t-label-16-strong">${pct}</span></div>`;
+  return html`<button class="account-row" onClick=${() => toast && toast(t('settings.accountSoon'))}>
+      <span class="ib ib--grey" style="--ib:64px"><${Icon} name="user" size=${28} /></span>
+      <span class="account-row__text"><span class="t-title-l">${t('settings.signIn')}</span><span class="t-label-15 muted">${t('settings.signInSub')}</span></span>
+      <${Icon} name="chevron-right" size=${20} /></button>
+    <button class="stats-head" aria-expanded=${open} onClick=${() => update((st) => { st.statsOpen = !open; })}>
+      <span class="t-title-l">${t('settings.statsHead')}</span><${Icon} name=${open ? 'chevron-up' : 'chevron-down'} size=${20} /></button>
+    ${open ? html`<div class="lang-cards">${courseCard}
+        <button class="card lang-card" onClick=${() => toast && toast(t('settings.addLangSoon'))}><span class="lang-card__plus"><${Icon} name="plus" size=${20} /></span>
+          <span class="t-label-16-strong grow">${t('settings.addLang')}</span></button></div>`
+      : html`<div class="lang-cards lang-cards--stack">${courseCard}</div>`}`;
 }
