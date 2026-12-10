@@ -668,27 +668,27 @@ button.card { width: 100%; text-align: left; }
   background: var(--bg-surface); border-bottom: 1px solid var(--border-muted); color: var(--text-primary); }
 .nav-small--on { opacity: 1; pointer-events: auto; }
 /* 09.12.2026: полоса белая (bg/surface; было — фон экрана 85 % с размытием); заголовок проявляется из прозрачного и размытого */
-.nav-small > span { opacity: 0; filter: blur(8px); transform: translateY(4px); transition: opacity .3s ease, filter .3s ease, transform .3s ease; }
-.nav-small--on > span { opacity: 1; filter: blur(0); transform: none; }
+/* 10.12.2026: без размытия — заголовок появляется из светло-серого в чёрный */
+.nav-small > span { color: var(--text-tertiary); transition: color .35s ease; }
+.nav-small--on > span { color: var(--text-primary); }
 /* «Повідомити про помилку» — страница (09.12.2026; макет 4.2h): комментарий белой карточкой, под ним «Надіслати» */
 .report-text.report-text--page { display: block; width: 100%; margin: var(--space-16) 0; padding: 14px 16px; border: 0; resize: none; background: var(--bg-surface); }
 /* «Слова» (10.12.2026; макеты 4.1, 4.1b): кнопка фильтра справа вверху и меню под ней; часть речи в строке слова */
-.words-top { position: relative; display: flex; justify-content: flex-end; min-height: 44px; }
+.words-top { position: relative; display: flex; justify-content: flex-end; min-height: 44px; padding-top: 6px; }   /* сверху 6 — тень фильтра не обрезается */
 .filter-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 14px; border: 0; border-radius: 22px;
   background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
 .filter-btn__n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-inverse); color: var(--text-on-inverse); }
 .fmenu__dim { position: fixed; inset: 0; z-index: 30; }
-.fmenu { position: fixed; z-index: 31; top: calc(env(safe-area-inset-top) + 66px); right: max(var(--layout-screen-x), calc((100vw - 430px) / 2 + var(--layout-screen-x))); width: 240px; max-height: calc(100dvh - 200px); overflow-y: auto; padding: 10px 0;
+.fmenu { position: fixed; z-index: 31; top: calc(env(safe-area-inset-top) + 72px); right: max(var(--layout-screen-x), calc((100vw - 430px) / 2 + var(--layout-screen-x))); width: 240px; max-height: calc(100dvh - 200px); overflow-y: auto; padding: 10px 0;
   background: var(--bg-surface); border-radius: 24px; box-shadow: 0 8px 32px rgba(0, 0, 0, .14); display: flex; flex-direction: column; }
 .fmenu__head { padding: 8px 18px 4px; }
 .fmenu__item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 0; background: none; color: var(--text-primary); text-align: left; }
 .fmenu__check { width: 18px; height: 18px; display: grid; flex: none; }
 .fmenu__sep { height: 1px; margin: 6px 18px; background: var(--border-muted); }
 .word-row__pos { align-self: center; }
-.fmenu--top { top: calc(env(safe-area-inset-top) + 52px); }
-/* «Слова» при прокрутке (10.12.2026; макет 4.1c): светлая полоса с размытием, «Слова» по центру, фильтр справа, поиск закреплён ниже */
-.nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 108px); padding-top: env(safe-area-inset-top);
-  background: color-mix(in srgb, var(--bg-surface) 55%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 0; }   /* белый 55 %, без линии (10.12.2026) */
-.nav-small--words > span { line-height: 44px; }
-.nav-small__right { position: absolute; right: var(--layout-screen-x); top: env(safe-area-inset-top); }
-.words-search { position: sticky; z-index: 26; top: calc(env(safe-area-inset-top) + 52px); }
+.fmenu--top { top: calc(env(safe-area-inset-top) + 58px); }
+/* «Слова» при прокрутке (10.12.2026; макет 4.1c): белая полоса с линией снизу, как в настройках, «Слова» по центру, фильтр справа (на 6 ниже — тень не режется), поиск закреплён ниже */
+.nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 116px); padding-top: env(safe-area-inset-top); }
+.nav-small--words > span { line-height: 56px; }
+.nav-small__right { position: absolute; right: var(--layout-screen-x); top: calc(env(safe-area-inset-top) + 6px); }
+.words-search { position: sticky; z-index: 26; top: calc(env(safe-area-inset-top) + 60px); }
