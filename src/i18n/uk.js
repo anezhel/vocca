@@ -113,6 +113,9 @@ export default {
   drill: { chip: 'Неправильні дієслова', task: 'Вставте дві форми дієслова', right: 'Правильно', wrong: 'Помилка', nextVerb: 'Наступне дієслово',
     done: 'Готово: {n} з {total} правильно', nothing: 'Усі дієслова вже повторені на сьогодні' },
   words: {
+    filter: 'Фільтр', statusHead: 'Статус', levelHead: 'Рівень', posHead: 'Частина мови', allLevels: 'Усі рівні', allPos: 'Усі частини мови',
+    posGroup: { noun: 'Іменники', verb: 'Дієслова', adj: 'Прикметники', adv: 'Прислівники', other: 'Інше' },
+    posShort: { noun: 'ім.', verb: 'дієсл.', adj: 'прикм.', adv: 'присл.', prep: 'прийм.', conj: 'спол.', pron: 'займ.', num: 'числ.', number: 'числ.', det: 'визн.', int: 'виг.', phr: 'фраза' },
     title: 'Слова', inCourse: '{n} у курсі', all: 'Усі', learning: 'Вчу', learned: 'Вивчено', fresh: 'Нові',
     status: { learning: 'вчу', learned: 'вивчено', fresh: 'нове', reinforcing: 'закріплюється' },
     empty: 'Тут поки порожньо', search: 'Пошук слова', clearSearch: 'Очистити пошук', notFound: 'Нічого не знайдено за «{q}»', returnToLearning: 'Повернути в нові', returned: '{w} — знову в нових', examples: 'Приклади',
