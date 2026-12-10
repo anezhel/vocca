@@ -746,3 +746,5 @@ button.card { width: 100%; text-align: left; }
 
 /* iPhone + клавиатура: полоса «Слова» и поиск следуют за видимой областью экрана (--vv-top задаёт words.js) (10.12.2026) */
 .nav-small--words { transform: translateY(var(--vv-top, 0px)); }
+/* поле серое (после прокрутки) — кружок «очистить» внутри поля белый (11.12.2026) */
+.words-search--small .search__clear { background: var(--bg-surface); }
