@@ -122,6 +122,7 @@ export default {
     returnText: 'The word is learned and no longer shown. Return it to learning? It will appear in lessons again with the status «learning».', learnedOf: '{a} of {b}',
   },
   settings: {
+    signIn: 'Sign in', signInSub: 'Progress on all your devices', accountSoon: 'Accounts are coming soon', statsHead: 'Statistics', addLang: 'Add language', addLangSoon: 'New languages are coming soon',
     app: 'Lalis', aboutApp: 'About the app', rate: 'Rate on the App Store', rateSoon: 'You can rate Lalis once it is on the App Store', share: 'Share the app', shareText: 'Lalis — learn English words and grammar', shareCopied: 'Link copied', support: 'Support', privacy: 'Privacy policy', privacyShort: 'Privacy', aboutText: 'Lalis helps you learn English words and grammar: words by level from A1 to C2, collections, rules with examples and exercises.', privacyText: 'Lalis does not collect personal data and needs no account.\nProgress, settings and error reports are stored only on this device and are never sent anywhere.\nThere are no ads and no third-party tracking in the app.\nIf you delete the app or the browser data, your progress will be lost.',
     systemNote: 'System — same as your phone’s language.',
     timeHead: 'Time',

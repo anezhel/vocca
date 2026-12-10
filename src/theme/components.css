@@ -701,3 +701,18 @@ button.card { width: 100%; text-align: left; }
 .about-card { display: flex; flex-direction: column; gap: var(--space-8); margin-bottom: var(--space-16); }
 .privacy-text { display: flex; flex-direction: column; gap: var(--space-12); }
 .privacy-text p, .about-card p { margin: 0; }
+
+/* Аккаунт и статистика вверху настроек (10.12.2026, Figma 4.2) */
+.account-row { display: flex; align-items: center; gap: var(--space-16); width: 100%; margin-bottom: var(--space-20); text-align: left; color: var(--text-primary); }
+.account-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.account-row > svg { color: var(--text-secondary); }
+.stats-head { display: inline-flex; align-items: center; gap: var(--space-8); margin-bottom: var(--space-12); color: var(--text-primary); }
+.lang-cards { display: flex; flex-direction: column; gap: var(--space-8); margin-bottom: var(--space-24); }
+.lang-card { display: flex; align-items: center; gap: var(--space-14); width: 100%; padding: var(--space-12) var(--space-20) var(--space-12) var(--space-14); border-radius: var(--radius-24); text-align: left; color: var(--text-primary); }
+.lang-card__flag, .lang-card__plus { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; line-height: 1; background: var(--bg-canvas); }
+.lang-card__plus { background: none; border: 1.5px solid var(--border-muted); color: var(--text-secondary); }
+/* свёрнуто — под карточкой край второй, как колода */
+.lang-cards--stack { position: relative; isolation: isolate; padding-bottom: 10px; }
+.lang-cards--stack > .lang-card { position: relative; z-index: 1; }
+.lang-cards--stack::after { content: ''; position: absolute; z-index: 0; left: 16px; right: 16px; bottom: 0; height: 40px; border-radius: var(--radius-20); background: var(--bg-surface); opacity: .7;
+  box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
