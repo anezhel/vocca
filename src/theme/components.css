@@ -152,7 +152,7 @@ button.card { width: 100%; text-align: left; }
 .nav--none .nav__bubble { opacity: 0; }
 /* 10.12.2026: под шестерёнкой подпись «Налаштування» — вместо круга 56 серая капсула 104 × 56 (Figma, Aura/Tab bar v2) */
 .nav__set { flex: none; width: 104px; height: 56px; margin-left: 4px; border-radius: var(--radius-full); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  background: var(--bg-surface-3); color: var(--text-secondary); transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+  background: transparent; color: var(--text-secondary); transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }   /* без серого фона (10.12.2026); открыты настройки — розовая */
 .nav__set svg { display: block; }
 .nav__set.is-active { background: var(--nav-active-bg); color: var(--nav-active); }
 .nav__set-slot { flex: none; width: 108px; }   /* в копии под пузырьком — место круга, чтобы вкладки совпали */
@@ -492,7 +492,7 @@ button.card { width: 100%; text-align: left; }
 .choice-row { width: 100%; min-height: 86px; display: flex; align-items: center; gap: var(--space-14); padding: 0 var(--space-16);
   border-radius: var(--radius-24); background: var(--tint-lavender); color: var(--text-primary); text-align: left; }
 .choice-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.choice-row--mint { background: var(--level-a1); } /* «Граматика» — зелёная, как A1 */
+.choice-row--sky { background: var(--tint-sky); } /* «Граматика» — голубая tint/sky (10.12.2026; была мятная) */
 .choice-row--pink { background: var(--level-b2); } /* «Часи» — розовая, как B2 (02.12.2026; сначала была персиковая) */
 /* «Добірки слів» и «Граматика» — через 12 px */
 .practice-rows { display: flex; flex-direction: column; gap: var(--space-12); }
@@ -579,7 +579,7 @@ button.card { width: 100%; text-align: left; }
 .colls { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-16); border-radius: var(--radius-24); background: var(--tint-lavender); }
 .trainer-btn { height: 52px; display: grid; place-items: center; width: 100%; margin-top: var(--space-8); border-radius: var(--radius-full); background: var(--bg-inverse); color: var(--text-on-inverse); transition: transform .12s; }   /* «Тренажер» под темами (2.1c, 25.11.2026): чёрная, 52 — как «Уже знаю» (04.12.2026; было 48), через 12 от карточек */
 .trainer-btn:active { transform: scale(.97); }
-.colls--mint { background: var(--level-a1); } /* «Граматика» раскрыта — мятная, как её строка */
+.colls--sky { background: var(--tint-sky); } /* «Граматика» раскрыта — голубая, как её строка */
 .colls--pink { background: var(--level-b2); } /* «Часи» раскрыты */
 /* блоки «В процесі / Нові / Пройдені» — белые, без тени, скругление 28 (как в 2.1a / 2.1b) */
 .coll-list { padding: 0; border-radius: var(--radius-16); overflow: hidden; box-shadow: none; }   /* все темы на одной белой карточке, скругление 16 (макет 2.1c дизайнера, 25.11.2026) */
