@@ -86,7 +86,7 @@ export default {
     { id: 'advanced-modals', section: 'grammar', title: { uk: 'Advanced Modals', ru: 'Advanced Modals' }, list: 'items' },
     { id: 'discourse', section: 'grammar', title: { uk: 'Discourse Markers', ru: 'Discourse Markers' }, list: 'items' },
     { id: 'implied-conditionals', section: 'grammar', title: { uk: 'Implied Conditionals', ru: 'Implied Conditionals' }, list: 'items' },
-    { id: 'grammar', section: 'grammar', title: { uk: 'Pronouns', ru: 'Pronouns' } },   // заголовки тем «Граматики» — по-английски, в одну строку (29.11.2026; было «Граматичні слова»)
+    { id: 'grammar', section: 'grammar', title: { uk: 'Pronouns', ru: 'Pronouns' }, direct: true },   // direct — без вложенности: «Вчити» у темы открывает её единственную добірку (10.12.2026)   // заголовки тем «Граматики» — по-английски, в одну строку (29.11.2026; было «Граматичні слова»)
   ],
 
   // Названия добірок — в одну строку на «Практиці» (решение дизайнера, 01.12.2026): Дієслова з прийменниками → Дієслово + to, at,
