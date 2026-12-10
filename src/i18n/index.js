@@ -8,8 +8,8 @@ export const UI_NAMES = { system: { uk: 'Системна', ru: 'Системн�
 
 let code = 'uk';
 let current = uk;
-// 'system' — язык телефона, если он есть среди языков интерфейса, иначе украинский (10.12.2026)
-export const systemLang = () => { const d = (navigator.language || '').slice(0, 2); return UI[d] ? d : 'uk'; };
+// 'system' — язык телефона, если он есть среди языков интерфейса, иначе английский (10.12.2026)
+export const systemLang = () => { const d = (navigator.language || '').slice(0, 2); return UI[d] ? d : 'en'; };
 export const setUiLang = (c) => { if (c === 'system') c = systemLang(); code = UI[c] ? c : 'uk'; current = UI[code]; document.documentElement.lang = code; };
 export const uiLang = () => code;
 
