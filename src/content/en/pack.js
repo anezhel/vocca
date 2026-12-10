@@ -37,7 +37,7 @@ export default {
     // list: 'items' — на «Практика» список правил, а не добірок; short: true — без первого слова (Present Simple → Simple)
     // Времена — три темы Present / Past / Future Tense (решение дизайнера, 26.11.2026; раньше одна тема «Часи» с подзаголовками)
     // A1 / A2 (29.11.2026)
-    { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, list: 'items' },
+    { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, list: 'items', tabs: true },   // табы Am / Is / Are · Was / Were (10.12.2026, Figma 3.16b)
     { id: 'tense-present', section: 'tenses', title: { uk: 'Present Tense', ru: 'Present Tense' }, list: 'items', short: true },
     { id: 'tense-past', section: 'tenses', title: { uk: 'Past Tense', ru: 'Past Tense' }, list: 'items', short: true },
     { id: 'tense-future', section: 'tenses', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
