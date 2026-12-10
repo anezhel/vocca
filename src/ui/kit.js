@@ -137,6 +137,22 @@ export function SpeakButton({ text, lang, kind = 'grey', size = 40 }) {
 }
 
 // Aura/Level tag
+// Перевод слова: каждый вариант значения — с новой строки, после всех кроме последнего «;» (10.12.2026 — «Слова», 11.12.2026 — и в занятии, и в добірках).
+// Делим по «;» и по запятым вне скобок; запятую перед союзом («при условии, что», «на случай, если») не трогаем.
+const CONJ = new Set(['что', 'если', 'как', 'чтобы', 'когда', 'що', 'якщо', 'як', 'щоб', 'коли', 'ніж', 'чем']);
+export function trLines(s) {
+  const out = []; let d = 0, cur = '';
+  for (const ch of String(s || '')) {
+    if (ch === '(') d++; if (ch === ')') d--;
+    if ((ch === ';' || ch === ',') && d === 0) { out.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  out.push(cur.trim());
+  return out.filter(Boolean).reduce((a, x) => (a.length && CONJ.has(x.toLowerCase()) ? (a[a.length - 1] += ', ' + x, a) : [...a, x]), []);
+}
+
+export const TrLines = ({ text, cap }) => trLines(text).map((x, i, a) => html`<span class="tr-line">${cap && !i ? x.charAt(0).toUpperCase() + x.slice(1) : x}${i < a.length - 1 ? ';' : ''}</span>`);
+
 export const LevelTag = ({ lvl, size }) => lvl ? html`<span class=${cx('level-tag', size && 'level-tag--' + size)} data-level=${lvl}>${lvl}</span>` : null;
 
 // Aura/Status tag

@@ -748,3 +748,6 @@ button.card { width: 100%; text-align: left; }
 .nav-small--words { transform: translateY(var(--vv-top, 0px)); }
 /* поле серое (после прокрутки) — кружок «очистить» внутри поля белый (11.12.2026) */
 .words-search--small .search__clear { background: var(--bg-surface); }
+
+/* варианты перевода — каждый с новой строки (11.12.2026) */
+.tr-line { display: block; }

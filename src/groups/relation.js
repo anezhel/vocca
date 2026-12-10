@@ -5,7 +5,7 @@ import { tri } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
-import { SpeakButton, Overline, Example, Note, cx, markRegExp } from '../ui/kit.js';
+import { SpeakButton, Overline, Example, Note, cx, markRegExp, TrLines } from '../ui/kit.js';
 import { phraseForms } from '../core/forms.js';
 
 const nl = (s) => s.replace(/¶/g, '\n');
@@ -129,7 +129,7 @@ function Item({ course, group, item }) {
   const Row = ({ l, w, say, ipa, tr, kind }) => html`<div class=${cx('rel__lv', kind === 'white' && 'rel__lv--accent')}>
       ${l && html`<span class="rel__lvwrap"><span class="level-tag rel__lvl" data-level=${l}>${l}</span></span>`}
       <div class="rel__lvtext"><div class="t-word-l rel__lvword">${w}</div>
-        ${(ipa || tr) && html`<div class="rel__lvsub">${ipa && html`<div class="t-label-15">/${ipa}/</div>`}${tr && html`<div class=${cx(kind === 'white' ? 't-label-15' : 't-label-14', 'tr')}>${tr}</div>`}</div>`}</div>
+        ${(ipa || tr) && html`<div class="rel__lvsub">${ipa && html`<div class="t-label-15">/${ipa}/</div>`}${tr && html`<div class=${cx(kind === 'white' ? 't-label-15' : 't-label-14', 'tr')}><${TrLines} text=${tr} /></div>`}</div>`}</div>
       ${say && html`<${SpeakButton} text=${say} lang=${lang} kind=${kind} />`}</div>`;
   return html`<div class="rel rel--lv">
       <div class="rel__pair">

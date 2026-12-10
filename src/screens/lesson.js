@@ -8,7 +8,7 @@ import { getState } from '../core/store.js';
 import { startLesson, answer, reanswer, finishLesson, practicePrefs } from '../core/session.js';
 import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
 import { LEVELS, exShown } from '../content/index.js';
@@ -111,7 +111,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
           <div class="t-word-xl">${word.charAt(0).toUpperCase() + word.slice(1)}</div>
           ${ipaOf(course, w) && html`<div class="t-label-16-regular muted">/${ipaOf(course, w)}/</div>`}</div>
           <${SpeakButton} text=${word} lang=${lang} /></div>
-        <div class="t-translation-m tr">${cap(L(w.tr))}</div>
+        <div class="t-translation-m tr"><${TrLines} text=${L(w.tr)} cap /></div>
       </div>
       ${verb && html`<span class="word-pair__link t-label-12-medium">${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
       ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} w=${w.w} />`)}
@@ -181,7 +181,7 @@ const chipOf = (r, w) => (r.g.chipFor && r.g.chipFor.words.includes((w || '').to
 const RelCard = ({ r, lang, w }) => html`<span class="word-pair__link t-label-12-medium">${L(chipOf(r, w), { link: r.link })}</span>
   <div class="card syn-card">${r.targets.map((s) => html`<div class="syn-row">${s.w && s.lvl && html`<span class="syn-row__lvl t-label-11" data-level=${s.lvl}>${s.lvl}</span>`}<div class="syn-row__text">
     <span class="t-word-m">${s.w || L(s.tr)}</span>${s.w && s.ipa && html`<span class="t-label-14 muted">/${s.ipa}/</span>`}
-    ${s.w && s.tr && L(s.tr) && html`<span class="t-label-14 muted tr">${L(s.tr)}</span>`}</div>
+    ${s.w && s.tr && L(s.tr) && html`<span class="t-label-14 muted tr"><${TrLines} text=${L(s.tr)} /></span>`}</div>
     ${s.w && html`<${SpeakButton} text=${s.w} lang=${lang} />`}</div>`)}</div>`;
 
 // «Порівняй» и «У чому різниця» — по одной карточке на все добірки слова, в самом низу (макет 2.3a, 19.11.2026).
