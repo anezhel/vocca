@@ -153,7 +153,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
         return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
           <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: b.aspect.map((x) => x.g.id), from: pres.rule.id, review: true, tabs: true,
-            only: b.aspect.map((x) => x.rule.id), labels: b.labels })}>${t('groups.learn')}</button></div></div>`; }
+            only: b.aspect.map((x) => x.rule.id), labels: b.labels, title: b.title })}>${t('groups.learn')}</button></div></div>`; }
       // тема с табами (Articles): вместо раскрытия — «Вчити», один экран с переключателем правил вверху (10.12.2026, Figma 2.1c, 3.16a)
       if (b.tabs) { const { g, rule } = b.items[0]; return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
