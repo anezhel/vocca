@@ -10,7 +10,7 @@ import { ttsLang } from '../core/words.js';
 import { CONFIG } from '../config.js';
 import { GROUP_TYPES } from '../groups/index.js';
 import { t, L } from '../i18n/index.js';
-import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr } from '../ui/kit.js';
+import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented } from '../ui/kit.js';
 import { knowWords } from '../core/session.js';
 import { GroupDone } from '../groups/done.js';
 
@@ -33,8 +33,10 @@ export function Collection({ course, route, go, back }) {
   // Правила (времена, условные; 3.15 / 3.16): внизу кнопок нет (решение дизайнера, 26.11.2026). Открыли одно правило
   // с «Практика» (route.from) — только оно, без счётчика, закрывается крестиком; с 2.2 — вся добірка, листать свайпом.
   const rules = groups.length > 0 && groups.every((g) => T(g).unit === 'rules');
-  const one = rules && !!route.from;
-  const [queue] = useState(() => { const q = build(!!route.review); return one ? q.filter((x) => x.item.id === route.from).slice(0, 1) : q; });
+  const one = rules && !!route.from && !route.tabs;
+  // tabs — все правила темы на одном экране, сверху переключатель (Articles: A / An · The · No Article; 10.12.2026, Figma 3.16a)
+  const tabs = rules && !!route.tabs;
+  const [queue] = useState(() => { const q = build(!!route.review); return one ? q.filter((x) => x.item.id === route.from).slice(0, 1) : tabs ? q.filter((x) => !x.item.kind) : q; });
   // from — открыть сразу на этом экране (правило из списка «Часи» на «Практика»; 26.11.2026)
   const at0 = route.from ? Math.max(0, queue.findIndex((x) => x.item.id === route.from)) : 0;
   const [start, setStart] = useState(0);
@@ -45,8 +47,8 @@ export function Collection({ course, route, go, back }) {
   const step = (p, dir) => { setPos(p); setEnter(dir); scrollTo(0, 0); };
   // у правил кнопки «дальше» нет — правило пройдено, как только открыли
   useEffect(() => { const x = !done && queue[start + pos]; if (rules && x) T(x.g).markSeen(course, x.g, x.item); }, [start, pos, done]);
-  useSwipe(one ? null : done ? () => { setDone(false); setEnter('left'); scrollTo(0, 0); } : pos > 0 ? () => step(pos - 1, 'left') : null,
-    one || done ? null : () => (pos < far ? step(pos + 1, 'right') : next('right')));   // вперёд — всегда, как «Далі» (25.11.2026)
+  useSwipe(one || tabs ? null : done ? () => { setDone(false); setEnter('left'); scrollTo(0, 0); } : pos > 0 ? () => step(pos - 1, 'left') : null,
+    one || tabs || done ? null : () => (pos < far ? step(pos + 1, 'right') : next('right')));   // вперёд — всегда, как «Далі» (25.11.2026)
   const speakOf = (x) => x && x.g.type === 'relation' ? x.item.w : '';   // что озвучить при перелистывании
   const preview = queue[start + pos];
   // Звук включён — слово экрана озвучивается само при перелистывании (26.11.2026); у правил слов нет
@@ -70,11 +72,13 @@ export function Collection({ course, route, go, back }) {
   }
   const Item = T(cur.g).Item;
   // Заголовка добірки над карточками нет (решение дизайнера, 26.11.2026; было «Синоніми», «Антоніми»…)
-  return html`<${Screen} key=${start + ':' + pos} cls=${cx('screen--grey', hideTrCls(), enterCls(enter))} tone="sky" onClick=${revealTr} bottom=${rules ? null : html`<div class="row-arrows row-arrows--compact">
+  return html`<${Screen} key=${tabs ? 'tabs' : start + ':' + pos} cls=${cx('screen--grey', hideTrCls(), enterCls(enter))} tone="sky" onClick=${revealTr} bottom=${rules ? null : html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knowWords(course, (T(cur.g).knownWords || (() => []))(cur.item)); pos < far ? step(pos + 1, 'right') : next('right'); }} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
-    ${one ? html`<${TopBar} onClose=${back} eye />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye />`}
+    ${tabs ? html`<${TopBar} onClose=${back} eye /><${Segmented} cls="seg--tabs" value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
+        options=${queue.map((x) => ({ value: x.item.id, label: x.item.name }))} />`
+    : one ? html`<${TopBar} onClose=${back} eye />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye />`}
     <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} />
   </${Screen}>`;
 }

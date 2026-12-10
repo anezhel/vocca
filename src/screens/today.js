@@ -95,7 +95,7 @@ function topicsOf(course, section) {
     .map((x) => ({ ...x, k: STATUS[x.s.status][0], btn: STATUS[x.s.status][1] }));
   const topics = (course.topics || []).filter((tp) => (tp.section || 'words') === section);
   const known = new Set((course.topics || []).map((tp) => tp.id));
-  const blocks = topics.map((tp) => ({ id: tp.id, title: L(tp.title), items: tp.list === 'items' ? ruleRows(list, tp) : list.filter(({ g }) => g.topic === tp.id) }));
+  const blocks = topics.map((tp) => ({ id: tp.id, title: L(tp.title), tabs: !!tp.tabs, items: tp.list === 'items' ? ruleRows(list, tp) : list.filter(({ g }) => g.topic === tp.id) }));
   // добірки без темы (или с темой, которой нет в списке) — в «Інші добірки»
   if (section === 'words') blocks.push({ id: 'other', title: t('today.groupsOther'), items: list.filter(({ g }) => !known.has(g.topic)) });
   // уровень темы — самый низкий из её правил / слов (решение дизайнера, 30.11.2026: «Граматика» по уровням A1–C2)
@@ -142,6 +142,10 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   // Кружков с числом у тем и уровней пока нет — ни в «Добірках слів», ни в «Граматиці» (решение дизайнера, 01.12.2026);
   // «Рівень A1» — тем же шрифтом, что названия тем (Label/16 Semibold; было Title/L 18)
   const block = (b) => {
+      // тема с табами (Articles): вместо раскрытия — «Вчити», один экран с переключателем правил вверху (10.12.2026, Figma 2.1c, 3.16a)
+      if (b.tabs) { const { g, rule } = b.items[0]; return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
+          <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
+          <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: [g.id], from: rule.id, review: true, tabs: true })}>${t('groups.learn')}</button></div></div>`; }
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
         <button class="coll-block__head" aria-expanded=${on} onClick=${() => setShown(on ? {} : { [b.id]: true })}>

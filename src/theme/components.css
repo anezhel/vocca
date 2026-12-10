@@ -337,6 +337,7 @@ button.card { width: 100%; text-align: left; }
 .course-card--on { background: linear-gradient(160deg, var(--effect-glow-strong-2), var(--tint-peach) 110%); }
 .terms { text-align: center; }
 .seg--wide { margin-top: calc(var(--space-4) * -1); }
+.seg--tabs { margin-bottom: var(--space-16); }   /* табы правил вверху экрана (Articles, 3.16a) */
 .search + .seg--wide { margin-top: 2px; } /* под поиском — 16 px, как в 09 */
 /* 09 · Слова: фильтр статуса ниже — пункты 36 px (вся капсула 44) */
 .screen--words .seg__item { height: 36px; }
