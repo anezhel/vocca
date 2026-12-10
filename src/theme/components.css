@@ -716,3 +716,6 @@ button.card { width: 100%; text-align: left; }
 .lang-cards--stack > .lang-card { position: relative; z-index: 1; }
 .lang-cards--stack::after { content: ''; position: absolute; z-index: 0; left: 16px; right: 16px; bottom: 0; height: 40px; border-radius: var(--radius-20); background: var(--bg-surface); opacity: .7;
   box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
+
+/* текст под «Скинути прогрес» (10.12.2026) */
+.reset-note { margin: calc(var(--space-12) * -1 + var(--space-8)) var(--space-4) 0; line-height: 18px; }
