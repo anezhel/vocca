@@ -128,7 +128,14 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   const setOpen = (v) => { if (!v) { setShown({}); setLv({}); } onOpen(v); };
   useEffect(() => { if (!open) { setShown0({}); setLv0({}); } }, [open]);   // свернули (в том числе потому, что открыли другой список)
   const go = (...a) => { view.y = scrollY; go0(...a); };   // запомнить прокрутку перед уходом с «Практика»
-  const blocks = topicsOf(course, section);
+  const blocks0 = topicsOf(course, section);
+  // «Часи» — по видам, не по временам (10.12.2026, Figma 2.1c, 3.15b): строки Simple · Continuous · Perfect · Perfect Continuous с «Вчити»,
+  // внутри — табы Past · Present · Future (по умолчанию Present). Be going to (своя подпись kind) сюда не входит, как и раньше.
+  const TENSES = [['tense-past', 'Past'], ['tense-present', 'Present'], ['tense-future', 'Future']];
+  const blocks = section !== 'tenses' ? blocks0 : ['Simple', 'Continuous', 'Perfect', 'Perfect Continuous'].map((asp) => {
+    const rows = TENSES.map(([id]) => (blocks0.find((b) => b.id === id) || { items: [] }).items.find((x) => x.rule && x.rule.short === asp)).filter(Boolean);
+    return { id: 'asp-' + asp, title: asp, aspect: rows, labels: TENSES.filter(([id]) => blocks0.some((b) => b.id === id && b.items.some((x) => x.rule && x.rule.short === asp))).map(([, l]) => l) };
+  }).filter((b) => b.aspect.length);
   const size = practicePrefs(course).size;
   // «3 форми дієслів» открывает свой экран с группами и «Тренажер», остальные добірки — сразу занятие
   const open3 = (g, k) => (GROUP_TYPES[g.type].Screen ? go('group', { group: g.id })
@@ -142,6 +149,11 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   // Кружков с числом у тем и уровней пока нет — ни в «Добірках слів», ни в «Граматиці» (решение дизайнера, 01.12.2026);
   // «Рівень A1» — тем же шрифтом, что названия тем (Label/16 Semibold; было Title/L 18)
   const block = (b) => {
+      if (b.aspect) { const pres = b.aspect.find((x) => /^Present /.test(x.rule.name)) || b.aspect[0];
+        return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
+          <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
+          <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: b.aspect.map((x) => x.g.id), from: pres.rule.id, review: true, tabs: true,
+            only: b.aspect.map((x) => x.rule.id), labels: b.labels })}>${t('groups.learn')}</button></div></div>`; }
       // тема с табами (Articles): вместо раскрытия — «Вчити», один экран с переключателем правил вверху (10.12.2026, Figma 2.1c, 3.16a)
       if (b.tabs) { const { g, rule } = b.items[0]; return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
