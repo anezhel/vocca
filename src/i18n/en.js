@@ -122,6 +122,7 @@ export default {
     returnText: 'The word is learned and no longer shown. Return it to learning? It will appear in lessons again with the status «learning».', learnedOf: '{a} of {b}',
   },
   settings: {
+    app: 'Lalis', aboutApp: 'About the app', rate: 'Rate on the App Store', rateSoon: 'You can rate Lalis once it is on the App Store', share: 'Share the app', shareText: 'Lalis — learn English words and grammar', shareCopied: 'Link copied', support: 'Support', privacy: 'Privacy policy', privacyShort: 'Privacy', aboutText: 'Lalis helps you learn English words and grammar: words by level from A1 to C2, collections, rules with examples and exercises.', privacyText: 'Lalis does not collect personal data and needs no account.\nProgress, settings and error reports are stored only on this device and are never sent anywhere.\nThere are no ads and no third-party tracking in the app.\nIf you delete the app or the browser data, your progress will be lost.',
     systemNote: 'System — same as your phone’s language.',
     timeHead: 'Time',
     title: 'Settings', learning: 'Learning', sound: 'Sound and reminders', look: 'Appearance', account: 'Account', data: 'Data', about: 'About',
@@ -129,7 +130,7 @@ export default {
     perDay: 'Words a day', perDaySub: 'new and reviews', newPerDay: 'New words', newPerDaySub: 'at most a day', newGoal: 'New words a day', newGoalSub: 'daily goal', repeatGoal: 'Reviews a day', repeatGoalSub: 'daily goal', reminderTime: 'Reminder time',
     autoplay: 'Read words aloud', reminders: 'Reminders',
     accountRow: 'Account', accountSub: 'Sync across devices',
-    report: 'Report a mistake', howItWorks: 'How reviewing works', terms: 'Terms of use', privacy: 'Privacy policy', support: 'Support',
+    report: 'Report a mistake', howItWorks: 'How reviewing works', terms: 'Terms of use',  
     reset: 'Reset progress', resetTitle: 'Reset progress?', resetText: 'All ratings, learned words and groups of this course will be deleted, and setup will start from the first step. This can’t be undone.',
     resetYes: 'Reset', version: 'Lalis {v} · free version', noVoice: 'There is no voice for {lang} on this device — words will have no sound.',
     howTitle: 'How reviewing works', howTextV2: '', howTextCards: '', howText: '', howTextSimple: '',
