@@ -515,7 +515,7 @@ export const Note = ({ text, noEx }) => {
 // третья вкладка — «Статистика» (19.11.2026, раньше «Прогрес»), пока скрыта: CONFIG.features.statsTab. Капсула — на ширину контента. С 19.11.2026 «Налаштування» — внутри капсулы, справа: иконка без подписи в сером круге 56 px. Пузырёк к нему
 // не едет (ездит только между вкладками): когда открыты настройки, пузырька нет, а круг становится розовым, цвета пузырька.
 const TABS = [['today', 'bolt'], ['words', 'cards'], ['stats', 'chart']];
-const PAD = 4, SET = 56 + 4;   // круг настроек 56 px + 4 px до вкладок
+const PAD = 4, SET = 104 + 4;   // капсула настроек 104 px + 4 px до вкладок (10.12.2026; был круг 56)
 const NavItems = ({ items, cls, set }) => [...items.map(([name, icon]) => html`<span key=${name} class=${cls}><${Icon} name=${icon} size=${24} />
   <span class="nav__label">${t('nav.' + name)}</span></span>`), set && html`<span key="set" class="nav__set-slot"></span>`];
 
@@ -587,7 +587,7 @@ export function Nav({ active, onNav, tabs }) {
       <div class="nav__row">${items.map(([name, icon]) => html`<button key=${name} class="nav__tab" aria-current=${active === name ? 'page' : null}
         onClick=${() => tap(name)}><${Icon} name=${icon} size=${24} /><span class="nav__label">${t('nav.' + name)}</span></button>`)}
         ${hasSet && html`<button class=${cx('nav__set', active === 'settings' && 'is-active')} aria-label=${t('nav.settings')}
-          aria-current=${active === 'settings' ? 'page' : null} onClick=${() => active !== 'settings' && onNav('settings')}><${Icon} name="settings" size=${24} /></button>`}</div>
+          aria-current=${active === 'settings' ? 'page' : null} onClick=${() => active !== 'settings' && onNav('settings')}><${Icon} name="settings" size=${22} /><span class="nav__label">${t('nav.settings')}</span></button>`}</div>
       <div class="nav__bubble" ref=${bubRef} aria-hidden="true"><div class="nav__lens" ref=${lensRef}><${NavItems} items=${items} cls="nav__tab" set=${hasSet} /></div></div>
     </nav>
   </div>`;

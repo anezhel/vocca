@@ -150,11 +150,12 @@ button.card { width: 100%; text-align: left; }
 .nav { position: relative; flex: 1 1 auto; width: 100%; min-width: 0;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
 .nav--none .nav__bubble { opacity: 0; }
-.nav__set { flex: none; width: 56px; height: 56px; margin-left: 4px; border-radius: 50%; display: grid; place-items: center;
+/* 10.12.2026: под шестерёнкой подпись «Налаштування» — вместо круга 56 серая капсула 104 × 56 (Figma, Aura/Tab bar v2) */
+.nav__set { flex: none; width: 104px; height: 56px; margin-left: 4px; border-radius: var(--radius-full); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   background: var(--bg-surface-3); color: var(--text-secondary); transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
 .nav__set svg { display: block; }
 .nav__set.is-active { background: var(--nav-active-bg); color: var(--nav-active); }
-.nav__set-slot { flex: none; width: 60px; }   /* в копии под пузырьком — место круга, чтобы вкладки совпали */
+.nav__set-slot { flex: none; width: 108px; }   /* в копии под пузырьком — место круга, чтобы вкладки совпали */
 .nav__row { position: absolute; inset: 0; display: flex; padding: 4px; }
 .nav__lens { position: absolute; left: 0; top: 0; display: flex; padding: 4px; will-change: transform; }
 .nav__tab { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
