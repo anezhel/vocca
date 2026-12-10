@@ -694,7 +694,13 @@ button.card { width: 100%; text-align: left; }
 .nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 116px); padding-top: env(safe-area-inset-top); }
 .nav-small--words > span { line-height: 56px; }
 .nav-small__right { position: absolute; right: var(--layout-screen-x); top: calc(env(safe-area-inset-top) + 6px); }
-.words-search { position: sticky; z-index: 26; top: calc(env(safe-area-inset-top) + 60px); }
+/* место поиска в списке (высота поля), само поле после прокрутки — fixed под полосой (10.12.2026) */
+.words-search-slot { height: 44px; }
+.words-search { position: relative; z-index: 26; }
+.words-search.words-search--small { position: fixed; top: calc(env(safe-area-inset-top) + 60px + var(--vv-top, 0px)); left: 50%;
+  width: calc(min(430px, 100%) - 2 * var(--layout-screen-x)); transform: translateX(-50%); }
+/* пока ищем — список не короче экрана, чтобы страница не прыгала и поле оставалось на месте */
+.word-list--search { min-height: 100svh; }
 /* После прокрутки (свёрнутый вид, 10.12.2026; макет 4.1c): поиск и фильтр серые (bg/canvas), без тени */
 .words-search--small .search, .nav-small--words .filter-btn { background: var(--bg-canvas); box-shadow: none; }
 /* «Про застосунок» и «Політика конфіденційності» (10.12.2026) */
@@ -739,4 +745,4 @@ button.card { width: 100%; text-align: left; }
 .words-search--small .search-row__close { background: var(--bg-canvas); box-shadow: none; }
 
 /* iPhone + клавиатура: полоса «Слова» и поиск следуют за видимой областью экрана (--vv-top задаёт words.js) (10.12.2026) */
-.nav-small--words, .words-search { transform: translateY(var(--vv-top, 0px)); }
+.nav-small--words { transform: translateY(var(--vv-top, 0px)); }

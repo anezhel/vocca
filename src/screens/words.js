@@ -59,8 +59,14 @@ export function Words({ course, toast }) {
     vv.addEventListener('resize', set); vv.addEventListener('scroll', set); set();
     return () => { vv.removeEventListener('resize', set); vv.removeEventListener('scroll', set); root.removeProperty('--vv-top'); };
   }, []);
+  // Поиск после прокрутки закреплён жёстко (position: fixed) под полосой — от длины списка не зависит (sticky отпускал поле,
+  // когда слов мало или ничего не найдено). slotRef — место поиска в списке, pinned — поле дошло до полосы (10.12.2026).
+  const slotRef = useRef(null), barRef = useRef(null);
+  const [pinned, setPinned] = useState(false);
+  const pinTop = () => (barRef.current ? parseFloat(getComputedStyle(barRef.current).paddingTop) || 0 : 0) + 60;
   useEffect(() => {
-    const check = () => { const el = titleRef.current; if (el) setSmall(el.getBoundingClientRect().bottom < 56); };
+    const check = () => { const el = titleRef.current; if (el) setSmall(el.getBoundingClientRect().bottom < 56);
+      const sl = slotRef.current; if (sl) setPinned(sl.getBoundingClientRect().top <= pinTop()); };
     check(); addEventListener('scroll', check, { passive: true });
     return () => removeEventListener('scroll', check);
   }, []);
@@ -78,7 +84,11 @@ export function Words({ course, toast }) {
   // с запросом — только подходящие слова, лучшие совпадения сверху; без запроса — весь список как раньше
   const list = !q ? byStatus : byStatus.map((w, i) => [w, rank(q, w, L(w.tr)), i]).filter((x) => x[1] >= 0)
     .sort((a, b) => a[1] - b[1] || a[2] - b[2]).map((x) => x[0]);
-  const search = (v) => { setQuery(v); setShownN(PAGE); setOpen(null); };
+  // набираем при закреплённом поле — результаты сразу под ним: страница встаёт так, что начало списка — под полем
+  const search = (v) => { setQuery(v); setShownN(PAGE); setOpen(null);
+    const sl = slotRef.current; if (!sl) return;
+    const y = Math.round(sl.getBoundingClientRect().top + scrollY - pinTop());
+    if (scrollY > y) requestAnimationFrame(() => scrollTo(0, y)); };
   const lang = ttsLang(course);
   const giveBack = (w) => {
     returnToLearning(course, w.id);
@@ -93,12 +103,13 @@ export function Words({ course, toast }) {
   return html`<${Screen} cls="screen--tab screen--words" tone="words">
     <div class="words-top">${filterBtn}</div>
     <div ref=${titleRef}><${Title} main=${t('words.title')} /></div>
-    <div class=${'nav-small nav-small--words' + (small ? ' nav-small--on' : '')} aria-hidden=${small ? 'false' : 'true'}>
+    <div ref=${barRef} class=${'nav-small nav-small--words' + (small ? ' nav-small--on' : '')} aria-hidden=${small ? 'false' : 'true'}>
       <span class="t-title-m">${t('words.title')}</span><div class="nav-small__right">${small && filterBtn}</div></div>
     ${menu && html`<${FilterMenu} top=${small} filter=${filter} levels=${levels} pos=${pos} onClose=${() => setMenu(false)}
       onFilter=${(v) => { setFilter(v); setShownN(PAGE); }} onLevel=${tog} onPos=${(v) => { setPos(v); setShownN(PAGE); }} />`}
-    <div class=${'words-search' + (small ? ' words-search--small' : '')}>    <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} closeLabel=${t('common.close')} keepScroll /></div>
-    <div class="word-list word-list--tight">${list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
+    <div class="words-search-slot" ref=${slotRef}><div class=${'words-search' + (pinned ? ' words-search--small' : '')}>
+      <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} closeLabel=${t('common.close')} keepScroll /></div></div>
+    <div class=${'word-list word-list--tight' + (q ? ' word-list--search' : '')}>${list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
       open=${open === w.id} onToggle=${() => setOpen(open === w.id ? null : w.id)}
       onReturn=${status(p.cards[w.id]) === 'learned' ? () => setAsk(w) : null} />`)
       : html`<p class="t-body-15 muted center">${q ? t('words.notFound', { q: query.trim() }) : t('words.empty')}</p>`}</div>
