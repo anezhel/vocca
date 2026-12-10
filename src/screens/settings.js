@@ -22,7 +22,7 @@ const SECTIONS = [
   ['learning', [
     { id: 'uiLang', icon: 'globe', value: (s) => L(UI_NAMES[s.ui]), pick: () => CONFIG.uiLanguages.map((c) => ({ value: c, label: L(UI_NAMES[c]) })), get: (s) => s.ui, put: (v) => set((s) => { s.ui = v; }) },
     { id: 'course', icon: 'cards', value: (s, c) => c.name, pick: () => COURSES.map((c) => ({ value: c.id, label: c.name })), get: (s) => s.course, put: (v) => set((s) => { s.course = v; }) },
-    // «Звучання й слова / Звучание и слова» — без названия языка и без подписи (10.12.2026)
+    // «Варіант мови / Вариант языка» — без названия языка и без подписи (10.12.2026)
     { id: 'variant', icon: 'chat', show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),
       pick: (c) => c.variants.map((v) => ({ value: v.id, label: L(v.name) })), get: (s, p) => p.variant, put: (v) => set((s, p) => { p.variant = v; }) },
     // «Рівні» — отдельная страница, как «Показувати до слова» (решение дизайнера, 29.11.2026; раньше лист «Обери рівні»)
