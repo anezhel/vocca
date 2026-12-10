@@ -294,28 +294,33 @@ export function Segmented({ options, value, onChange, cls }) {
 
 // Поле поиска (Aura/Search field): иконка лупы, текст, круглая кнопка очистки, когда что-то введено
 // closeLabel — когда поле в фокусе (открыта клавиатура), справа круглый крестик: очищает поиск и закрывает клавиатуру (10.12.2026, Figma 4.1d)
-// topOnFocus — при фокусе страница прокручивается в начало (10.12.2026): на iPhone закреплённое (sticky) поле при открытии
-// клавиатуры уезжает из видимой области — Safari сдвигает экран. В начале страницы поле стоит на своём месте, над списком.
-function toTop() {
-  if (scrollY > 0) scrollTo(0, 0);
-  // Safari ещё раз двигает экран, когда клавиатура выехала — возвращаем
-  [80, 350].forEach((ms) => setTimeout(() => { if (scrollY > 0 || (window.visualViewport && visualViewport.offsetTop > 0)) scrollTo(0, 0); }, ms));
+// keepScroll — при нажатии на поле страница остаётся там, куда прокрутили (10.12.2026): поиск закреплён сверху, видны те же слова.
+// На iPhone Safari при фокусе прокручивает страницу к полю — поэтому фокус ставим сами (preventScroll), а сдвиг, если он
+// всё же случился, пока выезжает клавиатура, сразу возвращаем.
+function holdScroll(input) {
+  const y = scrollY;
+  input.focus({ preventScroll: true });
+  const back = () => { if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
+  const vv = window.visualViewport;
+  addEventListener('scroll', back); vv && vv.addEventListener('resize', back);
+  setTimeout(() => { removeEventListener('scroll', back); vv && vv.removeEventListener('resize', back); }, 700);
 }
-export function SearchField({ value, onInput, placeholder, clearLabel, closeLabel, topOnFocus }) {
+export function SearchField({ value, onInput, placeholder, clearLabel, closeLabel, keepScroll }) {
   const ref = useRef(null);
   const [focus, setFocus] = useState(false);
   const field = html`<label class="search">
     <${Icon} name="search" size=${20} />
     <input ref=${ref} class="search__input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off"
       autocapitalize="off" spellcheck="false" placeholder=${placeholder} aria-label=${placeholder} value=${value}
-      onInput=${(e) => onInput(e.currentTarget.value)} onFocus=${() => { setFocus(true); if (topOnFocus) toTop(); }} onBlur=${() => setFocus(false)}
+      onInput=${(e) => onInput(e.currentTarget.value)} onFocus=${() => setFocus(true)}
+      onTouchEnd=${keepScroll ? (e) => { if (document.activeElement !== e.currentTarget) { e.preventDefault(); holdScroll(e.currentTarget); } } : null} onBlur=${() => setFocus(false)}
       onKeyDown=${(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') onInput(''); }} />
     ${value && !(closeLabel && focus) && html`<button type="button" class="search__clear" aria-label=${clearLabel} onClick=${(e) => { e.preventDefault(); onInput(''); ref.current && ref.current.focus(); }}>
       <${Icon} name="close" size=${16} /></button>`}
   </label>`;
   if (!closeLabel) return field;
   return html`<div class=${cx('search-row', focus && 'search-row--open')}>${field}
-    ${focus && html`<button type="button" class="ib ib--grey search-row__close" style="--ib:44px" aria-label=${closeLabel}
+    ${focus && html`<button type="button" class="ib ib--white search-row__close" style="--ib:44px" aria-label=${closeLabel}
       onPointerDown=${(e) => e.preventDefault()} onClick=${() => { onInput(''); ref.current && ref.current.blur(); }}><${Icon} name="close" size=${20} /></button>`}</div>`;
 }
 
