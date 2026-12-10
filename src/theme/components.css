@@ -719,3 +719,8 @@ button.card { width: 100%; text-align: left; }
 
 /* текст под «Скинути прогрес» (10.12.2026) */
 .reset-note { margin: calc(var(--space-12) * -1 + var(--space-8)) var(--space-4) 0; line-height: 18px; }
+
+/* «Слова»: метка уровня — своей колонкой, слово и перевод выровнены по одному левому краю (10.12.2026, Figma 4.1) */
+.word-row__text--cols { display: flex; flex-direction: row; align-items: flex-start; gap: var(--space-8); }
+.word-row__text--cols > .level-tag, .word-row__text--cols > :first-child { flex: none; margin-top: 2px; }
+.word-row__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }

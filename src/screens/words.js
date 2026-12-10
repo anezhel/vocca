@@ -100,13 +100,28 @@ export function Words({ course, toast }) {
 
 // Строка слова с примерами (компонент Aura/Word row expand: Collapsed / Expanded) — экран 18.
 // onReturn — только у выученных слов: кнопка «Повернути у вивчення».
+// Перевод во вкладке «Слова»: каждый вариант значения — с новой строки, после всех кроме последнего «;» (10.12.2026).
+// Делим по «;» и по запятым вне скобок; запятую перед союзом («при условии, что», «на случай, если») не трогаем.
+const CONJ = new Set(['что', 'если', 'как', 'чтобы', 'когда', 'що', 'якщо', 'як', 'щоб', 'коли', 'ніж', 'чем']);
+export function trLines(s) {
+  const out = []; let d = 0, cur = '';
+  for (const ch of String(s || '')) {
+    if (ch === '(') d++; if (ch === ')') d--;
+    if ((ch === ';' || ch === ',') && d === 0) { out.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  out.push(cur.trim());
+  return out.filter(Boolean).reduce((a, x) => (a.length && CONJ.has(x.toLowerCase()) ? (a[a.length - 1] += ', ' + x, a) : [...a, x]), []);
+}
+
 function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
   const word = shown(course, w);
   return html`<div class=${cx('learned-row card', open && 'learned-row--open')}>
     <div class="learned-row__top" onClick=${onToggle}>
-      <div class="word-row__text"><div class="word-row__top"><div class="word-row__head"><${LevelTag} lvl=${w.lvl} /><span class="t-label-17">${word}</span>${posShort(w.pos) && html`<span class="word-row__pos t-label-12 muted">${posShort(w.pos)}</span>`}</div>
-        ${'' /* транскрипции в списке нет (решение дизайнера, 10.12.2026) — она есть в карточке слова в занятии */}</div>
-        <div class="t-label-14 muted">${L(w.tr)}</div></div>
+      <div class="word-row__text word-row__text--cols"><${LevelTag} lvl=${w.lvl} />
+        <div class="word-row__body"><div class="word-row__head"><span class="t-label-17">${word}</span>${posShort(w.pos) && html`<span class="word-row__pos t-label-12 muted">${posShort(w.pos)}</span>`}</div>
+        ${'' /* транскрипции в списке нет (решение дизайнера, 10.12.2026) — она есть в карточке слова в занятии */}
+        <div class="t-label-14 muted">${trLines(L(w.tr)).map((x, i, a) => html`<div>${x}${i < a.length - 1 ? ';' : ''}</div>`)}</div></div></div>
       <${SpeakButton} text=${word} lang=${lang} />
       <span class="ib ib--grey learned-row__chev" style="--ib:40px" role="button" aria-expanded=${open} aria-label=${t('words.examples')}><${Icon} name="chevron-down" size=${18} /></span>
     </div>
