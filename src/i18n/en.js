@@ -125,7 +125,7 @@ export default {
     systemNote: 'System — same as your phone’s language.',
     timeHead: 'Time',
     title: 'Settings', learning: 'Learning', sound: 'Sound and reminders', look: 'Appearance', account: 'Account', data: 'Data', about: 'About',
-    uiLang: 'Interface language', course: 'Learning', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
+    uiLang: 'Interface language', course: 'Learning', variant: 'Pronunciation and words', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
     perDay: 'Words a day', perDaySub: 'new and reviews', newPerDay: 'New words', newPerDaySub: 'at most a day', newGoal: 'New words a day', newGoalSub: 'daily goal', repeatGoal: 'Reviews a day', repeatGoalSub: 'daily goal', reminderTime: 'Reminder time',
     autoplay: 'Read words aloud', reminders: 'Reminders',
     accountRow: 'Account', accountSub: 'Sync across devices',
