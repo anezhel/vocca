@@ -293,17 +293,23 @@ export function Segmented({ options, value, onChange, cls }) {
 }
 
 // Поле поиска (Aura/Search field): иконка лупы, текст, круглая кнопка очистки, когда что-то введено
-export function SearchField({ value, onInput, placeholder, clearLabel }) {
+// closeLabel — когда поле в фокусе (открыта клавиатура), справа круглый крестик: очищает поиск и закрывает клавиатуру (10.12.2026, Figma 4.1d)
+export function SearchField({ value, onInput, placeholder, clearLabel, closeLabel }) {
   const ref = useRef(null);
-  return html`<label class="search">
+  const [focus, setFocus] = useState(false);
+  const field = html`<label class="search">
     <${Icon} name="search" size=${20} />
     <input ref=${ref} class="search__input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off"
       autocapitalize="off" spellcheck="false" placeholder=${placeholder} aria-label=${placeholder} value=${value}
-      onInput=${(e) => onInput(e.currentTarget.value)}
+      onInput=${(e) => onInput(e.currentTarget.value)} onFocus=${() => setFocus(true)} onBlur=${() => setFocus(false)}
       onKeyDown=${(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') onInput(''); }} />
-    ${value && html`<button type="button" class="search__clear" aria-label=${clearLabel} onClick=${(e) => { e.preventDefault(); onInput(''); ref.current && ref.current.focus(); }}>
+    ${value && !(closeLabel && focus) && html`<button type="button" class="search__clear" aria-label=${clearLabel} onClick=${(e) => { e.preventDefault(); onInput(''); ref.current && ref.current.focus(); }}>
       <${Icon} name="close" size=${16} /></button>`}
   </label>`;
+  if (!closeLabel) return field;
+  return html`<div class=${cx('search-row', focus && 'search-row--open')}>${field}
+    ${focus && html`<button type="button" class="ib ib--grey search-row__close" style="--ib:44px" aria-label=${closeLabel}
+      onPointerDown=${(e) => e.preventDefault()} onClick=${() => { onInput(''); ref.current && ref.current.blur(); }}><${Icon} name="close" size=${20} /></button>`}</div>`;
 }
 
 // Пока открыт лист или окно, страница под ним не прокручивается (просьба дизайнера, 05.12.2026).
