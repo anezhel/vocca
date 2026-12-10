@@ -294,14 +294,21 @@ export function Segmented({ options, value, onChange, cls }) {
 
 // Поле поиска (Aura/Search field): иконка лупы, текст, круглая кнопка очистки, когда что-то введено
 // closeLabel — когда поле в фокусе (открыта клавиатура), справа круглый крестик: очищает поиск и закрывает клавиатуру (10.12.2026, Figma 4.1d)
-export function SearchField({ value, onInput, placeholder, clearLabel, closeLabel }) {
+// topOnFocus — при фокусе страница прокручивается в начало (10.12.2026): на iPhone закреплённое (sticky) поле при открытии
+// клавиатуры уезжает из видимой области — Safari сдвигает экран. В начале страницы поле стоит на своём месте, над списком.
+function toTop() {
+  if (scrollY > 0) scrollTo(0, 0);
+  // Safari ещё раз двигает экран, когда клавиатура выехала — возвращаем
+  [80, 350].forEach((ms) => setTimeout(() => { if (scrollY > 0 || (window.visualViewport && visualViewport.offsetTop > 0)) scrollTo(0, 0); }, ms));
+}
+export function SearchField({ value, onInput, placeholder, clearLabel, closeLabel, topOnFocus }) {
   const ref = useRef(null);
   const [focus, setFocus] = useState(false);
   const field = html`<label class="search">
     <${Icon} name="search" size=${20} />
     <input ref=${ref} class="search__input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off"
       autocapitalize="off" spellcheck="false" placeholder=${placeholder} aria-label=${placeholder} value=${value}
-      onInput=${(e) => onInput(e.currentTarget.value)} onFocus=${() => setFocus(true)} onBlur=${() => setFocus(false)}
+      onInput=${(e) => onInput(e.currentTarget.value)} onFocus=${() => { setFocus(true); if (topOnFocus) toTop(); }} onBlur=${() => setFocus(false)}
       onKeyDown=${(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') onInput(''); }} />
     ${value && !(closeLabel && focus) && html`<button type="button" class="search__clear" aria-label=${clearLabel} onClick=${(e) => { e.preventDefault(); onInput(''); ref.current && ref.current.focus(); }}>
       <${Icon} name="close" size=${16} /></button>`}
