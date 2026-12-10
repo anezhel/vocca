@@ -36,6 +36,8 @@ export function Collection({ course, route, go, back }) {
   const one = rules && !!route.from && !route.tabs;
   // tabs — все правила темы на одном экране, сверху переключатель (Articles: A / An · The · No Article; 10.12.2026, Figma 3.16a)
   const tabs = rules && !!route.tabs;
+  const tp = tabs && (course.topics || []).find((x) => x.id === groups[0].topic);
+  const tabLabels = tp && Array.isArray(tp.tabs) ? tp.tabs : null;   // короткие подписи табов (Can · Must · Should · May)
   const [queue] = useState(() => { const q = build(!!route.review); return one ? q.filter((x) => x.item.id === route.from).slice(0, 1) : tabs ? q.filter((x) => !x.item.kind) : q; });
   // from — открыть сразу на этом экране (правило из списка «Часи» на «Практика»; 26.11.2026)
   const at0 = route.from ? Math.max(0, queue.findIndex((x) => x.item.id === route.from)) : 0;
@@ -77,7 +79,7 @@ export function Collection({ course, route, go, back }) {
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knowWords(course, (T(cur.g).knownWords || (() => []))(cur.item)); pos < far ? step(pos + 1, 'right') : next('right'); }} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
     ${tabs ? html`<${TopBar} onClose=${back} eye /><${Segmented} cls="seg--tabs" value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
-        options=${queue.map((x) => ({ value: x.item.id, label: x.item.name }))} />`
+        options=${queue.map((x, i) => ({ value: x.item.id, label: (tabLabels && tabLabels[i]) || x.item.name }))} />`
     : one ? html`<${TopBar} onClose=${back} eye />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye />`}
     <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} />
   </${Screen}>`;

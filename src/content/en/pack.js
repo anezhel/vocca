@@ -37,22 +37,22 @@ export default {
     // list: 'items' — на «Практика» список правил, а не добірок; short: true — без первого слова (Present Simple → Simple)
     // Времена — три темы Present / Past / Future Tense (решение дизайнера, 26.11.2026; раньше одна тема «Часи» с подзаголовками)
     // A1 / A2 (29.11.2026)
-    { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, list: 'items', tabs: true },   // табы Am / Is / Are · Was / Were (10.12.2026, Figma 3.16b)
+    { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, list: 'items', tabs: true },   // табы Am / Is / Are · Was / Were (10.12.2026, Figma 3.16b). tabs: [...] — свои короткие подписи табов по порядку правил (A1, 10.12.2026, Figma 3.16c)
     { id: 'tense-present', section: 'tenses', title: { uk: 'Present Tense', ru: 'Present Tense' }, list: 'items', short: true },
     { id: 'tense-past', section: 'tenses', title: { uk: 'Past Tense', ru: 'Past Tense' }, list: 'items', short: true },
     { id: 'tense-future', section: 'tenses', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
-    { id: 'questions', section: 'grammar', title: { uk: 'Questions', ru: 'Questions' }, list: 'items' },
-    { id: 'there-is', section: 'grammar', title: { uk: 'There is / are', ru: 'There is / are' }, list: 'items', labels: ['Present', 'Past', 'Future'] },   // строки по порядку правил — Present / Past / Future (29.11.2026; было There is / There are …)   // есть / был / будет (26.11.2026)
-    { id: 'imperative', section: 'grammar', title: { uk: 'Imperative', ru: 'Imperative' }, list: 'items' },
-    { id: 'have-got', section: 'grammar', title: { uk: 'Have got / Would like', ru: 'Have got / Would like' }, list: 'items' },
-    { id: 'possessive', section: 'grammar', title: { uk: 'Possessives', ru: 'Possessives' }, list: 'items' },
-    { id: 'adverbs', section: 'grammar', title: { uk: 'Adverbs', ru: 'Adverbs' }, list: 'items', short: 'last' },
+    { id: 'questions', section: 'grammar', title: { uk: 'Questions', ru: 'Questions' }, tabs: ['Yes / No', 'Wh-'], list: 'items' },
+    { id: 'there-is', section: 'grammar', title: { uk: 'There is / are', ru: 'There is / are' }, tabs: ['is / are', 'was / were', 'will be'], list: 'items', labels: ['Present', 'Past', 'Future'] },   // строки по порядку правил — Present / Past / Future (29.11.2026; было There is / There are …)   // есть / был / будет (26.11.2026)
+    { id: 'imperative', section: 'grammar', title: { uk: 'Imperative', ru: 'Imperative' }, tabs: ['Imperative', 'Let’s'], list: 'items' },
+    { id: 'have-got', section: 'grammar', title: { uk: 'Have got / Would like', ru: 'Have got / Would like' }, tabs: ['Have got', 'Would like'], list: 'items' },
+    { id: 'possessive', section: 'grammar', title: { uk: 'Possessives', ru: 'Possessives' }, tabs: ['’s', 'Whose'], list: 'items' },
+    { id: 'adverbs', section: 'grammar', title: { uk: 'Adverbs', ru: 'Adverbs' }, tabs: ['Frequency', 'Manner'], list: 'items', short: 'last' },
     { id: 'conditionals', section: 'grammar', title: { uk: 'Conditionals', ru: 'Conditionals' }, list: 'items', short: 'first' },   // заголовок по-английски, как Present Tense; строки — первое слово, без «Conditional»: Zero · First · Second · Third · Mixed (решение дизайнера, 26.11.2026; было «Умовні речення» и «Zero Conditional»…)
     // нові теми (29.11.2026); short: 'last' — останнє слово (Prepositions of Time → Time)
-    { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, list: 'items', short: 'last' },
+    { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, tabs: ['Time', 'Place'], list: 'items', short: 'last' },
     { id: 'articles', section: 'grammar', title: { uk: 'Articles', ru: 'Articles' }, list: 'items', tabs: true },   // одна кнопка «Вчити» — экран с табами A / An · The · No Article (10.12.2026, Figma 3.16a)
-    { id: 'modals', section: 'grammar', title: { uk: 'Modal Verbs', ru: 'Modal Verbs' }, list: 'items' },
-    { id: 'countable', section: 'grammar', title: { uk: 'Quantity', ru: 'Quantity' }, list: 'items' },
+    { id: 'modals', section: 'grammar', title: { uk: 'Modal Verbs', ru: 'Modal Verbs' }, tabs: ['Can', 'Must', 'Should', 'May'], list: 'items' },
+    { id: 'countable', section: 'grammar', title: { uk: 'Quantity', ru: 'Quantity' }, tabs: ['Much / Many', 'Some / Any', 'Few / Little'], list: 'items' },
     { id: 'comparison', section: 'grammar', title: { uk: 'Comparison', ru: 'Comparison' }, list: 'items' },
     { id: 'passive-reported', section: 'grammar', title: { uk: 'Passive & Reported', ru: 'Passive & Reported' }, list: 'items' },
     // B1 и B2 (29.11.2026)
