@@ -34,6 +34,10 @@ export const tri = (r, base, en = r[base]) => {
   return en || uk || ru ? { en: en || '', uk: uk || ru, ru: ru || uk } : null;
 };
 
+// Примеров на экране — не больше, чем значений в переводе (через «;»): по одному на значение (10.12.2026).
+// Лишние примеры остаются в данных — их берут «Порівняй» и добірки.
+export const exShown = (w) => w.ex.slice(0, Math.max(1, String((w.tr && (w.tr.uk || w.tr.ru)) || '').split(';').length));
+
 function wordFromRow(r, seen) {
   let id = r.id || r.word;
   while (seen.has(id)) id += '+';

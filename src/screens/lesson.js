@@ -11,7 +11,7 @@ import { tts } from '../core/tts.js';
 import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
-import { LEVELS } from '../content/index.js';
+import { LEVELS, exShown } from '../content/index.js';
 import { phraseForms } from '../core/forms.js';
 
 export function Lesson({ course, route, go, back , toast }) {
@@ -116,7 +116,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
       ${verb && html`<span class="word-pair__link t-label-12-medium">${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
       ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} w=${w.w} />`)}
     </div>
-    <${Examples} w=${w} rel=${rel} verb=${verb && verb.ex.length > 0 ? verb : null} own=${ownEx ? w.ex : null} ownCard=${ownEx && !relEx} def=${def} />
+    <${Examples} w=${w} rel=${rel} verb=${verb && verb.ex.length > 0 ? verb : null} own=${ownEx ? exShown(w) : null} ownCard=${ownEx && !relEx} def=${def} />
   </${Screen}>`;
 }
 
