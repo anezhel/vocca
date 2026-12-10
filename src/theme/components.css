@@ -686,7 +686,7 @@ button.card { width: 100%; text-align: left; }
 .fmenu--top { top: calc(env(safe-area-inset-top) + 52px); }
 /* «Слова» при прокрутке (10.12.2026; макет 4.1c): светлая полоса с размытием, «Слова» по центру, фильтр справа, поиск закреплён ниже */
 .nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 108px); padding-top: env(safe-area-inset-top);
-  background: color-mix(in srgb, var(--bg-canvas) 80%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  background: color-mix(in srgb, var(--bg-surface) 55%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 0; }   /* белый 55 %, без линии (10.12.2026) */
 .nav-small--words > span { line-height: 44px; }
 .nav-small__right { position: absolute; right: var(--layout-screen-x); top: env(safe-area-inset-top); }
 .words-search { position: sticky; z-index: 26; top: calc(env(safe-area-inset-top) + 52px); }
