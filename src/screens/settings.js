@@ -97,7 +97,7 @@ export function Settings({ course, route, go, toast }) {
   </${Screen}>`;
 }
 
-// 4.2c «Показувати до слова» (решение дизайнера, 29.11.2026): отдельная страница, въезжает справа, как в настройках iPhone.
+// 4.2c «Показувати до слова» (решение дизайнера, 29.11.2026; с 10.12.2026 — галочки вместо переключателей, нажатие на строку): отдельная страница, въезжает справа, как в настройках iPhone.
 // Добірки по темам, как на «Практика» (Дієслова, Зв’язки слів, Форми слів, Вирази, Не плутай, Граматика): подзаголовок темы и
 // белая карточка, строки — название и переключатель, без значков (решение дизайнера; в PR #179 были значки в круге). Меняется сразу.
 export function RelShow({ course, back }) {
@@ -110,8 +110,8 @@ export function RelShow({ course, back }) {
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('settings.relShow')} />   ${'' /* H2 24 (29.11.2026), в строке с «Назад» (09.12.2026) */}
     ${blocks.map(({ tp, items }) => html`${tp && html`<div class="t-overline overline">${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</div>`}
-      <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="toggle" light
-        on=${!hide.includes(g.id)} onToggle=${(v) => flip(g.id, v)} />`)}</div>`)}
+      <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="check" light
+        on=${!hide.includes(g.id)} onClick=${() => flip(g.id, hide.includes(g.id))} />`)}</div>`)}
   </${Screen}>`;
 }
 
