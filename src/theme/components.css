@@ -724,3 +724,7 @@ button.card { width: 100%; text-align: left; }
 .word-row__text--cols { display: flex; flex-direction: row; align-items: flex-start; gap: var(--space-8); }
 .word-row__text--cols > .level-tag, .word-row__text--cols > :first-child { flex: none; margin-top: 2px; }
 .word-row__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+/* «Слова», раскрытая строка (10.12.2026, Figma 4.1): после слова и перевода — линия; предложение — как слово (Label/17), перевод — как перевод слова (Label/14) */
+.learned-row__body { border-top: 1px solid var(--border-muted); padding-top: var(--space-18, 18px); }
+.learned-row__body .example__en { font-size: 17px; font-weight: 500; line-height: 22px; letter-spacing: -0.01em; }
+.learned-row__body .example { gap: 2px; }
