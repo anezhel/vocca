@@ -89,6 +89,7 @@ export function Settings({ course, route, go, toast }) {
       return items.length ? html`<div class="t-overline overline">${t('settings.' + name)}</div><div class="card settings-card">${items}</div>` : null;
     })}
     <button class="card danger-btn t-label-16-regular" onClick=${() => setOpen('reset')}><span class="ib ib--white" style="--ib:40px"><${Icon} name="refresh" size=${20} /></span>${t('settings.reset')}</button>
+    <p class="t-label-13 muted reset-note">${t('settings.resetNote')}</p>   ${'' /* что удаляет сброс (10.12.2026) */}
     <p class="t-label-12 muted center version">${t('settings.version', { v: CONFIG.version })}</p>
 
     ${open === 'reset' && html`<${ConfirmSheet} title=${t('settings.resetTitle')} text=${t('settings.resetText')} yes=${t('settings.resetYes')} no=${t('common.cancel')} danger
