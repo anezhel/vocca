@@ -785,3 +785,6 @@ button.card { width: 100%; text-align: left; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
 /* название на экране правила — чуть меньше: 32 / 34 (было 36 / 36; 11.12.2026) */
 .rule .word-main .t-word-xl { font-size: 32px; line-height: 34px; }
+/* маркеры часу — группами с подзаголовком (Як часто / Регулярно / За розкладом; 12.12.2026) */
+.rule-marks__head { color: var(--text-secondary); margin-top: var(--space-16); }
+.rule-marks__head:first-child { margin-top: 0; }
