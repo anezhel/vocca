@@ -82,7 +82,7 @@ export function ReminderRows({ value, onChange }) {
 }
 
 // 1.6a · Свій час: колесо часов и минут (шаг 5 минут), «Застосувати»
-function Wheel({ values, value, onChange }) {
+export function Wheel({ values, value, onChange }) {
   const ref = useRef(null);
   const H = 40;
   useEffect(() => { const i = Math.max(0, values.indexOf(value)); if (ref.current) ref.current.scrollTop = i * H; }, []);

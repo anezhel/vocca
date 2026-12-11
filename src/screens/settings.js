@@ -7,8 +7,8 @@ import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { learnedStats } from '../core/stats.js';
-import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon } from '../ui/kit.js';
-import { TimeSheet } from './onboarding.js';
+import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon, cx } from '../ui/kit.js';
+import { Wheel } from './onboarding.js';
 import { KINDS } from './word-menu.js';
 import { REL_ORDER } from './lesson.js';
 
@@ -35,9 +35,8 @@ const SECTIONS = [
   ]],
   ['sound', [
     { id: 'autoplay', icon: 'speaker', toggle: (s) => s.autoplay, put: (v) => set((s) => { s.autoplay = v; }) },
-    // «Нагадування»: включить / выключить, время — в листе (уведомления пока не приходят: нужен сервер)
-    { id: 'reminders', icon: 'bell', show: () => feature('reminders'), toggle: (s) => s.reminder.on, put: (v) => set((s) => { s.reminder = { ...s.reminder, on: v }; }) },
-    { id: 'reminderTime', icon: 'clock', show: () => feature('reminders') && getState().reminder.on, value: (s) => s.reminder.time, page: 'settings-reminder' },
+    // «Нагадування» — одна строка со временем (или «Вимк.»), по нажатию — страница 4.2i: переключатель и время в спливному колесі (11.12.2026)
+    { id: 'reminders', icon: 'bell', show: () => feature('reminders'), value: (s) => (s.reminder.on ? s.reminder.time : t('settings.off')), page: 'settings-reminder' },
   ]],
   // строка «Акаунт» убрана — аккаунт теперь вверху экрана (AccountBlock, 10.12.2026)
   // Блок «Lalis» (10.12.2026, по образцу дизайнера; Figma 4.2): про застосунок, оцінити, поділитися, техпідтримка, політика.
@@ -163,23 +162,29 @@ export function PickPage({ course, route, back }) {
     ${r.id === 'uiLang' && html`<p class="t-label-14 settings-note">${t('settings.systemNote')}</p>`}</${SubPage}>`;
 }
 
-// 4.2g «Час нагадування» (09.12.2026): переключатель «Нагадування», ниже «Час» — Ранок / День / Вечір и «Свій час» (колесо — лист, как раньше).
+// 4.2i «Нагадування» (11.12.2026, по образцу дизайнера): «Щоденне нагадування» — переключатель; ниже «Час нагадування» — строка «Час»
+// с плашкой времени. Нажатие на плашку — спливне вікно с колесом годин і хвилин под строкой; время меняется сразу, закрыть — нажатие мимо.
+// Раньше (4.2g, 09.12.2026) — Вранці / Вдень / Увечері и «Свій час» в листе.
+const pad2 = (n) => String(n).padStart(2, '0');
 export function ReminderPage({ back }) {
   const r = getState().reminder;
-  const [wheel, setWheel] = useState(false);
+  const [open, setOpen] = useState(false);
   const put = (patch) => update((s) => { s.reminder = { ...s.reminder, ...patch }; });
-  const presets = CONFIG.reminderTimes.map(([time]) => time);
-  const own = !presets.includes(r.time);
-  const ownTime = own ? r.time : r.custom || '21:30';
-  return html`<${SubPage} title=${t('settings.reminderTime')} back=${back}>
-    <div class="card settings-card"><${SettingsRow} title=${t('reminder.on')} sub=${t('reminder.onSub')} trailing="toggle" on=${r.on} onToggle=${(v) => put({ on: v })} /></div>
-    <div class="t-overline overline">${t('settings.timeHead')}</div>
-    <div class=${'card settings-card' + (r.on ? '' : ' is-dim')}>
-      ${CONFIG.reminderTimes.map(([time, name]) => html`<${SettingsRow} key=${time} title=${t('reminder.' + name)} sub=${time.replace(/^0/, '')} trailing="check" on=${r.time === time} dim=${!r.on}
-        onClick=${() => put({ time })} />`)}
-      <${SettingsRow} title=${t('reminder.own')} sub=${ownTime.replace(/^0/, '')} value=${own ? html`<${Icon} name="check" size=${20} />` : null} dim=${!r.on} onClick=${() => setWheel(true)} />
+  const [hh, mm] = r.time.split(':');
+  const setTime = (h, m) => put({ time: `${h}:${m}`, custom: `${h}:${m}` });
+  return html`<${SubPage} title=${t('settings.reminders')} back=${back}>
+    <div class="card settings-card"><${SettingsRow} icon="bell" title=${t('reminder.daily')} trailing="toggle" on=${r.on} onToggle=${(v) => { put({ on: v }); if (!v) setOpen(false); }} /></div>
+    <div class="t-overline overline">${t('settings.reminderTime')}</div>
+    <div class=${cx('card settings-card time-card', !r.on && 'is-dim')}>
+      <div class="srow"><span class="ib ib--grey srow__icon" style="--ib:40px"><${Icon} name="clock" size=${20} /></span>
+        <span class="srow__text"><span class="t-label-16-regular">${t('reminder.time')}</span></span>
+        <button class=${cx('time-pill t-label-17', open && 'is-open')} disabled=${!r.on} aria-expanded=${open} onClick=${() => setOpen(!open)}>${r.time}</button></div>
+      ${open && html`<div class="time-pop__backdrop" onClick=${() => setOpen(false)}></div>
+        <div class="time-pop card"><div class="wheel wheel--pop"><div class="wheel__band"></div>
+          <${Wheel} values=${Array.from({ length: 24 }, (_, i) => pad2(i))} value=${hh} onChange=${(h) => setTime(h, mm)} />
+          <span class="wheel__colon t-title-l">:</span>
+          <${Wheel} values=${Array.from({ length: 60 }, (_, i) => pad2(i))} value=${mm} onChange=${(m) => setTime(hh, m)} /></div></div>`}
     </div>
-    ${wheel && html`<${TimeSheet} value=${ownTime} onApply=${(time) => put({ time, custom: time })} onClose=${() => setWheel(false)} />`}
   </${SubPage}>`;
 }
 

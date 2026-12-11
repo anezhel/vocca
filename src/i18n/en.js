@@ -15,7 +15,7 @@ export default {
     det: 'determiner', conj: 'conjunction', pron: 'pronoun', int: 'interjection' },
   goal: { slow: 'Slowly', own: 'At my own pace', active: 'Actively', intense: 'Intensively', min: '≈{n} min' },
   reminder: {
-    title: 'When should we remind', title2: 'you about words?', on: 'Turn on reminders', onSub: 'Once a day at the chosen time',
+    daily: 'Daily reminder', time: 'Time', title: 'When should we remind', title2: 'you about words?', on: 'Turn on reminders', onSub: 'Once a day at the chosen time',
     morning: 'In the morning', morningSub: 'Before work', day: 'In the afternoon', daySub: 'At lunch', evening: 'In the evening', eveningSub: 'After everything',
     own: 'Custom time', ownSub: 'Any time', now: 'now', push: 'Time to review words', pushSub: '7 words are waiting — that’s 5 minutes',
   },
@@ -130,7 +130,7 @@ export default {
     title: 'Settings', learning: 'Learning', sound: 'Sound and reminders', look: 'Appearance', account: 'Account', data: 'Data', about: 'About',
     uiLang: 'Interface language', course: 'Learning', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
     perDay: 'Words a day', perDaySub: 'new and reviews', newPerDay: 'New words', newPerDaySub: 'at most a day', newGoal: 'New words a day', newGoalSub: 'daily goal', repeatGoal: 'Reviews a day', repeatGoalSub: 'daily goal', reminderTime: 'Reminder time',
-    autoplay: 'Read words aloud', reminders: 'Reminders',
+    autoplay: 'Read words aloud', off: 'Off', reminders: 'Reminders',
     accountRow: 'Account', accountSub: 'Sync across devices',
     report: 'Report a mistake', howItWorks: 'How reviewing works', terms: 'Terms of use',  
     reset: 'Reset progress', resetTitle: 'Reset progress?', resetText: 'All ratings, learned words and groups of this course will be deleted, and setup will start from the first step. This can’t be undone.',

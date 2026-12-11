@@ -756,3 +756,15 @@ button.card { width: 100%; text-align: left; }
 
 /* варианты перевода — каждый с новой строки (11.12.2026) */
 .tr-line { display: block; }
+
+/* 4.2i «Нагадування» (11.12.2026): плашка времени и спливне вікно с колесом под строкой «Час» */
+.time-card { position: relative; overflow: visible; }
+.time-pill { flex: none; padding: var(--space-8) var(--space-14); border-radius: var(--radius-full); background: var(--bg-canvas); color: var(--text-primary); font-variant-numeric: tabular-nums; transition: background .15s; }
+.time-pill.is-open { background: var(--bg-surface-3); }
+.time-pill:disabled { color: var(--text-secondary); }
+.time-pop__backdrop { position: fixed; inset: 0; z-index: 30; }
+.time-pop { position: absolute; right: 0; top: calc(100% + var(--space-8)); z-index: 31; width: 240px; padding: var(--space-16); border-radius: var(--radius-24);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .12); animation: time-pop-in .18s ease-out; transform-origin: top right; }
+@keyframes time-pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.wheel--pop { margin: 0; }
+.wheel--pop .wheel__col { width: 72px; }
