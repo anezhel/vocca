@@ -54,7 +54,8 @@ function More({ group, item, m }) {
   return html`
     <section class="card-section"><${Overline} cls="card-section__title">${t('grammar.use')}</${Overline}><${Uses} m=${m} /></section>
     ${m.markers && html`<section class="card-section"><${Overline} cls="card-section__title">${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
-      <div class="card card--pad"><div class="rule-marks">${m.markers.map(([en, tr]) => html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${en}</span> — <span class="tr">${L(tr)}</span></div>`)}</div></div></section>`}
+      <div class="card card--pad"><div class="rule-marks">${m.markers.map((x) => (x.head ? html`<div class="t-overline rule-marks__head">${L(x.head)}</div>`
+        : html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${x[0]}</span> — <span class="tr">${L(x[1])}</span></div>`))}</div></div></section>`}
     ${item.note && html`<div class="card card--pad"><${Overline}>${item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference')}</${Overline}><${Note} text=${L(item.note)} /></div>`}`;
 }
 
