@@ -40,6 +40,9 @@ button.card { width: 100%; text-align: left; }
 .btn--spring:active:not(:disabled) { transform: none; }
 .btn:disabled { opacity: .45; }
 .btn--cta { background: var(--bg-cta); color: var(--text-on-cta); justify-content: space-between; padding: 0 var(--space-8) 0 var(--space-24); box-shadow: 0 10px 28px var(--effect-shadow-cta); }
+.btn--center { position: relative; }
+.btn--center .btn__label { position: absolute; left: 64px; right: 64px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* «Вчити слова» на «Практиці» — название по центру кнопки (11.12.2026, Figma 2.1) */
+.btn--center .btn__circle { margin-left: auto; }
 .btn__circle { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-cta-circle); color: var(--text-on-cta-circle); }
 .btn--secondary { background: var(--bg-button-secondary); color: var(--text-primary); border: 1px solid var(--border-muted); padding: 0 var(--space-12); white-space: nowrap; }
 .btn--outline { background: transparent; color: var(--text-primary); border: 1.5px solid var(--border-strong); }
