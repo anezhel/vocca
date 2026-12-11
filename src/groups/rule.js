@@ -65,7 +65,7 @@ function Item({ group, item }) {
   if (m) return html`<div class="verb-stack rule">
     <div class="rel__pair rule-pair">
       <div class="card word-main">
-        <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
+        <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
         <div class="t-word-xl">${item.name}</div>
         <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
       </div>
@@ -76,7 +76,7 @@ function Item({ group, item }) {
   </div>`;
   return html`<div class="verb-stack rule">
     <div class="card word-main">
-      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
+      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
       <div class="t-word-xl">${item.name}</div>
       ${item.tr && html`<div class="t-translation-m tr">${L(item.tr)}</div>`}
     </div>

@@ -203,11 +203,11 @@ export default {
     { id: 'adverbs', topic: 'adverbs', type: 'rule', file: 'groups/adverbs.tsv',
       title: { uk: 'Прислівники', ru: 'Наречия' }, kind: { uk: 'Прислівник', ru: 'Наречие' } },
     { id: 'tenses-present', topic: 'tense-present', type: 'rule', file: 'groups/tenses-present.tsv',
-      title: { uk: 'Теперішні часи', ru: 'Настоящие времена' }, kind: { uk: 'Час', ru: 'Время' } },
+      title: { uk: 'Теперішні часи', ru: 'Настоящие времена' } },   // без метки «Час» у уровня (11.12.2026)
     { id: 'tenses-past', topic: 'tense-past', type: 'rule', file: 'groups/tenses-past.tsv',
-      title: { uk: 'Минулі часи', ru: 'Прошедшие времена' }, kind: { uk: 'Час', ru: 'Время' } },
+      title: { uk: 'Минулі часи', ru: 'Прошедшие времена' } },   // без метки «Час» у уровня (11.12.2026)
     { id: 'tenses-future', topic: 'tense-future', type: 'rule', file: 'groups/tenses-future.tsv',
-      title: { uk: 'Майбутні часи', ru: 'Будущие времена' }, kind: { uk: 'Час', ru: 'Время' } },
+      title: { uk: 'Майбутні часи', ru: 'Будущие времена' } },   // без метки «Час» у уровня (11.12.2026)
     { id: 'there-is', topic: 'there-is', type: 'rule', file: 'groups/there-is.tsv',
       title: { uk: 'There is / There are', ru: 'There is / There are' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     { id: 'conditionals', topic: 'conditionals', type: 'rule', file: 'groups/conditionals.tsv',
@@ -267,7 +267,7 @@ export default {
     { id: 'subjunctive', topic: 'subjunctive', type: 'rule', file: 'groups/subjunctive.tsv',
       title: { uk: 'Умовний спосіб', ru: 'Сослагательное наклонение' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     { id: 'future-past', topic: 'future-past', type: 'rule', file: 'groups/future-past.tsv',
-      title: { uk: 'Майбутнє в минулому', ru: 'Будущее в прошедшем' }, kind: { uk: 'Час', ru: 'Время' } },
+      title: { uk: 'Майбутнє в минулому', ru: 'Будущее в прошедшем' } },   // без метки «Час» у уровня (11.12.2026)
     { id: 'emphasis', topic: 'emphasis', type: 'rule', file: 'groups/emphasis.tsv',
       title: { uk: 'Підсилення', ru: 'Усиление' }, kind: { uk: 'Конструкція', ru: 'Конструкция' } },
     { id: 'advanced-inversion', topic: 'advanced-inversion', type: 'rule', file: 'groups/advanced-inversion.tsv',
