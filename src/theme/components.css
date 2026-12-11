@@ -466,6 +466,7 @@ button.card { width: 100%; text-align: left; }
 .today-head .level-chip { flex: none; }
 .screen--today .title { margin: 0; }
 .screen--today .cta-wrap { margin-top: 0; }
+.screen--today .hero--today { margin-top: -14.5px; }   /* верх цифр — на одной линии с верхом заголовка «Слова» (11.12.2026) */
 
 /* 04 · Групи слів: заголовок над блоками «В процесі», «Нові», «Пройдені»; группы — через тонкую линию */
 .pill-btn { flex: none; height: 36px; padding: 0 var(--space-16); border-radius: var(--radius-full); background: var(--bg-canvas); color: var(--text-primary);
