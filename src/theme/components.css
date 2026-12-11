@@ -773,3 +773,7 @@ button.card { width: 100%; text-align: left; }
 /* Подтверждение (выйти из занятия, сбросить прогресс): текст с переносами строк, до кнопок 28 (11.12.2026, было 14) */
 .confirm-text { white-space: pre-line; }
 .confirm-head { margin-bottom: var(--space-14); }
+
+/* «Як утворюється»: части примера по формуле времени (do / does, -s, am / is / are, -ing…) — фиолетовым (11.12.2026) */
+.fhl { color: var(--level-a2-text); }
+.muted .fhl { font-weight: 600; }
