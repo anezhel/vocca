@@ -232,14 +232,16 @@ export const SPRING = { k: 420, zeta: 0.62 };
 // PRESS_DELAY мс — в момент отскока, иначе экран сменится раньше, чем пружинку видно. С клавиатуры — тот же отскок.
 // Если в системе «Уменьшить движение» — без анимации и без задержки.
 const PRESS_DELAY = 180;
-function useSpringPress(on, onClick) {
+// part — что сжимается (селектор внутри кнопки, напр. шеврон строки); delay — через сколько выполнить действие (раскрытие — сразу, 0)
+function useSpringPress(on, onClick, part, delay = PRESS_DELAY) {
   const ref = useRef(null), st = useRef(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!on || !el) return undefined;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const s = (st.current = { x: 1, v: 0, target: 1, pressed: false, raf: 0, last: 0, reduce, busy: false });
-    const draw = () => { el.style.transform = Math.abs(s.x - 1) < 0.0005 ? '' : `scale(${s.x.toFixed(4)})`; };
+    const tgt = () => (part && el.querySelector(part)) || el;
+    const draw = () => { tgt().style.transform = Math.abs(s.x - 1) < 0.0005 ? '' : `scale(${s.x.toFixed(4)})`; };
     const step = (time) => {
       const dt = Math.min(0.032, (time - (s.last || time)) / 1000); s.last = time;
       const k = s.pressed ? 900 : SPRING.k, c = 2 * Math.sqrt(k) * (s.pressed ? 0.95 : SPRING.zeta);
@@ -254,7 +256,7 @@ function useSpringPress(on, onClick) {
     el.addEventListener('pointerdown', down);
     for (const t of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(t, up);
     return () => {
-      cancelAnimationFrame(s.raf); el.style.transform = '';
+      cancelAnimationFrame(s.raf); tgt().style.transform = '';
       el.removeEventListener('pointerdown', down);
       for (const t of ['pointerup', 'pointercancel', 'pointerleave']) el.removeEventListener(t, up);
     };
@@ -265,9 +267,15 @@ function useSpringPress(on, onClick) {
     if (s.busy) return;   // второе нажатие во время отскока не повторяет действие
     s.busy = true;
     if (!s.pressed && s.x > 0.99) { s.v = -2.2; s.kick(); }   // нажатие с клавиатуры — короткий толчок
-    setTimeout(() => { s.busy = false; onClick(e); }, PRESS_DELAY);
+    if (!delay) { s.busy = false; onClick(e); return; }
+    setTimeout(() => { s.busy = false; onClick(e); }, delay);
   };
   return [ref, click];
+}
+// Кнопка с пружинкой (11.12.2026): «Вчити» на «Практиці», строки с шевроном (part — сжимается только шеврон, delay 0 — раскрывается сразу)
+export function SpringButton({ cls, onClick, part, delay, children, ...rest }) {
+  const [ref, click] = useSpringPress(true, onClick, part, delay);
+  return html`<button ref=${ref} class=${cls} onClick=${click} ...${rest}>${children}</button>`;
 }
 
 // Переключатель «Усі / Вчу / Вивчено / Нові». Чёрная «таблетка» переезжает к выбранному пункту с пружинкой,
