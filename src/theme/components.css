@@ -604,7 +604,7 @@ button.card { width: 100%; text-align: left; }
 .pill-btn--done { background: var(--tint-mint); }
 
 /* 4.2: «Скинути прогрес» — розовая карточка с белым кружком */
-.danger-btn { display: flex; align-items: center; gap: var(--space-12); text-align: left; padding: var(--space-12) var(--space-16); }
+.danger-btn { display: flex; align-items: center; justify-content: center; gap: var(--space-8); padding: var(--space-20) var(--space-16); }   /* корзина и текст по центру, красные (11.12.2026, Figma 4.2) */
 
 .note-text + .note-text { margin-top: var(--space-12); }   /* отступ между словами с пояснениями (29.11.2026) */
 .note-text b { font-weight: 600; }   /* слово в начале строки пояснення (25.11.2026) */
@@ -724,7 +724,7 @@ button.card { width: 100%; text-align: left; }
   box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
 
 /* текст под «Скинути прогрес» (10.12.2026) */
-.reset-note { margin: calc(var(--space-12) * -1 + var(--space-8)) var(--space-4) 0; line-height: 18px; }
+.reset-note { margin: calc(var(--space-12) * -1 + var(--space-8)) var(--space-4) 0; line-height: 18px; text-align: center; }
 
 /* «Слова»: метка уровня — своей колонкой, слово и перевод выровнены по одному левому краю (10.12.2026, Figma 4.1) */
 .word-row__text--cols { display: flex; flex-direction: row; align-items: flex-start; gap: var(--space-8); }
