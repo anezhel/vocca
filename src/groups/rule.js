@@ -58,6 +58,7 @@ function More({ group, item, m }) {
     ${item.note && html`<div class="card card--pad"><${Overline}>${item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference')}</${Overline}><${Note} text=${L(item.note)} /></div>`}`;
 }
 
+// времена: в карточке «Present Simple Tense» (11.12.2026); Be going to — конструкция, без Tense
 function Item({ group, item }) {
   const m = item.more;
   // карточка правила и «Як утворюється» — парой через 8 с чёрной плашкой посередине, как «≈ синоніми» в добірках
@@ -66,7 +67,7 @@ function Item({ group, item }) {
     <div class="rel__pair rule-pair">
       <div class="card word-main">
         <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
-        <div class="t-word-xl">${item.name}</div>
+        <div class="t-word-xl">${item.name}${group.tense && !item.kind ? ' Tense' : ''}</div>
         <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
       </div>
       <div class="rel__chip t-label-12-strong">${t('grammar.forms')}</div>
@@ -77,7 +78,7 @@ function Item({ group, item }) {
   return html`<div class="verb-stack rule">
     <div class="card word-main">
       <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
-      <div class="t-word-xl">${item.name}</div>
+      <div class="t-word-xl">${item.name}${group.tense && !item.kind ? ' Tense' : ''}</div>
       ${item.tr && html`<div class="t-translation-m tr">${L(item.tr)}</div>`}
     </div>
     ${item.forms.length > 0 && html`<div class="card card--pad rule-forms"><${Overline}>${t('grammar.forms')}</${Overline}>
