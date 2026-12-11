@@ -67,9 +67,9 @@ export function Today({ course, go, toast, route = {} }) {
     <div class="cta-wrap">${main}</div>
     <div class="practice-rows">
       ${feature('groups') && course.groupList?.length > 0 && html`<${Topics} course=${course} go=${go} section="words" ...${secProps('words')} icon="grid" title="today.collections" sub="today.groupsSub" toast=${toast} />`}
-      <${Topics} course=${course} go=${go} section="grammar" ...${secProps('grammar')} icon="doc" title="today.grammar" sub="today.grammarSub" tone="sky" soon="today.grammarSoon" toast=${toast} />
+      ${course.grammar && html`<${Topics} course=${course} go=${go} section="grammar" ...${secProps('grammar')} icon="doc" title="today.grammar" sub="today.grammarSub" tone="sky" soon="today.grammarSoon" toast=${toast} />`}
       ${/* «Часи» — своя карточка после «Граматики», розовая (решение дизайнера, 02.12.2026): Present / Past / Future Tense, внутри Simple … Perfect Continuous */ ''}
-      <${Topics} course=${course} go=${go} section="tenses" ...${secProps('tenses')} icon="clock" title="today.tenses" sub="today.tensesSub" tone="pink" toast=${toast} />
+      ${course.grammar && html`<${Topics} course=${course} go=${go} section="tenses" ...${secProps('tenses')} icon="clock" title="today.tenses" sub="today.tensesSub" tone="pink" toast=${toast} />`}
     </div>
     <div class="card learned-levels">
       <div class="learned-levels__top"><span class="t-label-16-strong">${t('today.stats')}</span></div>
