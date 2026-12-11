@@ -680,3 +680,629 @@ nākamais	adj	A1	time	следующий	наступний	Nākamajā nedēļā
 pagājušais	adj	A1	time	прошлый	минулий	Pagājušajā gadā mēs bijām Itālijā.	В прошлом году мы были в Италии.	Минулого року ми були в Італії.
 pēdējais	adj	A1	time	последний	останній	Šis ir pēdējais autobuss.	Это последний автобус.	Це останній автобус.
 vienīgais	adj	A1	basics	единственный	єдиний	Tas ir vienīgais veikals ciemā.	Это единственный магазин в посёлке.	Це єдиний магазин у селищі.
+radinieki	noun	A2	people	родственники	родичі	Svētkos atbrauc visi radinieki.	На праздник приезжают все родственники.	На свято приїжджають усі родичі.
+tante	noun	A2	people	тётя	тітка	Mana tante dzīvo Cēsīs.	Моя тётя живёт в Цесисе.	Моя тітка живе в Цесісі.
+onkulis	noun	A2	people	дядя	дядько	Onkulis strādā par šoferi.	Дядя работает водителем.	Дядько працює водієм.
+brālēns	noun	A2	people	двоюродный брат	двоюрідний брат	Mans brālēns mācās Rīgā.	Мой двоюродный брат учится в Риге.	Мій двоюрідний брат навчається в Ризі.
+māsīca	noun	A2	people	двоюродная сестра	двоюрідна сестра	Māsīca precas vasarā.	Двоюродная сестра выходит замуж летом.	Двоюрідна сестра виходить заміж улітку.
+mazbērns	noun	A2	people	внук, внучка	онук, онука	Vecvecāki gaida mazbērnus.	Бабушка с дедушкой ждут внуков.	Бабуся з дідусем чекають онуків.
+vecvecāki	noun	A2	people	бабушка и дедушка	бабуся і дідусь	Vecvecāki dzīvo laukos.	Бабушка и дедушка живут в деревне.	Бабуся і дідусь живуть у селі.
+kāzas	noun	A2	people	свадьба	весілля	Kāzas būs augustā.	Свадьба будет в августе.	Весілля буде в серпні.
+precēties	verb	A2	people	жениться, выходить замуж	одружуватися	Viņi precējās pagājušajā gadā.	Они поженились в прошлом году.	Вони одружилися минулого року.
+precējies	adj	A2	people	женатый, замужем	одружений	Mans brālis ir precējies.	Мой брат женат.	Мій брат одружений.
+šķirties	verb	A2	people	разводиться; расставаться	розлучатися	Viņi šķīrās pirms gada.	Они развелись год назад.	Вони розлучилися рік тому.
+piedzimt	verb	A2	people	родиться	народитися	Viņš piedzima Daugavpilī.	Он родился в Даугавпилсе.	Він народився в Даугавпілсі.
+nomirt	verb	A2	people	умереть	померти	Vectēvs nomira pagājušajā ziemā.	Дедушка умер прошлой зимой.	Дідусь помер минулої зими.
+dzīve	noun	A2	people	жизнь	життя	Dzīve laukos ir mierīga.	Жизнь в деревне спокойная.	Життя в селі спокійне.
+bērnība	noun	A2	people	детство	дитинство	Bērnībā mēs dzīvojām pie jūras.	В детстве мы жили у моря.	У дитинстві ми жили біля моря.
+jaunietis	noun	A2	people	молодой человек, подросток	юнак, підліток	Jaunieši spēlē basketbolu.	Молодёжь играет в баскетбол.	Молодь грає в баскетбол.
+pieaugušais	noun	A2	people	взрослый	дорослий	Biļete pieaugušajiem maksā piecus eiro.	Билет для взрослых стоит пять евро.	Квиток для дорослих коштує п’ять євро.
+mazulis	noun	A2	people	малыш	малюк	Mazulis guļ.	Малыш спит.	Малюк спить.
+viesis	noun	A2	people	гость	гість	Šovakar mums būs viesi.	Сегодня вечером у нас будут гости.	Сьогодні ввечері в нас будуть гості.
+ciemos	adv	A2	people	в гости, в гостях	у гості, у гостях	Svētdien mēs ejam ciemos pie draugiem.	В воскресенье мы идём в гости к друзьям.	У неділю ми йдемо в гості до друзів.
+apciemot	verb	A2	people	навещать	відвідувати	Mēs bieži apciemojam vecākus.	Мы часто навещаем родителей.	Ми часто відвідуємо батьків.
+satikt	verb	A2	people	встретить	зустріти	Vakar mēs satikām skolotāju.	Вчера мы встретили учителя.	Учора ми зустріли вчителя.
+tikties	verb	A2	people	встречаться	зустрічатися	Tiekamies pie stacijas.	Встречаемся у вокзала.	Зустрічаємося біля вокзалу.
+iepazīstināt	verb	A2	people	знакомить	знайомити	Iepazīstini mani ar savu draugu.	Познакомь меня со своим другом.	Познайом мене зі своїм другом.
+raksturs	noun	A2	qualities	характер	характер	Viņam ir labs raksturs.	У него хороший характер.	У нього добрий характер.
+laipns	adj	A2	qualities	любезный, добрый	люб’язний, добрий	Pārdevēja bija ļoti laipna.	Продавщица была очень любезной.	Продавчиня була дуже люб’язна.
+draudzīgs	adj	A2	qualities	дружелюбный	дружній	Kaimiņi ir draudzīgi.	Соседи дружелюбные.	Сусіди дружні.
+jautrs	adj	A2	qualities	весёлый	веселий	Viņa ir jautra meitene.	Она весёлая девушка.	Вона весела дівчина.
+gudrs	adj	A2	qualities	умный	розумний	Tas ir gudrs suns.	Это умная собака.	Це розумний собака.
+stulbs	adj	A2	qualities	глупый	дурний	Tas bija stulbs jautājums.	Это был глупый вопрос.	Це було дурне питання.
+kautrīgs	adj	A2	qualities	застенчивый	сором’язливий	Bērns ir kautrīgs.	Ребёнок застенчивый.	Дитина сором’язлива.
+slinks	adj	A2	qualities	ленивый	лінивий	Kaķis ir slinks.	Кот ленивый.	Кіт лінивий.
+čakls	adj	A2	qualities	трудолюбивый	працьовитий	Viņš ir čakls strādnieks.	Он трудолюбивый работник.	Він працьовитий працівник.
+stiprs	adj	A2	qualities	сильный	сильний	Viņš ir ļoti stiprs.	Он очень сильный.	Він дуже сильний.
+vājš	adj	A2	qualities	слабый	слабкий	Pēc slimības viņš ir vājš.	После болезни он слабый.	Після хвороби він слабкий.
+resns	adj	A2	qualities	толстый	товстий	Kaķis ir resns.	Кот толстый.	Кіт товстий.
+tievs	adj	A2	qualities	худой, тонкий	худий, тонкий	Viņš ir garš un tievs.	Он высокий и худой.	Він високий і худий.
+skaļš	adj	A2	qualities	громкий	гучний	Mūzika ir pārāk skaļa.	Музыка слишком громкая.	Музика надто гучна.
+skaļi	adv	A2	qualities	громко	голосно	Nerunā tik skaļi!	Не говори так громко!	Не говори так голосно!
+klusi	adv	A2	qualities	тихо	тихо	Bērns guļ, runājiet klusi.	Ребёнок спит, говорите тихо.	Дитина спить, говоріть тихо.
+mīksts	adj	A2	qualities	мягкий	м’який	Dīvāns ir mīksts.	Диван мягкий.	Диван м’який.
+ciets	adj	A2	qualities	твёрдый	твердий	Maize ir cieta.	Хлеб твёрдый.	Хліб твердий.
+slapjš	adj	A2	qualities	мокрый	мокрий	Mati ir slapji.	Волосы мокрые.	Волосся мокре.
+sauss	adj	A2	qualities	сухой	сухий	Veļa jau ir sausa.	Бельё уже сухое.	Білизна вже суха.
+ass	adj	A2	qualities	острый	гострий	Uzmanies, nazis ir ass!	Осторожно, нож острый!	Обережно, ніж гострий!
+apaļš	adj	A2	qualities	круглый	круглий	Galds ir apaļš.	Стол круглый.	Стіл круглий.
+dziļš	adj	A2	nature	глубокий	глибокий	Ezers ir dziļš.	Озеро глубокое.	Озеро глибоке.
+vecāks	adj	A2	qualities	старше	старший	Mans brālis ir vecāks par mani.	Мой брат старше меня.	Мій брат старший за мене.
+jaunāks	adj	A2	qualities	моложе, младше	молодший	Māsa ir divus gadus jaunāka.	Сестра на два года младше.	Сестра на два роки молодша.
+labāks	adj	A2	qualities	лучше	кращий	Šis variants ir labāks.	Этот вариант лучше.	Цей варіант кращий.
+sliktāks	adj	A2	qualities	хуже	гірший	Laiks kļūst sliktāks.	Погода становится хуже.	Погода стає гіршою.
+lielāks	adj	A2	qualities	больше	більший	Mums vajag lielāku dzīvokli.	Нам нужна квартира побольше.	Нам потрібна більша квартира.
+mazāks	adj	A2	qualities	меньше	менший	Šis koferis ir mazāks.	Этот чемодан меньше.	Ця валіза менша.
+vairāk	adv	A2	basics	больше	більше	Man vajag vairāk laika.	Мне нужно больше времени.	Мені потрібно більше часу.
+mazāk	adv	A2	basics	меньше	менше	Ēd mazāk saldumu!	Ешь меньше сладкого!	Їж менше солодкого!
+visvairāk	adv	A2	basics	больше всего	найбільше	Man visvairāk patīk vasara.	Мне больше всего нравится лето.	Мені найбільше подобається літо.
+darbinieks	noun	A2	work	работник, сотрудник	працівник	Firmā strādā simts darbinieku.	В фирме работает сто сотрудников.	У фірмі працює сто працівників.
+darba devējs	noun	A2	work	работодатель	роботодавець	Darba devējs maksā algu.	Работодатель платит зарплату.	Роботодавець платить зарплату.
+uzņēmums	noun	A2	work	предприятие, компания	підприємство, компанія	Viņa strādā lielā uzņēmumā.	Она работает в большой компании.	Вона працює у великій компанії.
+vadītājs	noun	A2	work	руководитель	керівник	Nodaļas vadītājs ir atvaļinājumā.	Руководитель отдела в отпуске.	Керівник відділу у відпустці.
+nodaļa	noun	A2	work	отдел	відділ	Es strādāju pārdošanas nodaļā.	Я работаю в отделе продаж.	Я працюю у відділі продажів.
+amats	noun	A2	work	должность	посада	Viņam ir jauns amats.	У него новая должность.	У нього нова посада.
+pienākums	noun	A2	work	обязанность	обов’язок	Kādi ir jūsu pienākumi?	Какие у вас обязанности?	Які у вас обов’язки?
+uzdevums	noun	A2	work	задание, задача	завдання	Šodien man ir grūts uzdevums.	Сегодня у меня трудное задание.	Сьогодні в мене складне завдання.
+projekts	noun	A2	work	проект	проєкт	Projekts beigsies maijā.	Проект закончится в мае.	Проєкт закінчиться в травні.
+līgums	noun	A2	work	договор	договір	Lūdzu, parakstiet līgumu.	Пожалуйста, подпишите договор.	Будь ласка, підпишіть договір.
+pieteikums	noun	A2	work	заявление, заявка	заява, заявка	Iesniedziet pieteikumu līdz piektdienai.	Подайте заявление до пятницы.	Подайте заяву до п’ятниці.
+vakance	noun	A2	work	вакансия	вакансія	Šajā firmā ir vakance.	В этой фирме есть вакансия.	У цій фірмі є вакансія.
+CV	noun	A2	work	резюме	резюме	Nosūtiet savu CV.	Отправьте своё резюме.	Надішліть своє резюме.
+darba intervija	noun	A2	work	собеседование	співбесіда	Rīt man ir darba intervija.	Завтра у меня собеседование.	Завтра в мене співбесіда.
+pilna slodze	noun	A2	work	полная занятость	повна зайнятість	Viņš strādā uz pilnu slodzi.	Он работает на полную ставку.	Він працює на повну ставку.
+nepilna slodze	noun	A2	work	неполная занятость	неповна зайнятість	Studenti bieži strādā uz nepilnu slodzi.	Студенты часто работают на неполную ставку.	Студенти часто працюють на неповну ставку.
+bezdarbs	noun	A2	work	безработица	безробіття	Bezdarbs samazinās.	Безработица снижается.	Безробіття зменшується.
+pensija	noun	A2	work	пенсия	пенсія	Vectēvs ir pensijā.	Дедушка на пенсии.	Дідусь на пенсії.
+nopelnīt	verb	A2	work	заработать	заробити	Cik viņš nopelna mēnesī?	Сколько он зарабатывает в месяц?	Скільки він заробляє на місяць?
+pelnīt	verb	A2	work	зарабатывать	заробляти	Mēs pelnām naudu ceļojumam.	Мы зарабатываем деньги на путешествие.	Ми заробляємо гроші на подорож.
+strādnieks	noun	A2	work	рабочий	робітник	Strādnieki būvē māju.	Рабочие строят дом.	Робітники будують будинок.
+celtnieks	noun	A2	work	строитель	будівельник	Viņš ir celtnieks.	Он строитель.	Він будівельник.
+jurists	noun	A2	work	юрист	юрист	Mums vajag juristu.	Нам нужен юрист.	Нам потрібен юрист.
+grāmatvedis	noun	A2	work	бухгалтер	бухгалтер	Grāmatvedis aprēķina algas.	Бухгалтер рассчитывает зарплаты.	Бухгалтер розраховує зарплати.
+programmētājs	noun	A2	work	программист	програміст	Viņš ir programmētājs.	Он программист.	Він програміст.
+dizainers	noun	A2	work	дизайнер	дизайнер	Dizainers zīmē jaunu logo.	Дизайнер рисует новый логотип.	Дизайнер малює новий логотип.
+frizieris	noun	A2	work	парикмахер	перукар	Rīt man jāiet pie friziera.	Завтра мне нужно к парикмахеру.	Завтра мені треба до перукаря.
+zobārsts	noun	A2	health	зубной врач, стоматолог	стоматолог	Zobārsts ir ļoti labs.	Стоматолог очень хороший.	Стоматолог дуже добрий.
+viesmīlis	noun	A2	work	официант	офіціант	Viesmīlis nes ēdienkarti.	Официант несёт меню.	Офіціант несе меню.
+zemnieks	noun	A2	work	фермер, крестьянин	фермер, селянин	Zemnieks audzē kartupeļus.	Фермер выращивает картофель.	Фермер вирощує картоплю.
+pārtraukums	noun	A2	work	перерыв	перерва	Pēc stundas būs pārtraukums.	Через час будет перерыв.	За годину буде перерва.
+plāns	noun	A2	work	план	план	Kāds ir plāns rītdienai?	Какой план на завтра?	Який план на завтра?
+plānot	verb	A2	work	планировать	планувати	Mēs plānojam ceļojumu.	Мы планируем путешествие.	Ми плануємо подорож.
+organizēt	verb	A2	work	организовывать	організовувати	Kurš organizē ballīti?	Кто организует вечеринку?	Хто організовує вечірку?
+pabeigt	verb	A2	work	закончить, завершить	закінчити, завершити	Mēs pabeidzām projektu laikā.	Мы закончили проект вовремя.	Ми закінчили проєкт вчасно.
+turpināt	verb	A2	work	продолжать	продовжувати	Turpināsim rīt.	Продолжим завтра.	Продовжимо завтра.
+kavēties	verb	A2	work	опаздывать	запізнюватися	Atvainojiet, es kavējos.	Извините, я опаздываю.	Вибачте, я запізнююся.
+dokuments	noun	A2	work	документ	документ	Kur ir mani dokumenti?	Где мои документы?	Де мої документи?
+paraksts	noun	A2	work	подпись	підпис	Šeit vajag jūsu parakstu.	Здесь нужна ваша подпись.	Тут потрібен ваш підпис.
+parakstīt	verb	A2	work	подписать	підписати	Parakstiet šeit, lūdzu.	Подпишите здесь, пожалуйста.	Підпишіть тут, будь ласка.
+aizpildīt	verb	A2	work	заполнить	заповнити	Aizpildiet šo veidlapu.	Заполните эту форму.	Заповніть цю форму.
+veidlapa	noun	A2	work	бланк, форма	бланк, форма	Veidlapa ir mājaslapā.	Форма на сайте.	Форма на сайті.
+printeris	noun	A2	tech	принтер	принтер	Printeris nestrādā.	Принтер не работает.	Принтер не працює.
+izdrukāt	verb	A2	tech	распечатать	роздрукувати	Lūdzu, izdrukājiet biļeti.	Пожалуйста, распечатайте билет.	Будь ласка, роздрукуйте квиток.
+fails	noun	A2	tech	файл	файл	Nosūti man failu.	Отправь мне файл.	Надішли мені файл.
+saglabāt	verb	A2	tech	сохранить	зберегти	Neaizmirsti saglabāt failu.	Не забудь сохранить файл.	Не забудь зберегти файл.
+lejupielādēt	verb	A2	tech	скачать	завантажити	Lejupielādējiet lietotni.	Скачайте приложение.	Завантажте застосунок.
+lietotne	noun	A2	tech	приложение	застосунок	Šī lietotne palīdz mācīties.	Это приложение помогает учиться.	Цей застосунок допомагає вчитися.
+ekrāns	noun	A2	tech	экран	екран	Telefona ekrāns ir saplīsis.	Экран телефона разбит.	Екран телефону розбитий.
+tastatūra	noun	A2	tech	клавиатура	клавіатура	Tastatūrā trūkst burta.	На клавиатуре не хватает буквы.	На клавіатурі бракує літери.
+pele	noun	A2	tech	мышь, мышка	миша, мишка	Datora pele nestrādā.	Компьютерная мышь не работает.	Комп’ютерна миша не працює.
+lādētājs	noun	A2	tech	зарядка, зарядное устройство	зарядний пристрій	Vai tev ir lādētājs?	У тебя есть зарядка?	У тебе є зарядка?
+uzlādēt	verb	A2	tech	зарядить	зарядити	Man jāuzlādē telefons.	Мне нужно зарядить телефон.	Мені треба зарядити телефон.
+ieslēgt	verb	A2	tech	включить	увімкнути	Ieslēdz datoru.	Включи компьютер.	Увімкни комп’ютер.
+izslēgt	verb	A2	tech	выключить	вимкнути	Izslēdziet telefonus, lūdzu.	Выключите телефоны, пожалуйста.	Вимкніть телефони, будь ласка.
+tīkls	noun	A2	tech	сеть	мережа	Šeit nav tīkla.	Здесь нет сети.	Тут немає мережі.
+slimība	noun	A2	health	болезнь	хвороба	Gripa ir bīstama slimība.	Грипп — опасная болезнь.	Грип — небезпечна хвороба.
+saslimt	verb	A2	health	заболеть	захворіти	Bērns saslima ar gripu.	Ребёнок заболел гриппом.	Дитина захворіла на грип.
+klepus	noun	A2	health	кашель	кашель	Viņam ir stiprs klepus.	У него сильный кашель.	У нього сильний кашель.
+iesnas	noun	A2	health	насморк	нежить	Man ir iesnas.	У меня насморк.	У мене нежить.
+gripa	noun	A2	health	грипп	грип	Ziemā daudzi slimo ar gripu.	Зимой многие болеют гриппом.	Узимку багато хто хворіє на грип.
+saaukstēšanās	noun	A2	health	простуда	застуда	Tā ir tikai saaukstēšanās.	Это всего лишь простуда.	Це лише застуда.
+drudzis	noun	A2	health	жар, лихорадка	гарячка	Bērnam ir drudzis.	У ребёнка жар.	У дитини гарячка.
+tablete	noun	A2	health	таблетка	таблетка	Iedzeriet vienu tableti.	Выпейте одну таблетку.	Випийте одну таблетку.
+recepte	noun	A2	health	рецепт	рецепт	Šīm zālēm vajag recepti.	Для этого лекарства нужен рецепт.	Для цих ліків потрібен рецепт.
+pacients	noun	A2	health	пациент	пацієнт	Ārsts pieņem pacientus no rīta.	Врач принимает пациентов утром.	Лікар приймає пацієнтів зранку.
+ātrā palīdzība	noun	A2	health	скорая помощь	швидка допомога	Zvaniet ātrajai palīdzībai!	Звоните в скорую помощь!	Телефонуйте в швидку допомогу!
+poliklīnika	noun	A2	health	поликлиника	поліклініка	Poliklīnika ir atvērta līdz astoņiem.	Поликлиника открыта до восьми.	Поліклініка відчинена до восьмої.
+ievainot	verb	A2	health	ранить, поранить	поранити	Viņš ievainoja roku.	Он поранил руку.	Він поранив руку.
+salauzt	verb	A2	health	сломать	зламати	Zēns salauza kāju.	Мальчик сломал ногу.	Хлопчик зламав ногу.
+asinis	noun	A2	health	кровь	кров	Jāpārbauda asinis.	Нужно проверить кровь.	Треба перевірити кров.
+kakls	noun	A2	health	горло; шея	горло; шия	Man sāp kakls.	У меня болит горло.	У мене болить горло.
+plecs	noun	A2	health	плечо	плече	Viņam sāp plecs.	У него болит плечо.	У нього болить плече.
+celis	noun	A2	health	колено	коліно	Bērns nokrita un sasita celi.	Ребёнок упал и ушиб колено.	Дитина впала і забила коліно.
+pēda	noun	A2	health	ступня	стопа	Pēdas sāp pēc pastaigas.	Ступни болят после прогулки.	Стопи болять після прогулянки.
+lūpa	noun	A2	health	губа	губа	Ziemā lūpas ir sausas.	Зимой губы сухие.	Узимку губи сухі.
+āda	noun	A2	health	кожа	шкіра	Saulē jāsargā āda.	На солнце нужно беречь кожу.	На сонці треба берегти шкіру.
+svars	noun	A2	health	вес	вага	Kāds ir jūsu svars?	Какой у вас вес?	Яка у вас вага?
+miegs	noun	A2	health	сон	сон	Miegs ir svarīgs veselībai.	Сон важен для здоровья.	Сон важливий для здоров’я.
+veselība	noun	A2	health	здоровье	здоров’я	Kā ar veselību?	Как здоровье?	Як здоров’я?
+izskatīties	verb	A2	health	выглядеть	виглядати	Jūs izskatāties labi.	Вы хорошо выглядите.	Ви добре виглядаєте.
+sportot	verb	A2	health	заниматься спортом	займатися спортом	Mēs sportojam trīs reizes nedēļā.	Мы занимаемся спортом три раза в неделю.	Ми займаємося спортом тричі на тиждень.
+trenēties	verb	A2	health	тренироваться	тренуватися	Viņš trenējas sporta zālē.	Он тренируется в спортзале.	Він тренується в спортзалі.
+sporta zāle	noun	A2	health	спортзал	спортзал	Sporta zāle ir atvērta visu nakti.	Спортзал открыт всю ночь.	Спортзал відчинений усю ніч.
+diēta	noun	A2	health	диета	дієта	Viņa ievēro diētu.	Она соблюдает диету.	Вона дотримується дієти.
+mājoklis	noun	A2	home	жильё	житло	Mājoklis Rīgā ir dārgs.	Жильё в Риге дорогое.	Житло в Ризі дороге.
+īrēt	verb	A2	home	снимать, арендовать	орендувати, винаймати	Mēs īrējam dzīvokli centrā.	Мы снимаем квартиру в центре.	Ми винаймаємо квартиру в центрі.
+izīrēt	verb	A2	home	сдавать (в аренду)	здавати (в оренду)	Viņi izīrē istabu studentam.	Они сдают комнату студенту.	Вони здають кімнату студентові.
+saimnieks	noun	A2	home	хозяин	господар	Dzīvokļa saimnieks ir laipns.	Хозяин квартиры вежливый.	Господар квартири ввічливий.
+dzīvojamā istaba	noun	A2	home	гостиная	вітальня	Dzīvojamā istabā ir liels logs.	В гостиной большое окно.	У вітальні велике вікно.
+gaitenis	noun	A2	home	коридор, прихожая	коридор, передпокій	Kurpes ir gaitenī.	Туфли в прихожей.	Туфлі в передпокої.
+kāpnes	noun	A2	home	лестница	сходи	Lifts nestrādā, ejiet pa kāpnēm.	Лифт не работает, идите по лестнице.	Ліфт не працює, ідіть сходами.
+jumts	noun	A2	home	крыша	дах	Jumts ir jālabo.	Крышу нужно чинить.	Дах треба полагодити.
+pagalms	noun	A2	home	двор	подвір’я	Bērni spēlējas pagalmā.	Дети играют во дворе.	Діти граються на подвір’ї.
+garāža	noun	A2	home	гараж	гараж	Mašīna ir garāžā.	Машина в гараже.	Машина в гаражі.
+apkure	noun	A2	home	отопление	опалення	Apkure sākas oktobrī.	Отопление начинается в октябре.	Опалення починається в жовтні.
+elektrība	noun	A2	home	электричество	електрика	Rēķins par elektrību ir liels.	Счёт за электричество большой.	Рахунок за електрику великий.
+krāns	noun	A2	home	кран	кран	Krāns tek.	Кран течёт.	Кран тече.
+duša	noun	A2	home	душ	душ	Es eju dušā.	Я иду в душ.	Я йду в душ.
+vanna	noun	A2	home	ванна	ванна	Bērns sēž vannā.	Ребёнок сидит в ванне.	Дитина сидить у ванні.
+spogulis	noun	A2	home	зеркало	дзеркало	Spogulis ir vannasistabā.	Зеркало в ванной.	Дзеркало у ванній.
+dvielis	noun	A2	home	полотенце	рушник	Paņem tīru dvieli.	Возьми чистое полотенце.	Візьми чистий рушник.
+ziepes	noun	A2	home	мыло	мило	Mazgā rokas ar ziepēm.	Мой руки с мылом.	Мий руки з милом.
+plīts	noun	A2	home	плита	плита	Zupa ir uz plīts.	Суп на плите.	Суп на плиті.
+cepeškrāsns	noun	A2	home	духовка	духовка	Kūka ir cepeškrāsnī.	Торт в духовке.	Торт у духовці.
+veļas mašīna	noun	A2	home	стиральная машина	пральна машина	Veļas mašīna ir vannasistabā.	Стиральная машина в ванной.	Пральна машина у ванній.
+trauki	noun	A2	home	посуда	посуд	Kurš mazgās traukus?	Кто будет мыть посуду?	Хто митиме посуд?
+veļa	noun	A2	home	бельё	білизна	Veļa žūst uz balkona.	Бельё сохнет на балконе.	Білизна сохне на балконі.
+paklājs	noun	A2	home	ковёр	килим	Uz grīdas ir paklājs.	На полу ковёр.	На підлозі килим.
+plaukts	noun	A2	home	полка	полиця	Grāmatas ir plauktā.	Книги на полке.	Книжки на полиці.
+spilvens	noun	A2	home	подушка	подушка	Spilvens ir mīksts.	Подушка мягкая.	Подушка м’яка.
+sega	noun	A2	home	одеяло	ковдра	Ziemā mums vajag siltu segu.	Зимой нам нужно тёплое одеяло.	Узимку нам потрібна тепла ковдра.
+mēbeles	noun	A2	home	мебель	меблі	Mēs pērkam jaunas mēbeles.	Мы покупаем новую мебель.	Ми купуємо нові меблі.
+atkritumi	noun	A2	home	мусор	сміття	Iznes atkritumus, lūdzu.	Вынеси мусор, пожалуйста.	Винеси сміття, будь ласка.
+kārtība	noun	A2	home	порядок	порядок	Istabā ir kārtība.	В комнате порядок.	У кімнаті порядок.
+sakārtot	verb	A2	home	убрать, привести в порядок	прибрати, впорядкувати	Sakārto savu istabu!	Убери свою комнату!	Прибери свою кімнату!
+gludināt	verb	A2	home	гладить	прасувати	Viņš gludina kreklu.	Он гладит рубашку.	Він прасує сорочку.
+salabot	verb	A2	home	починить	полагодити	Vai vari salabot krānu?	Можешь починить кран?	Можеш полагодити кран?
+salūzt	verb	A2	home	сломаться	зламатися	Veļas mašīna salūza.	Стиральная машина сломалась.	Пральна машина зламалася.
+pircējs	noun	A2	shopping	покупатель	покупець	Veikalā ir daudz pircēju.	В магазине много покупателей.	У магазині багато покупців.
+prece	noun	A2	shopping	товар	товар	Šī prece ir izpārdota.	Этот товар распродан.	Цей товар розпроданий.
+akcija	noun	A2	shopping	акция (скидка)	акція (знижка)	Šonedēļ ir akcija uz kafiju.	На этой неделе акция на кофе.	Цього тижня акція на каву.
+izpārdošana	noun	A2	shopping	распродажа	розпродаж	Janvārī ir izpārdošanas.	В январе распродажи.	У січні розпродажі.
+apmainīt	verb	A2	shopping	обменять	обміняти	Vai varu apmainīt šo kreklu?	Могу я обменять эту рубашку?	Чи можу я обміняти цю сорочку?
+atgriezt	verb	A2	shopping	вернуть	повернути	Preci var atgriezt četrpadsmit dienu laikā.	Товар можно вернуть в течение четырнадцати дней.	Товар можна повернути протягом чотирнадцяти днів.
+uzlaikot	verb	A2	shopping	примерить	приміряти	Vai drīkst uzlaikot šīs bikses?	Можно примерить эти брюки?	Можна приміряти ці штани?
+pielaikošanas kabīne	noun	A2	shopping	примерочная	примірочна	Pielaikošanas kabīne ir tur.	Примерочная там.	Примірочна там.
+pasūtīt	verb	A2	shopping	заказать	замовити	Mēs pasūtījām picu.	Мы заказали пиццу.	Ми замовили піцу.
+pasūtījums	noun	A2	shopping	заказ	замовлення	Jūsu pasūtījums ir gatavs.	Ваш заказ готов.	Ваше замовлення готове.
+piegāde	noun	A2	shopping	доставка	доставка	Piegāde ir bez maksas.	Доставка бесплатная.	Доставка безкоштовна.
+pakomāts	noun	A2	shopping	пакомат	поштомат	Paka ir pakomātā.	Посылка в пакомате.	Посилка в поштоматі.
+paka	noun	A2	shopping	посылка	посилка	Es gaidu paku no Ukrainas.	Я жду посылку из Украины.	Я чекаю посилку з України.
+bez maksas	adv	A2	shopping	бесплатно	безкоштовно	Ieeja muzejā ir bez maksas.	Вход в музей бесплатный.	Вхід до музею безкоштовний.
+kvalitāte	noun	A2	shopping	качество	якість	Šai jakai ir laba kvalitāte.	У этой куртки хорошее качество.	У цієї куртки добра якість.
+iepakojums	noun	A2	shopping	упаковка	упаковка	Iepakojums ir no papīra.	Упаковка из бумаги.	Упаковка з паперу.
+pudele	noun	A2	food	бутылка	пляшка	Pudele ūdens, lūdzu.	Бутылку воды, пожалуйста.	Пляшку води, будь ласка.
+bundža	noun	A2	food	банка	банка	Bundža zirņu.	Банка горошка.	Банка горошку.
+paciņa	noun	A2	food	пачка	пачка	Paciņa sviesta.	Пачка масла.	Пачка масла.
+milti	noun	A2	food	мука	борошно	Kūkai vajag miltus un olas.	Для торта нужны мука и яйца.	Для торта потрібні борошно і яйця.
+eļļa	noun	A2	food	масло (растительное)	олія	Pievieno nedaudz eļļas.	Добавь немного масла.	Додай трохи олії.
+pipari	noun	A2	food	перец	перець	Sāls un pipari.	Соль и перец.	Сіль і перець.
+sīpols	noun	A2	food	лук	цибуля	Sagriez sīpolu.	Нарежь лук.	Наріж цибулю.
+ķiploks	noun	A2	food	чеснок	часник	Zupā ir ķiploks.	В супе чеснок.	У супі часник.
+burkāns	noun	A2	food	морковь	морква	Zaķis ēd burkānu.	Заяц ест морковку.	Заєць їсть моркву.
+kāposti	noun	A2	food	капуста	капуста	Skābi kāposti ir garšīgi.	Квашеная капуста вкусная.	Квашена капуста смачна.
+bietes	noun	A2	food	свёкла	буряк	Boršam vajag bietes.	Для борща нужна свёкла.	Для борщу потрібен буряк.
+sēnes	noun	A2	food	грибы	гриби	Rudenī mēs lasām sēnes.	Осенью мы собираем грибы.	Восени ми збираємо гриби.
+ogas	noun	A2	food	ягоды	ягоди	Mežā ir daudz ogu.	В лесу много ягод.	У лісі багато ягід.
+zemenes	noun	A2	food	клубника	полуниця	Jūnijā ir zemenes.	В июне клубника.	У червні полуниця.
+citrons	noun	A2	food	лимон	лимон	Tēja ar citronu.	Чай с лимоном.	Чай з лимоном.
+bumbieris	noun	A2	food	груша	груша	Bumbieris ir salds.	Груша сладкая.	Груша солодка.
+apelsīns	noun	A2	food	апельсин	апельсин	Apelsīnu sula.	Апельсиновый сок.	Апельсиновий сік.
+cūkgaļa	noun	A2	food	свинина	свинина	Latvieši bieži ēd cūkgaļu.	Латыши часто едят свинину.	Латиші часто їдять свинину.
+liellopu gaļa	noun	A2	food	говядина	яловичина	Liellopu gaļa ir dārgāka.	Говядина дороже.	Яловичина дорожча.
+biezpiens	noun	A2	food	творог	сир (кисломолочний)	Biezpiens ar krējumu.	Творог со сметаной.	Сир зі сметаною.
+krējums	noun	A2	food	сметана	сметана	Zupa ar krējumu.	Суп со сметаной.	Суп зі сметаною.
+kefīrs	noun	A2	food	кефир	кефір	Kefīrs ir veselīgs.	Кефир полезный.	Кефір корисний.
+jogurts	noun	A2	food	йогурт	йогурт	Bērns ēd jogurtu.	Ребёнок ест йогурт.	Дитина їсть йогурт.
+putra	noun	A2	food	каша	каша	Brokastīs ir auzu putra.	На завтрак овсяная каша.	На сніданок вівсяна каша.
+pankūkas	noun	A2	food	блины	млинці	Svētdien mēs cepam pankūkas.	В воскресенье мы печём блины.	У неділю ми печемо млинці.
+pīrāgs	noun	A2	food	пирог, пирожок	пиріг, пиріжок	Speķa pīrāgi ir latviešu ēdiens.	Пирожки с салом — латышское блюдо.	Пиріжки з салом — латиська страва.
+saldumi	noun	A2	food	сладости	солодощі	Bērni mīl saldumus.	Дети любят сладости.	Діти люблять солодощі.
+šokolāde	noun	A2	food	шоколад	шоколад	Latvijas šokolāde ir garšīga.	Латвийский шоколад вкусный.	Латвійський шоколад смачний.
+cepums	noun	A2	food	печенье	печиво	Kafija ar cepumu.	Кофе с печеньем.	Кава з печивом.
+uzkoda	noun	A2	food	закуска	закуска	Ko ņemsim uzkodām?	Что возьмём на закуску?	Що візьмемо на закуску?
+deserts	noun	A2	food	десерт	десерт	Desertā ir saldējums.	На десерт мороженое.	На десерт морозиво.
+skābs	adj	A2	food	кислый	кислий	Citrons ir skābs.	Лимон кислый.	Лимон кислий.
+rūgts	adj	A2	food	горький	гіркий	Kafija ir rūgta.	Кофе горький.	Кава гірка.
+sāļš	adj	A2	food	солёный	солоний	Zupa ir pārāk sāļa.	Суп слишком солёный.	Суп надто солоний.
+veģetārietis	noun	A2	food	вегетарианец	вегетаріанець	Viņš ir veģetārietis.	Он вегетарианец.	Він вегетаріанець.
+dzēriens	noun	A2	food	напиток	напій	Kādus dzērienus jūs vēlaties?	Какие напитки вы хотите?	Які напої ви бажаєте?
+dzeramnauda	noun	A2	food	чаевые	чайові	Mēs atstājām dzeramnaudu.	Мы оставили чаевые.	Ми залишили чайові.
+rezervēt	verb	A2	travel	бронировать	бронювати	Mēs rezervējām galdiņu.	Мы забронировали столик.	Ми забронювали столик.
+galdiņš	noun	A2	food	столик	столик	Galdiņš diviem, lūdzu.	Столик на двоих, пожалуйста.	Столик на двох, будь ласка.
+nogaršot	verb	A2	food	попробовать (на вкус)	скуштувати	Nogaršo šo zupu!	Попробуй этот суп!	Скуштуй цей суп!
+sagriezt	verb	A2	food	нарезать	нарізати	Sagriez maizi.	Нарежь хлеб.	Наріж хліб.
+pievienot	verb	A2	food	добавить	додати	Pievieno sāli.	Добавь соль.	Додай сіль.
+satiksme	noun	A2	city	движение, транспорт	рух, транспорт	Rīgā ir intensīva satiksme.	В Риге интенсивное движение.	У Ризі інтенсивний рух.
+sabiedriskais transports	noun	A2	city	общественный транспорт	громадський транспорт	Mēs braucam ar sabiedrisko transportu.	Мы ездим на общественном транспорте.	Ми їздимо громадським транспортом.
+trolejbuss	noun	A2	city	троллейбус	тролейбус	Trolejbuss iet līdz centram.	Троллейбус идёт до центра.	Тролейбус їде до центру.
+mikroautobuss	noun	A2	city	маршрутка	маршрутка	Mikroautobuss brauc ātrāk.	Маршрутка едет быстрее.	Маршрутка їде швидше.
+kontrolieris	noun	A2	city	контролёр	контролер	Kontrolieris pārbauda biļetes.	Контролёр проверяет билеты.	Контролер перевіряє квитки.
+e-talons	noun	A2	city	э-талон (проездной)	е-талон (проїзний)	Mēs nopirkām e-talonu uz mēnesi.	Мы купили э-талон на месяц.	Ми купили е-талон на місяць.
+iekāpt	verb	A2	city	войти (в транспорт), сесть	сісти (у транспорт)	Iekāpiet pa priekšējām durvīm.	Входите через передние двери.	Заходьте передніми дверима.
+izkāpt	verb	A2	city	выйти (из транспорта)	вийти (з транспорту)	Mēs izkāpjam nākamajā pieturā.	Мы выходим на следующей остановке.	Ми виходимо на наступній зупинці.
+pārsēsties	verb	A2	city	пересесть	пересісти	Centrā jāpārsēžas tramvajā.	В центре нужно пересесть на трамвай.	У центрі треба пересісти на трамвай.
+nokavēt	verb	A2	travel	опоздать (на транспорт)	запізнитися (на транспорт)	Mēs nokavējām vilcienu.	Мы опоздали на поезд.	Ми запізнилися на потяг.
+paspēt	verb	A2	travel	успеть	встигнути	Mēs paspējām uz pēdējo autobusu.	Мы успели на последний автобус.	Ми встигли на останній автобус.
+autoosta	noun	A2	travel	автовокзал	автовокзал	Autoosta ir blakus tirgum.	Автовокзал рядом с рынком.	Автовокзал поруч із ринком.
+osta	noun	A2	travel	порт	порт	Prāmis atiet no ostas.	Паром отходит из порта.	Пором відходить з порту.
+prāmis	noun	A2	travel	паром	пором	Ar prāmi uz Stokholmu.	На пароме в Стокгольм.	Поромом до Стокгольма.
+atiešana	noun	A2	travel	отправление	відправлення	Atiešana pulksten desmitos.	Отправление в десять часов.	Відправлення о десятій.
+ierašanās	noun	A2	travel	прибытие	прибуття	Ierašanās Tallinā pulksten divos.	Прибытие в Таллин в два часа.	Прибуття до Таллінна о другій.
+saraksts	noun	A2	travel	расписание; список	розклад; список	Autobusu saraksts ir mainījies.	Расписание автобусов изменилось.	Розклад автобусів змінився.
+perons	noun	A2	travel	перрон, платформа	перон, платформа	Vilciens atiet no otrā perona.	Поезд отходит со второй платформы.	Потяг відходить з другої платформи.
+vagons	noun	A2	travel	вагон	вагон	Mūsu vietas ir trešajā vagonā.	Наши места в третьем вагоне.	Наші місця в третьому вагоні.
+bagāža	noun	A2	travel	багаж	багаж	Bagāža sver divdesmit kilogramus.	Багаж весит двадцать килограммов.	Багаж важить двадцять кілограмів.
+rokas bagāža	noun	A2	travel	ручная кладь	ручна поклажа	Rokas bagāža ir bez maksas.	Ручная кладь бесплатная.	Ручна поклажа безкоштовна.
+reģistrēties	verb	A2	travel	зарегистрироваться	зареєструватися	Reģistrējieties lidojumam tiešsaistē.	Зарегистрируйтесь на рейс онлайн.	Зареєструйтеся на рейс онлайн.
+lidojums	noun	A2	travel	рейс, полёт	рейс, політ	Lidojums kavējas.	Рейс задерживается.	Рейс затримується.
+nolaisties	verb	A2	travel	приземлиться	приземлитися	Lidmašīna nolaidās Rīgā.	Самолёт приземлился в Риге.	Літак приземлився в Ризі.
+robeža	noun	A2	travel	граница	кордон	Uz robežas pārbauda pases.	На границе проверяют паспорта.	На кордоні перевіряють паспорти.
+vīza	noun	A2	travel	виза	віза	Vai jums vajag vīzu?	Вам нужна виза?	Вам потрібна віза?
+ekskursija	noun	A2	travel	экскурсия	екскурсія	Rīt mums ir ekskursija pa Vecrīgu.	Завтра у нас экскурсия по Старой Риге.	Завтра в нас екскурсія Старою Ригою.
+gids	noun	A2	travel	гид	гід	Gids runā krieviski.	Гид говорит по-русски.	Гід говорить російською.
+apskatīt	verb	A2	travel	осмотреть	оглянути	Mēs apskatījām pilsētu.	Мы осмотрели город.	Ми оглянули місто.
+apskates objekts	noun	A2	travel	достопримечательность	пам’ятка	Brīvības piemineklis ir populārs apskates objekts.	Памятник Свободы — популярная достопримечательность.	Пам’ятник Свободи — популярна пам’ятка.
+piemineklis	noun	A2	city	памятник	пам’ятник	Piemineklis ir parka centrā.	Памятник в центре парка.	Пам’ятник у центрі парку.
+pils	noun	A2	travel	замок, дворец	замок, палац	Rundāles pils ir ļoti skaista.	Рундальский дворец очень красивый.	Рундальський палац дуже гарний.
+kalns	noun	A2	nature	гора	гора	Latvijā nav augstu kalnu.	В Латвии нет высоких гор.	У Латвії немає високих гір.
+telts	noun	A2	leisure	палатка	намет	Mēs guļam teltī.	Мы спим в палатке.	Ми спимо в наметі.
+suvenīrs	noun	A2	travel	сувенир	сувенір	Mēs nopirkām suvenīrus.	Мы купили сувениры.	Ми купили сувеніри.
+rajons	noun	A2	city	район	район	Šis ir kluss rajons.	Это тихий район.	Це тихий район.
+apkaime	noun	A2	city	окрестность, район	околиця, район	Mūsu apkaimē ir daudz parku.	В нашем районе много парков.	У нашому районі багато парків.
+galvaspilsēta	noun	A2	city	столица	столиця	Rīga ir Latvijas galvaspilsēta.	Рига — столица Латвии.	Рига — столиця Латвії.
+ciems	noun	A2	city	посёлок, деревня	селище, село	Viņi dzīvo mazā ciemā.	Они живут в маленьком посёлке.	Вони живуть у маленькому селищі.
+iedzīvotājs	noun	A2	city	житель	мешканець	Rīgā ir apmēram sešsimt tūkstoši iedzīvotāju.	В Риге около шестисот тысяч жителей.	У Ризі близько шестисот тисяч мешканців.
+ietve	noun	A2	city	тротуар	тротуар	Ejiet pa ietvi.	Идите по тротуару.	Ідіть тротуаром.
+gājēju pāreja	noun	A2	city	пешеходный переход	пішохідний перехід	Pārejiet ielu pa gājēju pāreju.	Переходите улицу по пешеходному переходу.	Переходьте вулицю пішохідним переходом.
+luksofors	noun	A2	city	светофор	світлофор	Pie luksofora pagriezieties pa kreisi.	У светофора поверните налево.	Біля світлофора поверніть ліворуч.
+stūris	noun	A2	city	угол	ріг, кут	Kafejnīca ir uz stūra.	Кафе на углу.	Кафе на розі.
+stāvvieta	noun	A2	city	парковка	парковка	Stāvvieta ir pie veikala.	Парковка у магазина.	Парковка біля магазину.
+degvielas uzpildes stacija	noun	A2	city	заправка	заправка	Mums vajag degvielas uzpildes staciju.	Нам нужна заправка.	Нам потрібна заправка.
+benzīns	noun	A2	city	бензин	бензин	Benzīns kļūst dārgāks.	Бензин дорожает.	Бензин дорожчає.
+vadīt	verb	A2	city	водить (машину); руководить	водити (машину); керувати	Viņa vada mašīnu labi.	Она хорошо водит машину.	Вона добре водить машину.
+vadītāja apliecība	noun	A2	city	водительские права	посвідчення водія	Vai jums ir vadītāja apliecība?	У вас есть водительские права?	У вас є посвідчення водія?
+pagriezties	verb	A2	city	повернуть	повернути	Pagriezieties pa labi.	Поверните направо.	Поверніть праворуч.
+šķērsot	verb	A2	city	пересечь, перейти	перетнути, перейти	Šķērsojiet tiltu.	Перейдите мост.	Перейдіть міст.
+pazust	verb	A2	city	пропасть, потеряться	зникнути, загубитися	Mūsu kaķis pazuda.	Наш кот пропал.	Наш кіт зник.
+apmaldīties	verb	A2	city	заблудиться	заблукати	Mēs apmaldījāmies vecpilsētā.	Мы заблудились в старом городе.	Ми заблукали в старому місті.
+sajūta	noun	A2	feelings	ощущение, чувство	відчуття	Tā ir patīkama sajūta.	Это приятное ощущение.	Це приємне відчуття.
+jūtas	noun	A2	feelings	чувства	почуття	Viņš neslēpj savas jūtas.	Он не скрывает своих чувств.	Він не приховує своїх почуттів.
+bailes	noun	A2	feelings	страх	страх	Bērnam ir bailes no tumsas.	Ребёнок боится темноты.	Дитина боїться темряви.
+baidīties	verb	A2	feelings	бояться	боятися	Nebaidies, suns nekož.	Не бойся, собака не кусается.	Не бійся, собака не кусається.
+uztraukties	verb	A2	feelings	волноваться	хвилюватися	Neuztraucies, viss būs labi.	Не волнуйся, всё будет хорошо.	Не хвилюйся, усе буде добре.
+dusmoties	verb	A2	feelings	сердиться	сердитися	Nedusmojies uz mani.	Не сердись на меня.	Не сердься на мене.
+garlaikoties	verb	A2	feelings	скучать (от безделья)	нудьгувати	Bērni garlaikojas mājās.	Детям скучно дома.	Діти нудьгують удома.
+ilgoties	verb	A2	feelings	скучать, тосковать	сумувати	Mēs ilgojamies pēc mājām.	Мы скучаем по дому.	Ми сумуємо за домом.
+cerēt	verb	A2	feelings	надеяться	сподіватися	Ceru, ka rīt būs saulains.	Надеюсь, завтра будет солнечно.	Сподіваюся, завтра буде сонячно.
+cerība	noun	A2	feelings	надежда	надія	Vienmēr ir cerība.	Всегда есть надежда.	Завжди є надія.
+sapnis	noun	A2	feelings	мечта; сон	мрія; сон	Mans sapnis ir redzēt Japānu.	Моя мечта — увидеть Японию.	Моя мрія — побачити Японію.
+sapņot	verb	A2	feelings	мечтать	мріяти	Mēs sapņojam par savu māju.	Мы мечтаем о своём доме.	Ми мріємо про власний дім.
+pārsteigums	noun	A2	feelings	сюрприз; удивление	сюрприз; здивування	Tas ir pārsteigums!	Это сюрприз!	Це сюрприз!
+kauns	noun	A2	feelings	стыд	сором	Kāds kauns!	Какой стыд!	Який сором!
+lepns	adj	A2	feelings	гордый	гордий	Vecāki ir lepni par dēlu.	Родители гордятся сыном.	Батьки пишаються сином.
+nervozs	adj	A2	feelings	нервный	нервовий	Pirms eksāmena visi ir nervozi.	Перед экзаменом все нервничают.	Перед іспитом усі нервують.
+vientuļš	adj	A2	feelings	одинокий	самотній	Vecais kaimiņš ir vientuļš.	Старый сосед одинокий.	Старий сусід самотній.
+apmierināts	adj	A2	feelings	довольный	задоволений	Klients ir apmierināts.	Клиент доволен.	Клієнт задоволений.
+pārsteigts	adj	A2	feelings	удивлённый	здивований	Visi bija pārsteigti.	Все были удивлены.	Усі були здивовані.
+izbijies	adj	A2	feelings	испуганный	наляканий	Bērns ir izbijies.	Ребёнок испуган.	Дитина налякана.
+noskaņojums	noun	A2	feelings	настроение	настрій	Šodien ir labs noskaņojums.	Сегодня хорошее настроение.	Сьогодні гарний настрій.
+smaids	noun	A2	feelings	улыбка	усмішка	Viņai ir skaists smaids.	У неё красивая улыбка.	У неї гарна усмішка.
+smaidīt	verb	A2	feelings	улыбаться	усміхатися	Bērns smaida.	Ребёнок улыбается.	Дитина усміхається.
+ienīst	verb	A2	feelings	ненавидеть	ненавидіти	Kaķis ienīst ūdeni.	Кот ненавидит воду.	Кіт ненавидить воду.
+uzticēties	verb	A2	feelings	доверять	довіряти	Mēs uzticamies saviem draugiem.	Мы доверяем своим друзьям.	Ми довіряємо своїм друзям.
+strīdēties	verb	A2	feelings	спорить, ссориться	сперечатися, сваритися	Bērni strīdas par rotaļlietu.	Дети ссорятся из-за игрушки.	Діти сваряться через іграшку.
+strīds	noun	A2	feelings	ссора, спор	сварка, суперечка	Tas bija mazs strīds.	Это была маленькая ссора.	Це була маленька сварка.
+piedot	verb	A2	feelings	простить	пробачити	Piedod man!	Прости меня!	Пробач мені!
+apsolīt	verb	A2	communication	пообещать	пообіцяти	Viņš apsolīja atnākt.	Он пообещал прийти.	Він пообіцяв прийти.
+solījums	noun	A2	communication	обещание	обіцянка	Viņš turēja solījumu.	Он сдержал обещание.	Він дотримав обіцянки.
+stāstīt	verb	A2	communication	рассказывать	розповідати	Vecmāmiņa stāsta pasaku.	Бабушка рассказывает сказку.	Бабуся розповідає казку.
+stāsts	noun	A2	communication	рассказ, история	розповідь, історія	Tas ir interesants stāsts.	Это интересная история.	Це цікава історія.
+aprakstīt	verb	A2	communication	описать	описати	Aprakstiet savu dzīvokli.	Опишите свою квартиру.	Опишіть свою квартиру.
+lūgt	verb	A2	communication	просить	просити	Viņš lūdz palīdzību.	Он просит помощи.	Він просить допомоги.
+lūgums	noun	A2	communication	просьба	прохання	Man ir lūgums.	У меня есть просьба.	У мене є прохання.
+atļaut	verb	A2	communication	разрешить	дозволити	Vecāki atļāva iet uz ballīti.	Родители разрешили пойти на вечеринку.	Батьки дозволили піти на вечірку.
+aizliegt	verb	A2	communication	запретить	заборонити	Smēķēt ir aizliegts.	Курить запрещено.	Палити заборонено.
+drīkstēt	verb	A2	communication	можно, сметь	можна, сміти	Vai drīkst ienākt?	Можно войти?	Можна увійти?
+piedāvāt	verb	A2	communication	предлагать	пропонувати	Mēs piedāvājam palīdzību.	Мы предлагаем помощь.	Ми пропонуємо допомогу.
+piedāvājums	noun	A2	communication	предложение	пропозиція	Paldies par piedāvājumu.	Спасибо за предложение.	Дякую за пропозицію.
+uzaicināt	verb	A2	communication	пригласить	запросити	Viņi mūs uzaicināja uz kāzām.	Они пригласили нас на свадьбу.	Вони запросили нас на весілля.
+ielūgums	noun	A2	communication	приглашение	запрошення	Paldies par ielūgumu!	Спасибо за приглашение!	Дякую за запрошення!
+atteikt	verb	A2	communication	отказать	відмовити	Diemžēl man jāatsaka.	К сожалению, мне придётся отказать.	На жаль, мені доведеться відмовити.
+sarunāties	verb	A2	communication	разговаривать	розмовляти	Mēs ilgi sarunājāmies.	Мы долго разговаривали.	Ми довго розмовляли.
+čatot	verb	A2	communication	переписываться в чате	листуватися в чаті	Jaunieši čato visu vakaru.	Молодёжь переписывается весь вечер.	Молодь листується весь вечір.
+īsziņa	noun	A2	communication	смс	смс	Mēs saņēmām īsziņu.	Мы получили смс.	Ми отримали смс.
+piezvanīt	verb	A2	communication	позвонить	подзвонити	Piezvani, kad atbrauksi.	Позвони, когда приедешь.	Подзвони, коли приїдеш.
+skaidrs	adj	A2	communication	ясный, понятный	ясний, зрозумілий	Viss ir skaidrs.	Всё ясно.	Усе ясно.
+saprotams	adj	A2	communication	понятный	зрозумілий	Paskaidrojums ir saprotams.	Объяснение понятное.	Пояснення зрозуміле.
+uzzināt	verb	A2	communication	узнать	дізнатися	Kā jūs to uzzinājāt?	Как вы это узнали?	Як ви це дізналися?
+mācības	noun	A2	study	учёба	навчання	Mācības sākas septembrī.	Учёба начинается в сентябре.	Навчання починається у вересні.
+priekšmets	noun	A2	study	предмет	предмет	Mans mīļākais priekšmets ir vēsture.	Мой любимый предмет — история.	Мій улюблений предмет — історія.
+matemātika	noun	A2	study	математика	математика	Matemātika man padodas.	Математика мне даётся.	Математика мені дається.
+vēsture	noun	A2	study	история	історія	Latvijas vēsture ir interesanta.	История Латвии интересная.	Історія Латвії цікава.
+ģeogrāfija	noun	A2	study	география	географія	Ģeogrāfijas stundā mēs mācāmies kartes.	На уроке географии мы изучаем карты.	На уроці географії ми вивчаємо карти.
+bioloģija	noun	A2	study	биология	біологія	Bioloģija ir par dzīvo dabu.	Биология — о живой природе.	Біологія — про живу природу.
+fizika	noun	A2	study	физика	фізика	Fizika ir grūta.	Физика трудная.	Фізика складна.
+ķīmija	noun	A2	study	химия	хімія	Ķīmijas stunda ir laboratorijā.	Урок химии в лаборатории.	Урок хімії в лабораторії.
+literatūra	noun	A2	study	литература	література	Latviešu literatūra ir bagāta.	Латышская литература богатая.	Латиська література багата.
+gramatika	noun	A2	study	грамматика	граматика	Latviešu gramatika nav viegla.	Латышская грамматика непростая.	Латиська граматика непроста.
+izruna	noun	A2	study	произношение	вимова	Jums ir laba izruna.	У вас хорошее произношение.	У вас добра вимова.
+kļūda	noun	A2	study	ошибка	помилка	Tekstā ir divas kļūdas.	В тексте две ошибки.	У тексті дві помилки.
+kļūdīties	verb	A2	study	ошибаться	помилятися	Visi kļūdās.	Все ошибаются.	Усі помиляються.
+tests	noun	A2	study	тест	тест	Rīt mums būs tests.	Завтра у нас будет тест.	Завтра в нас буде тест.
+atzīme	noun	A2	study	оценка	оцінка	Viņš saņēma labu atzīmi.	Он получил хорошую оценку.	Він отримав добру оцінку.
+nokārtot	verb	A2	study	сдать (экзамен)	скласти (іспит)	Mēs nokārtojām eksāmenu.	Мы сдали экзамен.	Ми склали іспит.
+skolotāja	noun	A2	study	учительница	учителька	Skolotāja ir ļoti laipna.	Учительница очень добрая.	Учителька дуже добра.
+pasniedzējs	noun	A2	study	преподаватель	викладач	Pasniedzējs runā lēni.	Преподаватель говорит медленно.	Викладач говорить повільно.
+lekcija	noun	A2	study	лекция	лекція	Lekcija sākas desmitos.	Лекция начинается в десять.	Лекція починається о десятій.
+bērnudārzs	noun	A2	study	детский сад	дитячий садок	Bērns iet bērnudārzā.	Ребёнок ходит в детский сад.	Дитина ходить у дитячий садок.
+diploms	noun	A2	study	диплом	диплом	Viņa saņēma diplomu.	Она получила диплом.	Вона отримала диплом.
+iemācīties	verb	A2	study	выучить	вивчити	Mēs iemācījāmies dziesmu.	Мы выучили песню.	Ми вивчили пісню.
+izskaidrot	verb	A2	study	объяснить	пояснити	Skolotājs izskaidroja uzdevumu.	Учитель объяснил задание.	Учитель пояснив завдання.
+pārbaudīt	verb	A2	study	проверить	перевірити	Pārbaudiet savas atbildes.	Проверьте свои ответы.	Перевірте свої відповіді.
+uzrakstīt	verb	A2	study	написать	написати	Uzrakstiet savu vārdu.	Напишите своё имя.	Напишіть своє ім’я.
+izlasīt	verb	A2	study	прочитать	прочитати	Izlasiet tekstu.	Прочитайте текст.	Прочитайте текст.
+teksts	noun	A2	study	текст	текст	Teksts ir garš.	Текст длинный.	Текст довгий.
+piemērs	noun	A2	study	пример	приклад	Lūk, piemērs.	Вот пример.	Ось приклад.
+nozīme	noun	A2	study	значение	значення	Kāda ir šī vārda nozīme?	Какое значение у этого слова?	Яке значення цього слова?
+gadsimts	noun	A2	time	век	століття	Baznīca ir no trīspadsmitā gadsimta.	Церковь тринадцатого века.	Церква тринадцятого століття.
+datums	noun	A2	time	дата	дата	Kāds šodien ir datums?	Какое сегодня число?	Яке сьогодні число?
+brīdis	noun	A2	time	момент, миг	мить, момент	Pagaidiet brīdi.	Подождите минутку.	Зачекайте хвилинку.
+sekunde	noun	A2	time	секунда	секунда	Tikai vienu sekundi.	Только одну секунду.	Тільки одну секунду.
+ceturksnis	noun	A2	time	четверть	чверть	Ir ceturksnis pāri astoņiem.	Четверть девятого.	Чверть на дев’яту.
+pusstunda	noun	A2	time	полчаса	пів години	Brauciens ilgst pusstundu.	Поездка длится полчаса.	Поїздка триває пів години.
+nedēļas nogale	noun	A2	time	выходные	вихідні	Ko darīsi nedēļas nogalē?	Что будешь делать в выходные?	Що робитимеш на вихідних?
+šorīt	adv	A2	time	сегодня утром	сьогодні вранці	Šorīt lija.	Сегодня утром шёл дождь.	Сьогодні вранці йшов дощ.
+šovakar	adv	A2	time	сегодня вечером	сьогодні ввечері	Šovakar mēs ejam uz teātri.	Сегодня вечером мы идём в театр.	Сьогодні ввечері ми йдемо до театру.
+šonakt	adv	A2	time	сегодня ночью	сьогодні вночі	Šonakt būs sals.	Сегодня ночью будет мороз.	Сьогодні вночі буде мороз.
+šogad	adv	A2	time	в этом году	цього року	Šogad mēs brauksim uz Itāliju.	В этом году мы поедем в Италию.	Цього року ми поїдемо до Італії.
+pērn	adv	A2	time	в прошлом году	торік	Pērn bija silta ziema.	В прошлом году была тёплая зима.	Торік була тепла зима.
+nesen	adv	A2	time	недавно	нещодавно	Mēs nesen pārvācāmies.	Мы недавно переехали.	Ми нещодавно переїхали.
+sen	adv	A2	time	давно	давно	Mēs sen neesam tikušies.	Мы давно не виделись.	Ми давно не бачилися.
+vienreiz	adv	A2	time	однажды; один раз	одного разу; один раз	Vienreiz mēs redzējām lāci.	Однажды мы видели медведя.	Одного разу ми бачили ведмедя.
+reize	noun	A2	time	раз	раз	Pirmo reizi Latvijā?	Впервые в Латвии?	Уперше в Латвії?
+laicīgi	adv	A2	time	вовремя	вчасно	Vilciens atbrauca laicīgi.	Поезд приехал вовремя.	Потяг приїхав вчасно.
+vispirms	adv	A2	time	сначала, прежде всего	спочатку	Vispirms nomazgā rokas.	Сначала помой руки.	Спочатку помий руки.
+beidzot	adv	A2	time	наконец	нарешті	Beidzot ir pavasaris!	Наконец весна!	Нарешті весна!
+pēkšņi	adv	A2	time	вдруг, внезапно	раптом	Pēkšņi sāka līt.	Вдруг пошёл дождь.	Раптом пішов дощ.
+uzreiz	adv	A2	time	сразу	одразу	Atbildi uzreiz!	Ответь сразу!	Відповідай одразу!
+joprojām	adv	A2	time	всё ещё	досі	Viņš joprojām dzīvo laukos.	Он всё ещё живёт в деревне.	Він досі живе в селі.
+vēlāk	adv	A2	time	позже	пізніше	Runāsim vēlāk.	Поговорим позже.	Поговоримо пізніше.
+agrāk	adv	A2	time	раньше	раніше	Agrāk šeit bija veikals.	Раньше здесь был магазин.	Раніше тут був магазин.
+ilgi	adv	A2	time	долго	довго	Mēs ilgi gaidījām.	Мы долго ждали.	Ми довго чекали.
+ilgt	verb	A2	time	длиться	тривати	Filma ilgst divas stundas.	Фильм длится два часа.	Фільм триває дві години.
+notikt	verb	A2	time	происходить, случаться	відбуватися, траплятися	Kas notika?	Что случилось?	Що сталося?
+notikums	noun	A2	time	событие	подія	Tas bija svarīgs notikums.	Это было важное событие.	Це була важлива подія.
+daba	noun	A2	nature	природа	природа	Latvijā ir skaista daba.	В Латвии красивая природа.	У Латвії гарна природа.
+klimats	noun	A2	nature	климат	клімат	Latvijā ir mērens klimats.	В Латвии умеренный климат.	У Латвії помірний клімат.
+laika prognoze	noun	A2	nature	прогноз погоды	прогноз погоди	Laika prognoze sola lietu.	Прогноз погоды обещает дождь.	Прогноз погоди обіцяє дощ.
+saulains	adj	A2	nature	солнечный	сонячний	Šodien ir saulaina diena.	Сегодня солнечный день.	Сьогодні сонячний день.
+mākoņains	adj	A2	nature	облачный	хмарний	Rīt būs mākoņains.	Завтра будет облачно.	Завтра буде хмарно.
+lietains	adj	A2	nature	дождливый	дощовий	Rudens ir lietains.	Осень дождливая.	Осінь дощова.
+vējains	adj	A2	nature	ветреный	вітряний	Pie jūras ir vējains.	У моря ветрено.	Біля моря вітряно.
+sals	noun	A2	nature	мороз	мороз	Naktī būs sals.	Ночью будет мороз.	Уночі буде мороз.
+ledus	noun	A2	nature	лёд	лід	Uz ceļa ir ledus.	На дороге лёд.	На дорозі лід.
+migla	noun	A2	nature	туман	туман	No rīta bija migla.	Утром был туман.	Зранку був туман.
+negaiss	noun	A2	nature	гроза	гроза	Vakarā būs negaiss.	Вечером будет гроза.	Увечері буде гроза.
+zibens	noun	A2	nature	молния	блискавка	Zibens iespēra kokā.	Молния ударила в дерево.	Блискавка влучила в дерево.
+pērkons	noun	A2	nature	гром	грім	Bērns baidās no pērkona.	Ребёнок боится грома.	Дитина боїться грому.
+varavīksne	noun	A2	nature	радуга	веселка	Pēc lietus parādījās varavīksne.	После дождя появилась радуга.	Після дощу з’явилася веселка.
+silti	adv	A2	nature	тепло	тепло	Šodien ir silti.	Сегодня тепло.	Сьогодні тепло.
+auksti	adv	A2	nature	холодно	холодно	Ārā ir auksti.	На улице холодно.	Надворі холодно.
+karsti	adv	A2	nature	жарко	спекотно	Jūlijā ir karsti.	В июле жарко.	У липні спекотно.
+vēss	adj	A2	nature	прохладный	прохолодний	Vakars ir vēss.	Вечер прохладный.	Вечір прохолодний.
+krasts	noun	A2	nature	берег	берег	Mēs staigājām gar jūras krastu.	Мы гуляли вдоль берега моря.	Ми гуляли вздовж берега моря.
+smiltis	noun	A2	nature	песок	пісок	Bērni spēlējas smiltīs.	Дети играют в песке.	Діти граються в піску.
+vilnis	noun	A2	nature	волна	хвиля	Šodien ir lieli viļņi.	Сегодня большие волны.	Сьогодні великі хвилі.
+purvs	noun	A2	nature	болото	болото	Ķemeros ir skaists purvs.	В Кемери красивое болото.	У Кемері гарне болото.
+pļava	noun	A2	nature	луг	луг	Govis ganās pļavā.	Коровы пасутся на лугу.	Корови пасуться на лузі.
+lauks	noun	A2	nature	поле	поле	Laukā aug kvieši.	На поле растёт пшеница.	На полі росте пшениця.
+augs	noun	A2	nature	растение	рослина	Uz palodzes ir augi.	На подоконнике растения.	На підвіконні рослини.
+puķe	noun	A2	nature	цветок	квітка	Mēs stādām puķes.	Мы сажаем цветы.	Ми садимо квіти.
+priede	noun	A2	nature	сосна	сосна	Pie jūras aug priedes.	У моря растут сосны.	Біля моря ростуть сосни.
+bērzs	noun	A2	nature	берёза	береза	Bērzs ir balts.	Берёза белая.	Береза біла.
+ozols	noun	A2	nature	дуб	дуб	Ozols ir vecs un liels.	Дуб старый и большой.	Дуб старий і великий.
+lācis	noun	A2	nature	медведь	ведмідь	Latvijas mežos ir lāči.	В лесах Латвии есть медведи.	У лісах Латвії є ведмеді.
+vilks	noun	A2	nature	волк	вовк	Vilks dzīvo mežā.	Волк живёт в лесу.	Вовк живе в лісі.
+lapsa	noun	A2	nature	лиса	лисиця	Lapsa ir gudra.	Лиса умная.	Лисиця розумна.
+zaķis	noun	A2	nature	заяц	заєць	Zaķis skrien ātri.	Заяц бегает быстро.	Заєць бігає швидко.
+stārķis	noun	A2	nature	аист	лелека	Pavasarī atlido stārķi.	Весной прилетают аисты.	Навесні прилітають лелеки.
+cūka	noun	A2	nature	свинья	свиня	Laukos ir cūkas.	В деревне есть свиньи.	У селі є свині.
+aita	noun	A2	nature	овца	вівця	Aitas ēd zāli.	Овцы едят траву.	Вівці їдять траву.
+mājdzīvnieks	noun	A2	nature	домашнее животное	домашня тварина	Vai jums ir mājdzīvnieks?	У вас есть домашнее животное?	У вас є домашня тварина?
+kukainis	noun	A2	nature	насекомое	комаха	Vasarā ir daudz kukaiņu.	Летом много насекомых.	Улітку багато комах.
+ods	noun	A2	nature	комар	комар	Pie ezera ir daudz odu.	У озера много комаров.	Біля озера багато комарів.
+augt	verb	A2	nature	расти	рости	Dārzā aug ābeles.	В саду растут яблони.	У саду ростуть яблуні.
+audzēt	verb	A2	nature	выращивать	вирощувати	Mēs audzējam tomātus.	Мы выращиваем помидоры.	Ми вирощуємо помідори.
+stādīt	verb	A2	nature	сажать	садити	Pavasarī mēs stādām kartupeļus.	Весной мы сажаем картошку.	Навесні ми садимо картоплю.
+laistīt	verb	A2	nature	поливать	поливати	Laisti puķes!	Полей цветы!	Полий квіти!
+ziedēt	verb	A2	nature	цвести	цвісти	Maijā zied ābeles.	В мае цветут яблони.	У травні цвітуть яблуні.
+izstāde	noun	A2	leisure	выставка	виставка	Muzejā ir jauna izstāde.	В музее новая выставка.	У музеї нова виставка.
+izrāde	noun	A2	leisure	спектакль	вистава	Izrāde sākas septiņos.	Спектакль начинается в семь.	Вистава починається о сьомій.
+festivāls	noun	A2	leisure	фестиваль	фестиваль	Vasarā notiek mūzikas festivāls.	Летом проходит музыкальный фестиваль.	Улітку відбувається музичний фестиваль.
+dziesmu svētki	noun	A2	leisure	праздник песни	свято пісні	Dziesmu svētki notiek reizi piecos gados.	Праздник песни проходит раз в пять лет.	Свято пісні відбувається раз на п’ять років.
+koris	noun	A2	leisure	хор	хор	Viņa dzied korī.	Она поёт в хоре.	Вона співає в хорі.
+mākslinieks	noun	A2	leisure	художник	художник	Mākslinieks glezno jūru.	Художник рисует море.	Художник малює море.
+gleznot	verb	A2	leisure	писать картины	малювати (фарбами)	Viņa glezno katru dienu.	Она пишет картины каждый день.	Вона малює щодня.
+glezna	noun	A2	leisure	картина	картина	Glezna ir muzejā.	Картина в музее.	Картина в музеї.
+fotografēt	verb	A2	leisure	фотографировать	фотографувати	Tūristi fotografē baznīcu.	Туристы фотографируют церковь.	Туристи фотографують церкву.
+romāns	noun	A2	leisure	роман	роман	Viņš lasa romānu.	Он читает роман.	Він читає роман.
+dzejolis	noun	A2	leisure	стихотворение	вірш	Bērns mācās dzejoli.	Ребёнок учит стихотворение.	Дитина вчить вірш.
+rakstnieks	noun	A2	leisure	писатель	письменник	Viņš ir slavens rakstnieks.	Он знаменитый писатель.	Він відомий письменник.
+aktieris	noun	A2	leisure	актёр	актор	Aktieris spēlē galveno lomu.	Актёр играет главную роль.	Актор грає головну роль.
+dziedātājs	noun	A2	leisure	певец	співак	Dziedātājs uzstājas Arēnā Rīga.	Певец выступает в Арене Рига.	Співак виступає на Арені Рига.
+grupa	noun	A2	leisure	группа	гурт, група	Man patīk šī grupa.	Мне нравится эта группа.	Мені подобається цей гурт.
+instruments	noun	A2	leisure	инструмент	інструмент	Uz kāda instrumenta tu spēlē?	На каком инструменте ты играешь?	На якому інструменті ти граєш?
+ģitāra	noun	A2	leisure	гитара	гітара	Viņš spēlē ģitāru.	Он играет на гитаре.	Він грає на гітарі.
+klavieres	noun	A2	leisure	пианино	піаніно	Meitene spēlē klavieres.	Девочка играет на пианино.	Дівчинка грає на піаніно.
+basketbols	noun	A2	leisure	баскетбол	баскетбол	Latvijā mīl basketbolu.	В Латвии любят баскетбол.	У Латвії люблять баскетбол.
+hokejs	noun	A2	leisure	хоккей	хокей	Ziemā mēs skatāmies hokeju.	Зимой мы смотрим хоккей.	Узимку ми дивимося хокей.
+komanda	noun	A2	leisure	команда	команда	Mūsu komanda uzvarēja.	Наша команда победила.	Наша команда перемогла.
+spēlētājs	noun	A2	leisure	игрок	гравець	Viņš ir labs spēlētājs.	Он хороший игрок.	Він добрий гравець.
+uzvarēt	verb	A2	leisure	победить	перемогти	Kurš uzvarēja?	Кто победил?	Хто переміг?
+zaudēt	verb	A2	leisure	проиграть; потерять	програти; втратити	Komanda zaudēja spēli.	Команда проиграла игру.	Команда програла гру.
+sacensības	noun	A2	leisure	соревнования	змагання	Sacensības notiek svētdien.	Соревнования проходят в воскресенье.	Змагання відбуваються в неділю.
+slēpot	verb	A2	leisure	кататься на лыжах	кататися на лижах	Ziemā mēs slēpojam Siguldā.	Зимой мы катаемся на лыжах в Сигулде.	Узимку ми катаємося на лижах у Сігулді.
+slidot	verb	A2	leisure	кататься на коньках	кататися на ковзанах	Bērni slido uz ezera.	Дети катаются на коньках на озере.	Діти катаються на ковзанах на озері.
+makšķerēt	verb	A2	leisure	рыбачить	рибалити	Vectēvs makšķerē upē.	Дедушка рыбачит на реке.	Дідусь рибалить на річці.
+pastaiga	noun	A2	leisure	прогулка	прогулянка	Iesim pastaigā!	Пойдём на прогулку!	Ходімо на прогулянку!
+pastaigāties	verb	A2	leisure	прогуливаться	прогулюватися	Mēs pastaigājamies gar upi.	Мы прогуливаемся вдоль реки.	Ми прогулюємося вздовж річки.
+rotaļlieta	noun	A2	leisure	игрушка	іграшка	Bērnam ir daudz rotaļlietu.	У ребёнка много игрушек.	У дитини багато іграшок.
+rotaļāties	verb	A2	leisure	играть (о детях)	гратися	Bērni rotaļājas parkā.	Дети играют в парке.	Діти граються в парку.
+interese	noun	A2	leisure	интерес	інтерес	Man ir interese par vēsturi.	У меня интерес к истории.	У мене інтерес до історії.
+interesēties	verb	A2	leisure	интересоваться	цікавитися	Viņš interesējas par sportu.	Он интересуется спортом.	Він цікавиться спортом.
+aizraušanās	noun	A2	leisure	увлечение	захоплення	Fotografēšana ir mana aizraušanās.	Фотография — моё увлечение.	Фотографія — моє захоплення.
+bankas konts	noun	A2	shopping	банковский счёт	банківський рахунок	Atveriet bankas kontu.	Откройте банковский счёт.	Відкрийте банківський рахунок.
+bankomāts	noun	A2	shopping	банкомат	банкомат	Kur ir tuvākais bankomāts?	Где ближайший банкомат?	Де найближчий банкомат?
+izņemt	verb	A2	shopping	снять, вынуть	зняти, вийняти	Man jāizņem nauda.	Мне нужно снять деньги.	Мені треба зняти гроші.
+tērēt	verb	A2	shopping	тратить	витрачати	Mēs tērējam daudz naudas ēdienam.	Мы тратим много денег на еду.	Ми витрачаємо багато грошей на їжу.
+krāt	verb	A2	shopping	копить	накопичувати	Mēs krājam naudu mašīnai.	Мы копим деньги на машину.	Ми накопичуємо гроші на машину.
+aizņemties	verb	A2	shopping	одолжить, взять в долг	позичити	Vai varu aizņemties desmit eiro?	Можно одолжить десять евро?	Можна позичити десять євро?
+aizdot	verb	A2	shopping	дать в долг	позичити (комусь)	Draugs man aizdeva naudu.	Друг дал мне денег в долг.	Друг позичив мені гроші.
+parāds	noun	A2	shopping	долг	борг	Viņam ir parāds bankai.	У него долг банку.	У нього борг перед банком.
+nodoklis	noun	A2	shopping	налог	податок	Nodokļi Latvijā ir augsti.	Налоги в Латвии высокие.	Податки в Латвії високі.
+ienākt	verb	A2	actions	войти	увійти	Ienāciet, lūdzu!	Входите, пожалуйста!	Заходьте, будь ласка!
+iziet	verb	A2	actions	выйти	вийти	Viņš izgāja no mājas.	Он вышел из дома.	Він вийшов з дому.
+ieiet	verb	A2	actions	войти, зайти	увійти, зайти	Mēs iegājām veikalā.	Мы зашли в магазин.	Ми зайшли в магазин.
+pāriet	verb	A2	actions	перейти; пройти (о боли)	перейти; минути (про біль)	Galvassāpes pārgāja.	Головная боль прошла.	Головний біль минув.
+atiet	verb	A2	actions	отойти; отправиться	відійти; відправитися	Vilciens atiet pēc piecām minūtēm.	Поезд отправляется через пять минут.	Потяг відправляється за п’ять хвилин.
+noiet	verb	A2	actions	пройти; сойти	пройти; зійти	Mēs nogājām desmit kilometrus.	Мы прошли десять километров.	Ми пройшли десять кілометрів.
+uziet	verb	A2	actions	подняться; найти	піднятися; знайти	Mēs uzgājām kalnā.	Мы поднялись на гору.	Ми піднялися на гору.
+apsēsties	verb	A2	actions	сесть	сісти	Apsēdieties, lūdzu.	Садитесь, пожалуйста.	Сідайте, будь ласка.
+piecelties	verb	A2	actions	встать, подняться	встати, підвестися	Piecelies, ir jau vēls!	Вставай, уже поздно!	Вставай, уже пізно!
+apgulties	verb	A2	actions	лечь	лягти	Apgulies un atpūties.	Ляг и отдохни.	Ляж і відпочинь.
+aizmigt	verb	A2	actions	заснуть	заснути	Bērns ātri aizmiga.	Ребёнок быстро заснул.	Дитина швидко заснула.
+pamosties	verb	A2	actions	проснуться	прокинутися	Mēs pamodāmies agri.	Мы проснулись рано.	Ми прокинулися рано.
+nokrist	verb	A2	actions	упасть	впасти	Telefons nokrita uz grīdas.	Телефон упал на пол.	Телефон упав на підлогу.
+mest	verb	A2	actions	бросать	кидати	Nemet atkritumus zemē!	Не бросай мусор на землю!	Не кидай сміття на землю!
+izmest	verb	A2	actions	выбросить	викинути	Izmet veco avīzi.	Выбрось старую газету.	Викинь стару газету.
+noņemt	verb	A2	actions	снять	зняти	Noņemiet cepuri, lūdzu.	Снимите шапку, пожалуйста.	Зніміть шапку, будь ласка.
+uzvilkt	verb	A2	clothes	надеть	вдягнути	Uzvelc jaku!	Надень куртку!	Вдягни куртку!
+novilkt	verb	A2	clothes	снять (одежду)	зняти (одяг)	Novelciet kurpes, lūdzu.	Снимите обувь, пожалуйста.	Зніміть взуття, будь ласка.
+pārģērbties	verb	A2	clothes	переодеться	перевдягнутися	Man jāpārģērbjas.	Мне нужно переодеться.	Мені треба перевдягнутися.
+pazaudēt	verb	A2	actions	потерять	загубити	Mēs pazaudējām atslēgas.	Мы потеряли ключи.	Ми загубили ключі.
+aizvest	verb	A2	actions	отвезти	відвезти	Aizved mani uz staciju, lūdzu.	Отвези меня на вокзал, пожалуйста.	Відвези мене на вокзал, будь ласка.
+atvest	verb	A2	actions	привезти	привезти	Kurjers atveda paku.	Курьер привёз посылку.	Кур’єр привіз посилку.
+atnest	verb	A2	actions	принести	принести	Atnes man ūdeni, lūdzu.	Принеси мне воды, пожалуйста.	Принеси мені води, будь ласка.
+izvēlēties	verb	A2	actions	выбрать, выбирать	вибрати, вибирати	Izvēlieties vienu atbildi.	Выберите один ответ.	Виберіть одну відповідь.
+izvēle	noun	A2	actions	выбор	вибір	Tā ir laba izvēle.	Это хороший выбор.	Це добрий вибір.
+izmēģināt	verb	A2	actions	попробовать, испытать	спробувати, випробувати	Izmēģini šo restorānu!	Попробуй этот ресторан!	Спробуй цей ресторан!
+izmantot	verb	A2	actions	использовать	використовувати	Izmantojiet šīs durvis.	Используйте эту дверь.	Використовуйте ці двері.
+lietot	verb	A2	actions	пользоваться, употреблять	користуватися, вживати	Kā lietot šo aparātu?	Как пользоваться этим аппаратом?	Як користуватися цим апаратом?
+tāpēc	adv	A2	basics	поэтому	тому	Līst, tāpēc mēs paliekam mājās.	Идёт дождь, поэтому мы остаёмся дома.	Іде дощ, тому ми залишаємося вдома.
+tādēļ	adv	A2	basics	поэтому, потому	тому, через те	Tādēļ mēs kavējāmies.	Поэтому мы опоздали.	Тому ми запізнилися.
+ka	conj	A2	basics	что (союз)	що (сполучник)	Es zinu, ka viņš ir mājās.	Я знаю, что он дома.	Я знаю, що він удома.
+lai	conj	A2	basics	чтобы	щоб	Mēs mācāmies, lai runātu latviski.	Мы учимся, чтобы говорить по-латышски.	Ми вчимося, щоб говорити латиською.
+kamēr	conj	A2	basics	пока	поки	Pagaidi, kamēr es apģērbjos.	Подожди, пока я оденусь.	Зачекай, поки я одягнуся.
+kaut gan	conj	A2	basics	хотя	хоча	Kaut gan bija auksts, mēs gājām peldēties.	Хотя было холодно, мы пошли купаться.	Хоча було холодно, ми пішли купатися.
+vai nu … vai	conj	A2	basics	либо … либо	або … або	Vai nu šodien, vai rīt.	Либо сегодня, либо завтра.	Або сьогодні, або завтра.
+ne … ne	conj	A2	basics	ни … ни	ні … ні	Ne kafiju, ne tēju.	Ни кофе, ни чая.	Ні кави, ні чаю.
+piemēram	adv	A2	basics	например	наприклад	Piemēram, Cēsis vai Sigulda.	Например, Цесис или Сигулда.	Наприклад, Цесіс або Сігулда.
+tātad	adv	A2	basics	итак, значит	отже, значить	Tātad tiekamies rīt.	Итак, встречаемся завтра.	Отже, зустрічаємося завтра.
+turklāt	adv	A2	basics	кроме того	до того ж	Dzīvoklis ir liels, turklāt lēts.	Квартира большая, к тому же дешёвая.	Квартира велика, до того ж дешева.
+gandrīz	adv	A2	basics	почти	майже	Mēs esam gandrīz mājās.	Мы почти дома.	Ми майже вдома.
+pilnīgi	adv	A2	basics	полностью, совсем	повністю, зовсім	Tas ir pilnīgi jauns.	Это совсем новое.	Це зовсім нове.
+diezgan	adv	A2	basics	довольно	досить	Šodien ir diezgan auksts.	Сегодня довольно холодно.	Сьогодні досить холодно.
+īpaši	adv	A2	basics	особенно	особливо	Man īpaši patīk ziema.	Мне особенно нравится зима.	Мені особливо подобається зима.
+kopumā	adv	A2	basics	в целом	загалом	Kopumā viss ir labi.	В целом всё хорошо.	Загалом усе добре.
+atkal	adv	A2	basics	снова	знову	Atkal līst.	Снова идёт дождь.	Знову йде дощ.
+vēlreiz	adv	A2	basics	ещё раз	ще раз	Atkārtojiet vēlreiz, lūdzu.	Повторите ещё раз, пожалуйста.	Повторіть ще раз, будь ласка.
+kaut kas	pron	A2	basics	что-то	щось	Vai vēlaties kaut ko dzert?	Хотите что-нибудь выпить?	Бажаєте щось випити?
+kāds cits	pron	A2	basics	кто-то другой	хтось інший	Pajautā kādam citam.	Спроси кого-нибудь другого.	Запитай когось іншого.
+neviens	pron	A2	basics	никто	ніхто	Neviens nezina.	Никто не знает.	Ніхто не знає.
+nekur	adv	A2	basics	нигде; никуда	ніде; нікуди	Šodien es nekur neeju.	Сегодня я никуда не иду.	Сьогодні я нікуди не йду.
+kaut kur	adv	A2	basics	где-то	десь	Atslēgas ir kaut kur mājā.	Ключи где-то в доме.	Ключі десь у домі.
+visur	adv	A2	basics	везде	скрізь	Visur ir sniegs.	Везде снег.	Скрізь сніг.
+citur	adv	A2	basics	в другом месте	в іншому місці	Meklēsim citur.	Поищем в другом месте.	Пошукаємо в іншому місці.
+cits	pron	A2	basics	другой	інший	Man vajag citu izmēru.	Мне нужен другой размер.	Мені потрібен інший розмір.
+abi	pron	A2	basics	оба	обидва	Abi brāļi strādā Rīgā.	Оба брата работают в Риге.	Обидва брати працюють у Ризі.
+katrs	pron	A2	basics	каждый	кожен	Katrs bērns saņēma dāvanu.	Каждый ребёнок получил подарок.	Кожна дитина отримала подарунок.
+pats	pron	A2	basics	сам	сам	Bērns ģērbjas pats.	Ребёнок одевается сам.	Дитина одягається сама.
+viens otru	pron	A2	basics	друг друга	один одного	Viņi mīl viens otru.	Они любят друг друга.	Вони люблять одне одного.
+puse	noun	A2	basics	половина; сторона	половина; бік	Puse kūkas jau ir apēsta.	Половина торта уже съедена.	Половину торта вже з’їдено.
+pāri	prep	A2	basics	через, над	через, понад	Pāri upei ir tilts.	Через реку есть мост.	Через річку є міст.
+apkārt	adv	A2	basics	вокруг	навколо	Apkārt ir mežs.	Вокруг лес.	Навколо ліс.
+gar	prep	A2	basics	вдоль	вздовж	Mēs braucām gar jūru.	Мы ехали вдоль моря.	Ми їхали вздовж моря.
+caur	prep	A2	basics	через, сквозь	крізь, через	Ejiet caur parku.	Идите через парк.	Ідіть через парк.
+pret	prep	A2	basics	против; напротив	проти; навпроти	Viņš ir pret šo ideju.	Он против этой идеи.	Він проти цієї ідеї.
+pa	prep	A2	basics	по	по	Mēs ejam pa ielu.	Мы идём по улице.	Ми йдемо вулицею.
+bez tam	adv	A2	basics	кроме того	крім того	Bez tam viņš runā vāciski.	Кроме того, он говорит по-немецки.	Крім того, він говорить німецькою.
+kopīgs	adj	A2	qualities	общий	спільний	Mums ir kopīgi draugi.	У нас общие друзья.	У нас спільні друзі.
+privāts	adj	A2	qualities	частный, личный	приватний, особистий	Tā ir privāta māja.	Это частный дом.	Це приватний будинок.
+publisks	adj	A2	qualities	общественный, публичный	громадський, публічний	Publiska tualete ir parkā.	Общественный туалет в парке.	Громадський туалет у парку.
+galvenais	adj	A2	qualities	главный	головний	Galvenā iela ir gara.	Главная улица длинная.	Головна вулиця довга.
+parasts	adj	A2	qualities	обычный	звичайний	Tā ir parasta diena.	Это обычный день.	Це звичайний день.
+parasti	adv	A2	qualities	обычно	зазвичай	Parasti es ceļos septiņos.	Обычно я встаю в семь.	Зазвичай я встаю о сьомій.
+īsts	adj	A2	qualities	настоящий	справжній	Tas ir īsts draugs.	Это настоящий друг.	Це справжній друг.
+viltots	adj	A2	qualities	поддельный	підроблений	Šī nauda ir viltota.	Эти деньги поддельные.	Ці гроші підроблені.
+moderns	adj	A2	qualities	современный	сучасний	Tā ir moderna ēka.	Это современное здание.	Це сучасна будівля.
+populārs	adj	A2	qualities	популярный	популярний	Šī dziesma ir populāra.	Эта песня популярная.	Ця пісня популярна.
+slavens	adj	A2	qualities	знаменитый	відомий	Viņš ir slavens aktieris.	Он знаменитый актёр.	Він відомий актор.
+bagāts	adj	A2	qualities	богатый	багатий	Viņi ir bagāti.	Они богатые.	Вони багаті.
+nabags	adj	A2	qualities	бедный	бідний	Nabaga kaķis!	Бедный кот!	Бідний кіт!
+nabadzīgs	adj	A2	qualities	бедный, небогатый	бідний	Agrāk šis ciems bija nabadzīgs.	Раньше этот посёлок был бедным.	Раніше це селище було бідним.
+iespējams	adj	A2	qualities	возможный; возможно	можливий; можливо	Iespējams, rīt līs.	Возможно, завтра будет дождь.	Можливо, завтра буде дощ.
+neiespējams	adj	A2	qualities	невозможный	неможливий	Tas nav neiespējami.	Это не невозможно.	Це не неможливо.
+nepieciešams	adj	A2	qualities	необходимый	необхідний	Pase ir nepieciešama.	Паспорт необходим.	Паспорт необхідний.
+derīgs	adj	A2	qualities	годный, пригодный	придатний, дійсний	Biļete ir derīga vienu stundu.	Билет действителен один час.	Квиток дійсний одну годину.
+lietderīgs	adj	A2	qualities	полезный	корисний	Šis kurss ir ļoti lietderīgs.	Этот курс очень полезный.	Цей курс дуже корисний.
+vienkāršs	adj	A2	qualities	простой	простий	Uzdevums ir vienkāršs.	Задание простое.	Завдання просте.
+sarežģīts	adj	A2	qualities	сложный	складний	Situācija ir sarežģīta.	Ситуация сложная.	Ситуація складна.
+līdzīgs	adj	A2	qualities	похожий	схожий	Brāļi ir ļoti līdzīgi.	Братья очень похожи.	Брати дуже схожі.
+sabiedrība	noun	A2	people	общество	суспільство	Sabiedrība mainās.	Общество меняется.	Суспільство змінюється.
+valdība	noun	A2	people	правительство	уряд	Valdība pieņēma lēmumu.	Правительство приняло решение.	Уряд ухвалив рішення.
+likums	noun	A2	people	закон	закон	Tas ir pret likumu.	Это против закона.	Це проти закону.
+pilsonis	noun	A2	people	гражданин	громадянин	Viņš ir Latvijas pilsonis.	Он гражданин Латвии.	Він громадянин Латвії.
+tauta	noun	A2	people	народ	народ	Latviešu tauta mīl dziedāt.	Латышский народ любит петь.	Латиський народ любить співати.
+latvietis	noun	A2	people	латыш	латиш	Mans kolēģis ir latvietis.	Мой коллега — латыш.	Мій колега — латиш.
+ukrainis	noun	A2	people	украинец	українець	Viņš ir ukrainis.	Он украинец.	Він українець.
+ārzemnieks	noun	A2	people	иностранец	іноземець	Rīgā dzīvo daudz ārzemnieku.	В Риге живёт много иностранцев.	У Ризі живе багато іноземців.
+kaimiņvalsts	noun	A2	people	соседняя страна	сусідня країна	Lietuva ir mūsu kaimiņvalsts.	Литва — наша соседняя страна.	Литва — наша сусідня країна.
+Eiropa	noun	A2	people	Европа	Європа	Latvija ir Eiropā.	Латвия в Европе.	Латвія в Європі.
+pasaule	noun	A2	people	мир (планета)	світ	Mēs gribam redzēt pasauli.	Мы хотим увидеть мир.	Ми хочемо побачити світ.
+miers	noun	A2	people	мир, покой	мир, спокій	Mēs visi gribam mieru.	Мы все хотим мира.	Ми всі хочемо миру.
+karš	noun	A2	people	война	війна	Karš ir briesmīgs.	Война ужасна.	Війна жахлива.
+palīdzība	noun	A2	people	помощь	допомога	Paldies par palīdzību!	Спасибо за помощь!	Дякую за допомогу!
+drošība	noun	A2	people	безопасность	безпека	Drošība ir svarīga.	Безопасность важна.	Безпека важлива.
+drošs	adj	A2	qualities	безопасный; уверенный	безпечний; впевнений	Šis rajons ir drošs.	Этот район безопасный.	Цей район безпечний.
+briesmīgs	adj	A2	qualities	ужасный	жахливий	Laiks ir briesmīgs.	Погода ужасная.	Погода жахлива.
+lielisks	adj	A2	qualities	отличный	чудовий	Tā ir lieliska ideja!	Это отличная идея!	Це чудова ідея!
+brīnišķīgs	adj	A2	qualities	чудесный	чудовий, дивовижний	Brīnišķīga diena!	Чудесный день!	Чудовий день!
+ideja	noun	A2	basics	идея	ідея	Man ir ideja.	У меня есть идея.	У мене є ідея.
+iemesls	noun	A2	basics	причина	причина	Kāds ir iemesls?	Какая причина?	Яка причина?
+rezultāts	noun	A2	basics	результат	результат	Rezultāts ir labs.	Результат хороший.	Результат добрий.
+situācija	noun	A2	basics	ситуация	ситуація	Situācija ir mainījusies.	Ситуация изменилась.	Ситуація змінилася.
+iespēja	noun	A2	basics	возможность	можливість	Tā ir laba iespēja.	Это хорошая возможность.	Це гарна можливість.
+mērķis	noun	A2	basics	цель	мета	Mūsu mērķis ir runāt latviski.	Наша цель — говорить по-латышски.	Наша мета — говорити латиською.
+veids	noun	A2	basics	способ; вид	спосіб; вид	Tas ir labs veids, kā mācīties.	Это хороший способ учиться.	Це добрий спосіб учитися.
+informācija	noun	A2	basics	информация	інформація	Kur var atrast informāciju?	Где можно найти информацию?	Де можна знайти інформацію?
+noteikums	noun	A2	basics	правило	правило	Ievērojiet noteikumus.	Соблюдайте правила.	Дотримуйтеся правил.
+ievērot	verb	A2	actions	соблюдать; замечать	дотримуватися; помічати	Ievērojiet klusumu.	Соблюдайте тишину.	Дотримуйтеся тиші.
+klusums	noun	A2	basics	тишина	тиша	Bibliotēkā ir klusums.	В библиотеке тишина.	У бібліотеці тиша.
+troksnis	noun	A2	basics	шум	шум	Uz ielas ir liels troksnis.	На улице большой шум.	На вулиці великий шум.
+smarža	noun	A2	basics	запах; духи	запах; парфуми	Kafijas smarža no rīta.	Запах кофе утром.	Запах кави зранку.
+garša	noun	A2	food	вкус	смак	Zupai ir laba garša.	У супа хороший вкус.	У супу добрий смак.
+skaņa	noun	A2	basics	звук	звук	Kāda ir šī skaņa?	Что это за звук?	Що це за звук?
+forma	noun	A2	basics	форма	форма	Galdam ir apaļa forma.	У стола круглая форма.	Стіл має круглу форму.
+summa	noun	A2	shopping	сумма	сума	Kopējā summa ir divdesmit eiro.	Общая сумма — двадцать евро.	Загальна сума — двадцять євро.
+skaitlis	noun	A2	basics	число	число	Uzrakstiet skaitli.	Напишите число.	Напишіть число.
+procents	noun	A2	basics	процент	відсоток	Desmit procentu atlaide.	Скидка десять процентов.	Знижка десять відсотків.
+metrs	noun	A2	basics	метр	метр	Istaba ir četrus metrus plata.	Комната шириной четыре метра.	Кімната завширшки чотири метри.
+kilometrs	noun	A2	basics	километр	кілометр	Līdz jūrai ir divi kilometri.	До моря два километра.	До моря два кілометри.
+grams	noun	A2	shopping	грамм	грам	Simts gramu siera.	Сто граммов сыра.	Сто грамів сиру.
+ducis	noun	A2	shopping	дюжина	дюжина	Ducis olu.	Десяток яиц.	Десяток яєць.
+pirkums	noun	A2	shopping	покупка	покупка	Paldies par pirkumu!	Спасибо за покупку!	Дякую за покупку!
+mainīties	verb	A2	actions	меняться	змінюватися	Laiks ātri mainās.	Погода быстро меняется.	Погода швидко змінюється.
+kļūt	verb	A2	actions	становиться	ставати	Kļūst tumšs.	Становится темно.	Стає темно.
+likties	verb	A2	actions	казаться	здаватися	Man liekas, ka līs.	Мне кажется, будет дождь.	Мені здається, буде дощ.
+šķist	verb	A2	actions	казаться	здаватися	Viņš šķiet noguris.	Он кажется уставшим.	Він здається втомленим.
+zināms	adj	A2	qualities	известный	відомий	Tas ir zināms fakts.	Это известный факт.	Це відомий факт.
+atšķirt	verb	A2	actions	различать	розрізняти	Es nevaru atšķirt dvīņus.	Я не могу различить близнецов.	Я не можу розрізнити близнюків.
+salīdzināt	verb	A2	actions	сравнивать	порівнювати	Salīdziniet cenas.	Сравните цены.	Порівняйте ціни.
+pieņemt	verb	A2	actions	принимать	приймати	Mēs pieņemam kartes.	Мы принимаем карты.	Ми приймаємо картки.
+saskaitīt	verb	A2	actions	посчитать	порахувати	Saskaiti, cik ir ābolu.	Посчитай, сколько яблок.	Порахуй, скільки яблук.
+skaitīt	verb	A2	actions	считать	рахувати	Bērns skaita līdz desmit.	Ребёнок считает до десяти.	Дитина рахує до десяти.
+sist	verb	A2	actions	бить	бити	Nesit suni!	Не бей собаку!	Не бий собаку!
+vilkt	verb	A2	actions	тянуть	тягнути	Velciet durvis uz sevi.	Тяните дверь на себя.	Тягніть двері на себе.
+spiest	verb	A2	actions	нажимать, давить	натискати, тиснути	Spiediet pogu.	Нажмите кнопку.	Натисніть кнопку.
+poga	noun	A2	tech	кнопка; пуговица	кнопка; ґудзик	Nospiediet zaļo pogu.	Нажмите зелёную кнопку.	Натисніть зелену кнопку.
