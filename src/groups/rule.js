@@ -42,15 +42,17 @@ const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
   : tag);
 const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
       <ul class="rule-cases">${m.uses.map(([h, en, tr, d]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div>${d && html`<div class="rule-case__desc">${L(d)}</div>`}<${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
-function More({ group, item, m }) {
-  return html`
-    <section class="card-section"><${Overline} cls="card-section__title">${t('grammar.forms')}</${Overline}>
-    <div class="rule-cards">${m.forms.map((f) => html`<div class="card card--pad rule-more rule-kind">
+// «Як утворюється» — карточки видов предложений (+ / − / ?) сразу под карточкой правила, через чёрную плашку (11.12.2026; раньше — «Коли вживаємо»)
+const Forms = ({ m }) => html`<div class="rule-cards">${m.forms.map((f) => html`<div class="card card--pad rule-more rule-kind">
         <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span></div>
         ${f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         <div class="gram-formula t-label-15 rule-kind__formula">${f.formula}</div>
         <div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>
-      </div>`)}</div></section>
+      </div>`)}</div>`;
+// ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
+function More({ group, item, m }) {
+  return html`
+    <section class="card-section"><${Overline} cls="card-section__title">${t('grammar.use')}</${Overline}><${Uses} m=${m} /></section>
     ${m.markers && html`<section class="card-section"><${Overline} cls="card-section__title">${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
       <div class="card card--pad"><div class="rule-marks">${m.markers.map(([en, tr]) => html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${en}</span> — <span class="tr">${L(tr)}</span></div>`)}</div></div></section>`}
     ${item.note && html`<div class="card card--pad"><${Overline}>${item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference')}</${Overline}><${Note} text=${L(item.note)} /></div>`}`;
@@ -58,7 +60,8 @@ function More({ group, item, m }) {
 
 function Item({ group, item }) {
   const m = item.more;
-  // карточка правила и «Коли вживаємо» — парой через 8 с чёрной плашкой посередине, как «≈ синоніми» в добірках (09.12.2026)
+  // карточка правила и «Як утворюється» — парой через 8 с чёрной плашкой посередине, как «≈ синоніми» в добірках
+  // (09.12.2026 — с «Коли вживаємо»; 11.12.2026 — блоки поменяли местами, «Коли вживаємо» ниже с обычным заголовком)
   if (m) return html`<div class="verb-stack rule">
     <div class="rel__pair rule-pair">
       <div class="card word-main">
@@ -66,8 +69,8 @@ function Item({ group, item }) {
         <div class="t-word-xl">${item.name}</div>
         <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
       </div>
-      <div class="rel__chip t-label-12-strong">${t('grammar.use')}</div>
-      <${Uses} m=${m} />
+      <div class="rel__chip t-label-12-strong">${t('grammar.forms')}</div>
+      <${Forms} m=${m} />
     </div>
     <${More} group=${group} item=${item} m=${m} />
   </div>`;
@@ -77,12 +80,12 @@ function Item({ group, item }) {
       <div class="t-word-xl">${item.name}</div>
       ${item.tr && html`<div class="t-translation-m tr">${L(item.tr)}</div>`}
     </div>
-    ${item.use && html`<div class="card card--pad"><${Overline}>${t('grammar.use')}</${Overline}><${Note} text=${L(item.use)} /></div>`}
     ${item.forms.length > 0 && html`<div class="card card--pad rule-forms"><${Overline}>${t('grammar.forms')}</${Overline}>
       <div class="verb-forms verb-forms--compact rule-forms__list">${item.forms.map((x) => html`<div class="verb-form"><div class="verb-form__head">
         <span class="verb-form__tag t-label-11">${x.tag}</span>
         <div class="verb-form__text"><div class="t-word-m">${x.f}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${x.ex} /></div>`}</div>
       </div></div>`)}</div></div>`}
+    ${item.use && html`<div class="card card--pad"><${Overline}>${t('grammar.use')}</${Overline}><${Note} text=${L(item.use)} /></div>`}
     ${item.markers.length > 0 && html`<div class="card card--pad"><${Overline}>${t('grammar.markers')}</${Overline}>
       <div class="rule-chips">${item.markers.map((m) => html`<span class="rule-chip t-label-15-medium">${m}</span>`)}</div></div>`}
     ${item.ex.length > 0 && html`<div class="card card--pad"><${Overline}>${t('grammar.examples')}</${Overline}>
