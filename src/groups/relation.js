@@ -21,9 +21,10 @@ const lvlOf = (r, i, w, course) => r[`to${i}_level`] || (w && course && course.b
 // (с формами: [gave up] → give up; разорванный «[put] the milk [back]» → put back), иначе по месту — ex1 ↔ to1, или ex1 —
 // само слово, ex2 ↔ to1, если примеров на один больше. Считаем по строке, до склейки строк одного слова в экран.
 // Языки с окончаниями (латышский: [liela] — liels, [maza] — mazs; pack.inflected, 11.12.2026): по выделенной форме слово не узнать,
-// поэтому примеры идут по месту — ex1 — само слово, ex2 ↔ to1, ex3 ↔ to2.
+// поэтому примеры идут по месту — ex1 — само слово, ex2 ↔ to1, ex3 ↔ to2 (или ex1 ↔ to1, если примера самого слова в строке нет).
 function rowSlots(ex, targets, word, inflected) {
   if (inflected && ex.length === targets.length + 1) return ex.map((e, j) => ({ ...e, slot: j - 1 }));
+  if (inflected && ex.length === targets.length) return ex.map((e, j) => ({ ...e, slot: j }));   // вторая строка того же слова — без примера самого слова
   const tw = targets.map((tg) => (tg.w ? phraseForms(tg.w.toLowerCase()) : null));
   const w = bare(word);
   const wf = phraseForms(w);
@@ -55,7 +56,12 @@ function load(rows, g, course) {
     const a = by.get(it.id);
     if (!a) { by.set(it.id, it); continue; }
     const off = a.targets.length; a.targets.push(...it.targets); a.ex.push(...it.ex.map((e) => (e.slot >= 0 ? { ...e, slot: e.slot + off } : e)));
-    if (it.note) a.note = a.note ? { uk: a.note.uk + '\n' + it.note.uk, ru: a.note.ru + '\n' + it.note.ru } : it.note;
+    // блок, который уже есть на экране (само слово в каждой строке латышских «Дієслова з префіксами»), второй раз не показываем (11.12.2026)
+    const addNote = (have, add) => have + add.split('\n').reduce((acc, line) => {
+      if (/^\S.{0,40} — /.test(line)) acc.blocks.push([line]); else if (acc.blocks.length) acc.blocks[acc.blocks.length - 1].push(line); else acc.blocks.push([line]);
+      return acc;
+    }, { blocks: [] }).blocks.map((b) => b.join('\n')).filter((b) => !have.includes(b)).map((b) => '\n' + b).join('');
+    if (it.note) a.note = a.note ? { uk: addNote(a.note.uk, it.note.uk), ru: addNote(a.note.ru, it.note.ru) } : it.note;
     a.lvl = a.lvl || it.lvl; a.ipa = a.ipa || it.ipa; a.tr = a.tr || it.tr;
   }
   return [...by.values()];
