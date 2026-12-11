@@ -421,8 +421,34 @@ export function markRegExp(hl) {
   }
   return markRe.get(key);
 }
-export function Mark({ text, hl = [], tap, active, onTap }) {
-  if (!text) return null;
+// {…} в тексте — части, которые соответствуют формуле времени («She speak{s}», «I {am} work{ing}»): фиолетовый level/a2-text,
+// только в «Як утворюється» (11.12.2026). Фигурные скобки убираем, а места запоминаем — подсветка может быть внутри слова.
+function formMarks(text) {
+  if (!text || !text.includes('{')) return { text, paint: null };
+  const rs = []; let out = '';
+  for (const ch of text) { if (ch === '{') rs.push([out.length, out.length]); else if (ch === '}') rs[rs.length - 1][1] = out.length; else out += ch; }
+  const paint = (str, start) => {
+    const res = []; let cur = '', on = false;
+    const push = () => { if (cur) res.push(on ? html`<span class="fhl">${cur}</span>` : cur); cur = ''; };
+    for (let j = 0; j < str.length; j++) { const p = start + j, h = rs.some(([a, b]) => p >= a && p < b); if (h !== on) { push(); on = h; } cur += str[j]; }
+    push(); return res;
+  };
+  return { text: out, paint };
+}
+export const FormText = ({ text }) => { const f = formMarks(text); return f.paint ? f.paint(f.text, 0) : text; };
+export function Mark({ text: raw, hl = [], tap, active, onTap }) {
+  if (!raw) return null;
+  const { text, paint } = formMarks(raw);
+  if (paint && !text.includes('[')) {   // пример с формулой: каждое слово нажимается, подсветка — по местам
+    if (!tap) return paint(text, 0);
+    let n = 0, pos = 0;
+    return text.split(/([ap]\.m\.|[A-Za-zÀ-ɏ’'][A-Za-zÀ-ɏ’'-]*)/i).map((x, i) => {
+      const st = pos; pos += x.length;
+      if (!(i % 2)) return paint(x, st);
+      const k = n++;
+      return html`<span class=${cx('tw', active === k && 'tw--on')} data-tw=${k} onClick=${(e) => { e.stopPropagation(); onTap(k, x, e.currentTarget); }}>${paint(x, st)}</span>`;
+    });
+  }
   let parts;
   if (text.includes('[')) parts = text.split(/(\[[^\]]+\])/).map((p) => (p.startsWith('[') ? { b: p.slice(1, -1) } : p));
   else {
