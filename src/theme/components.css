@@ -695,7 +695,7 @@ button.card { width: 100%; text-align: left; }
 .nav-small--words > span { line-height: 56px; }
 .nav-small__right { position: absolute; right: var(--layout-screen-x); top: calc(env(safe-area-inset-top) + 6px); }
 /* место поиска в списке (высота поля), само поле после прокрутки — fixed под полосой (10.12.2026) */
-.words-search-slot { height: 44px; }
+.words-search-slot { height: 44px; margin-top: -4px; }   /* от заголовка 16 вместо 20 — на 1/5 меньше (11.12.2026, Figma 4.1) */
 .words-search { position: relative; z-index: 26; }
 .words-search.words-search--small { position: fixed; top: calc(env(safe-area-inset-top) + 60px + var(--vv-top, 0px)); left: 50%;
   width: calc(min(430px, 100%) - 2 * var(--layout-screen-x)); transform: translateX(-50%); }
