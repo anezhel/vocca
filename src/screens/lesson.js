@@ -193,11 +193,11 @@ const RelCard = ({ r, lang, w }) => html`<span class="word-pair__link t-label-12
 // все выделенные куски через пробел: «It's hard to [get] my idea [across]» — это get across, а не get (26.11.2026)
 // Пояснения нескольких добірок: само слово описано один раз (07.12.2026; было «come — прийти…» и «come — двигаться…»).
 // Блок «word — …» (до следующей строки «другое слово — …»); описания самого слова берём из одного пояснения — самого подробного.
-const HEAD = /^[A-Za-z][^—\n]{0,40} — /;
+const HEAD = /^[A-Za-zÀ-ɏ][^—\n]{0,40} — /;   // латиница с диакритикой — латышский (ēdiens, ātri; 11.12.2026)
 export function oneDef(texts, word) {
   const key = (word || '').toLowerCase() + ' — ';
   // «good — better — best» (формы) — не описание слова, его не трогаем
-  const isOwn = (line) => line.toLowerCase().startsWith(key) && !/^[A-Za-z]/.test(line.slice(key.length));
+  const isOwn = (line) => line.toLowerCase().startsWith(key) && !/^[A-Za-zÀ-ɏ]/.test(line.slice(key.length));
   const split = (t) => t.split('\n').reduce((bl, line) => { if (!bl.length || HEAD.test(line)) bl.push([]); bl[bl.length - 1].push(line); return bl; }, []);
   const all = texts.map(split);
   const own = all.flatMap((bls, i) => bls.map((b, j) => ({ i, j, len: b.join(' ').length, own: isOwn(b[0]) }))).filter((x) => x.own);
@@ -226,7 +226,7 @@ const meaningIx = (def, tr) => { const ms = (tr || '').split(';'); let best = -1
 export function orderDef(texts, word, targets, trs) {
   const key = (word || '').toLowerCase();
   const headOf = (b) => { const m = (b[0] || '').match(HEAD); return m ? m[0].slice(0, -3).trim().toLowerCase() : null; };
-  const isOwn = (b) => headOf(b) === key && !/^[A-Za-z]/.test((b[0] || '').slice(key.length + 3));   // «hot — hotter — hottest» — формы, не описание
+  const isOwn = (b) => headOf(b) === key && !/^[A-Za-zÀ-ɏ]/.test((b[0] || '').slice(key.length + 3));   // «hot — hotter — hottest» — формы, не описание
   const tix = (b) => {
     const h = headOf(b); if (!h) return -1;
     const i = targets.findIndex((t) => { const x = (t || '').toLowerCase(); return h === x || h.split(/ і | и |, | \/ /).includes(x); });

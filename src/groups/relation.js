@@ -20,7 +20,10 @@ const lvlOf = (r, i, w, course) => r[`to${i}_level`] || (w && course && course.b
 // К какому слову строки пример (slot — номер связанного слова, −1 — само слово, undefined — не знаем): по выделенной [фразе]
 // (с формами: [gave up] → give up; разорванный «[put] the milk [back]» → put back), иначе по месту — ex1 ↔ to1, или ex1 —
 // само слово, ex2 ↔ to1, если примеров на один больше. Считаем по строке, до склейки строк одного слова в экран.
-function rowSlots(ex, targets, word) {
+// Языки с окончаниями (латышский: [liela] — liels, [maza] — mazs; pack.inflected, 11.12.2026): по выделенной форме слово не узнать,
+// поэтому примеры идут по месту — ex1 — само слово, ex2 ↔ to1, ex3 ↔ to2.
+function rowSlots(ex, targets, word, inflected) {
+  if (inflected && ex.length === targets.length + 1) return ex.map((e, j) => ({ ...e, slot: j - 1 }));
   const tw = targets.map((tg) => (tg.w ? phraseForms(tg.w.toLowerCase()) : null));
   const w = bare(word);
   const wf = phraseForms(w);
@@ -66,7 +69,7 @@ function one(r, course) {
     tr: r.uk || r.ru ? { uk: r.uk || r.ru, ru: r.ru || r.uk } : null,
     literal: r.literal_uk || r.literal_ru ? { uk: nl(r.literal_uk || r.literal_ru), ru: nl(r.literal_ru || r.literal_uk) } : null,   // «Дослівно:¶«…»» — значение с новой строки (26.11.2026)
     hint: r.hint_uk || r.hint_ru ? { uk: r.hint_uk || r.hint_ru, ru: r.hint_ru || r.hint_uk } : null,
-    targets, ex: rowSlots([1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en), targets, r.word),   // до 4 примеров: по одному на каждое слово экрана
+    targets, ex: rowSlots([1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en), targets, r.word, course && course.inflected),   // до 4 примеров: по одному на каждое слово экрана
     // пояснение: ¶ в таблице — новая строка (каждое слово, о котором рассказываем, — с новой строки; 20.11.2026)
     note: r.note_uk || r.note_ru ? { uk: nl(r.note_uk || r.note_ru), ru: nl(r.note_ru || r.note_uk) } : null,
   };
