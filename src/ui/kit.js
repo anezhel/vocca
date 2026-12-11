@@ -403,8 +403,9 @@ export function PickSheet({ title, sub, options, value, onPick, onClose, multi, 
 export const ApplyButton = ({ label, disabled, onClick }) => html`<${Button} variant="dark" label=${label || t('common.apply')} disabled=${disabled} onClick=${onClick} />`;
 
 // Подтверждение (выйти из занятия, сбросить прогресс)
+// Текст — с переносами строк из перевода (\n); от текста до кнопок 28 (11.12.2026, было 14)
 export const ConfirmSheet = ({ title, text, yes, no, danger, onYes, onNo }) => html`<${Sheet} onClose=${onNo}>
-  <div class="sheet__head"><div class="t-heading-h2">${title}</div>${text && html`<p class="t-body-15 muted">${text}</p>`}</div>
+  <div class="sheet__head confirm-head"><div class="t-heading-h2">${title}</div>${text && html`<p class="t-body-15 muted confirm-text">${text}</p>`}</div>
   <div class="row-2 confirm-row"><${Button} variant="secondary" label=${no} onClick=${onNo} /><${Button} variant=${danger ? 'danger' : 'dark'} label=${yes} onClick=${onYes} /></div>
 </${Sheet}>`;
 

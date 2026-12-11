@@ -73,7 +73,7 @@ export default {
     reviewDone: 'Повторення готово', reviewDoneCap: '{w} повторено', reviewDoneNext: 'Тепер — {x}.', examples: 'Приклади', synonyms: 'Синоніми',
     english: 'По-англійськи', native: 'Українською', rememberQ: 'Пам’ятаєш це слово?', firstLetter: 'Перша буква: {x}',
     rate: { again: 'Не пам’ятаю', againShort: 'Забуто', hard: 'Важко', good: 'Знаю', easy: 'Легко', remember: 'Пам’ятаю', dontKnow: 'Не знаю', forgot: 'Забуто', known: 'Знаю це слово', knownSub: 'у вивчені' },
-    exitTitle: 'Вийти із заняття?', exitText: 'Прогрес збережено. Решту слів повторимо пізніше.', exit: 'Вийти', stay: 'Залишитися',
+    exitTitle: 'Вийти із заняття?', exitText: 'Прогрес збережено.\nРешту слів повторимо пізніше.', exit: 'Вийти', stay: 'Залишитися',
     noWords: 'Слів немає', noWordsText: 'Під цей вибір слів не знайшлося. Обери інші рівні або слова.',
   },
   summary: {

@@ -769,3 +769,7 @@ button.card { width: 100%; text-align: left; }
 .wheel--pop { margin: 0; }
 .wheel--pop .wheel__col { width: 72px; }
 .chev-ib:active, .pill-btn:active { transform: none; }   /* сжатие рисует пружинка (SpringButton, 11.12.2026) */
+
+/* Подтверждение (выйти из занятия, сбросить прогресс): текст с переносами строк, до кнопок 28 (11.12.2026, было 14) */
+.confirm-text { white-space: pre-line; }
+.confirm-head { margin-bottom: var(--space-14); }
