@@ -788,3 +788,5 @@ button.card { width: 100%; text-align: left; }
 /* маркеры часу — группами с подзаголовком (Як часто / Регулярно / За розкладом; 12.12.2026) */
 .rule-marks__head { color: var(--text-secondary); margin-top: var(--space-16); }
 .rule-marks__head:first-child { margin-top: 0; }
+/* перевод названия правила — как перевод примеров: Label/14, серый (12.12.2026) */
+.rule .word-main .t-translation-m { font-size: 14px; line-height: normal; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); margin-top: -12px; }   /* и ближе к названию: 4 (было 7) */
