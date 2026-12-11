@@ -2111,3 +2111,694 @@ noslēgums	noun	B1	leisure	окончание, финал	завершення, 
 negaidīts	adj	B1	qualities	неожиданный	несподіваний	Tas bija negaidīts apmeklējums.	Это был неожиданный визит.	Це був несподіваний візит.
 apmeklējums	noun	B1	leisure	посещение	відвідування	Muzeja apmeklējums ir bez maksas.	Посещение музея бесплатное.	Відвідування музею безкоштовне.
 apmeklēt	verb	B1	leisure	посещать	відвідувати	Mēs apmeklējām izstādi.	Мы посетили выставку.	Ми відвідали виставку.
+nodarbinātība	noun	B2	work	занятость	зайнятість	Nodarbinātība valstī pieaug.	Занятость в стране растёт.	Зайнятість у країні зростає.
+darba tirgus	noun	B2	work	рынок труда	ринок праці	Darba tirgū trūkst speciālistu.	На рынке труда не хватает специалистов.	На ринку праці бракує фахівців.
+atalgojums	noun	B2	work	вознаграждение, оплата	винагорода, оплата	Atalgojums atbilst pieredzei.	Вознаграждение соответствует опыту.	Винагорода відповідає досвіду.
+prēmija	noun	B2	work	премия	премія	Darbinieki saņēma prēmiju.	Сотрудники получили премию.	Працівники отримали премію.
+darba samaksa	noun	B2	work	оплата труда	оплата праці	Darba samaksa tiek izmaksāta reizi mēnesī.	Оплата труда выплачивается раз в месяц.	Оплата праці виплачується раз на місяць.
+izmaksāt	verb	B2	work	выплатить	виплатити	Algu izmaksā līdz piektajam datumam.	Зарплату выплачивают до пятого числа.	Зарплату виплачують до п’ятого числа.
+darba līgums	noun	B2	work	трудовой договор	трудовий договір	Darba līgums ir noslēgts uz nenoteiktu laiku.	Трудовой договор заключён на неопределённый срок.	Трудовий договір укладено на невизначений строк.
+noslēgt	verb	B2	work	заключить (договор)	укласти (договір)	Puses noslēdza vienošanos.	Стороны заключили соглашение.	Сторони уклали угоду.
+lauzt	verb	B2	work	нарушить, расторгнуть; ломать	порушити, розірвати; ламати	Viņš lauza solījumu.	Он нарушил обещание.	Він порушив обіцянку.
+uzteikt	verb	B2	work	уволиться; расторгнуть	звільнитися; розірвати	Viņa uzteica darbu.	Она уволилась с работы.	Вона звільнилася з роботи.
+pārbaudes laiks	noun	B2	work	испытательный срок	випробувальний термін	Pārbaudes laiks ir trīs mēneši.	Испытательный срок — три месяца.	Випробувальний термін — три місяці.
+darba apstākļi	noun	B2	work	условия труда	умови праці	Darba apstākļi ir uzlabojušies.	Условия труда улучшились.	Умови праці покращилися.
+arodbiedrība	noun	B2	work	профсоюз	профспілка	Arodbiedrība aizstāv darbiniekus.	Профсоюз защищает сотрудников.	Профспілка захищає працівників.
+streiks	noun	B2	work	забастовка	страйк	Skolotāji pieteica streiku.	Учителя объявили забастовку.	Учителі оголосили страйк.
+vadība	noun	B2	work	руководство	керівництво	Uzņēmuma vadība pieņēma lēmumu.	Руководство компании приняло решение.	Керівництво компанії ухвалило рішення.
+valde	noun	B2	work	правление	правління	Valdes sēde notiks rīt.	Заседание правления состоится завтра.	Засідання правління відбудеться завтра.
+akcionārs	noun	B2	work	акционер	акціонер	Akcionāri ir apmierināti.	Акционеры довольны.	Акціонери задоволені.
+uzņēmējs	noun	B2	work	предприниматель	підприємець	Viņš ir veiksmīgs uzņēmējs.	Он успешный предприниматель.	Він успішний підприємець.
+uzņēmējdarbība	noun	B2	work	предпринимательство	підприємництво	Valsts atbalsta mazo uzņēmējdarbību.	Государство поддерживает малое предпринимательство.	Держава підтримує мале підприємництво.
+nozare	noun	B2	work	отрасль	галузь	IT nozare strauji attīstās.	ИТ-отрасль быстро развивается.	ІТ-галузь швидко розвивається.
+stratēģija	noun	B2	work	стратегия	стратегія	Mums vajag jaunu stratēģiju.	Нам нужна новая стратегия.	Нам потрібна нова стратегія.
+analīze	noun	B2	work	анализ	аналіз	Analīze parādīja problēmas.	Анализ показал проблемы.	Аналіз показав проблеми.
+analizēt	verb	B2	work	анализировать	аналізувати	Mēs analizējam datus.	Мы анализируем данные.	Ми аналізуємо дані.
+prognozēt	verb	B2	work	прогнозировать	прогнозувати	Ekonomisti prognozē izaugsmi.	Экономисты прогнозируют рост.	Економісти прогнозують зростання.
+prognoze	noun	B2	work	прогноз	прогноз	Prognoze ir optimistiska.	Прогноз оптимистичный.	Прогноз оптимістичний.
+izaugsme	noun	B2	work	рост, развитие	зростання	Ekonomiskā izaugsme palēninājās.	Экономический рост замедлился.	Економічне зростання сповільнилося.
+lejupslīde	noun	B2	work	спад	спад	Ekonomikā ir lejupslīde.	В экономике спад.	В економіці спад.
+krīze	noun	B2	work	кризис	криза	Finanšu krīze skāra daudzas valstis.	Финансовый кризис затронул многие страны.	Фінансова криза зачепила багато країн.
+eksports	noun	B2	work	экспорт	експорт	Koksnes eksports ir svarīgs.	Экспорт древесины важен.	Експорт деревини важливий.
+imports	noun	B2	work	импорт	імпорт	Imports no Ķīnas pieaug.	Импорт из Китая растёт.	Імпорт із Китаю зростає.
+eksportēt	verb	B2	work	экспортировать	експортувати	Latvija eksportē graudus.	Латвия экспортирует зерно.	Латвія експортує зерно.
+piegādātājs	noun	B2	work	поставщик	постачальник	Mēs mainījām piegādātāju.	Мы сменили поставщика.	Ми змінили постачальника.
+pasūtītājs	noun	B2	work	заказчик	замовник	Pasūtītājs ir apmierināts.	Заказчик доволен.	Замовник задоволений.
+finanses	noun	B2	work	финансы	фінанси	Viņš atbild par finansēm.	Он отвечает за финансы.	Він відповідає за фінанси.
+finansiāls	adj	B2	work	финансовый	фінансовий	Ģimenei ir finansiālas problēmas.	У семьи финансовые проблемы.	Сім’я має фінансові проблеми.
+finansēt	verb	B2	work	финансировать	фінансувати	Projektu finansē Eiropas Savienība.	Проект финансирует Европейский союз.	Проєкт фінансує Європейський Союз.
+finansējums	noun	B2	work	финансирование	фінансування	Mēs saņēmām finansējumu.	Мы получили финансирование.	Ми отримали фінансування.
+grants	noun	B2	work	грант	грант	Viņa saņēma pētniecības grantu.	Она получила исследовательский грант.	Вона отримала дослідницький грант.
+nodokļu maksātājs	noun	B2	work	налогоплательщик	платник податків	Nodokļu maksātāji ir neapmierināti.	Налогоплательщики недовольны.	Платники податків незадоволені.
+deklarācija	noun	B2	work	декларация	декларація	Iesniedziet ienākumu deklarāciju.	Подайте декларацию о доходах.	Подайте декларацію про доходи.
+pievienotās vērtības nodoklis	noun	B2	work	налог на добавленную стоимость	податок на додану вартість	Cenā ir iekļauts pievienotās vērtības nodoklis.	В цену включён НДС.	У ціну включено ПДВ.
+bankrots	noun	B2	work	банкротство	банкрутство	Firma pasludināja bankrotu.	Фирма объявила банкротство.	Фірма оголосила банкрутство.
+konkurents	noun	B2	work	конкурент	конкурент	Konkurenti piedāvā zemākas cenas.	Конкуренты предлагают более низкие цены.	Конкуренти пропонують нижчі ціни.
+konkurētspējīgs	adj	B2	work	конкурентоспособный	конкурентоспроможний	Mūsu cenas ir konkurētspējīgas.	Наши цены конкурентоспособны.	Наші ціни конкурентоспроможні.
+efektivitāte	noun	B2	work	эффективность	ефективність	Jāpalielina darba efektivitāte.	Нужно повысить эффективность работы.	Треба підвищити ефективність роботи.
+produktivitāte	noun	B2	work	производительность	продуктивність	Produktivitāte ir augsta.	Производительность высокая.	Продуктивність висока.
+resursi	noun	B2	work	ресурсы	ресурси	Mums trūkst resursu.	Нам не хватает ресурсов.	Нам бракує ресурсів.
+īstenot	verb	B2	work	осуществить, реализовать	здійснити, реалізувати	Projekts tika īstenots laikā.	Проект был реализован вовремя.	Проєкт було реалізовано вчасно.
+ieviest	verb	B2	work	внедрить, ввести	запровадити, впровадити	Firma ieviesa jaunu sistēmu.	Фирма внедрила новую систему.	Фірма впровадила нову систему.
+izstrādāt	verb	B2	work	разработать	розробити	Komanda izstrādāja jaunu lietotni.	Команда разработала новое приложение.	Команда розробила новий застосунок.
+koordinēt	verb	B2	work	координировать	координувати	Viņa koordinē projektus.	Она координирует проекты.	Вона координує проєкти.
+deleģēt	verb	B2	work	делегировать	делегувати	Labs vadītājs prot deleģēt.	Хороший руководитель умеет делегировать.	Добрий керівник уміє делегувати.
+termiņā	adv	B2	work	в срок	у строк	Darbs jāpabeidz termiņā.	Работу нужно закончить в срок.	Роботу треба закінчити в строк.
+prioritāte	noun	B2	work	приоритет	пріоритет	Drošība ir mūsu prioritāte.	Безопасность — наш приоритет.	Безпека — наш пріоритет.
+mērķauditorija	noun	B2	work	целевая аудитория	цільова аудиторія	Mūsu mērķauditorija ir jaunieši.	Наша целевая аудитория — молодёжь.	Наша цільова аудиторія — молодь.
+reputācija	noun	B2	work	репутация	репутація	Uzņēmumam ir laba reputācija.	У компании хорошая репутация.	Компанія має добру репутацію.
+likumdošana	noun	B2	people	законодательство	законодавство	Likumdošana bieži mainās.	Законодательство часто меняется.	Законодавство часто змінюється.
+pieņemt likumu	verb	B2	people	принять закон	ухвалити закон	Saeima pieņēma jaunu likumu.	Сейм принял новый закон.	Сейм ухвалив новий закон.
+grozījumi	noun	B2	people	поправки	поправки, зміни	Likumā ir izdarīti grozījumi.	В закон внесены поправки.	До закону внесено зміни.
+regula	noun	B2	people	регламент	регламент	Eiropas regula stājas spēkā maijā.	Европейский регламент вступает в силу в мае.	Європейський регламент набирає чинності в травні.
+stāties spēkā	verb	B2	people	вступить в силу	набрати чинності	Likums stāsies spēkā janvārī.	Закон вступит в силу в январе.	Закон набере чинності в січні.
+konstitūcija	noun	B2	people	конституция	конституція	Latvijas konstitūciju sauc par Satversmi.	Конституцию Латвии называют Сатверсме.	Конституцію Латвії називають Сатверсме.
+deputāts	noun	B2	people	депутат	депутат	Deputāti balsoja par budžetu.	Депутаты голосовали за бюджет.	Депутати голосували за бюджет.
+opozīcija	noun	B2	people	оппозиция	опозиція	Opozīcija kritizē valdību.	Оппозиция критикует правительство.	Опозиція критикує уряд.
+koalīcija	noun	B2	people	коалиция	коаліція	Koalīcija izjuka.	Коалиция распалась.	Коаліція розпалася.
+premjerministrs	noun	B2	people	премьер-министр	прем’єр-міністр	Premjerministrs tikās ar žurnālistiem.	Премьер-министр встретился с журналистами.	Прем’єр-міністр зустрівся з журналістами.
+ministrija	noun	B2	people	министерство	міністерство	Izglītības ministrija paziņoja par izmaiņām.	Министерство образования объявило об изменениях.	Міністерство освіти оголосило про зміни.
+referendums	noun	B2	people	референдум	референдум	Notika referendums par valodu.	Прошёл референдум о языке.	Відбувся референдум про мову.
+kampaņa	noun	B2	people	кампания	кампанія	Sākās vēlēšanu kampaņa.	Началась предвыборная кампания.	Почалася виборча кампанія.
+kandidēt	verb	B2	people	баллотироваться	балотуватися	Viņš kandidē uz mēra amatu.	Он баллотируется на пост мэра.	Він балотується на посаду мера.
+mērs	noun	B2	people	мэр	мер	Pilsētas mērs atklāja jauno parku.	Мэр города открыл новый парк.	Мер міста відкрив новий парк.
+dome	noun	B2	people	дума (городская)	міська рада	Rīgas dome lēma par jauno tiltu.	Рижская дума решала вопрос о новом мосте.	Ризька міська рада вирішувала питання нового мосту.
+birokrātija	noun	B2	people	бюрократия	бюрократія	Birokrātija kavē uzņēmējus.	Бюрократия мешает предпринимателям.	Бюрократія заважає підприємцям.
+korupcija	noun	B2	people	коррупция	корупція	Korupcija ir nopietna problēma.	Коррупция — серьёзная проблема.	Корупція — серйозна проблема.
+caurskatāms	adj	B2	people	прозрачный	прозорий	Procesam jābūt caurskatāmam.	Процесс должен быть прозрачным.	Процес має бути прозорим.
+sabiedriskā doma	noun	B2	people	общественное мнение	громадська думка	Sabiedriskā doma ir sadalīta.	Общественное мнение разделилось.	Громадська думка розділилася.
+protests	noun	B2	people	протест	протест	Pilsētā notika protests.	В городе прошёл протест.	У місті відбувся протест.
+protestēt	verb	B2	people	протестовать	протестувати	Iedzīvotāji protestē pret būvniecību.	Жители протестуют против строительства.	Мешканці протестують проти будівництва.
+demonstrācija	noun	B2	people	демонстрация	демонстрація	Demonstrācija bija mierīga.	Демонстрация была мирной.	Демонстрація була мирною.
+cilvēktiesības	noun	B2	people	права человека	права людини	Cilvēktiesības ir jāievēro.	Права человека нужно соблюдать.	Права людини треба дотримуватися.
+pilsoniskā sabiedrība	noun	B2	people	гражданское общество	громадянське суспільство	Pilsoniskā sabiedrība kļūst aktīvāka.	Гражданское общество становится активнее.	Громадянське суспільство стає активнішим.
+iniciatīva	noun	B2	people	инициатива	ініціатива	Iedzīvotāji uzsāka iniciatīvu.	Жители начали инициативу.	Мешканці розпочали ініціативу.
+petīcija	noun	B2	people	петиция	петиція	Petīciju parakstīja desmit tūkstoši cilvēku.	Петицию подписали десять тысяч человек.	Петицію підписали десять тисяч людей.
+reforma	noun	B2	people	реформа	реформа	Izglītības reforma ir pretrunīga.	Реформа образования противоречива.	Реформа освіти суперечлива.
+pretrunīgs	adj	B2	qualities	противоречивый	суперечливий	Viņa paziņojumi ir pretrunīgi.	Его заявления противоречивы.	Його заяви суперечливі.
+pretruna	noun	B2	qualities	противоречие	суперечність	Šeit ir pretruna.	Здесь противоречие.	Тут суперечність.
+ideoloģija	noun	B2	people	идеология	ідеологія	Partijām ir dažādas ideoloģijas.	У партий разные идеологии.	Партії мають різні ідеології.
+liberāls	adj	B2	people	либеральный	ліберальний	Viņam ir liberāli uzskati.	У него либеральные взгляды.	У нього ліберальні погляди.
+konservatīvs	adj	B2	people	консервативный	консервативний	Vecāki ir konservatīvi.	Родители консервативны.	Батьки консервативні.
+uzskati	noun	B2	people	взгляды	погляди	Mums ir atšķirīgi uzskati.	У нас разные взгляды.	У нас різні погляди.
+starptautiskās attiecības	noun	B2	people	международные отношения	міжнародні відносини	Viņš studē starptautiskās attiecības.	Он изучает международные отношения.	Він вивчає міжнародні відносини.
+diplomāts	noun	B2	people	дипломат	дипломат	Viņš ir diplomāts.	Он дипломат.	Він дипломат.
+vēstniecība	noun	B2	people	посольство	посольство	Ukrainas vēstniecība ir Rīgā.	Посольство Украины в Риге.	Посольство України в Ризі.
+sankcijas	noun	B2	people	санкции	санкції	ES ieviesa sankcijas.	ЕС ввёл санкции.	ЄС запровадив санкції.
+NATO	noun	B2	people	НАТО	НАТО	Latvija ir NATO dalībvalsts.	Латвия — член НАТО.	Латвія — член НАТО.
+Eiropas Savienība	noun	B2	people	Европейский союз	Європейський Союз	Latvija iestājās Eiropas Savienībā 2004. gadā.	Латвия вступила в Европейский союз в 2004 году.	Латвія вступила до Європейського Союзу 2004 року.
+dalībvalsts	noun	B2	people	государство-член	держава-член	ES ir divdesmit septiņas dalībvalstis.	В ЕС двадцать семь государств-членов.	У ЄС двадцять сім держав-членів.
+okupācija	noun	B2	people	оккупация	окупація	Okupācijas muzejs ir Rīgas centrā.	Музей оккупации в центре Риги.	Музей окупації в центрі Риги.
+atjaunot neatkarību	verb	B2	people	восстановить независимость	відновити незалежність	Latvija atjaunoja neatkarību 1990. gadā.	Латвия восстановила независимость в 1990 году.	Латвія відновила незалежність 1990 року.
+uzbrukums	noun	B2	people	нападение, атака	напад, атака	Uzbrukums notika naktī.	Нападение произошло ночью.	Напад стався вночі.
+upuris	noun	B2	people	жертва	жертва	Avārijā nebija upuru.	В аварии не было жертв.	В аварії не було жертв.
+cietušais	noun	B2	people	пострадавший	потерпілий	Cietušos aizveda uz slimnīcu.	Пострадавших отвезли в больницу.	Потерпілих відвезли до лікарні.
+liecinieks	noun	B2	people	свидетель	свідок	Policija meklē lieciniekus.	Полиция ищет свидетелей.	Поліція шукає свідків.
+izmeklēšana	noun	B2	people	расследование	розслідування	Izmeklēšana turpinās.	Расследование продолжается.	Розслідування триває.
+aizdomas	noun	B2	people	подозрение	підозра	Viņš ir aizdomās turētais.	Он подозреваемый.	Він підозрюваний.
+apsūdzēt	verb	B2	people	обвинять	звинувачувати	Viņu apsūdz krāpšanā.	Его обвиняют в мошенничестве.	Його звинувачують у шахрайстві.
+krāpšana	noun	B2	people	мошенничество	шахрайство	Internetā ir daudz krāpšanas.	В интернете много мошенничества.	В інтернеті багато шахрайства.
+krāpnieks	noun	B2	people	мошенник	шахрай	Krāpnieki zvana pa telefonu.	Мошенники звонят по телефону.	Шахраї телефонують.
+advokāts	noun	B2	people	адвокат	адвокат	Viņam vajag advokātu.	Ему нужен адвокат.	Йому потрібен адвокат.
+tiesnesis	noun	B2	people	судья	суддя	Tiesnesis pieņēma spriedumu.	Судья вынес приговор.	Суддя виніс вирок.
+spriedums	noun	B2	people	приговор, решение суда	вирок, рішення суду	Spriedums ir galīgs.	Решение суда окончательное.	Рішення суду остаточне.
+cietums	noun	B2	people	тюрьма	в’язниця	Viņš pavadīja gadu cietumā.	Он провёл год в тюрьме.	Він провів рік у в’язниці.
+likumīgs	adj	B2	people	законный	законний	Tas ir likumīgi.	Это законно.	Це законно.
+nelikumīgs	adj	B2	people	незаконный	незаконний	Tas ir nelikumīgi.	Это незаконно.	Це незаконно.
+pārkāpums	noun	B2	people	нарушение	порушення	Tas ir noteikumu pārkāpums.	Это нарушение правил.	Це порушення правил.
+pārkāpt	verb	B2	people	нарушить	порушити	Viņš pārkāpa ātruma ierobežojumu.	Он нарушил ограничение скорости.	Він порушив обмеження швидкості.
+ierobežojums	noun	B2	people	ограничение	обмеження	Ir ieviesti jauni ierobežojumi.	Введены новые ограничения.	Запроваджено нові обмеження.
+ierobežot	verb	B2	people	ограничить	обмежити	Valdība ierobežoja importu.	Правительство ограничило импорт.	Уряд обмежив імпорт.
+hipotēze	noun	B2	study	гипотеза	гіпотеза	Pētījums apstiprināja hipotēzi.	Исследование подтвердило гипотезу.	Дослідження підтвердило гіпотезу.
+metode	noun	B2	study	метод	метод	Mēs izmantojam jaunu metodi.	Мы используем новый метод.	Ми використовуємо новий метод.
+metodoloģija	noun	B2	study	методология	методологія	Pētījuma metodoloģija ir skaidra.	Методология исследования ясна.	Методологія дослідження зрозуміла.
+pētnieks	noun	B2	study	исследователь	дослідник	Pētnieki publicēja rezultātus.	Исследователи опубликовали результаты.	Дослідники опублікували результати.
+pētniecība	noun	B2	study	исследовательская деятельность	дослідницька діяльність	Valsts finansē pētniecību.	Государство финансирует исследования.	Держава фінансує дослідження.
+laboratorija	noun	B2	study	лаборатория	лабораторія	Paraugi ir laboratorijā.	Образцы в лаборатории.	Зразки в лабораторії.
+paraugs	noun	B2	study	образец	зразок	Ņemiet šo par paraugu.	Возьмите это за образец.	Візьміть це за зразок.
+mērījums	noun	B2	study	измерение	вимірювання	Mērījumi ir precīzi.	Измерения точные.	Вимірювання точні.
+apkopot	verb	B2	study	обобщить, собрать	узагальнити, зібрати	Apkopojiet rezultātus.	Обобщите результаты.	Узагальніть результати.
+interpretēt	verb	B2	study	интерпретировать	інтерпретувати	Datus var interpretēt dažādi.	Данные можно интерпретировать по-разному.	Дані можна інтерпретувати по-різному.
+pierādīt	verb	B2	study	доказать	довести	Zinātnieki pierādīja teoriju.	Учёные доказали теорию.	Науковці довели теорію.
+atspēkot	verb	B2	study	опровергнуть	спростувати	Jauni dati atspēkoja teoriju.	Новые данные опровергли теорию.	Нові дані спростували теорію.
+apstiprinājums	noun	B2	study	подтверждение	підтвердження	Mēs gaidām apstiprinājumu.	Мы ждём подтверждения.	Ми чекаємо підтвердження.
+secība	noun	B2	study	последовательность	послідовність	Ievērojiet pareizo secību.	Соблюдайте правильную последовательность.	Дотримуйтеся правильної послідовності.
+struktūra	noun	B2	study	структура	структура	Teksta struktūra ir loģiska.	Структура текста логичная.	Структура тексту логічна.
+sistēma	noun	B2	study	система	система	Izglītības sistēma mainās.	Система образования меняется.	Система освіти змінюється.
+process	noun	B2	study	процесс	процес	Tas ir ilgs process.	Это долгий процесс.	Це довгий процес.
+faktors	noun	B2	study	фактор	фактор	Laiks ir svarīgs faktors.	Погода — важный фактор.	Погода — важливий фактор.
+aspekts	noun	B2	study	аспект	аспект	Apskatīsim visus aspektus.	Рассмотрим все аспекты.	Розгляньмо всі аспекти.
+koncepcija	noun	B2	study	концепция	концепція	Projekta koncepcija ir skaidra.	Концепция проекта ясна.	Концепція проєкту зрозуміла.
+jēdziens	noun	B2	study	понятие	поняття	Tas ir abstrakts jēdziens.	Это абстрактное понятие.	Це абстрактне поняття.
+termins	noun	B2	study	термин	термін	Ko nozīmē šis termins?	Что означает этот термин?	Що означає цей термін?
+abstrakts	adj	B2	study	абстрактный	абстрактний	Tas ir pārāk abstrakti.	Это слишком абстрактно.	Це надто абстрактно.
+konkrēti	adv	B2	study	конкретно	конкретно	Ko tieši jūs domājat? Sakiet konkrēti.	Что именно вы имеете в виду? Скажите конкретно.	Що саме ви маєте на увазі? Скажіть конкретно.
+būtība	noun	B2	study	суть	суть	Problēmas būtība ir vienkārša.	Суть проблемы проста.	Суть проблеми проста.
+nozīmīgs	adj	B2	qualities	значимый, значительный	значущий, значний	Tas ir nozīmīgs notikums.	Это значимое событие.	Це значуща подія.
+būtiski	adv	B2	qualities	существенно	суттєво	Situācija ir būtiski mainījusies.	Ситуация существенно изменилась.	Ситуація суттєво змінилася.
+ievērojams	adj	B2	qualities	значительный, примечательный	значний, помітний	Cenas ievērojami pieauga.	Цены значительно выросли.	Ціни значно зросли.
+ievērojami	adv	B2	qualities	значительно	значно	Kvalitāte ir ievērojami uzlabojusies.	Качество значительно улучшилось.	Якість значно покращилася.
+nenozīmīgs	adj	B2	qualities	незначительный	незначний	Tā ir nenozīmīga kļūda.	Это незначительная ошибка.	Це незначна помилка.
+relatīvi	adv	B2	qualities	относительно	відносно	Cenas ir relatīvi zemas.	Цены относительно низкие.	Ціни відносно низькі.
+absolūti	adv	B2	qualities	абсолютно	абсолютно	Tas ir absolūti skaidrs.	Это абсолютно ясно.	Це абсолютно ясно.
+salīdzinoši	adv	B2	qualities	сравнительно	порівняно	Šeit ir salīdzinoši klusi.	Здесь сравнительно тихо.	Тут порівняно тихо.
+attiecīgi	adv	B2	qualities	соответственно	відповідно	Cenas pieauga, attiecīgi pieauga arī algas.	Цены выросли, соответственно выросли и зарплаты.	Ціни зросли, відповідно зросли й зарплати.
+atbilstošs	adj	B2	qualities	соответствующий	відповідний	Izvēlieties atbilstošu atbildi.	Выберите соответствующий ответ.	Виберіть відповідну відповідь.
+atbilst	verb	B2	qualities	соответствовать	відповідати	Rezultāts atbilst gaidītajam.	Результат соответствует ожиданиям.	Результат відповідає очікуванням.
+neatbilstošs	adj	B2	qualities	несоответствующий	невідповідний	Uzvedība bija neatbilstoša.	Поведение было неподобающим.	Поведінка була недоречною.
+piemērots	adj	B2	qualities	подходящий	придатний, відповідний	Šī vieta ir piemērota bērniem.	Это место подходит для детей.	Це місце підходить для дітей.
+nepiemērots	adj	B2	qualities	неподходящий	непридатний	Laiks ir nepiemērots pastaigai.	Погода не подходит для прогулки.	Погода не підходить для прогулянки.
+atbilstoši	adv	B2	qualities	в соответствии	відповідно до	Rīkojieties atbilstoši instrukcijai.	Действуйте в соответствии с инструкцией.	Дійте відповідно до інструкції.
+saskaņā ar	prep	B2	qualities	согласно	згідно з	Saskaņā ar likumu tas ir aizliegts.	Согласно закону это запрещено.	Згідно із законом це заборонено.
+neskatoties uz	prep	B2	basics	несмотря на	незважаючи на	Neskatoties uz lietu, mēs devāmies ceļā.	Несмотря на дождь, мы отправились в путь.	Незважаючи на дощ, ми вирушили в дорогу.
+pateicoties	prep	B2	basics	благодаря	завдяки	Pateicoties jums, viss izdevās.	Благодаря вам всё удалось.	Завдяки вам усе вдалося.
+dēļ	prep	B2	basics	из-за, ради	через, заради	Lietus dēļ koncerts tika atcelts.	Из-за дождя концерт отменили.	Через дощ концерт скасували.
+attiecībā uz	prep	B2	basics	относительно, касательно	щодо	Attiecībā uz jūsu jautājumu mēs atbildēsim rīt.	Касательно вашего вопроса мы ответим завтра.	Щодо вашого питання ми відповімо завтра.
+vietā	prep	B2	basics	вместо	замість	Kafijas vietā es dzeru tēju.	Вместо кофе я пью чай.	Замість кави я п’ю чай.
+izņemot	prep	B2	basics	кроме, за исключением	крім, за винятком	Visi atnāca, izņemot viņu.	Пришли все, кроме него.	Прийшли всі, крім нього.
+ieskaitot	prep	B2	basics	включая	включно з	Cena ir ar visu, ieskaitot brokastis.	Цена со всем, включая завтрак.	Ціна з усім, включно зі сніданком.
+tādējādi	adv	B2	basics	таким образом	таким чином	Tādējādi mēs ietaupām laiku.	Таким образом мы экономим время.	Таким чином ми заощаджуємо час.
+līdz ar to	adv	B2	basics	вследствие этого, поэтому	отже, тому	Līdz ar to cenas pieauga.	Вследствие этого цены выросли.	Отже, ціни зросли.
+no otras puses	adv	B2	basics	с другой стороны	з іншого боку	No otras puses, tas ir dārgi.	С другой стороны, это дорого.	З іншого боку, це дорого.
+pirmkārt	adv	B2	basics	во-первых	по-перше	Pirmkārt, tas ir droši.	Во-первых, это безопасно.	По-перше, це безпечно.
+otrkārt	adv	B2	basics	во-вторых	по-друге	Otrkārt, tas ir lēti.	Во-вторых, это дёшево.	По-друге, це дешево.
+visbeidzot	adv	B2	basics	наконец, в заключение	нарешті, насамкінець	Visbeidzot, paldies visiem.	В заключение — спасибо всем.	Насамкінець — дякую всім.
+proti	adv	B2	basics	а именно	а саме	Mums vajag divas lietas, proti, laiku un naudu.	Нам нужны две вещи, а именно время и деньги.	Нам потрібні дві речі, а саме час і гроші.
+respektīvi	adv	B2	basics	то есть	тобто	Mēs braucam rīt, respektīvi, sestdien.	Мы едем завтра, то есть в субботу.	Ми їдемо завтра, тобто в суботу.
+kā arī	conj	B2	basics	а также	а також	Mēs runājam latviski, kā arī angliski.	Мы говорим по-латышски, а также по-английски.	Ми говоримо латиською, а також англійською.
+gan … gan	conj	B2	basics	как … так и	як … так і	Gan bērni, gan pieaugušie.	Как дети, так и взрослые.	Як діти, так і дорослі.
+veselības aprūpe	noun	B2	health	здравоохранение	охорона здоров’я	Veselības aprūpe Latvijā ir pieejama visiem.	Здравоохранение в Латвии доступно всем.	Охорона здоров’я в Латвії доступна всім.
+profilakse	noun	B2	health	профилактика	профілактика	Profilakse ir labāka par ārstēšanu.	Профилактика лучше лечения.	Профілактика краща за лікування.
+izmeklējums	noun	B2	health	обследование	обстеження	Jums jāveic izmeklējums.	Вам нужно пройти обследование.	Вам треба пройти обстеження.
+rehabilitācija	noun	B2	health	реабилитация	реабілітація	Pēc operācijas sekoja rehabilitācija.	После операции была реабилитация.	Після операції була реабілітація.
+hronisks	adj	B2	health	хронический	хронічний	Viņam ir hroniska slimība.	У него хроническое заболевание.	У нього хронічна хвороба.
+akūts	adj	B2	health	острый (о болезни)	гострий (про хворобу)	Akūtas sāpes vēderā.	Острая боль в животе.	Гострий біль у животі.
+iekaisums	noun	B2	health	воспаление	запалення	Ārsts konstatēja iekaisumu.	Врач обнаружил воспаление.	Лікар виявив запалення.
+deva	noun	B2	health	доза	доза	Ievērojiet norādīto devu.	Соблюдайте указанную дозу.	Дотримуйтеся вказаної дози.
+blakusparādības	noun	B2	health	побочные эффекты	побічні ефекти	Zālēm var būt blakusparādības.	У лекарства могут быть побочные эффекты.	Ліки можуть мати побічні ефекти.
+imunitāte	noun	B2	health	иммунитет	імунітет	Vitamīni stiprina imunitāti.	Витамины укрепляют иммунитет.	Вітаміни зміцнюють імунітет.
+stiprināt	verb	B2	health	укреплять	зміцнювати	Sports stiprina veselību.	Спорт укрепляет здоровье.	Спорт зміцнює здоров’я.
+novājināt	verb	B2	health	ослабить	послабити	Slimība novājināja organismu.	Болезнь ослабила организм.	Хвороба послабила організм.
+organisms	noun	B2	health	организм	організм	Organismam vajag atpūtu.	Организму нужен отдых.	Організму потрібен відпочинок.
+garīgā veselība	noun	B2	health	психическое здоровье	психічне здоров’я	Garīgā veselība ir tikpat svarīga.	Психическое здоровье так же важно.	Психічне здоров’я так само важливе.
+psihologs	noun	B2	health	психолог	психолог	Viņa apmeklē psihologu.	Она ходит к психологу.	Вона відвідує психолога.
+terapija	noun	B2	health	терапия	терапія	Terapija palīdz tikt galā ar stresu.	Терапия помогает справиться со стрессом.	Терапія допомагає впоратися зі стресом.
+tikt galā	verb	B2	health	справиться	впоратися	Mēs tiksim galā.	Мы справимся.	Ми впораємося.
+trauksme	noun	B2	health	тревога	тривога	Viņu māc trauksme.	Его мучает тревога.	Його мучить тривога.
+izdegšana	noun	B2	health	выгорание	вигорання	Profesionālā izdegšana ir bieža.	Профессиональное выгорание частое.	Професійне вигорання часте.
+atveseļošanās	noun	B2	health	выздоровление	одужання	Novēlam ātru atveseļošanos!	Желаем скорого выздоровления!	Бажаємо швидкого одужання!
+invaliditāte	noun	B2	health	инвалидность	інвалідність	Cilvēkiem ar invaliditāti ir atvieglojumi.	У людей с инвалидностью есть льготы.	Люди з інвалідністю мають пільги.
+atvieglojumi	noun	B2	people	льготы	пільги	Pensionāriem ir atvieglojumi.	У пенсионеров льготы.	Пенсіонери мають пільги.
+pabalsts	noun	B2	people	пособие	допомога (виплата)	Ģimenes saņem bērna pabalstu.	Семьи получают пособие на ребёнка.	Сім’ї отримують допомогу на дитину.
+sociālais darbinieks	noun	B2	people	социальный работник	соціальний працівник	Sociālais darbinieks palīdz ģimenei.	Социальный работник помогает семье.	Соціальний працівник допомагає сім’ї.
+labklājība	noun	B2	people	благосостояние	добробут	Iedzīvotāju labklājība pieaug.	Благосостояние жителей растёт.	Добробут мешканців зростає.
+nabadzība	noun	B2	people	бедность	бідність	Nabadzība ir sociāla problēma.	Бедность — социальная проблема.	Бідність — соціальна проблема.
+nevienlīdzība	noun	B2	people	неравенство	нерівність	Ienākumu nevienlīdzība pieaug.	Неравенство доходов растёт.	Нерівність доходів зростає.
+bezpajumtnieks	noun	B2	people	бездомный	безхатченко	Bezpajumtniekiem ir patversme.	Для бездомных есть приют.	Для безхатченків є притулок.
+patversme	noun	B2	people	приют	притулок	Viņi paņēma suni no patversmes.	Они взяли собаку из приюта.	Вони взяли собаку з притулку.
+emigrēt	verb	B2	people	эмигрировать	емігрувати	Daudzi jaunieši emigrē.	Многие молодые люди эмигрируют.	Багато молодих людей емігрують.
+emigrācija	noun	B2	people	эмиграция	еміграція	Emigrācija samazina iedzīvotāju skaitu.	Эмиграция сокращает население.	Еміграція скорочує населення.
+atgriezties dzimtenē	verb	B2	people	вернуться на родину	повернутися на батьківщину	Viņi atgriezās dzimtenē.	Они вернулись на родину.	Вони повернулися на батьківщину.
+dzimtene	noun	B2	people	родина	батьківщина	Mana dzimtene ir Ukraina.	Моя родина — Украина.	Моя батьківщина — Україна.
+identitāte	noun	B2	people	идентичность	ідентичність	Valoda ir daļa no identitātes.	Язык — часть идентичности.	Мова — частина ідентичності.
+mazākumtautība	noun	B2	people	национальное меньшинство	національна меншина	Latvijā dzīvo dažādas mazākumtautības.	В Латвии живут разные национальные меньшинства.	У Латвії живуть різні національні меншини.
+daudzveidība	noun	B2	people	разнообразие	різноманіття	Kultūru daudzveidība bagātina sabiedrību.	Разнообразие культур обогащает общество.	Різноманіття культур збагачує суспільство.
+tolerance	noun	B2	people	толерантность	толерантність	Tolerance ir svarīga.	Толерантность важна.	Толерантність важлива.
+aizspriedumi	noun	B2	people	предрассудки	упередження	Jācīnās pret aizspriedumiem.	Нужно бороться с предрассудками.	Треба боротися з упередженнями.
+stereotips	noun	B2	people	стереотип	стереотип	Tas ir tikai stereotips.	Это всего лишь стереотип.	Це лише стереотип.
+cīnīties	verb	B2	people	бороться	боротися	Mēs cīnāmies par savām tiesībām.	Мы боремся за свои права.	Ми боремося за свої права.
+cīņa	noun	B2	people	борьба	боротьба	Cīņa pret korupciju turpinās.	Борьба с коррупцией продолжается.	Боротьба з корупцією триває.
+solidaritāte	noun	B2	people	солидарность	солідарність	Paldies par solidaritāti!	Спасибо за солидарность!	Дякую за солідарність!
+līdzdalība	noun	B2	people	участие	участь	Pilsoņu līdzdalība ir svarīga.	Участие граждан важно.	Участь громадян важлива.
+sabiedrisks darbinieks	noun	B2	people	общественный деятель	громадський діяч	Viņš ir pazīstams sabiedrisks darbinieks.	Он известный общественный деятель.	Він відомий громадський діяч.
+ietekmīgs	adj	B2	people	влиятельный	впливовий	Viņš ir ietekmīgs politiķis.	Он влиятельный политик.	Він впливовий політик.
+autoritāte	noun	B2	people	авторитет	авторитет	Skolotājam ir autoritāte.	У учителя есть авторитет.	Учитель має авторитет.
+vara	noun	B2	people	власть	влада	Partija nāca pie varas.	Партия пришла к власти.	Партія прийшла до влади.
+valdīt	verb	B2	people	править, господствовать	правити, панувати	Telpā valdīja klusums.	В помещении царила тишина.	У приміщенні панувала тиша.
+demogrāfija	noun	B2	people	демография	демографія	Demogrāfija ir nopietna problēma.	Демография — серьёзная проблема.	Демографія — серйозна проблема.
+dzimstība	noun	B2	people	рождаемость	народжуваність	Dzimstība samazinās.	Рождаемость снижается.	Народжуваність знижується.
+mirstība	noun	B2	people	смертность	смертність	Zīdaiņu mirstība ir zema.	Младенческая смертность низкая.	Дитяча смертність низька.
+novecošanās	noun	B2	people	старение	старіння	Sabiedrības novecošanās ir problēma.	Старение общества — проблема.	Старіння суспільства — проблема.
+paredzamais mūža ilgums	noun	B2	people	ожидаемая продолжительность жизни	очікувана тривалість життя	Paredzamais mūža ilgums pieaug.	Ожидаемая продолжительность жизни растёт.	Очікувана тривалість життя зростає.
+mūžs	noun	B2	people	век, жизнь	вік, життя	Viņš visu mūžu nodzīvoja laukos.	Он всю жизнь прожил в деревне.	Він усе життя прожив у селі.
+ilgtspēja	noun	B2	nature	устойчивость, экологичность	сталість, екологічність	Ilgtspēja ir mūsu prioritāte.	Устойчивость — наш приоритет.	Сталість — наш пріоритет.
+atjaunojamā enerģija	noun	B2	nature	возобновляемая энергия	відновлювана енергія	Vēja enerģija ir atjaunojamā enerģija.	Энергия ветра — возобновляемая энергия.	Енергія вітру — відновлювана енергія.
+fosilais kurināmais	noun	B2	nature	ископаемое топливо	викопне паливо	Jāsamazina fosilā kurināmā izmantošana.	Нужно сократить использование ископаемого топлива.	Треба скоротити використання викопного палива.
+izmeši	noun	B2	nature	выбросы	викиди	Izmeši piesārņo gaisu.	Выбросы загрязняют воздух.	Викиди забруднюють повітря.
+siltumnīcefekts	noun	B2	nature	парниковый эффект	парниковий ефект	Siltumnīcefekts sasilda planētu.	Парниковый эффект нагревает планету.	Парниковий ефект нагріває планету.
+globālā sasilšana	noun	B2	nature	глобальное потепление	глобальне потепління	Globālā sasilšana kausē ledājus.	Глобальное потепление растапливает ледники.	Глобальне потепління розтоплює льодовики.
+ekosistēma	noun	B2	nature	экосистема	екосистема	Purvs ir unikāla ekosistēma.	Болото — уникальная экосистема.	Болото — унікальна екосистема.
+bioloģiskā daudzveidība	noun	B2	nature	биоразнообразие	біорізноманіття	Jāsaglabā bioloģiskā daudzveidība.	Нужно сохранить биоразнообразие.	Треба зберегти біорізноманіття.
+apdraudēt	verb	B2	nature	угрожать, ставить под угрозу	загрожувати	Piesārņojums apdraud dzīvniekus.	Загрязнение угрожает животным.	Забруднення загрожує тваринам.
+apdraudēts	adj	B2	nature	находящийся под угрозой	під загрозою	Šī suga ir apdraudēta.	Этот вид под угрозой.	Цей вид під загрозою.
+izcirst	verb	B2	nature	вырубить	вирубати	Mežu izcirta.	Лес вырубили.	Ліс вирубали.
+mežizstrāde	noun	B2	nature	лесозаготовка	лісозаготівля	Mežizstrāde ir svarīga nozare.	Лесозаготовка — важная отрасль.	Лісозаготівля — важлива галузь.
+lauksaimniecība	noun	B2	nature	сельское хозяйство	сільське господарство	Lauksaimniecība Latvijā ir attīstīta.	Сельское хозяйство в Латвии развито.	Сільське господарство в Латвії розвинене.
+bioloģisks	adj	B2	nature	органический, био-	органічний, біо-	Mēs pērkam bioloģiskus produktus.	Мы покупаем органические продукты.	Ми купуємо органічні продукти.
+raža	noun	B2	nature	урожай	урожай	Šogad ir laba raža.	В этом году хороший урожай.	Цього року добрий урожай.
+novākt	verb	B2	nature	собрать (урожай); убрать	зібрати (урожай); прибрати	Rudenī novāc ražu.	Осенью собирают урожай.	Восени збирають урожай.
+graudi	noun	B2	nature	зерно	зерно	Latvija eksportē graudus.	Латвия экспортирует зерно.	Латвія експортує зерно.
+lopkopība	noun	B2	nature	животноводство	тваринництво	Lopkopība ir sena nodarbe.	Животноводство — древнее занятие.	Тваринництво — давнє заняття.
+zvejniecība	noun	B2	nature	рыболовство	рибальство	Zvejniecība ir svarīga piekrastē.	Рыболовство важно на побережье.	Рибальство важливе на узбережжі.
+piekraste	noun	B2	nature	побережье	узбережжя	Kurzemes piekraste ir skaista.	Побережье Курземе красивое.	Узбережжя Курземе гарне.
+līcis	noun	B2	nature	залив	затока	Rīgas līcis.	Рижский залив.	Ризька затока.
+Baltijas jūra	noun	B2	nature	Балтийское море	Балтійське море	Baltijas jūra ir auksta.	Балтийское море холодное.	Балтійське море холодне.
+ledājs	noun	B2	nature	ледник	льодовик	Ledāji kūst.	Ледники тают.	Льодовики тануть.
+kust	verb	B2	nature	таять	танути	Sniegs kūst.	Снег тает.	Сніг тане.
+sasalt	verb	B2	nature	замёрзнуть	замерзнути	Ezers sasala.	Озеро замёрзло.	Озеро замерзло.
+nokrišņi	noun	B2	nature	осадки	опади	Šodien gaidāmi nokrišņi.	Сегодня ожидаются осадки.	Сьогодні очікуються опади.
+mitrums	noun	B2	nature	влажность	вологість	Gaisa mitrums ir augsts.	Влажность воздуха высокая.	Вологість повітря висока.
+mitrs	adj	B2	nature	влажный	вологий	Gaiss ir mitrs.	Воздух влажный.	Повітря вологе.
+klimatisks	adj	B2	nature	климатический	кліматичний	Klimatiskie apstākļi mainās.	Климатические условия меняются.	Кліматичні умови змінюються.
+dabas katastrofa	noun	B2	nature	стихийное бедствие	стихійне лихо	Plūdi ir dabas katastrofa.	Наводнение — стихийное бедствие.	Повінь — стихійне лихо.
+zemestrīce	noun	B2	nature	землетрясение	землетрус	Latvijā zemestrīces nenotiek.	В Латвии не бывает землетрясений.	У Латвії не буває землетрусів.
+vulkāns	noun	B2	nature	вулкан	вулкан	Islandē ir vulkāni.	В Исландии есть вулканы.	В Ісландії є вулкани.
+planēta	noun	B2	nature	планета	планета	Mums ir tikai viena planēta.	У нас только одна планета.	У нас лише одна планета.
+Visums	noun	B2	nature	Вселенная	Всесвіт	Visums ir bezgalīgs.	Вселенная бесконечна.	Всесвіт безмежний.
+kosmoss	noun	B2	nature	космос	космос	Bērns sapņo lidot kosmosā.	Ребёнок мечтает полететь в космос.	Дитина мріє полетіти в космос.
+atmosfēra	noun	B2	nature	атмосфера	атмосфера	Kafejnīcā ir patīkama atmosfēra.	В кафе приятная атмосфера.	У кафе приємна атмосфера.
+videi draudzīgs	adj	B2	nature	экологичный	екологічний	Šis iepakojums ir videi draudzīgs.	Эта упаковка экологичная.	Ця упаковка екологічна.
+atkritumu šķirošana	noun	B2	nature	сортировка мусора	сортування сміття	Atkritumu šķirošana ir obligāta.	Сортировка мусора обязательна.	Сортування сміття обов’язкове.
+depozīta sistēma	noun	B2	nature	депозитная система (тары)	депозитна система (тари)	Pudeles var nodot depozīta sistēmā.	Бутылки можно сдать по депозитной системе.	Пляшки можна здати за депозитною системою.
+patēriņš	noun	B2	nature	потребление	споживання	Enerģijas patēriņš pieaug.	Потребление энергии растёт.	Споживання енергії зростає.
+patērēt	verb	B2	nature	потреблять	споживати	Mašīna patērē maz degvielas.	Машина потребляет мало топлива.	Машина споживає мало пального.
+degviela	noun	B2	city	топливо	пальне	Degvielas cenas ir augstas.	Цены на топливо высокие.	Ціни на пальне високі.
+elektromobilis	noun	B2	city	электромобиль	електромобіль	Elektromobiļi kļūst populāri.	Электромобили становятся популярными.	Електромобілі стають популярними.
+uzlādes stacija	noun	B2	city	зарядная станция	зарядна станція	Pie veikala ir uzlādes stacija.	У магазина есть зарядная станция.	Біля магазину є зарядна станція.
+urbanizācija	noun	B2	city	урбанизация	урбанізація	Urbanizācija turpinās.	Урбанизация продолжается.	Урбанізація триває.
+pilsētplānošana	noun	B2	city	градостроительство	містобудування	Pilsētplānošana ir sarežģīta.	Градостроительство — сложное дело.	Містобудування — складна справа.
+būvniecība	noun	B2	city	строительство	будівництво	Būvniecība ilgs divus gadus.	Строительство продлится два года.	Будівництво триватиме два роки.
+apbūve	noun	B2	city	застройка	забудова	Jaunā apbūve ir augsta.	Новая застройка высокая.	Нова забудова висока.
+daudzdzīvokļu māja	noun	B2	city	многоквартирный дом	багатоквартирний будинок	Mēs dzīvojam daudzdzīvokļu mājā.	Мы живём в многоквартирном доме.	Ми живемо в багатоквартирному будинку.
+privātmāja	noun	B2	city	частный дом	приватний будинок	Viņi uzbūvēja privātmāju.	Они построили частный дом.	Вони побудували приватний будинок.
+piepilsēta	noun	B2	city	пригород	передмістя	Daudzi pārceļas uz piepilsētu.	Многие переезжают в пригород.	Багато хто переїжджає в передмістя.
+uztvert	verb	B2	actions	воспринимать	сприймати	Katrs to uztver citādi.	Каждый воспринимает это по-своему.	Кожен сприймає це по-своєму.
+uztvere	noun	B2	actions	восприятие	сприйняття	Krāsu uztvere ir individuāla.	Восприятие цвета индивидуально.	Сприйняття кольору індивідуальне.
+novērot	verb	B2	actions	наблюдать	спостерігати	Zinātnieki novēro putnus.	Учёные наблюдают за птицами.	Науковці спостерігають за птахами.
+novērojums	noun	B2	actions	наблюдение	спостереження	Tas ir interesants novērojums.	Это интересное наблюдение.	Це цікаве спостереження.
+konstatēt	verb	B2	actions	констатировать, установить	констатувати, встановити	Ārsts konstatēja lūzumu.	Врач установил перелом.	Лікар встановив перелом.
+noteikt	verb	B2	actions	определить, установить	визначити, встановити	Grūti noteikt cēloni.	Трудно определить причину.	Важко визначити причину.
+identificēt	verb	B2	actions	идентифицировать, опознать	ідентифікувати	Policija identificēja vainīgo.	Полиция установила виновного.	Поліція встановила винного.
+izvērtēt	verb	B2	actions	оценить, взвесить	оцінити, зважити	Izvērtējiet visus riskus.	Оцените все риски.	Оцініть усі ризики.
+apšaubīt	verb	B2	actions	ставить под сомнение	ставити під сумнів	Viņš apšauba šos datus.	Он ставит под сомнение эти данные.	Він ставить під сумнів ці дані.
+apliecināt	verb	B2	actions	удостоверить, засвидетельствовать	засвідчити	Dokuments apliecina jūsu kvalifikāciju.	Документ удостоверяет вашу квалификацию.	Документ засвідчує вашу кваліфікацію.
+garantēt	verb	B2	actions	гарантировать	гарантувати	Mēs garantējam kvalitāti.	Мы гарантируем качество.	Ми гарантуємо якість.
+nodrošinājums	noun	B2	actions	обеспечение	забезпечення	Sociālais nodrošinājums.	Социальное обеспечение.	Соціальне забезпечення.
+veicināt	verb	B2	actions	способствовать	сприяти	Sports veicina veselību.	Спорт способствует здоровью.	Спорт сприяє здоров’ю.
+kavēt	verb	B2	actions	мешать, препятствовать	заважати, перешкоджати	Troksnis kavē darbu.	Шум мешает работе.	Шум заважає роботі.
+šķērslis	noun	B2	actions	препятствие	перешкода	Valoda nav šķērslis.	Язык — не препятствие.	Мова — не перешкода.
+izaicinājums	noun	B2	actions	вызов	виклик	Jauns darbs ir izaicinājums.	Новая работа — это вызов.	Нова робота — це виклик.
+iespējot	verb	B2	actions	сделать возможным	уможливити	Tehnoloģijas iespējo attālināto darbu.	Технологии делают возможной удалённую работу.	Технології уможливлюють дистанційну роботу.
+ļaut	verb	B2	actions	позволить, дать	дозволити	Ļaujiet man palīdzēt.	Позвольте мне помочь.	Дозвольте мені допомогти.
+piespiest	verb	B2	actions	заставить	змусити	Neviens tevi nepiespiež.	Никто тебя не заставляет.	Ніхто тебе не змушує.
+pamudināt	verb	B2	actions	побудить	спонукати	Draugi pamudināja viņu mācīties.	Друзья побудили его учиться.	Друзі спонукали його вчитися.
+atturēt	verb	B2	actions	удержать, отговорить	утримати, відмовити	Draugi atturēja viņu no kļūdas.	Друзья удержали его от ошибки.	Друзі вберегли його від помилки.
+atturēties	verb	B2	actions	воздержаться	утриматися	Trīs deputāti atturējās.	Три депутата воздержались.	Три депутати утрималися.
+uzņemties	verb	B2	actions	взять на себя	взяти на себе	Viņš uzņēmās atbildību.	Он взял на себя ответственность.	Він узяв на себе відповідальність.
+atteikties	verb	B2	actions	отказаться	відмовитися	Viņa atteicās no piedāvājuma.	Она отказалась от предложения.	Вона відмовилася від пропозиції.
+atteikums	noun	B2	actions	отказ	відмова	Mēs saņēmām atteikumu.	Мы получили отказ.	Ми отримали відмову.
+piekrišana	noun	B2	actions	согласие	згода	Vajag vecāku piekrišanu.	Нужно согласие родителей.	Потрібна згода батьків.
+apņemties	verb	B2	actions	обязаться, решиться	зобов’язатися	Valdība apņēmās samazināt nodokļus.	Правительство обязалось снизить налоги.	Уряд зобов’язався знизити податки.
+saistības	noun	B2	actions	обязательства	зобов’язання	Mums ir finansiālas saistības.	У нас финансовые обязательства.	Ми маємо фінансові зобов’язання.
+pildīt	verb	B2	actions	исполнять, выполнять	виконувати	Viņš pilda savus pienākumus.	Он выполняет свои обязанности.	Він виконує свої обов’язки.
+izpildīt	verb	B2	actions	выполнить	виконати	Uzdevums ir izpildīts.	Задание выполнено.	Завдання виконано.
+rīkoties	verb	B2	actions	действовать, поступать	діяти, чинити	Jārīkojas ātri.	Нужно действовать быстро.	Треба діяти швидко.
+rīcība	noun	B2	actions	действия, поступок	дії, вчинок	Viņa rīcība bija pareiza.	Его поступок был правильным.	Його вчинок був правильним.
+pasākumi	noun	B2	actions	меры	заходи	Valdība veica pasākumus.	Правительство приняло меры.	Уряд ужив заходів.
+reaģēt	verb	B2	actions	реагировать	реагувати	Kā viņš reaģēja?	Как он отреагировал?	Як він відреагував?
+reakcija	noun	B2	actions	реакция	реакція	Reakcija bija pozitīva.	Реакция была положительной.	Реакція була позитивною.
+pielāgoties	verb	B2	actions	приспособиться, адаптироваться	пристосуватися, адаптуватися	Mēs ātri pielāgojāmies.	Мы быстро адаптировались.	Ми швидко адаптувалися.
+pielāgot	verb	B2	actions	приспособить, адаптировать	пристосувати, адаптувати	Programmu var pielāgot.	Программу можно адаптировать.	Програму можна адаптувати.
+pārveidot	verb	B2	actions	преобразовать, переделать	перетворити, переробити	Viņi pārveidoja bēniņus par istabu.	Они переделали чердак в комнату.	Вони переробили горище на кімнату.
+paplašināt	verb	B2	actions	расширить	розширити	Firma paplašināja darbību.	Фирма расширила деятельность.	Фірма розширила діяльність.
+sašaurināt	verb	B2	actions	сузить	звузити	Sašauriniet meklēšanu.	Сузьте поиск.	Звузьте пошук.
+pastiprināt	verb	B2	actions	усилить	посилити	Policija pastiprināja kontroli.	Полиция усилила контроль.	Поліція посилила контроль.
+mazināt	verb	B2	actions	уменьшить, смягчить	зменшити, пом’якшити	Zāles mazina sāpes.	Лекарство уменьшает боль.	Ліки зменшують біль.
+novērtējums	noun	B2	actions	оценка	оцінка	Eksperti deva pozitīvu novērtējumu.	Эксперты дали положительную оценку.	Експерти дали позитивну оцінку.
+eksperts	noun	B2	work	эксперт	експерт	Jautājiet ekspertam.	Спросите эксперта.	Запитайте експерта.
+konsultēties	verb	B2	work	консультироваться	консультуватися	Konsultējieties ar ārstu.	Проконсультируйтесь с врачом.	Проконсультуйтеся з лікарем.
+konsultācija	noun	B2	work	консультация	консультація	Pirmā konsultācija ir bez maksas.	Первая консультация бесплатная.	Перша консультація безкоштовна.
+padomdevējs	noun	B2	work	советник, консультант	радник, консультант	Viņš ir finanšu padomdevējs.	Он финансовый консультант.	Він фінансовий консультант.
+ieteicams	adj	B2	actions	рекомендуемый	рекомендований	Ieteicams rezervēt iepriekš.	Рекомендуется бронировать заранее.	Рекомендується бронювати заздалегідь.
+obligāts	adj	B2	actions	обязательный	обов’язковий	Reģistrācija ir obligāta.	Регистрация обязательна.	Реєстрація обов’язкова.
+brīvprātīgs	adj	B2	actions	добровольный	добровільний	Dalība ir brīvprātīga.	Участие добровольное.	Участь добровільна.
+nepieciešamība	noun	B2	actions	необходимость	необхідність	Nav nepieciešamības steigties.	Нет необходимости спешить.	Немає потреби поспішати.
+vajadzība	noun	B2	actions	потребность, нужда	потреба	Katram ir savas vajadzības.	У каждого свои потребности.	Кожен має свої потреби.
+personība	noun	B2	qualities	личность	особистість	Viņa ir spilgta personība.	Она яркая личность.	Вона яскрава особистість.
+temperaments	noun	B2	qualities	темперамент	темперамент	Viņam ir mierīgs temperaments.	У него спокойный темперамент.	У нього спокійний темперамент.
+iecietīgs	adj	B2	qualities	терпимый	терплячий, толерантний	Esiet iecietīgi pret citiem.	Будьте терпимы к другим.	Будьте терплячі до інших.
+pašpārliecināts	adj	B2	qualities	самоуверенный	самовпевнений	Viņš ir pārāk pašpārliecināts.	Он слишком самоуверенный.	Він надто самовпевнений.
+pazemīgs	adj	B2	qualities	скромный, смиренный	смиренний, скромний	Viņš ir pazemīgs cilvēks.	Он скромный человек.	Він скромна людина.
+pieticīgs	adj	B2	qualities	скромный, непритязательный	скромний, невибагливий	Viņi dzīvo pieticīgi.	Они живут скромно.	Вони живуть скромно.
+augstprātīgs	adj	B2	qualities	высокомерный	зарозумілий	Viņš ir augstprātīgs.	Он высокомерный.	Він зарозумілий.
+spītīgs	adj	B2	qualities	упрямый	упертий	Bērns ir ļoti spītīgs.	Ребёнок очень упрямый.	Дитина дуже уперта.
+neatlaidīgs	adj	B2	qualities	настойчивый	наполегливий	Neatlaidīgs darbs nes rezultātus.	Настойчивая работа даёт результаты.	Наполеглива праця дає результати.
+apzinīgs	adj	B2	qualities	добросовестный	сумлінний	Viņa ir apzinīga darbiniece.	Она добросовестная сотрудница.	Вона сумлінна працівниця.
+izpalīdzīgs	adj	B2	qualities	услужливый, отзывчивый	послужливий, чуйний	Kaimiņš ir ļoti izpalīdzīgs.	Сосед очень отзывчивый.	Сусід дуже чуйний.
+iejūtīgs	adj	B2	qualities	чуткий	чуйний	Viņa ir iejūtīga pret citiem.	Она чуткая к другим.	Вона чуйна до інших.
+jūtīgs	adj	B2	qualities	чувствительный	чутливий	Bērniem ir jūtīga āda.	У детей чувствительная кожа.	Діти мають чутливу шкіру.
+emocionāls	adj	B2	qualities	эмоциональный	емоційний	Tas bija emocionāls brīdis.	Это был эмоциональный момент.	Це був емоційний момент.
+racionāls	adj	B2	qualities	рациональный	раціональний	Tas ir racionāls risinājums.	Это рациональное решение.	Це раціональне рішення.
+objektīvs	adj	B2	qualities	объективный	об’єктивний	Mēģiniet būt objektīvi.	Постарайтесь быть объективными.	Спробуйте бути об’єктивними.
+subjektīvs	adj	B2	qualities	субъективный	суб’єктивний	Tas ir subjektīvs viedoklis.	Это субъективное мнение.	Це суб’єктивна думка.
+neitrāls	adj	B2	qualities	нейтральный	нейтральний	Žurnālistam jābūt neitrālam.	Журналист должен быть нейтральным.	Журналіст має бути нейтральним.
+taktisks	adj	B2	qualities	тактичный	тактовний	Tas nebija taktiski.	Это было нетактично.	Це було нетактовно.
+uzticamība	noun	B2	qualities	надёжность	надійність	Uzticamība ir svarīga partnerim.	Надёжность важна для партнёра.	Надійність важлива для партнера.
+spēja	noun	B2	qualities	способность	здатність	Viņam ir spēja ātri mācīties.	У него способность быстро учиться.	Він має здатність швидко вчитися.
+spējīgs	adj	B2	qualities	способный	здібний	Viņa ir ļoti spējīga studente.	Она очень способная студентка.	Вона дуже здібна студентка.
+prasmīgs	adj	B2	qualities	умелый	вправний	Prasmīgs meistars.	Умелый мастер.	Вправний майстер.
+kompetents	adj	B2	qualities	компетентный	компетентний	Mums vajag kompetentu speciālistu.	Нам нужен компетентный специалист.	Нам потрібен компетентний фахівець.
+kompetence	noun	B2	qualities	компетенция	компетенція	Tas nav manā kompetencē.	Это не в моей компетенции.	Це не в моїй компетенції.
+vājums	noun	B2	qualities	слабость	слабкість	Saldumi ir mans vājums.	Сладкое — моя слабость.	Солодке — моя слабкість.
+stiprā puse	noun	B2	qualities	сильная сторона	сильна сторона	Kādas ir jūsu stiprās puses?	Какие ваши сильные стороны?	Які ваші сильні сторони?
+trūkums	noun	B2	qualities	недостаток	недолік	Katram ir savi trūkumi.	У каждого свои недостатки.	Кожен має свої недоліки.
+priekšrocība	noun	B2	qualities	преимущество	перевага	Pieredze ir liela priekšrocība.	Опыт — большое преимущество.	Досвід — велика перевага.
+trūkt	verb	B2	qualities	не хватать	бракувати	Mums trūkst laika.	Нам не хватает времени.	Нам бракує часу.
+pietikt	verb	B2	qualities	хватать, быть достаточным	вистачати	Ar to pietiek.	Этого достаточно.	Цього досить.
+pārpilnība	noun	B2	qualities	изобилие	достаток, надлишок	Veikalos ir preču pārpilnība.	В магазинах изобилие товаров.	У магазинах надлишок товарів.
+deficīts	noun	B2	qualities	дефицит	дефіцит	Budžetā ir deficīts.	В бюджете дефицит.	У бюджеті дефіцит.
+pārpalikums	noun	B2	qualities	излишек, остаток	залишок, надлишок	Pārpalikumu var ziedot.	Излишек можно пожертвовать.	Надлишок можна пожертвувати.
+pārmērīgs	adj	B2	qualities	чрезмерный	надмірний	Pārmērīgs darbs kaitē veselībai.	Чрезмерная работа вредит здоровью.	Надмірна робота шкодить здоров’ю.
+kaitēt	verb	B2	health	вредить	шкодити	Smēķēšana kaitē veselībai.	Курение вредит здоровью.	Паління шкодить здоров’ю.
+kaitīgs	adj	B2	health	вредный	шкідливий	Cukurs ir kaitīgs zobiem.	Сахар вреден для зубов.	Цукор шкідливий для зубів.
+nekaitīgs	adj	B2	health	безвредный	нешкідливий	Šis līdzeklis ir nekaitīgs.	Это средство безвредно.	Цей засіб нешкідливий.
+labvēlīgs	adj	B2	qualities	благоприятный	сприятливий	Laiks ir labvēlīgs.	Погода благоприятная.	Погода сприятлива.
+nelabvēlīgs	adj	B2	qualities	неблагоприятный	несприятливий	Nelabvēlīgi laika apstākļi.	Неблагоприятные погодные условия.	Несприятливі погодні умови.
+izdevīgs	adj	B2	qualities	выгодный	вигідний	Tas ir izdevīgs piedāvājums.	Это выгодное предложение.	Це вигідна пропозиція.
+neizdevīgs	adj	B2	qualities	невыгодный	невигідний	Līgums ir neizdevīgs.	Договор невыгодный.	Договір невигідний.
+ērtība	noun	B2	qualities	удобство	зручність	Viesnīcā ir visas ērtības.	В гостинице есть все удобства.	У готелі є всі зручності.
+neērtība	noun	B2	qualities	неудобство	незручність	Atvainojamies par neērtībām.	Приносим извинения за неудобства.	Перепрошуємо за незручності.
+kvalitatīvi	adv	B2	qualities	качественно	якісно	Darbs paveikts kvalitatīvi.	Работа выполнена качественно.	Роботу виконано якісно.
+paveikt	verb	B2	actions	выполнить, сделать	виконати, зробити	Mēs daudz paveicām.	Мы многое сделали.	Ми багато зробили.
+sekmīgs	adj	B2	qualities	успешный	успішний	Sekmīgs projekts.	Успешный проект.	Успішний проєкт.
+sekmīgi	adv	B2	qualities	успешно	успішно	Viņš sekmīgi nokārtoja eksāmenu.	Он успешно сдал экзамен.	Він успішно склав іспит.
+neveiksmīgs	adj	B2	qualities	неудачный	невдалий	Tas bija neveiksmīgs mēģinājums.	Это была неудачная попытка.	Це була невдала спроба.
+mākslas darbs	noun	B2	leisure	произведение искусства	твір мистецтва	Glezna ir īsts mākslas darbs.	Картина — настоящее произведение искусства.	Картина — справжній твір мистецтва.
+daiļrade	noun	B2	leisure	творчество	творчість	Rakstnieka daiļrade ir plaša.	Творчество писателя обширно.	Творчість письменника широка.
+iedvesma	noun	B2	leisure	вдохновение	натхнення	Daba ir mana iedvesma.	Природа — моё вдохновение.	Природа — моє натхнення.
+iedvesmot	verb	B2	leisure	вдохновлять	надихати	Viņas stāsts mūs iedvesmo.	Её история нас вдохновляет.	Її історія нас надихає.
+izteiksmīgs	adj	B2	leisure	выразительный	виразний	Viņai ir izteiksmīgas acis.	У неё выразительные глаза.	У неї виразні очі.
+estētisks	adj	B2	leisure	эстетичный	естетичний	Dizains ir estētisks.	Дизайн эстетичный.	Дизайн естетичний.
+gaume	noun	B2	leisure	вкус (эстетический)	смак (естетичний)	Viņai ir laba gaume.	У неё хороший вкус.	У неї добрий смак.
+žanrs	noun	B2	leisure	жанр	жанр	Kāds ir tavs mīļākais filmu žanrs?	Какой твой любимый жанр фильмов?	Який твій улюблений жанр фільмів?
+režisors	noun	B2	leisure	режиссёр	режисер	Režisors uzņēma jaunu filmu.	Режиссёр снял новый фильм.	Режисер зняв новий фільм.
+uzņemt	verb	B2	leisure	снимать (фильм); принимать	знімати (фільм); приймати	Filmu uzņēma Latvijā.	Фильм сняли в Латвии.	Фільм зняли в Латвії.
+pirmizrāde	noun	B2	leisure	премьера	прем’єра	Pirmizrāde notiks piektdien.	Премьера состоится в пятницу.	Прем’єра відбудеться в п’ятницю.
+skatuve	noun	B2	leisure	сцена	сцена	Aktieri iznāca uz skatuves.	Актёры вышли на сцену.	Актори вийшли на сцену.
+loma	noun	B2	leisure	роль	роль	Viņa spēlē galveno lomu.	Она играет главную роль.	Вона грає головну роль.
+izpildītājs	noun	B2	leisure	исполнитель	виконавець	Dziesmas izpildītājs ir latvietis.	Исполнитель песни — латыш.	Виконавець пісні — латиш.
+komponists	noun	B2	leisure	композитор	композитор	Raimonds Pauls ir slavens komponists.	Раймонд Паулс — знаменитый композитор.	Раймонд Паулс — відомий композитор.
+orķestris	noun	B2	leisure	оркестр	оркестр	Spēlē simfoniskais orķestris.	Играет симфонический оркестр.	Грає симфонічний оркестр.
+diriģents	noun	B2	leisure	дирижёр	диригент	Diriģents ir pasaulslavens.	Дирижёр всемирно известен.	Диригент всесвітньо відомий.
+dzeja	noun	B2	leisure	поэзия	поезія	Viņa raksta dzeju.	Она пишет стихи.	Вона пише вірші.
+dzejnieks	noun	B2	leisure	поэт	поет	Rainis ir latviešu dzejnieks.	Райнис — латышский поэт.	Райніс — латиський поет.
+proza	noun	B2	leisure	проза	проза	Man vairāk patīk proza.	Мне больше нравится проза.	Мені більше подобається проза.
+izdevniecība	noun	B2	leisure	издательство	видавництво	Grāmatu izdeva liela izdevniecība.	Книгу издало большое издательство.	Книжку видало велике видавництво.
+izdot	verb	B2	leisure	издать	видати	Viņš izdeva pirmo grāmatu.	Он издал первую книгу.	Він видав першу книжку.
+tulkotājs	noun	B2	leisure	переводчик (письменный)	перекладач (письмовий)	Tulkotājs strādā ar grāmatu.	Переводчик работает над книгой.	Перекладач працює над книжкою.
+oriģināls	noun	B2	leisure	оригинал	оригінал	Lasiet grāmatu oriģinālā.	Читайте книгу в оригинале.	Читайте книжку в оригіналі.
+kopija	noun	B2	leisure	копия	копія	Šī ir dokumenta kopija.	Это копия документа.	Це копія документа.
+mantojums	noun	B2	leisure	наследие; наследство	спадщина; спадок	Kultūras mantojums ir jāsaglabā.	Культурное наследие нужно сохранять.	Культурну спадщину треба зберігати.
+folklora	noun	B2	leisure	фольклор	фольклор	Latviešu folklora ir bagāta.	Латышский фольклор богат.	Латиський фольклор багатий.
+dainas	noun	B2	leisure	дайны (латышские народные песни)	дайни (латиські народні пісні)	Dainas ir latviešu tautasdziesmas.	Дайны — латышские народные песни.	Дайни — латиські народні пісні.
+tautastērps	noun	B2	leisure	народный костюм	народний костюм	Dziesmu svētkos visi ir tautastērpos.	На празднике песни все в народных костюмах.	На святі пісні всі в народних костюмах.
+svinēt	verb	B2	leisure	праздновать	святкувати	Mēs svinam Jāņus laukos.	Мы празднуем Лиго в деревне.	Ми святкуємо Ліго в селі.
+svinības	noun	B2	leisure	празднование, торжество	святкування, урочистість	Svinības ilga līdz rītam.	Празднование длилось до утра.	Святкування тривало до ранку.
+ceremonija	noun	B2	leisure	церемония	церемонія	Ceremonija notika baznīcā.	Церемония прошла в церкви.	Церемонія відбулася в церкві.
+rituāls	noun	B2	leisure	ритуал	ритуал	Rīta kafija ir mans rituāls.	Утренний кофе — мой ритуал.	Ранкова кава — мій ритуал.
+simbols	noun	B2	leisure	символ	символ	Ozols ir spēka simbols.	Дуб — символ силы.	Дуб — символ сили.
+vēstījums	noun	B2	communication	послание, сообщение	послання	Filmai ir svarīgs vēstījums.	У фильма важное послание.	Фільм має важливе послання.
+plašsaziņas līdzekļi	noun	B2	communication	средства массовой информации	засоби масової інформації	Plašsaziņas līdzekļi ietekmē sabiedrību.	СМИ влияют на общество.	ЗМІ впливають на суспільство.
+prese	noun	B2	communication	пресса	преса	Prese raksta par skandālu.	Пресса пишет о скандале.	Преса пише про скандал.
+skandāls	noun	B2	communication	скандал	скандал	Izcēlās skandāls.	Разразился скандал.	Спалахнув скандал.
+sensācija	noun	B2	communication	сенсация	сенсація	Tā bija īsta sensācija.	Это была настоящая сенсация.	Це була справжня сенсація.
+viltus ziņas	noun	B2	communication	фейковые новости	фейкові новини	Internetā ir daudz viltus ziņu.	В интернете много фейковых новостей.	В інтернеті багато фейкових новин.
+dezinformācija	noun	B2	communication	дезинформация	дезінформація	Jācīnās pret dezinformāciju.	Нужно бороться с дезинформацией.	Треба боротися з дезінформацією.
+propaganda	noun	B2	communication	пропаганда	пропаганда	Propaganda manipulē ar cilvēkiem.	Пропаганда манипулирует людьми.	Пропаганда маніпулює людьми.
+manipulēt	verb	B2	communication	манипулировать	маніпулювати	Viņš mēģina manipulēt.	Он пытается манипулировать.	Він намагається маніпулювати.
+cenzūra	noun	B2	communication	цензура	цензура	Latvijā nav cenzūras.	В Латвии нет цензуры.	У Латвії немає цензури.
+vārda brīvība	noun	B2	communication	свобода слова	свобода слова	Vārda brīvība ir demokrātijas pamats.	Свобода слова — основа демократии.	Свобода слова — основа демократії.
+redaktors	noun	B2	communication	редактор	редактор	Redaktors pārbauda rakstu.	Редактор проверяет статью.	Редактор перевіряє статтю.
+korespondents	noun	B2	communication	корреспондент	кореспондент	Korespondents ziņo no Briseles.	Корреспондент сообщает из Брюсселя.	Кореспондент повідомляє з Брюсселя.
+reportāža	noun	B2	communication	репортаж	репортаж	Televīzijā rādīja reportāžu.	По телевизору показали репортаж.	По телевізору показали репортаж.
+apraksts	noun	B2	communication	описание	опис	Preces apraksts ir mājaslapā.	Описание товара на сайте.	Опис товару на сайті.
+atspoguļot	verb	B2	communication	отражать	відображати	Filma atspoguļo realitāti.	Фильм отражает реальность.	Фільм відображає реальність.
+realitāte	noun	B2	communication	реальность	реальність	Tā ir skarbā realitāte.	Это суровая реальность.	Це сувора реальність.
+digitāls	adj	B2	tech	цифровой	цифровий	Digitālās prasmes ir svarīgas.	Цифровые навыки важны.	Цифрові навички важливі.
+digitalizācija	noun	B2	tech	цифровизация	цифровізація	Valsts pakalpojumu digitalizācija turpinās.	Цифровизация госуслуг продолжается.	Цифровізація держпослуг триває.
+mākslīgais intelekts	noun	B2	tech	искусственный интеллект	штучний інтелект	Mākslīgais intelekts maina darba tirgu.	Искусственный интеллект меняет рынок труда.	Штучний інтелект змінює ринок праці.
+algoritms	noun	B2	tech	алгоритм	алгоритм	Algoritms izvēlas, ko mēs redzam.	Алгоритм выбирает, что мы видим.	Алгоритм обирає, що ми бачимо.
+automatizēt	verb	B2	tech	автоматизировать	автоматизувати	Darbu var automatizēt.	Работу можно автоматизировать.	Роботу можна автоматизувати.
+datu bāze	noun	B2	tech	база данных	база даних	Dati glabājas datu bāzē.	Данные хранятся в базе данных.	Дані зберігаються в базі даних.
+glabāt	verb	B2	tech	хранить	зберігати	Glabājiet paroli drošā vietā.	Храните пароль в надёжном месте.	Зберігайте пароль у надійному місці.
+kiberdrošība	noun	B2	tech	кибербезопасность	кібербезпека	Kiberdrošība kļūst arvien svarīgāka.	Кибербезопасность становится всё важнее.	Кібербезпека стає дедалі важливішою.
+hakeris	noun	B2	tech	хакер	хакер	Hakeri uzlauza sistēmu.	Хакеры взломали систему.	Хакери зламали систему.
+uzlauzt	verb	B2	tech	взломать	зламати	Konts ir uzlauzts.	Аккаунт взломан.	Акаунт зламано.
+šifrēt	verb	B2	tech	шифровать	шифрувати	Ziņas ir šifrētas.	Сообщения зашифрованы.	Повідомлення зашифровані.
+privātums	noun	B2	tech	конфиденциальность, частная жизнь	приватність	Jāsargā savs privātums.	Нужно беречь свою частную жизнь.	Треба берегти свою приватність.
+autentifikācija	noun	B2	tech	аутентификация	автентифікація	Ieslēdziet divu faktoru autentifikāciju.	Включите двухфакторную аутентификацию.	Увімкніть двофакторну автентифікацію.
+e-paraksts	noun	B2	tech	электронная подпись	електронний підпис	Dokumentu var parakstīt ar e-parakstu.	Документ можно подписать электронной подписью.	Документ можна підписати електронним підписом.
+viedtālrunis	noun	B2	tech	смартфон	смартфон	Gandrīz visiem ir viedtālrunis.	Почти у всех есть смартфон.	Майже в усіх є смартфон.
+planšetdators	noun	B2	tech	планшет	планшет	Bērns spēlējas ar planšetdatoru.	Ребёнок играет с планшетом.	Дитина грається з планшетом.
+portatīvais dators	noun	B2	tech	ноутбук	ноутбук	Mēs strādājam ar portatīvajiem datoriem.	Мы работаем на ноутбуках.	Ми працюємо на ноутбуках.
+programmatūra	noun	B2	tech	программное обеспечение	програмне забезпечення	Programmatūra ir novecojusi.	Программное обеспечение устарело.	Програмне забезпечення застаріло.
+aparatūra	noun	B2	tech	оборудование, «железо»	обладнання, «залізо»	Aparatūra ir jāmaina.	Оборудование нужно менять.	Обладнання треба змінити.
+novecojis	adj	B2	tech	устаревший	застарілий	Šī informācija ir novecojusi.	Эта информация устарела.	Ця інформація застаріла.
+inovācija	noun	B2	tech	инновация	інновація	Uzņēmums investē inovācijās.	Компания инвестирует в инновации.	Компанія інвестує в інновації.
+izgudrot	verb	B2	tech	изобрести	винайти	Kas izgudroja telefonu?	Кто изобрёл телефон?	Хто винайшов телефон?
+izgudrojums	noun	B2	tech	изобретение	винахід	Tas ir lielisks izgudrojums.	Это отличное изобретение.	Це чудовий винахід.
+tehnisks	adj	B2	tech	технический	технічний	Ir radusies tehniska problēma.	Возникла техническая проблема.	Виникла технічна проблема.
+traucējums	noun	B2	tech	сбой, помеха	збій, перешкода	Sistēmā ir traucējumi.	В системе сбои.	У системі збої.
+pārtraukt	verb	B2	tech	прервать	перервати	Savienojums tika pārtraukts.	Соединение прервалось.	З’єднання перервалося.
+savienojums	noun	B2	tech	соединение, связь	з’єднання	Savienojums ir lēns.	Соединение медленное.	З’єднання повільне.
+bezvadu	adj	B2	tech	беспроводной	бездротовий	Bezvadu internets ir visur.	Беспроводной интернет везде.	Бездротовий інтернет скрізь.
+platforma	noun	B2	tech	платформа	платформа	Kursi notiek tiešsaistes platformā.	Курсы проходят на онлайн-платформе.	Курси відбуваються на онлайн-платформі.
+lietotāja saskarne	noun	B2	tech	пользовательский интерфейс	інтерфейс користувача	Lietotāja saskarne ir vienkārša.	Пользовательский интерфейс простой.	Інтерфейс користувача простий.
+funkcija	noun	B2	tech	функция	функція	Lietotnei ir jauna funkcija.	У приложения новая функция.	Застосунок має нову функцію.
+versija	noun	B2	tech	версия	версія	Ir pieejama jauna versija.	Доступна новая версия.	Доступна нова версія.
+virtuāls	adj	B2	tech	виртуальный	віртуальний	Virtuālā tikšanās.	Виртуальная встреча.	Віртуальна зустріч.
+videozvans	noun	B2	tech	видеозвонок	відеодзвінок	Mēs runājām videozvanā.	Мы поговорили по видеозвонку.	Ми поговорили відеодзвінком.
+ietekmētājs	noun	B2	tech	инфлюенсер	інфлюенсер	Ietekmētāji reklamē produktus.	Инфлюенсеры рекламируют продукты.	Інфлюенсери рекламують продукти.
+sekotājs	noun	B2	tech	подписчик	підписник	Viņai ir daudz sekotāju.	У неё много подписчиков.	Вона має багато підписників.
+komentārs	noun	B2	tech	комментарий	коментар	Atstājiet komentāru.	Оставьте комментарий.	Залиште коментар.
+komentēt	verb	B2	tech	комментировать	коментувати	Viņš komentē visu.	Он комментирует всё.	Він коментує все.
+iesaistīt	verb	B2	actions	вовлечь	залучити	Mēs iesaistām jauniešus projektā.	Мы вовлекаем молодёжь в проект.	Ми залучаємо молодь до проєкту.
+piesaistīt	verb	B2	actions	привлечь	привабити, залучити	Festivāls piesaista tūristus.	Фестиваль привлекает туристов.	Фестиваль приваблює туристів.
+pievilcīgs	adj	B2	qualities	привлекательный	привабливий	Piedāvājums ir pievilcīgs.	Предложение привлекательное.	Пропозиція приваблива.
+aizraut	verb	B2	feelings	увлечь	захопити	Grāmata mūs aizrāva.	Книга нас увлекла.	Книжка нас захопила.
+satraukt	verb	B2	feelings	встревожить	стривожити	Ziņas mūs satrauca.	Новости нас встревожили.	Новини нас стривожили.
+nomierināt	verb	B2	feelings	успокоить	заспокоїти	Mūzika nomierina.	Музыка успокаивает.	Музика заспокоює.
+nomierināties	verb	B2	feelings	успокоиться	заспокоїтися	Nomierinies, lūdzu.	Успокойся, пожалуйста.	Заспокойся, будь ласка.
+kaitināt	verb	B2	feelings	раздражать	дратувати	Troksnis mani kaitina.	Шум меня раздражает.	Шум мене дратує.
+aizkaitināts	adj	B2	feelings	раздражённый	роздратований	Viņš izskatās aizkaitināts.	Он выглядит раздражённым.	Він виглядає роздратованим.
+pārdzīvot	verb	B2	feelings	переживать	переживати	Viņa ļoti pārdzīvo.	Она очень переживает.	Вона дуже переживає.
+pārdzīvojums	noun	B2	feelings	переживание	переживання	Tas bija smags pārdzīvojums.	Это было тяжёлое переживание.	Це було тяжке переживання.
+izjust	verb	B2	feelings	испытать, ощутить	відчути	Mēs izjutām lielu prieku.	Мы испытали большую радость.	Ми відчули велику радість.
+paust	verb	B2	communication	выражать	висловлювати	Viņš pauda neapmierinātību.	Он выразил недовольство.	Він висловив невдоволення.
+neapmierinātība	noun	B2	feelings	недовольство	невдоволення	Iedzīvotāju neapmierinātība pieaug.	Недовольство жителей растёт.	Невдоволення мешканців зростає.
+uzsākt	verb	B2	actions	начать, приступить	розпочати	Mēs uzsākām jaunu projektu.	Мы начали новый проект.	Ми розпочали новий проєкт.
+noslēgties	verb	B2	actions	завершиться	завершитися	Festivāls noslēdzās ar koncertu.	Фестиваль завершился концертом.	Фестиваль завершився концертом.
+noritēt	verb	B2	actions	проходить, протекать	проходити, відбуватися	Viss noritēja labi.	Всё прошло хорошо.	Усе пройшло добре.
+norisināties	verb	B2	actions	проходить, происходить	відбуватися	Konference norisināsies Rīgā.	Конференция пройдёт в Риге.	Конференція відбудеться в Ризі.
+konference	noun	B2	work	конференция	конференція	Viņa uzstājās konferencē.	Она выступила на конференции.	Вона виступила на конференції.
+aptvert	verb	B2	actions	охватить; осознать	охопити; усвідомити	Pētījums aptver visu valsti.	Исследование охватывает всю страну.	Дослідження охоплює всю країну.
+ietvert	verb	B2	actions	включать, содержать	містити, охоплювати	Cena ietver brokastis.	Цена включает завтрак.	Ціна включає сніданок.
+saturēt	verb	B2	actions	содержать	містити	Produkts satur cukuru.	Продукт содержит сахар.	Продукт містить цукор.
+sastāvēt	verb	B2	actions	состоять	складатися	Komanda sastāv no pieciem cilvēkiem.	Команда состоит из пяти человек.	Команда складається з п’яти людей.
+pārstāvēt	verb	B2	actions	представлять (кого-то)	представляти (когось)	Viņš pārstāv uzņēmumu.	Он представляет компанию.	Він представляє компанію.
+pārstāvis	noun	B2	work	представитель	представник	Uzņēmuma pārstāvis atbildēja uz jautājumiem.	Представитель компании ответил на вопросы.	Представник компанії відповів на запитання.
+aizstāt	verb	B2	actions	заменить	замінити	Mašīnas aizstāj cilvēkus.	Машины заменяют людей.	Машини замінюють людей.
+aizstāvēt	verb	B2	actions	защищать, отстаивать	захищати, обстоювати	Viņš aizstāvēja savu viedokli.	Он отстаивал своё мнение.	Він обстоював свою думку.
+pamatot	verb	B2	actions	обосновать	обґрунтувати	Lūdzu, pamatojiet savu atbildi.	Пожалуйста, обоснуйте свой ответ.	Будь ласка, обґрунтуйте свою відповідь.
+pamatojums	noun	B2	actions	обоснование	обґрунтування	Nav pamatojuma.	Нет обоснования.	Немає обґрунтування.
+liecināt	verb	B2	actions	свидетельствовать	свідчити	Dati liecina par izaugsmi.	Данные свидетельствуют о росте.	Дані свідчать про зростання.
+norādījums	noun	B2	actions	указание	вказівка	Sekojiet norādījumiem.	Следуйте указаниям.	Дотримуйтеся вказівок.
+sekot	verb	B2	actions	следовать; следить	стежити; слідувати	Sekojiet man!	Следуйте за мной!	Ідіть за мною!
+izsekot	verb	B2	actions	отследить	відстежити	Paku var izsekot tiešsaistē.	Посылку можно отследить онлайн.	Посилку можна відстежити онлайн.
+uzraudzīt	verb	B2	actions	контролировать, надзирать	наглядати, контролювати	Inspekcija uzrauga kvalitāti.	Инспекция контролирует качество.	Інспекція контролює якість.
+pārraudzīt	verb	B2	actions	курировать, наблюдать	наглядати, курувати	Viņa pārrauga projektu.	Она курирует проект.	Вона курує проєкт.
+vadīties	verb	B2	actions	руководствоваться	керуватися	Mēs vadāmies pēc likuma.	Мы руководствуемся законом.	Ми керуємося законом.
+balstīties	verb	B2	actions	опираться, основываться	спиратися, ґрунтуватися	Secinājumi balstās uz datiem.	Выводы основываются на данных.	Висновки ґрунтуються на даних.
+attiekties	verb	B2	actions	относиться, касаться	стосуватися	Tas attiecas uz visiem.	Это касается всех.	Це стосується всіх.
+attiecināt	verb	B2	actions	относить (к чему-то)	відносити (до чогось)	Šo noteikumu var attiecināt uz visiem.	Это правило можно отнести ко всем.	Це правило можна застосувати до всіх.
+skart	verb	B2	actions	затронуть, коснуться	зачепити, торкнутися	Krīze skāra visus.	Кризис затронул всех.	Криза зачепила всіх.
+sagādāt	verb	B2	actions	доставить, причинить	завдати, спричинити	Atvainojamies par sagādātajām neērtībām.	Извиняемся за доставленные неудобства.	Перепрошуємо за завдані незручності.
+iegūt	verb	B2	actions	получить, приобрести	здобути, отримати	Viņš ieguva pieredzi ārzemēs.	Он получил опыт за границей.	Він здобув досвід за кордоном.
+atgūt	verb	B2	actions	вернуть, восстановить	повернути, відновити	Viņš atguva spēkus.	Он восстановил силы.	Він відновив сили.
+izšķirt	verb	B2	actions	решить, определить	вирішити, визначити	Pēdējā minūte izšķīra spēli.	Последняя минута решила игру.	Остання хвилина вирішила гру.
+izšķirošs	adj	B2	actions	решающий	вирішальний	Tas bija izšķirošs brīdis.	Это был решающий момент.	Це був вирішальний момент.
+noteicošs	adj	B2	actions	определяющий	визначальний	Cena nav noteicošais faktors.	Цена — не определяющий фактор.	Ціна — не визначальний фактор.
+nepārprotams	adj	B2	qualities	недвусмысленный, однозначный	однозначний	Atbilde bija nepārprotama.	Ответ был однозначным.	Відповідь була однозначною.
+neskaidrs	adj	B2	qualities	неясный	неясний	Situācija ir neskaidra.	Ситуация неясная.	Ситуація неясна.
+divdomīgs	adj	B2	qualities	двусмысленный	двозначний	Tas ir divdomīgs joks.	Это двусмысленная шутка.	Це двозначний жарт.
+acīmredzami	adv	B2	qualities	очевидно	очевидно	Acīmredzami viņš kavējas.	Очевидно, он опаздывает.	Очевидно, він запізнюється.
+šķietami	adv	B2	qualities	по-видимому, якобы	нібито, начебто	Šķietami vienkāršs uzdevums.	На вид простое задание.	Начебто просте завдання.
+neapšaubāmi	adv	B2	qualities	несомненно	безсумнівно	Tas neapšaubāmi ir labākais variants.	Это несомненно лучший вариант.	Це безсумнівно найкращий варіант.
+noteikti	adv	B2	qualities	непременно, точно	неодмінно, точно	Mēs noteikti atbrauksim.	Мы непременно приедем.	Ми неодмінно приїдемо.
+diez vai	adv	B2	qualities	вряд ли	навряд чи	Diez vai viņš atnāks.	Вряд ли он придёт.	Навряд чи він прийде.
+it nemaz	adv	B2	qualities	вовсе, совсем (не)	зовсім (не)	Tas it nemaz nav grūti.	Это вовсе не трудно.	Це зовсім не важко.
+nebūt	adv	B2	qualities	отнюдь (не)	аж ніяк (не)	Tas nebūt nav vienkārši.	Это отнюдь не просто.	Це аж ніяк не просто.
+pat	adv	B2	basics	даже	навіть	Pat bērni to zina.	Даже дети это знают.	Навіть діти це знають.
+vienīgi	adv	B2	basics	только, лишь	лише	Vienīgi viņš zina atbildi.	Только он знает ответ.	Лише він знає відповідь.
+tieši	adv	B2	basics	именно, прямо	саме, прямо	Tieši tā!	Именно так!	Саме так!
+patiešām	adv	B2	basics	действительно	справді	Tas patiešām ir skaisti.	Это действительно красиво.	Це справді гарно.
+patiesībā	adv	B2	basics	на самом деле	насправді	Patiesībā viss ir citādi.	На самом деле всё иначе.	Насправді все інакше.
+faktiski	adv	B2	basics	фактически	фактично	Faktiski darbs ir pabeigts.	Фактически работа закончена.	Фактично робота закінчена.
+principā	adv	B2	basics	в принципе	в принципі	Principā mēs piekrītam.	В принципе мы согласны.	В принципі ми згодні.
+vispār	adv	B2	basics	вообще	взагалі	Vai tu vispār klausies?	Ты вообще слушаешь?	Ти взагалі слухаєш?
+citādi	adv	B2	basics	иначе	інакше	Pasteidzies, citādi nokavēsim.	Поторопись, иначе опоздаем.	Поквапся, інакше запізнимося.
+savukārt	adv	B2	basics	в свою очередь	своєю чергою	Viņš strādā, viņa savukārt mācās.	Он работает, она в свою очередь учится.	Він працює, вона своєю чергою вчиться.
+turpretim	adv	B2	basics	напротив, тогда как	натомість	Pilsētā ir trokšņaini, laukos turpretim klusi.	В городе шумно, в деревне напротив тихо.	У місті гамірно, на селі натомість тихо.
+kopš tā laika	adv	B2	time	с тех пор	відтоді	Kopš tā laika mēs neesam tikušies.	С тех пор мы не виделись.	Відтоді ми не бачилися.
+tobrīd	adv	B2	time	в тот момент	у той момент	Tobrīd mēs to nezinājām.	В тот момент мы этого не знали.	У той момент ми цього не знали.
+patlaban	adv	B2	time	в данный момент	наразі	Patlaban viņš nav pieejams.	В данный момент он недоступен.	Наразі він недоступний.
+pašlaik	adv	B2	time	сейчас, в настоящее время	зараз, нині	Pašlaik mēs dzīvojam Rīgā.	Сейчас мы живём в Риге.	Зараз ми живемо в Ризі.
+mūsdienās	adv	B2	time	в наши дни	у наш час	Mūsdienās visiem ir telefoni.	В наши дни у всех есть телефоны.	У наш час у всіх є телефони.
+iepriekš	adv	B2	time	заранее; ранее	заздалегідь; раніше	Rezervējiet iepriekš.	Бронируйте заранее.	Бронюйте заздалегідь.
+iepriekšējs	adj	B2	time	предыдущий	попередній	Iepriekšējā gadā bija labāk.	В предыдущем году было лучше.	Попереднього року було краще.
+turpmāk	adv	B2	time	в дальнейшем, впредь	надалі	Turpmāk esiet uzmanīgāki.	Впредь будьте внимательнее.	Надалі будьте уважнішими.
+turpmākais	adj	B2	time	дальнейший	подальший	Turpmākie plāni vēl nav zināmi.	Дальнейшие планы ещё неизвестны.	Подальші плани ще невідомі.
+pastāvīgi	adv	B2	time	постоянно	постійно	Cenas pastāvīgi mainās.	Цены постоянно меняются.	Ціни постійно змінюються.
+pastāvīgs	adj	B2	time	постоянный	постійний	Viņam ir pastāvīgs darbs.	У него постоянная работа.	У нього постійна робота.
+pagaidu	adj	B2	time	временный	тимчасовий	Tas ir pagaidu risinājums.	Это временное решение.	Це тимчасове рішення.
+īslaicīgs	adj	B2	time	кратковременный	короткочасний	Īslaicīgs lietus.	Кратковременный дождь.	Короткочасний дощ.
+ilgstošs	adj	B2	time	длительный	тривалий	Ilgstošs process.	Длительный процесс.	Тривалий процес.
+ilgtermiņa	adj	B2	time	долгосрочный	довгостроковий	Mums vajag ilgtermiņa plānu.	Нам нужен долгосрочный план.	Нам потрібен довгостроковий план.
+īstermiņa	adj	B2	time	краткосрочный	короткостроковий	Īstermiņa līgums.	Краткосрочный договор.	Короткостроковий договір.
+regulārs	adj	B2	time	регулярный	регулярний	Regulāras pārbaudes ir svarīgas.	Регулярные проверки важны.	Регулярні перевірки важливі.
+regulāri	adv	B2	time	регулярно	регулярно	Viņš regulāri sporto.	Он регулярно занимается спортом.	Він регулярно займається спортом.
+laiku pa laikam	adv	B2	time	время от времени	час від часу	Laiku pa laikam mēs tiekamies.	Время от времени мы встречаемся.	Час від часу ми зустрічаємося.
+arvien	adv	B2	time	всё (более), всё ещё	дедалі, все ще	Arvien vairāk cilvēku strādā attālināti.	Всё больше людей работает удалённо.	Дедалі більше людей працює дистанційно.
+aizvien	adv	B2	time	всё ещё; всё (более)	досі; дедалі	Viņš aizvien gaida.	Он всё ещё ждёт.	Він досі чекає.
+tūlīt	adv	B2	time	сейчас же, тотчас	негайно, зараз же	Nāc tūlīt!	Иди сейчас же!	Іди негайно!
+nekavējoties	adv	B2	time	немедленно	негайно	Nekavējoties zvaniet ārstam.	Немедленно звоните врачу.	Негайно телефонуйте лікареві.
+pakāpenisks	adj	B2	time	постепенный	поступовий	Pakāpeniska pāreja.	Постепенный переход.	Поступовий перехід.
+straujš	adj	B2	time	стремительный, резкий	стрімкий, різкий	Straujš cenu kāpums.	Резкий рост цен.	Різке зростання цін.
+lēnām	adv	B2	time	потихоньку, медленно	потроху, повільно	Lēnām viss nokārtosies.	Потихоньку всё уладится.	Потроху все владнається.
+nokārtoties	verb	B2	time	уладиться	владнатися	Viss nokārtosies.	Всё уладится.	Усе владнається.
+apdrošināt	verb	B2	shopping	застраховать	застрахувати	Mēs apdrošinājām dzīvokli.	Мы застраховали квартиру.	Ми застрахували квартиру.
+polise	noun	B2	shopping	полис	поліс	Apdrošināšanas polise ir derīga gadu.	Страховой полис действует год.	Страховий поліс дійсний рік.
+hipotēka	noun	B2	shopping	ипотека	іпотека	Viņi ņēma hipotēku.	Они взяли ипотеку.	Вони взяли іпотеку.
+līzings	noun	B2	shopping	лизинг	лізинг	Mašīna ir līzingā.	Машина в лизинге.	Машина в лізингу.
+iemaksa	noun	B2	shopping	взнос	внесок	Pirmā iemaksa ir desmit procenti.	Первый взнос — десять процентов.	Перший внесок — десять відсотків.
+atmaksāt	verb	B2	shopping	вернуть (долг), погасить	повернути (борг), погасити	Kredīts jāatmaksā piecos gados.	Кредит нужно погасить за пять лет.	Кредит треба погасити за п’ять років.
+parādnieks	noun	B2	shopping	должник	боржник	Banka sazinājās ar parādnieku.	Банк связался с должником.	Банк зв’язався з боржником.
+bankas karte	noun	B2	shopping	банковская карта	банківська картка	Bankas karte ir bloķēta.	Банковская карта заблокирована.	Банківська картка заблокована.
+bloķēt	verb	B2	shopping	заблокировать	заблокувати	Bloķējiet karti nekavējoties.	Немедленно заблокируйте карту.	Негайно заблокуйте картку.
+komisijas maksa	noun	B2	shopping	комиссия	комісія	Par pārskaitījumu ir komisijas maksa.	За перевод есть комиссия.	За переказ є комісія.
+valūtas kurss	noun	B2	shopping	курс валют	курс валют	Kāds šodien ir valūtas kurss?	Какой сегодня курс валют?	Який сьогодні курс валют?
+akcijas	noun	B2	shopping	акции (ценные бумаги)	акції (цінні папери)	Viņš iegulda akcijās.	Он инвестирует в акции.	Він інвестує в акції.
+ienesīgs	adj	B2	shopping	доходный, прибыльный	прибутковий	Tas ir ienesīgs bizness.	Это прибыльный бизнес.	Це прибутковий бізнес.
+dārdzība	noun	B2	shopping	дороговизна	дорожнеча	Dārdzība satrauc iedzīvotājus.	Дороговизна тревожит жителей.	Дорожнеча тривожить мешканців.
+pirktspēja	noun	B2	shopping	покупательная способность	купівельна спроможність	Iedzīvotāju pirktspēja samazinās.	Покупательная способность жителей снижается.	Купівельна спроможність мешканців знижується.
+iztika	noun	B2	shopping	средства к существованию	засоби для існування	Viņš pelna iztiku ar mūziku.	Он зарабатывает на жизнь музыкой.	Він заробляє на життя музикою.
+izīrētājs	noun	B2	home	арендодатель	орендодавець	Izīrētājs paaugstināja īri.	Арендодатель повысил аренду.	Орендодавець підвищив оренду.
+apsaimniekošana	noun	B2	home	управление (недвижимостью)	управління (нерухомістю)	Apsaimniekošanas maksa ir neliela.	Плата за управление небольшая.	Плата за управління невелика.
+siltināšana	noun	B2	home	утепление	утеплення	Mājas siltināšana samazina rēķinus.	Утепление дома снижает счета.	Утеплення будинку зменшує рахунки.
+avārijas dienests	noun	B2	home	аварийная служба	аварійна служба	Zvaniet avārijas dienestam.	Звоните в аварийную службу.	Телефонуйте в аварійну службу.
+noplūde	noun	B2	home	утечка	витік	Virtuvē ir ūdens noplūde.	На кухне утечка воды.	На кухні витік води.
+bojājums	noun	B2	home	повреждение	пошкодження	Mašīnai ir bojājumi.	У машины повреждения.	Машина має пошкодження.
+zaudējumu atlīdzība	noun	B2	home	возмещение ущерба	відшкодування збитків	Mēs pieprasām zaudējumu atlīdzību.	Мы требуем возмещения ущерба.	Ми вимагаємо відшкодування збитків.
+atlīdzināt	verb	B2	home	возместить	відшкодувати	Apdrošinātājs atlīdzinās zaudējumus.	Страховщик возместит убытки.	Страховик відшкодує збитки.
+paziņot policijai	verb	B2	people	сообщить в полицию	повідомити поліцію	Par zādzību jāpaziņo policijai.	О краже нужно сообщить в полицию.	Про крадіжку треба повідомити поліцію.
+zādzība	noun	B2	people	кража	крадіжка	Notika zādzība.	Произошла кража.	Сталася крадіжка.
+iesniegums	noun	B2	people	заявление	заява	Uzrakstiet iesniegumu.	Напишите заявление.	Напишіть заяву.
+izziņa	noun	B2	people	справка	довідка	Man vajag izziņu no darba.	Мне нужна справка с работы.	Мені потрібна довідка з роботи.
+apliecība	noun	B2	people	удостоверение, свидетельство	посвідчення, свідоцтво	Uzrādiet apliecību.	Предъявите удостоверение.	Пред’явіть посвідчення.
+uzrādīt	verb	B2	people	предъявить	пред’явити	Lūdzu, uzrādiet biļeti.	Пожалуйста, предъявите билет.	Будь ласка, пред’явіть квиток.
+pagarināt	verb	B2	people	продлить	продовжити	Man jāpagarina vīza.	Мне нужно продлить визу.	Мені треба продовжити візу.
+anulēt	verb	B2	people	аннулировать	анулювати	Atļauja tika anulēta.	Разрешение аннулировали.	Дозвіл анулювали.
+procedūra	noun	B2	people	процедура	процедура	Procedūra ilgst mēnesi.	Процедура длится месяц.	Процедура триває місяць.
+rinda	noun	B2	people	очередь; ряд	черга; ряд	Pie ārsta ir gara rinda.	К врачу длинная очередь.	До лікаря довга черга.
+pieņemšanas laiks	noun	B2	people	часы приёма	години прийому	Ārsta pieņemšanas laiks ir no rīta.	Часы приёма врача утром.	Години прийому лікаря зранку.
+klientu centrs	noun	B2	people	клиентский центр	клієнтський центр	Dokumentus var iesniegt klientu centrā.	Документы можно подать в клиентском центре.	Документи можна подати в клієнтському центрі.
+valsts valodas eksāmens	noun	B2	study	экзамен на знание госязыка	іспит з державної мови	Viņš nokārtoja valsts valodas eksāmenu.	Он сдал экзамен по государственному языку.	Він склав іспит з державної мови.
+naturalizācija	noun	B2	people	натурализация	натуралізація	Naturalizācijas process ir garš.	Процесс натурализации долгий.	Процес натуралізації довгий.
+notariāli	adv	B2	people	нотариально	нотаріально	Tulkojums jāapliecina notariāli.	Перевод нужно заверить нотариально.	Переклад треба засвідчити нотаріально.
+notārs	noun	B2	people	нотариус	нотаріус	Mēs gājām pie notāra.	Мы ходили к нотариусу.	Ми ходили до нотаріуса.
+pilnvara	noun	B2	people	доверенность	довіреність	Viņš rīkojas uz pilnvaras pamata.	Он действует на основании доверенности.	Він діє на підставі довіреності.
+mantinieks	noun	B2	people	наследник	спадкоємець	Viņš ir vienīgais mantinieks.	Он единственный наследник.	Він єдиний спадкоємець.
+testaments	noun	B2	people	завещание	заповіт	Vectēvs uzrakstīja testamentu.	Дедушка написал завещание.	Дідусь написав заповіт.
+izglītības iestāde	noun	B2	study	учебное заведение	навчальний заклад	Skola ir izglītības iestāde.	Школа — учебное заведение.	Школа — навчальний заклад.
+mācību programma	noun	B2	study	учебная программа	навчальна програма	Mācību programma ir mainīta.	Учебная программа изменена.	Навчальну програму змінено.
+kvalifikācijas celšana	noun	B2	study	повышение квалификации	підвищення кваліфікації	Skolotāji iet kvalifikācijas celšanas kursos.	Учителя ходят на курсы повышения квалификации.	Учителі ходять на курси підвищення кваліфікації.
+mūžizglītība	noun	B2	study	обучение на протяжении всей жизни	навчання впродовж життя	Mūžizglītība ir mūsdienu realitāte.	Обучение на протяжении жизни — современная реальность.	Навчання впродовж життя — сучасна реальність.
+pašizglītība	noun	B2	study	самообразование	самоосвіта	Pašizglītība ir svarīga.	Самообразование важно.	Самоосвіта важлива.
+autodidakts	noun	B2	study	самоучка	самоук	Viņš ir autodidakts.	Он самоучка.	Він самоук.
+akadēmisks	adj	B2	study	академический	академічний	Akadēmiskais gads sākas septembrī.	Академический год начинается в сентябре.	Академічний рік починається у вересні.
+disertācija	noun	B2	study	диссертация	дисертація	Viņa aizstāvēja disertāciju.	Она защитила диссертацию.	Вона захистила дисертацію.
+doktora grāds	noun	B2	study	докторская степень	докторський ступінь	Viņam ir doktora grāds.	У него докторская степень.	Він має докторський ступінь.
+profesors	noun	B2	study	профессор	професор	Profesors lasa lekciju.	Профессор читает лекцию.	Професор читає лекцію.
+docents	noun	B2	study	доцент	доцент	Viņa ir docente universitātē.	Она доцент в университете.	Вона доцентка в університеті.
+semestris	noun	B2	study	семестр	семестр	Semestris beidzas janvārī.	Семестр заканчивается в январе.	Семестр закінчується в січні.
+sesija	noun	B2	study	сессия	сесія	Studentiem ir sesija.	У студентов сессия.	У студентів сесія.
+kredītpunkts	noun	B2	study	кредитный балл	кредит (ECTS)	Kursā var iegūt trīs kredītpunktus.	За курс можно получить три кредита.	За курс можна отримати три кредити.
+apmaiņas programma	noun	B2	study	программа обмена	програма обміну	Viņa studēja Spānijā apmaiņas programmā.	Она училась в Испании по программе обмена.	Вона навчалася в Іспанії за програмою обміну.
+eksaminēt	verb	B2	study	экзаменовать	екзаменувати	Komisija eksaminē studentus.	Комиссия экзаменует студентов.	Комісія екзаменує студентів.
+vērtēt	verb	B2	study	оценивать	оцінювати	Skolotājs vērtē darbus.	Учитель оценивает работы.	Учитель оцінює роботи.
+vērtējums	noun	B2	study	оценка	оцінка	Galīgais vērtējums ir labs.	Итоговая оценка хорошая.	Підсумкова оцінка добра.
+kritērijs	noun	B2	study	критерий	критерій	Kādi ir vērtēšanas kritēriji?	Каковы критерии оценки?	Які критерії оцінювання?
+plaģiāts	noun	B2	study	плагиат	плагіат	Plaģiāts ir aizliegts.	Плагиат запрещён.	Плагіат заборонено.
+citēt	verb	B2	study	цитировать	цитувати	Citējiet avotu.	Цитируйте источник.	Цитуйте джерело.
+citāts	noun	B2	study	цитата	цитата	Tas ir slavens citāts.	Это знаменитая цитата.	Це відома цитата.
+atsauce	noun	B2	study	ссылка (на источник)	посилання (на джерело)	Pievienojiet atsauces.	Добавьте ссылки.	Додайте посилання.
+bibliogrāfija	noun	B2	study	библиография	бібліографія	Darbam ir gara bibliogrāfija.	У работы длинная библиография.	Робота має довгу бібліографію.
+pētījuma rezultāti	noun	B2	study	результаты исследования	результати дослідження	Pētījuma rezultāti ir publicēti.	Результаты исследования опубликованы.	Результати дослідження опубліковано.
+kvantitatīvs	adj	B2	study	количественный	кількісний	Kvantitatīvs pētījums.	Количественное исследование.	Кількісне дослідження.
+empīrisks	adj	B2	study	эмпирический	емпіричний	Empīriski dati.	Эмпирические данные.	Емпіричні дані.
+loģika	noun	B2	study	логика	логіка	Šeit nav loģikas.	Здесь нет логики.	Тут немає логіки.
+kritiskā domāšana	noun	B2	study	критическое мышление	критичне мислення	Skola attīsta kritisko domāšanu.	Школа развивает критическое мышление.	Школа розвиває критичне мислення.
+argumentēt	verb	B2	study	аргументировать	аргументувати	Argumentējiet savu viedokli.	Аргументируйте своё мнение.	Аргументуйте свою думку.
+debates	noun	B2	study	дебаты	дебати	Televīzijā notika debates.	По телевизору прошли дебаты.	По телевізору відбулися дебати.
+oponents	noun	B2	study	оппонент	опонент	Oponents nepiekrita.	Оппонент не согласился.	Опонент не погодився.
+pretarguments	noun	B2	study	контраргумент	контраргумент	Viņam bija spēcīgs pretarguments.	У него был сильный контраргумент.	У нього був сильний контраргумент.
+pārliecinošs	adj	B2	study	убедительный	переконливий	Arguments ir pārliecinošs.	Аргумент убедительный.	Аргумент переконливий.
+nepārliecinošs	adj	B2	study	неубедительный	непереконливий	Viņa skaidrojums bija nepārliecinošs.	Его объяснение было неубедительным.	Його пояснення було непереконливим.
+apgalvojums	noun	B2	study	утверждение	твердження	Šis apgalvojums nav patiess.	Это утверждение не соответствует действительности.	Це твердження не відповідає дійсності.
+pieļaut	verb	B2	study	допускать	допускати	Mēs pieļaujam, ka jums ir taisnība.	Допускаем, что вы правы.	Припускаємо, що ви маєте рацію.
+taisnība	noun	B2	study	правота, правда	правота, правда	Jums ir taisnība.	Вы правы.	Ви маєте рацію.
+kļūdains	adj	B2	study	ошибочный	помилковий	Tas ir kļūdains secinājums.	Это ошибочный вывод.	Це помилковий висновок.
+pārpratums	noun	B2	communication	недоразумение	непорозуміння	Tas ir pārpratums.	Это недоразумение.	Це непорозуміння.
+pārprast	verb	B2	communication	неправильно понять	неправильно зрозуміти	Jūs mani pārpratāt.	Вы меня неправильно поняли.	Ви мене неправильно зрозуміли.
+precizēt	verb	B2	communication	уточнить	уточнити	Lūdzu, precizējiet adresi.	Пожалуйста, уточните адрес.	Будь ласка, уточніть адресу.
+tūrisms	noun	B2	travel	туризм	туризм	Tūrisms ir svarīga nozare.	Туризм — важная отрасль.	Туризм — важлива галузь.
+ceļvedis	noun	B2	travel	путеводитель	путівник	Mēs nopirkām ceļvedi par Latviju.	Мы купили путеводитель по Латвии.	Ми купили путівник Латвією.
+apceļot	verb	B2	travel	объездить, путешествовать по	об’їздити, подорожувати	Viņi apceļoja visu Eiropu.	Они объездили всю Европу.	Вони об’їздили всю Європу.
+komandējums	noun	B2	travel	командировка	відрядження	Viņš ir komandējumā Vācijā.	Он в командировке в Германии.	Він у відрядженні в Німеччині.
+pārlidojums	noun	B2	travel	перелёт	переліт	Pārlidojums ilga trīs stundas.	Перелёт длился три часа.	Переліт тривав три години.
+pārsēšanās	noun	B2	travel	пересадка	пересадка	Lidojums ar pārsēšanos Frankfurtē.	Перелёт с пересадкой во Франкфурте.	Переліт з пересадкою у Франкфурті.
+tiešais reiss	noun	B2	travel	прямой рейс	прямий рейс	Uz Londonu ir tiešais reiss.	В Лондон есть прямой рейс.	До Лондона є прямий рейс.
+iekāpšanas karte	noun	B2	travel	посадочный талон	посадковий талон	Lūdzu, uzrādiet iekāpšanas karti.	Пожалуйста, предъявите посадочный талон.	Будь ласка, пред’явіть посадковий талон.
+drošības pārbaude	noun	B2	travel	досмотр, проверка безопасности	перевірка безпеки	Drošības pārbaude lidostā ilga ilgi.	Досмотр в аэропорту длился долго.	Перевірка безпеки в аеропорту тривала довго.
+pazaudēta bagāža	noun	B2	travel	потерянный багаж	загублений багаж	Mūsu bagāža ir pazaudēta.	Наш багаж потерян.	Наш багаж загублено.
+ceļojumu apdrošināšana	noun	B2	travel	страховка для путешествий	туристичне страхування	Neaizmirstiet ceļojumu apdrošināšanu.	Не забудьте страховку для путешествий.	Не забудьте туристичне страхування.
+naktsmājas	noun	B2	travel	ночлег	нічліг	Mēs atradām lētas naktsmājas.	Мы нашли дешёвый ночлег.	Ми знайшли дешевий нічліг.
+reģistratūra	noun	B2	travel	регистратура, ресепшен	реєстратура, рецепція	Atslēgas var saņemt reģistratūrā.	Ключи можно получить на ресепшене.	Ключі можна отримати на рецепції.
+izrakstīties	verb	B2	travel	выписаться (из гостиницы)	виписатися (з готелю)	Mums jāizrakstās līdz divpadsmitiem.	Нам нужно выписаться до двенадцати.	Нам треба виписатися до дванадцятої.
+viesmīlība	noun	B2	travel	гостеприимство	гостинність	Paldies par viesmīlību!	Спасибо за гостеприимство!	Дякую за гостинність!
+viesmīlīgs	adj	B2	travel	гостеприимный	гостинний	Latvieši ir viesmīlīgi.	Латыши гостеприимны.	Латиші гостинні.
+kultūršoks	noun	B2	travel	культурный шок	культурний шок	Pirmajā mēnesī bija kultūršoks.	В первый месяц был культурный шок.	У перший місяць був культурний шок.
+pierast	verb	B2	travel	привыкнуть	звикнути	Mēs pieradām pie klimata.	Мы привыкли к климату.	Ми звикли до клімату.
+iedzīvoties	verb	B2	travel	обжиться, освоиться	обжитися, освоїтися	Mēs jau esam iedzīvojušies.	Мы уже обжились.	Ми вже обжилися.
+nostalģija	noun	B2	feelings	ностальгия	ностальгія	Viņu pārņēma nostalģija.	Его охватила ностальгия.	Його охопила ностальгія.
+ilgas	noun	B2	feelings	тоска	туга	Ilgas pēc dzimtenes.	Тоска по родине.	Туга за батьківщиною.
+piederība	noun	B2	feelings	принадлежность	належність	Piederības sajūta ir svarīga.	Чувство принадлежности важно.	Відчуття належності важливе.
+vientulība	noun	B2	feelings	одиночество	самотність	Vientulība ir smaga.	Одиночество тяжело.	Самотність важка.
+atbalsta grupa	noun	B2	people	группа поддержки	група підтримки	Viņa apmeklē atbalsta grupu.	Она посещает группу поддержки.	Вона відвідує групу підтримки.
+kopienas centrs	noun	B2	people	общественный центр	громадський центр	Kopienas centrā notiek latviešu valodas kursi.	В общественном центре проходят курсы латышского.	У громадському центрі проходять курси латиської.
+līdzcilvēks	noun	B2	people	ближний, другой человек	ближній	Jāpalīdz līdzcilvēkiem.	Нужно помогать ближним.	Треба допомагати ближнім.
+cilvēcīgs	adj	B2	people	человечный	людяний	Tā ir cilvēcīga rīcība.	Это человечный поступок.	Це людяний вчинок.
+nežēlīgs	adj	B2	people	жестокий	жорстокий	Tas ir nežēlīgi.	Это жестоко.	Це жорстоко.
+žēlsirdīgs	adj	B2	people	милосердный	милосердний	Viņa ir žēlsirdīga.	Она милосердная.	Вона милосердна.
+žēl	adv	B2	feelings	жаль	шкода	Man ir žēl.	Мне жаль.	Мені шкода.
+apžēloties	verb	B2	feelings	сжалиться	зглянутися	Apžēlojieties!	Сжальтесь!	Зглянтеся!
+kaunēties	verb	B2	feelings	стыдиться	соромитися	Nav jākaunas.	Не нужно стыдиться.	Не треба соромитися.
+lepoties	verb	B2	feelings	гордиться	пишатися	Mēs lepojamies ar jums.	Мы гордимся вами.	Ми пишаємося вами.
+lepnums	noun	B2	feelings	гордость	гордість	Viņa ir ģimenes lepnums.	Она гордость семьи.	Вона гордість сім’ї.
+aizvainojums	noun	B2	feelings	обида	образа	Viņam ir aizvainojums.	У него обида.	У нього образа.
+naids	noun	B2	feelings	ненависть	ненависть	Naids nav risinājums.	Ненависть — не решение.	Ненависть — не розв’язання.
+kaislība	noun	B2	feelings	страсть	пристрасть	Mūzika ir viņa kaislība.	Музыка — его страсть.	Музика — його пристрасть.
+entuziasms	noun	B2	feelings	энтузиазм	ентузіазм	Viņš strādā ar entuziasmu.	Он работает с энтузиазмом.	Він працює з ентузіазмом.
+vienaldzīgs	adj	B2	feelings	равнодушный	байдужий	Viņš ir vienaldzīgs pret politiku.	Он равнодушен к политике.	Він байдужий до політики.
+vienaldzība	noun	B2	feelings	равнодушие	байдужість	Vienaldzība ir bīstama.	Равнодушие опасно.	Байдужість небезпечна.
+ieinteresēts	adj	B2	feelings	заинтересованный	зацікавлений	Mēs esam ieinteresēti sadarbībā.	Мы заинтересованы в сотрудничестве.	Ми зацікавлені у співпраці.
