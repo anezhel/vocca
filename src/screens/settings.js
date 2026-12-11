@@ -220,14 +220,14 @@ export function PrivacyPage({ back }) {
 
 // Аккаунт и статистика вверху настроек (10.12.2026, по образцу дизайнера; Figma 4.2). Аккаунтов пока нет (база данных отложена) —
 // «Увійти» показывает тост. Статистика сворачивается: свёрнута — карточка курса с «колодой» под ней, развёрнута — курс и «Додати мову».
-const FLAGS = { us: '🇺🇸', uk: '🇬🇧' };
+const FLAGS = { us: '🇺🇸', uk: '🇬🇧', lv: '🇱🇻' };   // по варианту языка, у латышского вариантов нет — по курсу (11.12.2026)
 function AccountBlock({ course, toast }) {
   const s = getState();
   const open = s.statsOpen !== false;
   const total = course.words.length, learned = learnedStats(course).inCourse;
   const v = total && learned ? (learned / total) * 100 : 0;
   const pct = v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`;
-  const flag = FLAGS[(variantOf(course) || {}).id] || '🌐';
+  const flag = FLAGS[(variantOf(course) || {}).id] || FLAGS[course.id] || '🌐';
   const courseCard = html`<div class="card lang-card"><span class="lang-card__flag">${flag}</span>
     <span class="t-label-16-strong grow">${course.name}</span><span class="t-label-16-strong">${pct}</span></div>`;
   return html`<button class="account-row" onClick=${() => toast && toast(t('settings.accountSoon'))}>

@@ -207,3 +207,476 @@ ilgtspējīgs	adj	B2	nature	устойчивый, экологичный	ста�
 budžets	noun	B2	shopping	бюджет	бюджет	Mums ir ierobežots budžets.	У нас ограниченный бюджет.	У нас обмежений бюджет.
 īrnieks	noun	B2	home	квартиросъёмщик	орендар	Īrniekam jāmaksā par komunālajiem pakalpojumiem.	Квартиросъёмщик платит за коммунальные услуги.	Орендар платить за комунальні послуги.
 turpretī	conj	B2	basics	тогда как	тоді як	Man patīk pilsēta, turpretī vīrs dod priekšroku laukiem.	Мне нравится город, тогда как муж предпочитает деревню.	Мені подобається місто, тоді як чоловік надає перевагу селу.
+es	pron	A1	basics	я	я	Es dzīvoju Rīgā.	Я живу в Риге.	Я живу в Ризі.
+tu	pron	A1	basics	ты	ти	Tu runā latviski?	Ты говоришь по-латышски?	Ти розмовляєш латиською?
+viņš	pron	A1	basics	он	він	Viņš strādā bankā.	Он работает в банке.	Він працює в банку.
+viņa	pron	A1	basics	она	вона	Viņa ir skolotāja.	Она учительница.	Вона вчителька.
+mēs	pron	A1	basics	мы	ми	Mēs ejam mājās.	Мы идём домой.	Ми йдемо додому.
+jūs	pron	A1	basics	вы	ви	Jūs esat no Latvijas?	Вы из Латвии?	Ви з Латвії?
+viņi	pron	A1	basics	они	вони	Viņi dzīvo laukos.	Они живут в деревне.	Вони живуть у селі.
+mans	pron	A1	basics	мой	мій	Šis ir mans telefons.	Это мой телефон.	Це мій телефон.
+tavs	pron	A1	basics	твой	твій	Kur ir tavs dzīvoklis?	Где твоя квартира?	Де твоя квартира?
+savs	pron	A1	basics	свой	свій	Mēs braucam ar savu mašīnu.	Мы едем на своей машине.	Ми їдемо своєю машиною.
+šis	pron	A1	basics	этот	цей	Šis veikals ir liels.	Этот магазин большой.	Цей магазин великий.
+tas	pron	A1	basics	тот, это	той, це	Tas ir mans brālis.	Это мой брат.	Це мій брат.
+kas	pron	A1	basics	что; кто	що; хто	Kas tas ir?	Что это?	Що це?
+kurš	pron	A1	basics	который, кто	який, хто	Kurš autobuss iet uz centru?	Какой автобус идёт в центр?	Який автобус їде до центру?
+kur	adv	A1	basics	где; куда	де; куди	Kur ir stacija?	Где вокзал?	Де вокзал?
+kad	adv	A1	basics	когда	коли	Kad sākas koncerts?	Когда начинается концерт?	Коли починається концерт?
+kā	adv	A1	basics	как	як	Kā jums iet?	Как у вас дела?	Як у вас справи?
+kāpēc	adv	A1	basics	почему	чому	Kāpēc tu smejies?	Почему ты смеёшься?	Чому ти смієшся?
+cik	adv	A1	basics	сколько	скільки	Cik tas maksā?	Сколько это стоит?	Скільки це коштує?
+kāds	pron	A1	basics	какой; кто-то	який; хтось	Kāds šodien ir laiks?	Какая сегодня погода?	Яка сьогодні погода?
+būt	verb	A1	basics	быть	бути	Rīt mēs būsim mājās.	Завтра мы будем дома.	Завтра ми будемо вдома.
+un	conj	A1	basics	и	і, та	Maize un piens.	Хлеб и молоко.	Хліб і молоко.
+bet	conj	A1	basics	но	але	Dzīvoklis ir mazs, bet silts.	Квартира маленькая, но тёплая.	Квартира маленька, але тепла.
+vai	conj	A1	basics	или; ли (в вопросе)	або; чи (у питанні)	Kafiju vai tēju?	Кофе или чай?	Каву чи чай?
+jo	conj	A1	basics	потому что	бо, тому що	Mēs paliekam mājās, jo līst.	Мы остаёмся дома, потому что идёт дождь.	Ми залишаємося вдома, бо йде дощ.
+ja	conj	A1	basics	если	якщо	Ja gribi, nāc līdzi.	Если хочешь, пойдём с нами.	Якщо хочеш, ходімо з нами.
+ar	prep	A1	basics	с	з	Es eju ar draugu.	Я иду с другом.	Я йду з другом.
+bez	prep	A1	basics	без	без	Kafiju bez cukura, lūdzu.	Кофе без сахара, пожалуйста.	Каву без цукру, будь ласка.
+uz	prep	A1	basics	на; в (куда)	на; до (куди)	Mēs braucam uz Liepāju.	Мы едем в Лиепаю.	Ми їдемо до Лієпаї.
+no	prep	A1	basics	из, от	з, від	Viņš ir no Ukrainas.	Он из Украины.	Він з України.
+pie	prep	A1	basics	у, к	біля, до	Mēs esam pie ārsta.	Мы у врача.	Ми в лікаря.
+par	prep	A1	basics	о; за	про; за	Paldies par palīdzību!	Спасибо за помощь!	Дякую за допомогу!
+pēc	prep	A1	time	после	після	Pēc darba es eju uz veikalu.	После работы я иду в магазин.	Після роботи я йду в магазин.
+pirms	prep	A1	time	перед, до	перед, до	Pirms ēšanas nomazgā rokas.	Перед едой помой руки.	Перед їжею помий руки.
+līdz	prep	A1	time	до	до	Veikals strādā līdz deviņiem.	Магазин работает до девяти.	Магазин працює до дев’ятої.
+arī	adv	A1	basics	тоже, также	теж, також	Es arī gribu kafiju.	Я тоже хочу кофе.	Я теж хочу каву.
+ļoti	adv	A1	basics	очень	дуже	Ļoti garšīgi!	Очень вкусно!	Дуже смачно!
+ne	adv	A1	basics	не	не	Ne šodien, bet rīt.	Не сегодня, а завтра.	Не сьогодні, а завтра.
+labi	adv	A1	basics	хорошо	добре	Viss ir labi.	Всё хорошо.	Усе добре.
+slikti	adv	A1	basics	плохо	погано	Šodien es jūtos slikti.	Сегодня я плохо себя чувствую.	Сьогодні я погано почуваюся.
+daudz	adv	A1	basics	много	багато	Mums ir daudz darba.	У нас много работы.	У нас багато роботи.
+maz	adv	A1	basics	мало	мало	Man ir maz laika.	У меня мало времени.	У мене мало часу.
+te	adv	A1	basics	здесь, тут	тут	Te ir mana māja.	Вот мой дом.	Ось мій дім.
+tur	adv	A1	basics	там	там	Tur ir parks.	Там парк.	Там парк.
+šeit	adv	A1	basics	здесь	тут	Vai šeit var smēķēt?	Здесь можно курить?	Тут можна палити?
+vēl	adv	A1	basics	ещё	ще	Vēl vienu kafiju, lūdzu.	Ещё один кофе, пожалуйста.	Ще одну каву, будь ласка.
+jau	adv	A1	basics	уже	вже	Mēs jau esam mājās.	Мы уже дома.	Ми вже вдома.
+tikai	adv	A1	basics	только	тільки	Man ir tikai desmit eiro.	У меня только десять евро.	У мене тільки десять євро.
+kopā	adv	A1	basics	вместе	разом	Mēs strādājam kopā.	Мы работаем вместе.	Ми працюємо разом.
+visi	pron	A1	basics	все	усі	Visi ir šeit.	Все здесь.	Усі тут.
+viss	pron	A1	basics	всё	усе	Viss ir kārtībā.	Всё в порядке.	Усе гаразд.
+nekas	pron	A1	basics	ничего	нічого	Nekas nav noticis.	Ничего не случилось.	Нічого не сталося.
+labdien	int	A1	communication	добрый день	добрий день	Labdien! Kā es varu palīdzēt?	Добрый день! Чем я могу помочь?	Добрий день! Чим я можу допомогти?
+labrīt	int	A1	communication	доброе утро	доброго ранку	Labrīt! Kā gulējāt?	Доброе утро! Как спали?	Доброго ранку! Як спали?
+labvakar	int	A1	communication	добрый вечер	добрий вечір	Labvakar visiem!	Добрый вечер всем!	Добрий вечір усім!
+ar labu nakti	int	A1	communication	спокойной ночи	на добраніч	Ar labu nakti, bērni!	Спокойной ночи, дети!	На добраніч, діти!
+uz redzēšanos	int	A1	communication	до свидания	до побачення	Uz redzēšanos, līdz rītam!	До свидания, до завтра!	До побачення, до завтра!
+čau	int	A1	communication	привет; пока	привіт; бувай	Čau! Kā iet?	Привет! Как дела?	Привіт! Як справи?
+piedodiet	int	A1	communication	простите	пробачте	Piedodiet, kur ir tualete?	Простите, где туалет?	Пробачте, де туалет?
+nulle	num	A1	basics	ноль	нуль	Ārā ir nulle grādu.	На улице ноль градусов.	Надворі нуль градусів.
+trīs	num	A1	basics	три	три	Mums ir trīs istabas.	У нас три комнаты.	У нас три кімнати.
+četri	num	A1	basics	четыре	чотири	Četri cilvēki gaida autobusu.	Четыре человека ждут автобус.	Четверо людей чекають на автобус.
+pieci	num	A1	basics	пять	п’ять	Pieci eiro, lūdzu.	Пять евро, пожалуйста.	П’ять євро, будь ласка.
+seši	num	A1	basics	шесть	шість	Darbs sākas sešos.	Работа начинается в шесть.	Робота починається о шостій.
+septiņi	num	A1	basics	семь	сім	Nedēļā ir septiņas dienas.	В неделе семь дней.	У тижні сім днів.
+astoņi	num	A1	basics	восемь	вісім	Es guļu astoņas stundas.	Я сплю восемь часов.	Я сплю вісім годин.
+deviņi	num	A1	basics	девять	дев’ять	Veikals atveras deviņos.	Магазин открывается в девять.	Магазин відчиняється о дев’ятій.
+desmit	num	A1	basics	десять	десять	Tas maksā desmit eiro.	Это стоит десять евро.	Це коштує десять євро.
+divdesmit	num	A1	basics	двадцать	двадцять	Klasē ir divdesmit skolēnu.	В классе двадцать учеников.	У класі двадцять учнів.
+simts	num	A1	basics	сто	сто	Simts metru līdz stacijai.	Сто метров до вокзала.	Сто метрів до вокзалу.
+tūkstotis	num	A1	basics	тысяча	тисяча	Tūkstotis eiro mēnesī.	Тысяча евро в месяц.	Тисяча євро на місяць.
+pirmais	num	A1	basics	первый	перший	Šī ir mana pirmā diena darbā.	Это мой первый день на работе.	Це мій перший день на роботі.
+otrais	num	A1	basics	второй	другий	Mēs dzīvojam otrajā stāvā.	Мы живём на втором этаже.	Ми живемо на другому поверсі.
+trešais	num	A1	basics	третий	третій	Trešās durvis pa labi.	Третья дверь справа.	Треті двері праворуч.
+cilvēks	noun	A1	people	человек	людина	Viņš ir labs cilvēks.	Он хороший человек.	Він добра людина.
+puisis	noun	A1	people	парень	хлопець	Tas puisis ir mans kaimiņš.	Этот парень — мой сосед.	Той хлопець — мій сусід.
+meitene	noun	A1	people	девочка, девушка	дівчинка, дівчина	Meitene lasa grāmatu.	Девочка читает книгу.	Дівчинка читає книжку.
+zēns	noun	A1	people	мальчик	хлопчик	Zēns spēlē futbolu.	Мальчик играет в футбол.	Хлопчик грає у футбол.
+dēls	noun	A1	people	сын	син	Mūsu dēls iet skolā.	Наш сын ходит в школу.	Наш син ходить до школи.
+meita	noun	A1	people	дочь	донька	Viņu meita dzīvo Londonā.	Их дочь живёт в Лондоне.	Їхня донька живе в Лондоні.
+vecāki	noun	A1	people	родители	батьки	Mani vecāki dzīvo Kijivā.	Мои родители живут в Киеве.	Мої батьки живуть у Києві.
+vecmāmiņa	noun	A1	people	бабушка	бабуся	Vecmāmiņa cep pīrāgus.	Бабушка печёт пирожки.	Бабуся пече пиріжки.
+vectēvs	noun	A1	people	дедушка	дідусь	Vectēvs strādā dārzā.	Дедушка работает в саду.	Дідусь працює в саду.
+mamma	noun	A1	people	мама	мама	Mamma zvana katru vakaru.	Мама звонит каждый вечер.	Мама дзвонить щовечора.
+tētis	noun	A1	people	папа	тато	Tētis vada mašīnu.	Папа ведёт машину.	Тато веде машину.
+draudzene	noun	A1	people	подруга	подруга	Mana draudzene runā latviski.	Моя подруга говорит по-латышски.	Моя подруга розмовляє латиською.
+students	noun	A1	study	студент	студент	Viņš ir students.	Он студент.	Він студент.
+skolēns	noun	A1	study	школьник, ученик	школяр, учень	Skolēni raksta testu.	Ученики пишут тест.	Учні пишуть тест.
+uzvārds	noun	A1	people	фамилия	прізвище	Lūdzu, uzrakstiet savu uzvārdu.	Пожалуйста, напишите свою фамилию.	Будь ласка, напишіть своє прізвище.
+vecums	noun	A1	people	возраст	вік	Kāds ir jūsu vecums?	Какой у вас возраст?	Який у вас вік?
+adrese	noun	A1	people	адрес	адреса	Kāda ir jūsu adrese?	Какой у вас адрес?	Яка у вас адреса?
+valsts	noun	A1	people	страна, государство	країна, держава	No kuras valsts jūs esat?	Из какой вы страны?	З якої ви країни?
+valoda	noun	A1	communication	язык	мова	Latviešu valoda ir skaista.	Латышский язык красивый.	Латиська мова гарна.
+latviski	adv	A1	communication	по-латышски	латиською	Es mazliet runāju latviski.	Я немного говорю по-латышски.	Я трохи розмовляю латиською.
+angliski	adv	A1	communication	по-английски	англійською	Vai jūs runājat angliski?	Вы говорите по-английски?	Ви розмовляєте англійською?
+krieviski	adv	A1	communication	по-русски	російською	Viņš saprot krieviski.	Он понимает по-русски.	Він розуміє російською.
+ķermenis	noun	A1	health	тело	тіло	Sports ir labs ķermenim.	Спорт полезен для тела.	Спорт корисний для тіла.
+acs	noun	A1	health	глаз	око	Viņai ir zilas acis.	У неё голубые глаза.	У неї блакитні очі.
+auss	noun	A1	health	ухо	вухо	Man sāp auss.	У меня болит ухо.	У мене болить вухо.
+deguns	noun	A1	health	нос	ніс	Bērnam tek deguns.	У ребёнка насморк.	У дитини нежить.
+mute	noun	A1	health	рот	рот	Atveriet muti, lūdzu.	Откройте рот, пожалуйста.	Відкрийте рот, будь ласка.
+zobs	noun	A1	health	зуб	зуб	Man sāp zobs.	У меня болит зуб.	У мене болить зуб.
+mati	noun	A1	health	волосы	волосся	Viņai ir gari mati.	У неё длинные волосы.	У неї довге волосся.
+seja	noun	A1	health	лицо	обличчя	Nomazgā seju!	Умой лицо!	Умий обличчя!
+kāja	noun	A1	health	нога	нога	Viņam sāp kāja.	У него болит нога.	У нього болить нога.
+vēders	noun	A1	health	живот	живіт	Bērnam sāp vēders.	У ребёнка болит живот.	У дитини болить живіт.
+mugura	noun	A1	health	спина	спина	Pēc darba sāp mugura.	После работы болит спина.	Після роботи болить спина.
+sirds	noun	A1	health	сердце	серце	Sirds sitas ātri.	Сердце бьётся быстро.	Серце б’ється швидко.
+pirksts	noun	A1	health	палец	палець	Viņš sagrieza pirkstu.	Он порезал палец.	Він порізав палець.
+slimnīca	noun	A1	health	больница	лікарня	Slimnīca ir netālu.	Больница недалеко.	Лікарня недалеко.
+temperatūra	noun	A1	health	температура	температура	Bērnam ir temperatūra.	У ребёнка температура.	У дитини температура.
+sāpēt	verb	A1	health	болеть	боліти	Man sāp galva.	У меня болит голова.	У мене болить голова.
+vesels	adj	A1	health	здоровый	здоровий	Visi ir veseli.	Все здоровы.	Усі здорові.
+apģērbs	noun	A1	clothes	одежда	одяг	Apģērbs ir skapī.	Одежда в шкафу.	Одяг у шафі.
+kleita	noun	A1	clothes	платье	сукня	Kāda skaista kleita!	Какое красивое платье!	Яка гарна сукня!
+krekls	noun	A1	clothes	рубашка	сорочка	Baltais krekls ir tīrs.	Белая рубашка чистая.	Біла сорочка чиста.
+džemperis	noun	A1	clothes	свитер	светр	Ārā ir auksti, uzvelc džemperi.	На улице холодно, надень свитер.	Надворі холодно, вдягни светр.
+mētelis	noun	A1	clothes	пальто	пальто	Ziemā mēs valkājam mēteli.	Зимой мы носим пальто.	Узимку ми носимо пальто.
+cepure	noun	A1	clothes	шапка	шапка	Neaizmirsti cepuri!	Не забудь шапку!	Не забудь шапку!
+zābaki	noun	A1	clothes	сапоги	чоботи	Jaunie zābaki ir silti.	Новые сапоги тёплые.	Нові чоботи теплі.
+zeķes	noun	A1	clothes	носки	шкарпетки	Kur ir manas zeķes?	Где мои носки?	Де мої шкарпетки?
+svārki	noun	A1	clothes	юбка	спідниця	Svārki ir pārāk īsi.	Юбка слишком короткая.	Спідниця надто коротка.
+džinsi	noun	A1	clothes	джинсы	джинси	Šie džinsi ir ērti.	Эти джинсы удобные.	Ці джинси зручні.
+soma	noun	A1	clothes	сумка	сумка	Mana soma ir smaga.	Моя сумка тяжёлая.	Моя сумка важка.
+valkāt	verb	A1	clothes	носить (одежду)	носити (одяг)	Viņš valkā brilles.	Он носит очки.	Він носить окуляри.
+ģērbties	verb	A1	clothes	одеваться	одягатися	Bērni ģērbjas skolai.	Дети одеваются в школу.	Діти одягаються до школи.
+ēdiens	noun	A1	food	еда, блюдо	їжа, страва	Ēdiens ir garšīgs.	Еда вкусная.	Їжа смачна.
+sula	noun	A1	food	сок	сік	Apelsīnu sulu, lūdzu.	Апельсиновый сок, пожалуйста.	Апельсиновий сік, будь ласка.
+alus	noun	A1	food	пиво	пиво	Vienu alu, lūdzu.	Одно пиво, пожалуйста.	Одне пиво, будь ласка.
+vīns	noun	A1	food	вино	вино	Sarkanvīns vai baltvīns?	Красное или белое вино?	Червоне чи біле вино?
+cukurs	noun	A1	food	сахар	цукор	Tēju bez cukura.	Чай без сахара.	Чай без цукру.
+sāls	noun	A1	food	соль	сіль	Padod, lūdzu, sāli.	Передай, пожалуйста, соль.	Передай, будь ласка, сіль.
+sviests	noun	A1	food	масло (сливочное)	масло (вершкове)	Maize ar sviestu.	Хлеб с маслом.	Хліб з маслом.
+siers	noun	A1	food	сыр	сир	Latvijā ir garšīgs siers.	В Латвии вкусный сыр.	У Латвії смачний сир.
+desa	noun	A1	food	колбаса	ковбаса	Bērni ēd maizi ar desu.	Дети едят хлеб с колбасой.	Діти їдять хліб з ковбасою.
+vista	noun	A1	food	курица	курка	Vakariņās ir vista.	На ужин курица.	На вечерю курка.
+kartupelis	noun	A1	food	картофель	картопля	Latvieši bieži ēd kartupeļus.	Латыши часто едят картошку.	Латиші часто їдять картоплю.
+rīsi	noun	A1	food	рис	рис	Vistu ar rīsiem, lūdzu.	Курицу с рисом, пожалуйста.	Курку з рисом, будь ласка.
+zupa	noun	A1	food	суп	суп	Zupa ir karsta.	Суп горячий.	Суп гарячий.
+salāti	noun	A1	food	салат	салат	Šie salāti ir svaigi.	Этот салат свежий.	Цей салат свіжий.
+augļi	noun	A1	food	фрукты	фрукти	Augļi ir veselīgi.	Фрукты полезные.	Фрукти корисні.
+banāns	noun	A1	food	банан	банан	Bērns ēd banānu.	Ребёнок ест банан.	Дитина їсть банан.
+tomāts	noun	A1	food	помидор	помідор	Tomāti ir sarkani.	Помидоры красные.	Помідори червоні.
+gurķis	noun	A1	food	огурец	огірок	Salāti ar gurķiem.	Салат с огурцами.	Салат з огірками.
+kūka	noun	A1	food	торт	торт	Dzimšanas dienas kūka.	Торт на день рождения.	Торт на день народження.
+saldējums	noun	A1	food	мороженое	морозиво	Bērni grib saldējumu.	Дети хотят мороженое.	Діти хочуть морозиво.
+garšīgs	adj	A1	food	вкусный	смачний	Zupa ir ļoti garšīga.	Суп очень вкусный.	Суп дуже смачний.
+izsalcis	adj	A1	food	голодный	голодний	Bērni ir izsalkuši.	Дети голодные.	Діти голодні.
+restorāns	noun	A1	food	ресторан	ресторан	Mēs vakariņojam restorānā.	Мы ужинаем в ресторане.	Ми вечеряємо в ресторані.
+kafejnīca	noun	A1	food	кафе	кафе	Tiekamies kafejnīcā.	Встречаемся в кафе.	Зустрічаємося в кафе.
+ēdienkarte	noun	A1	food	меню	меню	Lūdzu, ēdienkarti!	Меню, пожалуйста!	Меню, будь ласка!
+rēķins	noun	A1	food	счёт	рахунок	Rēķinu, lūdzu.	Счёт, пожалуйста.	Рахунок, будь ласка.
+glāze	noun	A1	food	стакан, бокал	склянка, келих	Glāzi ūdens, lūdzu.	Стакан воды, пожалуйста.	Склянку води, будь ласка.
+krūze	noun	A1	food	кружка, чашка	кухоль, чашка	Krūze kafijas no rīta.	Кружка кофе утром.	Чашка кави зранку.
+šķīvis	noun	A1	food	тарелка	тарілка	Šķīvis ir tukšs.	Тарелка пустая.	Тарілка порожня.
+nazis	noun	A1	food	нож	ніж	Nazis ir ass.	Нож острый.	Ніж гострий.
+dakša	noun	A1	food	вилка	виделка	Man vajag dakšu.	Мне нужна вилка.	Мені потрібна виделка.
+karote	noun	A1	food	ложка	ложка	Zupu ēd ar karoti.	Суп едят ложкой.	Суп їдять ложкою.
+vannasistaba	noun	A1	home	ванная	ванна кімната	Vannasistaba ir maza.	Ванная маленькая.	Ванна кімната маленька.
+guļamistaba	noun	A1	home	спальня	спальня	Guļamistabā ir liela gulta.	В спальне большая кровать.	У спальні велике ліжко.
+tualete	noun	A1	home	туалет	туалет	Kur ir tualete?	Где туалет?	Де туалет?
+stāvs	noun	A1	home	этаж	поверх	Mēs dzīvojam trešajā stāvā.	Мы живём на третьем этаже.	Ми живемо на третьому поверсі.
+lifts	noun	A1	home	лифт	ліфт	Lifts nestrādā.	Лифт не работает.	Ліфт не працює.
+atslēga	noun	A1	home	ключ	ключ	Kur ir atslēgas?	Где ключи?	Де ключі?
+dīvāns	noun	A1	home	диван	диван	Kaķis guļ uz dīvāna.	Кот спит на диване.	Кіт спить на дивані.
+skapis	noun	A1	home	шкаф	шафа	Drēbes ir skapī.	Одежда в шкафу.	Одяг у шафі.
+ledusskapis	noun	A1	home	холодильник	холодильник	Piens ir ledusskapī.	Молоко в холодильнике.	Молоко в холодильнику.
+lampa	noun	A1	home	лампа	лампа	Ieslēdz lampu!	Включи лампу!	Увімкни лампу!
+gaisma	noun	A1	home	свет	світло	Izslēdz gaismu, lūdzu.	Выключи свет, пожалуйста.	Вимкни світло, будь ласка.
+dārzs	noun	A1	home	сад	сад	Mums ir mazs dārzs.	У нас маленький сад.	У нас маленький сад.
+balkons	noun	A1	home	балкон	балкон	Mēs dzeram kafiju uz balkona.	Мы пьём кофе на балконе.	Ми п’ємо каву на балконі.
+siena	noun	A1	home	стена	стіна	Uz sienas ir bilde.	На стене картина.	На стіні картина.
+grīda	noun	A1	home	пол	підлога	Grīda ir tīra.	Пол чистый.	Підлога чиста.
+tīrs	adj	A1	home	чистый	чистий	Istaba ir tīra.	Комната чистая.	Кімната чиста.
+netīrs	adj	A1	home	грязный	брудний	Grīda ir netīra.	Пол грязный.	Підлога брудна.
+centrs	noun	A1	city	центр	центр	Mēs dzīvojam centrā.	Мы живём в центре.	Ми живемо в центрі.
+parks	noun	A1	city	парк	парк	Parkā ir daudz koku.	В парке много деревьев.	У парку багато дерев.
+stacija	noun	A1	city	вокзал, станция	вокзал, станція	Vilciens atiet no stacijas.	Поезд отходит от вокзала.	Потяг відходить від вокзалу.
+pietura	noun	A1	city	остановка	зупинка	Autobusa pietura ir pie mājas.	Автобусная остановка у дома.	Автобусна зупинка біля будинку.
+tramvajs	noun	A1	city	трамвай	трамвай	Brauc ar tramvaju numur septiņi.	Езжай на трамвае номер семь.	Їдь трамваєм номер сім.
+taksometrs	noun	A1	city	такси	таксі	Izsauksim taksometru.	Вызовем такси.	Викличмо таксі.
+velosipēds	noun	A1	city	велосипед	велосипед	Mēs braucam ar velosipēdu.	Мы едем на велосипеде.	Ми їдемо на велосипеді.
+banka	noun	A1	city	банк	банк	Banka ir slēgta.	Банк закрыт.	Банк зачинений.
+pasts	noun	A1	city	почта	пошта	Pasts strādā līdz sešiem.	Почта работает до шести.	Пошта працює до шостої.
+baznīca	noun	A1	city	церковь	церква	Vecā baznīca ir skaista.	Старая церковь красивая.	Стара церква гарна.
+muzejs	noun	A1	city	музей	музей	Muzejs ir slēgts pirmdienās.	Музей закрыт по понедельникам.	Музей зачинений по понеділках.
+teātris	noun	A1	leisure	театр	театр	Vakarā mēs ejam uz teātri.	Вечером мы идём в театр.	Увечері ми йдемо до театру.
+kino	noun	A1	leisure	кино	кіно	Iesim uz kino!	Пойдём в кино!	Ходімо в кіно!
+lielveikals	noun	A1	shopping	супермаркет	супермаркет	Lielveikals ir atvērts.	Супермаркет открыт.	Супермаркет відчинений.
+atvērts	adj	A1	city	открытый	відчинений	Veikals ir atvērts līdz desmitiem.	Магазин открыт до десяти.	Магазин відчинений до десятої.
+slēgts	adj	A1	city	закрытый	зачинений	Šodien aptieka ir slēgta.	Сегодня аптека закрыта.	Сьогодні аптека зачинена.
+tālu	adv	A1	city	далеко	далеко	Stacija ir tālu.	Вокзал далеко.	Вокзал далеко.
+tuvu	adv	A1	city	близко	близько	Veikals ir tuvu.	Магазин близко.	Магазин близько.
+pa labi	adv	A1	city	направо, справа	праворуч	Pēc tam pa labi.	Потом направо.	Потім праворуч.
+pa kreisi	adv	A1	city	налево, слева	ліворуч	Banka ir pa kreisi.	Банк слева.	Банк ліворуч.
+taisni	adv	A1	city	прямо	прямо	Ejiet taisni.	Идите прямо.	Ідіть прямо.
+vakar	adv	A1	time	вчера	учора	Vakar bija silti.	Вчера было тепло.	Учора було тепло.
+parīt	adv	A1	time	послезавтра	післязавтра	Parīt mēs braucam mājās.	Послезавтра мы едем домой.	Післязавтра ми їдемо додому.
+vakars	noun	A1	time	вечер	вечір	Vakarā mēs skatāmies filmu.	Вечером мы смотрим фильм.	Увечері ми дивимося фільм.
+pusdienlaiks	noun	A1	time	обеденное время, полдень	обідня пора, полудень	Pusdienlaikā kafejnīcā ir daudz cilvēku.	В обед в кафе много людей.	В обід у кафе багато людей.
+stunda	noun	A1	time	час; урок	година; урок	Brauciens ilgst vienu stundu.	Поездка длится один час.	Поїздка триває одну годину.
+minūte	noun	A1	time	минута	хвилина	Pagaidiet minūti, lūdzu.	Подождите минуту, пожалуйста.	Зачекайте хвилину, будь ласка.
+mēnesis	noun	A1	time	месяц	місяць	Kurss ilgst trīs mēnešus.	Курс длится три месяца.	Курс триває три місяці.
+pulkstenis	noun	A1	time	часы; час (о времени)	годинник; година (про час)	Cik ir pulkstenis?	Который час?	Котра година?
+pirmdiena	noun	A1	time	понедельник	понеділок	Pirmdienā sākas darbs.	В понедельник начинается работа.	У понеділок починається робота.
+otrdiena	noun	A1	time	вторник	вівторок	Otrdienā mums ir latviešu valoda.	Во вторник у нас латышский язык.	У вівторок у нас латиська мова.
+trešdiena	noun	A1	time	среда	середа	Tiekamies trešdien.	Встречаемся в среду.	Зустрінемося в середу.
+ceturtdiena	noun	A1	time	четверг	четвер	Ceturtdien ir koncerts.	В четверг концерт.	У четвер концерт.
+piektdiena	noun	A1	time	пятница	п’ятниця	Piektdienas vakarā mēs ejam uz kino.	В пятницу вечером мы идём в кино.	У п’ятницю ввечері ми йдемо в кіно.
+sestdiena	noun	A1	time	суббота	субота	Sestdien mēs strādājam dārzā.	В субботу мы работаем в саду.	У суботу ми працюємо в саду.
+svētdiena	noun	A1	time	воскресенье	неділя	Svētdien veikali strādā īsāk.	В воскресенье магазины работают меньше.	У неділю магазини працюють менше.
+janvāris	noun	A1	time	январь	січень	Janvārī ir auksti.	В январе холодно.	У січні холодно.
+februāris	noun	A1	time	февраль	лютий	Februārī bieži snieg.	В феврале часто идёт снег.	У лютому часто йде сніг.
+marts	noun	A1	time	март	березень	Martā sākas pavasaris.	В марте начинается весна.	У березні починається весна.
+aprīlis	noun	A1	time	апрель	квітень	Aprīlī kļūst siltāks.	В апреле становится теплее.	У квітні стає тепліше.
+maijs	noun	A1	time	май	травень	Maijā zied ceriņi.	В мае цветёт сирень.	У травні цвіте бузок.
+jūnijs	noun	A1	time	июнь	червень	Jūnijā ir Jāņi.	В июне Лиго.	У червні Ліго.
+jūlijs	noun	A1	time	июль	липень	Jūlijā mēs ejam uz jūru.	В июле мы ходим на море.	У липні ми ходимо на море.
+augusts	noun	A1	time	август	серпень	Augustā ir atvaļinājums.	В августе отпуск.	У серпні відпустка.
+septembris	noun	A1	time	сентябрь	вересень	Septembrī bērni iet skolā.	В сентябре дети идут в школу.	У вересні діти йдуть до школи.
+oktobris	noun	A1	time	октябрь	жовтень	Oktobrī bieži līst.	В октябре часто идёт дождь.	У жовтні часто йде дощ.
+novembris	noun	A1	time	ноябрь	листопад	Novembrī ir tumši.	В ноябре темно.	У листопаді темно.
+decembris	noun	A1	time	декабрь	грудень	Decembrī ir Ziemassvētki.	В декабре Рождество.	У грудні Різдво.
+pavasaris	noun	A1	time	весна	весна	Pavasarī viss zaļo.	Весной всё зеленеет.	Навесні все зеленіє.
+vasara	noun	A1	time	лето	літо	Vasarā ir silti.	Летом тепло.	Улітку тепло.
+rudens	noun	A1	time	осень	осінь	Rudenī lapas ir dzeltenas.	Осенью листья жёлтые.	Восени листя жовте.
+ziema	noun	A1	time	зима	зима	Ziemā ir daudz sniega.	Зимой много снега.	Узимку багато снігу.
+bieži	adv	A1	time	часто	часто	Mēs bieži braucam uz jūru.	Мы часто ездим на море.	Ми часто їздимо на море.
+reti	adv	A1	time	редко	рідко	Viņš reti zvana.	Он редко звонит.	Він рідко дзвонить.
+nekad	adv	A1	time	никогда	ніколи	Es nekad nedzeru kafiju vakarā.	Я никогда не пью кофе вечером.	Я ніколи не п’ю каву ввечері.
+drīz	adv	A1	time	скоро	скоро	Autobuss drīz būs.	Автобус скоро будет.	Автобус скоро буде.
+tad	adv	A1	time	тогда, потом	тоді, потім	Vispirms brokastis, tad darbs.	Сначала завтрак, потом работа.	Спочатку сніданок, потім робота.
+pēc tam	adv	A1	time	потом, после этого	потім, після цього	Pēc tam mēs ejam uz parku.	Потом мы идём в парк.	Потім ми йдемо в парк.
+katru dienu	adv	A1	time	каждый день	щодня	Es katru dienu mācos latviešu valodu.	Я каждый день учу латышский язык.	Я щодня вчу латиську мову.
+debesis	noun	A1	nature	небо	небо	Debesis ir zilas.	Небо голубое.	Небо блакитне.
+vējš	noun	A1	nature	ветер	вітер	Šodien ir stiprs vējš.	Сегодня сильный ветер.	Сьогодні сильний вітер.
+mākonis	noun	A1	nature	облако	хмара	Debesīs ir mākoņi.	На небе облака.	На небі хмари.
+grādi	noun	A1	nature	градусы	градуси	Ārā ir pieci grādi.	На улице пять градусов.	Надворі п’ять градусів.
+karsts	adj	A1	nature	жаркий, горячий	спекотний, гарячий	Vasarā ir karsti.	Летом жарко.	Улітку спекотно.
+līt	verb	A1	nature	идти (о дожде)	іти (про дощ)	Ārā līst.	На улице идёт дождь.	Надворі йде дощ.
+snigt	verb	A1	nature	идти (о снеге)	іти (про сніг)	Ārā snieg.	На улице идёт снег.	Надворі йде сніг.
+koks	noun	A1	nature	дерево	дерево	Pie mājas aug liels koks.	У дома растёт большое дерево.	Біля будинку росте велике дерево.
+zieds	noun	A1	nature	цветок	квітка	Šie ziedi ir tev.	Эти цветы тебе.	Ці квіти тобі.
+upe	noun	A1	nature	река	річка	Daugava ir liela upe.	Даугава — большая река.	Даугава — велика річка.
+pludmale	noun	A1	nature	пляж	пляж	Vasarā mēs ejam uz pludmali.	Летом мы ходим на пляж.	Улітку ми ходимо на пляж.
+lauki	noun	A1	nature	деревня, сельская местность	село, сільська місцевість	Vasarā mēs braucam uz laukiem.	Летом мы ездим в деревню.	Улітку ми їздимо в село.
+dzīvnieks	noun	A1	nature	животное	тварина	Kāds ir tavs mīļākais dzīvnieks?	Какое твоё любимое животное?	Яка твоя улюблена тварина?
+putns	noun	A1	nature	птица	птах	Putni dzied no rīta.	Птицы поют утром.	Птахи співають зранку.
+zirgs	noun	A1	nature	лошадь	кінь	Laukos ir zirgi.	В деревне есть лошади.	У селі є коні.
+govs	noun	A1	nature	корова	корова	Govs dod pienu.	Корова даёт молоко.	Корова дає молоко.
+balts	adj	A1	basics	белый	білий	Sniegs ir balts.	Снег белый.	Сніг білий.
+melns	adj	A1	basics	чёрный	чорний	Man ir melns kaķis.	У меня чёрный кот.	У мене чорний кіт.
+sarkans	adj	A1	basics	красный	червоний	Ābols ir sarkans.	Яблоко красное.	Яблуко червоне.
+zils	adj	A1	basics	синий, голубой	синій, блакитний	Jūra ir zila.	Море синее.	Море синє.
+zaļš	adj	A1	basics	зелёный	зелений	Zāle ir zaļa.	Трава зелёная.	Трава зелена.
+dzeltens	adj	A1	basics	жёлтый	жовтий	Banāns ir dzeltens.	Банан жёлтый.	Банан жовтий.
+brūns	adj	A1	basics	коричневый	коричневий	Viņam ir brūnas acis.	У него карие глаза.	У нього карі очі.
+pelēks	adj	A1	basics	серый	сірий	Šodien debesis ir pelēkas.	Сегодня небо серое.	Сьогодні небо сіре.
+rozā	adj	A1	basics	розовый	рожевий	Meitenei ir rozā kleita.	У девочки розовое платье.	У дівчинки рожева сукня.
+skaists	adj	A1	qualities	красивый	гарний	Rīga ir skaista pilsēta.	Рига — красивый город.	Рига — гарне місто.
+neglīts	adj	A1	qualities	некрасивый	негарний	Šī māja ir neglīta.	Этот дом некрасивый.	Цей будинок негарний.
+garš	adj	A1	qualities	длинный, высокий (о человеке)	довгий, високий (про людину)	Ceļš ir garš.	Дорога длинная.	Дорога довга.
+īss	adj	A1	qualities	короткий	короткий	Šī ir īsa iela.	Это короткая улица.	Це коротка вулиця.
+augsts	adj	A1	qualities	высокий	високий	Tā ir augsta māja.	Это высокий дом.	Це високий будинок.
+zems	adj	A1	qualities	низкий	низький	Galds ir zems.	Стол низкий.	Стіл низький.
+plats	adj	A1	qualities	широкий	широкий	Upe ir plata.	Река широкая.	Річка широка.
+šaurs	adj	A1	qualities	узкий	вузький	Vecrīgā ielas ir šauras.	В Старой Риге улицы узкие.	У Старій Ризі вулиці вузькі.
+smags	adj	A1	qualities	тяжёлый	важкий	Koferis ir smags.	Чемодан тяжёлый.	Валіза важка.
+ātrs	adj	A1	qualities	быстрый	швидкий	Vilciens ir ātrs.	Поезд быстрый.	Потяг швидкий.
+lēns	adj	A1	qualities	медленный	повільний	Internets ir lēns.	Интернет медленный.	Інтернет повільний.
+ātri	adv	A1	qualities	быстро	швидко	Viņš runā ātri.	Он говорит быстро.	Він говорить швидко.
+lēni	adv	A1	qualities	медленно	повільно	Lūdzu, runājiet lēni.	Пожалуйста, говорите медленно.	Будь ласка, говоріть повільно.
+tumšs	adj	A1	qualities	тёмный	темний	Ziemā ir tumšs vakars.	Зимой тёмный вечер.	Узимку темний вечір.
+gaišs	adj	A1	qualities	светлый	світлий	Istaba ir gaiša.	Комната светлая.	Кімната світла.
+pilns	adj	A1	qualities	полный	повний	Autobuss ir pilns.	Автобус полный.	Автобус повний.
+tukšs	adj	A1	qualities	пустой	порожній	Ledusskapis ir tukšs.	Холодильник пустой.	Холодильник порожній.
+svaigs	adj	A1	food	свежий	свіжий	Maize ir svaiga.	Хлеб свежий.	Хліб свіжий.
+salds	adj	A1	food	сладкий	солодкий	Kūka ir salda.	Торт сладкий.	Торт солодкий.
+labākais	adj	A1	qualities	лучший	найкращий	Tas ir labākais restorāns pilsētā.	Это лучший ресторан в городе.	Це найкращий ресторан у місті.
+pareizs	adj	A1	qualities	правильный	правильний	Atbilde ir pareiza.	Ответ правильный.	Відповідь правильна.
+nepareizs	adj	A1	qualities	неправильный	неправильний	Šis numurs ir nepareizs.	Этот номер неправильный.	Цей номер неправильний.
+interesants	adj	A1	qualities	интересный	цікавий	Grāmata ir interesanta.	Книга интересная.	Книжка цікава.
+jauks	adj	A1	qualities	милый, приятный	милий, приємний	Jauka diena!	Приятный день!	Приємний день!
+priecīgs	adj	A1	feelings	радостный	радісний	Bērni ir priecīgi.	Дети радостные.	Діти радісні.
+bēdīgs	adj	A1	feelings	грустный	сумний	Kāpēc viņš ir bēdīgs?	Почему он грустный?	Чому він сумний?
+mierīgs	adj	A1	feelings	спокойный	спокійний	Šeit ir mierīgi.	Здесь спокойно.	Тут спокійно.
+patīkams	adj	A1	feelings	приятный	приємний	Patīkami iepazīties!	Приятно познакомиться!	Приємно познайомитися!
+smieties	verb	A1	feelings	смеяться	сміятися	Bērni smejas.	Дети смеются.	Діти сміються.
+raudāt	verb	A1	feelings	плакать	плакати	Bērns raud.	Ребёнок плачет.	Дитина плаче.
+priecāties	verb	A1	feelings	радоваться	радіти	Mēs priecājamies jūs redzēt.	Мы рады вас видеть.	Ми раді вас бачити.
+darīt	verb	A1	actions	делать	робити	Ko tu dari?	Что ты делаешь?	Що ти робиш?
+taisīt	verb	A1	actions	делать, готовить	робити, готувати	Mamma taisa vakariņas.	Мама готовит ужин.	Мама готує вечерю.
+nākt	verb	A1	actions	приходить, идти (сюда)	приходити, іти (сюди)	Nāc šurp!	Иди сюда!	Іди сюди!
+sēdēt	verb	A1	actions	сидеть	сидіти	Mēs sēžam kafejnīcā.	Мы сидим в кафе.	Ми сидимо в кафе.
+stāvēt	verb	A1	actions	стоять	стояти	Mašīna stāv pie mājas.	Машина стоит у дома.	Машина стоїть біля будинку.
+gaidīt	verb	A1	actions	ждать	чекати	Mēs gaidām autobusu.	Мы ждём автобус.	Ми чекаємо на автобус.
+dot	verb	A1	actions	давать	давати	Dod man, lūdzu, ūdeni.	Дай мне, пожалуйста, воды.	Дай мені, будь ласка, води.
+ņemt	verb	A1	actions	брать	брати	Ņem lietussargu!	Возьми зонт!	Візьми парасольку!
+likt	verb	A1	actions	класть, ставить	класти, ставити	Liec grāmatu uz galda.	Положи книгу на стол.	Поклади книжку на стіл.
+atvērt	verb	A1	actions	открывать	відчиняти	Atver logu, lūdzu.	Открой окно, пожалуйста.	Відчини вікно, будь ласка.
+aizvērt	verb	A1	actions	закрывать	зачиняти	Aizver durvis!	Закрой дверь!	Зачини двері!
+sākt	verb	A1	actions	начинать	починати	Mēs sākam darbu deviņos.	Мы начинаем работу в девять.	Ми починаємо роботу о дев’ятій.
+beigt	verb	A1	actions	заканчивать	закінчувати	Mēs beidzam darbu sešos.	Мы заканчиваем работу в шесть.	Ми закінчуємо роботу о шостій.
+palīdzēt	verb	A1	actions	помогать	допомагати	Vai varu jums palīdzēt?	Могу вам помочь?	Можу вам допомогти?
+meklēt	verb	A1	actions	искать	шукати	Mēs meklējam dzīvokli.	Мы ищем квартиру.	Ми шукаємо квартиру.
+atrast	verb	A1	actions	находить	знаходити	Es nevaru atrast atslēgas.	Я не могу найти ключи.	Я не можу знайти ключі.
+varēt	verb	A1	actions	мочь	могти	Vai tu vari man palīdzēt?	Ты можешь мне помочь?	Ти можеш мені допомогти?
+vajadzēt	verb	A1	actions	нужно, надо	треба, потрібно	Man vajag jaunu telefonu.	Мне нужен новый телефон.	Мені потрібен новий телефон.
+mācīt	verb	A1	study	учить, преподавать	навчати, викладати	Viņa māca angļu valodu.	Она преподаёт английский язык.	Вона викладає англійську мову.
+klausīties	verb	A1	actions	слушать	слухати	Mēs klausāmies mūziku.	Мы слушаем музыку.	Ми слухаємо музику.
+dzirdēt	verb	A1	actions	слышать	чути	Vai tu mani dzirdi?	Ты меня слышишь?	Ти мене чуєш?
+skatīties	verb	A1	actions	смотреть	дивитися	Mēs skatāmies televizoru.	Мы смотрим телевизор.	Ми дивимося телевізор.
+teikt	verb	A1	communication	сказать, говорить	сказати, казати	Ko viņš teica?	Что он сказал?	Що він сказав?
+saukt	verb	A1	communication	звать, называть	кликати, називати	Kā tevi sauc?	Как тебя зовут?	Як тебе звати?
+dziedāt	verb	A1	leisure	петь	співати	Latvieši mīl dziedāt.	Латыши любят петь.	Латиші люблять співати.
+dejot	verb	A1	leisure	танцевать	танцювати	Mēs dejojam ballē.	Мы танцуем на балу.	Ми танцюємо на балу.
+spēlēt	verb	A1	leisure	играть	грати	Bērni spēlē futbolu.	Дети играют в футбол.	Діти грають у футбол.
+staigāt	verb	A1	actions	гулять, ходить	гуляти, ходити	Mēs staigājam pa parku.	Мы гуляем по парку.	Ми гуляємо парком.
+skriet	verb	A1	actions	бегать, бежать	бігати, бігти	Viņš skrien katru rītu.	Он бегает каждое утро.	Він бігає щоранку.
+mazgāt	verb	A1	home	мыть	мити	Mēs mazgājam traukus.	Мы моем посуду.	Ми миємо посуд.
+tīrīt	verb	A1	home	чистить, убирать	чистити, прибирати	Sestdien mēs tīrām māju.	В субботу мы убираем дом.	У суботу ми прибираємо в домі.
+celties	verb	A1	actions	вставать	вставати	Es ceļos septiņos.	Я встаю в семь.	Я встаю о сьомій.
+pārdot	verb	A1	shopping	продавать	продавати	Viņi pārdod māju.	Они продают дом.	Вони продають будинок.
+mazgāties	verb	A1	home	мыться	митися	Bērni mazgājas vannā.	Дети моются в ванне.	Діти миються у ванні.
+eiro	noun	A1	shopping	евро	євро	Kafija maksā trīs eiro.	Кофе стоит три евро.	Кава коштує три євро.
+centi	noun	A1	shopping	центы	центи	Piecdesmit centu.	Пятьдесят центов.	П’ятдесят центів.
+skaidra nauda	noun	A1	shopping	наличные	готівка	Man nav skaidras naudas.	У меня нет наличных.	У мене немає готівки.
+kase	noun	A1	shopping	касса	каса	Lūdzu, maksājiet kasē.	Пожалуйста, платите в кассе.	Будь ласка, платіть у касі.
+maiss	noun	A1	shopping	пакет	пакет	Vai jums vajag maisu?	Вам нужен пакет?	Вам потрібен пакет?
+iepirkties	verb	A1	shopping	делать покупки	робити покупки	Sestdien mēs iepērkamies.	В субботу мы делаем покупки.	У суботу ми робимо покупки.
+izmērs	noun	A1	shopping	размер	розмір	Kāds ir jūsu izmērs?	Какой у вас размер?	Який у вас розмір?
+dāvana	noun	A1	shopping	подарок	подарунок	Šī dāvana ir tev.	Этот подарок тебе.	Цей подарунок тобі.
+kilograms	noun	A1	shopping	килограмм	кілограм	Kilogramu ābolu, lūdzu.	Килограмм яблок, пожалуйста.	Кілограм яблук, будь ласка.
+litrs	noun	A1	shopping	литр	літр	Litrs piena maksā vienu eiro.	Литр молока стоит один евро.	Літр молока коштує одне євро.
+darba diena	noun	A1	work	рабочий день	робочий день	Darba diena sākas deviņos.	Рабочий день начинается в девять.	Робочий день починається о дев’ятій.
+profesija	noun	A1	work	профессия	професія	Kāda ir jūsu profesija?	Какая у вас профессия?	Яка у вас професія?
+priekšnieks	noun	A1	work	начальник	начальник	Priekšnieks ir sapulcē.	Начальник на совещании.	Начальник на нараді.
+firma	noun	A1	work	фирма	фірма	Viņš strādā lielā firmā.	Он работает в большой фирме.	Він працює у великій фірмі.
+dators	noun	A1	tech	компьютер	комп’ютер	Mans dators ir vecs.	Мой компьютер старый.	Мій комп’ютер старий.
+internets	noun	A1	tech	интернет	інтернет	Vai šeit ir internets?	Здесь есть интернет?	Тут є інтернет?
+e-pasts	noun	A1	tech	электронная почта, имейл	електронна пошта, імейл	Uzrakstiet man e-pastu.	Напишите мне имейл.	Напишіть мені імейл.
+numurs	noun	A1	tech	номер	номер	Kāds ir tavs telefona numurs?	Какой у тебя номер телефона?	Який у тебе номер телефону?
+foto	noun	A1	tech	фото	фото	Vai drīkst uztaisīt foto?	Можно сделать фото?	Можна зробити фото?
+televizors	noun	A1	tech	телевизор	телевізор	Televizors ir dzīvojamā istabā.	Телевизор в гостиной.	Телевізор у вітальні.
+mūzika	noun	A1	leisure	музыка	музика	Man patīk latviešu mūzika.	Мне нравится латышская музыка.	Мені подобається латиська музика.
+filma	noun	A1	leisure	фильм	фільм	Šī filma ir interesanta.	Этот фильм интересный.	Цей фільм цікавий.
+dziesma	noun	A1	leisure	песня	пісня	Šī ir skaista dziesma.	Это красивая песня.	Це гарна пісня.
+sports	noun	A1	leisure	спорт	спорт	Sports ir veselīgs.	Спорт полезен.	Спорт корисний.
+futbols	noun	A1	leisure	футбол	футбол	Zēni spēlē futbolu.	Мальчики играют в футбол.	Хлопці грають у футбол.
+spēle	noun	A1	leisure	игра	гра	Bērniem patīk šī spēle.	Детям нравится эта игра.	Дітям подобається ця гра.
+brīvais laiks	noun	A1	leisure	свободное время	вільний час	Ko tu dari brīvajā laikā?	Что ты делаешь в свободное время?	Що ти робиш у вільний час?
+svētki	noun	A1	leisure	праздник	свято	Jāņi ir lieli svētki.	Лиго — большой праздник.	Ліго — велике свято.
+dzimšanas diena	noun	A1	leisure	день рождения	день народження	Daudz laimes dzimšanas dienā!	С днём рождения!	З днем народження!
+ballīte	noun	A1	leisure	вечеринка	вечірка	Sestdien ir ballīte.	В субботу вечеринка.	У суботу вечірка.
+atvaļinājums	noun	A1	travel	отпуск	відпустка	Augustā man ir atvaļinājums.	В августе у меня отпуск.	У серпні в мене відпустка.
+pase	noun	A1	travel	паспорт	паспорт	Jūsu pasi, lūdzu.	Ваш паспорт, пожалуйста.	Ваш паспорт, будь ласка.
+koferis	noun	A1	travel	чемодан	валіза	Koferis ir pilns.	Чемодан полный.	Валіза повна.
+lidmašīna	noun	A1	travel	самолёт	літак	Lidmašīna lido uz Londonu.	Самолёт летит в Лондон.	Літак летить до Лондона.
+kuģis	noun	A1	travel	корабль, паром	корабель, пором	Mēs braucam ar kuģi uz Stokholmu.	Мы плывём на пароме в Стокгольм.	Ми пливемо поромом до Стокгольма.
+ceļš	noun	A1	travel	дорога, путь	дорога, шлях	Ceļš uz jūru ir garš.	Дорога к морю длинная.	Дорога до моря довга.
+lidot	verb	A1	travel	летать, лететь	літати, летіти	Mēs lidojam uz Kijivu.	Мы летим в Киев.	Ми летимо до Києва.
+klase	noun	A1	study	класс	клас	Klasē ir divdesmit skolēnu.	В классе двадцать учеников.	У класі двадцять учнів.
+universitāte	noun	A1	study	университет	університет	Viņa mācās universitātē.	Она учится в университете.	Вона навчається в університеті.
+kurss	noun	A1	study	курс	курс	Es eju uz latviešu valodas kursu.	Я хожу на курс латышского языка.	Я ходжу на курс латиської мови.
+nodarbība	noun	A1	study	занятие	заняття	Nodarbība sākas sešos.	Занятие начинается в шесть.	Заняття починається о шостій.
+vārdnīca	noun	A1	study	словарь	словник	Man vajag vārdnīcu.	Мне нужен словарь.	Мені потрібен словник.
+burtnīca	noun	A1	study	тетрадь	зошит	Uzrakstiet to burtnīcā.	Напишите это в тетради.	Напишіть це в зошиті.
+pildspalva	noun	A1	study	ручка	ручка	Vai jums ir pildspalva?	У вас есть ручка?	У вас є ручка?
+zīmulis	noun	A1	study	карандаш	олівець	Bērns zīmē ar zīmuli.	Ребёнок рисует карандашом.	Дитина малює олівцем.
+jautājums	noun	A1	study	вопрос	питання	Man ir jautājums.	У меня есть вопрос.	У мене є питання.
+atbilde	noun	A1	study	ответ	відповідь	Paldies par atbildi.	Спасибо за ответ.	Дякую за відповідь.
+vingrinājums	noun	A1	study	упражнение	вправа	Izpildiet vingrinājumu.	Выполните упражнение.	Виконайте вправу.
+mājasdarbs	noun	A1	study	домашнее задание	домашнє завдання	Bērni pilda mājasdarbu.	Дети делают домашнее задание.	Діти роблять домашнє завдання.
+teikums	noun	A1	study	предложение	речення	Izlasiet teikumu.	Прочитайте предложение.	Прочитайте речення.
+burts	noun	A1	study	буква	літера	Latviešu alfabētā ir 33 burti.	В латышском алфавите 33 буквы.	У латиському алфавіті 33 літери.
+zīmēt	verb	A1	study	рисовать	малювати	Bērni zīmē māju.	Дети рисуют дом.	Діти малюють будинок.
+atkārtot	verb	A1	study	повторять	повторювати	Lūdzu, atkārtojiet!	Пожалуйста, повторите!	Будь ласка, повторіть!
+tulkot	verb	A1	study	переводить	перекладати	Vai varat iztulkot šo vārdu?	Можете перевести это слово?	Можете перекласти це слово?
+saruna	noun	A1	communication	разговор	розмова	Tā bija laba saruna.	Это был хороший разговор.	Це була добра розмова.
+vēstule	noun	A1	communication	письмо	лист	Es rakstu vēstuli.	Я пишу письмо.	Я пишу листа.
+sveicināt	verb	A1	communication	приветствовать	вітати	Sveicini mammu!	Передай привет маме!	Передай привіт мамі!
+iepazīties	verb	A1	communication	знакомиться	знайомитися	Mēs iepazināmies darbā.	Мы познакомились на работе.	Ми познайомилися на роботі.
+domāt	verb	A1	actions	думать	думати	Ko tu domā?	Что ты думаешь?	Що ти думаєш?
+justies	verb	A1	feelings	чувствовать себя	почуватися	Kā jūs jūtaties?	Как вы себя чувствуете?	Як ви почуваєтеся?
+mainīt	verb	A1	actions	менять	міняти	Mēs mainām plānus.	Мы меняем планы.	Ми змінюємо плани.
+nopirkt	verb	A1	shopping	купить	купити	Mēs nopirkām jaunu dīvānu.	Мы купили новый диван.	Ми купили новий диван.
+pagaidīt	verb	A1	actions	подождать	зачекати	Pagaidi mazliet!	Подожди немного!	Зачекай трохи!
+atnākt	verb	A1	actions	прийти	прийти	Rīt atnāks meistars.	Завтра придёт мастер.	Завтра прийде майстер.
+aiziet	verb	A1	actions	уйти, сходить	піти, сходити	Aiziesim uz veikalu.	Сходим в магазин.	Сходімо в магазин.
+atbraukt	verb	A1	travel	приехать	приїхати	Vecāki atbrauks rīt.	Родители приедут завтра.	Батьки приїдуть завтра.
+aizbraukt	verb	A1	travel	уехать	поїхати	Vilciens jau aizbrauca.	Поезд уже уехал.	Потяг уже поїхав.
+atgriezties	verb	A1	travel	возвращаться	повертатися	Mēs atgriezīsimies vakarā.	Мы вернёмся вечером.	Ми повернемося ввечері.
+paņemt	verb	A1	actions	взять	взяти	Paņem lietussargu.	Возьми зонт.	Візьми парасольку.
+nest	verb	A1	actions	нести	нести	Viņš nes koferi.	Он несёт чемодан.	Він несе валізу.
+vest	verb	A1	actions	везти, вести	везти, вести	Tētis ved bērnus uz skolu.	Папа везёт детей в школу.	Тато везе дітей до школи.
+saņemt	verb	A1	actions	получать	отримувати	Mēs saņēmām vēstuli.	Мы получили письмо.	Ми отримали листа.
+sūtīt	verb	A1	communication	посылать, отправлять	надсилати, відправляти	Es sūtu ziņu draugam.	Я отправляю сообщение другу.	Я надсилаю повідомлення другові.
+rādīt	verb	A1	actions	показывать	показувати	Parādiet, lūdzu, karti.	Покажите, пожалуйста, карту.	Покажіть, будь ласка, карту.
+mēģināt	verb	A1	actions	пробовать, пытаться	пробувати, намагатися	Mēģini vēlreiz!	Попробуй ещё раз!	Спробуй ще раз!
+gatavs	adj	A1	qualities	готовый	готовий	Vakariņas ir gatavas.	Ужин готов.	Вечеря готова.
+brīvs	adj	A1	qualities	свободный	вільний	Vai šī vieta ir brīva?	Это место свободно?	Це місце вільне?
+vieta	noun	A1	basics	место	місце	Šeit ir laba vieta.	Здесь хорошее место.	Тут гарне місце.
+lieta	noun	A1	basics	вещь, дело	річ, справа	Kur ir manas lietas?	Где мои вещи?	Де мої речі?
+problēma	noun	A1	basics	проблема	проблема	Nav problēmu!	Нет проблем!	Немає проблем!
+daļa	noun	A1	basics	часть	частина	Pirmā daļa ir viegla.	Первая часть лёгкая.	Перша частина легка.
+gabals	noun	A1	basics	кусок	шматок	Gabalu kūkas, lūdzu.	Кусок торта, пожалуйста.	Шматок торта, будь ласка.
+pāris	noun	A1	basics	пара; несколько	пара; кілька	Pēc pāris minūtēm.	Через пару минут.	За кілька хвилин.
+mazliet	adv	A1	basics	немного	трохи	Es runāju mazliet latviski.	Я немного говорю по-латышски.	Я трохи розмовляю латиською.
+pārāk	adv	A1	basics	слишком	занадто	Tas ir pārāk dārgi.	Это слишком дорого.	Це занадто дорого.
+kopš	prep	A1	time	с (о времени)	з (про час)	Mēs dzīvojam Rīgā kopš pavasara.	Мы живём в Риге с весны.	Ми живемо в Ризі з весни.
+starp	prep	A1	basics	между	між	Banka ir starp veikalu un aptieku.	Банк между магазином и аптекой.	Банк між магазином і аптекою.
+blakus	adv	A1	basics	рядом	поруч	Aptieka ir blakus.	Аптека рядом.	Аптека поруч.
+priekšā	adv	A1	basics	впереди, перед	попереду, перед	Mājas priekšā ir mašīna.	Перед домом машина.	Перед будинком машина.
+aiz	prep	A1	basics	за	за	Parks ir aiz skolas.	Парк за школой.	Парк за школою.
+virs	prep	A1	basics	над	над	Virs galda ir lampa.	Над столом лампа.	Над столом лампа.
+zem	prep	A1	basics	под	під	Kaķis ir zem gultas.	Кот под кроватью.	Кіт під ліжком.
+iekšā	adv	A1	basics	внутри	всередині	Iekšā ir silti.	Внутри тепло.	Усередині тепло.
+ārā	adv	A1	basics	на улице, снаружи	надворі, назовні	Ārā ir auksti.	На улице холодно.	Надворі холодно.
+mājās	adv	A1	home	дома; домой	вдома; додому	Mēs esam mājās.	Мы дома.	Ми вдома.
+augšā	adv	A1	basics	наверху	нагорі	Guļamistaba ir augšā.	Спальня наверху.	Спальня нагорі.
+lejā	adv	A1	basics	внизу	внизу	Virtuve ir lejā.	Кухня внизу.	Кухня внизу.
+nu	int	A1	communication	ну	ну	Nu, kā iet?	Ну, как дела?	Ну, як справи?
+protams	adv	A1	communication	конечно	звісно	Protams, es palīdzēšu.	Конечно, я помогу.	Звісно, я допоможу.
+diemžēl	adv	A1	communication	к сожалению	на жаль	Diemžēl es nevaru.	К сожалению, я не могу.	На жаль, я не можу.
+apsveicu	int	A1	communication	поздравляю	вітаю	Apsveicu ar jauno darbu!	Поздравляю с новой работой!	Вітаю з новою роботою!
+priecīgus Ziemassvētkus	int	A1	communication	с Рождеством	з Різдвом	Priecīgus Ziemassvētkus un laimīgu Jauno gadu!	С Рождеством и счастливого Нового года!	З Різдвом і щасливого Нового року!
+nozīmēt	verb	A1	study	значить, означать	означати	Ko tas nozīmē?	Что это значит?	Що це означає?
+zeme	noun	A1	nature	земля	земля	Zeme ir mitra pēc lietus.	Земля влажная после дождя.	Земля волога після дощу.
+akmens	noun	A1	nature	камень	камінь	Pludmalē ir daudz akmeņu.	На пляже много камней.	На пляжі багато каміння.
+sala	noun	A1	nature	остров	острів	Viņi dzīvo uz salas.	Они живут на острове.	Вони живуть на острові.
+zāle	noun	A1	nature	трава	трава	Bērni sēž zālē.	Дети сидят на траве.	Діти сидять на траві.
+lapa	noun	A1	nature	лист; страница	листок; сторінка	Rudenī lapas krīt.	Осенью листья падают.	Восени листя падає.
+mēness	noun	A1	nature	луна	місяць (на небі)	Šonakt mēness ir pilns.	Сегодня ночью полная луна.	Сьогодні вночі повний місяць.
+zvaigzne	noun	A1	nature	звезда	зірка	Debesīs ir daudz zvaigžņu.	На небе много звёзд.	На небі багато зірок.
+uguns	noun	A1	nature	огонь	вогонь	Uguns ir karsts.	Огонь горячий.	Вогонь гарячий.
+gaiss	noun	A1	nature	воздух	повітря	Laukos ir svaigs gaiss.	В деревне свежий воздух.	У селі свіже повітря.
+ēka	noun	A1	city	здание	будівля	Šī ēka ir ļoti veca.	Это здание очень старое.	Ця будівля дуже стара.
+tilts	noun	A1	city	мост	міст	Pār Daugavu ir pieci tilti.	Через Даугаву пять мостов.	Через Даугаву п’ять мостів.
+laukums	noun	A1	city	площадь	площа	Rātslaukumā ir Melngalvju nams.	На Ратушной площади Дом Черноголовых.	На Ратушній площі Будинок Чорноголових.
+krustojums	noun	A1	city	перекрёсток	перехрестя	Pie krustojuma pagriezieties pa labi.	На перекрёстке поверните направо.	На перехресті поверніть праворуч.
+policija	noun	A1	city	полиция	поліція	Zvaniet policijai!	Звоните в полицию!	Телефонуйте в поліцію!
+bibliotēka	noun	A1	city	библиотека	бібліотека	Bibliotēka ir klusa.	В библиотеке тихо.	У бібліотеці тихо.
+pārdevējs	noun	A1	work	продавец	продавець	Pārdevējs ir laipns.	Продавец вежливый.	Продавець ввічливий.
+šoferis	noun	A1	work	водитель	водій	Autobusa šoferis gaida.	Водитель автобуса ждёт.	Водій автобуса чекає.
+pavārs	noun	A1	work	повар	кухар	Pavārs gatavo zupu.	Повар готовит суп.	Кухар готує суп.
+inženieris	noun	A1	work	инженер	інженер	Viņš ir inženieris.	Он инженер.	Він інженер.
+medmāsa	noun	A1	work	медсестра	медсестра	Medmāsa mēra temperatūru.	Медсестра меряет температуру.	Медсестра міряє температуру.
+policists	noun	A1	work	полицейский	поліцейський	Policists palīdz tūristiem.	Полицейский помогает туристам.	Поліцейський допомагає туристам.
+tūrists	noun	A1	travel	турист	турист	Vasarā Rīgā ir daudz tūristu.	Летом в Риге много туристов.	Улітку в Ризі багато туристів.
+ārzemes	noun	A1	travel	заграница	закордон	Viņš strādā ārzemēs.	Он работает за границей.	Він працює за кордоном.
+mājaslapa	noun	A1	tech	сайт	сайт	Informācija ir mājaslapā.	Информация на сайте.	Інформація на сайті.
+parole	noun	A1	tech	пароль	пароль	Ievadiet paroli.	Введите пароль.	Введіть пароль.
+ziņas	noun	A1	communication	новости	новини	Vakarā mēs skatāmies ziņas.	Вечером мы смотрим новости.	Увечері ми дивимося новини.
+avīze	noun	A1	communication	газета	газета	Vectēvs lasa avīzi.	Дедушка читает газету.	Дідусь читає газету.
+žurnāls	noun	A1	communication	журнал	журнал	Uz galda ir žurnāls.	На столе журнал.	На столі журнал.
+bilde	noun	A1	leisure	картина, фото	картина, фото	Šī bilde ir skaista.	Эта картина красивая.	Ця картина гарна.
+gribēties	verb	A1	feelings	хотеться	хотітися	Man gribas ēst.	Мне хочется есть.	Мені хочеться їсти.
+garšot	verb	A1	food	нравиться (на вкус)	смакувати	Vai zupa garšo?	Суп нравится?	Суп смакує?
+cept	verb	A1	food	печь, жарить	пекти, смажити	Vecmāmiņa cep maizi.	Бабушка печёт хлеб.	Бабуся пече хліб.
+vārīt	verb	A1	food	варить	варити	Mēs vārām zupu.	Мы варим суп.	Ми варимо суп.
+pusdienot	verb	A1	food	обедать	обідати	Mēs pusdienojam divpadsmitos.	Мы обедаем в двенадцать.	Ми обідаємо о дванадцятій.
+brokastot	verb	A1	food	завтракать	снідати	Mēs brokastojam septiņos.	Мы завтракаем в семь.	Ми снідаємо о сьомій.
+vakariņot	verb	A1	food	ужинать	вечеряти	Šovakar mēs vakariņojam ārā.	Сегодня вечером мы ужинаем вне дома.	Сьогодні ввечері ми вечеряємо поза домом.
+ceļot	verb	A1	travel	путешествовать	подорожувати	Mēs mīlam ceļot.	Мы любим путешествовать.	Ми любимо подорожувати.
+atpūta	noun	A1	leisure	отдых	відпочинок	Mums vajag atpūtu.	Нам нужен отдых.	Нам потрібен відпочинок.
+prieks	noun	A1	feelings	радость	радість	Ar prieku!	С радостью!	З радістю!
+mīlestība	noun	A1	feelings	любовь	любов	Mīlestība ir svarīga.	Любовь важна.	Любов важлива.
+svarīgs	adj	A1	qualities	важный	важливий	Tas ir svarīgs jautājums.	Это важный вопрос.	Це важливе питання.
+pazīstams	adj	A1	qualities	знакомый, известный	знайомий, відомий	Šī dziesma ir pazīstama.	Эта песня знакома.	Ця пісня знайома.
+nākamais	adj	A1	time	следующий	наступний	Nākamajā nedēļā mēs braucam uz jūru.	На следующей неделе мы едем на море.	Наступного тижня ми їдемо на море.
+pagājušais	adj	A1	time	прошлый	минулий	Pagājušajā gadā mēs bijām Itālijā.	В прошлом году мы были в Италии.	Минулого року ми були в Італії.
+pēdējais	adj	A1	time	последний	останній	Šis ir pēdējais autobuss.	Это последний автобус.	Це останній автобус.
+vienīgais	adj	A1	basics	единственный	єдиний	Tas ir vienīgais veikals ciemā.	Это единственный магазин в посёлке.	Це єдиний магазин у селищі.

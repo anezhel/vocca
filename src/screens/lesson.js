@@ -10,8 +10,10 @@ import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
 import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
+// Ссылка «Граматика» под примером — только у курса с грамматикой (у латышского её пока нет, 11.12.2026)
+const gramOn = () => !!getCourse(getState().course).grammar;
 import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
-import { LEVELS, exShown } from '../content/index.js';
+import { LEVELS, exShown, getCourse } from '../content/index.js';
 import { phraseForms } from '../core/forms.js';
 
 export function Lesson({ course, route, go, back , toast }) {
@@ -325,9 +327,9 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
   const mainEx = ownCard ? own.map((e) => ({ e })) : ex.filter((x) => x.main);
   const groups = rel.map((r) => ({ r, ex: ex.filter((x) => !x.main && x.r === r) })).filter((g) => g.ex.length);
   const card = (title, list, hlw, extra) => html`<div class="card card--lesson"><${Overline}>${title}</${Overline}>
-    <div class="examples">${list.map(({ e }) => html`<${Example} ex=${e} hl=${hlw} gram />`)}</div></div>`;
+    <div class="examples">${list.map(({ e }) => html`<${Example} ex=${e} hl=${hlw} gram=${gramOn()} />`)}</div></div>`;
   const cards = [
-    verb && html`<${VerbExamplesCard} v=${verb} gram />`,
+    verb && html`<${VerbExamplesCard} v=${verb} gram=${gramOn()} />`,
     mainEx.length > 0 && card(t('lesson.basicUse'), mainEx, [w.w]),
     // lessonTitle — своя подпись карточки в занятии вместо названия добірки («Сочетания с do» вместо «Make, do, take, have»); слово — жирным
     ...groups.map(({ r, ex: gex }) => card(r.g.lessonTitle ? titleBold(L(r.g.lessonTitle, { word: w.w }), w.w) : L(r.g.title), gex, hl)),
