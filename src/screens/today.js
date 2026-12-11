@@ -11,7 +11,7 @@ import { dayGoal, practicePrefs } from '../core/session.js';
 const LEVEL_DONE = 0.8;   // доля выученных слов уровня, с которой он показывается в чипе
 import { GROUP_TYPES } from '../groups/index.js';
 import { learnedStats, streak, todayStats } from '../core/stats.js';
-import { Screen, Title, Button, Icon, Stat, Modal, cx } from '../ui/kit.js';
+import { Screen, Title, Button, Icon, Stat, Modal, cx, SpringButton } from '../ui/kit.js';
 
 // Вид «Практика» при возврате (просьба дизайнера, 26.11.2026): открыли добірку из раскрытых «Добірки слів» / «Граматика»,
 // закрыли крестиком — те же блоки и темы раскрыты, прокрутка та же. Помним для этой «Практика» в стеке (route.n): переход
@@ -141,6 +141,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   const open3 = (g, k) => (GROUP_TYPES[g.type].Screen ? go('group', { group: g.id })
     : go('collection', { groups: [g.id], size, review: k === 'done' }));
   const chev = (on) => html`<${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${20} />`;
+  const CHEV = '.chev-ib';   // шеврон строки пружинит при нажатии на строку (11.12.2026)
   const tap = () => (blocks.length ? setOpen(!open) : soon && toast && toast(t(soon)));
   // «Тренажер»: в «Добірках слів» — тренажёр «3 форми дієслів» (3.14; решение дизайнера, 25.11.2026 — раньше открывался с 3.12),
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
@@ -152,33 +153,33 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
       if (b.aspect) { const pres = b.aspect.find((x) => /^Present /.test(x.rule.name)) || b.aspect[0];
         return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
-          <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: b.aspect.map((x) => x.g.id), from: pres.rule.id, review: true, tabs: true,
-            only: b.aspect.map((x) => x.rule.id), labels: b.labels, title: b.title })}>${t('groups.learn')}</button></div></div>`; }
+          <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: b.aspect.map((x) => x.g.id), from: pres.rule.id, review: true, tabs: true,
+            only: b.aspect.map((x) => x.rule.id), labels: b.labels, title: b.title })}>${t('groups.learn')}</${SpringButton}></div></div>`; }
       // тема с табами (Articles): вместо раскрытия — «Вчити», один экран с переключателем правил вверху (10.12.2026, Figma 2.1c, 3.16a)
       if (b.tabs) { const { g, rule } = b.items[0]; return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
-          <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: [g.id], from: rule.id, review: true, tabs: true })}>${t('groups.learn')}</button></div></div>`; }
+          <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: [g.id], from: rule.id, review: true, tabs: true })}>${t('groups.learn')}</${SpringButton}></div></div>`; }
       // тема без вложенности (Pronouns): «Вчити» сразу у темы, открывает её единственную добірку (10.12.2026, Figma 2.1c)
       if (b.direct) { const { g, k } = b.items[0]; return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
-          <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => open3(g, k)}>${t('groups.learn')}</button></div></div>`; }
+          <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => open3(g, k)}>${t('groups.learn')}</${SpringButton}></div></div>`; }
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
-        <button class="coll-block__head" aria-expanded=${on} onClick=${() => setShown(on ? {} : { [b.id]: true })}>
+        <${SpringButton} cls="coll-block__head" part=${CHEV} delay=${0} aria-expanded=${on} onClick=${() => setShown(on ? {} : { [b.id]: true })}>
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
-          <span class="ib ib--grey" style="--ib:40px">${chev(on)}</span></button>
+          <span class="ib ib--grey chev-ib" style="--ib:40px">${chev(on)}</span></${SpringButton}>
         ${on && html`<div class="coll-rows">${b.items.map(({ g, s, k, rule }, i) => html`${rule && rule.head && rule.head !== (b.items[i - 1] || {}).rule?.head && html`<div key=${'h' + rule.head} class="coll-sub t-overline">${rule.head}</div>`}<div key=${rule ? rule.id : g.id} class="coll-row">
           <div class="coll-row__head"><div class="coll-row__text"><span class="t-label-16-strong">${rule ? rule.short : L(g.title)}</span>
             ${!rule && html`<span class="t-label-12-medium muted">${t('groups.learnedOf', { a: s.learned, b: s.total })}</span>`}</div>
-            <button class="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => (rule ? go('collection', { groups: [g.id], from: rule.id, review: true }) : open3(g, k))}>${t('groups.learn')}</button></div>
+            <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => (rule ? go('collection', { groups: [g.id], from: rule.id, review: true }) : open3(g, k))}>${t('groups.learn')}</${SpringButton}></div>
         </div>`)}</div>`}
       </div>`;
   };
   // строка и раскрытые темы — одной группой: между ними 1 px (с 05.12.2026; было 2), как в макете 2.1a (а не 20, как между блоками экрана)
-  return html`<div class="colls-wrap"><button class=${cx('choice-row', tone && 'choice-row--' + tone, open && 'is-open')} aria-expanded=${open} onClick=${tap}>
+  return html`<div class="colls-wrap"><${SpringButton} cls=${cx('choice-row', tone && 'choice-row--' + tone, open && 'is-open')} part=${CHEV} delay=${0} aria-expanded=${open} onClick=${tap}>
       <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
       <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
-      <span class="ib ib--outline" style="--ib:40px">${chev(open)}</span></button>
+      <span class="ib ib--outline chev-ib" style="--ib:40px">${chev(open)}</span></${SpringButton}>
     ${open && html`<div class=${cx('colls', tone && 'colls--' + tone)}>${section === 'grammar'
       // «Граматика» — по уровням (решение дизайнера, 30.11.2026): заголовок «Рівень A1» со счётчиком тем и шевроном, сворачивается;
       // внутри — темы этого уровня (уровень темы — самый низкий из её правил). Пустые уровни не показываем.
@@ -186,9 +187,9 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
       ? html`<div class="coll-levels">${LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => {
         const lo = !!lvOpen[l];
         return html`<div key=${'lv' + l} class="card coll-list coll-level">
-          <button class="coll-block__head coll-level__head" aria-expanded=${lo} onClick=${() => setLv(lo ? {} : { [l]: true })}>
+          <${SpringButton} cls="coll-block__head coll-level__head" part=${CHEV} delay=${0} aria-expanded=${lo} onClick=${() => setLv(lo ? {} : { [l]: true })}>
             <span class="t-label-16-strong">${t('today.level', { l })}</span><span class="grow"></span>
-            <span class="ib ib--grey" style="--ib:40px">${chev(lo)}</span></button>
+            <span class="ib ib--grey chev-ib" style="--ib:40px">${chev(lo)}</span></${SpringButton}>
           ${lo && bs.map(block)}</div>`;
       })}</div>`
       // «Добірки слів» и «Часи» — каждая тема своей карточкой, как уровни «Граматики» (просьба дизайнера, 09.12.2026; было — одна карточка с линиями)

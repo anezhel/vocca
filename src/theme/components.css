@@ -768,3 +768,4 @@ button.card { width: 100%; text-align: left; }
 @keyframes time-pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 .wheel--pop { margin: 0; }
 .wheel--pop .wheel__col { width: 72px; }
+.chev-ib:active, .pill-btn:active { transform: none; }   /* сжатие рисует пружинка (SpringButton, 11.12.2026) */
