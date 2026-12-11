@@ -777,3 +777,9 @@ button.card { width: 100%; text-align: left; }
 /* «Як утворюється»: части примера по формуле времени (do / does, -s, am / is / are, -ing…) — фиолетовым (11.12.2026) */
 .fhl { color: var(--level-a2-text); }
 .muted .fhl { font-weight: 600; }
+
+/* Экран правила (11.12.2026): название → перевод в 1,5 раза ближе (11 → 7), под переводом до края — 39 (было 26);
+   остальные карточки — сверху и снизу 27 (было 18), по бокам 20, как у карточки правила */
+.rule .word-main { padding-bottom: 39px; }
+.rule .word-main .t-translation-m { margin-top: -9px; }
+.rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
