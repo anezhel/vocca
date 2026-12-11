@@ -710,6 +710,18 @@ button.card { width: 100%; text-align: left; }
 .words-search--small .search, .nav-small--words .filter-btn { background: var(--bg-canvas); box-shadow: none; }
 /* «Про застосунок» и «Політика конфіденційності» (10.12.2026) */
 .about-card { display: flex; flex-direction: column; gap: var(--space-8); margin-bottom: var(--space-16); }
+/* «Про застосунок» (12.12.2026, Figma 4.2j): иконка с розовым свечением, название, слоган, вступление, карточка возможностей */
+.about-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: var(--space-8); }
+.about-icon { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 12px 40px rgba(240, 130, 220, .45); }
+.about-name { margin-top: var(--space-20); }
+.about-tag { margin-top: var(--space-6); color: var(--text-secondary); }
+.about-intro { margin: var(--space-24) var(--space-4) var(--space-24); }
+.about-intro b { font-weight: 600; }
+.about-feats { display: flex; flex-direction: column; gap: var(--space-20); }
+.about-feat { display: flex; align-items: flex-start; gap: var(--space-14); }
+.about-feat__ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--text-primary); }
+.about-feat__text { display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
+.about-ver { margin: var(--space-16) 0 0; text-align: center; }
 .privacy-text { display: flex; flex-direction: column; gap: var(--space-12); }
 .privacy-text p, .about-card p { margin: 0; }
 
