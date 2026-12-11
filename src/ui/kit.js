@@ -423,7 +423,7 @@ export function Mark({ text, hl = [], tap, active, onTap }) {
   if (!tap) return parts.map((p) => (typeof p === 'string' ? p : html`<b class="mark">${p.b}</b>`));
   // каждое слово нажимается (04.12.2026): <span class="tw"> с номером; нажатое — жёлтое (bg/accent)
   let n = 0;
-  const words = (str) => str.split(/([ap]\.m\.|[A-Za-zÀ-ÿ’'][A-Za-zÀ-ÿ’'-]*)/i).map((x, i) => {   // a.m. / p.m. — одним словом (10.12.2026)
+  const words = (str) => str.split(/([ap]\.m\.|[A-Za-zÀ-ɏ’'][A-Za-zÀ-ɏ’'-]*)/i).map((x, i) => {   // a.m. / p.m. — одним словом (10.12.2026)
     if (!(i % 2)) return x;
     const k = n++;
     return html`<span class=${cx('tw', active === k && 'tw--on')} data-tw=${k} onClick=${(e) => { e.stopPropagation(); onTap(k, x, e.currentTarget); }}>${x}</span>`;
@@ -454,7 +454,7 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
     if (tip && tip.k === k) return setTip(null);
     // нажатое слово ещё и произносится (просьба дизайнера, 06.12.2026) — вместо кнопки озвучки всего предложения
     // одиночную заглавную (I) iPhone читает как «capital I» — произносим строчной (06.12.2026)
-    const say = word.replace(/[^A-Za-z’' -]/g, '').trim();
+    const say = word.replace(/[^A-Za-zÀ-ɏ’' -]/g, '').trim();
     tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(getCourse('en')));
     const atStart = !el.previousSibling && !el.parentElement.previousSibling;
     setTip({ k, el, info: lookup(word, uiLang(), atStart, ctx) });
@@ -522,7 +522,7 @@ const CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
 // Английские вставки в русской / украинской строке — тоже жирным (spend money, a lot of work; 07.12.2026).
 // Строка целиком по-английски (пример) — без выделения.
 const ends = (str) => (!CYR.test(str) ? str.split(/((?:^|(?<=[\s(«]))-[a-z]+)/)
-  : str.split(/((?:^|(?<=[\s(«]))-[a-z]+|[A-Za-z][A-Za-z'’-]*(?:[ …]+[A-Za-z][A-Za-z'’-]*)*)/)).map((p, i) => (i % 2 ? html`<b>${p}</b>` : p));
+  : str.split(/((?:^|(?<=[\s(«]))-[a-z]+|[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’-]*(?:[ …]+[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’-]*)*)/)).map((p, i) => (i % 2 ? html`<b>${p}</b>` : p));
 export const Note = ({ text, noEx }) => {
   // неразрывный пробел после точки не разбивает: «було дешево.\u00a0Однак…» — одна ситуация в две фразы (07.12.2026)
   let lines = (text || '').split('\n').flatMap((l) => l.split(/(?<=[.!?])[ \t]+(?=[«A-ZА-ЯЁІЇЄҐ])/));
@@ -533,7 +533,7 @@ export const Note = ({ text, noEx }) => {
   // Каждое слово с пояснением и его примером — отдельным блоком с отступом (решение дизайнера, 29.11.2026):
   // новый блок начинается со строки «word — …»; строки без него (пример, «Не кажуть …») остаются в блоке слова.
   // жирным — только английское слово или фраза (можно «huge і enormous»), не «Так же tomato» / «Но photo» (06.12.2026)
-  const boldOf = (line) => { const m = /^(.{1,40}?) — /.exec(line); return m && /[A-Za-z]/.test(m[1]) && !CYR.test(m[1].replace(/ (і|и|й|та|or|and) /g, ' ')) ? m[1] : null; };
+  const boldOf = (line) => { const m = /^(.{1,40}?) — /.exec(line); return m && /[A-Za-zÀ-ɏ]/.test(m[1]) && !CYR.test(m[1].replace(/ (і|и|й|та|or|and) /g, ' ')) ? m[1] : null; };
   const blocks = [];
   for (const line of lines) { if (!blocks.length || boldOf(line)) blocks.push([]); blocks[blocks.length - 1].push(line); }
   return html`<div class="note">${head && html`<p class="t-body-15 note-head">${head}</p>`}
