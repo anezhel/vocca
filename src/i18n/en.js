@@ -15,7 +15,7 @@ export default {
     det: 'determiner', conj: 'conjunction', pron: 'pronoun', int: 'interjection' },
   goal: { slow: 'Slowly', own: 'At my own pace', active: 'Actively', intense: 'Intensively', min: '≈{n} min' },
   reminder: {
-    daily: 'Daily reminder', time: 'Time', title: 'When should we remind', title2: 'you about words?', on: 'Turn on reminders', onSub: 'Once a day at the chosen time',
+    daily: 'Every day', time: 'Time', title: 'When should we remind', title2: 'you about words?', on: 'Turn on reminders', onSub: 'Once a day at the chosen time',
     morning: 'In the morning', morningSub: 'Before work', day: 'In the afternoon', daySub: 'At lunch', evening: 'In the evening', eveningSub: 'After everything',
     own: 'Custom time', ownSub: 'Any time', now: 'now', push: 'Time to review words', pushSub: '7 words are waiting — that’s 5 minutes',
   },
