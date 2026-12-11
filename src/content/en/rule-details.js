@@ -24,21 +24,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I / you / we / they + V1\nhe / she / it + V1 + s',
+        formula: 'I/you/we/they + V1\nhe/she/it + V1 + s',
         ex: [
           ['I work from home.', u('Я працюю з дому.', 'Я работаю из дома.')],
           ['She speak{s} three languages.', u('Вона розмовляє трьома мовами.', 'Она говорит на трёх языках.')],
           ['They live near the park.', u('Вони живуть біля парку.', 'Они живут возле парка.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Використовуємо допоміжне дієслово\ndo / does.', 'Используем вспомогательный глагол\ndo / does.'),
-        formula: 'Do + I / you / we / they + V1?\nDoes + he / she / it + V1?',
+        formula: 'Do + I/you/we/they + V1?\nDoes + he/she/it + V1?',
         ex: [
           ['{Do} you like coffee?', u('Ти любиш каву?', 'Ты любишь кофе?')],
           ['{Does} she work here?', u('Вона тут працює?', 'Она здесь работает?')],
           ['{Do} they play football?', u('Вони грають у футбол?', 'Они играют в футбол?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\ndo not (don’t) і does not (doesn’t).', 'Используем вспомогательный глагол\ndo not (don’t) и does not (doesn’t).'),
-        formula: 'I / you / we / they + don’t + V1\nhe / she / it + doesn’t + V1',
+        formula: 'I/you/we/they + don’t + V1\nhe/she/it + doesn’t + V1',
         ex: [
           ['I {don’t} eat meat.', u('Я не їм м’яса.', 'Я не ем мясо.')],
           ['He {doesn’t} drive.', u('Він не водить машину.', 'Он не водит машину.')],
@@ -97,28 +97,28 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I + am + V-ing\nhe / she / it + is + V-ing\nyou / we / they + are + V-ing',
+        formula: 'I + am + V-ing\nhe/she/it + is + V-ing\nyou/we/they + are + V-ing',
         ex: [
           ['I {am} speak{ing} on the phone.', u('Я розмовляю по телефону.', 'Я разговариваю по телефону.')],
           ['She {is} watch{ing} TV now.', u('Вона зараз дивиться телевізор.', 'Она сейчас смотрит телевизор.')],
           ['They {are} walk{ing} down the street.', u('Вони йдуть вулицею.', 'Они идут по улице.')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'),
-        formula: 'I + am not + V-ing\nhe / she / it + isn’t + V-ing\nyou / we / they + aren’t + V-ing',
+        formula: 'I + am not + V-ing\nhe/she/it + isn’t + V-ing\nyou/we/they + aren’t + V-ing',
         ex: [
           ['I {am not} (I{’m not}) play{ing} the guitar now.', u('Я зараз не граю на гітарі.', 'Я сейчас не играю на гитаре.')],
           ['She {is not} ({isn’t}) watch{ing} TV now.', u('Вона зараз не дивиться телевізор.', 'Она сейчас не смотрит телевизор.')],
           ['They {are not} ({aren’t}) talk{ing} about it.', u('Вони не розмовляють про це.', 'Они не говорят об этом.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nam, is або are на початок речення.', 'Выносим вспомогательный глагол\nam, is или are в начало предложения.'),
-        formula: 'Am + I + V-ing?\nIs + he / she / it + V-ing?\nAre + you / we / they + V-ing?',
+        formula: 'Am + I + V-ing?\nIs + he/she/it + V-ing?\nAre + you/we/they + V-ing?',
         ex: [
           ['{Am} I speak{ing} on the phone?', u('Я розмовляю по телефону?', 'Я разговариваю по телефону?')],
           ['{Is} she watch{ing} TV now?', u('Вона зараз дивиться телевізор?', 'Она сейчас смотрит телевизор?')],
           ['{Are} they walk{ing} to school?', u('Вони йдуть до школи?', 'Они идут в школу?')],
         ] },
       { tag: 'wh', title: u('Спеціальні питання', 'Специальные вопросы'), note: u('На початку — питальне слово what, where, why…', 'В начале — вопросительное слово what, where, why…'),
-        formula: 'Wh- + am + I + V-ing?\nWh- + is + he / she / it + V-ing?\nWh- + are + you / we / they + V-ing?',
+        formula: 'Wh- + am + I + V-ing?\nWh- + is + he/she/it + V-ing?\nWh- + are + you/we/they + V-ing?',
         ex: [
           ['What {am} I do{ing} now?', u('Що я зараз роблю?', 'Что я сейчас делаю?')],
           ['What {is} she watch{ing} now?', u('Що вона зараз дивиться?', 'Что она сейчас смотрит?')],
@@ -162,21 +162,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'), note: u('V3 — третя форма дієслова.\nУ правильних дієслів V3 = V1 + ed.', 'V3 — третья форма глагола.\nУ правильных глаголов V3 = V1 + ed.'),
-        formula: 'I / you / we / they + have + V3\nhe / she / it + has + V3',
+        formula: 'I/you/we/they + have + V3\nhe/she/it + has + V3',
         ex: [
           ['We {have} finished the project.', u('Ми завершили проєкт.', 'Мы закончили проект.')],
           ['She {has} visited Paris twice.', u('Вона двічі була в Парижі.', 'Она дважды была в Париже.')],
           ['They {have} bought a new car.', u('Вони купили нову машину.', 'Они купили новую машину.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nhave / has на початок речення.', 'Выносим вспомогательный глагол\nhave / has в начало предложения.'),
-        formula: 'Have + I / you / we / they + V3?\nHas + he / she / it + V3?',
+        formula: 'Have + I/you/we/they + V3?\nHas + he/she/it + V3?',
         ex: [
           ['{Have} you ever been to London?', u('Ви колись були в Лондоні?', 'Вы когда-нибудь были в Лондоне?')],
           ['{Has} she finished the report?', u('Вона закінчила звіт?', 'Она закончила отчёт?')],
           ['{Have} they arrived?', u('Вони приїхали?', 'Они приехали?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Додаємо not після\nhave / has.', 'Добавляем not после\nhave / has.'),
-        formula: 'I / you / we / they + haven’t + V3\nhe / she / it + hasn’t + V3',
+        formula: 'I/you/we/they + haven’t + V3\nhe/she/it + hasn’t + V3',
         ex: [
           ['We {haven’t} seen this film.', u('Ми не бачили цей фільм.', 'Мы не видели этот фильм.')],
           ['He {hasn’t} called yet.', u('Він ще не подзвонив.', 'Он ещё не позвонил.')],
@@ -217,21 +217,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I / you / we / they + have been + V-ing\nhe / she / it + has been + V-ing',
+        formula: 'I/you/we/they + have been + V-ing\nhe/she/it + has been + V-ing',
         ex: [
           ['I {have been} learn{ing} English for two years.', u('Я вивчаю англійську вже два роки.', 'Я учу английский уже два года.')],
           ['She {has been} work{ing} all day.', u('Вона працює весь день.', 'Она работает весь день.')],
           ['They {have been} play{ing} for hours.', u('Вони грають уже кілька годин.', 'Они играют уже несколько часов.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nhave / has на початок речення.', 'Выносим вспомогательный глагол\nhave / has в начало предложения.'),
-        formula: 'Have + I / you / we / they + been + V-ing?\nHas + he / she / it + been + V-ing?',
+        formula: 'Have + I/you/we/they + been + V-ing?\nHas + he/she/it + been + V-ing?',
         ex: [
           ['{Have} you {been} wait{ing} long?', u('Ви довго чекаєте?', 'Вы долго ждёте?')],
           ['{Has} she {been} cry{ing}?', u('Вона плакала?', 'Она плакала?')],
           ['How long {have} they {been} liv{ing} here?', u('Як довго вони тут живуть?', 'Как долго они здесь живут?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Додаємо not після\nhave / has.', 'Добавляем not после\nhave / has.'),
-        formula: 'I / you / we / they + haven’t been + V-ing\nhe / she / it + hasn’t been + V-ing',
+        formula: 'I/you/we/they + haven’t been + V-ing\nhe/she/it + hasn’t been + V-ing',
         ex: [
           ['We {haven’t been} sleep{ing} well lately.', u('Останнім часом ми погано спимо.', 'В последнее время мы плохо спим.')],
           ['He {hasn’t been} feel{ing} well.', u('Він погано почувається.', 'Он плохо себя чувствует.')],
@@ -263,21 +263,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'), note: u('У правильних дієслів V2 = V1 + ed.\nНеправильні — друга форма з таблиці (go → went).', 'У правильных глаголов V2 = V1 + ed.\nНеправильные — вторая форма из таблицы (go → went).'),
-        formula: 'I / you / he / she / it / we / they + V2',
+        formula: 'I/you/he/she/it/we/they + V2',
         ex: [
           ['We work{ed} late yesterday.', u('Ми вчора працювали допізна.', 'Мы вчера работали допоздна.')],
           ['She visit{ed} her parents.', u('Вона відвідала батьків.', 'Она навестила родителей.')],
           ['They {went} to the sea.', u('Вони поїхали на море.', 'Они поехали на море.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Використовуємо допоміжне дієслово\ndid, а дієслово — у V1.', 'Используем вспомогательный глагол\ndid, а глагол — в V1.'),
-        formula: 'Did + I / you / he / she / it / we / they + V1?',
+        formula: 'Did + I/you/he/she/it/we/they + V1?',
         ex: [
           ['{Did} you sleep well?', u('Ви добре спали?', 'Вы хорошо спали?')],
           ['{Did} she pass the exam?', u('Вона склала іспит?', 'Она сдала экзамен?')],
           ['{Did} they call you?', u('Вони вам дзвонили?', 'Они вам звонили?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\ndid not (didn’t), а дієслово — у V1.', 'Используем вспомогательный глагол\ndid not (didn’t), а глагол — в V1.'),
-        formula: 'I / you / he / she / it / we / they + didn’t + V1',
+        formula: 'I/you/he/she/it/we/they + didn’t + V1',
         ex: [
           ['We {didn’t} see him.', u('Ми його не бачили.', 'Мы его не видели.')],
           ['She {didn’t} call.', u('Вона не подзвонила.', 'Она не позвонила.')],
@@ -322,21 +322,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I / he / she / it + was + V-ing\nyou / we / they + were + V-ing',
+        formula: 'I/he/she/it + was + V-ing\nyou/we/they + were + V-ing',
         ex: [
           ['He {was} read{ing} a book.', u('Він читав книжку.', 'Он читал книгу.')],
           ['She {was} sleep{ing}.', u('Вона спала.', 'Она спала.')],
           ['They {were} play{ing} football.', u('Вони грали у футбол.', 'Они играли в футбол.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nwas / were на початок речення.', 'Выносим вспомогательный глагол\nwas / were в начало предложения.'),
-        formula: 'Was + I / he / she / it + V-ing?\nWere + you / we / they + V-ing?',
+        formula: 'Was + I/he/she/it + V-ing?\nWere + you/we/they + V-ing?',
         ex: [
           ['{Was} she work{ing} yesterday?', u('Вона вчора працювала?', 'Она вчера работала?')],
           ['{Were} you sleep{ing}?', u('Ви спали?', 'Вы спали?')],
           ['What {were} they do{ing} at 5?', u('Що вони робили о 5-й?', 'Что они делали в 5?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Додаємо not після\nwas / were.', 'Добавляем not после\nwas / were.'),
-        formula: 'I / he / she / it + wasn’t + V-ing\nyou / we / they + weren’t + V-ing',
+        formula: 'I/he/she/it + wasn’t + V-ing\nyou/we/they + weren’t + V-ing',
         ex: [
           ['He {wasn’t} listen{ing}.', u('Він не слухав.', 'Он не слушал.')],
           ['We {weren’t} wait{ing} long.', u('Ми чекали недовго.', 'Мы ждали недолго.')],
@@ -371,21 +371,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'), note: u('V3 — третя форма дієслова.\nУ правильних дієслів V3 = V1 + ed.', 'V3 — третья форма глагола.\nУ правильных глаголов V3 = V1 + ed.'),
-        formula: 'I / you / he / she / it / we / they + had + V3',
+        formula: 'I/you/he/she/it/we/they + had + V3',
         ex: [
           ['We {had} finished dinner.', u('Ми вже повечеряли.', 'Мы уже поужинали.')],
           ['She {had} left.', u('Вона вже пішла.', 'Она уже ушла.')],
           ['They {had} sold the house.', u('Вони вже продали будинок.', 'Они уже продали дом.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nhad на початок речення.', 'Выносим вспомогательный глагол\nhad в начало предложения.'),
-        formula: 'Had + I / you / he / she / it / we / they + V3?',
+        formula: 'Had + I/you/he/she/it/we/they + V3?',
         ex: [
           ['{Had} you met before?', u('Ви раніше зустрічалися?', 'Вы раньше встречались?')],
           ['{Had} she finished the book?', u('Вона дочитала книжку?', 'Она дочитала книгу?')],
           ['{Had} they left by then?', u('Вони вже пішли на той час?', 'Они уже ушли к тому времени?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Додаємо not після\nhad.', 'Добавляем not после\nhad.'),
-        formula: 'I / you / he / she / it / we / they + hadn’t + V3',
+        formula: 'I/you/he/she/it/we/they + hadn’t + V3',
         ex: [
           ['We {hadn’t} seen it before.', u('Ми не бачили цього раніше.', 'Мы не видели этого раньше.')],
           ['He {hadn’t} eaten all day.', u('Він не їв увесь день.', 'Он не ел весь день.')],
@@ -416,21 +416,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I / you / he / she / it / we / they + had been + V-ing',
+        formula: 'I/you/he/she/it/we/they + had been + V-ing',
         ex: [
           ['We {had been} walk{ing} for hours.', u('Ми йшли вже кілька годин.', 'Мы шли уже несколько часов.')],
           ['She {had been} work{ing} there for years.', u('Вона працювала там уже багато років.', 'Она работала там уже много лет.')],
           ['They {had been} argu{ing}.', u('Вони сварилися.', 'Они ссорились.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nhad на початок речення.', 'Выносим вспомогательный глагол\nhad в начало предложения.'),
-        formula: 'Had + I / you / he / she / it / we / they + been + V-ing?',
+        formula: 'Had + I/you/he/she/it/we/they + been + V-ing?',
         ex: [
           ['{Had} you {been} wait{ing} long?', u('Ви довго чекали?', 'Вы долго ждали?')],
           ['{Had} she {been} cry{ing}?', u('Вона плакала?', 'Она плакала?')],
           ['How long {had} they {been} liv{ing} there?', u('Як довго вони там жили?', 'Как долго они там жили?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Додаємо not після\nhad.', 'Добавляем not после\nhad.'),
-        formula: 'I / you / he / she / it / we / they + hadn’t been + V-ing',
+        formula: 'I/you/he/she/it/we/they + hadn’t been + V-ing',
         ex: [
           ['He {hadn’t been} sleep{ing} well.', u('Він погано спав.', 'Он плохо спал.')],
           ['We {hadn’t been} wait{ing} long.', u('Ми чекали недовго.', 'Мы ждали недолго.')],
@@ -463,21 +463,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I / you / he / she / it / we / they + will + V1',
+        formula: 'I/you/he/she/it/we/they + will + V1',
         ex: [
           ['I {will} call you later.', u('Я подзвоню вам пізніше.', 'Я позвоню вам позже.')],
           ['She{’ll} help us.', u('Вона нам допоможе.', 'Она нам поможет.')],
           ['They {will} come tomorrow.', u('Вони прийдуть завтра.', 'Они придут завтра.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nwill на початок речення.', 'Выносим вспомогательный глагол\nwill в начало предложения.'),
-        formula: 'Will + I / you / he / she / it / we / they + V1?',
+        formula: 'Will + I/you/he/she/it/we/they + V1?',
         ex: [
           ['{Will} you help me?', u('Ви мені допоможете?', 'Вы мне поможете?')],
           ['{Will} she come?', u('Вона прийде?', 'Она придёт?')],
           ['{Will} it rain tomorrow?', u('Завтра буде дощ?', 'Завтра будет дождь?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\nwill not (won’t).', 'Используем вспомогательный глагол\nwill not (won’t).'),
-        formula: 'I / you / he / she / it / we / they + won’t + V1',
+        formula: 'I/you/he/she/it/we/they + won’t + V1',
         ex: [
           ['We {won’t} be late.', u('Ми не запізнимося.', 'Мы не опоздаем.')],
           ['He {won’t} tell anyone.', u('Він нікому не скаже.', 'Он никому не скажет.')],
@@ -514,21 +514,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I + am going to + V1\nhe / she / it + is going to + V1\nyou / we / they + are going to + V1',
+        formula: 'I + am going to + V1\nhe/she/it + is going to + V1\nyou/we/they + are going to + V1',
         ex: [
           ['I{’m going to} visit my parents.', u('Я збираюся відвідати батьків.', 'Я собираюсь навестить родителей.')],
           ['She {is going to} start a new job.', u('Вона збирається почати нову роботу.', 'Она собирается начать новую работу.')],
           ['They{’re going to} travel.', u('Вони збираються подорожувати.', 'Они собираются путешествовать.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо дієслово\nam, is або are на початок речення.', 'Выносим глагол\nam, is или are в начало предложения.'),
-        formula: 'Am + I + going to + V1?\nIs + he / she / it + going to + V1?\nAre + you / we / they + going to + V1?',
+        formula: 'Am + I + going to + V1?\nIs + he/she/it + going to + V1?\nAre + you/we/they + going to + V1?',
         ex: [
           ['{Are} you {going to} stay?', u('Ви збираєтеся залишитися?', 'Вы собираетесь остаться?')],
           ['{Is} she {going to} call?', u('Вона збирається подзвонити?', 'Она собирается позвонить?')],
           ['What {are} they {going to} do?', u('Що вони збираються робити?', 'Что они собираются делать?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Додаємо not після\nam, is або are.', 'Добавляем not после\nam, is или are.'),
-        formula: 'I + am not going to + V1\nhe / she / it + isn’t going to + V1\nyou / we / they + aren’t going to + V1',
+        formula: 'I + am not going to + V1\nhe/she/it + isn’t going to + V1\nyou/we/they + aren’t going to + V1',
         ex: [
           ['We{’re not going to} wait.', u('Ми не будемо чекати.', 'Мы не будем ждать.')],
           ['He {isn’t going to} come.', u('Він не збирається приходити.', 'Он не собирается приходить.')],
@@ -557,21 +557,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I / you / he / she / it / we / they + will be + V-ing',
+        formula: 'I/you/he/she/it/we/they + will be + V-ing',
         ex: [
           ['I{’ll be} work{ing} at 10.', u('О 10-й я працюватиму.', 'В 10 я буду работать.')],
           ['She {will be} sleep{ing}.', u('Вона спатиме.', 'Она будет спать.')],
           ['They {will be} travel{ing} all summer.', u('Вони подорожуватимуть усе літо.', 'Они будут путешествовать всё лето.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nwill на початок речення.', 'Выносим вспомогательный глагол\nwill в начало предложения.'),
-        formula: 'Will + I / you / he / she / it / we / they + be + V-ing?',
+        formula: 'Will + I/you/he/she/it/we/they + be + V-ing?',
         ex: [
           ['{Will} you {be} work{ing} tomorrow?', u('Ви завтра працюватимете?', 'Вы завтра будете работать?')],
           ['{Will} she {be} stay{ing} long?', u('Вона надовго залишиться?', 'Она надолго останется?')],
           ['What {will} they {be} do{ing} at 8?', u('Що вони робитимуть о 8-й?', 'Что они будут делать в 8?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\nwill not (won’t) be.', 'Используем вспомогательный глагол\nwill not (won’t) be.'),
-        formula: 'I / you / he / she / it / we / they + won’t be + V-ing',
+        formula: 'I/you/he/she/it/we/they + won’t be + V-ing',
         ex: [
           ['We {won’t be} us{ing} it.', u('Ми не будемо цим користуватися.', 'Мы не будем этим пользоваться.')],
           ['He {won’t be} com{ing}.', u('Він не прийде.', 'Он не придёт.')],
@@ -600,21 +600,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'), note: u('V3 — третя форма дієслова.\nУ правильних дієслів V3 = V1 + ed.', 'V3 — третья форма глагола.\nУ правильных глаголов V3 = V1 + ed.'),
-        formula: 'I / you / he / she / it / we / they + will have + V3',
+        formula: 'I/you/he/she/it/we/they + will have + V3',
         ex: [
           ['We{’ll have} finished by noon.', u('Ми закінчимо до полудня.', 'Мы закончим к полудню.')],
           ['She {will have} left by then.', u('На той час вона вже піде.', 'К тому времени она уже уйдёт.')],
           ['They {will have} built the bridge.', u('Вони збудують міст.', 'Они построят мост.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nwill на початок речення.', 'Выносим вспомогательный глагол\nwill в начало предложения.'),
-        formula: 'Will + I / you / he / she / it / we / they + have + V3?',
+        formula: 'Will + I/you/he/she/it/we/they + have + V3?',
         ex: [
           ['{Will} you {have} finished by 5?', u('Ви закінчите до 5-ї?', 'Вы закончите к 5?')],
           ['{Will} she {have} left?', u('Вона вже піде?', 'Она уже уйдёт?')],
           ['{Will} they {have} arrived by then?', u('Вони приїдуть на той час?', 'Они приедут к тому времени?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\nwill not (won’t) have.', 'Используем вспомогательный глагол\nwill not (won’t) have.'),
-        formula: 'I / you / he / she / it / we / they + won’t have + V3',
+        formula: 'I/you/he/she/it/we/they + won’t have + V3',
         ex: [
           ['We {won’t have} finished by Monday.', u('До понеділка ми не закінчимо.', 'К понедельнику мы не закончим.')],
           ['He {won’t have} arrived yet.', u('Він ще не приїде.', 'Он ещё не приедет.')],
@@ -640,21 +640,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
-        formula: 'I / you / he / she / it / we / they + will have been + V-ing',
+        formula: 'I/you/he/she/it/we/they + will have been + V-ing',
         ex: [
           ['We{’ll have been} liv{ing} here for a year.', u('Буде рік, як ми тут живемо.', 'Будет год, как мы здесь живём.')],
           ['She {will have been} study{ing} for five hours.', u('Вона займатиметься вже п’ять годин.', 'Она будет заниматься уже пять часов.')],
           ['They {will have been} travel{ing} for a month.', u('Буде місяць, як вони подорожують.', 'Будет месяц, как они путешествуют.')],
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Виносимо допоміжне дієслово\nwill на початок речення.', 'Выносим вспомогательный глагол\nwill в начало предложения.'),
-        formula: 'Will + I / you / he / she / it / we / they + have been + V-ing?',
+        formula: 'Will + I/you/he/she/it/we/they + have been + V-ing?',
         ex: [
           ['How long {will} you {have been} work{ing} here?', u('Скільки часу ви вже тут працюватимете?', 'Сколько времени вы уже будете здесь работать?')],
           ['{Will} she {have been} driv{ing} all day?', u('Вона буде за кермом увесь день?', 'Она будет за рулём весь день?')],
           ['{Will} they {have been} liv{ing} there for a year?', u('Чи буде рік, як вони там живуть?', 'Будет ли год, как они там живут?')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\nwill not (won’t) have been.', 'Используем вспомогательный глагол\nwill not (won’t) have been.'),
-        formula: 'I / you / he / she / it / we / they + won’t have been + V-ing',
+        formula: 'I/you/he/she/it/we/they + won’t have been + V-ing',
         ex: [
           ['We {won’t have been} wait{ing} long.', u('Ми не чекатимемо довго.', 'Мы не будем ждать долго.')],
           ['He {won’t have been} work{ing} here a year.', u('Ще не буде року, як він тут працює.', 'Ещё не будет года, как он здесь работает.')],
@@ -683,21 +683,21 @@ export default {
     ],
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'), note: u('Після said, knew, thought…\nwill → would.', 'После said, knew, thought…\nwill → would.'),
-        formula: 'I / you / he / she / it / we / they + would + V1',
+        formula: 'I/you/he/she/it/we/they + would + V1',
         ex: [
           ['She said she {would} call.', u('Вона сказала, що подзвонить.', 'Она сказала, что позвонит.')],
           ['We hoped it {would} be sunny.', u('Ми сподівалися, що буде сонячно.', 'Мы надеялись, что будет солнечно.')],
           ['He knew they{’d} win.', u('Він знав, що вони переможуть.', 'Он знал, что они победят.')],
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\nwould not (wouldn’t).', 'Используем вспомогательный глагол\nwould not (wouldn’t).'),
-        formula: 'I / you / he / she / it / we / they + wouldn’t + V1',
+        formula: 'I/you/he/she/it/we/they + wouldn’t + V1',
         ex: [
           ['We thought it {wouldn’t} rain.', u('Ми думали, що дощу не буде.', 'Мы думали, что дождя не будет.')],
           ['She promised she {wouldn’t} be late.', u('Вона пообіцяла, що не запізниться.', 'Она пообещала, что не опоздает.')],
           ['They said they {would not} ({wouldn’t}) come.', u('Вони сказали, що не прийдуть.', 'Они сказали, что не придут.')],
         ] },
       { tag: '→', title: u('Збиралися / ось-ось', 'Собирались / вот-вот'), note: u('Плани в минулому — was / were going to.\nДія, що мала ось-ось статися, — was / were about to.', 'Планы в прошлом — was / were going to.\nДействие, которое вот-вот должно было произойти, — was / were about to.'),
-        formula: 'I / he / she / it + was going to + V1\nyou / we / they + were going to + V1\nwas / were about to + V1',
+        formula: 'I/he/she/it + was going to + V1\nyou/we/they + were going to + V1\nwas/were about to + V1',
         ex: [
           ['They {were going to} move, but stayed.', u('Вони збиралися переїхати, але залишилися.', 'Они собирались переехать, но остались.')],
           ['She {was going to} tell him.', u('Вона збиралася йому сказати.', 'Она собиралась ему сказать.')],
