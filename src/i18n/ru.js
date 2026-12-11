@@ -73,7 +73,7 @@ export default {
     reviewDone: 'Повторение готово', reviewDoneCap: '{w} повторено', reviewDoneNext: 'Теперь — {x}.', examples: 'Примеры', synonyms: 'Синонимы',
     english: 'По-английски', native: 'По-русски', rememberQ: 'Помнишь это слово?', firstLetter: 'Первая буква: {x}',
     rate: { again: 'Не помню', againShort: 'Забыто', hard: 'Трудно', good: 'Знаю', easy: 'Легко', remember: 'Помню', dontKnow: 'Не знаю', forgot: 'Забыто', known: 'Знаю это слово', knownSub: 'в выученные' },
-    exitTitle: 'Выйти из занятия?', exitText: 'Прогресс сохранён. Остальные слова повторим позже.', exit: 'Выйти', stay: 'Остаться',
+    exitTitle: 'Выйти из занятия?', exitText: 'Прогресс сохранён.\nОстальные слова повторим позже.', exit: 'Выйти', stay: 'Остаться',
     noWords: 'Слов нет', noWordsText: 'Под этот выбор слов не нашлось. Выбери другие уровни или слова.',
   },
   summary: {
