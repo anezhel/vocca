@@ -125,7 +125,7 @@ export default {
     resetNote: 'Resetting deletes learned words, completed collections and course settings on this device.',
     signIn: 'Sign in', signInSub: 'Progress on all your devices', accountSoon: 'Accounts are coming soon', statsHead: 'Statistics', addLang: 'Add language', addLangSoon: 'New languages are coming soon',
     app: 'Lalis', aboutApp: 'About the app', rate: 'Rate on the App Store', rateSoon: 'You can rate Lalis once it is on the App Store', share: 'Share the app', shareText: 'Lalis — learn English words and grammar', shareCopied: 'Link copied', support: 'Support', privacy: 'Privacy policy', privacyShort: 'Privacy', aboutText: 'Lalis helps you learn English words and grammar: words by level from A1 to C2, collections, rules with examples and exercises.', privacyText: 'Lalis does not collect personal data and needs no account.\nProgress, settings and error reports are stored only on this device and are never sent anywhere.\nThere are no ads and no third-party tracking in the app.\nIf you delete the app or the browser data, your progress will be lost.',
-    systemNote: 'System — same as your phone’s language.',
+    systemNote: 'System follows your phone’s language and changes with it. If the app doesn’t have that language, it uses English.',
     timeHead: 'Time',
     title: 'Settings', learning: 'Learning', sound: 'Sound and reminders', look: 'Appearance', account: 'Account', data: 'Data', about: 'About',
     uiLang: 'Interface language', course: 'Learning', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
