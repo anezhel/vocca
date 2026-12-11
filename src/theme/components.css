@@ -783,3 +783,5 @@ button.card { width: 100%; text-align: left; }
 .rule .word-main { padding-bottom: 39px; }
 .rule .word-main .t-translation-m { margin-top: -9px; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
+/* название на экране правила — чуть меньше: 32 / 34 (было 36 / 36; 11.12.2026) */
+.rule .word-main .t-word-xl { font-size: 32px; line-height: 34px; }
