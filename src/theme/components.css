@@ -344,7 +344,7 @@ button.card { width: 100%; text-align: left; }
 .seg--tabs { margin-bottom: var(--space-16); }
 .seg--time { margin-bottom: -1px; }   /* «Часи»: время, под ним вид (12.12.2026) */
 /* «Часи»: вид — контурные кнопки 40 с полями 16, полные названия; ряд листается вбок до краёв экрана (12.12.2026, Figma 3.15b) */
-.aspect-row { display: flex; gap: var(--space-6); overflow-x: auto; margin: 0 calc(-1 * var(--space-20)) var(--space-16); padding: 0 var(--space-20); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.aspect-row { display: flex; gap: var(--space-6); overflow-x: auto; margin: 0 calc(-1 * var(--space-20)) 6px;   /* до карточки 20 (12.12.2026; было 30) */ padding: 0 var(--space-20); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .aspect-row::-webkit-scrollbar { display: none; }
 .aspect-chip { flex: none; height: 34px; font-size: 13px; padding: 0 var(--space-12); border-radius: var(--radius-full); border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary); white-space: nowrap; transition: background .2s, color .2s; }
 .aspect-chip.is-on { background: var(--bg-chip-selected); color: var(--text-on-chip-selected); border-color: var(--bg-chip-selected); }
@@ -655,7 +655,8 @@ button.card { width: 100%; text-align: left; }
 .rule-tag-ico { display: block; }
 .rule-kind__formula { font-weight: 400; }   /* формула — обычным, не жирным (09.12.2026) */   /* заголовок вида предложения — Title/L 18, в одну строку */
 .rule-kind__note { white-space: pre-line; }
-.rule-kind__formulas { display: flex; flex-direction: column; gap: 3px; }   /* формулы для разных местоимений — отдельными плашками (12.12.2026) */
+.rule-kind__formulas { display: flex; flex-direction: column; gap: 3px; }
+.rule-kind .rule-kind__formula { padding: 6px 10px; }   /* поля плашки формулы на 4 меньше (12.12.2026; было 10 / 14) */   /* формулы для разных местоимений — отдельными плашками (12.12.2026) */
 .rule-kind__formula { white-space: pre-line; line-height: 22px; display: block; }
 .rule-marks { display: flex; flex-direction: column; gap: 10px; line-height: 22px; }
 .rule-marks__en { color: var(--text-primary); }
@@ -803,7 +804,7 @@ button.card { width: 100%; text-align: left; }
 
 /* Экран правила (11.12.2026): название → перевод в 1,5 раза ближе (11 → 7), под переводом до края — 39 (было 26);
    остальные карточки — сверху и снизу 27 (было 18), по бокам 20, как у карточки правила */
-.rule .word-main { padding-bottom: 20px; }   /* перевод → край карточки 20 (12.12.2026; было 39) */
+.rule .word-main { padding-top: 19px; padding-bottom: 20px; }   /* над меткой уровня 19 (12.12.2026; было 24) */   /* перевод → край карточки 20 (12.12.2026; было 39) */
 .rule .word-main .t-translation-m { margin-top: -9px; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
 .rule .rule-kind.card--pad { padding-top: 18px; padding-bottom: 18px; }   /* виды предложений: поля 18 (12.12.2026; было 27) */
