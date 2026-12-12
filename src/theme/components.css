@@ -655,6 +655,7 @@ button.card { width: 100%; text-align: left; }
 .rule-tag-ico { display: block; }
 .rule-kind__formula { font-weight: 400; }   /* формула — обычным, не жирным (09.12.2026) */   /* заголовок вида предложения — Title/L 18, в одну строку */
 .rule-kind__note { white-space: pre-line; }
+.rule-kind__formulas { display: flex; flex-direction: column; gap: 6px; }   /* формулы для разных местоимений — отдельными плашками (12.12.2026) */
 .rule-kind__formula { white-space: pre-line; line-height: 22px; display: block; }
 .rule-marks { display: flex; flex-direction: column; gap: 10px; line-height: 22px; }
 .rule-marks__en { color: var(--text-primary); }
