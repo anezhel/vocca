@@ -205,12 +205,19 @@ export function ReportPage({ course, back, toast }) {
   </${SubPage}>`;
 }
 
-// «Про застосунок» (10.12.2026): название, версия, коротко о приложении, условия — если есть адрес
+// «Про застосунок» (10.12.2026; 12.12.2026 — иконка, название, слоган, вступление и карточка возможностей, как у описаний в App Store)
+const ABOUT = [['cards', 'aboutF1', 'pink'], ['sliders', 'aboutF2', 'lavender'], ['refresh', 'aboutF3', 'mint'], ['globe', 'aboutF4', 'sky']];
+const bold = (s) => s.split('**').map((x, i) => (i % 2 ? html`<b>${x}</b>` : x));
 export function AboutPage({ back }) {
   return html`<${SubPage} title=${t('settings.aboutApp')} back=${back}>
-    <div class="card card--pad about-card"><div class="t-heading-h2">Lalis</div>
-      <p class="t-label-13 muted">${t('settings.version', { v: CONFIG.version })}</p>
-      <p class="t-body-16">${t('settings.aboutText')}</p></div>
+    <div class="about-hero"><img class="about-icon" src="icons/icon-192.png" alt="" width="96" height="96" />
+      <div class="t-heading-h1 about-name">Lalis</div>
+      <div class="t-label-16-regular about-tag">${t('settings.aboutTag')}</div></div>
+    <p class="t-body-16 about-intro">${bold(t('settings.aboutIntro'))}</p>
+    <div class="card card--pad about-feats">${ABOUT.map(([ic, k, tint]) => html`<div class="about-feat">
+      <span class="about-feat__ico" style=${`background: var(--tint-${tint})`}><${Icon} name=${ic} size=${22} /></span>
+      <div class="about-feat__text"><div class="t-label-16-strong">${t('settings.' + k)}</div><div class="t-label-14 muted">${t('settings.' + k + 'd')}</div></div></div>`)}</div>
+    <p class="t-label-13 muted about-ver">${t('settings.version', { v: CONFIG.version })}</p>
     ${CONFIG.links.terms && html`<div class="card settings-card"><${SettingsRow} icon="doc" title=${t('settings.terms')} trailing="external" onClick=${() => window.open(CONFIG.links.terms, '_blank')} /></div>`}
   </${SubPage}>`;
 }
