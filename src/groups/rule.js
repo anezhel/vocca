@@ -74,8 +74,9 @@ function Item({ group, item }) {
   if (m) return html`<div class="verb-stack rule">
     <div class="rel__pair rule-pair">
       <div class="card word-main">
-        <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
-        <div class="t-word-xl">${item.name}</div>
+        ${(item.kind || group.kind) ? html`<div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
+        <div class="t-word-xl">${item.name}</div>`
+        : html`<div class="rule-title"><${LevelTag} lvl=${item.lvl} size="m" /><div class="t-word-xl">${item.name}</div></div>`}
         <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
       </div>
       <${Forms} m=${m} />
