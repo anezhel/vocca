@@ -153,16 +153,16 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
       if (b.aspect) { const pres = b.aspect.find((x) => /^Present /.test(x.rule.name)) || b.aspect[0];
         return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
-          <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: b.aspect.map((x) => x.g.id), from: pres.rule.id, review: true, tabs: true,
-            only: b.aspect.map((x) => x.rule.id), labels: b.labels, title: b.title })}>${t('groups.learn')}</${SpringButton}></div></div>`; }
+          <${SpringButton} cls="learn-arrow" aria-label=${t('groups.learn')} onClick=${() => go('collection', { groups: b.aspect.map((x) => x.g.id), from: pres.rule.id, review: true, tabs: true,
+            only: b.aspect.map((x) => x.rule.id), labels: b.labels, title: b.title })}><${Icon} name="arrow-right" size=${20} /></${SpringButton}></div></div>`; }
       // тема с табами (Articles): вместо раскрытия — «Вчити», один экран с переключателем правил вверху (10.12.2026, Figma 2.1c, 3.16a)
       if (b.tabs) { const { g, rule } = b.items[0]; return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
-          <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => go('collection', { groups: [g.id], from: rule.id, review: true, tabs: true })}>${t('groups.learn')}</${SpringButton}></div></div>`; }
+          <${SpringButton} cls="learn-arrow" aria-label=${t('groups.learn')} onClick=${() => go('collection', { groups: [g.id], from: rule.id, review: true, tabs: true })}><${Icon} name="arrow-right" size=${20} /></${SpringButton}></div></div>`; }
       // тема без вложенности (Pronouns): «Вчити» сразу у темы, открывает её единственную добірку (10.12.2026, Figma 2.1c)
       if (b.direct) { const { g, k } = b.items[0]; return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
-          <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => open3(g, k)}>${t('groups.learn')}</${SpringButton}></div></div>`; }
+          <${SpringButton} cls="learn-arrow" aria-label=${t('groups.learn')} onClick=${() => open3(g, k)}><${Icon} name="arrow-right" size=${20} /></${SpringButton}></div></div>`; }
       const on = !!shown[b.id];
       return html`<div key=${b.id} class="coll-block">
         <${SpringButton} cls="coll-block__head" part=${CHEV} delay=${0} aria-expanded=${on} onClick=${() => setShown(on ? {} : { [b.id]: true })}>
@@ -171,7 +171,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
         ${on && html`<div class="coll-rows">${b.items.map(({ g, s, k, rule }, i) => html`${rule && rule.head && rule.head !== (b.items[i - 1] || {}).rule?.head && html`<div key=${'h' + rule.head} class="coll-sub t-overline">${rule.head}</div>`}<div key=${rule ? rule.id : g.id} class="coll-row">
           <div class="coll-row__head"><div class="coll-row__text"><span class="t-label-16-strong">${rule ? rule.short : L(g.title)}</span>
             ${!rule && html`<span class="t-label-12-medium muted">${t('groups.learnedOf', { a: s.learned, b: s.total })}</span>`}</div>
-            <${SpringButton} cls="pill-btn pill-btn--learning t-label-14-strong" onClick=${() => (rule ? go('collection', { groups: [g.id], from: rule.id, review: true }) : open3(g, k))}>${t('groups.learn')}</${SpringButton}></div>
+            <${SpringButton} cls="learn-arrow" aria-label=${t('groups.learn')} onClick=${() => (rule ? go('collection', { groups: [g.id], from: rule.id, review: true }) : open3(g, k))}><${Icon} name="arrow-right" size=${20} /></${SpringButton}></div>
         </div>`)}</div>`}
       </div>`;
   };
