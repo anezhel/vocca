@@ -25,6 +25,16 @@ export function GroupRoute(props) {
   return Own ? html`<${Own} ...${props} group=${g} />` : html`<${Collection} ...${props} />`;
 }
 
+// «Часи» (12.12.2026, Figma 3.15b): два переключателя — время (Past · Present · Future) и вид (Simple · Continuous · Perfect · Perfect Continuous).
+// m.ids[time][aspect] — id правила. Смена одного переключателя оставляет другой как был; если такого сочетания нет — первое доступное.
+function matrixTabs(m, curId, pick) {
+  let time = m.times[0], asp = m.aspects[0];
+  for (const tm of m.times) for (const a of m.aspects) if (m.ids[tm] && m.ids[tm][a] === curId) { time = tm; asp = a; }
+  const to = (tm, a) => { const row = m.ids[tm] || {}; pick(row[a] || Object.values(row)[0]); };
+  return html`<${Segmented} cls="seg--tabs seg--time" value=${time} onChange=${(tm) => to(tm, asp)} options=${m.times.map((x) => ({ value: x, label: x }))} />
+    <${Segmented} cls="seg--tabs seg--aspect" value=${asp} onChange=${(a) => to(time, a)} options=${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((x) => ({ value: x, label: x }))} />`;
+}
+
 export function Collection({ course, route, go, back }) {
   const ids = route.groups || (route.group ? [route.group] : []);
   const groups = ids.map((id) => course.groupList.find((g) => g.id === id)).filter(Boolean);
@@ -81,7 +91,8 @@ export function Collection({ course, route, go, back }) {
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knowWords(course, (T(cur.g).knownWords || (() => []))(cur.item)); pos < far ? step(pos + 1, 'right') : next('right'); }} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
-    ${tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
+    ${tabs && route.matrix ? html`<${TopBar} onClose=${back} title=${route.title || ''} />${matrixTabs(route.matrix, cur.item.id, (id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } })}`
+    : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
         options=${queue.map((x, i) => ({ value: x.item.id, label: (tabLabels && tabLabels[i]) || x.item.name }))} />`}`
     : one ? html`<${TopBar} onClose=${back} />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye=${!rules} />`}
     <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} />
