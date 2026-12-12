@@ -343,7 +343,8 @@ button.card { width: 100%; text-align: left; }
 .seg--wide { margin-top: calc(var(--space-4) * -1); }
 .seg--tabs { margin-bottom: var(--space-16); }
 .seg--time { margin-bottom: var(--space-8); }   /* «Часи»: время, под ним вид (12.12.2026) */
-.seg--tabs.seg--aspect .seg__item { font-size: 13px; line-height: 15px; white-space: normal; text-align: center; padding: 0 4px; }   /* «Perfect Continuous» — в 2 строки */
+.seg--tabs.seg--aspect .seg__item { font-size: 13px; }   /* Simple · Cont. · Perfect · Perfect Cont. — в одну строку (12.12.2026) */
+@media (max-width: 380px) { .seg--tabs.seg--aspect .seg__item { font-size: 12px; } }   /* узкие экраны (375) — чтобы «Perfect Cont.» не упиралась в края */
 .seg--tabs .seg__item { padding: 0 2px; white-space: nowrap; }   /* до 5 табов (Conditionals) — подписи в одну строку */   /* табы правил вверху экрана (Articles, 3.16a) */
 .search + .seg--wide { margin-top: 2px; } /* под поиском — 16 px, как в 09 */
 /* 09 · Слова: фильтр статуса ниже — пункты 36 px (вся капсула 44) */
