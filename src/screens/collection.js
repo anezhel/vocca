@@ -32,7 +32,7 @@ function matrixTabs(m, curId, pick) {
   for (const tm of m.times) for (const a of m.aspects) if (m.ids[tm] && m.ids[tm][a] === curId) { time = tm; asp = a; }
   const to = (tm, a) => { const row = m.ids[tm] || {}; pick(row[a] || Object.values(row)[0]); };
   return html`<${Segmented} cls="seg--tabs seg--time" value=${time} onChange=${(tm) => to(tm, asp)} options=${m.times.map((x) => ({ value: x, label: x }))} />
-    <div class="aspect-row" ref=${(el) => { const on = el && el.querySelector('.is-on'); if (on) el.scrollTo({ left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); }}>${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((a) => html`<button key=${a} class=${cx('aspect-chip t-label-14-medium', a === asp && 'is-on')} onClick=${() => to(time, a)}>${a === 'Perfect Continuous' ? 'Perfect Cont.' : a}</button>`)}</div>`;
+    <div class="aspect-row" ref=${(el) => { const on = el && el.querySelector('.is-on'); if (on) el.scrollTo({ left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); }}>${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((a) => html`<button key=${a} class=${cx('aspect-chip t-label-13-medium', a === asp && 'is-on')} onClick=${() => to(time, a)}>${a === 'Perfect Continuous' ? 'Perfect Cont.' : a}</button>`)}</div>`;
 }
 
 export function Collection({ course, route, go, back }) {
