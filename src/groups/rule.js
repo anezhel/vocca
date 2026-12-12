@@ -77,7 +77,6 @@ function Item({ group, item }) {
         <div class="t-word-xl">${item.name}</div>
         <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
       </div>
-      <div class="rel__chip t-label-12-strong">${t('grammar.forms')}</div>
       <${Forms} m=${m} />
     </div>
     <${More} group=${group} item=${item} m=${m} />
