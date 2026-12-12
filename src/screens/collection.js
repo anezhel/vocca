@@ -26,13 +26,13 @@ export function GroupRoute(props) {
 }
 
 // «Часи» (12.12.2026, Figma 3.15b): два переключателя — время (Past · Present · Future) и вид (Simple · Continuous · Perfect · Perfect Continuous).
-// m.ids[time][aspect] — id правила. Подписи вида — Continuous → Cont., чтобы всё в одну строку (12.12.2026). Смена одного переключателя оставляет другой как был; если такого сочетания нет — первое доступное.
+// m.ids[time][aspect] — id правила. Вид — контурные кнопки с полными названиями в ряд, не влезают — ряд листается вбок (12.12.2026). Смена одного переключателя оставляет другой как был; если такого сочетания нет — первое доступное.
 function matrixTabs(m, curId, pick) {
   let time = m.times[0], asp = m.aspects[0];
   for (const tm of m.times) for (const a of m.aspects) if (m.ids[tm] && m.ids[tm][a] === curId) { time = tm; asp = a; }
   const to = (tm, a) => { const row = m.ids[tm] || {}; pick(row[a] || Object.values(row)[0]); };
   return html`<${Segmented} cls="seg--tabs seg--time" value=${time} onChange=${(tm) => to(tm, asp)} options=${m.times.map((x) => ({ value: x, label: x }))} />
-    <${Segmented} cls="seg--tabs seg--aspect" value=${asp} onChange=${(a) => to(time, a)} options=${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((x) => ({ value: x, label: x.replace('Continuous', 'Cont.') }))} />`;
+    <div class="aspect-row" ref=${(el) => { const on = el && el.querySelector('.is-on'); if (on) el.scrollTo({ left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); }}>${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((a) => html`<button key=${a} class=${cx('aspect-chip t-label-15-medium', a === asp && 'is-on')} onClick=${() => to(time, a)}>${a}</button>`)}</div>`;
 }
 
 export function Collection({ course, route, go, back }) {

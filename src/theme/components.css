@@ -342,9 +342,12 @@ button.card { width: 100%; text-align: left; }
 .terms { text-align: center; }
 .seg--wide { margin-top: calc(var(--space-4) * -1); }
 .seg--tabs { margin-bottom: var(--space-16); }
-.seg--time { margin-bottom: var(--space-8); }   /* «Часи»: время, под ним вид (12.12.2026) */
-.seg--tabs.seg--aspect .seg__item { font-size: 13px; }   /* Simple · Cont. · Perfect · Perfect Cont. — в одну строку (12.12.2026) */
-@media (max-width: 380px) { .seg--tabs.seg--aspect .seg__item { font-size: 12px; } }   /* узкие экраны (375) — чтобы «Perfect Cont.» не упиралась в края */
+.seg--time { margin-bottom: var(--space-12); }   /* «Часи»: время, под ним вид (12.12.2026) */
+/* «Часи»: вид — контурные кнопки 40 с полями 16, полные названия; ряд листается вбок до краёв экрана (12.12.2026, Figma 3.15b) */
+.aspect-row { display: flex; gap: var(--space-8); overflow-x: auto; margin: 0 calc(-1 * var(--space-20)) var(--space-16); padding: 0 var(--space-20); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.aspect-row::-webkit-scrollbar { display: none; }
+.aspect-chip { flex: none; height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-full); border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary); white-space: nowrap; transition: background .2s, color .2s; }
+.aspect-chip.is-on { background: var(--bg-chip-selected); color: var(--text-on-chip-selected); border-color: var(--bg-chip-selected); }
 .seg--tabs .seg__item { padding: 0 2px; white-space: nowrap; }   /* до 5 табов (Conditionals) — подписи в одну строку */   /* табы правил вверху экрана (Articles, 3.16a) */
 .search + .seg--wide { margin-top: 2px; } /* под поиском — 16 px, как в 09 */
 /* 09 · Слова: фильтр статуса ниже — пункты 36 px (вся капсула 44) */
