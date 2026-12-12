@@ -3,10 +3,10 @@
 // «Коли вживаємо», «Як утворюється» (+ / − / ?), «Слова-підказки», «Приклади», «Не плутай з …».
 // Колонки описаны в начале таблиц groups/tenses-*.tsv и groups/conditionals.tsv.
 // Подсчёт «вивчено», очередь и итог 3.11 — как у добірок (relation.js).
-import { html } from '../../lib/preact-htm.js';
+import { html, useState } from '../../lib/preact-htm.js';
 import { tri } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
-import { Overline, Example, Note, LevelTag, FormText } from '../ui/kit.js';
+import { Overline, Example, Note, LevelTag, FormText, Icon } from '../ui/kit.js';
 import relation from './relation.js';
 import DETAILS from '../content/en/rule-details.js';
 
@@ -43,12 +43,18 @@ const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
 const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
       <ul class="rule-cases">${m.uses.map(([h, en, tr, d]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div>${d && html`<div class="rule-case__desc">${L(d)}</div>`}<${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
 // «Як утворюється» — карточки видов предложений (+ / − / ?) сразу под карточкой правила, через чёрную плашку (11.12.2026; раньше — «Коли вживаємо»)
-const Forms = ({ m }) => html`<div class="rule-cards">${m.forms.map((f) => html`<div class="card card--pad rule-more rule-kind">
-        <div class="rule-kind__head"><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span></div>
+// Шеврон в строке заголовка (12.12.2026, Figma 3.15): примеры свёрнуты, нажатие на строку — развернуть / свернуть; пояснение и формула видны всегда
+function FormCard({ f }) {
+  const [on, setOn] = useState(false);
+  return html`<div class="card card--pad rule-more rule-kind">
+        <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
+          <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
         ${f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         <div class="gram-formula t-label-15 rule-kind__formula">${f.formula}</div>
-        <div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>
-      </div>`)}</div>`;
+        ${on && html`<div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>`}
+      </div>`;
+}
+const Forms = ({ m }) => html`<div class="rule-cards">${m.forms.map((f, i) => html`<${FormCard} key=${i} f=${f} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
 function More({ group, item, m }) {
   return html`
