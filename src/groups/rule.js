@@ -43,6 +43,7 @@ const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
 const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
       <ul class="rule-cases">${m.uses.map(([h, en, tr, d]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div>${d && html`<div class="rule-case__desc">${L(d)}</div>`}<${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
 // «Як утворюється» — карточки видов предложений (+ / − / ?) сразу под карточкой правила, через чёрную плашку (11.12.2026; раньше — «Коли вживаємо»)
+// Формулы для разных местоимений — отдельными серыми плашками через 6 (12.12.2026).
 // Шеврон в строке заголовка (12.12.2026, Figma 3.15): примеры свёрнуты, нажатие на строку — развернуть / свернуть; пояснение и формула видны всегда
 function FormCard({ f }) {
   const [on, setOn] = useState(false);
@@ -50,7 +51,7 @@ function FormCard({ f }) {
         <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
         ${f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
-        <div class="gram-formula t-label-15 rule-kind__formula">${f.formula}</div>
+        <div class="rule-kind__formulas">${f.formula.split('\n').map((x) => html`<div class="gram-formula t-label-15 rule-kind__formula">${x}</div>`)}</div>
         ${on && html`<div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>`}
       </div>`;
 }
