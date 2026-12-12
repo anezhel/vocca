@@ -142,7 +142,14 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
     : go('collection', { groups: [g.id], size, review: k === 'done' }));
   const chev = (on) => html`<${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${20} />`;
   const CHEV = '.chev-ib';   // шеврон строки пружинит при нажатии на строку (11.12.2026)
-  const tap = () => (blocks.length ? setOpen(!open) : soon && toast && toast(t(soon)));
+  // «Часи» (12.12.2026, Figma 2.1c, 3.15b): не раскрываются — стрелка → сразу экран времён с двумя переключателями:
+  // Past · Present · Future и под ним Simple · Continuous · Perfect · Perfect Continuous (по умолчанию Present Simple)
+  const matrix = section === 'tenses' && blocks.length ? {
+    times: TENSES.map(([, l]) => l), aspects: blocks.map((b) => b.title),
+    ids: Object.fromEntries(TENSES.map(([id, l]) => [l, Object.fromEntries(blocks.map((b) => [b.title, (b.aspect.find((x) => (blocks0.find((z) => z.id === id) || { items: [] }).items.some((y) => y.rule && y.rule.id === x.rule.id)) || {}).rule?.id]).filter(([, v]) => v))])) } : null;
+  const openTenses = () => { const all = blocks.flatMap((b) => b.aspect); const pres = all.find((x) => x.rule.name === 'Present Simple') || all[0];
+    go('collection', { groups: [...new Set(all.map((x) => x.g.id))], from: pres.rule.id, review: true, tabs: true, only: all.map((x) => x.rule.id), matrix, title: t(title) }); };
+  const tap = () => (matrix ? openTenses() : blocks.length ? setOpen(!open) : soon && toast && toast(t(soon)));
   // «Тренажер»: в «Добірках слів» — тренажёр «3 форми дієслів» (3.14; решение дизайнера, 25.11.2026 — раньше открывался с 3.12),
   // в «Граматиці» (и если добірки глаголов нет) — пока тост «незабаром»
   // с 30.11.2026 — экран выбора добірки 3.18, потом тренажёр этой добірки (3.19–3.23; «3 форми дієслів» — свой 3.14)
@@ -179,8 +186,8 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   return html`<div class="colls-wrap"><${SpringButton} cls=${cx('choice-row', tone && 'choice-row--' + tone, open && 'is-open')} part=${CHEV} delay=${0} aria-expanded=${open} onClick=${tap}>
       <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
       <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
-      <span class="ib ib--outline chev-ib" style="--ib:40px">${chev(open)}</span></${SpringButton}>
-    ${open && html`<div class=${cx('colls', tone && 'colls--' + tone)}>${section === 'grammar'
+      <span class="ib ib--outline chev-ib" style="--ib:40px">${matrix ? html`<${Icon} name="arrow-right" size=${20} />` : chev(open)}</span></${SpringButton}>
+    ${open && !matrix && html`<div class=${cx('colls', tone && 'colls--' + tone)}>${section === 'grammar'
       // «Граматика» — по уровням (решение дизайнера, 30.11.2026): заголовок «Рівень A1» со счётчиком тем и шевроном, сворачивается;
       // внутри — темы этого уровня (уровень темы — самый низкий из её правил). Пустые уровни не показываем.
       // Каждый уровень — своя белая скруглённая карточка, между карточками 4 (09.12.2026; с 01.12.2026 было 8, до того — одна карточка).
