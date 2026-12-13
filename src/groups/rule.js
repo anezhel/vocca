@@ -76,7 +76,7 @@ function Item({ group, item }) {
       <div class="card word-main">
         ${(item.kind || group.kind) ? html`<div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
         <div class="t-word-xl">${item.name}</div>`
-        : html`<div class="rule-title"><${LevelTag} lvl=${item.lvl} size="m" /><div class="t-word-xl">${item.name}</div></div>`}
+        : html`<div class="rule-title"><div class="t-word-xl">${item.name}</div><${LevelTag} lvl=${item.lvl} size="m" /></div>`}
         <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
       </div>
       <${Forms} m=${m} />
