@@ -819,3 +819,20 @@ button.card { width: 100%; text-align: left; }
 .rule-marks__head:first-child { margin-top: 0; }
 /* перевод названия правила — как перевод примеров: Label/14, серый (12.12.2026) */
 .rule .word-main .t-translation-m { font-size: 14px; line-height: normal; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); margin-top: -12px; }   /* и ближе к названию: 4 (было 7) */
+
+/* Схемы времён (16.12.2026, Figma 3.15): голубые «пузырьки» через «+», смайлик — подлежащее; скобка с сокращениями под частями */
+.sch { display: flex; flex-direction: column; gap: 12px; }
+.sch-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px; }
+.sch-pill { flex: none; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 20px;
+  background: color-mix(in srgb, var(--tint-sky) 55%, #fff); color: var(--text-primary); white-space: pre-line; line-height: 18px; text-align: left; }
+.sch-stack { padding: 9px 14px; border-radius: 22px; }
+.sch-subj { flex: none; display: inline-flex; align-items: center; }
+.sch-smile { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; color: var(--text-secondary); }
+.sch-subj .sch-smile + .sch-stack { margin-left: -8px; }
+.sch-plus { flex: none; color: var(--text-secondary); font-weight: 600; font-size: 15px; width: 10px; text-align: center; }
+.sch-tail { flex: none; font-weight: 600; color: var(--text-secondary); margin-left: 4px; white-space: nowrap; }
+.sch-group { position: relative; flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.sch-brace { position: absolute; left: 4px; right: 4px; top: calc(100% + 4px); display: flex; flex-direction: column; align-items: center; }
+.sch-brace svg { width: 100%; height: 12px; stroke: var(--border-strong); stroke-width: 1.5px; opacity: .45; }
+.sch-short { margin-top: 4px; padding: 6px 14px; border-radius: 18px; border: 2px solid color-mix(in srgb, var(--tint-sky) 55%, #fff); background: var(--bg-surface); white-space: pre-line; line-height: 18px; text-align: center; }
+@media (max-width: 380px) { .sch-pill { padding-left: 11px; padding-right: 11px; } .sch-smile { padding: 0; } }   /* 375: самая длинная строка (Wh- + do/does + ☺ + V1 … ?) влезает */
