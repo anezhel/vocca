@@ -6,7 +6,7 @@
 import { html, useState } from '../../lib/preact-htm.js';
 import { tri } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
-import { Overline, Example, Note, LevelTag, FormText, Icon } from '../ui/kit.js';
+import { Overline, Example, Note, LevelTag, FormText, Icon, cx } from '../ui/kit.js';
 import relation from './relation.js';
 import DETAILS from '../content/en/rule-details.js';
 
@@ -45,12 +45,36 @@ const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
 // «Як утворюється» — карточки видов предложений (+ / − / ?) сразу под карточкой правила, через чёрную плашку (11.12.2026; раньше — «Коли вживаємо»)
 // Формулы для разных местоимений — отдельными серыми плашками через 6; пояснение — под формулой и сворачивается вместе с примерами (12.12.2026).
 // Шеврон в строке заголовка (12.12.2026, Figma 3.15): свёрнуто — видна только формула; нажатие на строку — пояснение и примеры
+// Схема времени (16.12.2026, Figma 3.15): части-«пузырьки» через «+», смайлик — подлежащее, скобка с сокращениями под частями
+const SchPart = (x) => {
+  if (x[0] === '@') {
+    const rest = x.slice(1);
+    return html`<span class="sch-subj"><span class="sch-pill sch-smile"><${Icon} name="smile" size=${26} /></span>${rest && html`<span class="sch-pill sch-stack t-label-15">${rest}</span>`}</span>`;
+  }
+  const parts = x.split(/\{([^}]*)\}/);
+  return html`<span class=${cx('sch-pill t-label-15', x.includes('\n') && 'sch-stack')}>${parts.map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span>`;
+};
+const Plus = () => html`<span class="sch-plus" aria-hidden="true">+</span>`;
+function SchRow({ r }) {
+  const [a, b, txt] = r.brace || [];
+  const items = [];
+  const join = (arr) => arr.flatMap((x, i) => (i ? [Plus(), SchPart(x)] : [SchPart(x)]));
+  if (r.brace) {
+    const before = r.t.slice(0, a), mid = r.t.slice(a, b + 1), after = r.t.slice(b + 1);
+    if (before.length) items.push(...join(before), Plus());
+    items.push(html`<span class="sch-group">${join(mid)}<span class="sch-brace"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q1 6 8 6 L44 6 Q50 6 50 11 Q50 6 56 6 L92 6 Q99 6 99 1" fill="none" vector-effect="non-scaling-stroke" /></svg><span class="sch-short t-label-14">${txt}</span></span></span>`);
+    if (after.length) items.push(Plus(), ...join(after));
+  } else items.push(...join(r.t));
+  return html`<div class="sch-row" style=${r.brace ? `margin-bottom: ${34 + 18 * txt.split('\n').length}px` : ''}>${items}${r.tail && html`<span class="sch-tail t-label-15">${r.tail}</span>`}</div>`;
+}
+const Scheme = ({ rows }) => html`<div class="sch">${rows.map((r, i) => html`<${SchRow} key=${i} r=${r} />`)}</div>`;
+
 function FormCard({ f }) {
   const [on, setOn] = useState(false);
   return html`<div class="card card--pad rule-more rule-kind">
         <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
-        <div class="rule-kind__formulas">${f.formula.split('\n').map((x) => html`<div class="gram-formula t-label-15 rule-kind__formula">${x}</div>`)}</div>
+        ${f.scheme ? html`<${Scheme} rows=${f.scheme} />` : html`<div class="rule-kind__formulas">${f.formula.split('\n').map((x) => html`<div class="gram-formula t-label-15 rule-kind__formula">${x}</div>`)}</div>`}
         ${on && f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         ${on && html`<div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>`}
       </div>`;
