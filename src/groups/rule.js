@@ -45,15 +45,15 @@ const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
 // «Як утворюється» — карточки видов предложений (+ / − / ?) сразу под карточкой правила, через чёрную плашку (11.12.2026; раньше — «Коли вживаємо»)
 // Формулы для разных местоимений — отдельными серыми плашками через 6; пояснение — под формулой и сворачивается вместе с примерами (12.12.2026).
 // Шеврон в строке заголовка (12.12.2026, Figma 3.15): свёрнуто — видна только формула; нажатие на строку — пояснение и примеры
-// Схема времени (16.12.2026, Figma 3.15): части-«пузырьки» через «+», смайлик — подлежащее, скобка с сокращениями под частями
+// Схема времени (16.12.2026, Figma 3.15): части-«пузырьки» через «+», '@…' — подлежащее (местоимения 13 / 16, без смайлика), скобка с сокращениями под частями
 const SchPart = (x) => {
-  if (x[0] === '@') {
-    const rest = x.slice(1);
-    return html`<span class="sch-subj"><span class="sch-pill sch-smile"><${Icon} name="smile" size=${24} /></span>${rest && html`<span class="sch-pill sch-stack">${rest}</span>`}</span>`;
-  }
+  if (x[0] === '@') return html`<span class="sch-pill sch-stack sch-subj">${x.slice(1) || 'S'}</span>`;
   const parts = x.split(/\{([^}]*)\}/);
   return html`<span class=${cx('sch-pill', x.includes('\n') && 'sch-stack')}>${parts.map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span>`;
 };
+// Хвост схемы: «…» серым, «?» — в кружке, как пузырёк (16.12.2026)
+const SchTail = (tl) => { const q = tl.includes('?'); const dots = tl.replace('?', '').trim();
+  return html`${dots && html`<span class="sch-tail">${dots}</span>`}${q && html`<span class="sch-pill sch-q">?</span>`}`; };
 const Plus = () => html`<span class="sch-plus" aria-hidden="true">+</span>`;
 function SchRow({ r }) {
   const [a, b, txt] = r.brace || [];
@@ -65,7 +65,7 @@ function SchRow({ r }) {
     items.push(html`<span class="sch-group">${join(mid)}<span class="sch-brace"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q1 6 8 6 L44 6 Q50 6 50 11 Q50 6 56 6 L92 6 Q99 6 99 1" fill="none" vector-effect="non-scaling-stroke" /></svg><span class="sch-short t-label-14">${txt}</span></span></span>`);
     if (after.length) items.push(Plus(), ...join(after));
   } else items.push(...join(r.t));
-  return html`${r.sep && html`<div class="sch-sep"></div>`}<div class="sch-row" style=${r.brace ? `margin-bottom: ${34 + 18 * txt.split('\n').length}px` : ''}>${items}${r.tail && html`<span class="sch-tail">${r.tail}</span>`}</div>`;
+  return html`${r.sep && html`<div class="sch-sep"></div>`}<div class="sch-row" style=${r.brace ? `margin-bottom: ${34 + 18 * txt.split('\n').length}px` : ''}>${items}${r.tail && SchTail(r.tail)}</div>`;
 }
 const Scheme = ({ rows }) => html`<div class="sch">${rows.map((r, i) => html`<${SchRow} key=${i} r=${r} />`)}</div>`;
 
