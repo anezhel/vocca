@@ -4,7 +4,8 @@
 //   forms   — «Як утворюється»: метка, заголовок, пояснение, формула (строки через \n), примеры (перевод — по желанию);
 //             формулы — местоимения + V1 / V2 / V3 / V-ing (I / you / we / they + V1; he / she / it + V1-s), без S и Verb (09.12.2026)
 //   scheme  — схема из «пузырьков» вместо формулы (16.12.2026, Figma 3.15): t — части через «+»; '@' — смайлик (подлежащее),
-//             '@I\nYou' — смайлик + местоимения; {…} — фиолетовым; tail — хвост («… ?»); brace: [с, по, текст] — скобка с сокращениями под частями.
+//             '@I\nYou' — смайлик + местоимения; {…} — фиолетовым; tail — хвост («… ?»); brace: [с, по, текст] — скобка с сокращениями под частями;
+//             sep — линия-разделитель над строкой (отдельная схема: do — для I/you/we/they, does — для he/she/it).
 //   markers — «Маркери часу»: слово — перевод; markersTitle — свой заголовок блока.
 // Карточка «Приклади» при этом не показывается (примеры — в случаях). «Не плутай з …» — из таблицы.
 // Переводы без рода: «ми», «ви», «вона», «він», имена.
@@ -35,7 +36,8 @@ export default {
         ] },
       { tag: '?', title: u('Питання', 'Вопрос'), note: u('Використовуємо допоміжне дієслово\ndo / does.', 'Используем вспомогательный глагол\ndo / does.'),
         formula: 'Do + I/you/we/they + V1?\nDoes + he/she/it + V1?',
-        scheme: [{ t: ['Do\nDoes', '@', 'V1'], tail: '… ?' }, { t: ['Yes,', '@', 'do\ndoes'] }, { t: ['No,', '@', 'do\ndoes', 'not'], brace: [2, 3, 'don’t\ndoesn’t'] }],
+        scheme: [{ t: ['Do', '@I\nYou\nWe\nThey', 'V1'], tail: '… ?' }, { t: ['Yes,', '@I\nYou\nWe\nThey', 'do'] }, { t: ['No,', '@I\nYou\nWe\nThey', 'do', 'not'], brace: [2, 3, 'don’t'] },
+          { sep: true, t: ['Does', '@He\nShe\nIt', 'V1'], tail: '… ?' }, { t: ['Yes,', '@He\nShe\nIt', 'does'] }, { t: ['No,', '@He\nShe\nIt', 'does', 'not'], brace: [2, 3, 'doesn’t'] }],
         ex: [
           ['{Do} you like coffee?', u('Ти любиш каву?', 'Ты любишь кофе?')],
           ['{Does} she work here?', u('Вона тут працює?', 'Она здесь работает?')],
@@ -43,7 +45,8 @@ export default {
         ] },
       { tag: 'wh', title: u('Спеціальні питання', 'Специальные вопросы'), note: u('На початку — питальне слово\nwhat, where, why…', 'В начале — вопросительное слово\nwhat, where, why…'),
         formula: 'Wh- + do + I/you/we/they + V1?\nWh- + does + he/she/it + V1?',
-        scheme: [{ t: ['Wh-', 'do\ndoes', '@', 'V1'], tail: '… ?' }],
+        scheme: [{ t: ['Wh-', 'do', '@I\nYou\nWe\nThey', 'V1'], tail: '?' }, { t: ['@I\nYou\nWe\nThey', 'V1'], tail: '…' },
+          { sep: true, t: ['Wh-', 'does', '@He\nShe\nIt', 'V1'], tail: '?' }, { t: ['@He\nShe\nIt', 'V1{-s}'], tail: '…' }],
         ex: [
           ['Where {do} you live?', u('Де ви живете?', 'Где вы живёте?')],
           ['What {does} she do?', u('Чим вона займається?', 'Чем она занимается?')],
@@ -51,7 +54,7 @@ export default {
         ] },
       { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\ndo not (don’t) і does not (doesn’t).', 'Используем вспомогательный глагол\ndo not (don’t) и does not (doesn’t).'),
         formula: 'I/you/we/they + don’t + V1\nhe/she/it + doesn’t + V1',
-        scheme: [{ t: ['@', 'do\ndoes', 'not', 'V1'], brace: [1, 2, 'don’t\ndoesn’t'] }],
+        scheme: [{ t: ['@I\nYou\nWe\nThey', 'do', 'not', 'V1'], brace: [1, 2, 'don’t'] }, { sep: true, t: ['@He\nShe\nIt', 'does', 'not', 'V1'], brace: [1, 2, 'doesn’t'] }],
         ex: [
           ['I {don’t} eat meat.', u('Я не їм м’яса.', 'Я не ем мясо.')],
           ['He {doesn’t} drive.', u('Він не водить машину.', 'Он не водит машину.')],
