@@ -79,7 +79,10 @@ function FormCard({ f }) {
         ${on && html`<div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>`}
       </div>`;
 }
-const Forms = ({ m }) => html`<div class="rule-cards">${m.forms.map((f, i) => html`<${FormCard} key=${i} f=${f} />`)}</div>`;
+// Порядок видов предложения (17.12.2026): ствердження → заперечення → питання → спеціальні питання → остальное (be, →…), во всех временах
+const FORM_ORDER = ['+', '−', '?', 'wh'];
+const formRank = (f) => { const i = FORM_ORDER.indexOf(f.tag); return i < 0 ? FORM_ORDER.length : i; };
+const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
 function More({ group, item, m }) {
   return html`
