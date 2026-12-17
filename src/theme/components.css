@@ -827,7 +827,7 @@ button.card { width: 100%; text-align: left; }
 .sch-pill { flex: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 11px; border-radius: 20px;
   background: color-mix(in srgb, var(--tint-sky) 55%, #fff); color: var(--text-primary); white-space: pre-line; line-height: 18px; text-align: left; }
 .sch-stack { padding: 9px 11px; border-radius: 22px; }
-.sch-pill.sch-subj { font-size: 13px; line-height: 14px; }   /* местоимения — 13 / 14, без смайлика (16.12.2026) */
+.sch-pill.sch-subj { font-size: 13px; line-height: 12px; }   /* местоимения — 13 / 12, без смайлика (16.12.2026) */
 .sch-q { width: 40px; padding: 0; border-radius: 50%; margin-left: 4px; }   /* «?» в кружке */
 .sch-plus { flex: none; color: var(--text-secondary); font-weight: 600; font-size: 14px; width: 10px; text-align: center; }
 .sch-tail { flex: none; font-weight: 600; font-size: 14px; color: var(--text-secondary); margin-left: 4px; white-space: nowrap; }
