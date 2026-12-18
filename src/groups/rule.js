@@ -47,9 +47,10 @@ const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
 // Шеврон в строке заголовка (12.12.2026, Figma 3.15): свёрнуто — видна только формула; нажатие на строку — пояснение и примеры
 // Схема времени (16.12.2026, Figma 3.15): части-«пузырьки» через «+», '@…' — подлежащее (местоимения 13 / 16, без смайлика), скобка с сокращениями под частями
 const SchPart = (x) => {
+  if (x.startsWith('@@')) return html`<span class="sch-pill sch-stack sch-subj"><span class="sch-cols">${x.slice(2)}</span></span>`;   // все лица — 2 колонки
   if (x[0] === '@') return html`<span class="sch-pill sch-stack sch-subj">${x.slice(1) || 'S'}</span>`;
   const parts = x.split(/\{([^}]*)\}/);
-  return html`<span class=${cx('sch-pill', x.includes('\n') && 'sch-stack')}>${parts.map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span>`;
+  return html`<span class=${cx('sch-pill', x.includes('\n') && 'sch-stack')}><span>${parts.map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span></span>`;
 };
 // Хвост схемы: «…» серым, «?» — в кружке, как пузырёк (16.12.2026)
 const SchTail = (tl) => { const q = tl.includes('?'); const dots = tl.replace('?', '').trim();
@@ -65,7 +66,7 @@ function SchRow({ r }) {
     items.push(html`<span class="sch-group">${join(mid)}<span class="sch-brace"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q1 6 8 6 L44 6 Q50 6 50 11 Q50 6 56 6 L92 6 Q99 6 99 1" fill="none" vector-effect="non-scaling-stroke" /></svg><span class="sch-short t-label-14">${txt}</span></span></span>`);
     if (after.length) items.push(Plus(), ...join(after));
   } else items.push(...join(r.t));
-  return html`${r.sep && html`<div class="sch-sep"></div>`}<div class="sch-row" style=${r.brace ? `margin-bottom: ${34 + 18 * txt.split('\n').length}px` : ''}>${items}${r.tail && SchTail(r.tail)}</div>`;
+  return html`${r.sep && html`<div class="sch-sep"></div>`}<div class="sch-row" style=${r.brace ? `margin-bottom: ${36 + 12 * txt.split('\n').length}px` : ''}>${items}${r.tail && SchTail(r.tail)}</div>`;
 }
 const Scheme = ({ rows }) => html`<div class="sch">${rows.map((r, i) => html`<${SchRow} key=${i} r=${r} />`)}</div>`;
 
