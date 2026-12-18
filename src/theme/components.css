@@ -658,7 +658,7 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__formulas { display: flex; flex-direction: column; gap: 3px; }
 .rule-kind .rule-kind__formula { padding: 6px 10px; }   /* поля плашки формулы на 4 меньше (12.12.2026; было 10 / 14) */   /* формулы для разных местоимений — отдельными плашками (12.12.2026) */
 .rule-kind__formula { white-space: pre-line; line-height: 22px; display: block; }
-.rule-marks { display: flex; flex-direction: column; gap: 10px; line-height: 22px; }
+.rule-marks { display: flex; flex-direction: column; gap: 7px; line-height: 22px; }   /* между строками маркеров 7 (18.12.2026; было 10) */
 .rule-marks__en { color: var(--text-primary); }
 
 /* Модальное окно уровня на «Практика» (2.1d / 2.1e, 25.11.2026): заголовок Heading/H2 и текст Body/16 по центру, через 8, чёрные */
