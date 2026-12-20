@@ -839,7 +839,7 @@ button.card { width: 100%; text-align: left; }
 @media (max-width: 380px) { .sch-pill:not(.sch-q) { padding-left: 8px; padding-right: 8px; } }
 /* Варианты схем для сравнения (20.12.2026). inline — местоимения в строку в пузырьке фиксированной ширины (Present Simple) */
 .sch-pill.sch-subj--line { width: 78px; padding: 6px 10px; font-size: 13px; line-height: 14px; white-space: normal; justify-content: flex-start; }
-/* table — контурная таблица (Past Simple): сетка с общими столбцами, линии 1 px, ячейки без заливки и без «+»; сокращение — строкой-подписью */
+/* table — контурная таблица (Past Simple): сетка с общими столбцами, линии 1 px, ячейки без заливки и без «+»; сокращение — ячейкой под частями */
 .tbl { display: grid; border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; }
 .tbl-slot { display: flex; min-height: 40px; }
 .tbl-top { border-top: 1px solid var(--border-default); }
@@ -847,4 +847,4 @@ button.card { width: 100%; text-align: left; }
 .tbl-cell { display: flex; align-items: center; padding: 8px 10px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-primary); white-space: pre-line; }
 .tbl-subj { width: 128px; font-size: 13px; line-height: 14px; white-space: normal; }
 .tbl-tail { color: var(--text-secondary); }
-.tbl-note { grid-column: 1 / -1; border-top: 1px dashed var(--border-default); padding: 6px 10px; font-size: 13px; line-height: 16px; color: var(--text-secondary); }
+.tbl-short { border-top: 1px dashed var(--border-default); }   /* сокращённая форма (didn’t) — ячейка под частями, через пунктир (20.12.2026) */

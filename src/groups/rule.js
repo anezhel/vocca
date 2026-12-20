@@ -79,12 +79,15 @@ function SchTable({ rows }) {
   const groups = []; rows.forEach((r) => { if (r.sep || !groups.length) groups.push([]); groups[groups.length - 1].push(r); });
   return html`<div class="sch">${groups.map((g) => {
     const n = Math.max(...g.map((r) => r.t.length + (r.tail ? 1 : 0)));   // столбцов в таблице; последняя ячейка строки тянется до конца
-    let first = true;
+    let gr = 1;   // номер строки сетки
     return html`<div class="tbl" style=${`grid-template-columns: repeat(${n - 1}, auto) 1fr`}>${g.map((r) => {
       const cells = [...r.t.map(TblCell), ...(r.tail ? [html`<span class="tbl-cell tbl-tail">${r.tail}</span>`] : [])];
-      const top = !first; first = false;
       const [a, b, txt] = r.brace || [];
-      return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', top && 'tbl-top', k && 'tbl-left')} style=${k === cells.length - 1 ? `grid-column: ${k + 1} / -1` : ''}>${c}</span>`)}${r.brace && html`<div class="tbl-note">${txt.split('\n').join(' · ')} = ${r.t.slice(a, b + 1).map((x) => x.replace(/[{}]/g, '')).join(' + ')}</div>`}`;
+      const row = gr; gr += r.brace ? 2 : 1;
+      // сокращение (20.12.2026): части a…b — сверху через вертикальную линию, под ними пунктир и одна ячейка с сокращённой формой (didn’t); остальные ячейки — на обе строки
+      const inBr = (k) => r.brace && k >= a && k <= b;
+      const col = (k) => (k === cells.length - 1 ? `${k + 1} / -1` : `${k + 1}`);
+      return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short', a && 'tbl-left')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
     })}</div>`; })}</div>`;
 }
 const Scheme = ({ rows, view }) => (view === 'table' ? html`<${SchTable} rows=${rows} />`
