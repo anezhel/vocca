@@ -228,6 +228,11 @@ button.card { width: 100%; text-align: left; }
 .examples { display: flex; flex-direction: column; gap: 18px; }   /* от текста до линии и от линии до текста — 18 (было 12; просьба дизайнера, 04.12.2026) */
 .example { display: flex; flex-direction: column; gap: 2px; }
 .example + .example { border-top: 1px solid var(--border-muted); padding-top: 18px; }
+/* примеры видов предложения (20.12.2026): пример с ответами — один блок, ответы через 10 без линии */
+.fex { display: flex; flex-direction: column; }
+.fex + .fex { border-top: 1px solid var(--border-muted); padding-top: 18px; }
+.fex__ans { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.fex__ans .example + .example { border-top: 0; padding-top: 0; }
 .card--lavender .example + .example { border-color: rgba(17, 17, 19, .08); }
 .example--tagged { flex-direction: row; align-items: flex-start; gap: var(--space-8); }
 .example.example--tagged, .card--lesson .example.example--tagged { gap: var(--space-8); }
@@ -808,7 +813,7 @@ button.card { width: 100%; text-align: left; }
 .rule .word-main .t-translation-m { margin-top: -9px; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
 .rule .rule-kind.card--pad { padding-top: 18px; padding-bottom: 18px; }   /* виды предложений: поля 18 (12.12.2026; было 27) */
-.rule-kind__head + .rule-kind__formulas { margin-top: -8px; }   /* заголовок → формула 16 (было 24) */
+.rule-kind__head + .rule-kind__formulas, .rule-kind__head + .sch { margin-top: -8px; }   /* шеврон → таблица 16 (20.12.2026; было 24) */   /* заголовок → формула 16 (было 24) */
 /* название на экране правила — чуть меньше: 32 / 34 (было 36 / 36; 11.12.2026) */
 .rule .word-main .t-word-xl { font-size: 32px; line-height: 34px; }
 /* название времени — в одной строке с меткой уровня (12.12.2026, Figma 3.15); метка по центру первой строки */
