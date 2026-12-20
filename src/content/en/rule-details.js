@@ -63,7 +63,7 @@ export default {
       { tag: 'be', title: u('Речення без дієслова', 'Предложения без глагола'),
         note: u('Вживаємо to be (бути, існувати, знаходитися).\nУ теперішньому часі to be має 3 форми, залежно від особи.', 'Используем to be (быть, существовать, находиться).\nВ настоящем времени у to be 3 формы, в зависимости от лица.'),
         formula: 'I → am\nHe, She, It → is\nWe, You, They → are',
-        scheme: [{ t: ['@I', 'am'], brace: [0, 1, 'I’m'] }, { t: ['@He\nShe\nIt', 'is'], brace: [0, 1, 'He’s\nShe’s\nIt’s'] }, { t: ['@We\nYou\nThey', 'are'], brace: [0, 1, 'We’re\nYou’re\nThey’re'] }],
+        scheme: [{ t: ['@I', 'am'], brace: [0, 1, 'I’m'] }, { sep: true, t: ['@He\nShe\nIt', 'is'], brace: [0, 1, 'He’s\nShe’s\nIt’s'] }, { sep: true, t: ['@We\nYou\nThey', 'are'], brace: [0, 1, 'We’re\nYou’re\nThey’re'] }],
         ex: [
           ['We {are} ready.', u('Ми готові.', 'Мы готовы.')],
           ['You {are} right.', u('Ви маєте рацію.', 'Вы правы.')],

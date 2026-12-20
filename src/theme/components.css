@@ -845,7 +845,8 @@ button.card { width: 100%; text-align: left; }
 .tbl-top { border-top: 1px solid var(--border-default); }
 .tbl-left { border-left: 1px solid var(--border-default); }
 .tbl-cell { display: flex; align-items: center; padding: 8px 9px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-primary); white-space: pre-line; }
-.tbl-subj { width: 116px; font-size: 13px; line-height: 14px; white-space: normal; }
+.tbl-subj { width: 132px; font-size: 14px; line-height: 18px; white-space: normal; }
+@media (max-width: 380px) { .tbl-subj { width: 116px; } }   /* узкие экраны — ячейка подлежащего уже */
 .tbl-tail { color: var(--text-secondary); white-space: nowrap; }
 .tbl-short { border-top: 1px dashed var(--border-default); }
 .tbl-band { display: flex; } .tbl-band .tbl-subj { width: auto; white-space: nowrap; }   /* строка на всю ширину таблицы со своими ячейками (ответ на Wh-вопрос) */
