@@ -847,4 +847,5 @@ button.card { width: 100%; text-align: left; }
 .tbl-cell { display: flex; align-items: center; padding: 8px 10px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-primary); white-space: pre-line; }
 .tbl-subj { width: 128px; font-size: 13px; line-height: 14px; white-space: normal; }
 .tbl-tail { color: var(--text-secondary); }
-.tbl-short { border-top: 1px dashed var(--border-default); }   /* сокращённая форма (didn’t) — ячейка под частями, через пунктир (20.12.2026) */
+.tbl-short { border-top: 1px dashed var(--border-default); }
+.tbl-br { min-height: 0; } .tbl-br .tbl-cell { padding-top: 5px; padding-bottom: 5px; }   /* ячейки с сокращением (did | not и didn’t) — поля сверху и снизу в 1,5 раза меньше (8 → 5) */   /* сокращённая форма (didn’t) — ячейка под частями, через пунктир (20.12.2026) */
