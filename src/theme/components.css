@@ -651,7 +651,7 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__chev { flex: none; color: var(--text-primary); }   /* шеврон «развернуть примеры» (12.12.2026) */
 /* метки + ? − be — 28, 15 px, поля 8, не уже 28 (09.12.2026: в PR #313 было 40 / 22 — дизайнер попросила в 1,5 раза меньше; макет 3.15) */
 .rule-kind__head .verb-form__tag { margin-top: 0; height: 28px; min-width: 28px; padding: 0 8px; justify-content: center; font-size: 15px; line-height: 1; border-radius: 14px; }
-.rule-kind__title { white-space: nowrap; }
+.rule-kind__title { white-space: nowrap; font-size: 16px; line-height: 20px; }   /* «Ствердження», «Питання»… — 16 / 20 (20.12.2026; было 18 / 22) */
 .rule-tag-ico { display: block; }
 .rule-kind__formula { font-weight: 400; }   /* формула — обычным, не жирным (09.12.2026) */   /* заголовок вида предложения — Title/L 18, в одну строку */
 .rule-kind__note { white-space: pre-line; }
@@ -847,7 +847,7 @@ button.card { width: 100%; text-align: left; }
 .tbl-cell { display: flex; align-items: center; padding: 8px 9px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-primary); white-space: pre-line; }
 .tbl-subj { width: 132px; font-size: 14px; line-height: 18px; white-space: normal; }
 @media (max-width: 380px) { .tbl-subj { width: 116px; } }   /* узкие экраны — ячейка подлежащего уже */
-.tbl-tail { color: var(--text-secondary); white-space: nowrap; }
+.tbl-tail { color: var(--text-primary); white-space: nowrap; }   /* «… ?» и «…» — чёрным (20.12.2026) */
 .tbl-short { border-top: 1px dashed var(--border-default); }
 .tbl-band { display: flex; } .tbl-band .tbl-subj { width: auto; white-space: nowrap; }   /* строка на всю ширину таблицы со своими ячейками (ответ на Wh-вопрос) */
 .tbl-grow { flex: 1; }
