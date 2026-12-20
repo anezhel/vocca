@@ -52,7 +52,7 @@ export default {
           ['What {does} she do?', u('Чим вона займається?', 'Чем она занимается?')],
           ['Why {do} they work late?', u('Чому вони працюють допізна?', 'Почему они работают допоздна?')],
         ] },
-      { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Використовуємо допоміжне дієслово\ndo not (don’t) і does not (doesn’t).', 'Используем вспомогательный глагол\ndo not (don’t) и does not (doesn’t).'),
+      { tag: '−', title: u('Заперечення', 'Отрицание'), note: u('Утворюється за допомогою допоміжних дієслів\ndo not (скорочено: don’t) і does not (скорочено: doesn’t).', 'Образуется с использованием вспомогательных глаголов\ndo not (сокращенно: don’t) и does not (сокращенно: doesn’t).'),
         formula: 'I/you/we/they + don’t + V1\nhe/she/it + doesn’t + V1',
         scheme: [{ t: ['@I\nYou\nWe\nThey', 'do', 'not', 'V1'], brace: [1, 2, 'don’t'] }, { sep: true, t: ['@He\nShe\nIt', 'does', 'not', 'V1'], brace: [1, 2, 'doesn’t'] }],
         ex: [
