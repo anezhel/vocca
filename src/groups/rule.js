@@ -74,9 +74,11 @@ function SchRow({ r, view }) {
 // Вариант «таблица» (20.12.2026, Past Simple): формула — строка контурной таблицы, части — ячейки через линию 1 px, без «+»;
 // подлежащее — в строку в ячейке фиксированной ширины; сокращение — подписью под строкой; sep — новая таблица
 const TblCell = (x) => (x[0] === '@' ? html`<span class="tbl-cell tbl-subj">${subjLine(x)}</span>`
-  : html`<span class="tbl-cell">${x.split(/\{([^}]*)\}/).map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span>`);
+  : html`<span class="tbl-cell"><span>${x.replace(/\n/g, ' ').replace(/-/g, '\u2011').split(/\{([^}]*)\}/).map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span></span>`);   // в таблице части в одну строку (been V-ing), дефис неразрывный — V-ing не рвётся
 function SchTable({ rows }) {
-  const groups = []; rows.forEach((r) => { if (r.sep || !groups.length) groups.push([]); groups[groups.length - 1].push(r); });
+  // новая таблица — по sep и когда подлежащее в другом столбце (Wh-вопрос и ответ на него), чтобы столбцы совпадали
+  const groups = []; let si = null;
+  rows.forEach((r) => { const k = r.t.findIndex((x) => x[0] === '@'); if (r.sep || !groups.length || k !== si) groups.push([]); si = k; groups[groups.length - 1].push(r); });
   return html`<div class="sch">${groups.map((g) => {
     const n = Math.max(...g.map((r) => r.t.length + (r.tail ? 1 : 0)));   // столбцов в таблице; последняя ячейка строки тянется до конца
     let gr = 1;   // номер строки сетки
@@ -90,7 +92,8 @@ function SchTable({ rows }) {
       return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left', inBr(k) && 'tbl-br')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short tbl-br', a && 'tbl-left')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
     })}</div>`; })}</div>`;
 }
-const Scheme = ({ rows, view }) => (view === 'table' ? html`<${SchTable} rows=${rows} />`
+// С 20.12.2026 все времена — таблицей; пузырьки остаются вариантом (schemeView: 'bubbles' / 'inline' у времени)
+const Scheme = ({ rows, view }) => (!view || view === 'table' ? html`<${SchTable} rows=${rows} />`
   : html`<div class="sch">${rows.map((r, i) => html`<${SchRow} key=${i} r=${r} view=${view} />`)}</div>`);
 
 function FormCard({ f, view }) {
