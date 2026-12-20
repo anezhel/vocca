@@ -836,4 +836,15 @@ button.card { width: 100%; text-align: left; }
 .sch-brace { position: absolute; left: 4px; right: 4px; top: calc(100% + 4px); display: flex; flex-direction: column; align-items: center; }
 .sch-brace svg { width: 100%; height: 12px; stroke: var(--border-strong); stroke-width: 1.5px; opacity: .45; }
 .sch-short { margin-top: 4px; padding: 6px 14px; border-radius: 18px; border: 2px solid color-mix(in srgb, var(--tint-sky) 55%, #fff); background: var(--bg-surface); white-space: pre-line; font-size: 13px; line-height: 12px; text-align: center; }
-@media (max-width: 380px) { .sch-pill:not(.sch-q) { padding-left: 8px; padding-right: 8px; } 
+@media (max-width: 380px) { .sch-pill:not(.sch-q) { padding-left: 8px; padding-right: 8px; } }
+/* Варианты схем для сравнения (20.12.2026). inline — местоимения в строку в пузырьке фиксированной ширины (Present Simple) */
+.sch-pill.sch-subj--line { width: 78px; padding: 6px 10px; font-size: 13px; line-height: 14px; white-space: normal; justify-content: flex-start; }
+/* table — контурная таблица (Past Simple): сетка с общими столбцами, линии 1 px, ячейки без заливки и без «+»; сокращение — строкой-подписью */
+.tbl { display: grid; border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; }
+.tbl-slot { display: flex; min-height: 40px; }
+.tbl-top { border-top: 1px solid var(--border-default); }
+.tbl-left { border-left: 1px solid var(--border-default); }
+.tbl-cell { display: flex; align-items: center; padding: 8px 10px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-primary); white-space: pre-line; }
+.tbl-subj { width: 128px; font-size: 13px; line-height: 14px; white-space: normal; }
+.tbl-tail { color: var(--text-secondary); }
+.tbl-note { grid-column: 1 / -1; border-top: 1px dashed var(--border-default); padding: 6px 10px; font-size: 13px; line-height: 16px; color: var(--text-secondary); }
