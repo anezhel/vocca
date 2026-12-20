@@ -88,8 +88,9 @@ function SchTable({ rows }) {
       const row = gr; gr += r.brace ? 2 : 1;
       // сокращение (20.12.2026): части a…b — сверху через вертикальную линию, под ними пунктир и одна ячейка с сокращённой формой (didn’t); остальные ячейки — на обе строки
       const inBr = (k) => r.brace && k >= a && k <= b;
+      const ans = r.t[0] === 'Yes,' || r.t[0] === 'No,' || r.tail === '…';   // строки ответа (Yes / No, ответ на Wh-вопрос) — с голубым фоном (20.12.2026)
       const col = (k) => (k === cells.length - 1 ? `${k + 1} / -1` : `${k + 1}`);
-      return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left', inBr(k) && 'tbl-br')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short tbl-br', a && 'tbl-left')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
+      return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left', inBr(k) && 'tbl-br', ans && 'tbl-ans')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short tbl-br', a && 'tbl-left', ans && 'tbl-ans')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
     })}</div>`; })}</div>`;
 }
 // С 20.12.2026 все времена — таблицей; пузырьки остаются вариантом (schemeView: 'bubbles' / 'inline' у времени)
