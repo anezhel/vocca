@@ -503,16 +503,18 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
 // pre — метка перед предложением: серая V1 / V2 / V3 с чёрным текстом, размер как у меток форм (решение дизайнера, 29.11.2026;
 // было «V1 · » тем же шрифтом, 25.11.2026)
 // gram — показывать ссылку «Граматика» (только в занятии: новое слово и повторение — решение дизайнера, 04.12.2026)
-export function Example({ ex, hl, pre, gram }) {
+export function Example({ ex, hl, pre, gram, alt }) {
   const w = useWordTip(L(ex));
   // предложение — 18 / 24 Medium (было 16 / 22). Кнопки озвучки предложения нет (с 06.12.2026; была с 04.12.2026):
   // нажатие на слово — подсветка, перевод в тултипе и произношение этого слова
-  const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>`;
+  const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>`
+  // alt — сокращённая форма под полной (20.12.2026, примеры в правилах времён): полная → сокращённая → перевод
+  const sentAlt = alt ? html`${sent}<div class="example__line example__alt"><div class="t-body-18-medium example__en"><${Mark} text=${alt} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>` : sent;
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
   ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
-      ${sent}<div class="t-label-14 muted tr">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
-  : html`<div class="example" ref=${w.box}>${sent}
+      ${sentAlt}<div class="t-label-14 muted tr">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
+  : html`<div class="example" ref=${w.box}>${sentAlt}
   <div class="t-label-14 muted tr">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}${w.view}</div>`;
 }
 

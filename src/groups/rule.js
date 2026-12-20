@@ -100,6 +100,12 @@ function SchTable({ rows }) {
 const Scheme = ({ rows, view }) => (!view || view === 'table' ? html`<${SchTable} rows=${rows} />`
   : html`<div class="sch">${rows.map((r, i) => html`<${SchRow} key=${i} r=${r} view=${view} />`)}</div>`);
 
+// Пример вида предложения (20.12.2026): полная форма → сокращённая (short) → перевод; у вопроса — ответы «— Yes, …» / «— No, …» с переводом
+function FormEx({ e }) {
+  const [en, tr, o = {}] = e;
+  if (!tr) return html`<div class="t-body-18-medium">${en}</div>`;
+  return html`<div class="fex"><${Example} ex=${ex1(en, tr)} alt=${o.short} hl=${[]} />${o.ans && html`<div class="fex__ans">${o.ans.map(([a, t, sh]) => html`<${Example} ex=${ex1(a, t)} alt=${sh} hl=${[]} />`)}</div>`}</div>`;
+}
 function FormCard({ f, view }) {
   const [on, setOn] = useState(false);
   return html`<div class="card card--pad rule-more rule-kind">
@@ -107,7 +113,7 @@ function FormCard({ f, view }) {
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
         ${f.scheme ? html`<${Scheme} rows=${f.scheme} view=${view} />` : html`<div class="rule-kind__formulas">${f.formula.split('\n').map((x) => html`<div class="gram-formula t-label-15 rule-kind__formula">${x}</div>`)}</div>`}
         ${on && f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
-        ${on && html`<div class="examples rule-kind__ex">${f.ex.map(([en, tr]) => (tr ? html`<${Example} ex=${ex1(en, tr)} hl=${[]} />` : html`<div class="t-body-18-medium">${en}</div>`))}</div>`}
+        ${on && html`<div class="examples rule-kind__ex">${f.ex.map((e) => html`<${FormEx} e=${e} />`)}</div>`}
       </div>`;
 }
 // Порядок видов предложения (17.12.2026): ствердження → заперечення → питання → спеціальні питання → остальное (be, →…), во всех временах
