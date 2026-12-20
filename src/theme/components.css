@@ -848,5 +848,7 @@ button.card { width: 100%; text-align: left; }
 .tbl-subj { width: 116px; font-size: 13px; line-height: 14px; white-space: normal; }
 .tbl-tail { color: var(--text-secondary); white-space: nowrap; }
 .tbl-short { border-top: 1px dashed var(--border-default); }
+.tbl-band { display: flex; } .tbl-band .tbl-subj { width: auto; white-space: nowrap; }   /* строка на всю ширину таблицы со своими ячейками (ответ на Wh-вопрос) */
+.tbl-grow { flex: 1; }
 .tbl-ans { background: color-mix(in srgb, var(--tint-sky) 55%, #fff); }   /* строки ответа — голубой фон, как у пузырьков (20.12.2026) */
 .tbl-br { min-height: 0; } .tbl-br .tbl-cell { padding-top: 5px; padding-bottom: 5px; }   /* ячейки с сокращением (did | not и didn’t) — поля сверху и снизу в 1,5 раза меньше (8 → 5) */   /* сокращённая форма (didn’t) — ячейка под частями, через пунктир (20.12.2026) */
