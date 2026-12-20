@@ -73,22 +73,25 @@ function SchRow({ r, view }) {
 }
 // Вариант «таблица» (20.12.2026, Past Simple): формула — строка контурной таблицы, части — ячейки через линию 1 px, без «+»;
 // подлежащее — в строку в ячейке фиксированной ширины; сокращение — подписью под строкой; sep — новая таблица
-const TblCell = (x) => (x[0] === '@' ? html`<span class="tbl-cell tbl-subj">${subjLine(x)}</span>`
-  : html`<span class="tbl-cell"><span>${x.replace(/\n/g, ' ').replace(/-/g, '\u2011').split(/\{([^}]*)\}/).map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span></span>`);   // в таблице части в одну строку (been V-ing), дефис неразрывный — V-ing не рвётся
+// pre — тире перед ответом («— Yes,», «— I, you, we, they»), 20.12.2026
+const TblCell = (x, pre = '') => (x[0] === '@' ? html`<span class="tbl-cell tbl-subj">${pre}${subjLine(x)}</span>`
+  : html`<span class="tbl-cell"><span>${pre}${x.replace(/\n/g, ' ').replace(/-/g, '\u2011').split(/\{([^}]*)\}/).map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span></span>`);   // в таблице части в одну строку (been V-ing), дефис неразрывный — V-ing не рвётся
 function SchTable({ rows }) {
-  // новая таблица — по sep и когда подлежащее в другом столбце (Wh-вопрос и ответ на него), чтобы столбцы совпадали
-  const groups = []; let si = null;
-  rows.forEach((r) => { const k = r.t.findIndex((x) => x[0] === '@'); if (r.sep || !groups.length || k !== si) groups.push([]); si = k; groups[groups.length - 1].push(r); });
+  // новая таблица — по sep; строка, где подлежащее в другом столбце (ответ на Wh-вопрос), идёт в той же таблице своей полосой на всю ширину
+  const groups = []; rows.forEach((r) => { if (r.sep || !groups.length) groups.push([]); groups[groups.length - 1].push(r); });
+  const subjAt = (r) => r.t.findIndex((x) => x[0] === '@');
   return html`<div class="sch">${groups.map((g) => {
-    const n = Math.max(...g.map((r) => r.t.length + (r.tail ? 1 : 0)));   // столбцов в таблице; последняя ячейка строки тянется до конца
+    const s0 = subjAt(g[0]); const fits = (r) => subjAt(r) === s0;
+    const n = Math.max(...g.filter(fits).map((r) => r.t.length + (r.tail ? 1 : 0)));   // столбцов в таблице; последняя ячейка строки тянется до конца
     let gr = 1;   // номер строки сетки
     return html`<div class="tbl" style=${`grid-template-columns: repeat(${n - 1}, auto) 1fr`}>${g.map((r) => {
-      const cells = [...r.t.map(TblCell), ...(r.tail ? [html`<span class="tbl-cell tbl-tail">${r.tail}</span>`] : [])];
+      const ans = r.t[0] === 'Yes,' || r.t[0] === 'No,' || r.tail === '…';   // строки ответа — голубой фон и тире в начале (20.12.2026)
+      const cells = [...r.t.map((x, k) => TblCell(x, ans && !k ? '— ' : '')), ...(r.tail ? [html`<span class="tbl-cell tbl-tail">${r.tail}</span>`] : [])];
       const [a, b, txt] = r.brace || [];
       const row = gr; gr += r.brace ? 2 : 1;
+      if (!fits(r)) return html`<div class=${cx('tbl-band', row > 1 && 'tbl-top', ans && 'tbl-ans')} style=${`grid-column: 1 / -1; grid-row: ${row}`}>${cells.map((c, k) => html`<span class=${cx('tbl-slot', k && 'tbl-left', k === cells.length - 1 && 'tbl-grow')}>${c}</span>`)}</div>`;
       // сокращение (20.12.2026): части a…b — сверху через вертикальную линию, под ними пунктир и одна ячейка с сокращённой формой (didn’t); остальные ячейки — на обе строки
       const inBr = (k) => r.brace && k >= a && k <= b;
-      const ans = r.t[0] === 'Yes,' || r.t[0] === 'No,' || r.tail === '…';   // строки ответа (Yes / No, ответ на Wh-вопрос) — с голубым фоном (20.12.2026)
       const col = (k) => (k === cells.length - 1 ? `${k + 1} / -1` : `${k + 1}`);
       return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left', inBr(k) && 'tbl-br', ans && 'tbl-ans')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short tbl-br', a && 'tbl-left', ans && 'tbl-ans')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
     })}</div>`; })}</div>`;
