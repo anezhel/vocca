@@ -70,7 +70,7 @@ export default {
     grammar: 'Grammar',
     mark: { hard: 'Hard', easy: 'Easy', learned: 'Learned' },
     recall: 'Recall in {lang}', sayAloud: 'Say it aloud in {lang} · {n} s', sayAloudGo: 'Say it aloud in {lang}', show: 'Show answer', whatMeans: 'What does it mean?',
-    newWord: 'New word · {n} / {total}', cardNew: 'New word', cardReview: 'Review', meaning: 'Word explanation', compare: 'Compare', difference: 'How they differ', formsLink: '3 verb forms', synonymsLink: 'synonyms', skipToNew: 'Go to new words', skip: 'Later', backToNew: 'Back to new', alreadyKnow: 'I know it', basicUse: 'Common use', prevWord: 'Previous word', nextWord: 'Next word',
+    newWord: 'New word · {n} / {total}', cardNew: 'New word', cardReview: 'Review', meaning: 'Word explanation', compare: 'Compare', difference: 'How they differ', formsLink: '3 verb forms', synonymsLink: 'synonyms', skipToNew: 'Go to new words', skip: 'Later', backToNew: 'Back to new', alreadyKnow: 'I know it', knownToast: '{w} — marked as known', knownToastMany: '{w} — marked as known', undo: 'Undo', knownUndone: '{w} — back in new', basicUse: 'Common use', prevWord: 'Previous word', nextWord: 'Next word',
     reviewDone: 'Review done', reviewDoneCap: '{w} reviewed', reviewDoneNext: 'Now — {x}.', examples: 'Examples', synonyms: 'Synonyms',
     english: 'In English', native: 'Translation', rememberQ: 'Do you remember this word?', firstLetter: 'First letter: {x}',
     rate: { again: 'Don’t remember', againShort: 'Forgot', hard: 'Hard', good: 'Know', easy: 'Easy', remember: 'Remember', dontKnow: 'Don’t know', forgot: 'Forgot', known: 'I know this word', knownSub: 'to learned' },

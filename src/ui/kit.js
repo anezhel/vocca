@@ -692,4 +692,4 @@ export const WordRow = ({ word, lvl, tr, status, statusLabel, speak, onClick }) 
 </div>`;
 
 // Тост — короткое сообщение внизу
-export const Toast = ({ text }) => html`<div class="toast" role="status">${text}</div>`;
+export const Toast = ({ text, action, onAction }) => html`<div class=${cx('toast', action && 'toast--action')} role="status"><span>${text}</span>${action && html`<button class="toast__btn" onClick=${onAction}>${action.label}</button>`}</div>`;

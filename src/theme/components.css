@@ -387,6 +387,9 @@ button.card { width: 100%; text-align: left; }
 /* ── Тост ── */
 .toast { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); max-width: 360px;
   background: var(--bg-inverse); color: var(--text-on-inverse); padding: var(--space-12) 18px; border-radius: var(--radius-full); font-size: 14px; font-weight: 500; text-align: center; animation: up .25s; }
+/* тост с кнопкой (21.12.2026): «Слово — в выученных · Отменить» */
+.toast--action { display: flex; align-items: center; gap: 14px; text-align: left; width: max-content; max-width: calc(100vw - 32px); padding-right: 8px; }
+.toast__btn { flex: none; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--bg-accent); color: var(--text-primary); font-size: 14px; font-weight: 600; }
 
 /* 19c · итог порции в группе (src/groups/done.js) */
 .done { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 40px; padding-top: 48px; text-align: center; }
