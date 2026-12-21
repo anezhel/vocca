@@ -242,15 +242,15 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__list li { position: relative; padding-left: 14px; color: var(--text-primary); }
 .rule-kind__list li::before { content: '•'; position: absolute; left: 0; color: var(--text-secondary); }
 .rule-kind--box .rule-kind__lbl { margin-bottom: -12px; }
-.rule-kind--box .rule-kind__ex { gap: 10px; }
+.rule-kind--box .rule-kind__ex { gap: 5px; }   /* между плашками примеров 5 (21.12.2026; было 10) */
 .rule-kind--box .fex, .rule-kind--box .fex + .fex { border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; padding: 0; }
 .rule-kind--box .rule-kind__ex .fex:not(:last-child) { padding-bottom: 0; }
-.rule-kind--box .fex .example { padding: 10px 14px 11px; gap: 2px; }
+.rule-kind--box .fex .example { padding: 5px 14px 6px; gap: 2px; }   /* поля сверху и снизу в 2 раза меньше (21.12.2026; было 10 / 11) */
 .rule-kind--box .fex .example__alt { border-top: 0; margin: 0; padding: 0; }   /* полная и сокращённая — без пунктира (21.12.2026) */
 .rule-kind--box .fex .example__en { font-size: 15px; line-height: 21px; }   /* примеры — 15 / 21, как правила «Как строится» (21.12.2026) */
 .rule-kind--be .tbl-br:not(.tbl-short) { min-height: 38px; } .rule-kind--be .tbl-br:not(.tbl-short) .tbl-cell { padding-top: 7px; padding-bottom: 7px; }   /* исключение (21.12.2026): в «Предложениях без глагола» строка полной формы (I | am) — обычной высоты, уменьшенные поля только у сокращений */
 .rule-kind--box .fex__ans { gap: 0; margin-top: 0; }
-.rule-kind--box .fex__ans .example, .rule-kind--box .fex__ans .example + .example { border-top: 1px solid var(--border-default); padding-top: 10px; background: color-mix(in srgb, var(--tint-sky) 55%, #fff); }
+.rule-kind--box .fex__ans .example, .rule-kind--box .fex__ans .example + .example { border-top: 1px solid var(--border-default); padding-top: 5px; background: color-mix(in srgb, var(--tint-sky) 55%, #fff); }
 .card--lavender .example + .example { border-color: rgba(17, 17, 19, .08); }
 .example--tagged { flex-direction: row; align-items: flex-start; gap: var(--space-8); }
 .example.example--tagged, .card--lesson .example.example--tagged { gap: var(--space-8); }
