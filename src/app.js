@@ -12,7 +12,6 @@ import { Nav, Toast } from './ui/kit.js';
 import { Welcome, Course, Paywall } from './screens/onboarding.js';
 import { Today } from './screens/today.js';
 import { Lesson } from './screens/lesson.js';
-import { Practice } from './screens/practice.js';
 import { Collection, GroupRoute } from './screens/collection.js';
 import { Words } from './screens/words.js';
 import { Settings, RelShow, LevelsPage, PickPage, ReminderPage, ReportPage, AboutPage, PrivacyPage } from './screens/settings.js';
@@ -21,7 +20,7 @@ import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
 export const ROUTES = {
   welcome: Welcome, course: Course,                   // 1.1–1.2 первый запуск (дизайн v2, 18.11.2026)
   paywall: Paywall, // 1.3 (шаги «рівні», «цель на день» и «нагадування» убраны 06.12.2026)
-  today: Today, practice: Practice, lesson: Lesson,                   // 2.1 «Практика», 2.2 «Що тренуємо», 2.3–2.5 занятие
+  today: Today, lesson: Lesson,                                       // 2.1 «Практика», 2.3–2.5 занятие (2.2 «Що тренуємо» убран 22.12.2026)
   collection: Collection,                                             // 3.1–3.11 занятие по добіркам
   group: GroupRoute, verbs: GroupRoute,                               // 3.12–3.14 «3 форми дієслів»: групи, картки, тренажер
   words: Words,                                                       // 18

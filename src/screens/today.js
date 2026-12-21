@@ -6,7 +6,7 @@ import { feature } from '../config.js';
 import { LEVELS } from '../content/index.js';
 import { t, L, plural, num } from '../i18n/index.js';
 import { progress } from '../core/store.js';
-import { dayGoal, practicePrefs } from '../core/session.js';
+import { dayGoal, practicePrefs, learnPrefs } from '../core/session.js';
 
 const LEVEL_DONE = 0.8;   // доля выученных слов уровня, с которой он показывается в чипе
 import { GROUP_TYPES } from '../groups/index.js';
@@ -35,7 +35,7 @@ export function Today({ course, go, toast, route = {} }) {
   // и всё содержимое поднимается выше. Состояния «Обери рівні» больше нет (06.12.2026): по умолчанию выбраны все уровни, выбор — в настройках.
   // Главная кнопка ведёт на 2.2 «Що тренуємо». Цель на день выполнена — «Вчити ще», иначе «Вчити слова».
   // кнопка всегда «Вчити слова» (просьба дизайнера, 10.12.2026; раньше после цели дня — «Вчити ще»)
-  const main = html`<${Button} spring cls="btn--center" label=${t('today.learnWords')} onClick=${() => go('practice')} />`;
+  const main = html`<${Button} spring cls="btn--center" label=${t('today.learnWords')} onClick=${() => go('lesson', { prefs: learnPrefs(course), n: Date.now() })} />`;
   const totalWords = course.words.length;
   // доля в процентах: 245 из 3 447 → «7%»; меньше половины процента, но не ноль → «<1%»
   const share = (a, b) => (!a || !b ? 0 : (a / b) * 100);

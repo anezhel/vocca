@@ -27,6 +27,13 @@ export const PRACTICE_KINDS = ['new', 'groups', 'review'];
 // Какие статусы слов входят в тип
 export const KIND_BUCKETS = { new: ['new'], review: ['learned'] };   // «Повторити вивчені» — слова «Уже знаю»
 const OLD_KINDS = { hard: 'review', almost: 'review' };
+// «Вчити слова» (22.12.2026, решение дизайнера): экрана «Що тренуємо» больше нет — сразу занятие: только новые слова,
+// уровни — те, что выбраны в настройках, количество — по умолчанию
+export function learnPrefs(course) {
+  const p = progress(course.id);
+  const levels = LEVELS.filter((l) => p.levels.includes(l));
+  return { kind: 'new', levels: levels.length ? levels : [LEVELS[0]], group: null, size: CONFIG.practiceDefault.size };
+}
 export function practicePrefs(course) {
   const p = progress(course.id);
   const base = { ...CONFIG.practiceDefault, levels: [myLevel(p) || p.levels[0] || LEVELS[0]] };

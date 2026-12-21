@@ -5,7 +5,7 @@
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { t, L, plural } from '../i18n/index.js';
 import { getState } from '../core/store.js';
-import { startLesson, answer, reanswer, finishLesson, practicePrefs } from '../core/session.js';
+import { startLesson, answer, reanswer, finishLesson, learnPrefs } from '../core/session.js';
 import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
 import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, Mark, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines } from '../ui/kit.js';
@@ -18,7 +18,7 @@ import { phraseForms } from '../core/forms.js';
 import { knownToast } from '../ui/known.js';
 
 export function Lesson({ course, route, go, back , toast }) {
-  const [lesson] = useState(() => startLesson(course, route.prefs || practicePrefs(course)));
+  const [lesson] = useState(() => startLesson(course, route.prefs || learnPrefs(course)));
   const [, redraw] = useState(0);
   const [sheet, setSheet] = useState(null);
   const [view, setView] = useState(null);     // индекс в lesson.history — смотрим пройденную карточку; null — текущая
@@ -85,8 +85,8 @@ export function Lesson({ course, route, go, back , toast }) {
 
 // › на повторении — «помню»: статус на ступень выше (Важкі → Майже вивчені → Вивчено)
 
-// Под выбор на «Що тренуємо» слов не нашлось
-const Empty = ({ go }) => html`<${Screen} bottom=${html`<div class="done-actions"><${Button} label=${t('practice.change')} onClick=${() => go('practice', {}, true)} />
+// На выбранных в настройках уровнях новых слов не осталось — «Обрати рівні» ведёт в настройки (22.12.2026; раньше — на «Що тренуємо»)
+const Empty = ({ go }) => html`<${Screen} bottom=${html`<div class="done-actions"><${Button} label=${t('lesson.pickLevels')} onClick=${() => go('settings-levels', {}, true)} />
     <button class="link-btn t-title-m" onClick=${() => go('today', {}, true)}>${t('practice.finish')}</button></div>`}>
   <div class="top-space"></div><${Title} main=${t('lesson.noWords')} /><p class="t-body-16 muted">${t('lesson.noWordsText')}</p></${Screen}>`;
 
@@ -373,12 +373,11 @@ export function irregularOf(course, w) {
 }
 
 // 2.5 · Підсумок заняття: полное лаймовое кольцо — сколько слов пройдено. «Продовжити» — ещё заход с тем же выбором,
-// «Змінити налаштування» — на 2.2, «Закінчити» — на «Практика».
+// «Закінчити» — на «Практика» («Змінити налаштування» убрано вместе с экраном 2.2, 22.12.2026).
 function Summary({ lesson, go, enter }) {
   const n = lesson.done - lesson.stats.skipped;   // пропущенные слова в итог не идут
   return html`<${Screen} cls=${cx('screen--done screen--center', enterCls(enter))} tone="none" bottom=${html`<div class="done-actions">
       <${Button} label=${t('common.continue')} onClick=${() => go('lesson', { prefs: lesson.prefs, n: Date.now() }, true)} />
-      <${Button} variant="secondary" label=${t('practice.change')} onClick=${() => go('practice', {}, true)} />
       <button class="link-btn t-title-m" onClick=${() => go('today', {}, true)}>${t('practice.finish')}</button></div>`}>
     <div class="done">
       <${Ring} value=${n} total=${n} caption=${plural(n, 'words')} cls="ring--lime" />
