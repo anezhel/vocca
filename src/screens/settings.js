@@ -38,6 +38,11 @@ const SECTIONS = [
     // «Нагадування» — одна строка со временем (или «Вимк.»), по нажатию — страница 4.2i: переключатель и время в спливному колесі (11.12.2026)
     { id: 'reminders', icon: 'bell', show: () => feature('reminders'), value: (s) => (s.reminder.on ? s.reminder.time : t('settings.off')), page: 'settings-reminder' },
   ]],
+  // «Тема» (21.12.2026): Светлая · Тёмная · Системная — страница выбора, как «Язык интерфейса»
+  ['look', [
+    { id: 'appearance', icon: 'sparkle', value: (s) => t('settings.theme.' + (s.appearance || 'system')),
+      pick: () => ['system', 'light', 'dark'].map((v) => ({ value: v, label: t('settings.theme.' + v) })), get: (s) => s.appearance || 'system', put: (v) => set((s) => { s.appearance = v; }) },
+  ]],
   // строка «Акаунт» убрана — аккаунт теперь вверху экрана (AccountBlock, 10.12.2026)
   // Блок «Lalis» (10.12.2026, по образцу дизайнера; Figma 4.2): про застосунок, оцінити, поділитися, техпідтримка, політика.
   // «Повідомити про помилку» (бывший раздел «Дані») теперь открывается из «Техпідтримка» — та же страница 4.2h.
@@ -188,7 +193,8 @@ export function PickPage({ course, route, back }) {
   return html`<${SubPage} title=${title} back=${back}>
     <div class="card settings-card">${r.pick(course).map((o) => html`<${SettingsRow} key=${o.value} title=${o.label} sub=${o.sub} trailing="check" on=${o.value === cur}
       onClick=${() => o.value !== cur && r.put(o.value)} />`)}</div>
-    ${r.id === 'uiLang' && html`<p class="t-label-14 settings-note">${t('settings.systemNote')}</p>`}</${SubPage}>`;
+    ${r.id === 'uiLang' && html`<p class="t-label-14 settings-note">${t('settings.systemNote')}</p>`}
+    ${r.id === 'appearance' && html`<p class="t-label-14 settings-note">${t('settings.themeNote')}</p>`}</${SubPage}>`;
 }
 
 // 4.2i «Нагадування» (11.12.2026, по образцу дизайнера): «Щодня» — переключатель; ниже «Час нагадування» — строка «Час»

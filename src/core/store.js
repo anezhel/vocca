@@ -7,6 +7,7 @@ const fresh = () => ({
   app: 'vocca', v: 2,
   ui: 'system',
   theme: CONFIG.themes[0],
+  appearance: 'system',   // «Тема» (21.12.2026): light · dark · system — как на телефоне
   course: null,        // какой язык учим (id пакета)
   onboarded: false,
   autoplay: true,      // «Озвучувати слова»

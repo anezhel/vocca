@@ -129,6 +129,7 @@ export default {
     systemNote: 'Системный — как язык телефона и меняется вместе с ним. Если такого языка нет в приложении, будет английский.',
     timeHead: 'Время',
     title: 'Настройки', learning: 'Учёба', sound: 'Звук и напоминания', look: 'Оформление', account: 'Аккаунт', data: 'Данные', about: 'О приложении',
+    appearance: 'Тема', theme: { system: 'Системная', light: 'Светлая', dark: 'Тёмная' }, themeNote: 'Системная — как тема телефона и меняется вместе с ней.', 
     uiLang: 'Язык интерфейса', course: 'Учу', variant: 'Вариант языка', levels: 'Уровни', relShow: 'Показывать к слову', relAll: 'Все', relNone: 'Ничего',
     perDay: 'Слов в день', perDaySub: 'новые и повторения', newPerDay: 'Новых слов', newPerDaySub: 'не больше за день', newGoal: 'Новых слов в день', newGoalSub: 'цель на день', repeatGoal: 'Повторений в день', repeatGoalSub: 'цель на день', reminderTime: 'Время напоминания',
     autoplay: 'Озвучивать слова', off: 'Выкл.', reminders: 'Напоминания',
