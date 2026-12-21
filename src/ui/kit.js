@@ -231,7 +231,10 @@ export const SPRING = { k: 420, zeta: 0.62 };
 // отпустил — возвращается на той же пружине (420 / 0,62) с лёгким перелётом (~1,02). Действие кнопки выполняется через
 // PRESS_DELAY мс — в момент отскока, иначе экран сменится раньше, чем пружинку видно. С клавиатуры — тот же отскок.
 // Если в системе «Уменьшить движение» — без анимации и без задержки.
-const PRESS_DELAY = 180;
+// Сильнее (22.12.2026, просьба дизайнера): сжатие до 0,9 (было 0,95), отскок мягче и с бо́льшим перелётом (~1,05; было ~1,02),
+// пружина отскока 360 / 0,42 (было 420 / 0,62), действие — через 240 мс (было 180), чтобы отскок успел быть виден.
+const PRESS_DELAY = 240;
+const PRESS = { scale: 0.9, k: 360, zeta: 0.42, kick: 4.5 };
 // part — что сжимается (селектор внутри кнопки, напр. шеврон строки); delay — через сколько выполнить действие (раскрытие — сразу, 0)
 function useSpringPress(on, onClick, part, delay = PRESS_DELAY) {
   const ref = useRef(null), st = useRef(null);
@@ -244,15 +247,15 @@ function useSpringPress(on, onClick, part, delay = PRESS_DELAY) {
     const draw = () => { tgt().style.transform = Math.abs(s.x - 1) < 0.0005 ? '' : `scale(${s.x.toFixed(4)})`; };
     const step = (time) => {
       const dt = Math.min(0.032, (time - (s.last || time)) / 1000); s.last = time;
-      const k = s.pressed ? 900 : SPRING.k, c = 2 * Math.sqrt(k) * (s.pressed ? 0.95 : SPRING.zeta);
+      const k = s.pressed ? 900 : PRESS.k, c = 2 * Math.sqrt(k) * (s.pressed ? 0.95 : PRESS.zeta);
       s.v += (k * (s.target - s.x) - c * s.v) * dt; s.x += s.v * dt; draw();
       if (s.pressed || Math.abs(s.v) > 0.002 || Math.abs(s.target - s.x) > 0.0005) s.raf = requestAnimationFrame(step);
       else { s.x = s.target; s.v = 0; s.raf = 0; s.last = 0; draw(); }
     };
     s.kick = () => { if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(step); } };
-    const down = (e) => { if (reduce || e.button > 0 || el.disabled) return; s.pressed = true; s.target = 0.95; s.kick(); };
+    const down = (e) => { if (reduce || e.button > 0 || el.disabled) return; s.pressed = true; s.target = PRESS.scale; s.kick(); };
     // отпустил — толчок наружу: кнопка на миг чуть больше обычной (~1,02) и пружинит обратно
-    const up = () => { if (!s.pressed) return; s.pressed = false; s.target = 1; s.v += 2.2; s.kick(); };
+    const up = () => { if (!s.pressed) return; s.pressed = false; s.target = 1; s.v += PRESS.kick; s.kick(); };
     el.addEventListener('pointerdown', down);
     for (const t of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(t, up);
     return () => {
