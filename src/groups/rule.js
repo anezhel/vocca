@@ -115,7 +115,9 @@ function FormCard({ f, view, fv }) {
         <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
         ${f.scheme ? html`<${Scheme} rows=${f.scheme} view=${view} />` : html`<div class="rule-kind__formulas">${f.formula.split('\n').map((x) => html`<div class="gram-formula t-label-15 rule-kind__formula">${x}</div>`)}</div>`}
-        ${on && f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
+        ${on && box && f.rules ? html`<div class="rule-kind__note rule-kind__rules"><div class="t-label-15-medium rule-kind__rules-h">${t('grammar.how')}</div>
+          <ul class="rule-kind__list">${f.rules.map((x) => html`<li class="t-body-15"><${FormText} text=${L(x)} /></li>`)}</ul></div>`
+        : on && f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         ${on && box && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.examples')}</div>`}
         ${on && html`<div class="examples rule-kind__ex">${f.ex.map((e) => html`<${FormEx} e=${e} />`)}</div>`}
       </div>`;
