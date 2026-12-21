@@ -397,8 +397,11 @@ button.card { width: 100%; text-align: left; }
   animation: toast-pop .4s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
 .toast__ok svg { width: 28px; height: 28px; }
 .toast__ok path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; animation: toast-check .3s .4s ease-out forwards; }
-.toast__body { display: flex; flex-direction: column; align-items: center; gap: 16px; overflow: hidden; max-height: 160px; padding-top: 14px; animation: toast-open .4s .6s cubic-bezier(.3, .9, .3, 1) both; }
-.toast__body .toast__text { font-size: 16px; font-weight: 600; text-align: center; }
+.toast__body { display: flex; flex-direction: column; align-items: center; gap: 32px; overflow: hidden; max-height: 160px; padding-top: 14px; animation: toast-open .4s .6s cubic-bezier(.3, .9, .3, 1) both; }
+/* две строки: слово 18 Semibold, под ним «Добавлено в выученные» 15 серым; до кнопки 32 (21.12.2026; было 16) */
+.toast__lines { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.toast__title { font-size: 18px; font-weight: 600; line-height: 24px; }
+.toast__body .toast__text { font-size: 15px; line-height: 20px; color: var(--text-secondary); }
 .toast__body > * { animation: toast-in .25s .75s ease-out both; }
 .toast__btn { flex: none; height: 40px; padding: 0 22px; border-radius: 20px; background: var(--bg-surface-3); color: var(--text-primary); font-size: 15px; font-weight: 600; }
 @keyframes toast-drop { from { transform: translate(-50%, -24px); opacity: 0; } }
