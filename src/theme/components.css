@@ -812,7 +812,7 @@ button.card { width: 100%; text-align: left; }
 .rule .word-main { padding-top: 19px; padding-bottom: 20px; }   /* над меткой уровня 19 (12.12.2026; было 24) */   /* перевод → край карточки 20 (12.12.2026; было 39) */
 .rule .word-main .t-translation-m { margin-top: -9px; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
-.rule .rule-kind.card--pad { padding-top: 18px; padding-bottom: 18px; }   /* виды предложений: поля 18 (12.12.2026; было 27) */
+.rule .rule-kind.card--pad { padding-top: 12px; padding-bottom: 18px; }   /* виды предложений: сверху 12 (21.12.2026; было 18), снизу 18 */
 .rule-kind__head + .rule-kind__formulas, .rule-kind__head + .sch { margin-top: -8px; }   /* шеврон → таблица 16 (20.12.2026; было 24) */   /* заголовок → формула 16 (было 24) */
 /* название на экране правила — чуть меньше: 32 / 34 (было 36 / 36; 11.12.2026) */
 .rule .word-main .t-word-xl { font-size: 32px; line-height: 34px; }
