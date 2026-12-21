@@ -37,9 +37,14 @@ let current = null;
 // Вкладки меню. «Групи» убраны из меню 16.11.2026: группы — на главной (блоки «В процесі», «Нові», «Пройдені»).
 const tabs = () => ['today', feature('wordsTab') && 'words', feature('statsTab') && 'stats', 'settings'].filter(Boolean);
 
+// «Тема» (21.12.2026): светлая · тёмная · системная (как на телефоне — следим за сменой)
+const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+export const isDark = () => { const a = getState().appearance || 'system'; return a === 'dark' || (a === 'system' && !!(darkMq && darkMq.matches)); };
+if (darkMq) (darkMq.addEventListener ? darkMq.addEventListener('change', () => applyTheme()) : darkMq.addListener(() => applyTheme()));
 export function applyTheme() {
-  const th = getState().theme;
-  document.documentElement.dataset.theme = CONFIG.themes.includes(th) ? th : CONFIG.themes[0];
+  const th = isDark() ? 'aura-dark' : 'aura';
+  document.documentElement.dataset.theme = th;
+  try { localStorage.setItem('lalis:theme', th); } catch (e) { /* без хранилища — тема просто не запомнится до загрузки */ }
   const canvas = getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim();
   if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', canvas);
 }
@@ -51,7 +56,7 @@ export function App() {
   useEffect(() => { refreshFreezes(); initHaptics(); }, []);
   const s = getState();
   setUiLang(s.ui);
-  useEffect(applyTheme, [s.theme]);
+  useEffect(applyTheme, [s.appearance]);
 
   const course = getCourse(s.course || CONFIG.defaultCourse);
   current = course;

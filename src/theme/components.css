@@ -878,5 +878,10 @@ button.card { width: 100%; text-align: left; }
 .tbl-short { border-top: 1px dashed var(--border-default); }
 .tbl-band { display: flex; } .tbl-band .tbl-subj { width: auto; white-space: nowrap; }   /* строка на всю ширину таблицы со своими ячейками (ответ на Wh-вопрос) */
 .tbl-grow { flex: 1; }
-.tbl-ans { background: color-mix(in srgb, var(--tint-sky) 55%, #fff); }   /* строки ответа — голубой фон, как у пузырьков (20.12.2026) */
+.tbl-ans { background: color-mix(in srgb, var(--tint-sky) 55%, var(--bg-surface)); }   /* строки ответа — голубой фон, как у пузырьков (20.12.2026) */
 .tbl-br { min-height: 0; } .tbl-br .tbl-cell { padding-top: 4px; padding-bottom: 4px; }   /* −2 по высоте, 21.12.2026 (было 5) */   /* ячейки с сокращением (did | not и didn’t) — поля сверху и снизу в 1,5 раза меньше (8 → 5) */   /* сокращённая форма (didn’t) — ячейка под частями, через пунктир (20.12.2026) */
+
+/* ── Тёмная тема (21.12.2026): то, что не сводится к токенам ── */
+[data-theme="aura-dark"] .nav { background: rgba(40, 40, 44, .6); border-color: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 12px 32px rgba(0, 0, 0, .5); }
+[data-theme="aura-dark"] .toast--top { box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+[data-theme="aura-dark"] .toast--action { box-shadow: 0 24px 90px 24px rgba(0, 0, 0, .6), 0 6px 20px rgba(0, 0, 0, .4); }

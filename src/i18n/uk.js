@@ -129,6 +129,7 @@ export default {
     systemNote: 'Системна — як мова телефона, змінюється разом із нею. Якщо такої мови немає в застосунку, буде англійська.',
     timeHead: 'Час',
     title: 'Налаштування', learning: 'Навчання', sound: 'Звук і нагадування', look: 'Оформлення', account: 'Акаунт', data: 'Дані', about: 'Про застосунок',
+    appearance: 'Тема', theme: { system: 'Системна', light: 'Світла', dark: 'Темна' }, themeNote: 'Системна — як тема телефона, змінюється разом із нею.', 
     uiLang: 'Мова інтерфейсу', course: 'Вивчаю', variant: 'Варіант мови', levels: 'Рівні', relShow: 'Показувати до слова', relAll: 'Усі', relNone: 'Нічого',
     perDay: 'Слів на день', perDaySub: 'нові й повторення', newPerDay: 'Нових слів', newPerDaySub: 'щонайбільше за день', newGoal: 'Нових слів на день', newGoalSub: 'ціль на день', repeatGoal: 'Повторень на день', repeatGoalSub: 'ціль на день', reminderTime: 'Час нагадування',
     autoplay: 'Озвучувати слова', off: 'Вимк.', reminders: 'Нагадування',
