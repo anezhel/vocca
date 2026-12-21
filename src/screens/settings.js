@@ -27,7 +27,7 @@ const SECTIONS = [
     { id: 'variant', icon: 'chat', show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),
       pick: (c) => c.variants.map((v) => ({ value: v.id, label: L(v.name) })), get: (s, p) => p.variant, put: (v) => set((s, p) => { p.variant = v; }) },
     // «Рівні» — отдельная страница, как «Показувати до слова» (решение дизайнера, 29.11.2026; раньше лист «Обери рівні»)
-    { id: 'levels', icon: 'layers', value: (s, c, p) => p.levels.join(', ') || '—', page: 'settings-levels' },
+    { id: 'levels', icon: 'layers', value: (s, c, p) => { const x = presetOf(c, p.levels); return x ? t('levels.preset.' + x.id) : p.levels.join(', ') || '—'; }, page: 'settings-levels' },
     // «Показувати до слова» — отдельная страница с переключателями, как в настройках iPhone (решение дизайнера, 29.11.2026; в PR #178 — лист с галочками)
     { id: 'relShow', icon: 'cards', page: 'settings-rel',
       value: (s, c) => { const all = relGroups(c), n = all.filter((g) => !(s.relHide || []).includes(g.id)).length; return n === all.length ? t('settings.relAll') : n ? `${n} / ${all.length}` : t('settings.relNone'); } },
@@ -116,14 +116,43 @@ export function RelShow({ course, back }) {
 
 // 4.2d «Рівні» (решение дизайнера, 29.11.2026): отдельная страница, как «Показувати до слова». Белая карточка, строка — «A1 · Початковий»,
 // под ним пояснение и с новой строки число слов (без « · »), справа переключатель; меняется сразу. Последний включённый уровень выключить нельзя.
-export function LevelsPage({ course, back }) {
+// 4.2d «Рівні» — готові набори (вариант C, 21.12.2026): Усі рівні · Для початківців A1–A2 · Середній B1–B2 · Просунутий C1–C2 —
+// галочка у совпавшего набора; ниже «Свій вибір» › — прежняя страница с переключателями (4.2d1). Раньше 4.2d — сразу переключатели.
+const PRESETS = [['all', null], ['beginner', ['A1', 'A2']], ['middle', ['B1', 'B2']], ['advanced', ['C1', 'C2']]];
+const levelCounts = (course) => (course.words || []).reduce((o, w) => { if (!w.custom) o[w.lvl] = (o[w.lvl] || 0) + 1; return o; }, {});
+const span = (ls) => (ls.length > 1 ? `${ls[0]} – ${ls[ls.length - 1]}` : ls[0]);
+export function levelPresets(course) {
+  const counts = levelCounts(course);
+  const have = LEVELS.filter((l) => counts[l]);
+  return PRESETS.map(([id, ls]) => { const lv = (ls || have).filter((l) => counts[l]); return { id, lv, n: lv.reduce((a, l) => a + counts[l], 0) }; }).filter((x) => x.lv.length);
+}
+export const presetOf = (course, levels) => levelPresets(course).find((x) => x.lv.join() === LEVELS.filter((l) => levels.includes(l)).join());
+export function LevelsPage({ course, back, go }) {
   const p = progress(course.id);
-  const counts = (course.words || []).reduce((o, w) => { if (!w.custom) o[w.lvl] = (o[w.lvl] || 0) + 1; return o; }, {});
+  const counts = levelCounts(course);
+  const cur = presetOf(course, p.levels);
+  const enter = fromSub ? 'screen--from-left' : 'screen--from-right'; fromSub = false;
+  const put = (lv) => update(() => { progress(course.id).levels = [...lv]; });
+  const own = LEVELS.filter((l) => p.levels.includes(l));
+  const ownN = own.reduce((a, l) => a + (counts[l] || 0), 0);
+  return html`<${Screen} cls=${'screen--tab ' + enter}>
+    <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('settings.levels')} />
+    <div class="card settings-card">${levelPresets(course).map((x) => html`<${SettingsRow} key=${x.id} title=${t('levels.preset.' + x.id)} light trailing="check"
+      sub=${`${span(x.lv)} · ${pn(x.n, 'words')}`} on=${cur && cur.id === x.id} onClick=${() => put(x.lv)} />`)}</div>
+    <div class="card settings-card"><${SettingsRow} title=${t('levels.preset.own')} light
+      sub=${cur ? t('levels.preset.ownSub') : `${own.join(', ')} · ${pn(ownN, 'words')}`} onClick=${() => go('settings-levels-own')} /></div>
+  </${Screen}>`;
+}
+
+// 4.2d1 «Свій вибір» — уровни по одному, переключателями (бывшая 4.2d, 29.11.2026)
+export function OwnLevelsPage({ course, back }) {
+  const p = progress(course.id);
+  const counts = levelCounts(course);
   const flip = (l, on) => { if (!on && p.levels.length === 1 && p.levels[0] === l) return;
     update(() => { const pr = progress(course.id); pr.levels = LEVELS.filter((x) => (x === l ? on : pr.levels.includes(x))); }); };
   return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('settings.levels')} />
-    <div class="card settings-card">${LEVELS.map((l) => html`<${SettingsRow} key=${l} title=${`${l} · ${t('levels.' + l)}`} light trailing="toggle"
+    <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('levels.preset.own')} />
+    <div class="card settings-card">${LEVELS.filter((l) => counts[l]).map((l) => html`<${SettingsRow} key=${l} title=${`${l} · ${t('levels.' + l)}`} light trailing="toggle"
       sub=${html`${t('levels.desc.' + l)}<br />${pn(counts[l] || 0, 'words')}`}
       on=${p.levels.includes(l)} onToggle=${(v) => flip(l, v)} />`)}</div>
   </${Screen}>`;

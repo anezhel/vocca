@@ -8,6 +8,7 @@ export default {
     min: 'min', hint: 'Hint', more: 'Show more',
   },
   levels: {
+    preset: { all: 'All levels', beginner: 'Beginner', middle: 'Intermediate', advanced: 'Advanced', own: 'Custom', ownSub: 'Pick levels one by one' },
     A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Proficient',
     desc: { A1: 'Basic everyday words', A2: 'Home, shopping, travel', B1: 'Work, news, opinions', B2: 'Complex topics and idioms', C1: 'Articles, arguments, nuances', C2: 'Literary and precise vocabulary' },
   },
