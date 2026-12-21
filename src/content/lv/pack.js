@@ -17,7 +17,14 @@ export default {
     { id: 'verbs', section: 'words', title: { uk: 'Дієслова', ru: 'Глаголы' } },
     { id: 'links', section: 'words', title: { uk: 'Зв’язки слів', ru: 'Связи слов' } },
     { id: 'confusing', section: 'words', title: { uk: 'Не плутай', ru: 'Не путай' } },
+    // Граматика (21.12.2026): наклонения — одна тема с табами; «Часи» — сетка Pagātne · Tagadne · Nākotne × Vienkāršā · Saliktā
+    { id: 'moods', section: 'grammar', title: { uk: 'Izteiksmes', ru: 'Izteiksmes' }, tabs: ['Vēlējuma', 'Vajadzības', 'Pavēles'], list: 'items' },
+    { id: 'tense-present', section: 'tenses', title: { uk: 'Tagadne', ru: 'Tagadne' }, list: 'items', labels: ['Vienkāršā', 'Saliktā'] },
+    { id: 'tense-past', section: 'tenses', title: { uk: 'Pagātne', ru: 'Pagātne' }, list: 'items', labels: ['Vienkāršā', 'Saliktā'] },
+    { id: 'tense-future', section: 'tenses', title: { uk: 'Nākotne', ru: 'Nākotne' }, list: 'items', labels: ['Vienkāršā', 'Saliktā'] },
   ],
+  // Экран «Часи» (21.12.2026): переключатель времени и вида; подробные правила — src/content/lv/rule-details.js
+  tenseMatrix: { times: [['tense-past', 'Pagātne'], ['tense-present', 'Tagadne'], ['tense-future', 'Nākotne']], aspects: ['Vienkāršā', 'Saliktā'], first: 'Tagadne' },
   groups: [
     { id: 'prefixes', topic: 'verbs', type: 'relation', file: 'groups/prefixes.tsv',
       title: { uk: 'Дієслова з префіксами', ru: 'Глаголы с приставками' }, chip: { uk: '+ префікс', ru: '+ приставка' },
@@ -38,5 +45,13 @@ export default {
     { id: 'confusing', topic: 'confusing', type: 'relation', file: 'groups/confusing.tsv',
       title: { uk: 'Слова, які плутають', ru: 'Часто путают' }, chip: { uk: '⇄ не плутай', ru: '⇄ не путай' },
       examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Як запам’ятати', ru: 'Как запомнить' } },
+    { id: 'moods', topic: 'moods', type: 'rule', file: 'groups/moods.tsv',
+      title: { uk: 'Способи дієслова', ru: 'Наклонения' }, kind: { uk: 'Спосіб дієслова', ru: 'Наклонение' } },
+    { id: 'tenses-present', topic: 'tense-present', type: 'rule', file: 'groups/tenses-present.tsv',
+      title: { uk: 'Теперішній час', ru: 'Настоящее время' }, tense: true },
+    { id: 'tenses-past', topic: 'tense-past', type: 'rule', file: 'groups/tenses-past.tsv',
+      title: { uk: 'Минулий час', ru: 'Прошедшее время' }, tense: true },
+    { id: 'tenses-future', topic: 'tense-future', type: 'rule', file: 'groups/tenses-future.tsv',
+      title: { uk: 'Майбутній час', ru: 'Будущее время' }, tense: true },
   ],
 };

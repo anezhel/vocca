@@ -67,9 +67,9 @@ export function Today({ course, go, toast, route = {} }) {
     <div class="cta-wrap">${main}</div>
     <div class="practice-rows">
       ${feature('groups') && course.groupList?.length > 0 && html`<${Topics} course=${course} go=${go} section="words" ...${secProps('words')} icon="grid" title="today.collections" sub="today.groupsSub" toast=${toast} />`}
-      ${course.grammar && html`<${Topics} course=${course} go=${go} section="grammar" ...${secProps('grammar')} icon="doc" title="today.grammar" sub="today.grammarSub" tone="sky" soon="today.grammarSoon" toast=${toast} />`}
+      ${(course.grammar || (course.topics || []).some((tp) => tp.section === 'grammar')) && html`<${Topics} course=${course} go=${go} section="grammar" ...${secProps('grammar')} icon="doc" title="today.grammar" sub="today.grammarSub" tone="sky" soon="today.grammarSoon" toast=${toast} />`}
       ${/* «Часи» — своя карточка после «Граматики», розовая (решение дизайнера, 02.12.2026): Present / Past / Future Tense, внутри Simple … Perfect Continuous */ ''}
-      ${course.grammar && html`<${Topics} course=${course} go=${go} section="tenses" ...${secProps('tenses')} icon="clock" title="today.tenses" sub="today.tensesSub" tone="pink" toast=${toast} />`}
+      ${(course.grammar || course.tenseMatrix) && html`<${Topics} course=${course} go=${go} section="tenses" ...${secProps('tenses')} icon="clock" title="today.tenses" sub="today.tensesSub" tone="pink" toast=${toast} />`}
     </div>
     <div class="card learned-levels">
       <div class="learned-levels__top"><span class="t-label-16-strong">${t('today.stats')}</span></div>
@@ -109,6 +109,7 @@ function topicsOf(course, section) {
 // по-английски, без перевода и без «Вивчено»; подзаголовки PRESENT / PAST / FUTURE (первое слово названия), в строке —
 // остальное: Simple, Continuous, Perfect, Perfect Continuous (решение дизайнера, 26.11.2026).
 // Только времена — конструкции (be going to, у правила свой kind) в список не входят. «Вчити» открывает добірку на этом правиле.
+const TENSE_MATRIX = { times: [['tense-past', 'Past'], ['tense-present', 'Present'], ['tense-future', 'Future']], aspects: ['Simple', 'Continuous', 'Perfect', 'Perfect Continuous'], first: 'Present Simple' };
 function ruleRows(list, tp) {
   // labels — свои подписи строк по порядку правил (There is / are: Present · Past · Future)
   let n = 0;
@@ -131,8 +132,10 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   const blocks0 = topicsOf(course, section);
   // «Часи» — по видам, не по временам (10.12.2026, Figma 2.1c, 3.15b): строки Simple · Continuous · Perfect · Perfect Continuous с «Вчити»,
   // внутри — табы Past · Present · Future (по умолчанию Present). Be going to (своя подпись kind) сюда не входит, как и раньше.
-  const TENSES = [['tense-past', 'Past'], ['tense-present', 'Present'], ['tense-future', 'Future']];
-  const blocks = section !== 'tenses' ? blocks0 : ['Simple', 'Continuous', 'Perfect', 'Perfect Continuous'].map((asp) => {
+  // Сетка времён курса (21.12.2026): у английского — по умолчанию; у латышского своя (pack.js tenseMatrix: Pagātne · Tagadne · Nākotne × Vienkāršā · Saliktā)
+  const TM = course.tenseMatrix || TENSE_MATRIX;
+  const TENSES = TM.times;
+  const blocks = section !== 'tenses' ? blocks0 : TM.aspects.map((asp) => {
     const rows = TENSES.map(([id]) => (blocks0.find((b) => b.id === id) || { items: [] }).items.find((x) => x.rule && x.rule.short === asp)).filter(Boolean);
     return { id: 'asp-' + asp, title: asp, aspect: rows, labels: TENSES.filter(([id]) => blocks0.some((b) => b.id === id && b.items.some((x) => x.rule && x.rule.short === asp))).map(([, l]) => l) };
   }).filter((b) => b.aspect.length);
@@ -147,7 +150,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   const matrix = section === 'tenses' && blocks.length ? {
     times: TENSES.map(([, l]) => l), aspects: blocks.map((b) => b.title),
     ids: Object.fromEntries(TENSES.map(([id, l]) => [l, Object.fromEntries(blocks.map((b) => [b.title, (b.aspect.find((x) => (blocks0.find((z) => z.id === id) || { items: [] }).items.some((y) => y.rule && y.rule.id === x.rule.id)) || {}).rule?.id]).filter(([, v]) => v))])) } : null;
-  const openTenses = () => { const all = blocks.flatMap((b) => b.aspect); const pres = all.find((x) => x.rule.name === 'Present Simple') || all[0];
+  const openTenses = () => { const all = blocks.flatMap((b) => b.aspect); const pres = all.find((x) => x.rule.name === TM.first) || all[0];
     go('collection', { groups: [...new Set(all.map((x) => x.g.id))], from: pres.rule.id, review: true, tabs: true, only: all.map((x) => x.rule.id), matrix, title: t(title) }); };
   const tap = () => (matrix ? openTenses() : blocks.length ? setOpen(!open) : soon && toast && toast(t(soon)));
   // «Тренажер»: в «Добірках слів» — тренажёр «3 форми дієслів» (3.14; решение дизайнера, 25.11.2026 — раньше открывался с 3.12),
@@ -157,7 +160,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   // Кружков с числом у тем и уровней пока нет — ни в «Добірках слів», ни в «Граматиці» (решение дизайнера, 01.12.2026);
   // «Рівень A1» — тем же шрифтом, что названия тем (Label/16 Semibold; было Title/L 18)
   const block = (b) => {
-      if (b.aspect) { const pres = b.aspect.find((x) => /^Present /.test(x.rule.name)) || b.aspect[0];
+      if (b.aspect) { const pres = b.aspect.find((x) => TM.times.findIndex(([id]) => x.g.topic === id) === 1) || b.aspect[0];
         return html`<div key=${b.id} class="coll-block"><div class="coll-block__head">
           <span class="t-label-16-strong">${b.title}</span><span class="grow"></span>
           <${SpringButton} cls="learn-arrow" aria-label=${t('groups.learn')} onClick=${() => go('collection', { groups: b.aspect.map((x) => x.g.id), from: pres.rule.id, review: true, tabs: true,

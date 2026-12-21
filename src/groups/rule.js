@@ -9,11 +9,14 @@ import { t, L, pn } from '../i18n/index.js';
 import { Overline, Example, Note, LevelTag, FormText, Icon, cx } from '../ui/kit.js';
 import relation from './relation.js';
 import DETAILS from '../content/en/rule-details.js';
+import DETAILS_LV from '../content/lv/rule-details.js';
+const DETAILS_BY = { en: DETAILS, lv: DETAILS_LV };   // подробные правила по курсам (латышские времена — 21.12.2026)
 
 const nl = (s) => s.replace(/¶/g, '\n');
 const two = (r, base) => (r[base + '_uk'] || r[base + '_ru'] ? { uk: nl(r[base + '_uk'] || r[base + '_ru']), ru: nl(r[base + '_ru'] || r[base + '_uk']) } : null);
 
-function load(rows) {
+function load(rows, g, course) {
+  const det = DETAILS_BY[course && course.id] || DETAILS;
   const ids = new Set();
   return rows.filter((r) => r.name).map((r) => {
     let id = r.name; while (ids.has(id)) id += '+'; ids.add(id);
@@ -23,7 +26,7 @@ function load(rows) {
       forms: [1, 2, 3].map((i) => ({ tag: r[`f${i}_tag`] || '', f: r[`f${i}`] || '', ex: r[`f${i}_ex`] || '' })).filter((x) => x.f),
       markers: (r.markers || '').split('|').map((s) => s.trim()).filter(Boolean),
       ex: [1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en),
-      vs: r.vs || '', note: two(r, 'note'), more: DETAILS[r.name] || null,
+      vs: r.vs || '', note: two(r, 'note'), more: det[r.name] || null,
     };
   });
 }
@@ -61,7 +64,7 @@ function SchTable({ rows }) {
     const n = Math.max(...g.filter(fits).map((r) => r.t.length + (r.tail ? 1 : 0)));   // столбцов в таблице; последняя ячейка строки тянется до конца
     let gr = 1;   // номер строки сетки
     return html`<div class="tbl" style=${`grid-template-columns: repeat(${n - 1}, auto) 1fr`}>${g.map((r) => {
-      const ans = r.t[0] === 'Yes,' || r.t[0] === 'No,' || r.tail === '…';   // строки ответа — голубой фон и тире в начале (20.12.2026)
+      const ans = /^(Yes|No|Jā|Nē),$/.test(r.t[0]) || r.tail === '…';   // строки ответа — голубой фон и тире в начале (20.12.2026)
       const cells = [...r.t.map((x, k) => TblCell(x, ans && !k ? '— ' : '')), ...(r.tail ? [html`<span class="tbl-cell tbl-tail">${r.tail}</span>`] : [])];
       const [a, b, txt] = r.brace || [];
       const row = gr; gr += r.brace ? 2 : 1;
