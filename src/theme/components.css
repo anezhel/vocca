@@ -914,3 +914,12 @@ button.card { width: 100%; text-align: left; }
 /* иконки в настройках — розовые квадраты 15 %, как акценты (по референсам) */
 [data-mode="dark"] .srow__icon { background: color-mix(in srgb, var(--nav-active) 16%, transparent); color: var(--nav-active); border-radius: 12px; }
 [data-mode="dark"] .level-bars__track { background: var(--bg-surface-3); }
+
+/* Пружинка сильнее (22.12.2026, просьба дизайнера): обычные кнопки без useSpringPress сжимаются заметнее (до 0,92–0,9)
+   и отпускаются с перелётом — переход по transform с «отскоком» (cubic-bezier с перелётом), нажатие — быстро. */
+.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .srow { transition: transform .5s cubic-bezier(.3, 1.9, .45, 1), opacity .2s; }
+.btn:active:not(:disabled), .trainer-btn:active, .dopt:active { transform: scale(.94); transition: transform .08s ease-out; }
+.ib:active:not(:disabled), .nav-arrow:active:not(:disabled) { transform: scale(.88); transition: transform .08s ease-out; }
+.srow:active:not(:disabled) { transform: scale(.98); transition: transform .08s ease-out; }
+.btn--spring, .btn--spring:active:not(:disabled) { transition: opacity .2s; transform: none; }
+@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .srow { transition: none; } }
