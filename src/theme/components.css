@@ -236,6 +236,11 @@ button.card { width: 100%; text-align: left; }
 .fex__ans .example + .example { border-top: 0; padding-top: 0; }
 /* вариант 'box' (Present Simple, 21.12.2026): пояснение плашкой, подзаголовок «Примеры», пример — контурная плашка как таблица схемы */
 .rule-kind--box .rule-kind__note { background: var(--bg-surface-2); border-radius: 12px; padding: 12px 14px; }
+.rule-kind__rules { display: flex; flex-direction: column; gap: 8px; }   /* «Как строится» — правила списком (Present Simple, 21.12.2026) */
+.rule-kind__rules-h { color: var(--text-primary); font-weight: 600; }
+.rule-kind__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rule-kind__list li { position: relative; padding-left: 14px; color: var(--text-primary); }
+.rule-kind__list li::before { content: '•'; position: absolute; left: 0; color: var(--text-secondary); }
 .rule-kind--box .rule-kind__lbl { margin-bottom: -12px; }
 .rule-kind--box .rule-kind__ex { gap: 10px; }
 .rule-kind--box .fex, .rule-kind--box .fex + .fex { border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; padding: 0; }
