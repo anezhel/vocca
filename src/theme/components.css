@@ -231,6 +231,7 @@ button.card { width: 100%; text-align: left; }
 /* примеры видов предложения (20.12.2026): пример с ответами — один блок, ответы через 10 без линии */
 .fex { display: flex; flex-direction: column; }
 .fex + .fex { border-top: 1px solid var(--border-muted); padding-top: 18px; }
+.rule-kind__ex .fex:not(:last-child) { padding-bottom: 9px; }   /* перевод → линия 18, как линия → пример (21.12.2026; было 9) */
 .fex__ans { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .fex__ans .example + .example { border-top: 0; padding-top: 0; }
 .card--lavender .example + .example { border-color: rgba(17, 17, 19, .08); }
