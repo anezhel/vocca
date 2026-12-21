@@ -41,7 +41,7 @@ const SECTIONS = [
   // «Тема» (21.12.2026): Светлая · Тёмная · Системная — страница выбора, как «Язык интерфейса»
   ['look', [
     { id: 'appearance', icon: 'sparkle', value: (s) => t('settings.theme.' + (s.appearance || 'system')),
-      pick: () => ['system', 'light', 'dark'].map((v) => ({ value: v, label: t('settings.theme.' + v) })), get: (s) => s.appearance || 'system', put: (v) => set((s) => { s.appearance = v; }) },
+      pick: () => ['system', 'light', 'dark', 'graphite'].map((v) => ({ value: v, label: t('settings.theme.' + v) })), get: (s) => s.appearance || 'system', put: (v) => set((s) => { s.appearance = v; }) },
   ]],
   // строка «Акаунт» убрана — аккаунт теперь вверху экрана (AccountBlock, 10.12.2026)
   // Блок «Lalis» (10.12.2026, по образцу дизайнера; Figma 4.2): про застосунок, оцінити, поділитися, техпідтримка, політика.

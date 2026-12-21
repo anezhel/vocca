@@ -129,7 +129,7 @@ export default {
     systemNote: 'System follows your phone’s language and changes with it. If the app doesn’t have that language, it uses English.',
     timeHead: 'Time',
     title: 'Settings', learning: 'Learning', sound: 'Sound and reminders', look: 'Appearance', account: 'Account', data: 'Data', about: 'About',
-    appearance: 'Theme', theme: { system: 'System', light: 'Light', dark: 'Dark' }, themeNote: 'System matches your phone and changes with it.', 
+    appearance: 'Theme', theme: { system: 'System', light: 'Light', dark: 'Dark', graphite: 'Dark · graphite (trial)' }, themeNote: 'System matches your phone and changes with it.', 
     uiLang: 'Interface language', course: 'Learning', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
     perDay: 'Words a day', perDaySub: 'new and reviews', newPerDay: 'New words', newPerDaySub: 'at most a day', newGoal: 'New words a day', newGoalSub: 'daily goal', repeatGoal: 'Reviews a day', repeatGoalSub: 'daily goal', reminderTime: 'Reminder time',
     autoplay: 'Read words aloud', off: 'Off', reminders: 'Reminders',
