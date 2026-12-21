@@ -188,7 +188,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
   // строка и раскрытые темы — одной группой: между ними 1 px (с 05.12.2026; было 2), как в макете 2.1a (а не 20, как между блоками экрана)
   return html`<div class="colls-wrap"><${SpringButton} cls=${cx('choice-row', tone && 'choice-row--' + tone, open && 'is-open')} part=${CHEV} delay=${0} aria-expanded=${open} onClick=${tap}>
       <span class="ib ib--white" style="--ib:48px"><${Icon} name=${icon} size=${22} /></span>
-      <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${t(sub)}</span></span>
+      <span class="choice-row__text"><span class="t-title-l">${t(title)}</span><span class="t-label-13">${section === 'tenses' && course.tenseMatrix ? [1, 0, 2].map((i) => TM.times[i][1]).join(', ') : t(sub)}</span></span>
       <span class="ib ib--outline chev-ib" style="--ib:40px">${matrix ? html`<${Icon} name="arrow-right" size=${20} />` : chev(open)}</span></${SpringButton}>
     ${open && !matrix && html`<div class=${cx('colls', tone && 'colls--' + tone)}>${section === 'grammar'
       // «Граматика» — по уровням (решение дизайнера, 30.11.2026): заголовок «Рівень A1» со счётчиком тем и шевроном, сворачивается;

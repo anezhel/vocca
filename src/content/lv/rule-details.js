@@ -420,7 +420,7 @@ export default {
           u('Для jūs — додаємо {-iet}: las{iet}!, nāc{iet}!', 'Для jūs — добавляем {-iet}: las{iet}!, nāc{iet}!'),
           u('«Давай(те)» — форма майбутнього для mēs: {lasīsim}!, {iesim}!', '«Давай(те)» — форма будущего для mēs: {lasīsim}!, {iesim}!'),
           u('Для 3-ї особи — {lai} + форма 3-ї особи: {Lai} viņš lasa!', 'Для 3-го лица — {lai} + форма 3-го лица: {Lai} viņš lasa!')],
-        scheme: [{ t: ['@Tu', 'las{i}'], tail: '!' }, { t: ['@Jūs', 'las{iet}'], tail: '!' }, { t: ['@Mēs', 'lasī{sim}'], tail: '!' }, { t: ['@Viņš\nViņi', '{lai} lasa'], tail: '!' }],
+        scheme: [{ t: ['@Tu', 'las{i}!'] }, { t: ['@Jūs', 'las{iet}!'] }, { t: ['@Mēs', 'lasī{sim}!'] }, { t: ['@Viņš\nViņi', '{lai} lasa!'] }],
         ex: [
           ['Lūdzu, {aizver} logu!', u('Будь ласка, зачини вікно!', 'Пожалуйста, закрой окно!')],
           ['Nāc{iet} iekšā!', u('Заходьте!', 'Заходите!')],
@@ -429,7 +429,7 @@ export default {
       { tag: '−', title: u('Заперечення', 'Отрицание'),
         rules: [u('{ne} пишемо разом із дієсловом: {ne}lasi!, {ne}aizmirstiet!', '{ne} пишем слитно с глаголом: {ne}lasi!, {ne}aizmirstiet!'),
           u('Ввічливіше — з lūdzu: Lūdzu, {ne}smēķējiet!', 'Вежливее — с lūdzu: Lūdzu, {ne}smēķējiet!')],
-        scheme: [{ t: ['@Tu', '{ne}lasi'], tail: '!' }, { t: ['@Jūs', '{ne}lasiet'], tail: '!' }],
+        scheme: [{ t: ['@Tu', '{ne}lasi!'] }, { t: ['@Jūs', '{ne}lasiet!'] }],
         ex: [
           ['{Ne}aizmirsti atslēgas!', u('Не забудь ключі!', 'Не забудь ключи!')],
           ['Lūdzu, {ne}smēķējiet!', u('Будь ласка, не паліть!', 'Пожалуйста, не курите!')],
