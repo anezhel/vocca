@@ -849,7 +849,7 @@ button.card { width: 100%; text-align: left; }
 .tbl-slot { display: flex; min-height: 40px; }
 .tbl-top { border-top: 1px solid var(--border-default); }
 .tbl-left { border-left: 1px solid var(--border-default); }
-.tbl-cell { display: flex; align-items: center; padding: 8px 9px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-primary); white-space: pre-line; }
+.tbl-cell { display: flex; align-items: center; padding: 8px 9px; font-size: 14px; line-height: 18px; font-weight: 400; color: var(--text-primary); white-space: pre-line; }
 .tbl-subj { width: 132px; font-size: 14px; line-height: 18px; white-space: normal; }
 @media (max-width: 380px) { .tbl-subj { width: 116px; } }   /* узкие экраны — ячейка подлежащего уже */
 .tbl-tail { color: var(--text-primary); white-space: nowrap; }   /* «… ?» и «…» — чёрным (20.12.2026) */

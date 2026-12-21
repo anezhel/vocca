@@ -45,8 +45,8 @@ export default {
         ] },
       { tag: 'wh', title: u('Спеціальні питання', 'Специальные вопросы'), note: u('На початку — питальне слово\nwhat, where, why…', 'В начале — вопросительное слово\nwhat, where, why…'),
         formula: 'Wh- + do + I/you/we/they + V1?\nWh- + does + he/she/it + V1?',
-        scheme: [{ t: ['Wh-', 'do', '@I\nYou\nWe\nThey', 'V1'], tail: '?' }, { t: ['@I\nYou\nWe\nThey', 'V1'], tail: '…' },
-          { sep: true, t: ['Wh-', 'does', '@He\nShe\nIt', 'V1'], tail: '?' }, { t: ['@He\nShe\nIt', 'V1{-s}'], tail: '…' }],
+        scheme: [{ t: ['Wh-', 'do', '@I\nYou\nWe\nThey', 'V1'], tail: '… ?' }, { t: ['@I\nYou\nWe\nThey', 'V1'], tail: '…' },
+          { sep: true, t: ['Wh-', 'does', '@He\nShe\nIt', 'V1'], tail: '… ?' }, { t: ['@He\nShe\nIt', 'V1{-s}'], tail: '…' }],
         ex: [
           ['Where {do} you live?', u('Де ви живете?', 'Где вы живёте?'), { ans: [['— I live in Riga.', u('Я живу в Ризі.', 'Я живу в Риге.')]] }],
           ['What {does} she do?', u('Чим вона займається?', 'Чем она занимается?'), { ans: [['— She teach{es} English.', u('Вона викладає англійську.', 'Она преподаёт английский.')]] }],
@@ -139,7 +139,7 @@ export default {
         ] },
       { tag: 'wh', title: u('Спеціальні питання', 'Специальные вопросы'), note: u('На початку — питальне слово what, where, why…', 'В начале — вопросительное слово what, where, why…'),
         formula: 'Wh- + am + I + V-ing?\nWh- + is + he/she/it + V-ing?\nWh- + are + you/we/they + V-ing?',
-        scheme: [{ t: ['Wh-', 'am', '@I', 'V{-ing}'], tail: '?' }, { t: ['@I', 'am', 'V{-ing}'], tail: '…' }, { sep: true, t: ['Wh-', 'is', '@He\nShe\nIt', 'V{-ing}'], tail: '?' }, { t: ['@He\nShe\nIt', 'is', 'V{-ing}'], tail: '…' }, { sep: true, t: ['Wh-', 'are', '@You\nWe\nThey', 'V{-ing}'], tail: '?' }, { t: ['@You\nWe\nThey', 'are', 'V{-ing}'], tail: '…' }],
+        scheme: [{ t: ['Wh-', 'am', '@I', 'V{-ing}'], tail: '… ?' }, { t: ['@I', 'am', 'V{-ing}'], tail: '…' }, { sep: true, t: ['Wh-', 'is', '@He\nShe\nIt', 'V{-ing}'], tail: '… ?' }, { t: ['@He\nShe\nIt', 'is', 'V{-ing}'], tail: '…' }, { sep: true, t: ['Wh-', 'are', '@You\nWe\nThey', 'V{-ing}'], tail: '… ?' }, { t: ['@You\nWe\nThey', 'are', 'V{-ing}'], tail: '…' }],
         ex: [
           ['What {am} I do{ing} now?', u('Що я зараз роблю?', 'Что я сейчас делаю?'), { ans: [['— You {are} cook{ing} dinner.', u('Ви готуєте вечерю.', 'Вы готовите ужин.'), '— You{’re} cook{ing} dinner.']] }],
           ['What {is} she watch{ing} now?', u('Що вона зараз дивиться?', 'Что она сейчас смотрит?'), { ans: [['— She {is} watch{ing} a film.', u('Вона дивиться фільм.', 'Она смотрит фильм.'), '— She{’s} watch{ing} a film.']] }],
