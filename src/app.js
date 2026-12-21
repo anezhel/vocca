@@ -42,8 +42,8 @@ const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-sch
 export const isDark = () => { const a = getState().appearance || 'system'; return a === 'dark' || a === 'graphite' || (a === 'system' && !!(darkMq && darkMq.matches)); };
 if (darkMq) (darkMq.addEventListener ? darkMq.addEventListener('change', () => applyTheme()) : darkMq.addListener(() => applyTheme()));
 export function applyTheme() {
-  // «Графит» — вторая тёмная палитра на пробу (21.12.2026): выбирается отдельным пунктом, пока дизайнер сравнивает с «Ночной лавандой»
-  const th = !isDark() ? 'aura' : getState().appearance === 'graphite' ? 'aura-graphite' : 'aura-dark';
+  // Тёмная — «Графит» (22.12.2026). 'graphite' — значение пробного пункта (21.12.2026), у кого он остался выбранным — тоже тёмная
+  const th = isDark() ? 'aura-dark' : 'aura';
   document.documentElement.dataset.theme = th;
   document.documentElement.dataset.mode = th === 'aura' ? 'light' : 'dark';
   try { localStorage.setItem('lalis:theme', th); } catch (e) { /* без хранилища — тема просто не запомнится до загрузки */ }
