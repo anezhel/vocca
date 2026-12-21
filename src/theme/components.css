@@ -676,7 +676,7 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__title { white-space: nowrap; font-size: 16px; line-height: 20px; }   /* «Ствердження», «Питання»… — 16 / 20 (20.12.2026; было 18 / 22) */
 .rule-tag-ico { display: block; }
 .rule-kind__note { white-space: pre-line; }
-.rule-marks { display: flex; flex-direction: column; gap: 5px; line-height: 22px; }   /* между строками маркеров 5 (21.12.2026; было 7, до того 10) */
+.rule-marks { display: flex; flex-direction: column; gap: 3px; line-height: 22px; }   /* между строками маркеров 3 (21.12.2026; было 5, 7, 10) */
 .rule-marks__en { color: var(--text-primary); }
 
 /* Модальное окно уровня на «Практика» (2.1d / 2.1e, 25.11.2026): заголовок Heading/H2 и текст Body/16 по центру, через 8, чёрные */
@@ -833,7 +833,7 @@ button.card { width: 100%; text-align: left; }
 .rule-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }   /* название слева, метка уровня у правого края, по верхней линии букв (13.12.2026) */
 .rule-title .level-tag { flex: none; margin-top: 5px; }
 /* маркеры часу — группами с подзаголовком (Як часто / Регулярно / За розкладом; 12.12.2026) */
-.rule-marks__head { color: var(--text-secondary); margin-top: 18px; margin-bottom: 3px; }   /* над подзаголовком группы 23 (gap 5 + 18); подзаголовок → список 8 (21.12.2026; было 5) */
+.rule-marks__head { color: var(--text-secondary); margin-top: 20px; margin-bottom: 5px; }   /* над подзаголовком группы 23 (gap 3 + 20), подзаголовок → список 8 (gap 3 + 5) — 21.12.2026 */
 .rule-marks__head:first-child { margin-top: 0; }
 /* перевод названия правила — как перевод примеров: Label/14, серый (12.12.2026) */
 .rule .word-main .t-translation-m { font-size: 14px; line-height: normal; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); margin-top: -12px; }   /* и ближе к названию: 4 (было 7) */

@@ -79,28 +79,27 @@ function FormEx({ e }) {
   if (!tr) return html`<div class="t-body-18-medium">${en}</div>`;
   return html`<div class="fex"><${Example} ex=${ex1(en, tr)} alt=${o.short} hl=${[]} />${o.ans && html`<div class="fex__ans">${o.ans.map(([a, t, sh]) => html`<${Example} ex=${ex1(a, t)} alt=${sh} hl=${[]} />`)}</div>`}</div>`;
 }
-// formView: 'box' (21.12.2026, вариант в Present Simple): пояснение — серой плашкой, над примерами подзаголовок «Примеры»,
+// Подача карточки (21.12.2026, сначала Present Simple, потом все времена): пояснение — серой плашкой, над примерами подзаголовок «Примеры»,
 // каждый пример — контурная плашка как таблица схемы: полная форма, под ней сокращённая (без пунктира с 21.12.2026), ответы — голубыми строками;
 // над правилами подзаголовок «Как строится» — как «Примеры». В «Предложениях без глагола» строка полной формы в таблице — обычной высоты
-function FormCard({ f, fv }) {
+function FormCard({ f }) {
   const [on, setOn] = useState(false);
-  const box = fv === 'box';
-  return html`<div class=${cx('card card--pad rule-more rule-kind', box && 'rule-kind--box', f.tag === 'be' && 'rule-kind--be')}>
+  return html`<div class=${cx('card card--pad rule-more rule-kind rule-kind--box', f.tag === 'be' && 'rule-kind--be')}>
         <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
         <${SchTable} rows=${f.scheme} />
-        ${on && box && f.rules && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.how')}</div>`}
-        ${on && box && f.rules ? html`<div class="rule-kind__note rule-kind__rules">
-          <ul class="rule-kind__list">${f.rules.map((x) => html`<li class="t-body-15"><${FormText} text=${L(x)} /></li>`)}</ul></div>`
+        ${on && f.rules && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.how')}</div>`}
+        ${on && f.rules ? html`<div class="rule-kind__note rule-kind__rules">
+          <ul class="rule-kind__list">${f.rules.map((x) => html`<li class="t-body-15"><${FormText} text=${L(x).replace(/(^|[\s{(])-/g, '$1\u2011')} /></li>`)}</ul></div>`
         : on && f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
-        ${on && box && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.examples')}</div>`}
+        ${on && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.examples')}</div>`}
         ${on && html`<div class="examples rule-kind__ex">${f.ex.map((e) => html`<${FormEx} e=${e} />`)}</div>`}
       </div>`;
 }
 // Порядок видов предложения (17.12.2026): ствердження → заперечення → питання → спеціальні питання → остальное (be, →…), во всех временах
 const FORM_ORDER = ['+', '−', '?', 'wh'];
 const formRank = (f) => { const i = FORM_ORDER.indexOf(f.tag); return i < 0 ? FORM_ORDER.length : i; };
-const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} fv=${m.formView} />`)}</div>`;
+const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
 function More({ group, item, m }) {
   return html`
