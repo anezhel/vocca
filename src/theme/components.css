@@ -388,8 +388,23 @@ button.card { width: 100%; text-align: left; }
 .toast { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); max-width: 360px;
   background: var(--bg-inverse); color: var(--text-on-inverse); padding: var(--space-12) 18px; border-radius: var(--radius-full); font-size: 14px; font-weight: 500; text-align: center; animation: up .25s; }
 /* тост с кнопкой (21.12.2026): «Слово — в выученных · Отменить» */
-.toast--action { display: flex; align-items: center; gap: 14px; text-align: left; width: max-content; max-width: calc(100vw - 32px); padding-right: 8px; }
+.toast--top { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 8px); width: max-content; max-width: calc(100vw - 32px); animation: toast-drop .3s cubic-bezier(.2, .9, .3, 1.2); }
+.toast--action { display: flex; align-items: center; text-align: left; padding: 8px; }
+/* текст и кнопка «раскрывают» плашку от круга вправо */
+.toast__body { display: flex; align-items: center; gap: 14px; overflow: hidden; white-space: nowrap; max-width: calc(100vw - 80px); padding-left: 10px; animation: toast-open .4s .5s cubic-bezier(.3, .9, .3, 1) both; }
+.toast__body .toast__text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* «Уже знаю» сверху (21.12.2026): плашка выезжает сверху → зелёный круг «выпрыгивает» → галочка дорисовывается → появляются текст и «Отменить» */
+.toast__ok { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-success); display: grid; place-items: center;
+  animation: toast-pop .35s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
+.toast__ok path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; animation: toast-check .3s .35s ease-out forwards; }
+.toast__body > * { animation: toast-in .25s .7s ease-out both; }
 .toast__btn { flex: none; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--bg-accent); color: var(--text-primary); font-size: 14px; font-weight: 600; }
+@keyframes toast-drop { from { transform: translate(-50%, -24px); opacity: 0; } }
+@keyframes toast-pop { from { transform: scale(0); } }
+@keyframes toast-check { to { stroke-dashoffset: 0; } }
+@keyframes toast-open { from { max-width: 0; padding-left: 0; } }
+@keyframes toast-in { from { opacity: 0; transform: translateX(-6px); } }
+@media (prefers-reduced-motion: reduce) { .toast--action, .toast__ok, .toast__ok path, .toast__body, .toast__body > * { animation: none; stroke-dashoffset: 0; } }
 
 /* 19c · итог порции в группе (src/groups/done.js) */
 .done { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 40px; padding-top: 48px; text-align: center; }

@@ -692,4 +692,5 @@ export const WordRow = ({ word, lvl, tr, status, statusLabel, speak, onClick }) 
 </div>`;
 
 // Тост — короткое сообщение внизу
-export const Toast = ({ text, action, onAction }) => html`<div class=${cx('toast', action && 'toast--action')} role="status"><span>${text}</span>${action && html`<button class="toast__btn" onClick=${onAction}>${action.label}</button>`}</div>`;
+// action: { label, run } — кнопка и зелёная галочка; { top: true } — просто сверху (21.12.2026)
+export const Toast = ({ text, action, onAction }) => html`<div class=${cx('toast', action && 'toast--top', action && action.run && 'toast--action')} role="status">${action && action.run && html`<span class="toast__ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>`}${action && action.run ? html`<span class="toast__body"><span class="toast__text">${text}</span><button class="toast__btn" onClick=${onAction}>${action.label}</button></span>` : html`<span class="toast__text">${text}</span>`}</div>`;
