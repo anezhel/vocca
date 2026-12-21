@@ -234,6 +234,16 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__ex .fex:not(:last-child) { padding-bottom: 9px; }   /* перевод → линия 18, как линия → пример (21.12.2026; было 9) */
 .fex__ans { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .fex__ans .example + .example { border-top: 0; padding-top: 0; }
+/* вариант 'box' (Present Simple, 21.12.2026): пояснение плашкой, подзаголовок «Примеры», пример — контурная плашка как таблица схемы */
+.rule-kind--box .rule-kind__note { background: var(--bg-surface-2); border-radius: 12px; padding: 12px 14px; }
+.rule-kind--box .rule-kind__lbl { margin-bottom: -12px; }
+.rule-kind--box .rule-kind__ex { gap: 10px; }
+.rule-kind--box .fex, .rule-kind--box .fex + .fex { border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; padding: 0; }
+.rule-kind--box .rule-kind__ex .fex:not(:last-child) { padding-bottom: 0; }
+.rule-kind--box .fex .example { padding: 10px 14px 11px; gap: 2px; }
+.rule-kind--box .fex .example__alt { border-top: 1px dashed var(--border-default); margin: 6px -14px 4px; padding: 6px 14px 0; }
+.rule-kind--box .fex__ans { gap: 0; margin-top: 0; }
+.rule-kind--box .fex__ans .example, .rule-kind--box .fex__ans .example + .example { border-top: 1px solid var(--border-default); padding-top: 10px; background: color-mix(in srgb, var(--tint-sky) 55%, #fff); }
 .card--lavender .example + .example { border-color: rgba(17, 17, 19, .08); }
 .example--tagged { flex-direction: row; align-items: flex-start; gap: var(--space-8); }
 .example.example--tagged, .card--lesson .example.example--tagged { gap: var(--space-8); }
