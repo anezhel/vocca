@@ -665,7 +665,6 @@ button.card { width: 100%; text-align: left; }
 .rule-case .example__en, .rule-case .example .tr { font-size: 16px; font-weight: 400; line-height: 22px; letter-spacing: 0; }
 .rule-case .example__en { color: var(--text-secondary); }   /* пример — как перевод: размер и цвет (09.12.2026) */
 .rule-kind { display: flex; flex-direction: column; gap: 24px; }   /* пояснение → формула → примеры через 24 (09.12.2026; было 12) */
-.rule-kind__formulas + .rule-kind__note { margin-top: -12px; }   /* формула → пояснение — 12 (12.12.2026: пояснение под формулой) */
 .rule-kind__ex { gap: 9px; }   /* примеры в «Як утворюється»: перевод → линия и линия → пример — 9 (09.12.2026; было 18) */
 .rule-kind__ex .example + .example { padding-top: 9px; }
 .rule-cards { display: flex; flex-direction: column; gap: 8px; }
@@ -676,11 +675,7 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__head .verb-form__tag { margin-top: 0; height: 28px; min-width: 28px; padding: 0 8px; justify-content: center; font-size: 15px; line-height: 1; border-radius: 14px; }
 .rule-kind__title { white-space: nowrap; font-size: 16px; line-height: 20px; }   /* «Ствердження», «Питання»… — 16 / 20 (20.12.2026; было 18 / 22) */
 .rule-tag-ico { display: block; }
-.rule-kind__formula { font-weight: 400; }   /* формула — обычным, не жирным (09.12.2026) */   /* заголовок вида предложения — Title/L 18, в одну строку */
 .rule-kind__note { white-space: pre-line; }
-.rule-kind__formulas { display: flex; flex-direction: column; gap: 3px; }
-.rule-kind .rule-kind__formula { padding: 6px 10px; }   /* поля плашки формулы на 4 меньше (12.12.2026; было 10 / 14) */   /* формулы для разных местоимений — отдельными плашками (12.12.2026) */
-.rule-kind__formula { white-space: pre-line; line-height: 22px; display: block; }
 .rule-marks { display: flex; flex-direction: column; gap: 5px; line-height: 22px; }   /* между строками маркеров 5 (21.12.2026; было 7, до того 10) */
 .rule-marks__en { color: var(--text-primary); }
 
@@ -831,7 +826,7 @@ button.card { width: 100%; text-align: left; }
 .rule .word-main .t-translation-m { margin-top: -9px; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
 .rule .rule-kind.card--pad { padding-top: 12px; padding-bottom: 18px; }   /* виды предложений: сверху 12 (21.12.2026; было 18), снизу 18 */
-.rule-kind__head + .rule-kind__formulas, .rule-kind__head + .sch { margin-top: -8px; }   /* шеврон → таблица 16 (20.12.2026; было 24) */   /* заголовок → формула 16 (было 24) */
+.rule-kind__head + .sch { margin-top: -8px; }   /* шеврон → таблица 16 (20.12.2026; было 24) */   /* заголовок → формула 16 (было 24) */
 /* название на экране правила — чуть меньше: 32 / 34 (было 36 / 36; 11.12.2026) */
 .rule .word-main .t-word-xl { font-size: 32px; line-height: 34px; }
 /* название времени — в одной строке с меткой уровня (12.12.2026, Figma 3.15); метка по центру первой строки */
@@ -843,26 +838,9 @@ button.card { width: 100%; text-align: left; }
 /* перевод названия правила — как перевод примеров: Label/14, серый (12.12.2026) */
 .rule .word-main .t-translation-m { font-size: 14px; line-height: normal; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); margin-top: -12px; }   /* и ближе к названию: 4 (было 7) */
 
-/* Схемы времён (16.12.2026, Figma 3.15): голубые «пузырьки» через «+», смайлик — подлежащее; скобка с сокращениями под частями */
+/* Схема времени — контурные таблицы (с 20.12.2026 во всех временах; пузырьки 16–20.12.2026 убраны 21.12.2026): .sch — колонка таблиц через 12 */
 .sch { display: flex; flex-direction: column; gap: 12px; }
-.sch-sep { height: 1px; background: var(--border-default); margin: 6px 0; }   /* разделитель схем do / does */
-.sch-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 3px; }
-.sch-pill { flex: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 10px; border-radius: 20px;
-  background: color-mix(in srgb, var(--tint-sky) 55%, #fff); color: var(--text-primary); white-space: pre-line; line-height: 18px; text-align: left; }
-.sch-stack { padding: 9px 10px; border-radius: 22px; }
-.sch-pill.sch-subj { font-size: 13px; line-height: 12px; }   /* местоимения — 13 / 12, без смайлика (16.12.2026) */
-.sch-cols { column-count: 2; column-gap: 4px; white-space: pre-line; }   /* местоимения всех лиц — в 2 колонки (18.12.2026) */
-.sch-q { width: 40px; padding: 0; border-radius: 50%; margin-left: 2px; }   /* «?» в кружке */
-.sch-plus { flex: none; color: var(--text-secondary); font-weight: 600; font-size: 14px; width: 8px; text-align: center; }
-.sch-tail { flex: none; font-weight: 600; font-size: 14px; color: var(--text-secondary); margin-left: 2px; white-space: nowrap; }
-.sch-group { position: relative; flex: none; display: inline-flex; align-items: center; gap: 3px; }
-.sch-brace { position: absolute; left: 4px; right: 4px; top: calc(100% + 4px); display: flex; flex-direction: column; align-items: center; }
-.sch-brace svg { width: 100%; height: 12px; stroke: var(--border-strong); stroke-width: 1.5px; opacity: .45; }
-.sch-short { margin-top: 4px; padding: 6px 14px; border-radius: 18px; border: 2px solid color-mix(in srgb, var(--tint-sky) 55%, #fff); background: var(--bg-surface); white-space: pre-line; font-size: 13px; line-height: 12px; text-align: center; }
-@media (max-width: 380px) { .sch-pill:not(.sch-q) { padding-left: 8px; padding-right: 8px; } }
-/* Варианты схем для сравнения (20.12.2026). inline — местоимения в строку в пузырьке фиксированной ширины (Present Simple) */
-.sch-pill.sch-subj--line { width: 78px; padding: 6px 10px; font-size: 13px; line-height: 14px; white-space: normal; justify-content: flex-start; }
-/* table — контурная таблица (Past Simple): сетка с общими столбцами, линии 1 px, ячейки без заливки и без «+»; сокращение — ячейкой под частями */
+/* Таблица: сетка с общими столбцами, линии 1 px, ячейки без заливки и без «+»; сокращение — ячейкой под частями */
 .tbl { display: grid; border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; }
 .tbl-slot { display: flex; min-height: 40px; }
 .tbl-top { border-top: 1px solid var(--border-default); }
@@ -870,7 +848,7 @@ button.card { width: 100%; text-align: left; }
 .tbl-cell { display: flex; align-items: center; padding: 8px 9px; font-size: 14px; line-height: 18px; font-weight: 400; color: var(--text-primary); white-space: pre-line; }
 .tbl-subj { width: 132px; font-size: 14px; line-height: 18px; white-space: normal; }
 @media (max-width: 380px) { .tbl-subj { width: 116px; } }   /* узкие экраны — ячейка подлежащего уже */
-.tbl-tail { color: var(--text-primary); white-space: nowrap; }   /* «… ?» и «…» — чёрным (20.12.2026) */
+.tbl-tail { color: var(--text-primary); white-space: nowrap; padding-left: 6px; padding-right: 6px; }   /* «… ?» — поля 6, чтобы Wh-строки Present Continuous влезали в 375 (21.12.2026) */   /* «… ?» и «…» — чёрным (20.12.2026) */
 .tbl-short { border-top: 1px dashed var(--border-default); }
 .tbl-band { display: flex; } .tbl-band .tbl-subj { width: auto; white-space: nowrap; }   /* строка на всю ширину таблицы со своими ячейками (ответ на Wh-вопрос) */
 .tbl-grow { flex: 1; }

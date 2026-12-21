@@ -42,35 +42,11 @@ const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
   : tag);
 const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
       <ul class="rule-cases">${m.uses.map(([h, en, tr, d]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${L(h)}</div>${d && html`<div class="rule-case__desc">${L(d)}</div>`}<${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
-// «Як утворюється» — карточки видов предложений (+ / − / ?) сразу под карточкой правила, через чёрную плашку (11.12.2026; раньше — «Коли вживаємо»)
-// Формулы для разных местоимений — отдельными серыми плашками через 6; пояснение — под формулой и сворачивается вместе с примерами (12.12.2026).
-// Шеврон в строке заголовка (12.12.2026, Figma 3.15): свёрнуто — видна только формула; нажатие на строку — пояснение и примеры
-// Схема времени (16.12.2026, Figma 3.15): части-«пузырьки» через «+», '@…' — подлежащее (местоимения 13 / 16, без смайлика), скобка с сокращениями под частями
-// Местоимения в строку через запятую: «I, you, we, they» (вариант схем 20.12.2026)
+// «Як утворюється» — карточки видов предложений (+ / − / ? / wh / be) под карточкой правила; шеврон в строке заголовка: свёрнуто — только схема,
+// развёрнуто — пояснение (или правила «Как строится») и примеры. Схема — контурной таблицей (с 20.12.2026 во всех временах;
+// пузырьки 16–20.12.2026 и плашки-формулы 12.12.2026 убраны 21.12.2026 — остались в Figma 3.15 истории версий).
+// Подлежащее в ячейке — в строку через запятую: «I, you, we, they»
 const subjLine = (x) => x.replace(/^@@?/, '').split('\n').map((w) => (w === 'I' ? w : w.toLowerCase())).join(', ').replace(/^./, (c) => c.toUpperCase());
-const SchPart = (x, view) => {
-  if (x[0] === '@' && view === 'inline') return html`<span class="sch-pill sch-subj sch-subj--line">${subjLine(x)}</span>`;   // пузырёк фиксированной ширины, текст в строку
-  if (x.startsWith('@@')) return html`<span class="sch-pill sch-stack sch-subj"><span class="sch-cols">${x.slice(2)}</span></span>`;   // все лица — 2 колонки
-  if (x[0] === '@') return html`<span class="sch-pill sch-stack sch-subj">${x.slice(1) || 'S'}</span>`;
-  const parts = x.split(/\{([^}]*)\}/);
-  return html`<span class=${cx('sch-pill', x.includes('\n') && 'sch-stack')}><span>${parts.map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span></span>`;
-};
-// Хвост схемы: «…» серым, «?» — в кружке, как пузырёк (16.12.2026)
-const SchTail = (tl) => { const q = tl.includes('?'); const dots = tl.replace('?', '').trim();
-  return html`${dots && html`<span class="sch-tail">${dots}</span>`}${q && html`<span class="sch-pill sch-q">?</span>`}`; };
-const Plus = () => html`<span class="sch-plus" aria-hidden="true">+</span>`;
-function SchRow({ r, view }) {
-  const [a, b, txt] = r.brace || [];
-  const items = [];
-  const join = (arr) => arr.flatMap((x, i) => (i ? [Plus(), SchPart(x, view)] : [SchPart(x, view)]));
-  if (r.brace) {
-    const before = r.t.slice(0, a), mid = r.t.slice(a, b + 1), after = r.t.slice(b + 1);
-    if (before.length) items.push(...join(before), Plus());
-    items.push(html`<span class="sch-group">${join(mid)}<span class="sch-brace"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q1 6 8 6 L44 6 Q50 6 50 11 Q50 6 56 6 L92 6 Q99 6 99 1" fill="none" vector-effect="non-scaling-stroke" /></svg><span class="sch-short t-label-14">${txt}</span></span></span>`);
-    if (after.length) items.push(Plus(), ...join(after));
-  } else items.push(...join(r.t));
-  return html`${r.sep && html`<div class="sch-sep"></div>`}<div class="sch-row" style=${r.brace ? `margin-bottom: ${36 + 12 * txt.split('\n').length}px` : ''}>${items}${r.tail && SchTail(r.tail)}</div>`;
-}
 // Вариант «таблица» (20.12.2026, Past Simple): формула — строка контурной таблицы, части — ячейки через линию 1 px, без «+»;
 // подлежащее — в строку в ячейке фиксированной ширины; сокращение — подписью под строкой; sep — новая таблица
 // pre — тире перед ответом («— Yes,», «— I, you, we, they»), 20.12.2026
@@ -96,25 +72,23 @@ function SchTable({ rows }) {
       return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left', inBr(k) && 'tbl-br', ans && 'tbl-ans')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short tbl-br', a && 'tbl-left', ans && 'tbl-ans')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
     })}</div>`; })}</div>`;
 }
-// С 20.12.2026 все времена — таблицей; пузырьки остаются вариантом (schemeView: 'bubbles' / 'inline' у времени)
-const Scheme = ({ rows, view }) => (!view || view === 'table' ? html`<${SchTable} rows=${rows} />`
-  : html`<div class="sch">${rows.map((r, i) => html`<${SchRow} key=${i} r=${r} view=${view} />`)}</div>`);
 
 // Пример вида предложения (20.12.2026): полная форма → сокращённая (short) → перевод; у вопроса — ответы «— Yes, …» / «— No, …» с переводом
 function FormEx({ e }) {
   const [en, tr, o = {}] = e;
   if (!tr) return html`<div class="t-body-18-medium">${en}</div>`;
-  return html`<div class=${cx('fex', !o.short && !o.ans && 'fex--solo')}><${Example} ex=${ex1(en, tr)} alt=${o.short} hl=${[]} />${o.ans && html`<div class="fex__ans">${o.ans.map(([a, t, sh]) => html`<${Example} ex=${ex1(a, t)} alt=${sh} hl=${[]} />`)}</div>`}</div>`;
+  return html`<div class="fex"><${Example} ex=${ex1(en, tr)} alt=${o.short} hl=${[]} />${o.ans && html`<div class="fex__ans">${o.ans.map(([a, t, sh]) => html`<${Example} ex=${ex1(a, t)} alt=${sh} hl=${[]} />`)}</div>`}</div>`;
 }
 // formView: 'box' (21.12.2026, вариант в Present Simple): пояснение — серой плашкой, над примерами подзаголовок «Примеры»,
-// каждый пример — контурная плашка как таблица схемы: полная форма / пунктир / сокращённая, ответы — голубыми строками
-function FormCard({ f, view, fv }) {
+// каждый пример — контурная плашка как таблица схемы: полная форма, под ней сокращённая (без пунктира с 21.12.2026), ответы — голубыми строками;
+// над правилами подзаголовок «Как строится» — как «Примеры». В «Предложениях без глагола» строка полной формы в таблице — обычной высоты
+function FormCard({ f, fv }) {
   const [on, setOn] = useState(false);
   const box = fv === 'box';
   return html`<div class=${cx('card card--pad rule-more rule-kind', box && 'rule-kind--box', f.tag === 'be' && 'rule-kind--be')}>
         <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
-        ${f.scheme ? html`<${Scheme} rows=${f.scheme} view=${view} />` : html`<div class="rule-kind__formulas">${f.formula.split('\n').map((x) => html`<div class="gram-formula t-label-15 rule-kind__formula">${x}</div>`)}</div>`}
+        <${SchTable} rows=${f.scheme} />
         ${on && box && f.rules && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.how')}</div>`}
         ${on && box && f.rules ? html`<div class="rule-kind__note rule-kind__rules">
           <ul class="rule-kind__list">${f.rules.map((x) => html`<li class="t-body-15"><${FormText} text=${L(x)} /></li>`)}</ul></div>`
@@ -126,7 +100,7 @@ function FormCard({ f, view, fv }) {
 // Порядок видов предложения (17.12.2026): ствердження → заперечення → питання → спеціальні питання → остальное (be, →…), во всех временах
 const FORM_ORDER = ['+', '−', '?', 'wh'];
 const formRank = (f) => { const i = FORM_ORDER.indexOf(f.tag); return i < 0 ? FORM_ORDER.length : i; };
-const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} view=${m.schemeView} fv=${m.formView} />`)}</div>`;
+const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} fv=${m.formView} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
 function More({ group, item, m }) {
   return html`
