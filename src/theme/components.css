@@ -888,5 +888,4 @@ button.card { width: 100%; text-align: left; }
 /* чёрные кнопки светлой темы (стрелки, круглые тёмные кнопки, связка «≈ синонимы», подсказка слова) — в тёмной не светлые, а приподнятые серые:
    светлыми остаются только выбранное (чипы, галочки, прогресс) (21.12.2026) */
 [data-mode="dark"] .nav-arrow, [data-mode="dark"] .ib--dark, [data-mode="dark"] .btn--dark, [data-mode="dark"] .rel__chip, [data-mode="dark"] .word-pair__link, [data-mode="dark"] .word-tip { background: var(--bg-raised); color: var(--text-primary); }
-[data-mode="dark"] .backdrop i { opacity: .9; }
-[data-theme="aura-graphite"] .backdrop i { opacity: .55; }   /* «Графит»: пятна вверху слабее — цвет только в акцентах */
+[data-mode="dark"] .backdrop i { opacity: .55; }   /* пятна вверху слабее — цвет только в акцентах (22.12.2026) */
