@@ -179,7 +179,7 @@ function VerbCards({ course, group, route, back, toast }) {
   }
   return html`<${Screen} key=${start + ':' + pos} cls=${cx('screen--lesson screen--grey', hideTrCls(), enterCls(enter))} tone="sky" onClick=${revealTr} bottom=${html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
-      <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, [v.v1.split(' / ')[0]])); pos < far ? step(pos + 1, 'right') : next('right'); }} />
+      <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, [v.v1.split(' / ')[0]])); }}   /* остаёмся на глаголе (21.12.2026) */ />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
     <${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound eye />
     <${VerbForms} course=${course} v=${v} lang=${lang} />

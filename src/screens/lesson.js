@@ -25,6 +25,7 @@ export function Lesson({ course, route, go, back , toast }) {
   const [enter, setEnter] = useState(null);   // откуда въезжает карточка после свайпа
   const item = lesson.queue[0];
   const hist = lesson.history;
+  const undoKnown = (e) => () => { reanswer(course, lesson, e, 'new'); redraw((n) => n + 1); };   // «Отменить» в окне «Уже знаю»
   const show = (i, dir) => { setView(i); setEnter(dir); scrollTo(0, 0); };
   const at = view == null ? hist.length : view;
   // Ответ на текущую карточку; dir — откуда въедет следующая ('right' — свайпом / стрелкой ›)
@@ -48,7 +49,14 @@ export function Lesson({ course, route, go, back , toast }) {
   if (view != null) {
     const e = hist[view];
     const w = wordById(course, e.item.id);
-    const onAnswer = (st) => { const was = e.st; reanswer(course, lesson, e, st); if (st === 'learned' && was !== 'learned' && e.item.kind === 'new') knownToast(course, toast, [e.item.id]); show(view + 1 < hist.length ? view + 1 : null, null); };
+    // «Уже знаю» и «Учить снова» на новом слове — остаёмся на этой карточке (21.12.2026); остальные ответы — дальше, как раньше
+    const onAnswer = (st) => {
+      const was = e.st, isNew = e.item.kind === 'new';
+      reanswer(course, lesson, e, st);
+      if (isNew && st === 'learned' && was !== 'learned') { knownToast(course, toast, [e.item.id], undoKnown(e)); redraw((n) => n + 1); return; }
+      if (isNew && was === 'learned' && st === 'new') { redraw((n) => n + 1); return; }
+      show(view + 1 < hist.length ? view + 1 : null, null);
+    };
     return html`<${WordCard} key=${'h' + view} course=${course} w=${w} lesson=${lesson} bar=${{ ...bar, done: view, count: `${view + 1} / ${lesson.total}` }}
       item=${e.item} chosen=${e.st} enter=${enter} onAnswer=${onAnswer}
       onPrev=${view > 0 ? () => show(view - 1, 'left') : null} onNext=${() => show(view + 1 < hist.length ? view + 1 : null, 'right')} />${exit}${menus(w)}`;
@@ -57,10 +65,20 @@ export function Lesson({ course, route, go, back , toast }) {
 
   const w = wordById(course, item.id);
   if (!w) { lesson.queue.shift(); lesson.total--; redraw((n) => n + 1); return null; }
-  // «Уже знаю» — тост с «Отменить» (21.12.2026)
-  const onAnswer = (st) => { const id = item.id, isNew = item.kind === 'new'; answerCur(st); if (st === 'learned' && isNew) knownToast(course, toast, [id]); };
+  // «Уже знаю» — окно с «Отменить»; на следующее слово НЕ переходим (21.12.2026): остаёмся на этой карточке (уже как пройденной),
+  // дальше — по «›». Остальные ответы — как раньше.
+  const onAnswer = (st) => {
+    if (st === 'learned' && item.kind === 'new') {
+      answer(course, lesson, item, st); lesson.queue.shift();
+      const e = lesson.history[lesson.history.length - 1];
+      knownToast(course, toast, [item.id], undoKnown(e));
+      setView(lesson.history.length - 1); setEnter(null); return;
+    }
+    answerCur(st);
+  };
+  // key = 'h' + индекс: после «Уже знаю» карточка остаётся той же (без перемонтирования и повторной озвучки, 21.12.2026)
   // › на новой карточке — начать учить слово (→ Важкі; с 25.11.2026, раньше — дальше без ответа), ‹ — к предыдущей карточке
-  return html`<${WordCard} key=${item.id} course=${course} w=${w} lesson=${lesson} bar=${{ ...bar, done: lesson.done }} item=${item} enter=${enter} onAnswer=${onAnswer}
+  return html`<${WordCard} key=${'h' + hist.length} course=${course} w=${w} lesson=${lesson} bar=${{ ...bar, done: lesson.done }} item=${item} enter=${enter} onAnswer=${onAnswer}
     onPrev=${hist.length ? () => show(hist.length - 1, 'left') : null} onNext=${forward} />
     ${exit}${menus(w)}`;
 }
@@ -99,7 +117,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
   // На пройденной карточке (вернулись назад) все кнопки активные, как обычно (решение дизайнера, 25.11.2026; раньше невыбранные бледнели).
   const bottom = html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${!onPrev} onClick=${onPrev} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
-      ${isNew ? html`<${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => onAnswer('learned')} />`
+      ${isNew && chosen !== 'learned' ? html`<${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => onAnswer('learned')} />`
         : html`<${Button} variant="secondary" label=${t('lesson.backToNew')} onClick=${() => onAnswer('new')} />`}
       <button class="nav-arrow" onClick=${onNext} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`;
   // «Сховати переклад» (меню «⋯», 04.12.2026): переводы размыты, нажатие на размытый — показать
