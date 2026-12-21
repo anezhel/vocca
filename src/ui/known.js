@@ -7,5 +7,5 @@ export function knownToast(course, toast, ids) {
   const names = ids.map((id) => wordById(course, id)).filter(Boolean).map((w) => shown(course, w)).map((x) => x.charAt(0).toUpperCase() + x.slice(1));   // как на карточке: «Hello»
   const w = names.length > 3 ? names.slice(0, 3).join(', ') + '…' : names.join(', ');
   toast(t(ids.length > 1 ? 'lesson.knownToastMany' : 'lesson.knownToast', { w }),
-    { label: t('lesson.undo'), run: () => { ids.forEach((id) => returnToLearning(course, id)); toast(t('lesson.knownUndone', { w })); } });
+    { label: t('lesson.undo'), run: () => { ids.forEach((id) => returnToLearning(course, id)); toast(t('lesson.knownUndone', { w }), { top: true }); } });
 }
