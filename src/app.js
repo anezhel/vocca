@@ -73,10 +73,10 @@ export function App() {
   // action — кнопка в тосте ({ label, run }), напр. «Отменить» после «Уже знаю» (21.12.2026); с кнопкой тост держится дольше
   const toast = (text, action = null) => { setMsg({ text, action }); clearTimeout(timer.current); timer.current = setTimeout(() => setMsg(null), action && action.run ? 2600 : 2200); };
 
-  // «Уже знаю» в центре (21.12.2026): закрывается касанием за его пределами — в т. ч. по «›»: касание не перехватываем, переход тоже срабатывает
+  // «Уже знаю» (21.12.2026): закрывается само или по стрелкам «‹» / «›» (касание не перехватываем — переход тоже срабатывает)
   useEffect(() => {
     if (!(msg && msg.action && msg.action.run)) return;
-    const off = (e) => { if (!(e.target.closest && e.target.closest('.toast'))) { clearTimeout(timer.current); setMsg(null); } };
+    const off = (e) => { if (e.target.closest && e.target.closest('.nav-arrow')) { clearTimeout(timer.current); setMsg(null); } };
     document.addEventListener('pointerdown', off, true);
     return () => document.removeEventListener('pointerdown', off, true);
   }, [msg]);
