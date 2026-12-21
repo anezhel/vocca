@@ -76,7 +76,7 @@ export default {
     english: 'In English', native: 'Translation', rememberQ: 'Do you remember this word?', firstLetter: 'First letter: {x}',
     rate: { again: 'Don’t remember', againShort: 'Forgot', hard: 'Hard', good: 'Know', easy: 'Easy', remember: 'Remember', dontKnow: 'Don’t know', forgot: 'Forgot', known: 'I know this word', knownSub: 'to learned' },
     exitTitle: 'Leave the lesson?', exitText: 'Progress is saved.\nWe’ll review the remaining words later.', exit: 'Leave', stay: 'Stay',
-    noWords: 'No words', noWordsText: 'No words match this choice. Pick other levels or words.',
+    noWords: 'No words', noWordsText: 'There are no new words left on the chosen levels. Pick other levels in settings.', pickLevels: 'Choose levels',
   },
   summary: {
     done: 'Lesson complete', great: 'Keep it up!', reviewed: '{w} reviewed today', repeated: 'reviewed', fresh: 'new', time: 'time',
