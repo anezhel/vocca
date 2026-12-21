@@ -194,7 +194,7 @@ export function SoundToggle() {
 export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound, eye, title }) => html`<div class=${cx('top-bar', title && 'top-bar--titled')}>
   ${onClose && html`<${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} />`}
   ${onBack && html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
-  ${title && html`<h1 class="top-bar__title t-heading-h3">${title}</h1>`}
+  ${title && html`<h1 class="top-bar__title t-title-l">${title}</h1>`}
   <div class=${cx('top-bar__mid', total != null && 'top-bar__mid--line')}>${label && html`<div class="t-label-13 muted">${label}</div>`}${total != null && html`<${Steps} total=${total} done=${done} solid=${!!count} />`}</div>
   ${/* счётчик «13 / 20» убран — только линия прогресса (решение дизайнера, 04.12.2026) */ ''}
   ${/* при счётчике правого блока нет совсем — иначе лишний отступ 12 между линией и кнопкой звука (04.12.2026) */ ''}
