@@ -15,6 +15,7 @@ const gramOn = () => !!getCourse(getState().course).grammar;
 import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
 import { LEVELS, exShown, getCourse } from '../content/index.js';
 import { phraseForms } from '../core/forms.js';
+import { knownToast } from '../ui/known.js';
 
 export function Lesson({ course, route, go, back , toast }) {
   const [lesson] = useState(() => startLesson(course, route.prefs || practicePrefs(course)));
@@ -47,7 +48,7 @@ export function Lesson({ course, route, go, back , toast }) {
   if (view != null) {
     const e = hist[view];
     const w = wordById(course, e.item.id);
-    const onAnswer = (st) => { reanswer(course, lesson, e, st); show(view + 1 < hist.length ? view + 1 : null, null); };
+    const onAnswer = (st) => { const was = e.st; reanswer(course, lesson, e, st); if (st === 'learned' && was !== 'learned' && e.item.kind === 'new') knownToast(course, toast, [e.item.id]); show(view + 1 < hist.length ? view + 1 : null, null); };
     return html`<${WordCard} key=${'h' + view} course=${course} w=${w} lesson=${lesson} bar=${{ ...bar, done: view, count: `${view + 1} / ${lesson.total}` }}
       item=${e.item} chosen=${e.st} enter=${enter} onAnswer=${onAnswer}
       onPrev=${view > 0 ? () => show(view - 1, 'left') : null} onNext=${() => show(view + 1 < hist.length ? view + 1 : null, 'right')} />${exit}${menus(w)}`;
@@ -56,7 +57,8 @@ export function Lesson({ course, route, go, back , toast }) {
 
   const w = wordById(course, item.id);
   if (!w) { lesson.queue.shift(); lesson.total--; redraw((n) => n + 1); return null; }
-  const onAnswer = answerCur;
+  // «Уже знаю» — тост с «Отменить» (21.12.2026)
+  const onAnswer = (st) => { const id = item.id, isNew = item.kind === 'new'; answerCur(st); if (st === 'learned' && isNew) knownToast(course, toast, [id]); };
   // › на новой карточке — начать учить слово (→ Важкі; с 25.11.2026, раньше — дальше без ответа), ‹ — к предыдущей карточке
   return html`<${WordCard} key=${item.id} course=${course} w=${w} lesson=${lesson} bar=${{ ...bar, done: lesson.done }} item=${item} enter=${enter} onAnswer=${onAnswer}
     onPrev=${hist.length ? () => show(hist.length - 1, 'left') : null} onNext=${forward} />

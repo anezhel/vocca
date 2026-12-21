@@ -140,6 +140,7 @@ function dropFromQueue(course, id) { const p = progress(course.id); p.queue = p.
 // «Уже знаю» в добірках, на глаголах 3.13 и правилах (решение дизайнера, 25.11.2026): слова экрана, которые есть в словаре курса
 // (основное и связанные; у глагола — сам глагол), сразу в «Вивчено», как «Уже знаю» в занятии. Слов нет в словаре — ничего.
 export function knowWords(course, texts) {
+  const changed = [];   // id слов, которые стали «выученными» (для «Отменить» в тосте, 21.12.2026)
   update(() => {
     const p = progress(course.id);
     for (const x of texts) {
@@ -150,8 +151,10 @@ export function knowWords(course, texts) {
       if (was === 'learned') continue;
       p.cards[w.id] = mark(p.cards[w.id], 'learned');
       countLearned();
+      changed.push(w.id);
     }
   });
+  return changed;
 }
 const setSkipped = (p, id, on) => { p.skipped = p.skipped || {}; if (on) p.skipped[id] = Date.now(); else delete p.skipped[id]; };
 // Время занятия — только активное (решение 05.12.2026): между двумя действиями засчитываем не больше IDLE_MAX секунд.

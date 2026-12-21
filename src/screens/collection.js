@@ -12,6 +12,7 @@ import { GROUP_TYPES } from '../groups/index.js';
 import { t, L } from '../i18n/index.js';
 import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented } from '../ui/kit.js';
 import { knowWords } from '../core/session.js';
+import { knownToast } from '../ui/known.js';
 import { GroupDone } from '../groups/done.js';
 
 const T = (g) => GROUP_TYPES[g.type];
@@ -35,7 +36,7 @@ function matrixTabs(m, curId, pick) {
     <div class="aspect-row" ref=${(el) => { const on = el && el.querySelector('.is-on'); if (on) el.scrollTo({ left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); }}>${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((a) => html`<button key=${a} class=${cx('aspect-chip t-label-13-medium', a === asp && 'is-on')} onClick=${() => to(time, a)}>${a === 'Perfect Continuous' ? 'Perfect Cont.' : a}</button>`)}</div>`;
 }
 
-export function Collection({ course, route, go, back }) {
+export function Collection({ course, route, go, back, toast }) {
   const ids = route.groups || (route.group ? [route.group] : []);
   const groups = ids.map((id) => course.groupList.find((g) => g.id === id)).filter(Boolean);
   const size = route.size === 'all' ? Infinity : route.size || CONFIG.groupSessionSize;
@@ -89,7 +90,7 @@ export function Collection({ course, route, go, back }) {
   // Заголовка добірки над карточками нет (решение дизайнера, 26.11.2026; было «Синоніми», «Антоніми»…)
   return html`<${Screen} key=${tabs ? 'tabs' : start + ':' + pos} cls=${cx('screen--grey', !rules && hideTrCls(), enterCls(enter))} tone="sky" onClick=${rules ? null : revealTr} bottom=${rules ? null : html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
-      <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knowWords(course, (T(cur.g).knownWords || (() => []))(cur.item)); pos < far ? step(pos + 1, 'right') : next('right'); }} />
+      <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, (T(cur.g).knownWords || (() => []))(cur.item))); pos < far ? step(pos + 1, 'right') : next('right'); }} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
     ${tabs && route.matrix ? html`<${TopBar} onClose=${back} title=${route.title || ''} />${matrixTabs(route.matrix, cur.item.id, (id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } })}`
     : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
