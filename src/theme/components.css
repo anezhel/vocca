@@ -826,20 +826,20 @@ button.card { width: 100%; text-align: left; }
 .rule .word-main .t-translation-m { margin-top: -9px; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
 .rule .rule-kind.card--pad { padding-top: 12px; padding-bottom: 18px; }   /* виды предложений: сверху 12 (21.12.2026; было 18), снизу 18 */
-.rule-kind__head + .sch { margin-top: -8px; }   /* шеврон → таблица 16 (20.12.2026; было 24) */   /* заголовок → формула 16 (было 24) */
+.rule-kind__head + .sch { margin-top: -13px; }   /* шеврон → таблица 11 (21.12.2026; было 16, до того 24) */
 /* название на экране правила — чуть меньше: 32 / 34 (было 36 / 36; 11.12.2026) */
 .rule .word-main .t-word-xl { font-size: 32px; line-height: 34px; }
 /* название времени — в одной строке с меткой уровня (12.12.2026, Figma 3.15); метка по центру первой строки */
 .rule-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }   /* название слева, метка уровня у правого края, по верхней линии букв (13.12.2026) */
 .rule-title .level-tag { flex: none; margin-top: 5px; }
 /* маркеры часу — группами с подзаголовком (Як часто / Регулярно / За розкладом; 12.12.2026) */
-.rule-marks__head { color: var(--text-secondary); margin-top: 18px; }   /* над подзаголовком группы по-прежнему 23 (gap 5 + 18) */
+.rule-marks__head { color: var(--text-secondary); margin-top: 18px; margin-bottom: 3px; }   /* над подзаголовком группы 23 (gap 5 + 18); подзаголовок → список 8 (21.12.2026; было 5) */
 .rule-marks__head:first-child { margin-top: 0; }
 /* перевод названия правила — как перевод примеров: Label/14, серый (12.12.2026) */
 .rule .word-main .t-translation-m { font-size: 14px; line-height: normal; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); margin-top: -12px; }   /* и ближе к названию: 4 (было 7) */
 
 /* Схема времени — контурные таблицы (с 20.12.2026 во всех временах; пузырьки 16–20.12.2026 убраны 21.12.2026): .sch — колонка таблиц через 12 */
-.sch { display: flex; flex-direction: column; gap: 12px; }
+.sch { display: flex; flex-direction: column; gap: 6px; }   /* между таблицами 6 (21.12.2026; было 12) */
 /* Таблица: сетка с общими столбцами, линии 1 px, ячейки без заливки и без «+»; сокращение — ячейкой под частями */
 .tbl { display: grid; border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; }
 .tbl-slot { display: flex; min-height: 40px; }
