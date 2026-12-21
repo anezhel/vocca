@@ -76,10 +76,12 @@ export function App() {
   if (loading) return html`<div class="loading"><span class="t-brand-wordmark">Lalis</span></div>`;
   const Screen = ROUTES[route.name] || Today;
   const isTab = tabs().includes(route.name);
+  // Тост — ПЕРВЫМ и в постоянной обёртке: иначе при смене экрана Preact переставляет его узел в DOM, и CSS-анимация
+  // проигрывается заново («Уже знаю» открывался снова на следующем слове, 21.12.2026)
   return html`
+    <div class="toast-host">${msg && html`<${Toast} key=${msg.text} text=${msg.text} action=${msg.action} onAction=${() => { clearTimeout(timer.current); setMsg(null); msg.action.run(); }} />`}</div>
     <${Screen} key=${route.name + route.n} course=${course} route=${route} go=${go} back=${back} toast=${toast} />
-    ${isTab && s.onboarded && html`<${Nav} active=${route.name} onNav=${go} tabs=${tabs()} />`}
-    ${msg && html`<${Toast} key=${msg.text} text=${msg.text} action=${msg.action} onAction=${() => { clearTimeout(timer.current); setMsg(null); msg.action.run(); }} />`}`;
+    ${isTab && s.onboarded && html`<${Nav} active=${route.name} onNav=${go} tabs=${tabs()} />`}`;
 }
 
 export const errorText = () => t('error');
