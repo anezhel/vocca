@@ -100,5 +100,4 @@ svg { flex: none; }
 .fatal { padding: 60px 24px; font-size: 16px; line-height: 1.5; }
 
 /* Тёмная тема (21.12.2026): страница темнее карточек; пятна вверху — приглушённые */
-[data-theme="aura-dark"] body { background: var(--bg-canvas); }
-[data-theme="aura-dark"] { --glow-pink: #55264a; }
+[data-mode="dark"] body { background: var(--bg-canvas); }

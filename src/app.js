@@ -39,11 +39,13 @@ const tabs = () => ['today', feature('wordsTab') && 'words', feature('statsTab')
 
 // «Тема» (21.12.2026): светлая · тёмная · системная (как на телефоне — следим за сменой)
 const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
-export const isDark = () => { const a = getState().appearance || 'system'; return a === 'dark' || (a === 'system' && !!(darkMq && darkMq.matches)); };
+export const isDark = () => { const a = getState().appearance || 'system'; return a === 'dark' || a === 'graphite' || (a === 'system' && !!(darkMq && darkMq.matches)); };
 if (darkMq) (darkMq.addEventListener ? darkMq.addEventListener('change', () => applyTheme()) : darkMq.addListener(() => applyTheme()));
 export function applyTheme() {
-  const th = isDark() ? 'aura-dark' : 'aura';
+  // «Графит» — вторая тёмная палитра на пробу (21.12.2026): выбирается отдельным пунктом, пока дизайнер сравнивает с «Ночной лавандой»
+  const th = !isDark() ? 'aura' : getState().appearance === 'graphite' ? 'aura-graphite' : 'aura-dark';
   document.documentElement.dataset.theme = th;
+  document.documentElement.dataset.mode = th === 'aura' ? 'light' : 'dark';
   try { localStorage.setItem('lalis:theme', th); } catch (e) { /* без хранилища — тема просто не запомнится до загрузки */ }
   const canvas = getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim();
   if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', canvas);
