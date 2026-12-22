@@ -9,24 +9,6 @@ import { bucket, mark } from './srs.js';
 import { wordById } from './words.js';
 
 
-// «Мій рівень»: уровень по тесту, если он среди выбранных, иначе самый высокий из выбранных.
-// Выбраны все уровни (по умолчанию с 06.12.2026) — самый низкий: новичку начинать с A1, а не с C2.
-export function myLevel(p) {
-  const levels = LEVELS.filter((l) => p.levels.includes(l));
-  if (!levels.length) return null;
-  if (p.testLevel && levels.includes(p.testLevel)) return p.testLevel;
-  return levels.length === LEVELS.length ? levels[0] : levels[levels.length - 1];
-}
-
-// ── 2.2 «Що тренуємо»: выбор человека запоминается; по умолчанию — «Нові слова», «твій рівень», 20 слів ──
-// kind — один тип слов (как радио): 'new' «Нові слова» | 'groups' «Добірки» | 'review' «Повторити вивчені»
-// (с 25.11.2026, макет 2.2a: «Важко згадати» и «Легко згадати» объединены в «Повторити вивчені»).
-// group — выбранная добірка (для 'groups'); null — выберет экран 2.2. Старый выбор из нескольких типов (kinds) → первый из них,
-// старые 'hard' / 'almost' → 'review'.
-export const PRACTICE_KINDS = ['new', 'groups', 'review'];
-// Какие статусы слов входят в тип
-export const KIND_BUCKETS = { new: ['new'], review: ['learned'] };   // «Повторити вивчені» — слова «Уже знаю»
-const OLD_KINDS = { hard: 'review', almost: 'review' };
 // «Вчити слова» (22.12.2026, решение дизайнера): экрана «Що тренуємо» больше нет — сразу занятие: только новые слова,
 // уровни — те, что выбраны в настройках, количество — по умолчанию
 export function learnPrefs(course) {
@@ -34,21 +16,7 @@ export function learnPrefs(course) {
   const levels = LEVELS.filter((l) => p.levels.includes(l));
   return { kind: 'new', levels: levels.length ? levels : [LEVELS[0]], group: null, size: CONFIG.practiceDefault.size };
 }
-export function practicePrefs(course) {
-  const p = progress(course.id);
-  const base = { ...CONFIG.practiceDefault, levels: [myLevel(p) || p.levels[0] || LEVELS[0]] };
-  const saved = p.practice || {};
-  const legacy = Array.isArray(saved.kinds) ? saved.kinds[0] : null;
-  const kind = [saved.kind, legacy].map((k) => OLD_KINDS[k] || k).find((k) => PRACTICE_KINDS.includes(k)) || base.kind;
-  return {
-    kind: kind === 'groups' && !course.groupList.length ? base.kind : kind,
-    levels: (saved.levels || base.levels).filter((l) => LEVELS.includes(l)),
-    group: course.groupList.some((g) => g.id === saved.group) ? saved.group : null,
-    size: CONFIG.practiceSizes.includes(saved.size) ? saved.size : base.size,
-  };
-}
 const kindsOf = (prefs) => prefs.kinds || (prefs.kind ? [prefs.kind] : []);
-export const savePractice = (course, prefs) => update(() => { progress(course.id).practice = { ...prefs }; });
 
 // Новые слова выбранных уровней: сначала добавленные из групп, потом вразнобой с выбранных уровней — поровну
 // (решение дизайнера, 19.11.2026; раньше больше со «своего» уровня). Каждый круг — по слову с каждого уровня
@@ -108,12 +76,6 @@ export function levelCounts(course, kinds) {
     if (w && !w.custom && w.lvl in out) out[w.lvl]++;
   }
   return out;
-}
-
-// Сколько слов найдётся под выбор — для подписи и пустого состояния
-export function countFor(course, prefs) {
-  const p = progress(course.id);
-  return { new: pickFresh(course, p, 1, prefs.levels).length, learned: known(course, p, 'learned', prefs.levels).length };
 }
 
 // Очередь занятия: выбранные группы слов поровну (по одному по кругу), потом по порядку — «Важкі», «Майже вивчені», «Нові»

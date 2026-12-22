@@ -2,7 +2,12 @@
 """Делает src/theme/tokens.css из tools/figma-tokens.json (значения переменных и текстовых стилей из Figma).
 Запуск:  python3 tools/gen-tokens.py
 Поменяли цвет, отступ или стиль текста в Figma → поправили figma-tokens.json → запустили скрипт. Код трогать не нужно."""
-import json, os
+import json, os, sys
+
+# 22.12.2026: tokens.css давно правится вручную (тёмная тема «Графит», bg-success, level-a2-text, удалённая Aura Dusk),
+# а figma-tokens.json устарел. Запуск без --force перезаписал бы tokens.css старыми значениями — поэтому скрипт останавливается.
+if '--force' not in sys.argv:
+    sys.exit('gen-tokens.py: figma-tokens.json устарел, tokens.css правится вручную. Перезаписать всё равно: python3 tools/gen-tokens.py --force')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(ROOT, 'tools', 'figma-tokens.json'), encoding='utf-8'))

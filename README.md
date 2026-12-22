@@ -71,6 +71,7 @@
 
 ```
 python3 tools/check-content.py   # проверка таблиц — должно быть «Всё в порядке»
+python3 tools/check-code.py      # мусор в коде: неиспользуемые экспорты, CSS-классы, тексты ru / uk / en — тоже «Всё в порядке»
 python3 tools/make-sw.py         # обновить список файлов для работы без интернета
 ```
 
@@ -97,6 +98,8 @@ python3 tools/make-sw.py         # обновить список файлов д
 ## Инструменты
 
 - `tools/check-content.py` — проверка контента.
+- `tools/check-code.py` — проверка кода на мусор (ничего не меняет, только список).
+- `tools/gen-tokens.py` — с 22.12.2026 не запускать без `--force`: `figma-tokens.json` устарел, `tokens.css` правится вручную.
 - `tools/make-sw.py` — список файлов для service worker.
 - `tools/gen-tokens.py` — токены из Figma.
 - `tools/gram/` — разметка грамматики примеров (spaCy); правила, уровни и доли — `rules.py`.

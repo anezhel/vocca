@@ -6,7 +6,7 @@ import { feature } from '../config.js';
 import { LEVELS } from '../content/index.js';
 import { t, L, plural, num } from '../i18n/index.js';
 import { progress } from '../core/store.js';
-import { dayGoal, practicePrefs, learnPrefs } from '../core/session.js';
+import { dayGoal, learnPrefs } from '../core/session.js';
 
 const LEVEL_DONE = 0.8;   // доля выученных слов уровня, с которой он показывается в чипе
 import { GROUP_TYPES } from '../groups/index.js';
@@ -139,7 +139,7 @@ function Topics({ course, go: go0, section, icon, title, sub, tone, soon, toast,
     const rows = TENSES.map(([id]) => (blocks0.find((b) => b.id === id) || { items: [] }).items.find((x) => x.rule && x.rule.short === asp)).filter(Boolean);
     return { id: 'asp-' + asp, title: asp, aspect: rows, labels: TENSES.filter(([id]) => blocks0.some((b) => b.id === id && b.items.some((x) => x.rule && x.rule.short === asp))).map(([, l]) => l) };
   }).filter((b) => b.aspect.length);
-  const size = practicePrefs(course).size;
+  const size = learnPrefs(course).size;
   // «3 форми дієслів» открывает свой экран с группами и «Тренажер», остальные добірки — сразу занятие
   const open3 = (g, k) => (GROUP_TYPES[g.type].Screen ? go('group', { group: g.id })
     : go('collection', { groups: [g.id], size, review: k === 'done' }));
