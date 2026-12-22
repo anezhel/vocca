@@ -917,9 +917,10 @@ button.card { width: 100%; text-align: left; }
 
 /* Пружинка сильнее (22.12.2026, просьба дизайнера): обычные кнопки без useSpringPress сжимаются заметнее (до 0,92–0,9)
    и отпускаются с перелётом — переход по transform с «отскоком» (cubic-bezier с перелётом), нажатие — быстро. */
-.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .srow { transition: transform .5s cubic-bezier(.3, 1.9, .45, 1), opacity .2s; }
-.btn:active:not(:disabled), .trainer-btn:active, .dopt:active { transform: scale(.94); transition: transform .08s ease-out; }
-.ib:active:not(:disabled), .nav-arrow:active:not(:disabled) { transform: scale(.88); transition: transform .08s ease-out; }
-.srow:active:not(:disabled) { transform: scale(.98); transition: transform .08s ease-out; }
+/* вторая правка (22.12.2026): мягче — почти как было (.98 / .94), отскок небольшой */
+.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .srow { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
+.btn:active:not(:disabled), .trainer-btn:active, .dopt:active { transform: scale(.97); transition: transform .08s ease-out; }
+.ib:active:not(:disabled), .nav-arrow:active:not(:disabled) { transform: scale(.93); transition: transform .08s ease-out; }
+.srow:active:not(:disabled) { transform: scale(.99); transition: transform .08s ease-out; }
 .btn--spring, .btn--spring:active:not(:disabled) { transition: opacity .2s; transform: none; }
 @media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .srow { transition: none; } }
