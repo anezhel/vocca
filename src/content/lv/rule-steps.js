@@ -67,7 +67,7 @@ export default {
     [m('Viņš runā labs.', 'Viņš runā labi.', 'Як? — прислівник на -i.', 'Как? — наречие на -i.')]),
   // ── Дієслова ──
   '1. konjugācija': L(u('Короткі дієслова з особливою основою — форми запам’ятовуємо.', 'Короткие глаголы с особой основой — формы запоминаем.'),
-    [m(u('es ēstu (зараз)', 'es ēstu (сейчас)'), 'es ēdu', 'ēst → ēd-: es ēdu.', 'ēst → ēd-: es ēdu.')]),
+    [m('es ēsu', 'es ēdu', 'ēst → ēd-: es ēdu.', 'ēst → ēd-: es ēdu.')]),
   '2. konjugācija': L(u('Найпростіша: основа та сама, що в інфінітиві.', 'Самое простое: основа та же, что в инфинитиве.'),
     [m('mēs strādām', 'mēs strādājam', 'У множині — -jam.', 'Во множественном — -jam.')]),
   '3. konjugācija': L(u('-īt, -ēt, але в теперішньому основа коротша: lasīt → lasu.', '-īt, -ēt, но в настоящем основа короче: lasīt → lasu.'),
@@ -82,7 +82,7 @@ export default {
   'Vajadzēt': L(u('Треба: кому — у давальному, man vajag.', 'Нужно: кому — в дательном, man vajag.'),
     [m('Es vajag iet.', 'Man vajag iet.', 'Кому треба — давальний.', 'Кому нужно — дательный.')]),
   'Drīkstēt': L(u('Можна — дозвіл; nedrīkst — заборонено.', 'Можно — разрешение; nedrīkst — запрещено.'),
-    [m(u('Šeit nevar smēķēt. (заборона)', 'Šeit nevar smēķēt. (запрет)'), 'Šeit nedrīkst smēķēt.', 'Заборона — nedrīkst, nevar — «не виходить».', 'Запрет — nedrīkst, nevar — «не получается».')]),
+    [m('Vai drīkst es ienākt?', 'Vai drīkstu ienākt?', 'Дієслово змінюється за особою: es drīkstu.', 'Глагол меняется по лицу: es drīkstu.')]),
   // ── Дієприкметники ──
   'Divdabis -ošs': L(u('Той, хто робить зараз: augošs — що росте.', 'Тот, кто делает сейчас: augošs — растущий.'),
     [m('augoša cenas', 'augošas cenas', 'Узгоджується як прикметник.', 'Согласуется как прилагательное.')]),
@@ -112,7 +112,7 @@ export default {
   'Priedēkļi: virziens': L(u('Префікс показує напрямок: ie- всередину, iz- назовні, at- сюди.', 'Приставка показывает направление: ie- внутрь, iz- наружу, at- сюда.'),
     [m(u('iziet istabā (=увійти)', 'iziet istabā (=войти)'), 'ieiet istabā', 'Всередину — ie-.', 'Внутрь — ie-.')]),
   'Priedēkļi: pabeigtība': L(u('Префікс робить дію завершеною: lasīt → izlasīt.', 'Приставка делает действие завершённым: lasīt → izlasīt.'),
-    [m('lasīja grāmatu līdz galam', 'izlasīja grāmatu', 'До кінця — з префіксом.', 'До конца — с приставкой.')]),
+    [m('Viņa lasīja grāmatu vienā vakarā.', 'Viņa izlasīja grāmatu vienā vakarā.', 'Прочитали до кінця — з префіксом iz-.', 'Прочитали до конца — с приставкой iz-.')]),
   'Lietvārdu darināšana': L(u('Суфікс показує, що це: -šana — дія, -ība — стан, -tājs — той, хто робить.', 'Суффикс показывает, что это: -šana — действие, -ība — состояние, -tājs — тот, кто делает.'),
     [m('smēķēšana ir aizliegts', 'smēķēšana ir aizliegta', '-šana — жіночий рід.', '-šana — женский род.')]),
   'Īpašības vārdu darināšana': L(u('-īgs — з рисою, -isks — пов’язаний із чимось, ne- / bez- — без.', '-īgs — с чертой, -isks — связанный с чем-то, ne- / bez- — без.'),
@@ -138,9 +138,9 @@ export default {
   'Pagātne': L(u('Що було: закінчені й повторювані дії в минулому.', 'Что было: законченные и повторявшиеся действия в прошлом.'),
     [m('Vakar mēs skatāmies filmu.', 'Vakar mēs skatījāmies filmu.', 'Минуле — -ja-.', 'Прошедшее — -ja-.')]),
   'Saliktā pagātne': L(u('Сталося раніше за інше в минулому: bija + -is / -usi.', 'Случилось раньше другого в прошлом: bija + -is / -usi.'),
-    [m(u('Filma jau sākās, kad atnācām. (раніше)', 'Filma jau sākās, kad atnācām. (раньше)'), 'Filma jau bija sākusies, kad atnācām.', 'Що раніше — bija + -usi.', 'Что раньше — bija + -usi.')]),
+    [m('Filma jau bija sākusi.', 'Filma jau bija sākusies.', 'sākties — зворотне дієслово: -usies.', 'sākties — возвратный глагол: -usies.')]),
   'Nākotne': L(u('Майбутнє: основа + -s- (brauksim, būs).', 'Будущее: основа + -s- (brauksim, būs).'),
     [m('Rīt mēs brauksam uz jūru.', 'Rīt mēs brauksim uz jūru.', 'Майбутнє — -sim.', 'Будущее — -sim.')]),
   'Saliktā nākotne': L(u('Завершиться до моменту в майбутньому: būs + -is / -usi.', 'Завершится к моменту в будущем: būs + -is / -usi.'),
-    [m(u('Līdz piektdienai mēs pabeigsim. (уже)', 'Līdz piektdienai mēs pabeigsim. (уже)'), 'Līdz piektdienai mēs būsim pabeiguši.', '«До того часу вже» — būs + -uši.', '«К тому времени уже» — būs + -uši.')]),
+    [m('Līdz piektdienai mēs būs pabeiguši.', 'Līdz piektdienai mēs būsim pabeiguši.', 'būt змінюється за особою: mēs būsim.', 'būt меняется по лицу: mēs būsim.')]),
 };
