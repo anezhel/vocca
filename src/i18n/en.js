@@ -3,19 +3,16 @@
 export default {
   common: {
     ok: 'OK',
-    continue: 'Continue', next: 'Next', apply: 'Apply', done: 'Done', start: 'Start', close: 'Close', back: 'Back', gotIt: 'Got it',
-    again: 'Again', home: 'Home', learn: 'Learn', added: 'Added', iKnow: 'I know', train: 'Practice', check: 'Check',
-    dontRemember: 'Don’t remember', dontKnow: 'Don’t know', soon: 'Soon', cancel: 'Cancel', change: 'Change', listen: 'Listen', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
-    min: 'min', hint: 'Hint', more: 'Show more',
+    continue: 'Continue', apply: 'Apply', done: 'Done', start: 'Start', close: 'Close', back: 'Back', 
+    learn: 'Learn', check: 'Check',
+    soon: 'Soon', cancel: 'Cancel', change: 'Change', listen: 'Listen', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
+    more: 'Show more',
   },
   levels: {
     all: 'All levels', many: 'You can pick several levels.',
     A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Proficient',
     desc: { A1: 'Basic everyday words', A2: 'Home, shopping, travel', B1: 'Work, news, opinions', B2: 'Complex topics and idioms', C1: 'Articles, arguments, nuances', C2: 'Literary and precise vocabulary' },
   },
-  pos: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', phr: 'phrase', prep: 'preposition', num: 'numeral',
-    det: 'determiner', conj: 'conjunction', pron: 'pronoun', int: 'interjection' },
-  goal: { slow: 'Slowly', own: 'At my own pace', active: 'Actively', intense: 'Intensively', min: '≈{n} min' },
   reminder: {
     daily: 'Every day', time: 'Time', title: 'When should we remind', title2: 'you about words?', on: 'Turn on reminders', onSub: 'Once a day at the chosen time',
     morning: 'In the morning', morningSub: 'Before work', day: 'In the afternoon', daySub: 'At lunch', evening: 'In the evening', eveningSub: 'After everything',
@@ -29,23 +26,12 @@ export default {
     try: 'Try for free', free: 'Continue without a subscription', freeSub: 'A1–A2 — 100 words each, B1–C2 — 50 each',
     footer: 'Restore purchases · Terms · Privacy', soon: 'Payments will come later — everything is free for now',
   },
-  practice: {
-    title: 'What shall we practise', titleAccent: 'this time?', level: 'Level', words: 'Words', kind: { new: 'New words', groups: 'Word collections', review: 'Review learned' }, groups: 'Collections',
-    noLevelWords: { new: '{lv} — no new words yet', review: '{lv} — no words to review yet' }, size: 'Number of words', all: 'All', start: 'Start', change: 'Change settings', finish: 'Finish',
-  },
+  practice: { finish: 'Finish' },   // экран «Що тренуємо» убран 22.12.2026 — осталась только «Закінчити» на итоге занятия
   onboarding: {
-    uiHint: 'Set from your phone’s language. You can change it in settings.', courseTitle: 'Which language', courseTitle2: 'shall we learn?', levelHint: 'You can change this in settings', newGoalTitle: 'How many new words', repeatGoalTitle: 'How many reviews', perDay: 'a day?', wordsPerDay: 'words a day', goalHint: 'Reviews are added automatically.',
-    step: '{n} / 2', hello: 'Hi!', setup: 'Let’s set up Lalis', uiLang: 'Interface language', course: 'What are we learning?',
+    uiHint: 'Set from your phone’s language. You can change it in settings.', courseTitle: 'Which language', courseTitle2: 'shall we learn?', 
+    hello: 'Hi!', setup: 'Let’s set up Lalis', uiLang: 'Interface language', course: 'What are we learning?',
     terms: 'By continuing, you accept the {terms} and the {privacy}', termsLink: 'Terms of use', privacyLink: 'Privacy policy',
-    levelTitle: 'Words from which levels', levelTitle2: 'shall we learn?', test: 'Find out your level', testSub: 'Test · ≈3 min',
-    pickLevels: 'Choose levels', many: 'You can pick several', byTest: 'by test', above: '{lvl} is above your result — it may be hard, but you can try',
-  },
-  modes: {
-    smart: 'Smart', fixed: 'Fixed', daily: 'Once a day',
-    smartDesc: 'Intervals depend on your rating: Forgot · Hard · Know · Easy',
-    dailyDesc: 'One lesson a day at a time that suits you',
-    smartDescSimple: 'An unlearned word comes back the same day',
-    fixedDescSimple: 'An unlearned word comes back in {x}',
+    many: 'You can pick several', 
   },
   today: {
     morning: 'Good morning!', day: 'Good afternoon!', evening: 'Good evening!', night: 'Good night!',
@@ -79,12 +65,6 @@ export default {
     exitTitle: 'Leave the lesson?', exitText: 'Progress is saved.\nWe’ll review the remaining words later.', exit: 'Leave', stay: 'Stay',
     noWords: 'No words', noWordsText: 'There are no new words left on the chosen levels. Pick other levels in settings.', pickLevels: 'Choose levels',
   },
-  summary: {
-    done: 'Lesson complete', great: 'Keep it up!', reviewed: '{w} reviewed today', repeated: 'reviewed', fresh: 'new', time: 'time',
-    streak: 'Streak {x}', freeze: '{x} in reserve', week: 'This week', weekDays: '{n} / 7 days',
-    fixedBack: 'Come back at {time}', fixedSub: 'Reviewing will lock in the new words',
-  },
-  week: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
   groups: {
     nextN: 'Next {x}', repeatSame: 'Repeat this group of words', portionLeftMany: '{x} left in «{title}». Shall we continue?', allPassedMany: '«{title}» completed.',
     title: 'Word groups', learnedOf: 'Learned: {a} / {b}', allLearned: 'All {n} learned', items: '{x}', due: '{n} to review', repeat: 'Repeat', learn: 'Learn', start: 'Start',
@@ -145,8 +125,7 @@ export default {
   grammar: { how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
   pl: {
     rules: ['rule', 'rules', 'rules'],
-    words: ['word', 'words', 'words'], minutes: ['minute', 'minutes', 'minutes'], days: ['day', 'days', 'days'], hours: ['h', 'h', 'h'],
-    weeks: ['week', 'weeks', 'weeks'], verbs: ['verb', 'verbs', 'verbs'], reviews: ['review', 'reviews', 'reviews'],
-    freezes: ['freeze', 'freezes', 'freezes'], newWords: ['new word', 'new words', 'new words'], screens: ['screen', 'screens', 'screens'],
+    words: ['word', 'words', 'words'], minutes: ['minute', 'minutes', 'minutes'], days: ['day', 'days', 'days'], 
+    verbs: ['verb', 'verbs', 'verbs'], 
   },
 };

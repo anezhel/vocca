@@ -155,8 +155,6 @@ export const TrLines = ({ text, cap }) => trLines(text).map((x, i, a) => html`<s
 
 export const LevelTag = ({ lvl, size }) => lvl ? html`<span class=${cx('level-tag', size && 'level-tag--' + size)} data-level=${lvl}>${lvl}</span>` : null;
 
-// Aura/Status tag
-export const StatusTag = ({ status, label }) => html`<span class=${cx('status-tag', 'status-tag--' + status)}>${label || t('words.status.' + status)}</span>`;
 
 // Простая «таблетка» (часть речи, теги)
 export const Pill = ({ children, cls, onClick }) => onClick
@@ -691,13 +689,6 @@ export const SettingsRow = ({ icon, glyph, title, sub, value, trailing = 'chevro
   ${trailing === 'check' && html`<span class="srow__check">${on && html`<${Icon} name="check" size=${20} />`}</span>`}
 </button>`;
 
-// Aura/Word row
-export const WordRow = ({ word, lvl, tr, status, statusLabel, speak, onClick }) => html`<div class="word-row card" onClick=${onClick}>
-  <div class="word-row__text"><div class="word-row__head"><span class="t-label-17">${word}</span><${LevelTag} lvl=${lvl} /></div>
-  <div class="t-label-14 muted">${tr}</div></div>
-  ${status && html`<${StatusTag} status=${status} label=${statusLabel} />`}
-  ${speak && html`<${SpeakButton} text=${speak.text} lang=${speak.lang} />`}
-</div>`;
 
 // Тост — короткое сообщение внизу
 // action: { label, run } — кнопка и зелёная галочка; { top: true } — просто сверху (21.12.2026)
