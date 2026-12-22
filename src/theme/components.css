@@ -209,7 +209,8 @@ button.card { width: 100%; text-align: left; }
 /* примеры видов предложения (20.12.2026): пример с ответами — один блок, ответы через 10 без линии */
 .fex { display: flex; flex-direction: column; }
 .fex + .fex { border-top: 1px solid var(--border-muted); padding-top: 18px; }
-.rule-kind__ex .fex:not(:last-child) { padding-bottom: 9px; }   /* перевод → линия 18, как линия → пример (21.12.2026; было 9) */
+.rule-kind__ex .fex:not(:last-child) { padding-bottom: 3px; }   /* перевод → линия 12 (gap 9 + 3), линия → пример 12 — в 1,5 раза меньше (22.12.2026; было 18 / 18) */
+.rule-kind__ex .fex + .fex { padding-top: 12px; }
 .fex__ans { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .fex__ans .example + .example { border-top: 0; padding-top: 0; }
 /* вариант 'box' (21.12.2026): пояснение плашкой, подзаголовок «Примеры». Примеры — одним списком без контура, через линию (22.12.2026; были контурные плашки) */
@@ -642,7 +643,8 @@ button.card { width: 100%; text-align: left; }
 /* Подача правила по шагам (22.12.2026, «Am / Is / Are»): номер раздела в кружке, суть под названием, блок ошибок */
 .rule-step { display: flex; align-items: center; gap: 8px; }
 .rule-step__n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--tint-lavender); color: var(--text-primary); font-size: 11px; font-weight: 600; letter-spacing: 0; }
-.rule-lead { margin-top: var(--space-16); padding-top: var(--space-16); border-top: 1px solid var(--border-muted); display: flex; flex-direction: column; gap: 8px; }
+.rule-lead { margin-top: var(--space-16);   /* без линии после названия; отступ до сути 16 — как был от линии (22.12.2026) */
+   display: flex; flex-direction: column; gap: 8px; }
 .rule-who__note { margin-top: 10px; }
 .rule-mist { display: flex; flex-direction: column; gap: 14px; }
 .rule-mist__row { display: flex; flex-direction: column; gap: 4px; }   /* неправильно / → правильно / почему — каждое с новой строки (22.12.2026) */
