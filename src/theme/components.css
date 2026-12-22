@@ -589,11 +589,11 @@ button.card { width: 100%; text-align: left; }
 .trainer-btn:active { transform: scale(.97); }
 .colls--sky { background: var(--tint-sky); } /* «Граматика» раскрыта — голубая, как её строка */
 .colls--pink { background: var(--level-b2); } /* «Часи» раскрыты */
-/* Контур на тон темнее фона (22.12.2026): «Подборки слов» — лавандовый, «Грамматика» — голубой, «Времена» — розовый. Внутренней линией, размер не меняется;
+/* Контур на тон темнее фона (22.12.2026; 23.12.2026 — мягче: 7% чёрного вместо 14%): «Подборки слов» — лавандовый, «Грамматика» — голубой, «Времена» — розовый. Внутренней линией, размер не меняется;
    раскрытая строка и её список — одна фигура: у строки нет линии снизу, у списка — сверху. В тёмной теме — свой контур (ниже) */
-.choice-row, .colls { --rim: color-mix(in srgb, var(--tint-lavender) 86%, #000); box-shadow: inset 0 0 0 1px var(--rim); }
-.choice-row--sky, .colls--sky { --rim: color-mix(in srgb, var(--tint-sky) 86%, #000); }
-.choice-row--pink, .colls--pink { --rim: color-mix(in srgb, var(--level-b2) 86%, #000); }
+.choice-row, .colls { --rim: color-mix(in srgb, var(--tint-lavender) 93%, #000); box-shadow: inset 0 0 0 1px var(--rim); }
+.choice-row--sky, .colls--sky { --rim: color-mix(in srgb, var(--tint-sky) 93%, #000); }
+.choice-row--pink, .colls--pink { --rim: color-mix(in srgb, var(--level-b2) 93%, #000); }
 :root:not([data-mode="dark"]) .colls-wrap .choice-row.is-open { box-shadow: inset 0 1px 0 var(--rim), inset 1px 0 0 var(--rim), inset -1px 0 0 var(--rim); }
 :root:not([data-mode="dark"]) .colls-wrap .choice-row.is-open + .colls { box-shadow: inset 0 -1px 0 var(--rim), inset 1px 0 0 var(--rim), inset -1px 0 0 var(--rim); }
 /* блоки «В процесі / Нові / Пройдені» — белые, без тени, скругление 28 (как в 2.1a / 2.1b) */
