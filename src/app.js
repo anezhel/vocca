@@ -92,7 +92,8 @@ export function App() {
   // Тост — ПЕРВЫМ и в постоянной обёртке: иначе при смене экрана Preact переставляет его узел в DOM, и CSS-анимация
   // проигрывается заново («Уже знаю» открывался снова на следующем слове, 21.12.2026)
   return html`
-    <div class="toast-host">${msg && html`<${Toast} key=${msg.text} text=${msg.text} action=${msg.action} onAction=${() => { clearTimeout(timer.current); setMsg(null); msg.action.run(); }} />`}</div>
+    <div class="toast-host">${msg && html`<${Toast} key=${msg.text} text=${msg.text} action=${msg.action} onAction=${() => { clearTimeout(timer.current); setMsg(null); msg.action.run(); }}
+      onClose=${() => { clearTimeout(timer.current); setMsg(null); }} />`}</div>
     <${Screen} key=${route.name + route.n} course=${course} route=${route} go=${go} back=${back} toast=${toast} />
     ${isTab && s.onboarded && html`<${Nav} active=${route.name} onNav=${go} tabs=${tabs()} />`}`;
 }

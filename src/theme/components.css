@@ -406,6 +406,9 @@ button.card { width: 100%; text-align: left; }
 .toast__body .toast__text { font-size: 15px; line-height: 20px; color: var(--text-secondary); }
 .toast__body > * { animation: toast-in .25s .75s ease-out both; }
 .toast__btn { flex: none; height: 40px; padding: 0 22px; border-radius: 20px; background: var(--bg-surface-3); color: var(--text-primary); font-size: 15px; font-weight: 600; }
+/* «Отменить» и «Ок» рядом, «Ок» — тёмная, закрывает окно (22.12.2026) */
+.toast__btns { display: flex; gap: 8px; }
+.toast__btn--ok { min-width: 88px; background: var(--bg-inverse); color: var(--text-on-inverse); }
 @keyframes toast-zoom { from { transform: translate(-50%, -50%) scale(.9); opacity: 0; } }
 @keyframes toast-drop { from { transform: translate(-50%, -24px); opacity: 0; } }
 @keyframes toast-pop { from { transform: scale(0); } }

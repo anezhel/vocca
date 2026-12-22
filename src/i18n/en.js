@@ -2,6 +2,7 @@
 // Only the interface is translated: word translations, explanations, grammar and examples stay in Ukrainian (fallback in L()).
 export default {
   common: {
+    ok: 'OK',
     continue: 'Continue', next: 'Next', apply: 'Apply', done: 'Done', start: 'Start', close: 'Close', back: 'Back', gotIt: 'Got it',
     again: 'Again', home: 'Home', learn: 'Learn', added: 'Added', iKnow: 'I know', train: 'Practice', check: 'Check',
     dontRemember: 'Don’t remember', dontKnow: 'Don’t know', soon: 'Soon', cancel: 'Cancel', change: 'Change', listen: 'Listen', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
