@@ -74,7 +74,7 @@ gribēt	verb	A1	actions	хотеть	хотіти	Es gribu gulēt.	Я хочу �
 patikt	verb	A1	feelings	нравиться	подобатися	Man patīk šī dziesma.	Мне нравится эта песня.	Мені подобається ця пісня.
 mīlēt	verb	A1	feelings	любить	любити	Es mīlu savu pilsētu.	Я люблю свой город.	Я люблю своє місто.
 lasīt	verb	A1	study	читать	читати	Es lasu pirms gulētiešanas.	Я читаю перед сном.	Я читаю перед сном.
-rakstīt	verb	A1	study	писать	писати	Uzrakstiet šeit savu vārdu.	Напишите здесь своё имя.	Напишіть тут своє ім’я.
+rakstīt	verb	A1	study	писать	писати	Bērns raksta vēstuli vecmāmiņai.	Ребёнок пишет письмо бабушке.	Дитина пише листа бабусі.
 runāt	verb	A1	communication	говорить	говорити	Vai jūs runājat latviski?	Вы говорите по-латышски?	Ви розмовляєте латиською?
 gulēt	verb	A1	health	спать	спати	Es guļu astoņas stundas.	Я сплю восемь часов.	Я сплю вісім годин.
 telefons	noun	A1	tech	телефон	телефон	Mans telefons ir izlādējies.	У меня сел телефон.	У мене розрядився телефон.
@@ -201,7 +201,7 @@ pārliecināt	verb	B2	communication	убеждать	переконувати	Vi
 uzsvērt	verb	B2	communication	подчёркивать	наголошувати	Ārsts uzsvēra miega nozīmi.	Врач подчеркнул важность сна.	Лікар наголосив на важливості сну.
 vilcināties	verb	B2	communication	колебаться, медлить	вагатися	Nevilcinieties jautāt!	Не стесняйтесь спрашивать!	Не соромтеся питати!
 atzīt	verb	B2	communication	признавать	визнавати	Viņš atzina savu kļūdu.	Он признал свою ошибку.	Він визнав свою помилку.
-pateicīgs	adj	B2	feelings	благодарный	вдячний	Mēs esam pateicīgi par jūsu palīdzību.	Мы благодарны за вашу помощь.	Ми вдячні за вашу допомогу.
+pateicīgs	adj	B1	feelings	благодарный	вдячний	Mēs esam pateicīgi par jūsu palīdzību.	Мы благодарны за вашу помощь.	Ми вдячні за вашу допомогу.
 apņēmīgs	adj	B2	feelings	решительный	рішучий	Viņi ir apņēmīgi uzvarēt.	Они настроены победить.	Вони налаштовані перемогти.
 ilgtspējīgs	adj	B2	nature	устойчивый, экологичный	сталий	Mums vajag ilgtspējīgu enerģiju.	Нам нужна экологичная энергия.	Нам потрібна стала енергетика.
 budžets	noun	B2	shopping	бюджет	бюджет	Mums ir ierobežots budžets.	У нас ограниченный бюджет.	У нас обмежений бюджет.
@@ -4110,7 +4110,7 @@ rabarberi	noun	C1	food	ревень	ревінь	Pavasarī cep rabarberu pīrāg
 granātābols	noun	C1	food	гранат (фрукт)	гранат (фрукт)	Granātābola sula ir veselīga.	Гранатовый сок полезен.	Гранатовий сік корисний.
 degustācija	noun	C1	food	дегустация	дегустація	Vīna darītavā notika degustācija.	На винодельне прошла дегустация.	На виноробні відбулася дегустація.
 piedeva	noun	C1	food	гарнир	гарнір	Kā piedevu var izvēlēties rīsus.	На гарнир можно выбрать рис.	На гарнір можна вибрати рис.
-pamatēdiens	noun	C1	food	основное блюдо	основна страва	Pamatēdienam ieteiktu zivi.	На основное блюдо порекомендовали бы рыбу.	На основну страву порадили б рибу.
+pamatēdiens	noun	B1	food	основное блюдо	основна страва	Pamatēdienā ir zivs ar kartupeļiem.	На основное блюдо — рыба с картофелем.	На основну страву — риба з картоплею.
 aperitīvs	noun	C1	food	аперитив	аперитив	Pirms vakariņām pasniedz aperitīvu.	Перед ужином подают аперитив.	Перед вечерею подають аперитив.
 rezervēt galdiņu	verb	C1	food	забронировать столик	забронювати столик	Labāk rezervēt galdiņu iepriekš.	Лучше заранее забронировать столик.	Краще заздалегідь забронювати столик.
 sommeljē	noun	C1	food	сомелье	сомельє	Sommeljē ieteica vīnu.	Сомелье посоветовал вино.	Сомельє порадив вино.

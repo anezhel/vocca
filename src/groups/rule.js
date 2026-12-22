@@ -27,7 +27,8 @@ function load(rows, g, course) {
     return {
       id, name: r.name, lvl: r.level || '', kind: two(r, 'kind'), tr: r.uk || r.ru ? { uk: r.uk || r.ru, ru: r.ru || r.uk } : null,
       use: two(r, 'use'),
-      forms: [1, 2, 3].map((i) => ({ tag: r[`f${i}_tag`] || '', f: r[`f${i}`] || '', ex: r[`f${i}_ex`] || '' })).filter((x) => x.f),
+      forms: [1, 2, 3].map((i) => ({ tag: r[`f${i}_tag`] || '', f: r[`f${i}`] || '', ex: r[`f${i}_ex`] || '',   // f1_ru, f1_ex_ru — русская подпись, если f1 по-украински (22.12.2026)
+        tr: { uk: r[`f${i}`] || '', ru: r[`f${i}_ru`] || r[`f${i}`] || '' }, extr: { uk: r[`f${i}_ex`] || '', ru: r[`f${i}_ex_ru`] || r[`f${i}_ex`] || '' } })).filter((x) => x.f),
       markers: (r.markers || '').split('|').map((s) => s.trim()).filter(Boolean),
       ex: [1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en),
       vs: r.vs || '', note: two(r, 'note'), more: det[r.name] || steps[r.name] ? { ...(det[r.name] || {}), ...(steps[r.name] || {}) } : null,
@@ -145,7 +146,7 @@ const useRest = (x) => { const p = x.split('\n'); return p.length > 1 ? p.slice(
 // схема из строки таблицы (f1–f3) — латышские правила без rule-details (22.12.2026)
 const RowForms = ({ item }) => html`<div class="card card--pad rule-forms"><div class="verb-forms verb-forms--compact rule-forms__list">${item.forms.map((x) => html`<div class="verb-form"><div class="verb-form__head">
         <span class="verb-form__tag t-label-11">${x.tag}</span>
-        <div class="verb-form__text"><div class="t-word-m">${x.f}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${x.ex.replace(/\[/g, '{').replace(/\]/g, '}')} /></div>`}</div>
+        <div class="verb-form__text"><div class="t-word-m">${L(x.tr)}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${L(x.extr).replace(/\[/g, '{').replace(/\]/g, '}')} /></div>`}</div>
       </div></div>`)}</div></div>`;   // [форма] → подсветка
 const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
@@ -185,7 +186,7 @@ function Item({ group, item }) {
     ${item.forms.length > 0 && html`<div class="card card--pad rule-forms"><${Overline}>${t('grammar.forms')}</${Overline}>
       <div class="verb-forms verb-forms--compact rule-forms__list">${item.forms.map((x) => html`<div class="verb-form"><div class="verb-form__head">
         <span class="verb-form__tag t-label-11">${x.tag}</span>
-        <div class="verb-form__text"><div class="t-word-m">${x.f}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${x.ex} /></div>`}</div>
+        <div class="verb-form__text"><div class="t-word-m">${L(x.tr)}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${L(x.extr)} /></div>`}</div>
       </div></div>`)}</div></div>`}
     ${item.use && html`<div class="card card--pad"><${Overline}>${t('grammar.use')}</${Overline}><${Note} text=${L(item.use)} /></div>`}
     ${item.markers.length > 0 && html`<div class="card card--pad"><${Overline}>${t('grammar.markers')}</${Overline}>
