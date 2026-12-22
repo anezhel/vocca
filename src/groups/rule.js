@@ -10,6 +10,9 @@ import { Overline, Example, Note, LevelTag, FormText, Icon, cx } from '../ui/kit
 import relation from './relation.js';
 import DETAILS from '../content/en/rule-details.js';
 import DETAILS_LV from '../content/lv/rule-details.js';
+import STEPS from '../content/en/rule-steps.js';
+import STEPS_LV from '../content/lv/rule-steps.js';
+const STEPS_BY = { en: STEPS, lv: STEPS_LV };   // подача по шагам (22.12.2026): суть, схема, случаи, ошибки — дополняет rule-details
 const DETAILS_BY = { en: DETAILS, lv: DETAILS_LV };   // подробные правила по курсам (латышские времена — 21.12.2026)
 
 const nl = (s) => s.replace(/¶/g, '\n');
@@ -17,6 +20,7 @@ const two = (r, base) => (r[base + '_uk'] || r[base + '_ru'] ? { uk: nl(r[base +
 
 function load(rows, g, course) {
   const det = DETAILS_BY[course && course.id] || DETAILS;
+  const steps = STEPS_BY[course && course.id] || STEPS;
   const ids = new Set();
   return rows.filter((r) => r.name).map((r) => {
     let id = r.name; while (ids.has(id)) id += '+'; ids.add(id);
@@ -26,7 +30,7 @@ function load(rows, g, course) {
       forms: [1, 2, 3].map((i) => ({ tag: r[`f${i}_tag`] || '', f: r[`f${i}`] || '', ex: r[`f${i}_ex`] || '' })).filter((x) => x.f),
       markers: (r.markers || '').split('|').map((s) => s.trim()).filter(Boolean),
       ex: [1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en),
-      vs: r.vs || '', note: two(r, 'note'), more: det[r.name] || null,
+      vs: r.vs || '', note: two(r, 'note'), more: det[r.name] || steps[r.name] ? { ...(det[r.name] || {}), ...(steps[r.name] || {}) } : null,
     };
   });
 }
@@ -55,7 +59,9 @@ const subjLine = (x) => x.replace(/^@@?/, '').split('\n').map((w) => (w === 'I' 
 // pre — тире перед ответом («— Yes,», «— I, you, we, they»), 20.12.2026
 const TblCell = (x, pre = '') => (x[0] === '@' ? html`<span class="tbl-cell tbl-subj">${pre}${subjLine(x)}</span>`
   : html`<span class="tbl-cell"><span>${pre}${x.replace(/\n/g, ' ').replace(/-/g, '\u2011').split(/\{([^}]*)\}/).map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span></span>`);   // в таблице части в одну строку (been V-ing), дефис неразрывный — V-ing не рвётся
-function SchTable({ rows }) {
+function SchTable({ rows: raw }) {
+  const Lc = (c) => (c && typeof c === 'object' ? L(c) : c);   // ячейка { uk, ru, en } — на языке интерфейса (22.12.2026)
+  const rows = raw.map((r) => ({ ...r, t: r.t.map(Lc), tail: Lc(r.tail) }));
   // новая таблица — по sep; строка, где подлежащее в другом столбце (ответ на Wh-вопрос), идёт в той же таблице своей полосой на всю ширину
   const groups = []; rows.forEach((r) => { if (r.sep || !groups.length) groups.push([]); groups[groups.length - 1].push(r); });
   const subjAt = (r) => r.t.findIndex((x) => x[0] === '@');
@@ -63,8 +69,8 @@ function SchTable({ rows }) {
     const s0 = subjAt(g[0]); const fits = (r) => subjAt(r) === s0;
     const n = Math.max(...g.filter(fits).map((r) => r.t.length + (r.tail ? 1 : 0)));   // столбцов в таблице; последняя ячейка строки тянется до конца
     let gr = 1;   // номер строки сетки
-    return html`<div class="tbl" style=${`grid-template-columns: repeat(${n - 1}, auto) 1fr`}>${g.map((r) => {
-      const ans = /^(Yes|No|Jā|Nē),$/.test(r.t[0]) || r.tail === '…';   // строки ответа — голубой фон и тире в начале (20.12.2026)
+    return html`<div class="tbl" style=${`grid-template-columns: repeat(${n - 1}, auto) 1fr`}>${g.map((r, ri) => {
+      const ans = /^(Yes|No|Jā|Nē),$/.test(r.t[0]) || (r.tail === '…' && ri > 0 && /\?$/.test(g[ri - 1].tail || ''));   // «…» — ответ, только если строкой выше вопрос   // строки ответа — голубой фон и тире в начале (20.12.2026)
       const cells = [...r.t.map((x, k) => TblCell(x, ans && !k ? '— ' : '')), ...(r.tail ? [html`<span class="tbl-cell tbl-tail">${r.tail}</span>`] : [])];
       const [a, b, txt] = r.brace || [];
       const row = gr; gr += r.brace ? 2 : 1;
@@ -107,22 +113,40 @@ const Step = ({ n, title }) => html`<${Overline} cls="card-section__title rule-s
 // «Хто — яка форма», «Часта помилка» — новые блоки подачи по шагам
 const Who = ({ m }) => html`<div class="card card--pad rule-more"><${SchTable} rows=${m.who} />${m.whoNote && html`<div class="t-label-14 muted rule-who__note">${L(m.whoNote)}</div>`}</div>`;
 const Mistakes = ({ m }) => html`<div class="card card--pad rule-more rule-mist">${m.mistakes.map(([bad, good, why]) => html`<div class="rule-mist__row">
-  <div class="t-body-16"><span class="rule-mist__bad">${bad}</span> → <span class="rule-mist__good">${good}</span></div><div class="t-label-14 muted">${L(why)}</div></div>`)}</div>`;
-// Подача по шагам: карточка правила с сутью → 1 форма → 2 как строится → 3 когда → 4 ошибка
+  <div class="t-body-16"><span class="rule-mist__bad">${L(bad)}</span> → <span class="rule-mist__good">${good}</span></div><div class="t-label-14 muted">${L(why)}</div></div>`)}</div>`;
+// Подача по шагам (22.12.2026, вся грамматика): карточка правила с сутью → разделы по порядку, номера — по тем, что есть:
+// схема / «Хто — яка форма» (who) → «Як утворюється» (+ / − / ?) → «Коли вживаємо» → слова-подсказки → «Часта помилка» (или «Не плутай з …»)
 function Steps({ item, group, m }) {
+  const secs = [
+    m.who && [m.whoTitle ? L(m.whoTitle) : t(m.whoKey === 'who' ? 'grammar.who' : 'grammar.scheme'), html`<${Who} m=${m} />`],
+    m.forms && m.forms.length ? [t('grammar.forms'), html`<${Forms} m=${m} />`]
+      : !m.who && item.forms.length > 0 && [t('grammar.forms'), html`<${RowForms} item=${item} />`],
+    m.uses && m.uses.length ? [t('grammar.use'), html`<${Uses} m=${m} />`]
+      : item.use && [t('grammar.use'), html`<div class="card card--pad"><${Note} text=${useRest(L(item.use))} /></div>`],
+    !(m.uses && m.uses.length) && item.ex.length > (m.leadEx ? 0 : 1) && [t('grammar.examples'), html`<div class="card card--pad"><div class="examples">${item.ex.slice(m.leadEx ? 0 : 1).map((ex) => html`<${Example} ex=${ex} hl=${[]} />`)}</div></div>`],
+    m.markers && [m.markersTitle ? L(m.markersTitle) : t('grammar.markers'), html`<div class="card card--pad"><div class="rule-marks">${m.markers.map((x) => (x.head ? html`<div class="t-overline rule-marks__head">${L(x.head)}</div>`
+        : html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${x[0]}</span> — <span class="tr">${L(x[1])}</span></div>`))}</div></div>`],
+    m.mistakes && m.mistakes.length && [t('grammar.mistakes'), html`<${Mistakes} m=${m} />`],
+    !m.mistakes && item.note && [item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference'), html`<div class="card card--pad"><${Note} text=${L(item.note)} /></div>`],
+  ].filter(Boolean);
   return html`<div class="verb-stack rule rule--steps">
     <div class="card word-main">
-      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
+      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
       <div class="t-word-xl">${item.name}</div>
-      <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
-      ${m.lead && html`<div class="rule-lead"><div class="t-body-16">${L(m.lead)}</div>${m.leadEx && html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`}</div>`}
+      ${(m.tr || item.tr) && html`<div class="t-translation-m tr">${L(m.tr || item.tr)}</div>`}
+      ${m.lead && html`<div class="rule-lead"><div class="t-body-16">${L(m.lead)}</div>${m.leadEx ? html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`
+        : item.ex[0] && html`<${Example} ex=${item.ex[0]} hl=${[]} />`}</div>`}
     </div>
-    <section class="card-section"><${Step} n="1" title=${t('grammar.who')} /><${Who} m=${m} /></section>
-    <section class="card-section"><${Step} n="2" title=${t('grammar.forms')} /><${Forms} m=${m} /></section>
-    <section class="card-section"><${Step} n="3" title=${t('grammar.use')} /><${Uses} m=${m} /></section>
-    ${m.mistakes && html`<section class="card-section"><${Step} n="4" title=${t('grammar.mistakes')} /><${Mistakes} m=${m} /></section>`}
+    ${secs.map(([title, body], i) => html`<section class="card-section"><${Step} n=${String(i + 1)} title=${title} />${body}</section>`)}
   </div>`;
 }
+// первая строка use — суть, она уже в карточке правила (m.lead); остаётся остальное
+const useRest = (x) => { const p = x.split('\n'); return p.length > 1 ? p.slice(1).join('\n') : x; };
+// схема из строки таблицы (f1–f3) — латышские правила без rule-details (22.12.2026)
+const RowForms = ({ item }) => html`<div class="card card--pad rule-forms"><div class="verb-forms verb-forms--compact rule-forms__list">${item.forms.map((x) => html`<div class="verb-form"><div class="verb-form__head">
+        <span class="verb-form__tag t-label-11">${x.tag}</span>
+        <div class="verb-form__text"><div class="t-word-m">${x.f}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${x.ex.replace(/\[/g, '{').replace(/\]/g, '}')} /></div>`}</div>
+      </div></div>`)}</div></div>`;   // [форма] → подсветка
 const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
 function More({ group, item, m }) {
@@ -137,7 +161,7 @@ function More({ group, item, m }) {
 // времена: в карточке «Present Simple Tense» (11.12.2026); Be going to — конструкция, без Tense
 function Item({ group, item }) {
   const m = item.more;
-  if (m && m.who) return html`<${Steps} item=${item} group=${group} m=${m} />`;
+  if (m && m.lead) return html`<${Steps} item=${item} group=${group} m=${m} />`;
   // карточка правила и «Як утворюється» — парой через 8 с чёрной плашкой посередине, как «≈ синоніми» в добірках
   // (09.12.2026 — с «Коли вживаємо»; 11.12.2026 — блоки поменяли местами, «Коли вживаємо» ниже с обычным заголовком)
   if (m) return html`<div class="verb-stack rule">
