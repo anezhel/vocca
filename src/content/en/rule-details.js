@@ -23,6 +23,7 @@ export default {
     tr: u('Дієслово «бути» зараз', 'Глагол «быть» сейчас'),
     lead: u('Українською «є» пропускаємо, англійською — ніколи.', 'По-русски «есть» пропускаем, по-английски — никогда.'),
     leadEx: ['She {is} a doctor.', u('Вона лікарка.', 'Она врач.')],
+    whoKey: 'who',
     who: [{ t: ['@I', '{am}', 'I’m'] }, { t: ['@He\nShe\nIt', '{is}', 'he’s, she’s, it’s'] }, { t: ['@We\nYou\nThey', '{are}', 'we’re, you’re, they’re'] }],
     whoNote: u('Праворуч — скорочення: так кажуть у розмові.', 'Справа — сокращения: так говорят в разговоре.'),
     forms: [
@@ -38,7 +39,7 @@ export default {
         rules: [u('{not} — одразу після am / is / are.', '{not} — сразу после am / is / are.'), u('Скорочено: {isn’t}, {aren’t}; з I — тільки {I’m not}.', 'Сокращённо: {isn’t}, {aren’t}; с I — только {I’m not}.')],
         scheme: [{ t: ['@I', 'am', '{not}'] }, { sep: true, t: ['@He\nShe\nIt', 'is', '{not}'], brace: [1, 2, 'isn’t'] }, { sep: true, t: ['@We\nYou\nThey', 'are', '{not}'], brace: [1, 2, 'aren’t'] }],
         ex: [
-          ['I {am not} hungry.', u('Я не голодний.', 'Я не голоден.'), { short: 'I{’m not} hungry.' }],
+          ['I {am not} at home.', u('Я не вдома.', 'Я не дома.'), { short: 'I{’m not} at home.' }],
           ['She {is not} tired.', u('Вона не втомилася.', 'Она не устала.'), { short: 'She {isn’t} tired.' }],
           ['We {are not} at work.', u('Ми не на роботі.', 'Мы не на работе.'), { short: 'We {aren’t} at work.' }],
         ] },
