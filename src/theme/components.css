@@ -644,7 +644,17 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__ex { gap: 9px; }   /* примеры в «Як утворюється»: перевод → линия и линия → пример — 9 (09.12.2026; было 18) */
 .rule-kind__ex .example + .example { padding-top: 9px; }
 .rule-cards { display: flex; flex-direction: column; gap: 8px; }
-.rule-pair { gap: 8px; }   /* плашки «Як утворюється» больше нет (12.12.2026) — карточка правила и виды предложений через 8 */   /* «Як утворюється» — 4 карточки через 8, как карточка правила и «Коли вживаємо» (09.12.2026) */
+.rule-pair { gap: 8px; }
+/* Подача правила по шагам (22.12.2026, «Am / Is / Are»): номер раздела в кружке, суть под названием, блок ошибок */
+.rule-step { display: flex; align-items: center; gap: 8px; }
+.rule-step__n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--tint-lavender); color: var(--text-primary); font-size: 11px; font-weight: 600; letter-spacing: 0; }
+.rule-lead { margin-top: var(--space-16); padding-top: var(--space-16); border-top: 1px solid var(--border-muted); display: flex; flex-direction: column; gap: 8px; }
+.rule-who__note { margin-top: 10px; }
+.rule-mist { display: flex; flex-direction: column; gap: 14px; }
+.rule-mist__row { display: flex; flex-direction: column; gap: 4px; }
+.rule-mist__bad { color: var(--text-danger); text-decoration: line-through; }
+.rule-mist__good { color: #2f9e55; font-weight: 600; }
+[data-mode="dark"] .rule-mist__good { color: #30d158; }   /* плашки «Як утворюється» больше нет (12.12.2026) — карточка правила и виды предложений через 8 */   /* «Як утворюється» — 4 карточки через 8, как карточка правила и «Коли вживаємо» (09.12.2026) */
 .rule-kind__head { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; color: var(--text-primary); }
 .rule-kind__chev { flex: none; color: var(--text-primary); }   /* шеврон «развернуть примеры» (12.12.2026) */
 /* метки + ? − be — 28, 15 px, поля 8, не уже 28 (09.12.2026: в PR #313 было 40 / 22 — дизайнер попросила в 1,5 раза меньше; макет 3.15) */

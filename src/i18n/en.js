@@ -122,7 +122,7 @@ export default {
   },
   nav: { today: 'Practice', progress: 'Progress', stats: 'Statistics', words: 'Words', groups: 'Groups', settings: 'Settings' },
   error: 'Lalis: couldn’t load the words. Check your internet connection and open the app again.',
-  grammar: { how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
+  grammar: { who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
   pl: {
     rules: ['rule', 'rules', 'rules'],
     words: ['word', 'words', 'words'], minutes: ['minute', 'minutes', 'minutes'], days: ['day', 'days', 'days'], 
