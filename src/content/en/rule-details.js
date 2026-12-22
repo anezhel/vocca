@@ -157,7 +157,7 @@ export default {
     uses: [
       [u('Дії, що відбуваються зараз', 'Действия, которые происходят сейчас'), 'He’s playing the piano now.', u('Він зараз грає на піаніно.', 'Он сейчас играет на пианино.'),
         u('Дія відбувається в момент мовлення.', 'Действие происходит в момент речи.')],
-      [u('Дії around now', 'Действия around now'), 'She’s preparing for next week’s exam.', u('Вона готується до екзамену наступного тижня.', 'Она готовится к экзамену на следующей неделе.'),
+      [u('Тимчасові дії', 'Временные действия'), 'She’s preparing for next week’s exam.', u('Вона готується до екзамену наступного тижня.', 'Она готовится к экзамену на следующей неделе.'),
         u('Тимчасові дії, що відбуваються приблизно в цей час.\nМожливо, прямо зараз вона не готується, але готувалася раніше й готуватиметься найближчим часом.', 'Временные действия, которые происходят примерно в это время.\nВозможно, прямо сейчас она не готовится, но готовилась раньше и будет готовиться в ближайшее время.')],
       [u('Плани на найближче майбутнє', 'Планы на ближайшее будущее'), 'They’re moving to Kyiv next Monday.', u('Вони переїжджають до Києва наступного понеділка.', 'Они переезжают в Киев в следующий понедельник.'),
         u('Дії заплановані на найближче майбутнє, час і місце відомі заздалегідь.', 'Действия запланированы на ближайшее будущее, время и место известны заранее.')],
@@ -190,7 +190,7 @@ export default {
         formula: 'Am + I + V-ing?\nIs + he/she/it + V-ing?\nAre + you/we/they + V-ing?',
         scheme: [{ t: ['Am', '@I', 'V{-ing}'], tail: '… ?' }, { t: ['Yes,', '@I', 'am'] }, { t: ['No,', '@I', 'am', 'not'] }, { t: ['Is', '@He\nShe\nIt', 'V{-ing}'], tail: '… ?', sep: true }, { t: ['Yes,', '@He\nShe\nIt', 'is'] }, { t: ['No,', '@He\nShe\nIt', 'is', 'not'], brace: [2, 3, 'isn’t'] }, { t: ['Are', '@You\nWe\nThey', 'V{-ing}'], tail: '… ?', sep: true }, { t: ['Yes,', '@You\nWe\nThey', 'are'] }, { t: ['No,', '@You\nWe\nThey', 'are', 'not'], brace: [2, 3, 'aren’t'] }],
         ex: [
-          ['{Am} I speak{ing} on the phone?', u('Я розмовляю по телефону?', 'Я разговариваю по телефону?'), { ans: [['— Yes, you {are}.', u('Так, розмовляєте.', 'Да, разговариваете.')], ['— No, you {are not}.', u('Ні, не розмовляєте.', 'Нет, не разговариваете.'), '— No, you {aren’t}.']] }],
+          ['{Am} I talk{ing} too fast?', u('Я говорю надто швидко?', 'Я говорю слишком быстро?'), { ans: [['— Yes, you {are}.', u('Так, надто швидко.', 'Да, слишком быстро.')], ['— No, you {are not}.', u('Ні, нормально.', 'Нет, нормально.'), '— No, you {aren’t}.']] }],
           ['{Is} she watch{ing} TV now?', u('Вона зараз дивиться телевізор?', 'Она сейчас смотрит телевизор?'), { ans: [['— Yes, she {is}.', u('Так, дивиться.', 'Да, смотрит.')], ['— No, she {is not}.', u('Ні, не дивиться.', 'Нет, не смотрит.'), '— No, she {isn’t}.']] }],
           ['{Are} they walk{ing} to school?', u('Вони йдуть до школи?', 'Они идут в школу?'), { ans: [['— Yes, they {are}.', u('Так, ідуть.', 'Да, идут.')], ['— No, they {are not}.', u('Ні, не йдуть.', 'Нет, не идут.'), '— No, they {aren’t}.']] }],
         ] },
@@ -199,7 +199,7 @@ export default {
         formula: 'Wh- + am + I + V-ing?\nWh- + is + he/she/it + V-ing?\nWh- + are + you/we/they + V-ing?',
         scheme: [{ t: ['Wh-', 'am', '@I', 'V{-ing}'], tail: '… ?' }, { t: ['@I', 'am', 'V{-ing}'], tail: '…' }, { sep: true, t: ['Wh-', 'is', '@He\nShe\nIt', 'V{-ing}'], tail: '… ?' }, { t: ['@He\nShe\nIt', 'is', 'V{-ing}'], tail: '…' }, { sep: true, t: ['Wh-', 'are', '@You\nWe\nThey', 'V{-ing}'], tail: '… ?' }, { t: ['@You\nWe\nThey', 'are', 'V{-ing}'], tail: '…' }],
         ex: [
-          ['{What am} I do{ing} now?', u('Що я зараз роблю?', 'Что я сейчас делаю?'), { ans: [['— You {are} cook{ing} dinner.', u('Ви готуєте вечерю.', 'Вы готовите ужин.'), '— You{’re} cook{ing} dinner.']] }],
+          ['{What am} I do{ing} wrong?', u('Що я роблю не так?', 'Что я делаю не так?'), { ans: [['— You {are} press{ing} the wrong button.', u('Ви натискаєте не ту кнопку.', 'Вы нажимаете не ту кнопку.'), '— You{’re} press{ing} the wrong button.']] }],
           ['{What is} she watch{ing} now?', u('Що вона зараз дивиться?', 'Что она сейчас смотрит?'), { ans: [['— She {is} watch{ing} a film.', u('Вона дивиться фільм.', 'Она смотрит фильм.'), '— She{’s} watch{ing} a film.']] }],
           ['{Where are} you go{ing}?', u('Куди ви йдете?', 'Куда вы идёте?'), { ans: [['— We {are} go{ing} home.', u('Ми йдемо додому.', 'Мы идём домой.'), '— We{’re} go{ing} home.']] }],
         ] },
@@ -803,9 +803,9 @@ export default {
         formula: 'I/you/he/she/it/we/they + won’t have been + V-ing',
         scheme: [{ t: ['@@I\nYou\nWe\nThey\nHe\nShe\nIt', 'will', 'not', 'have\nbeen\nV{-ing}'], brace: [1, 2, 'won’t'] }],
         ex: [
-          ['We {will not have been} wait{ing} long.', u('Ми не чекатимемо довго.', 'Мы не будем ждать долго.'), { short: 'We {won’t have been} wait{ing} long.' }],
+          ['We {will not have been} wait{ing} long.', u('До того часу ми чекатимемо ще недовго.', 'К тому времени мы будем ждать ещё недолго.'), { short: 'We {won’t have been} wait{ing} long.' }],
           ['He {will not have been} work{ing} here a year.', u('Ще не буде року, як він тут працює.', 'Ещё не будет года, как он здесь работает.'), { short: 'He {won’t have been} work{ing} here a year.' }],
-          ['They {will not have been} play{ing} long.', u('Вони гратимуть недовго.', 'Они будут играть недолго.'), { short: 'They {won’t have been} play{ing} long.' }],
+          ['They {will not have been} play{ing} long.', u('До того часу вони гратимуть ще недовго.', 'К тому времени они будут играть ещё недолго.'), { short: 'They {won’t have been} play{ing} long.' }],
         ] },
     ],
     markersTitle: u('Маркери часу', 'Маркеры времени'),

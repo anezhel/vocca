@@ -232,7 +232,7 @@ export function makeGrammarRound(course, tp, only) {
   if (only && only.length) return shuffle(only).map((q) => ({ ...q, opts: shuffle(q.opts) }));
   const rules = rulesOf(course, tp);
   const names = uniq([...rules.map((r) => r.name), ...rules.map((r) => r.vs).filter((v) => v && v.length < 40)]);
-  const info = (r) => ({ en: r.forms[0] ? r.forms[0].f : '', ...firstLine(r.use) });
+  const info = (r) => ({ en: r.forms[0] ? L(r.forms[0].tr) : '', ...firstLine(r.use) });   // подпись формы — на языке интерфейса (22.12.2026)
   const gaps = [], whiches = [], hints = [];
   for (const r of rules) {
     for (const e of r.ex) {

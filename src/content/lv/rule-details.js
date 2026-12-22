@@ -42,7 +42,7 @@ export default {
     forms: [
       { tag: '+', title: u('Ствердження', 'Утверждение'),
         rules: [u('Закінчення залежить від особи. Дієслова на кшталт lasīt: es las{u}, tu las{i}, viņš las{a}, mēs las{ām}, jūs las{āt}.', 'Окончание зависит от лица. Глаголы вроде lasīt: es las{u}, tu las{i}, viņš las{a}, mēs las{ām}, jūs las{āt}.'),
-          u('Дієслова на -āt, -ēt (strādāt, runāt): es strādāj{u}, tu strādā, mēs strādāj{am}, jūs strādāj{at}.', 'Глаголы на -āt, -ēt (strādāt, runāt): es strādāj{u}, tu strādā, mēs strādāj{am}, jūs strādāj{at}.'),
+          u('Дієслова на -āt, -ot (strādāt, dzīvot): es strādāj{u}, tu strādā, mēs strādāj{am}, jūs strādāj{at}.', 'Глаголы на -āt, -ot (strādāt, dzīvot): es strādāj{u}, tu strādā, mēs strādāj{am}, jūs strādāj{at}.'),
           u('Для viņš, viņa, viņi, viņas — одна форма: viņi las{a}.', 'Для viņš, viņa, viņi, viņas — одна форма: viņi las{a}.'),
           u('Займенник часто пропускають: Lasu grāmatu. — Читаю книгу.', 'Местоимение часто опускают: Lasu grāmatu. — Читаю книгу.')],
         scheme: [{ t: ['@Es', 'las{u}'] }, { t: ['@Tu', 'las{i}'] }, { t: [S3, 'las{a}'] }, { t: ['@Mēs', 'las{ām}'] }, { t: ['@Jūs', 'las{āt}'] }],
@@ -80,7 +80,7 @@ export default {
       { tag: 'be', title: u('Дієслово būt', 'Глагол būt'),
         rules: [u('es {esmu}, tu {esi}, viņš / viņa / viņi {ir}, mēs {esam}, jūs {esat}.', 'es {esmu}, tu {esi}, viņš / viņa / viņi {ir}, mēs {esam}, jūs {esat}.'),
           u('Заперечення: {neesmu}, {neesi}, {nav}, {neesam}, {neesat}.', 'Отрицание: {neesmu}, {neesi}, {nav}, {neesam}, {neesat}.'),
-          u('Būt не пропускаємо, як у російській чи українській: Viņi {ir} studenti.', 'Būt не пропускаем, как в русском: Viņi {ir} studenti.')],
+          u('Būt не пропускаємо, на відміну від української: Viņi {ir} studenti.', 'Būt не пропускаем, в отличие от русского: Viņi {ir} studenti.')],
         scheme: [{ t: ['@Es', 'esmu'] }, { t: ['@Tu', 'esi'] }, { t: [S3, 'ir'] }, { t: ['@Mēs', 'esam'] }, { t: ['@Jūs', 'esat'] }],
         ex: [
           ['Es {esmu} mājās.', u('Я вдома.', 'Я дома.')],
