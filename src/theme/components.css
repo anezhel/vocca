@@ -650,8 +650,9 @@ button.card { width: 100%; text-align: left; }
 /* Подача правила по шагам (22.12.2026, «Am / Is / Are»): номер раздела в кружке, суть под названием, блок ошибок */
 .rule-step { display: flex; align-items: center; gap: 8px; }
 .rule-step__n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--tint-lavender); color: var(--text-primary); font-size: 11px; font-weight: 600; letter-spacing: 0; }
-.rule-lead { margin-top: var(--space-16);   /* без линии после названия; отступ до сути 16 — как был от линии (22.12.2026) */
-   display: flex; flex-direction: column; gap: 8px; }
+.rule-lead { margin-top: 0;   /* перевод названия → суть 16 (gap карточки), в 2 раза меньше (22.12.2026; было 32) */
+   display: flex; flex-direction: column; gap: 11px; }   /* суть → пример 11: шаг строк 33 — в 1,5 раза больше межстрочного 22 (22.12.2026) */
+.rule-lead .example__en, .rule-lead .example .tr { font-size: 16px; line-height: 22px; font-weight: 400; }   /* пример и перевод — тем же стилем, что суть (16 / 22); перевод серый */
 .rule-who__note { margin-top: 10px; }
 .rule-mist { display: flex; flex-direction: column; gap: 14px; }
 .rule-mist__row { display: flex; flex-direction: column; gap: 4px; }   /* неправильно / → правильно / почему — каждое с новой строки (22.12.2026) */

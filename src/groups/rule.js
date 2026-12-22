@@ -121,8 +121,8 @@ const Mistakes = ({ m }) => html`<div class="card card--pad rule-more rule-mist"
 function Steps({ item, group, m }) {
   const secs = [
     m.who && [m.whoTitle ? L(m.whoTitle) : t(m.whoKey === 'who' ? 'grammar.who' : 'grammar.scheme'), html`<${Who} m=${m} />`],
-    m.forms && m.forms.length ? [t('grammar.forms'), html`<${Forms} m=${m} />`]
-      : !m.who && item.forms.length > 0 && [t('grammar.forms'), html`<${RowForms} item=${item} />`],
+    m.forms && m.forms.length ? [null, html`<${Forms} m=${m} />`]   // «Как образуется» — без заголовка и номера (22.12.2026)
+      : !m.who && item.forms.length > 0 && [null, html`<${RowForms} item=${item} />`],
     m.uses && m.uses.length ? [t('grammar.use'), html`<${Uses} m=${m} />`]
       : item.use && [t('grammar.use'), html`<div class="card card--pad"><${Note} text=${useRest(L(item.use))} /></div>`],
     !(m.uses && m.uses.length) && item.ex.length > (m.leadEx ? 0 : 1) && [t('grammar.examples'), html`<div class="card card--pad"><div class="examples">${item.ex.slice(m.leadEx ? 0 : 1).map((ex) => html`<${Example} ex=${ex} hl=${[]} />`)}</div></div>`],
@@ -139,7 +139,7 @@ function Steps({ item, group, m }) {
       ${m.lead && html`<div class="rule-lead"><div class="t-body-16">${L(m.lead)}</div>${m.leadEx ? html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`
         : item.ex[0] && html`<${Example} ex=${item.ex[0]} hl=${[]} />`}</div>`}
     </div>
-    ${secs.map(([title, body], i) => html`<section class="card-section"><${Step} n=${String(i + 1)} title=${title} />${body}</section>`)}
+    ${(() => { let n = 0; return secs.map(([title, body]) => html`<section class="card-section">${title && html`<${Step} n=${String(++n)} title=${title} />`}${body}</section>`); })()}   
   </div>`;
 }
 // первая строка use — суть, она уже в карточке правила (m.lead); остаётся остальное
