@@ -212,22 +212,16 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__ex .fex:not(:last-child) { padding-bottom: 9px; }   /* перевод → линия 18, как линия → пример (21.12.2026; было 9) */
 .fex__ans { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .fex__ans .example + .example { border-top: 0; padding-top: 0; }
-/* вариант 'box' (Present Simple, 21.12.2026): пояснение плашкой, подзаголовок «Примеры», пример — контурная плашка как таблица схемы */
+/* вариант 'box' (21.12.2026): пояснение плашкой, подзаголовок «Примеры». Примеры — одним списком без контура, через линию (22.12.2026; были контурные плашки) */
 .rule-kind--box .rule-kind__note { background: var(--bg-surface-2); border-radius: 12px; padding: 12px 14px; }
 .rule-kind__rules { display: flex; flex-direction: column; gap: 8px; }   /* «Как строится» — правила списком (Present Simple, 21.12.2026) */
 .rule-kind__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .rule-kind__list li { position: relative; padding-left: 14px; color: var(--text-primary); }
 .rule-kind__list li::before { content: '•'; position: absolute; left: 0; color: var(--text-secondary); }
 .rule-kind--box .rule-kind__lbl { margin-bottom: -12px; }
-.rule-kind--box .rule-kind__ex { gap: 5px; }   /* между плашками примеров 5 (21.12.2026; было 10) */
-.rule-kind--box .fex, .rule-kind--box .fex + .fex { border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; padding: 0; }
-.rule-kind--box .rule-kind__ex .fex:not(:last-child) { padding-bottom: 0; }
-.rule-kind--box .fex .example { padding: 7px 16px 8px; gap: 2px; }   /* +2 со всех сторон (21.12.2026; было 5 / 14 / 6); поля сверху и снизу в 2 раза меньше (21.12.2026; было 10 / 11) */
 .rule-kind--box .fex .example__alt { border-top: 0; margin: 0; padding: 0; }   /* полная и сокращённая — без пунктира (21.12.2026) */
 .rule-kind--box .fex .example__en { font-size: 15px; line-height: 21px; }   /* примеры — 15 / 21, как правила «Как строится» (21.12.2026) */
 .rule-kind--be .tbl-br:not(.tbl-short) { min-height: 34px; } .rule-kind--be .tbl-br:not(.tbl-short) .tbl-cell { padding-top: 5px; padding-bottom: 5px; }   /* исключение (21.12.2026): в «Предложениях без глагола» строка полной формы (I | am) — обычной высоты, уменьшенные поля только у сокращений */
-.rule-kind--box .fex__ans { gap: 0; margin-top: 0; }
-.rule-kind--box .fex__ans .example, .rule-kind--box .fex__ans .example + .example { border-top: 1px solid var(--border-default); padding-top: 5px; background: color-mix(in srgb, var(--tint-sky) 55%, #fff); }
 .example--tagged { flex-direction: row; align-items: flex-start; gap: var(--space-8); }
 .example.example--tagged, .card--lesson .example.example--tagged { gap: var(--space-8); }
 .example__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
