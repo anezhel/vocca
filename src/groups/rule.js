@@ -102,6 +102,27 @@ function FormCard({ f }) {
 // Порядок видов предложения (17.12.2026): ствердження → заперечення → питання → спеціальні питання → остальное (be, →…), во всех временах
 const FORM_ORDER = ['+', '−', '?', 'wh'];
 const formRank = (f) => { const i = FORM_ORDER.indexOf(f.tag); return i < 0 ? FORM_ORDER.length : i; };
+// Номер раздела в подаче по шагам (22.12.2026, «Am / Is / Are»): кружок с цифрой перед заголовком
+const Step = ({ n, title }) => html`<${Overline} cls="card-section__title rule-step"><span class="rule-step__n">${n}</span>${title}</${Overline}>`;
+// «Хто — яка форма», «Часта помилка» — новые блоки подачи по шагам
+const Who = ({ m }) => html`<div class="card card--pad rule-more"><${SchTable} rows=${m.who} />${m.whoNote && html`<div class="t-label-14 muted rule-who__note">${L(m.whoNote)}</div>`}</div>`;
+const Mistakes = ({ m }) => html`<div class="card card--pad rule-more rule-mist">${m.mistakes.map(([bad, good, why]) => html`<div class="rule-mist__row">
+  <div class="t-body-16"><span class="rule-mist__bad">${bad}</span> → <span class="rule-mist__good">${good}</span></div><div class="t-label-14 muted">${L(why)}</div></div>`)}</div>`;
+// Подача по шагам: карточка правила с сутью → 1 форма → 2 как строится → 3 когда → 4 ошибка
+function Steps({ item, group, m }) {
+  return html`<div class="verb-stack rule rule--steps">
+    <div class="card word-main">
+      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
+      <div class="t-word-xl">${item.name}</div>
+      <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
+      ${m.lead && html`<div class="rule-lead"><div class="t-body-16">${L(m.lead)}</div>${m.leadEx && html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`}</div>`}
+    </div>
+    <section class="card-section"><${Step} n="1" title=${t('grammar.who')} /><${Who} m=${m} /></section>
+    <section class="card-section"><${Step} n="2" title=${t('grammar.forms')} /><${Forms} m=${m} /></section>
+    <section class="card-section"><${Step} n="3" title=${t('grammar.use')} /><${Uses} m=${m} /></section>
+    ${m.mistakes && html`<section class="card-section"><${Step} n="4" title=${t('grammar.mistakes')} /><${Mistakes} m=${m} /></section>`}
+  </div>`;
+}
 const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
 function More({ group, item, m }) {
@@ -116,6 +137,7 @@ function More({ group, item, m }) {
 // времена: в карточке «Present Simple Tense» (11.12.2026); Be going to — конструкция, без Tense
 function Item({ group, item }) {
   const m = item.more;
+  if (m && m.who) return html`<${Steps} item=${item} group=${group} m=${m} />`;
   // карточка правила и «Як утворюється» — парой через 8 с чёрной плашкой посередине, как «≈ синоніми» в добірках
   // (09.12.2026 — с «Коли вживаємо»; 11.12.2026 — блоки поменяли местами, «Коли вживаємо» ниже с обычным заголовком)
   if (m) return html`<div class="verb-stack rule">
