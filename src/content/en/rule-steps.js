@@ -372,7 +372,7 @@ export default {
     ],
   },
   'Must / Have to': {
-    lead: u('Обов’язок: must — я сам так вирішив, have to — так треба через правила.', 'Обязанность: must — я сам так решил, have to — так надо из-за правил.'),
+    lead: u('Обов’язок: must — так вважає той, хто говорить, have to — так треба через правила.', 'Обязанность: must — так считает говорящий, have to — так надо из-за правил.'),
     leadEx: ['I {have to} wear a uniform.', u('Мені треба носити форму.', 'Мне надо носить форму.')],
     who: [{ t: ['@I\nHe\nThey', '{must}', 'V1'] }, { t: ['@I\nYou\nThey', '{have to}', 'V1'] }, { t: ['@He\nShe\nIt', '{has to}', 'V1'] }],
     whoNote: u('mustn’t — не можна; don’t have to — не обов’язково.', 'mustn’t — нельзя; don’t have to — не обязательно.'),
@@ -897,7 +897,7 @@ export default {
       [u('Неприємність', 'Неприятность'), 'He had his phone stolen.', u('У нього вкрали телефон.', 'У него украли телефон.')],
     ],
     mistakes: [
-      [u('I cut my hair. (у перукаря)', 'I cut my hair. (в парикмахерской)'), 'I had my hair cut.', u('Робив не я сам — have … done.', 'Делал не я сам — have … done.')],
+      [u('I cut my hair. (у перукаря)', 'I cut my hair. (в парикмахерской)'), 'I had my hair cut.', u('Стриже майстер — have … done.', 'Стрижёт мастер — have … done.')],
       [u('I had repaired my car. (майстер)', 'I had repaired my car. (мастер)'), 'I had my car repaired.', u('Порядок: have + річ + V3.', 'Порядок: have + вещь + V3.')],
     ],
   },
@@ -1093,7 +1093,7 @@ export default {
     lead: u('Офіційно без if: Should / Were / Had — на початок умови.', 'Официально без if: Should / Were / Had — в начало условия.'),
     leadEx: ['{Had I known}, I would have come.', u('Якби знати заздалегідь — прийшли б.', 'Знать бы заранее — пришли бы.')],
     who: [{ t: ['{Should}', w('підмет + V1', 'подлежащее + V1', 'subject + V1'), '…, will'] }, { t: ['{Were}', w('підмет + …', 'подлежащее + …', 'subject + …'), '…, would'] }, { t: ['{Had}', w('підмет + V3', 'подлежащее + V3', 'subject + V3'), '…, would have'] }],
-    whoNote: u('Should = If … ; Were = If … were; Had = If … had.', 'Should = If … ; Were = If … were; Had = If … had.'),
+    whoNote: u('Should = If …, Were = If … were, Had = If … had.', 'Should = If …, Were = If … were, Had = If … had.'),
     uses: [
       [u('Реальна умова', 'Реальное условие'), 'Should you need help, call us.', u('Якщо знадобиться допомога — телефонуйте.', 'Если понадобится помощь — звоните.')],
       [u('Уявна', 'Воображаемое'), 'Were I in your place, I would wait.', u('На вашому місці варто було б почекати.', 'На вашем месте стоило бы подождать.')],
@@ -1184,7 +1184,7 @@ export default {
   },
   'Concessive As': {
     lead: u('«Хоч який…»: прикметник + as + підмет + дієслово.', '«Как бы ни…»: прилагательное + as + подлежащее + глагол.'),
-    leadEx: ['{Tired as she was}, she kept working.', u('Хоч яка вона була втомлена, працювала далі.', 'Как ни устала она, продолжала работать.')],
+    leadEx: ['{Tired as she was}, she kept working.', u('Хоч яка вона була втомлена, працювала далі.', 'Хоть она и устала, но продолжала работать.')],
     who: [{ t: [w('{прикметник}', '{прилагательное}', '{adjective}'), 'as', w('підмет + дієслово', 'подлежащее + глагол', 'subject + verb')] }],
     whoNote: u('= Although she was tired, … Книжний стиль.', '= Although she was tired, … Книжный стиль.'),
     uses: [
