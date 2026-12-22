@@ -113,8 +113,9 @@ const formRank = (f) => { const i = FORM_ORDER.indexOf(f.tag); return i < 0 ? FO
 const Step = ({ n, title }) => html`<${Overline} cls="card-section__title rule-step"><span class="rule-step__n">${n}</span>${title}</${Overline}>`;
 // «Хто — яка форма», «Часта помилка» — новые блоки подачи по шагам
 const Who = ({ m }) => html`<div class="card card--pad rule-more"><${SchTable} rows=${m.who} />${m.whoNote && html`<div class="t-label-14 muted rule-who__note">${L(m.whoNote)}</div>`}</div>`;
+// «Частая ошибка»: неправильно, с новой строки → правильно (22.12.2026)
 const Mistakes = ({ m }) => html`<div class="card card--pad rule-more rule-mist">${m.mistakes.map(([bad, good, why]) => html`<div class="rule-mist__row">
-  <div class="t-body-16"><span class="rule-mist__bad">${L(bad)}</span> → <span class="rule-mist__good">${good}</span></div><div class="t-label-14 muted">${L(why)}</div></div>`)}</div>`;
+  <div class="t-body-16"><span class="rule-mist__bad">${L(bad)}</span></div><div class="t-body-16">→ <span class="rule-mist__good">${good}</span></div><div class="t-label-14 muted">${L(why)}</div></div>`)}</div>`;
 // Подача по шагам (22.12.2026, вся грамматика): карточка правила с сутью → разделы по порядку, номера — по тем, что есть:
 // схема / «Хто — яка форма» (who) → «Як утворюється» (+ / − / ?) → «Коли вживаємо» → слова-подсказки → «Часта помилка» (или «Не плутай з …»)
 function Steps({ item, group, m }) {

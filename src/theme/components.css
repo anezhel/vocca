@@ -651,7 +651,7 @@ button.card { width: 100%; text-align: left; }
 .rule-lead { margin-top: var(--space-16); padding-top: var(--space-16); border-top: 1px solid var(--border-muted); display: flex; flex-direction: column; gap: 8px; }
 .rule-who__note { margin-top: 10px; }
 .rule-mist { display: flex; flex-direction: column; gap: 14px; }
-.rule-mist__row { display: flex; flex-direction: column; gap: 4px; }
+.rule-mist__row { display: flex; flex-direction: column; gap: 4px; }   /* неправильно / → правильно / почему — каждое с новой строки (22.12.2026) */
 .rule-mist__bad { color: var(--text-danger); text-decoration: line-through; }
 .rule-mist__good { color: #2f9e55; font-weight: 600; }
 [data-mode="dark"] .rule-mist__good { color: #30d158; }   /* плашки «Як утворюється» больше нет (12.12.2026) — карточка правила и виды предложений через 8 */   /* «Як утворюється» — 4 карточки через 8, как карточка правила и «Коли вживаємо» (09.12.2026) */
