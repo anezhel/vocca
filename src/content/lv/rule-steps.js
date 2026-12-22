@@ -50,7 +50,7 @@ export default {
   'Vokatīvs': L(u('Звертання: чоловічі імена втрачають -s.', 'Обращение: мужские имена теряют -s.'),
     [m('Labrīt, Jānis!', 'Labrīt, Jāni!', 'Звертання: Jānis → Jāni.', 'Обращение: Jānis → Jāni.')]),
   // ── Прийменники ──
-  'Prievārdi ar ģenitīvu': L(u('no, pie, bez, līdz, uz (де?) — в однині з родовим.', 'no, pie, bez, līdz, uz (где?) — в единственном числе с родительным.'),
+  'Prievārdi ar ģenitīvu': L(u('no, pie, bez, uz (де?), pēc — в однині з родовим. līdz — з давальним.', 'no, pie, bez, uz (где?), pēc — в единственном числе с родительным. līdz — с дательным.'),
     [m('bez cukurs', 'bez cukura', 'Після bez — родовий.', 'После bez — родительный.'), m(u('uz galdu (де?)', 'uz galdu (где?)'), 'uz galda', 'Де? — родовий, куди? — знахідний.', 'Где? — родительный, куда? — винительный.')]),
   'Prievārdi ar akuzatīvu': L(u('par, pa, caur, pret, ap, gar, uz (куди?), ar — в однині зі знахідним.', 'par, pa, caur, pret, ap, gar, uz (куда?), ar — в единственном числе с винительным.'),
     [m('Paldies par dāvana!', 'Paldies par dāvanu!', 'Після par — знахідний.', 'После par — винительный.')]),

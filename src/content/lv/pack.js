@@ -16,6 +16,8 @@ export default {
   topics: [
     { id: 'verbs', section: 'words', title: { uk: 'Дієслова', ru: 'Глаголы' } },
     { id: 'links', section: 'words', title: { uk: 'Зв’язки слів', ru: 'Связи слов' } },
+    { id: 'forms', section: 'words', title: { uk: 'Форми слів', ru: 'Формы слов' } },   // зменшувальні, неправильні дієслова (22.12.2026)
+    { id: 'phrases', section: 'words', title: { uk: 'Вирази', ru: 'Выражения' } },   // зв’язки, сталі вирази, ситуації, ідіоми, ввічливо / неформально (22.12.2026)
     { id: 'confusing', section: 'words', title: { uk: 'Не плутай', ru: 'Не путай' } },
     // Граматика (21.12.2026): наклонения — одна тема с табами; «Часи» — сетка Pagātne · Tagadne · Nākotne × Vienkāršā · Saliktā
     // Граматика по рівнях (21.12.2026): теми з табами, рівень теми — найнижчий з її правил
@@ -61,6 +63,28 @@ export default {
     { id: 'confusing', topic: 'confusing', type: 'relation', file: 'groups/confusing.tsv',
       title: { uk: 'Слова, які плутають', ru: 'Часто путают' }, chip: { uk: '⇄ не плутай', ru: '⇄ не путай' },
       examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Як запам’ятати', ru: 'Как запомнить' } },
+    // Новые добірки (22.12.2026) — как в английском: «Форми слів» и «Вирази»
+    { id: 'irregular-verbs', topic: 'forms', type: 'relation', file: 'groups/irregular-verbs.tsv', ownExamples: false,
+      title: { uk: 'Неправильні дієслова', ru: 'Неправильные глаголы' }, chip: { uk: '→ форми', ru: '→ формы' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Як змінюється', ru: 'Как меняется' } },
+    { id: 'diminutives', topic: 'forms', type: 'relation', file: 'groups/diminutives.tsv',
+      title: { uk: 'Зменшувальні слова', ru: 'Уменьшительные слова' }, chip: { uk: '→ зменшувальне', ru: '→ уменьшительное' },
+      examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Як утворюється', ru: 'Как образуется' } },
+    { id: 'linkers', topic: 'phrases', type: 'relation', file: 'groups/linkers.tsv', ownExamples: false,
+      title: { uk: 'Слова-зв’язки', ru: 'Слова-связки' }, chip: { uk: '≈ схожі за змістом', ru: '≈ похожие по смыслу' },
+      examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Чим відрізняються', ru: 'Чем отличаются' } },
+    { id: 'collocations', topic: 'phrases', type: 'relation', file: 'groups/collocations.tsv',
+      title: { uk: 'Сталі вирази', ru: 'Устойчивые фразы' }, chip: { uk: '+ {link}', ru: '+ {link}' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Чому {link}', ru: 'Почему {link}' } },
+    { id: 'situations', topic: 'phrases', type: 'relation', file: 'groups/situations.tsv', ownExamples: false,
+      title: { uk: 'Фрази для ситуацій', ru: 'Фразы для ситуаций' }, chip: { uk: '+ як ще сказати', ru: '+ как ещё сказать' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Коли що казати', ru: 'Когда что говорить' } },
+    { id: 'formal', topic: 'phrases', type: 'relation', file: 'groups/formal.tsv', ownExamples: false,
+      title: { uk: 'Ввічливо і по-дружньому', ru: 'Вежливо и по-дружески' }, chip: { uk: '↗ ввічливіше', ru: '↗ вежливее' },
+      examples: { uk: 'Порівняй', ru: 'Сравни' }, note: { uk: 'Кому що казати', ru: 'Кому что говорить' } },
+    { id: 'idioms', topic: 'phrases', type: 'relation', file: 'groups/idioms.tsv', meaning: true, ownExamples: false,
+      title: { uk: 'Ідіоми', ru: 'Идиомы' }, chip: { uk: '= насправді', ru: '= на самом деле' },
+      examples: { uk: 'Приклади', ru: 'Примеры' }, note: { uk: 'Коли кажуть', ru: 'Когда говорят' } },
     { id: 'gr-nouns', topic: 'gr-nouns', type: 'rule', file: 'groups/gr-nouns.tsv',
       title: { uk: 'Іменник', ru: 'Существительное' }, kind: { uk: 'Іменник', ru: 'Существительное' } },
     { id: 'gr-pronouns', topic: 'gr-pronouns', type: 'rule', file: 'groups/gr-pronouns.tsv',
