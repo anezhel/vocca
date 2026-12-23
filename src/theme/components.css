@@ -880,8 +880,6 @@ button.card { width: 100%; text-align: left; }
 .tile__bar i { display: block; height: 100%; border-radius: 3px; background: var(--text-primary); }
 .tile--act .tile__text { margin-top: auto; }
 /* «Лента»: карточка 286 × 184, зазор 10, следующая выглядывает справа; ряд — до краёв экрана */
-.choice-row--plain { --rim: var(--bg-surface); background: var(--bg-surface); }
-.choice-row--plain .ib--white { background: var(--bg-surface-3); }
 .rail-wrap { display: flex; flex-direction: column; gap: var(--space-12); }
 .rail-head { display: flex; align-items: center; justify-content: space-between; }
 .rail-title { margin: 0; font-size: 20px; line-height: 24px; }
