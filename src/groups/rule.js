@@ -98,8 +98,9 @@ function FormCard({ f }) {
         <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
         <${SchTable} rows=${f.scheme} />
-        ${on && f.rules && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.how')}</div>`}
+        ${/* «Как строится» — заголовок внутри серой плашки (23.12.2026) */ ''}
         ${on && f.rules ? html`<div class="rule-kind__note rule-kind__rules">
+          <div class="t-overline muted rule-kind__lbl rule-kind__lbl--in">${t('grammar.how')}</div>
           <ul class="rule-kind__list">${f.rules.map((x) => html`<li class="t-body-15"><${FormText} text=${L(x).replace(/(^|[\s{(])-/g, '$1\u2011')} /></li>`)}</ul></div>`
         : on && f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
         ${on && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.examples')}</div>`}
