@@ -11,14 +11,15 @@ import { dayGoal, learnPrefs } from '../core/session.js';
 const LEVEL_DONE = 0.8;   // доля выученных слов уровня, с которой он показывается в чипе
 import { learnedStats, streak, todayStats } from '../core/stats.js';
 import { Screen, Button, Icon, Stat, Modal, cx, SpringButton } from '../ui/kit.js';
-import { topicsOf, isLenta, Rail } from './topics.js';
+import { topicsOf, practiceView, Rail } from './topics.js';
+import { PracticeList } from './practice-list.js';
 
-// Вид «Практика» при возврате: открыли подборку, вернулись — прокрутка (и место в лентах) те же. Помним для этой «Практика»
+// Вид «Практика» при возврате: открыли подборку, вернулись — прокрутка, место в лентах и раскрытые списки те же. Помним для этой «Практика»
 // в стеке (route.n): переход с нижнего меню или «Закінчити» создаёт новую — она открывается сверху.
-const view = { n: null, y: 0, rail: {} };
+const view = { n: null, y: 0, rail: {}, list: {} };
 
 export function Today({ course, go, route = {} }) {
-  if (view.n !== route.n) Object.assign(view, { n: route.n, y: 0, rail: {} });
+  if (view.n !== route.n) Object.assign(view, { n: route.n, y: 0, rail: {}, list: {} });
   const open = (...a) => { view.y = scrollY; go(...a); };   // запомнить прокрутку перед уходом
   useEffect(() => { if (view.y) { const y = view.y; view.y = 0; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
   const p = progress(course.id);
@@ -45,10 +46,12 @@ export function Today({ course, go, route = {} }) {
   const pct = me ? Math.floor((learned.byLevel[me] / perLevel[me]) * 100) : 0;
   const infoTitle = me ? t('today.levelTitle', { lvl: me }) : t('today.noLevelTitle');
   const infoText = me ? t('today.levelText', { p: pct }) : t('today.noLevelText');
+  const kind = practiceView();
+  const [, force] = useState(0);   // «Список»: открыли один раздел — второй сворачивается
   const words = feature('groups') && topicsOf(course, 'words').length > 0;
   const grammar = topicsOf(course, 'grammar').length > 0;
   const TM = course.tenseMatrix;
-  const tenses = topicsOf(course, 'tenses').length > 0 && html`<${Row} icon="clock" tone=${isLenta() ? 'plain' : 'pink'} title=${t('today.tenses')}
+  const tenses = topicsOf(course, 'tenses').length > 0 && html`<${Row} icon="clock" tone=${kind === 'lenta' ? 'plain' : 'pink'} title=${t('today.tenses')}
     sub=${TM ? [1, 0, 2].map((i) => TM.times[i][1]).join(', ') : t('today.tensesSub')} onClick=${() => openTenses(course, open)} />`;
   return html`<${Screen} cls="screen--tab screen--today" tone="today">
     ${html`<div class="today-head">
@@ -65,11 +68,13 @@ export function Today({ course, go, route = {} }) {
       <${Stat} value=${pctText(share(learned.inCourse, totalWords))} label=${t('today.statCourse')} />
     </div>
     <div class="cta-wrap">${main}</div>
-    ${isLenta() ? html`${tenses}${words && html`<${Rail} course=${course} section="words" title=${t('today.collections')} go=${open} rail=${view.rail} />`}
+    ${kind === 'lenta' ? html`${tenses}${words && html`<${Rail} course=${course} section="words" title=${t('today.collections')} go=${open} rail=${view.rail} />`}
       ${grammar && html`<${Rail} course=${course} section="grammar" title=${t('today.grammar')} go=${open} rail=${view.rail} />`}`
     : html`<div class="practice-rows">
-      ${words && html`<${Row} icon="grid" title=${t('today.collections')} sub=${t('today.groupsSub')} onClick=${() => open('topics', { section: 'words' })} />`}
-      ${grammar && html`<${Row} icon="doc" tone="sky" title=${t('today.grammar')} sub=${t('today.grammarSub')} onClick=${() => open('topics', { section: 'grammar' })} />`}
+      ${[words && { section: 'words', icon: 'grid', title: t('today.collections'), sub: t('today.groupsSub') },
+        grammar && { section: 'grammar', icon: 'doc', tone: 'sky', title: t('today.grammar'), sub: t('today.grammarSub') }].filter(Boolean)
+        .map((r) => (kind === 'list' ? html`<${PracticeList} key=${r.section} ...${r} course=${course} go=${open} mem=${view.list} onChange=${() => force((x) => x + 1)} />`
+          : html`<${Row} key=${r.section} ...${r} onClick=${() => open('topics', { section: r.section })} />`))}
       ${tenses}</div>`}
     <div class="card learned-levels">
       <div class="learned-levels__top"><span class="t-label-16-strong">${t('today.stats')}</span></div>

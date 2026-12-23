@@ -11,7 +11,7 @@ import { setUiLang, t } from './i18n/index.js';
 import { Nav, Toast } from './ui/kit.js';
 import { Welcome, Course, Paywall } from './screens/onboarding.js';
 import { Today } from './screens/today.js';
-import { Topics, TopicList, isLenta } from './screens/topics.js';
+import { Topics, TopicList, practiceView } from './screens/topics.js';
 import { Lesson } from './screens/lesson.js';
 import { Collection, GroupRoute } from './screens/collection.js';
 import { Words } from './screens/words.js';
@@ -44,8 +44,8 @@ export const isDark = () => { const a = getState().appearance || 'system'; retur
 if (darkMq) (darkMq.addEventListener ? darkMq.addEventListener('change', () => applyTheme()) : darkMq.addListener(() => applyTheme()));
 export function applyTheme() {
   // Тёмная — «Графит» (22.12.2026). 'graphite' — значение пробного пункта (21.12.2026), у кого он остался выбранным — тоже тёмная
-  // «Лента» — светлая, со своими цветами и лентами карточек на «Практике» (23.12.2026)
-  const th = isDark() ? 'aura-dark' : isLenta() ? 'aura-lenta' : 'aura';
+  // у вида «Лента» в светлой теме свои цвета, сочнее (23.12.2026)
+  const th = isDark() ? 'aura-dark' : practiceView() === 'lenta' ? 'aura-lenta' : 'aura';
   document.documentElement.dataset.theme = th;
   document.documentElement.dataset.mode = th === 'aura-dark' ? 'dark' : 'light';
   try { localStorage.setItem('lalis:theme', th); } catch (e) { /* без хранилища — тема просто не запомнится до загрузки */ }
@@ -60,7 +60,7 @@ export function App() {
   useEffect(() => { refreshFreezes(); initHaptics(); }, []);
   const s = getState();
   setUiLang(s.ui);
-  useEffect(applyTheme, [s.appearance]);
+  useEffect(applyTheme, [s.appearance, s.practice]);
 
   const course = getCourse(s.course || CONFIG.defaultCourse);
   current = course;

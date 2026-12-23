@@ -1,7 +1,8 @@
-// «Подборки слов» и «Грамматика» (23.12.2026). Два вида, выбирает «Тема» в настройках:
-//   «Мозаика» (светлая и тёмная темы; Figma 2.1d–2.1g) — строка на «Практике» → экран с переключателем и плитками по две в ряд;
-//   «Лента» (тема lenta; Figma 2.1L) — на «Практике» карточки листаются вбок, следующая выглядывает справа.
-// Нажатие на плитку или карточку → список: подборки темы или правила уровня. Данные у обоих видов одни — tilesOf().
+// «Подборки слов» и «Грамматика» (23.12.2026). Вид «Практики» выбирают в настройках, «Тема» (s.practice):
+//   'list' — «Список»: строки раскрываются на месте (practice-list.js);
+//   'mosaic' — «Мозаика» (Figma 2.1d–2.1g): строка → экран с переключателем и плитками по две в ряд;
+//   'lenta' — «Лента» (Figma 2.1L): карточки листаются вбок, следующая выглядывает справа.
+// В «Мозаике» и «Ленте» нажатие → список: подборки темы или правила уровня. Данные у всех видов одни.
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { LEVELS } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
@@ -10,7 +11,8 @@ import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
 import { Screen, TopBar, Segmented, SettingsRow, SpringButton, Icon, cx } from '../ui/kit.js';
 
-export const isLenta = () => getState().appearance === 'lenta';
+export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
+export const practiceView = () => (PRACTICE_VIEWS.includes(getState().practice) ? getState().practice : 'list');
 
 // Вид темы слов: цвет и иконка. Новая тема без строки здесь — лавандовая с сеткой.
 const LOOK = { verbs: ['lavender', 'bolt'], links: ['sky', 'layers'], forms: ['mint', 'edit'], phrases: ['peach', 'chat'], confusing: ['pink', 'refresh'] };
@@ -64,6 +66,16 @@ export function tilesOf(course, section) {
   }));
 }
 
+// ── Что открывается ──
+// подборка — занятие («3 формы глаголов» — свой экран), правило — его экран
+export function openItem(course, go, { g, s, rule }) {
+  if (rule) return go('collection', { groups: [g.id], from: rule.id, review: true });
+  if (GROUP_TYPES[g.type].Screen) return go('group', { group: g.id });
+  return go('collection', { groups: [g.id], size: learnPrefs(course).size, review: s.status === 'done' });
+}
+// тема с табами — один экран с переключателем правил вверху
+export const openTabs = (go, b) => go('collection', { groups: [b.items[0].g.id], from: b.items[0].rule.id, review: true, tabs: true });
+
 // ── Плитка («Мозаика») и карточка («Лента») ──
 const Bar = ({ share }) => html`<span class="tile__bar"><i style=${`width:${share > 0 ? Math.max(share * 100, 4) : 0}%`}></i></span>`;
 
@@ -76,7 +88,7 @@ function Tile({ x, big, onClick }) {
 }
 
 const trainerTile = () => ({ act: true, icon: 'check', title: t('today.trainer'), sub: t('today.trainerSub') });
-const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
+export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
 
 // «Лента»: ряд карточек, листается вбок. Место в ряду помним — вернулись из списка на ту же карточку (rail — объект экрана «Практика»).
 export function Rail({ course, section, title, go, rail }) {
@@ -119,10 +131,8 @@ export function TopicList({ course, route, go: go0, back }) {
   const go = useKeepScroll(route, go0);
   const blocks = topicsOf(course, route.section);
   const one = blocks.find((b) => b.id === (route.sub || route.id));
-  const collection = ({ g, s }) => (GROUP_TYPES[g.type].Screen ? go('group', { group: g.id })   // «3 формы глаголов» — свой экран
-    : go('collection', { groups: [g.id], size: learnPrefs(course).size, review: s.status === 'done' }));
-  const item = (x) => (x.rule ? go('collection', { groups: [x.g.id], from: x.rule.id, review: true }) : collection(x));
-  const openTopic = (b) => (b.tabs ? go('collection', { groups: [b.items[0].g.id], from: b.items[0].rule.id, review: true, tabs: true })
+  const item = (x) => openItem(course, go, x);
+  const openTopic = (b) => (b.tabs ? openTabs(go, b)
     : b.direct || b.items.length === 1 ? item(b.items[0]) : go('topic', { section: route.section, id: route.id, sub: b.id }));
   // подпись: у подборок — «Выучено: 40 / 113», у правил — «Просмотрено» / «Просмотрено: 1 / 3» / «Ещё не открыто»
   const subOf = (items) => {
