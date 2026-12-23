@@ -220,6 +220,7 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__list li { position: relative; padding-left: 14px; color: var(--text-primary); }
 .rule-kind__list li::before { content: '•'; position: absolute; left: 0; color: var(--text-secondary); }
 .rule-kind--box .rule-kind__lbl { margin-bottom: -12px; }
+.rule-kind--box .rule-kind__lbl--in { margin-bottom: 0; }   /* «Как строится» внутри плашки: до списка — 8, как между правилами (23.12.2026) */
 .rule-kind--box .fex .example__alt { border-top: 0; margin: 0; padding: 0; }   /* полная и сокращённая — без пунктира (21.12.2026) */
 .rule-kind--box .fex .example__en { font-size: 15px; line-height: 21px; }   /* примеры — 15 / 21, как правила «Как строится» (21.12.2026) */
 .rule-kind--be .tbl-br:not(.tbl-short) { min-height: 34px; } .rule-kind--be .tbl-br:not(.tbl-short) .tbl-cell { padding-top: 5px; padding-bottom: 5px; }   /* исключение (21.12.2026): в «Предложениях без глагола» строка полной формы (I | am) — обычной высоты, уменьшенные поля только у сокращений */
