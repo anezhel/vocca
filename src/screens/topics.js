@@ -5,11 +5,11 @@
 // В «Мозаике» и «Ленте» нажатие → список: подборки темы или правила уровня. Данные у всех видов одни.
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { LEVELS } from '../content/index.js';
-import { t, L, pn } from '../i18n/index.js';
+import { t, L, pn, uiLang } from '../i18n/index.js';
 import { getState, progress } from '../core/store.js';
 import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
-import { Screen, TopBar, Segmented, SettingsRow, SpringButton, Icon, cx } from '../ui/kit.js';
+import { Screen, TopBar, Segmented, SpringButton, Icon, cx } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
 export const practiceView = () => (PRACTICE_VIEWS.includes(getState().practice) ? getState().practice : 'list');
@@ -23,7 +23,7 @@ export function topicsOf(course, section) {
   const list = course.groupList.map((g) => ({ g, s: GROUP_TYPES[g.type].stats(course, g) }));
   const topics = (course.topics || []).filter((tp) => (tp.section || 'words') === section);
   const known = new Set((course.topics || []).map((tp) => tp.id));
-  const blocks = topics.map((tp) => ({ id: tp.id, title: L(tp.title), tabs: !!tp.tabs, direct: !!tp.direct, items: tp.list === 'items' ? ruleRows(list, tp) : list.filter(({ g }) => g.topic === tp.id) }));
+  const blocks = topics.map((tp) => ({ id: tp.id, title: L(tp.title), tr: tp.tr, tabs: !!tp.tabs, direct: !!tp.direct, items: tp.list === 'items' ? ruleRows(list, tp) : list.filter(({ g }) => g.topic === tp.id) }));
   // подборки без темы (или с темой, которой нет в списке) — в «Другие подборки»
   if (section === 'words') blocks.push({ id: 'other', title: t('today.groupsOther'), items: list.filter(({ g }) => !known.has(g.topic)) });
   // уровень темы — самый низкий из её правил / слов
@@ -134,6 +134,14 @@ export function Topics({ course, route, go: go0, back }) {
   </${Screen}>`;
 }
 
+// Прогресс строки: пусто — серое кольцо, начато — фиолетовая дуга, пройдено — мятный круг с галочкой
+function Progress({ d }) {
+  if (d.b && d.a >= d.b) return html`<span class="prog prog--done"><${Icon} name="check" size=${18} /></span>`;
+  const c = 2 * Math.PI * 13;
+  return html`<svg class="prog" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="13" />
+    ${d.a > 0 && html`<circle class="prog__arc" cx="16" cy="16" r="13" stroke-dasharray=${`${Math.max(0.06, d.a / d.b) * c} ${c}`} transform="rotate(-90 16 16)" />`}</svg>`;
+}
+
 // 2.1f / 2.1g — подборки темы или темы уровня; route.sub — тема без табов, где правил несколько: её правила
 export function TopicList({ course, route, go: go0, back }) {
   const go = useKeepScroll(route, go0);
@@ -142,19 +150,22 @@ export function TopicList({ course, route, go: go0, back }) {
   const item = (x) => openItem(course, go, x);
   const openTopic = (b) => (b.tabs ? openTabs(go, b)
     : b.direct || b.items.length === 1 ? item(b.items[0]) : go('topic', { section: route.section, id: route.id, sub: b.id }));
-  // подпись: у подборок — «Выучено: 40 / 113», у правил — «Просмотрено» / «Просмотрено: 1 / 3» / «Ещё не открыто»
-  const subOf = (items) => {
+  // подпись: у подборок — «Выучено: 40 / 113», у тем грамматики — перевод названия; перевода на язык интерфейса нет — «Просмотрено»
+  const row = (id, title, items, run, tr) => {
     const d = doneOf(course, items);
-    if (!items[0].rule) return t('groups.learnedOf', d);
-    return !d.a ? t('today.ruleNew') : d.a >= d.b ? t('today.ruleSeen') : t('today.ruleSeenOf', d);
+    const sub = !items[0].rule && !tr ? t('groups.learnedOf', d) : tr && tr[uiLang()] ? tr[uiLang()]
+      : !d.a ? t('today.ruleNew') : d.a >= d.b ? t('today.ruleSeen') : t('today.ruleSeenOf', d);
+    return { id, title, sub, run, d };
   };
-  const rows = one ? one.items.map((x) => ({ id: x.rule ? x.rule.id : x.g.id, title: x.rule ? x.rule.short : L(x.g.title), sub: subOf([x]), run: () => item(x) }))
-    : blocks.filter((b) => b.lvl === route.id).map((b) => ({ id: b.id, title: b.title, sub: subOf(b.items), run: () => openTopic(b) }));
+  const rows = one ? one.items.map((x) => row(x.rule ? x.rule.id : x.g.id, x.rule ? x.rule.short : L(x.g.title), [x], () => item(x)))
+    : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr));
   const title = one ? one.title : `${route.id} · ${t('levels.' + route.id)}`;
-  return html`<${Screen} cls=${enter(route)}>
+  return html`<${Screen} cls=${cx('screen--grey', enter(route))}>
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${title}</h1>
     <div class="t-overline overline">${pn(rows.length, one ? (one.items[0].rule ? 'rules' : 'collections') : 'topics')}</div>
-    <div class="card settings-card">${rows.map((r) => html`<${SettingsRow} key=${r.id} title=${r.title} sub=${r.sub} light onClick=${r.run} />`)}</div>
+    <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${Progress} d=${r.d} />
+      <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span></span>
+      <span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span></button>`)}</div>
   </${Screen}>`;
 }
