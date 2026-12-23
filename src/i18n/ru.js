@@ -40,7 +40,8 @@ export default {
     about: '≈ {n} {u}', review: '{n} повторить', fresh: '+{n} новых',
     learnNew: 'Учить новые слова', learnWords: 'Учить слова', myLevel: 'Мой уровень', repeatWords: 'Повторить слова', groupsLearning: 'В процессе', groupsNew: 'Новые', groupsDone: 'Пройденные', groupsOther: 'Другие подборки', statsRepeated: 'Повторено слов', statsLearned: 'Добавлено в выученные', statsSub: 'Статистика по дням',
     learn: 'Учить слова', learnMore: 'Учить ещё', chooseLevels: 'Выбрать уровни',
-    repeatLearning: 'Повторить слова, которые учу', moreNew: 'Ещё {n} новых слов', grammar: 'Грамматика', grammarSub: 'Правила и упражнения', grammarSoon: 'Грамматика появится скоро', tenses: 'Времена', tensesSub: 'Present, Past, Future', level: 'Уровень {l}', trainer: 'Проверь себя', trainerSoon: 'Проверка появится скоро', collections: 'Подборки слов', stats: 'Статистика',
+    collectionsShort: 'Подборки', trainerSub: '10 заданий', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',
+    repeatLearning: 'Повторить слова, которые учу', moreNew: 'Ещё {n} новых слов', grammar: 'Грамматика', grammarSub: 'Правила и упражнения', tenses: 'Времена', tensesSub: 'Present, Past, Future', level: 'Уровень {l}', trainer: 'Проверь себя', trainerSoon: 'Проверка появится скоро', collections: 'Подборки слов', stats: 'Статистика',
     repeated: '{n} повторено', freshDone: '{n} новых',
     learned: 'Выучено слов', forecast: 'Прогноз повторений', forecastSub: 'Слов к повторению по дням', days: '{n} дней',
     todayShort: 'Сег.', tomorrow: 'Завтра', newNow: 'новых слов сейчас', reviewsToday: '{x} сегодня', newWords: 'Новые слова · {n}',
@@ -110,7 +111,7 @@ export default {
     systemNote: 'Системный — как язык телефона и меняется вместе с ним. Если такого языка нет в приложении, будет английский.',
     timeHead: 'Время',
     title: 'Настройки', learning: 'Учёба', sound: 'Звук и напоминания', look: 'Оформление', account: 'Аккаунт', data: 'Данные', about: 'О приложении',
-    appearance: 'Тема', theme: { system: 'Системная', light: 'Светлая', dark: 'Тёмная' }, themeNote: 'Системная — как тема телефона и меняется вместе с ней.', 
+    appearance: 'Тема', theme: { system: 'Системная', light: 'Светлая', dark: 'Тёмная', lenta: 'Лента' }, themeNote: 'Системная — как тема телефона и меняется вместе с ней.\nЛента — новый вид «Практики»: карточки листаются вбок.', 
     uiLang: 'Язык интерфейса', course: 'Учу', variant: 'Вариант языка', levels: 'Уровни', relShow: 'Показывать к слову', relAll: 'Все', relNone: 'Ничего',
     perDay: 'Слов в день', perDaySub: 'новые и повторения', newPerDay: 'Новых слов', newPerDaySub: 'не больше за день', newGoal: 'Новых слов в день', newGoalSub: 'цель на день', repeatGoal: 'Повторений в день', repeatGoalSub: 'цель на день', reminderTime: 'Время напоминания',
     autoplay: 'Озвучивать слова', off: 'Выкл.', reminders: 'Напоминания',
@@ -127,6 +128,7 @@ export default {
   error: 'Lalis: не удалось загрузить слова. Проверь интернет и открой приложение ещё раз.',
   grammar: { scheme: 'Схема', who: 'Кто — какая форма', mistakes: 'Частая ошибка', how: 'Как строится', use: 'Когда используем', forms: 'Как образуется', markers: 'Слова-подсказки', examples: 'Примеры', vs: 'Не путай с {x}' },   // экран правила 3.15 / 3.16 (25.11.2026)
   pl: {
+    collections: ['подборка', 'подборки', 'подборок'], topics: ['тема', 'темы', 'тем'], levels: ['уровень', 'уровня', 'уровней'],
     rules: ['правило', 'правила', 'правил'],
     words: ['слово', 'слова', 'слов'], minutes: ['минута', 'минуты', 'минут'], days: ['день', 'дня', 'дней'], 
     verbs: ['глагол', 'глагола', 'глаголов'], 

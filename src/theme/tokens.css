@@ -192,6 +192,21 @@
   --glow-pink: #361928;
 }
 
+/* Тема «Лента» (23.12.2026; Figma — режим «Aura · Стрічка»): светлая, цвета карточек сочнее; остальное — как в светлой */
+[data-theme="aura-lenta"] {
+  --tint-lavender: #c6b8ff;
+  --tint-sky: #aed6ff;
+  --tint-mint: #a8e6bf;
+  --tint-peach: #ffc797;
+  --tint-pink: #ffb5e0;
+  --level-a1: #a8e6bf;
+  --level-a2: #c6b8ff;
+  --level-b1: #ffc797;
+  --level-b2: #ffb5e0;
+  --level-c1: #aed6ff;
+  --level-c2: #dcec72;
+}
+
 /* Текстовые стили Aura: класс .t-<имя> = стиль «Aura/…» в Figma */
 .t-brand-wordmark { font-weight: 900; font-size: 25px; line-height: normal; letter-spacing: -0.02em; text-transform: uppercase; }
 .t-number-hero { font-weight: 100; font-size: 132px; line-height: 124px; letter-spacing: -0.06em; }

@@ -38,10 +38,10 @@ const SECTIONS = [
     // «Нагадування» — одна строка со временем (или «Вимк.»), по нажатию — страница 4.2i: переключатель и время в спливному колесі (11.12.2026)
     { id: 'reminders', icon: 'bell', show: () => feature('reminders'), value: (s) => (s.reminder.on ? s.reminder.time : t('settings.off')), page: 'settings-reminder' },
   ]],
-  // «Тема» (21.12.2026): Светлая · Тёмная · Системная — страница выбора, как «Язык интерфейса»
+  // «Тема» (21.12.2026): Системная · Светлая · Тёмная · Лента — страница выбора, как «Язык интерфейса»
   ['look', [
     { id: 'appearance', icon: 'sparkle', value: (s) => t('settings.theme.' + ({ graphite: 'dark' }[s.appearance] || s.appearance || 'system')),
-      pick: () => ['system', 'light', 'dark'].map((v) => ({ value: v, label: t('settings.theme.' + v) })), get: (s) => ({ graphite: 'dark' }[s.appearance] || s.appearance || 'system'), put: (v) => set((s) => { s.appearance = v; }) },
+      pick: () => ['system', 'light', 'dark', 'lenta'].map((v) => ({ value: v, label: t('settings.theme.' + v) })), get: (s) => ({ graphite: 'dark' }[s.appearance] || s.appearance || 'system'), put: (v) => set((s) => { s.appearance = v; }) },
   ]],
   // строка «Акаунт» убрана — аккаунт теперь вверху экрана (AccountBlock, 10.12.2026)
   // Блок «Lalis» (10.12.2026, по образцу дизайнера; Figma 4.2): про застосунок, оцінити, поділитися, техпідтримка, політика.

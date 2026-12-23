@@ -11,6 +11,7 @@ import { setUiLang, t } from './i18n/index.js';
 import { Nav, Toast } from './ui/kit.js';
 import { Welcome, Course, Paywall } from './screens/onboarding.js';
 import { Today } from './screens/today.js';
+import { Topics, TopicList, isLenta } from './screens/topics.js';
 import { Lesson } from './screens/lesson.js';
 import { Collection, GroupRoute } from './screens/collection.js';
 import { Words } from './screens/words.js';
@@ -21,6 +22,7 @@ export const ROUTES = {
   welcome: Welcome, course: Course,                   // 1.1–1.2 первый запуск (дизайн v2, 18.11.2026)
   paywall: Paywall, // 1.3 (шаги «рівні», «цель на день» и «нагадування» убраны 06.12.2026)
   today: Today, lesson: Lesson,                                       // 2.1 «Практика», 2.3–2.5 занятие (2.2 «Що тренуємо» убран 22.12.2026)
+  topics: Topics, topic: TopicList,                                   // 2.1d–2.1g «Подборки» и «Грамматика»: плитки, списки (23.12.2026)
   collection: Collection,                                             // 3.1–3.11 занятие по добіркам
   group: GroupRoute, verbs: GroupRoute,                               // 3.12–3.14 «3 форми дієслів»: групи, картки, тренажер
   words: Words,                                                       // 18
@@ -42,9 +44,10 @@ export const isDark = () => { const a = getState().appearance || 'system'; retur
 if (darkMq) (darkMq.addEventListener ? darkMq.addEventListener('change', () => applyTheme()) : darkMq.addListener(() => applyTheme()));
 export function applyTheme() {
   // Тёмная — «Графит» (22.12.2026). 'graphite' — значение пробного пункта (21.12.2026), у кого он остался выбранным — тоже тёмная
-  const th = isDark() ? 'aura-dark' : 'aura';
+  // «Лента» — светлая, со своими цветами и лентами карточек на «Практике» (23.12.2026)
+  const th = isDark() ? 'aura-dark' : isLenta() ? 'aura-lenta' : 'aura';
   document.documentElement.dataset.theme = th;
-  document.documentElement.dataset.mode = th === 'aura' ? 'light' : 'dark';
+  document.documentElement.dataset.mode = th === 'aura-dark' ? 'dark' : 'light';
   try { localStorage.setItem('lalis:theme', th); } catch (e) { /* без хранилища — тема просто не запомнится до загрузки */ }
   const canvas = getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim();
   if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', canvas);
