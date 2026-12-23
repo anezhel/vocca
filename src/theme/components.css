@@ -885,7 +885,7 @@ button.card { width: 100%; text-align: left; }
 .rail-wrap { display: flex; flex-direction: column; gap: var(--space-12); }
 .rail-head { display: flex; align-items: center; justify-content: space-between; }
 .rail-title { margin: 0; font-size: 20px; line-height: 24px; }
-.rail { display: flex; gap: var(--space-10); margin: 0 calc(var(--layout-screen-x) * -1); padding: 0 var(--layout-screen-x); overflow-x: auto; overscroll-behavior-x: contain;
+.rail { display: flex; gap: var(--space-10); margin: 0 calc(var(--layout-screen-x) * -1); padding: 0 var(--layout-screen-x); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;   /* overflow-y: hidden — ряд не двигается по вертикали */
   scroll-snap-type: x mandatory; scroll-padding: 0 var(--layout-screen-x); scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
 .tile--big { flex: none; width: min(286px, calc(100vw - 104px)); min-height: 184px; padding: var(--space-20); border-radius: var(--radius-28); scroll-snap-align: start; box-shadow: none; }

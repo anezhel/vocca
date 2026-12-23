@@ -79,8 +79,9 @@ export const openTabs = (go, b) => go('collection', { groups: [b.items[0].g.id],
 // ── Плитка («Мозаика») и карточка («Лента») ──
 const Bar = ({ share }) => html`<span class="tile__bar"><i style=${`width:${share > 0 ? Math.max(share * 100, 4) : 0}%`}></i></span>`;
 
+// В ленте пружинит только стрелка: если сжимать всю карточку, при свайпе она «прыгает» вверх-вниз и обрезается (23.12.2026)
 function Tile({ x, big, onClick }) {
-  return html`<${SpringButton} cls=${cx('tile', big && 'tile--big', x.act && 'tile--act', x.tone && 'tile--' + x.tone)} data-level=${x.lvl} onClick=${onClick}>
+  return html`<${SpringButton} cls=${cx('tile', big && 'tile--big', x.act && 'tile--act', x.tone && 'tile--' + x.tone)} part=${big ? '.tile__go' : undefined} data-level=${x.lvl} onClick=${onClick}>
     <span class="tile__top">${x.lvl ? html`<span class="tile__lvl">${x.lvl}</span>` : html`<span class="tile__icon"><${Icon} name=${x.icon} size=${big ? 22 : 20} /></span>`}
       ${big && html`<span class="tile__go"><${Icon} name="arrow-right" size=${20} /></span>`}</span>
     <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}${big && x.words && ` · ${x.words}`}</span></span>
