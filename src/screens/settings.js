@@ -11,6 +11,7 @@ import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyB
 import { Wheel } from './onboarding.js';
 import { KINDS } from './word-menu.js';
 import { REL_ORDER } from './lesson.js';
+import { PRACTICE_VIEWS, practiceView } from './topics.js';
 
 // «Показувати до слова» (решение дизайнера, 29.11.2026; макет 4.2c): «3 форми дієслів» и все добірки, которые бывают в карточке слова
 const relGroups = (c) => ['irregular', ...REL_ORDER].map((id) => c.groupList.find((g) => g.id === id)).filter(Boolean);
@@ -38,9 +39,9 @@ const SECTIONS = [
     // «Нагадування» — одна строка со временем (или «Вимк.»), по нажатию — страница 4.2i: переключатель и время в спливному колесі (11.12.2026)
     { id: 'reminders', icon: 'bell', show: () => feature('reminders'), value: (s) => (s.reminder.on ? s.reminder.time : t('settings.off')), page: 'settings-reminder' },
   ]],
-  // «Тема» (21.12.2026): Светлая · Тёмная · Системная — страница выбора, как «Язык интерфейса»
+  // «Тема» (21.12.2026): Светлая · Тёмная · Системная и вид «Практики» (Список · Мозаика · Лента; 23.12.2026) — страница выбора, как «Язык интерфейса»
   ['look', [
-    { id: 'appearance', icon: 'sparkle', value: (s) => t('settings.theme.' + ({ graphite: 'dark' }[s.appearance] || s.appearance || 'system')),
+    { id: 'appearance', icon: 'sparkle', value: (s) => `${t('settings.theme.' + ({ graphite: 'dark' }[s.appearance] || s.appearance || 'system'))} · ${t('settings.view.' + practiceView())}`,
       pick: () => ['system', 'light', 'dark'].map((v) => ({ value: v, label: t('settings.theme.' + v) })), get: (s) => ({ graphite: 'dark' }[s.appearance] || s.appearance || 'system'), put: (v) => set((s) => { s.appearance = v; }) },
   ]],
   // строка «Акаунт» убрана — аккаунт теперь вверху экрана (AccountBlock, 10.12.2026)
@@ -165,10 +166,14 @@ export function PickPage({ course, route, back }) {
   const cur = r.get(s, p);
   const title = t('settings.' + r.id);
   return html`<${SubPage} title=${title} back=${back}>
+    ${r.id === 'appearance' && html`<div class="t-overline overline">${t('settings.colors')}</div>`}
     <div class="card settings-card">${r.pick(course).map((o) => html`<${SettingsRow} key=${o.value} title=${o.label} sub=${o.sub} trailing="check" on=${o.value === cur}
       onClick=${() => o.value !== cur && r.put(o.value)} />`)}</div>
     ${r.id === 'uiLang' && html`<p class="t-label-14 settings-note">${t('settings.systemNote')}</p>`}
-    ${r.id === 'appearance' && html`<p class="t-label-14 settings-note">${t('settings.themeNote')}</p>`}</${SubPage}>`;
+    ${r.id === 'appearance' && html`<p class="t-label-14 settings-note">${t('settings.themeNote')}</p>
+      <div class="t-overline overline">${t('settings.viewTitle')}</div>
+      <div class="card settings-card">${PRACTICE_VIEWS.map((v) => html`<${SettingsRow} key=${v} title=${t('settings.view.' + v)} sub=${t('settings.viewSub.' + v)} trailing="check"
+        on=${v === practiceView()} onClick=${() => set((s) => { s.practice = v; })} />`)}</div>`}</${SubPage}>`;
 }
 
 // 4.2i «Нагадування» (11.12.2026, по образцу дизайнера): «Щодня» — переключатель; ниже «Час нагадування» — строка «Час»

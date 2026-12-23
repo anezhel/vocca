@@ -40,7 +40,8 @@ export default {
     about: '≈ {n} {u}', review: '{n} повторити', fresh: '+{n} нових',
     learnNew: 'Вчити нові слова', learnWords: 'Вчити слова', myLevel: 'Мій рівень', repeatWords: 'Повторити слова', groupsLearning: 'В процесі', groupsNew: 'Нові', groupsDone: 'Пройдені', groupsOther: 'Інші добірки', statsRepeated: 'Повторено слів', statsLearned: 'Додано у вивчені', statsSub: 'Статистика по днях',
     learn: 'Вчити слова', learnMore: 'Вчити ще', chooseLevels: 'Обрати рівні',
-    repeatLearning: 'Повторити слова, які вчу', moreNew: 'Ще {n} нових слів', grammar: 'Граматика', grammarSub: 'Правила та вправи', grammarSoon: 'Граматика з’явиться незабаром', tenses: 'Часи', tensesSub: 'Present, Past, Future', level: 'Рівень {l}', trainer: 'Перевір себе', trainerSoon: 'Перевірка з’явиться незабаром', collections: 'Добірки слів', stats: 'Статистика',
+    collectionsShort: 'Добірки', trainerSub: '10 завдань', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
+    repeatLearning: 'Повторити слова, які вчу', moreNew: 'Ще {n} нових слів', grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Часи', tensesSub: 'Present, Past, Future', level: 'Рівень {l}', trainer: 'Перевір себе', trainerSoon: 'Перевірка з’явиться незабаром', collections: 'Добірки слів', stats: 'Статистика',
     repeated: '{n} повторено', freshDone: '{n} нових',
     learned: 'Вивчено слів', forecast: 'Прогноз повторень', forecastSub: 'Слів до повторення по днях', days: '{n} днів',
     todayShort: 'Сьог.', tomorrow: 'Завтра', newNow: 'нових слів зараз', reviewsToday: '{x} сьогодні', newWords: 'Нові слова · {n}',
@@ -110,7 +111,7 @@ export default {
     systemNote: 'Системна — як мова телефона, змінюється разом із нею. Якщо такої мови немає в застосунку, буде англійська.',
     timeHead: 'Час',
     title: 'Налаштування', learning: 'Навчання', sound: 'Звук і нагадування', look: 'Оформлення', account: 'Акаунт', data: 'Дані', about: 'Про застосунок',
-    appearance: 'Тема', theme: { system: 'Системна', light: 'Світла', dark: 'Темна' }, themeNote: 'Системна — як тема телефона, змінюється разом із нею.', 
+    appearance: 'Тема', theme: { system: 'Системна', light: 'Світла', dark: 'Темна' }, colors: 'Кольори', viewTitle: 'Вигляд «Практики»', view: { list: 'Список', mosaic: 'Мозаїка', lenta: 'Стрічка' }, viewSub: { list: 'Розділи розгортаються списком', mosaic: 'Кольорові плитки на окремому екрані', lenta: 'Картки гортаються вбік' }, themeNote: 'Системна — як тема телефона, змінюється разом із нею.', 
     uiLang: 'Мова інтерфейсу', course: 'Вивчаю', variant: 'Варіант мови', levels: 'Рівні', relShow: 'Показувати до слова', relAll: 'Усі', relNone: 'Нічого',
     perDay: 'Слів на день', perDaySub: 'нові й повторення', newPerDay: 'Нових слів', newPerDaySub: 'щонайбільше за день', newGoal: 'Нових слів на день', newGoalSub: 'ціль на день', repeatGoal: 'Повторень на день', repeatGoalSub: 'ціль на день', reminderTime: 'Час нагадування',
     autoplay: 'Озвучувати слова', off: 'Вимк.', reminders: 'Нагадування',
@@ -127,6 +128,7 @@ export default {
   error: 'Lalis: не вдалося завантажити слова. Перевір інтернет і відкрий застосунок ще раз.',
   grammar: { scheme: 'Схема', who: 'Хто — яка форма', mistakes: 'Часта помилка', how: 'Як будується', use: 'Коли вживаємо', forms: 'Як утворюється', markers: 'Слова-підказки', examples: 'Приклади', vs: 'Не плутай з {x}' },   // экран правила 3.15 / 3.16 (25.11.2026)
   pl: {
+    collections: ['добірка', 'добірки', 'добірок'], topics: ['тема', 'теми', 'тем'], levels: ['рівень', 'рівні', 'рівнів'],
     rules: ['правило', 'правила', 'правил'],
     words: ['слово', 'слова', 'слів'], minutes: ['хвилина', 'хвилини', 'хвилин'], days: ['день', 'дні', 'днів'], 
     verbs: ['дієслово', 'дієслова', 'дієслів'], 
