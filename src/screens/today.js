@@ -11,7 +11,7 @@ import { dayGoal, learnPrefs } from '../core/session.js';
 const LEVEL_DONE = 0.8;   // доля выученных слов уровня, с которой он показывается в чипе
 import { learnedStats, streak, todayStats } from '../core/stats.js';
 import { Screen, Button, Icon, Stat, Modal, cx, SpringButton } from '../ui/kit.js';
-import { topicsOf, practiceView, Rail } from './topics.js';
+import { topicsOf, practiceView, Rail, tensesTile } from './topics.js';
 import { PracticeList } from './practice-list.js';
 
 // Вид «Практика» при возврате: открыли подборку, вернулись — прокрутка, место в лентах и раскрытые списки те же. Помним для этой «Практика»
@@ -51,8 +51,8 @@ export function Today({ course, go, route = {} }) {
   const words = feature('groups') && topicsOf(course, 'words').length > 0;
   const grammar = topicsOf(course, 'grammar').length > 0;
   const TM = course.tenseMatrix;
-  const tenses = topicsOf(course, 'tenses').length > 0 && html`<${Row} icon="clock" tone=${kind === 'lenta' ? 'plain' : 'pink'} title=${t('today.tenses')}
-    sub=${TM ? [1, 0, 2].map((i) => TM.times[i][1]).join(', ') : t('today.tensesSub')} onClick=${() => openTenses(course, open)} />`;
+  const hasTenses = topicsOf(course, 'tenses').length > 0;
+  const tensesSub = TM ? [1, 0, 2].map((i) => TM.times[i][1]).join(', ') : t('today.tensesSub');
   return html`<${Screen} cls="screen--tab screen--today" tone="today">
     ${html`<div class="today-head">
       <button class="level-chip t-label-13" onClick=${() => setInfo(true)} aria-label=${infoTitle}><${Icon} name="flame" size=${18} /><b>${me || '0'}</b></button>
@@ -68,14 +68,16 @@ export function Today({ course, go, route = {} }) {
       <${Stat} value=${pctText(share(learned.inCourse, totalWords))} label=${t('today.statCourse')} />
     </div>
     <div class="cta-wrap">${main}</div>
-    ${kind === 'lenta' ? html`${tenses}${words && html`<${Rail} course=${course} section="words" title=${t('today.collections')} go=${open} rail=${view.rail} />`}
-      ${grammar && html`<${Rail} course=${course} section="grammar" title=${t('today.grammar')} go=${open} rail=${view.rail} />`}`
+    ${/* «Лента» (23.12.2026): сначала «Грамматика», первой карточкой — «Времена», потом «Подборки слов» */ ''}
+    ${kind === 'lenta' ? html`${grammar && html`<${Rail} course=${course} section="grammar" title=${t('today.grammar')} go=${open} rail=${view.rail}
+        first=${hasTenses && { x: tensesTile(course, tensesSub), run: () => openTenses(course, open) }} />`}
+      ${words && html`<${Rail} course=${course} section="words" title=${t('today.collections')} go=${open} rail=${view.rail} />`}`
     : html`<div class="practice-rows">
       ${[words && { section: 'words', icon: 'grid', title: t('today.collections'), sub: t('today.groupsSub') },
         grammar && { section: 'grammar', icon: 'doc', tone: 'sky', title: t('today.grammar'), sub: t('today.grammarSub') }].filter(Boolean)
         .map((r) => (kind === 'list' ? html`<${PracticeList} key=${r.section} ...${r} course=${course} go=${open} mem=${view.list} onChange=${() => force((x) => x + 1)} />`
           : html`<${Row} key=${r.section} ...${r} onClick=${() => open('topics', { section: r.section })} />`))}
-      ${tenses}</div>`}
+      ${hasTenses && html`<${Row} icon="clock" tone="pink" title=${t('today.tenses')} sub=${tensesSub} onClick=${() => openTenses(course, open)} />`}</div>`}
     <div class="card learned-levels">
       <div class="learned-levels__top"><span class="t-label-16-strong">${t('today.stats')}</span></div>
       <div class="level-bars">${LEVELS.map((l) => {

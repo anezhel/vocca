@@ -88,11 +88,17 @@ function Tile({ x, big, onClick }) {
     ${!x.act && html`<${Bar} share=${x.share} />`}</${SpringButton}>`;
 }
 
+// «Времена» — первая карточка ленты «Грамматика» (23.12.2026); полоска — сколько времён открыто
+export function tensesTile(course, sub) {
+  const d = doneOf(course, topicsOf(course, 'tenses').flatMap((b) => b.items));
+  return { id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: d.b ? d.a / d.b : 0 };
+}
 const trainerTile = () => ({ act: true, icon: 'check', title: t('today.trainer'), sub: t('today.trainerSub') });
 export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
 
 // «Лента»: ряд карточек, листается вбок. Место в ряду помним — вернулись из списка на ту же карточку (rail — объект экрана «Практика»).
-export function Rail({ course, section, title, go, rail }) {
+// first — своя карточка в начале ряда: { x, run }
+export function Rail({ course, section, title, go, rail, first }) {
   const ref = useRef(null);
   useEffect(() => { if (rail[section]) ref.current.scrollLeft = rail[section]; }, []);
   const tiles = tilesOf(course, section);
@@ -100,6 +106,7 @@ export function Rail({ course, section, title, go, rail }) {
   return html`<section class="rail-wrap">
     <div class="rail-head"><h2 class="t-title-l rail-title">${title}</h2><span class="t-label-13 muted">${pn(tiles.length, section === 'words' ? 'topics' : 'levels')}</span></div>
     <div class="rail" ref=${ref} onScroll=${(e) => { rail[section] = e.currentTarget.scrollLeft; }}>
+      ${first && html`<${Tile} key="first" x=${first.x} big onClick=${first.run} />`}
       ${tiles.map((x) => html`<${Tile} key=${x.id} x=${x} big onClick=${() => go('topic', { section, id: x.id })} />`)}
       <${Tile} key="act" x=${trainerTile()} big onClick=${() => openTrainer(go, section)} /></div></section>`;
 }
