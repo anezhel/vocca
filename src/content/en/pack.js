@@ -28,6 +28,7 @@ export default {
   // Темы добірок (19.11.2026): на «Практика» добірки сгруппированы по темам, а не по «В процесі / Нові / Пройдені».
   // section: 'words' — в «Добірки слів», 'grammar' — в «Граматика». Порядок тем — порядок блоков на экране.
   // У каждой группы ниже — topic: id темы. Группа без темы попадёт в блок «Інші добірки».
+  // tr — перевод названия темы, подпись в списке уровня (23.12.2026)
   topics: [
     { id: 'verbs', section: 'words', title: { uk: 'Дієслова', ru: 'Глаголы' } },
     { id: 'links', section: 'words', title: { uk: 'Зв’язки слів', ru: 'Связи слов' } },
@@ -37,56 +38,56 @@ export default {
     // list: 'items' — на «Практика» список правил, а не добірок; short: true — без первого слова (Present Simple → Simple)
     // Времена — три темы Present / Past / Future Tense (решение дизайнера, 26.11.2026; раньше одна тема «Часи» с подзаголовками)
     // A1 / A2 (29.11.2026)
-    { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, list: 'items', tabs: true },   // табы Am / Is / Are · Was / Were (10.12.2026, Figma 3.16b). tabs: [...] — свои короткие подписи табов по порядку правил (A1, 10.12.2026, Figma 3.16c)
+    { id: 'to-be', section: 'grammar', title: { uk: 'To be', ru: 'To be' }, tr: { uk: 'Дієслово to be', ru: 'Глагол to be' }, list: 'items', tabs: true },   // табы Am / Is / Are · Was / Were (10.12.2026, Figma 3.16b). tabs: [...] — свои короткие подписи табов по порядку правил (A1, 10.12.2026, Figma 3.16c)
     { id: 'tense-present', section: 'tenses', title: { uk: 'Present Tense', ru: 'Present Tense' }, list: 'items', short: true },
     { id: 'tense-past', section: 'tenses', title: { uk: 'Past Tense', ru: 'Past Tense' }, list: 'items', short: true },
     { id: 'tense-future', section: 'tenses', title: { uk: 'Future Tense', ru: 'Future Tense' }, list: 'items', short: true },
-    { id: 'questions', section: 'grammar', title: { uk: 'Questions', ru: 'Questions' }, tabs: ['Yes / No', 'Wh-'], list: 'items' },
-    { id: 'there-is', section: 'grammar', title: { uk: 'There is / are', ru: 'There is / are' }, tabs: ['is / are', 'was / were', 'will be'], list: 'items', labels: ['Present', 'Past', 'Future'] },   // строки по порядку правил — Present / Past / Future (29.11.2026; было There is / There are …)   // есть / был / будет (26.11.2026)
-    { id: 'imperative', section: 'grammar', title: { uk: 'Imperative', ru: 'Imperative' }, tabs: ['Imperative', 'Let’s'], list: 'items' },
-    { id: 'have-got', section: 'grammar', title: { uk: 'Have got / Would like', ru: 'Have got / Would like' }, tabs: ['Have got', 'Would like'], list: 'items' },
-    { id: 'possessive', section: 'grammar', title: { uk: 'Possessives', ru: 'Possessives' }, tabs: ['’s', 'Whose'], list: 'items' },
-    { id: 'adverbs', section: 'grammar', title: { uk: 'Adverbs', ru: 'Adverbs' }, tabs: ['Frequency', 'Manner'], list: 'items', short: 'last' },
-    { id: 'conditionals', section: 'grammar', title: { uk: 'Conditionals', ru: 'Conditionals' }, tabs: ['Zero', 'First', 'Second', 'Third', 'Mixed'], list: 'items', short: 'first' },   // заголовок по-английски, как Present Tense; строки — первое слово, без «Conditional»: Zero · First · Second · Third · Mixed (решение дизайнера, 26.11.2026; было «Умовні речення» и «Zero Conditional»…)
+    { id: 'questions', section: 'grammar', title: { uk: 'Questions', ru: 'Questions' }, tr: { uk: 'Питання', ru: 'Вопросы' }, tabs: ['Yes / No', 'Wh-'], list: 'items' },
+    { id: 'there-is', section: 'grammar', title: { uk: 'There is / are', ru: 'There is / are' }, tr: { uk: 'Є, знаходиться', ru: 'Есть, находится' }, tabs: ['is / are', 'was / were', 'will be'], list: 'items', labels: ['Present', 'Past', 'Future'] },   // строки по порядку правил — Present / Past / Future (29.11.2026; было There is / There are …)   // есть / был / будет (26.11.2026)
+    { id: 'imperative', section: 'grammar', title: { uk: 'Imperative', ru: 'Imperative' }, tr: { uk: 'Наказовий спосіб', ru: 'Повелительное наклонение' }, tabs: ['Imperative', 'Let’s'], list: 'items' },
+    { id: 'have-got', section: 'grammar', title: { uk: 'Have got / Would like', ru: 'Have got / Would like' }, tr: { uk: 'Мати / хотілося б', ru: 'Иметь / хотелось бы' }, tabs: ['Have got', 'Would like'], list: 'items' },
+    { id: 'possessive', section: 'grammar', title: { uk: 'Possessives', ru: 'Possessives' }, tr: { uk: 'Присвійність', ru: 'Принадлежность' }, tabs: ['’s', 'Whose'], list: 'items' },
+    { id: 'adverbs', section: 'grammar', title: { uk: 'Adverbs', ru: 'Adverbs' }, tr: { uk: 'Прислівники', ru: 'Наречия' }, tabs: ['Frequency', 'Manner'], list: 'items', short: 'last' },
+    { id: 'conditionals', section: 'grammar', title: { uk: 'Conditionals', ru: 'Conditionals' }, tr: { uk: 'Умовні речення', ru: 'Условные предложения' }, tabs: ['Zero', 'First', 'Second', 'Third', 'Mixed'], list: 'items', short: 'first' },   // заголовок по-английски, как Present Tense; строки — первое слово, без «Conditional»: Zero · First · Second · Third · Mixed (решение дизайнера, 26.11.2026; было «Умовні речення» и «Zero Conditional»…)
     // нові теми (29.11.2026); short: 'last' — останнє слово (Prepositions of Time → Time)
-    { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, tabs: ['Time', 'Place'], list: 'items', short: 'last' },
-    { id: 'articles', section: 'grammar', title: { uk: 'Articles', ru: 'Articles' }, list: 'items', tabs: true },   // одна кнопка «Вчити» — экран с табами A / An · The · No Article (10.12.2026, Figma 3.16a)
-    { id: 'modals', section: 'grammar', title: { uk: 'Modal Verbs', ru: 'Modal Verbs' }, tabs: ['Can', 'Must', 'Should', 'May'], list: 'items' },
-    { id: 'countable', section: 'grammar', title: { uk: 'Quantity', ru: 'Quantity' }, tabs: ['Much / Many', 'Some / Any', 'Few / Little'], list: 'items' },
-    { id: 'comparison', section: 'grammar', title: { uk: 'Comparison', ru: 'Comparison' }, tabs: ['Bigger', 'The biggest', 'As big as'], list: 'items' },
-    { id: 'passive-reported', section: 'grammar', title: { uk: 'Passive & Reported', ru: 'Passive & Reported' }, tabs: ['Passive', 'Reported'], list: 'items' },
+    { id: 'in-on-at', section: 'grammar', title: { uk: 'In / On / At', ru: 'In / On / At' }, tr: { uk: 'Прийменники часу й місця', ru: 'Предлоги времени и места' }, tabs: ['Time', 'Place'], list: 'items', short: 'last' },
+    { id: 'articles', section: 'grammar', title: { uk: 'Articles', ru: 'Articles' }, tr: { uk: 'Артиклі', ru: 'Артикли' }, list: 'items', tabs: true },   // одна кнопка «Вчити» — экран с табами A / An · The · No Article (10.12.2026, Figma 3.16a)
+    { id: 'modals', section: 'grammar', title: { uk: 'Modal Verbs', ru: 'Modal Verbs' }, tr: { uk: 'Модальні дієслова', ru: 'Модальные глаголы' }, tabs: ['Can', 'Must', 'Should', 'May'], list: 'items' },
+    { id: 'countable', section: 'grammar', title: { uk: 'Quantity', ru: 'Quantity' }, tr: { uk: 'Кількість: багато, мало', ru: 'Количество: много, мало' }, tabs: ['Much / Many', 'Some / Any', 'Few / Little'], list: 'items' },
+    { id: 'comparison', section: 'grammar', title: { uk: 'Comparison', ru: 'Comparison' }, tr: { uk: 'Порівняння', ru: 'Сравнение' }, tabs: ['Bigger', 'The biggest', 'As big as'], list: 'items' },
+    { id: 'passive-reported', section: 'grammar', title: { uk: 'Passive & Reported', ru: 'Passive & Reported' }, tr: { uk: 'Пасив і непряма мова', ru: 'Пассив и косвенная речь' }, tabs: ['Passive', 'Reported'], list: 'items' },
     // B1 и B2 (29.11.2026)
-    { id: 'gerund-infinitive', section: 'grammar', title: { uk: '-ing or to', ru: '-ing or to' }, tabs: ['-ing', 'to', '-ing / to'], list: 'items' },
-    { id: 'used-to', section: 'grammar', title: { uk: 'Used to', ru: 'Used to' }, tabs: ['Used to', 'Be used to'], list: 'items' },
-    { id: 'relative', section: 'grammar', title: { uk: 'Relative Clauses', ru: 'Relative Clauses' }, tabs: ['Who / Which', 'Where', 'Non-defining'], list: 'items' },
-    { id: 'too-enough', section: 'grammar', title: { uk: 'Too / Enough', ru: 'Too / Enough' }, tabs: ['Too / Enough', 'So / Such'], list: 'items' },
-    { id: 'stative', section: 'grammar', title: { uk: 'Stative Verbs', ru: 'Stative Verbs' }, tabs: ['Stative', 'State / Action'], list: 'items' },   // A2 (04.12.2026)
-    { id: 'question-tags', section: 'grammar', title: { uk: 'Question Tags', ru: 'Question Tags' }, tabs: true, list: 'items' },
-    { id: 'past-modals', section: 'grammar', title: { uk: 'Past Modals', ru: 'Past Modals' }, tabs: ['Must have', 'Might have', 'Should have'], list: 'items' },
-    { id: 'wish', section: 'grammar', title: { uk: 'Wish', ru: 'Wish' }, tabs: ['Past', 'Past Perfect', 'If only'], list: 'items' },
-    { id: 'causative', section: 'grammar', title: { uk: 'Causative', ru: 'Causative' }, tabs: ['Have done', 'Get done'], list: 'items' },
-    { id: 'both-either', section: 'grammar', title: { uk: 'Both / Either', ru: 'Both / Either' }, tabs: ['Both / Either', 'So do I'], list: 'items' },
-    { id: 'indirect-questions', section: 'grammar', title: { uk: 'Indirect Questions', ru: 'Indirect Questions' }, tabs: true, list: 'items' },
-    { id: 'had-better', section: 'grammar', title: { uk: 'Better / Rather', ru: 'Better / Rather' }, tabs: ['Had better', 'Would rather'], list: 'items' },
-    { id: 'all-every', section: 'grammar', title: { uk: 'All / Every / Whole', ru: 'All / Every / Whole' }, tabs: ['All / Every', 'Whole'], list: 'items' },
-    { id: 'as-if', section: 'grammar', title: { uk: 'As if', ru: 'As if' }, tabs: true, list: 'items' },
+    { id: 'gerund-infinitive', section: 'grammar', title: { uk: '-ing or to', ru: '-ing or to' }, tr: { uk: 'Герундій чи інфінітив', ru: 'Герундий или инфинитив' }, tabs: ['-ing', 'to', '-ing / to'], list: 'items' },
+    { id: 'used-to', section: 'grammar', title: { uk: 'Used to', ru: 'Used to' }, tr: { uk: 'Колись / бути звиклим до', ru: 'Раньше / быть привычным к' }, tabs: ['Used to', 'Be used to'], list: 'items' },
+    { id: 'relative', section: 'grammar', title: { uk: 'Relative Clauses', ru: 'Relative Clauses' }, tr: { uk: 'Означальні речення', ru: 'Определительные предложения' }, tabs: ['Who / Which', 'Where', 'Non-defining'], list: 'items' },
+    { id: 'too-enough', section: 'grammar', title: { uk: 'Too / Enough', ru: 'Too / Enough' }, tr: { uk: 'Занадто / достатньо', ru: 'Слишком / достаточно' }, tabs: ['Too / Enough', 'So / Such'], list: 'items' },
+    { id: 'stative', section: 'grammar', title: { uk: 'Stative Verbs', ru: 'Stative Verbs' }, tr: { uk: 'Дієслова стану', ru: 'Глаголы состояния' }, tabs: ['Stative', 'State / Action'], list: 'items' },   // A2 (04.12.2026)
+    { id: 'question-tags', section: 'grammar', title: { uk: 'Question Tags', ru: 'Question Tags' }, tr: { uk: 'Питання-хвостики: чи не так?', ru: 'Вопросы-хвостики: не так ли?' }, tabs: true, list: 'items' },
+    { id: 'past-modals', section: 'grammar', title: { uk: 'Past Modals', ru: 'Past Modals' }, tr: { uk: 'Модальні дієслова про минуле', ru: 'Модальные глаголы о прошлом' }, tabs: ['Must have', 'Might have', 'Should have'], list: 'items' },
+    { id: 'wish', section: 'grammar', title: { uk: 'Wish', ru: 'Wish' }, tr: { uk: 'Бажання й жаль', ru: 'Желания и сожаления' }, tabs: ['Past', 'Past Perfect', 'If only'], list: 'items' },
+    { id: 'causative', section: 'grammar', title: { uk: 'Causative', ru: 'Causative' }, tr: { uk: 'Дію виконує хтось інший', ru: 'Действие делает кто-то другой' }, tabs: ['Have done', 'Get done'], list: 'items' },
+    { id: 'both-either', section: 'grammar', title: { uk: 'Both / Either', ru: 'Both / Either' }, tr: { uk: 'Обидва / будь-який із двох', ru: 'Оба / любой из двух' }, tabs: ['Both / Either', 'So do I'], list: 'items' },
+    { id: 'indirect-questions', section: 'grammar', title: { uk: 'Indirect Questions', ru: 'Indirect Questions' }, tr: { uk: 'Непрямі питання', ru: 'Косвенные вопросы' }, tabs: true, list: 'items' },
+    { id: 'had-better', section: 'grammar', title: { uk: 'Better / Rather', ru: 'Better / Rather' }, tr: { uk: 'Краще б / радше', ru: 'Лучше бы / скорее' }, tabs: ['Had better', 'Would rather'], list: 'items' },
+    { id: 'all-every', section: 'grammar', title: { uk: 'All / Every / Whole', ru: 'All / Every / Whole' }, tr: { uk: 'Усі / кожен / цілий', ru: 'Все / каждый / целый' }, tabs: ['All / Every', 'Whole'], list: 'items' },
+    { id: 'as-if', section: 'grammar', title: { uk: 'As if', ru: 'As if' }, tr: { uk: 'Ніби, наче', ru: 'Как будто' }, tabs: true, list: 'items' },
     // C1 / C2 (30.11.2026)
-    { id: 'inversion', section: 'grammar', title: { uk: 'Inversion', ru: 'Inversion' }, tabs: ['Negative', 'Conditionals'], list: 'items' },
-    { id: 'cleft', section: 'grammar', title: { uk: 'Cleft Sentences', ru: 'Cleft Sentences' }, tabs: ['It-', 'What-'], list: 'items' },
-    { id: 'participle', section: 'grammar', title: { uk: 'Participle Clauses', ru: 'Participle Clauses' }, tabs: ['Present', 'Past'], list: 'items' },
-    { id: 'passive-adv', section: 'grammar', title: { uk: 'Advanced Passive', ru: 'Advanced Passive' }, tabs: ['Impersonal', 'Infinitive'], list: 'items' },
-    { id: 'subjunctive', section: 'grammar', title: { uk: 'Subjunctive', ru: 'Subjunctive' }, tabs: ['Subjunctive', 'It’s time'], list: 'items' },
-    { id: 'future-past', section: 'grammar', title: { uk: 'Future in the Past', ru: 'Future in the Past' }, tabs: true, list: 'items' },
-    { id: 'emphasis', section: 'grammar', title: { uk: 'Emphasis', ru: 'Emphasis' }, tabs: ['Do', 'The more'], list: 'items' },
+    { id: 'inversion', section: 'grammar', title: { uk: 'Inversion', ru: 'Inversion' }, tr: { uk: 'Інверсія: зворотний порядок слів', ru: 'Инверсия: обратный порядок слов' }, tabs: ['Negative', 'Conditionals'], list: 'items' },
+    { id: 'cleft', section: 'grammar', title: { uk: 'Cleft Sentences', ru: 'Cleft Sentences' }, tr: { uk: 'Виділення частини речення', ru: 'Выделение части предложения' }, tabs: ['It-', 'What-'], list: 'items' },
+    { id: 'participle', section: 'grammar', title: { uk: 'Participle Clauses', ru: 'Participle Clauses' }, tr: { uk: 'Дієприкметникові звороти', ru: 'Причастные обороты' }, tabs: ['Present', 'Past'], list: 'items' },
+    { id: 'passive-adv', section: 'grammar', title: { uk: 'Advanced Passive', ru: 'Advanced Passive' }, tr: { uk: 'Складний пасив', ru: 'Сложный пассив' }, tabs: ['Impersonal', 'Infinitive'], list: 'items' },
+    { id: 'subjunctive', section: 'grammar', title: { uk: 'Subjunctive', ru: 'Subjunctive' }, tr: { uk: 'Умовний спосіб', ru: 'Сослагательное наклонение' }, tabs: ['Subjunctive', 'It’s time'], list: 'items' },
+    { id: 'future-past', section: 'grammar', title: { uk: 'Future in the Past', ru: 'Future in the Past' }, tr: { uk: 'Майбутнє в минулому', ru: 'Будущее в прошедшем' }, tabs: true, list: 'items' },
+    { id: 'emphasis', section: 'grammar', title: { uk: 'Emphasis', ru: 'Emphasis' }, tr: { uk: 'Підсилення', ru: 'Усиление' }, tabs: ['Do', 'The more'], list: 'items' },
     // C2 (01.12.2026)
-    { id: 'advanced-inversion', section: 'grammar', title: { uk: 'Advanced Inversion', ru: 'Advanced Inversion' }, tabs: ['So / Such', 'Only'], list: 'items' },
-    { id: 'ellipsis', section: 'grammar', title: { uk: 'Ellipsis & Substitution', ru: 'Ellipsis & Substitution' }, tabs: ['Substitution', 'Ellipsis'], list: 'items' },
-    { id: 'fronting', section: 'grammar', title: { uk: 'Fronting', ru: 'Fronting' }, tabs: ['Fronting', 'As'], list: 'items' },
-    { id: 'nominalisation', section: 'grammar', title: { uk: 'Nominalisation', ru: 'Nominalisation' }, tabs: ['Nominalisation', 'The fact that'], list: 'items' },
-    { id: 'advanced-modals', section: 'grammar', title: { uk: 'Advanced Modals', ru: 'Advanced Modals' }, tabs: ['Needn’t have', 'Be to'], list: 'items' },
-    { id: 'discourse', section: 'grammar', title: { uk: 'Discourse Markers', ru: 'Discourse Markers' }, tabs: ['Spoken', 'Formal'], list: 'items' },
-    { id: 'implied-conditionals', section: 'grammar', title: { uk: 'Implied Conditionals', ru: 'Implied Conditionals' }, tabs: ['But for', 'Otherwise'], list: 'items' },
-    { id: 'grammar', section: 'grammar', title: { uk: 'Pronouns', ru: 'Pronouns' }, direct: true },   // direct — без вложенности: «Вчити» у темы открывает её единственную добірку (10.12.2026)   // заголовки тем «Граматики» — по-английски, в одну строку (29.11.2026; было «Граматичні слова»)
+    { id: 'advanced-inversion', section: 'grammar', title: { uk: 'Advanced Inversion', ru: 'Advanced Inversion' }, tr: { uk: 'Складна інверсія', ru: 'Сложная инверсия' }, tabs: ['So / Such', 'Only'], list: 'items' },
+    { id: 'ellipsis', section: 'grammar', title: { uk: 'Ellipsis & Substitution', ru: 'Ellipsis & Substitution' }, tr: { uk: 'Пропуск і заміна слів', ru: 'Пропуск и замена слов' }, tabs: ['Substitution', 'Ellipsis'], list: 'items' },
+    { id: 'fronting', section: 'grammar', title: { uk: 'Fronting', ru: 'Fronting' }, tr: { uk: 'Винесення на початок речення', ru: 'Вынос в начало предложения' }, tabs: ['Fronting', 'As'], list: 'items' },
+    { id: 'nominalisation', section: 'grammar', title: { uk: 'Nominalisation', ru: 'Nominalisation' }, tr: { uk: 'Іменник замість дієслова', ru: 'Существительное вместо глагола' }, tabs: ['Nominalisation', 'The fact that'], list: 'items' },
+    { id: 'advanced-modals', section: 'grammar', title: { uk: 'Advanced Modals', ru: 'Advanced Modals' }, tr: { uk: 'Складні модальні конструкції', ru: 'Сложные модальные конструкции' }, tabs: ['Needn’t have', 'Be to'], list: 'items' },
+    { id: 'discourse', section: 'grammar', title: { uk: 'Discourse Markers', ru: 'Discourse Markers' }, tr: { uk: 'Слова-зв’язки в мовленні', ru: 'Слова-связки в речи' }, tabs: ['Spoken', 'Formal'], list: 'items' },
+    { id: 'implied-conditionals', section: 'grammar', title: { uk: 'Implied Conditionals', ru: 'Implied Conditionals' }, tr: { uk: 'Приховані умови', ru: 'Скрытые условия' }, tabs: ['But for', 'Otherwise'], list: 'items' },
+    { id: 'grammar', section: 'grammar', title: { uk: 'Pronouns', ru: 'Pronouns' }, tr: { uk: 'Займенники', ru: 'Местоимения' }, direct: true },   // direct — без вложенности: «Вчити» у темы открывает её единственную добірку (10.12.2026)   // заголовки тем «Граматики» — по-английски, в одну строку (29.11.2026; было «Граматичні слова»)
   ],
 
   // Названия добірок — в одну строку на «Практиці» (решение дизайнера, 01.12.2026): Дієслова з прийменниками → Дієслово + to, at,
