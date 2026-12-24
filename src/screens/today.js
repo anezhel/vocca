@@ -5,9 +5,9 @@ import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { feature } from '../config.js';
 import { t, plural, num } from '../i18n/index.js';
 import { learnPrefs } from '../core/session.js';
-import { flagOf } from '../core/words.js';
 import { learnedStats, streak, todayStats } from '../core/stats.js';
 import { Screen, Button, Icon, Stat, cx, SpringButton } from '../ui/kit.js';
+import { Flag } from '../ui/flags.js';
 import { topicsOf, practiceView, Rail, tensesTile } from './topics.js';
 import { LevelStats, share, pctText } from './stats.js';
 import { PracticeList } from './practice-list.js';
@@ -37,8 +37,8 @@ export function Today({ course, go, route = {} }) {
   const hasTenses = topicsOf(course, 'tenses').length > 0;
   const tensesSub = TM ? [1, 0, 2].map((i) => TM.times[i][1]).join(', ') : t('today.tensesSub');
   return html`<${Screen} cls="screen--tab screen--today" tone="today">
-    ${/* справа вверху — флаг языка, который сейчас учат (24.12.2026; раньше чип «🔥 A2» с окном про уровень) */ ''}
-    <div class="today-head"><span class="course-flag" role="img" aria-label=${course.name}>${flagOf(course)}</span></div>
+    ${/* справа вверху — флаг и код языка, который сейчас учат (24.12.2026; раньше чип «🔥 A2» с окном про уровень) */ ''}
+    <div class="today-head"><span class="course-chip" role="img" aria-label=${course.name}><${Flag} course=${course} size=${24} />${course.code}</span></div>
     <div class="hero hero--today"><div class="t-number-hero">${num(day.words)}</div>
       <div class="hero__label"><div class="t-label-16 hero__text">${t('today.passed')}</div>
         <div class="t-label-15 muted">${t('today.about', { n: day.minutes, u: plural(day.minutes, 'minutes') })}</div></div></div>

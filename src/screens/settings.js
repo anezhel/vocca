@@ -5,11 +5,12 @@ import { COURSES, LEVELS } from '../content/index.js';
 import { t, L, UI_NAMES, pn } from '../i18n/index.js';
 import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
-import { ttsLang, variantOf, flagOf } from '../core/words.js';
+import { ttsLang, variantOf } from '../core/words.js';
 import { learnedStats } from '../core/stats.js';
 import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon, cx } from '../ui/kit.js';
 import { Wheel } from './onboarding.js';
 import { KINDS } from './word-menu.js';
+import { Flag } from '../ui/flags.js';
 import { REL_ORDER } from './lesson.js';
 import { PRACTICE_VIEWS, practiceView } from './topics.js';
 
@@ -252,7 +253,7 @@ function AccountBlock({ course, toast }) {
   const total = course.words.length, learned = learnedStats(course).inCourse;
   const v = total && learned ? (learned / total) * 100 : 0;
   const pct = v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`;
-  const courseCard = html`<div class="card lang-card"><span class="lang-card__flag">${flagOf(course)}</span>
+  const courseCard = html`<div class="card lang-card"><span class="lang-card__flag"><${Flag} course=${course} size=${32} /></span>
     <span class="t-label-16-strong grow">${course.name}</span><span class="t-label-16-strong">${pct}</span></div>`;
   return html`<button class="account-row" onClick=${() => toast && toast(t('settings.accountSoon'))}>
       <span class="ib ib--grey" style="--ib:64px"><${Icon} name="user" size=${28} /></span>
