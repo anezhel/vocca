@@ -698,6 +698,7 @@ button.card { width: 100%; text-align: left; }
 .fmenu__check { width: 18px; height: 18px; display: grid; flex: none; }
 .fmenu__sep { height: 1px; margin: 6px 18px; background: var(--border-muted); }
 .word-row__pos { align-self: center; }
+.word-row__word { min-width: 0; max-width: 100%; }   /* длинное слово (mājsaimniecības preces) на узком экране чуть мельче, а не под кнопкой — BigWord */
 .fmenu--top { top: calc(env(safe-area-inset-top) + 58px); }
 /* «Слова» при прокрутке (10.12.2026; макет 4.1c): белая полоса с линией снизу, как в настройках, «Слова» по центру, фильтр справа (на 6 ниже — тень не режется), поиск закреплён ниже */
 .nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 116px); padding-top: env(safe-area-inset-top); }

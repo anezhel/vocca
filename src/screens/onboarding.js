@@ -1,24 +1,27 @@
 // Первый запуск (дизайн v2, 18.11.2026), 3 шага:
 // 1.1 мова інтерфейсу → 1.2 що вивчаємо → 1.3 рівень (24.12.2026: без него первые слова шли вперемешку от A1 до C2).
+// Английский интерфейс и английский курс — между 1.2 и 1.3 ещё 1.2b, на какой язык переводить.
 // Подписка скрыта, пока нет оплаты (features.paywall в config.js).
 // Шаги «нових слів на день», «повторень на день» и «нагадування» убраны 06.12.2026 (решение дизайнера):
 // цели на день — по умолчанию; напоминание — в настройках (ReminderRows ниже используется там).
 import { html, useState, useEffect, useLayoutEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
-import { COURSES, PREVIEW } from '../content/index.js';
+import { COURSES, PREVIEW, getCourse } from '../content/index.js';
 import { t, L, UI_NAMES, num, uiLang, trLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
 import { Screen, Title, Button, Icon, IconButton, BigWord, cx } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 
-const steps = () => (uiLang() === 'en' ? 4 : 3);   // в английском интерфейсе есть ещё шаг «на какой язык переводить»
+// Нужен ли шаг «на какой язык переводить»: английский интерфейс и курс без английских переводов (сам английский)
+export const asksTr = (course) => uiLang() === 'en' && !course.english;
+const steps = (course = getCourse(getState().course || CONFIG.defaultCourse)) => (asksTr(course) ? 4 : 3);
 // Прогресс: чёрточки вместо «1 / 3» (24.12.2026)
-const Steps = ({ n }) => html`<span class="start-steps" role="img" aria-label=${`${n} / ${steps()}`}>${Array.from({ length: steps() }, (_, i) => html`<i key=${i} class=${cx(i < n && 'on')}></i>`)}</span>`;
-const Head = ({ n, onBack, onClose, brand }) => html`<div class="top-bar">
+const Steps = ({ n, total = steps() }) => html`<span class="start-steps" role="img" aria-label=${`${n} / ${total}`}>${Array.from({ length: total }, (_, i) => html`<i key=${i} class=${cx(i < n && 'on')}></i>`)}</span>`;
+const Head = ({ n, total, onBack, onClose, brand }) => html`<div class="top-bar">
   ${brand ? html`<span class="t-brand-wordmark brand">Lalis</span>`
     : onClose ? html`<${IconButton} icon="close" size=${48} onClick=${onClose} label=${t('common.close')} />`
     : html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
-  <span class="top-bar__mid"></span>${n && html`<${Steps} n=${n} />`}</div>`;
+  <span class="top-bar__mid"></span>${n && html`<${Steps} n=${n} total=${total} />`}</div>`;
 
 // Круглая радиокнопка (один вариант) и квадратный чекбокс (несколько) — Aura/Checkbox
 export const Radio = ({ on }) => html`<span class=${cx('radio', on && 'radio--on')}>${on && html`<${Icon} name="check" size=${16} />`}</span>`;
@@ -69,17 +72,17 @@ export function Welcome({ go }) {
   const privacy = CONFIG.links.privacy ? html`<a href=${CONFIG.links.privacy} target="_blank" rel="noopener">${t('onboarding.privacyLink')}</a>`
     : html`<button class="terms__link" onClick=${() => go('settings-privacy')}>${t('onboarding.privacyLink')}</button>`;
   const terms = t('onboarding.terms', { privacy: '\u0002' }).split(/(\u0002)/).map((p) => (p === '\u0002' ? html`<br />${privacy}` : p.trim()));   // ссылка всегда с новой строки: на всех языках две строки
-  return html`<${Start} n=${1} brand big=${t('onboarding.hello')} main=${t('onboarding.setup')} accent=${t('onboarding.uiLang')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => go(uiLang() === 'en' ? 'start-tr' : 'course')} />
+  return html`<${Start} n=${1} brand big=${t('onboarding.hello')} main=${t('onboarding.setup')} accent=${t('onboarding.uiLang')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => go('course')} />
       <p class="t-label-12 muted terms">${terms}</p>`}>
     ${CONFIG.uiLanguages.filter((c) => c !== 'system').map((code) => html`<${StartRow} key=${code} title=${UI_NAMES[code]} on=${uiLang() === code} onClick=${() => update((st) => { st.ui = code; })} />`)}
   </${Start}>`;
 }
 
-// 1.1c · Английский интерфейс: на какой язык переводить слова и правила (24.12.2026). Других языков переводов пока нет,
-// и человек узнаёт об этом сразу, а не посреди занятия
+// 1.2b · Английский интерфейс и английский курс: на какой язык переводить слова и правила (24.12.2026; с 24.12.2026 — после выбора языка:
+// у латышского переводы есть и на английском). Других языков переводов пока нет, и человек узнаёт об этом сразу, а не посреди занятия
 export function Translations({ go, back }) {
   const tr = trLang();
-  return html`<${Start} n=${2} tone=${4} onBack=${back} big=${tr === 'ru' ? 'RU' : 'UA'} main=${t('onboarding.trTitle')} accent=${t('onboarding.trTitle2')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.tr = tr; }); go('course'); }} />
+  return html`<${Start} n=${3} tone=${4} onBack=${back} big=${tr === 'ru' ? 'RU' : 'UA'} main=${t('onboarding.trTitle')} accent=${t('onboarding.trTitle2')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.tr = tr; }); go('level'); }} />
       <p class="t-label-12 muted terms">${t('onboarding.trNote')}</p>`}>
     ${['uk', 'ru'].map((code) => html`<${StartRow} key=${code} title=${UI_NAMES[code]} on=${tr === code} onClick=${() => update((st) => { st.tr = code; })} />`)}
   </${Start}>`;
@@ -94,8 +97,9 @@ export function Course({ go, back }) {
   const rows = cards.flatMap((c) => (feature('englishVariant') && c.variants ? c.variants.map((v) => ({ c, v })) : [{ c }]));
   const on = (r) => r.c.id === course && (!r.v || r.v.id === variant);
   const real = (id) => (COURSES.some((c) => c.id === id) ? id : CONFIG.defaultCourse);
-  return html`<${Start} n=${steps() - 1} tone=${2} onBack=${back} big=${cards.find((c) => c.id === course).code} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')}
-    bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); if (rows.some((r) => r.v && r.c.id === course)) progress(course).variant = variant; }); go('level'); }} />`}>
+  const picked = getCourse(real(course));
+  return html`<${Start} n=${2} total=${steps(picked)} tone=${2} onBack=${back} big=${cards.find((c) => c.id === course).code} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')}
+    bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); if (rows.some((r) => r.v && r.c.id === course)) progress(course).variant = variant; }); go(asksTr(picked) ? 'start-tr' : 'level'); }} />`}>
     ${rows.map((r) => html`<${StartRow} key=${r.c.id + (r.v ? r.v.id : '')} flag=${html`<${Flag} course=${r.c} variant=${r.v && r.v.id} size=${40} />`} title=${r.c.name} on=${on(r)}
       onClick=${() => { setCourse(r.c.id); if (r.v) setVariant(r.v.id); }}
       sub=${[r.v && L(r.v.name), (r.c.words || r.c.count) && `${num(Math.floor((r.c.words ? r.c.words.length : r.c.count) / 100) * 100)}+ ${t('pl.words.2')}`].filter(Boolean).join(' · ')} />`)}

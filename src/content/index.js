@@ -34,15 +34,21 @@ export async function fetchTable(course, file, change) {
   }
 }
 
-// Слово или пример с переводами из колонок «x», «x_uk», «x_ru» (пустые → null)
+// Слово или пример с переводами из колонок «x», «x_uk», «x_ru» и «x_en» — перевод на английский, у латышского (пустые → null)
 export const tri = (r, base, en = r[base]) => {
   const uk = r[base + '_uk'] || '', ru = r[base + '_ru'] || '';
-  return en || uk || ru ? { src: true, en: en || '', uk: uk || ru, ru: ru || uk } : null;
+  return en || uk || ru ? { src: true, en: en || '', uk: uk || ru, ru: ru || uk, eng: r[base + '_en'] || '' } : null;
 };
 
 // Примеров на экране — не больше, чем значений в переводе (через «;»): по одному на значение (10.12.2026).
 // Лишние примеры остаются в данных — их берут «Порівняй» и добірки.
 export const exShown = (w) => w.ex.slice(0, Math.max(1, String((w.tr && (w.tr.uk || w.tr.ru)) || '').split(';').length));
+
+// Перевод или пояснение { uk, ru, en } из колонок «x_uk», «x_ru», «x_en» (без base — «uk», «ru», «en»); английский есть только у латышского
+export const tr3 = (r, base = '', f = (s) => s) => {
+  const [uk, ru, en] = ['uk', 'ru', 'en'].map((l) => r[base ? `${base}_${l}` : l] || '');
+  return uk || ru ? { uk: f(uk || ru), ru: f(ru || uk), en: f(en) } : null;
+};
 
 function wordFromRow(r, seen) {
   let id = r.id || r._id || r.word;
@@ -52,9 +58,9 @@ function wordFromRow(r, seen) {
   const ex = [tri(r, 'example'), tri(r, 'example2'), tri(r, 'example3'), tri(r, 'example4')].filter((x) => x && x.en);
   return {
     id, w: r.word, us: r._id && r._id !== r.word ? r._id : '', ipa: r.ipa || '', pos: r.pos || '', lvl: r.level, topic: r.topic || '',
-    tr: { uk: r.uk || r.ru, ru: r.ru || r.uk }, ex,
+    tr: tr3(r), ex,
     def: r.def || r.def_uk || r.def_ru ? { en: r.def || '', uk: r.def_uk || r.def_ru || '', ru: r.def_ru || r.def_uk || '' } : null,
-    note: r.note_uk || r.note_ru ? { uk: r.note_uk || r.note_ru, ru: r.note_ru || r.note_uk } : null,
+    note: tr3(r, 'note'),
   };
 }
 

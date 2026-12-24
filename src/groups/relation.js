@@ -1,7 +1,7 @@
 // Тип группы «relation»: слово и связанные слова (синонимы, антонимы, ложные друзья, идиомы, фразовые глаголы…).
 // Экраны 3.1–3.10 (раньше 11, 19–27). Одна строка таблицы = один экран. Колонки описаны в начале каждой таблицы.
 import { html } from '../../lib/preact-htm.js';
-import { tri } from '../content/index.js';
+import { tri, tr3 } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
@@ -61,7 +61,7 @@ function load(rows, g, course) {
       if (/^\S.{0,40} — /.test(line)) acc.blocks.push([line]); else if (acc.blocks.length) acc.blocks[acc.blocks.length - 1].push(line); else acc.blocks.push([line]);
       return acc;
     }, { blocks: [] }).blocks.map((b) => b.join('\n')).filter((b) => !have.includes(b)).map((b) => '\n' + b).join('');
-    if (it.note) a.note = a.note ? { uk: addNote(a.note.uk, it.note.uk), ru: addNote(a.note.ru, it.note.ru) } : it.note;
+    if (it.note) a.note = a.note ? { uk: addNote(a.note.uk, it.note.uk), ru: addNote(a.note.ru, it.note.ru), en: a.note.en && it.note.en ? addNote(a.note.en, it.note.en) : '' } : it.note;
     a.lvl = a.lvl || it.lvl; a.ipa = a.ipa || it.ipa; a.tr = a.tr || it.tr;
   }
   return [...by.values()];
@@ -72,12 +72,12 @@ function one(r, course) {
     .filter((x) => x.w || (x.tr && (x.tr.uk || x.tr.ru)));
   return {
     id, w: r.word, ipa: r.ipa || '', lvl: r.level || (course && course.byText && (course.byText.get(r.word.toLowerCase()) || {}).lvl) || '', link: r.link || '',
-    tr: r.uk || r.ru ? { uk: r.uk || r.ru, ru: r.ru || r.uk } : null,
-    literal: r.literal_uk || r.literal_ru ? { uk: nl(r.literal_uk || r.literal_ru), ru: nl(r.literal_ru || r.literal_uk) } : null,   // «Дослівно:¶«…»» — значение с новой строки (26.11.2026)
-    hint: r.hint_uk || r.hint_ru ? { uk: r.hint_uk || r.hint_ru, ru: r.hint_ru || r.hint_uk } : null,
+    tr: tr3(r),
+    literal: tr3(r, 'literal', nl),   // «Дослівно:¶«…»» — значение с новой строки (26.11.2026)
+    hint: tr3(r, 'hint'),
     targets, ex: rowSlots([1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en), targets, r.word, course && course.inflected),   // до 4 примеров: по одному на каждое слово экрана
     // пояснение: ¶ в таблице — новая строка (каждое слово, о котором рассказываем, — с новой строки; 20.11.2026)
-    note: r.note_uk || r.note_ru ? { uk: nl(r.note_uk || r.note_ru), ru: nl(r.note_ru || r.note_uk) } : null,
+    note: tr3(r, 'note', nl),
   };
 }
 
