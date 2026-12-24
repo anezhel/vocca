@@ -9,8 +9,6 @@ export const wordById = (course, id) => course.byId.get(id) || progress(course.i
 export const variantOf = (course) => (course.variants || []).find((v) => v.id === progress(course.id).variant) || (course.variants || [])[0];
 export const ttsLang = (course) => (variantOf(course) || {}).tts || course.tts || 'en-US';
 
-export const shown = (course, w) => (variantOf(course)?.id === 'uk' && w.wUk) || w.w;
-export const ipaOf = (course, w) => (variantOf(course)?.id === 'uk' && w.ipaUk) || w.ipa || '';
 export const trOf = (w) => L(w.tr);
 
 // «+ Вчити» в группе: слово попадает в ежедневное занятие первым среди новых.

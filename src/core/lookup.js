@@ -30,8 +30,10 @@ const CONTR = { "it's": 'it is', "i'm": 'I am', "he's": 'he is', "she's": 'she i
 const PLUR = { children: 'child', women: 'woman', men: 'man', teeth: 'tooth', feet: 'foot', people: 'person', mice: 'mouse' };
 // Доп. словарь для подсказок (07.12.2026): слова из примеров, которых нет среди слов курса (fridge, sofa, grandma…)
 import { GLOSS } from '../content/en/gloss.js';
-let IRR = null;
-const irr = (c) => IRR || (IRR = new Map(c.groupList.filter((g) => g.type === 'irregular').flatMap((g) => g.items || [])
+import { american } from '../content/variant.js';
+import { memo } from './memo.js';
+const gl = (w) => GLOSS[w] || GLOSS[american(w)];   // словарь записан по-американски
+const irr = (c) => memo(c, 'irr', () => new Map(c.groupList.filter((g) => g.type === 'irregular').flatMap((g) => g.items || [])
   .flatMap((v) => [...v.v2.split('/'), ...v.v3.split('/')].map((f) => [f.trim().toLowerCase(), v.v1]))));
 function lemma(c, w) {
   const has = (x) => x && c.byText.has(x);
@@ -59,7 +61,7 @@ function lemma(c, w) {
   const hit = tries.find(has);
   if (hit) return hit;
   // форма от слова, которое есть только в доп. словаре (reached → reach)
-  return tries.find((x) => GLOSS[x]) || null;
+  return tries.find((x) => gl(x)) || null;
 }
 // Слово с несколькими значениями (court — «суд; корт»; 08.12.2026): берём то значение, что есть в переводе примера
 // («Клуб отремонтировал теннисный корт» → корт). Не нашли — первое значение.
@@ -74,18 +76,16 @@ const first = (s) => {
 };
 // → { word, base, tr } или null; base — словарная форма, если отличается (went → go)
 // Фразы целиком (by accident, look for, a lot of; 08.12.2026): слова курса, слова добірок и их цели
-let PHR = null;
 const AUX = new Set(['have', 'has', 'had', "haven't", "hasn't", "hadn't", 'will', "won't", 'would', "wouldn't", "'d", 'be', 'been', 'being', 'is', 'are', 'am', 'was', 'were', "isn't", "aren't", "wasn't", "weren't",
   'do', 'does', 'did', "don't", "doesn't", "didn't", 'going', 'to', 'not', 'there', 'than', 'more', 'most', 'the', 'a', 'an', 'my', 'our', 'your', 'his', 'her', 'their']);
-const phr = (c) => {
-  if (PHR) return PHR;
-  PHR = new Map();
+const phr = (c) => memo(c, 'phr', () => {
+  const PHR = new Map();
   const add = (w, tr) => { const k = nk(w); if (k.includes(' ') && tr && (typeof tr === 'string' || tr.uk || tr.ru) && !PHR.has(k)) PHR.set(k, tr); };
   for (const w of c.words) add(w.w, w.tr);
   // парные выражения (safe and sound) — значение в hint; фразы ситуаций (Can I have…?) — без «…?»
   for (const g of c.groupList) for (const it of g.items || []) { add(it.w, it.tr || it.hint); for (const tg of it.targets || []) add(tg.w, tg.tr); }
   return PHR;
-};
+});
 const nk = (w) => (w || '').toLowerCase().replace(/’/g, "'").replace(/[…?!.,;:]+/g, ' ').replace(/\s+/g, ' ').trim();
 // возможные словарные формы первого слова фразы: moving → move, dressed → dress, cares → care, laid → lay
 const bases = (c, h) => { const t = [h, irr(c).get(h)];
@@ -99,7 +99,7 @@ const trOf = (tr, lang) => first(typeof tr === 'string' ? tr : tr[lang] || tr.uk
 function lookupPhrase(c, raw, lang) {
   const w = nk(raw), m = phr(c);
   if (m.has(w)) return trOf(m.get(w), lang);
-  if (GLOSS[w]) return GLOSS[w][lang === 'ru' ? 1 : 0];
+  if (gl(w)) return gl(w)[lang === 'ru' ? 1 : 0];
   // looked for → look for, gave up → give up: словарная форма первого слова
   const [h, ...rest] = w.split(' ');
   for (const b of bases(c, h)) { const k = [b, ...rest].join(' '); if (m.has(k)) return trOf(m.get(k), lang); }
@@ -118,7 +118,7 @@ export function lookup(token, lang, atStart, ctx) {
     const main = token.trim().split(/\s+/).reverse().find((x) => !AUX.has(x.toLowerCase().replace(/’/g, "'")));
     // глагол в форме времени: left → leave, driving → drive (а не «налево», «вождение»)
     const lw = main && main.toLowerCase().replace(/’/g, "'");
-    const vb = lw && (irr(c).get(lw) || (/(ing|ed)$/.test(lw) ? bases(c, lw).slice(1).find((x) => c.byText.has(x) || GLOSS[x]) : null));
+    const vb = lw && (irr(c).get(lw) || (/(ing|ed)$/.test(lw) ? bases(c, lw).slice(1).find((x) => c.byText.has(x) || gl(x)) : null));
     const r = main ? lookup(vb || main, lang, false) : null;
     return { word: token.trim(), base: r && (vb || r.base || lw), tr: r ? r.tr : '' };
   }
@@ -128,8 +128,8 @@ export function lookup(token, lang, atStart, ctx) {
   const l = lemma(c, w);
   if (l && c.byText.has(l)) { const e = c.byText.get(l); return { word: token, base: l !== w ? l : '', tr: first(e.tr[lang] || e.tr.uk) }; }
   if (l && FW[l]) return { word: token, base: l !== w ? l : '', tr: FW[l][lang] || FW[l].uk };
-  const gk = GLOSS[w] ? w : l && GLOSS[l] ? l : null;
-  if (gk) return { word: token, base: gk !== w ? gk : '', tr: GLOSS[gk][lang === 'ru' ? 1 : 0] };
+  const gk = gl(w) ? w : l && gl(l) ? l : null;
+  if (gk) return { word: token, base: gk !== w ? gk : '', tr: gl(gk)[lang === 'ru' ? 1 : 0] };
   if (/^[A-Z]/.test(raw) && !atStart) return { word: token, tr: lang === 'ru' ? 'имя собственное' : 'власна назва' };
   return { word: token, tr: '' };
 }

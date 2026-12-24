@@ -1,5 +1,6 @@
 // Языки, которые можно учить. Новый язык = папка src/content/<код>/ (pack.js + words.tsv) и ОДНА строка в COURSES.
 import en from './en/pack.js';
+import { loadUk, britishRow } from './variant.js';
 import lv from './lv/pack.js';   // латышский — включён 11.12.2026 (A1 полностью)
 
 export const COURSES = [en, lv];
@@ -39,13 +40,13 @@ export const tri = (r, base, en = r[base]) => {
 export const exShown = (w) => w.ex.slice(0, Math.max(1, String((w.tr && (w.tr.uk || w.tr.ru)) || '').split(';').length));
 
 function wordFromRow(r, seen) {
-  let id = r.id || r.word;
+  let id = r.id || r._id || r.word;
   while (seen.has(id)) id += '+';
   seen.add(id);
   // по примеру на каждое значение перевода (через «;»), в том же порядке; до четырёх (example3 — с 26.11.2026, example4 — с 09.12.2026)
   const ex = [tri(r, 'example'), tri(r, 'example2'), tri(r, 'example3'), tri(r, 'example4')].filter((x) => x && x.en);
   return {
-    id, w: r.word, wUk: r.word_uk || '', ipa: r.ipa || '', ipaUk: r.ipa_uk || '', pos: r.pos || '', lvl: r.level, topic: r.topic || '',
+    id, w: r.word, us: r._id && r._id !== r.word ? r._id : '', ipa: r.ipa || '', pos: r.pos || '', lvl: r.level, topic: r.topic || '',
     tr: { uk: r.uk || r.ru, ru: r.ru || r.uk }, ex,
     def: r.def || r.def_uk || r.def_ru ? { en: r.def || '', uk: r.def_uk || r.def_ru || '', ru: r.def_ru || r.def_uk || '' } : null,
     note: r.note_uk || r.note_ru ? { uk: r.note_uk || r.note_ru, ru: r.note_ru || r.note_uk } : null,
@@ -53,10 +54,15 @@ function wordFromRow(r, seen) {
 }
 
 // Загружает слова и группы выбранного языка. Группа без своей таблицы просто не показывается.
-export async function loadCourse(course, groupTypes) {
-  if (course.loaded) return course;
+// variant — «США» или «Британия» (у курса с variants): при смене курс загружается заново.
+export const isLoaded = (course, variant) => !!course.loaded && (!course.variants || course.variant === variant);
+export async function loadCourse(course, groupTypes, variant) {
+  if (isLoaded(course, variant)) return course;
+  const uk = !!course.variants && variant === 'uk';
+  if (uk) await loadUk(new URL(`./${course.id}/uk.tsv`, import.meta.url));
+  const table = async (file, own) => { const rows = await fetchTable(course, file); return uk && !own ? rows.map(britishRow) : rows; };
   const seen = new Set();
-  course.words = (await fetchTable(course, course.files.words)).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
+  course.words = (await table(course.files.words)).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
   course.byId = new Map(course.words.map((w) => [w.id, w]));
   course.byText = new Map();
   for (const w of course.words) if (!course.byText.has(w.w.toLowerCase())) course.byText.set(w.w.toLowerCase(), w);
@@ -64,7 +70,7 @@ export async function loadCourse(course, groupTypes) {
   // Скачиваем таблицы одновременно, а разбираем по порядку, неправильные глаголы — первыми: по ним узнаются формы в примерах
   // (broke down). Раньше порядок зависел от сети, и часть примеров иногда пропадала (24.12.2026).
   const ready = (course.groups || []).filter((g) => groupTypes[g.type] && g.file)
-    .map((g) => ({ g, rows: fetchTable(course, g.file).catch((e) => { console.warn('lalis: group', g.id, e); return null; }) }))
+    .map((g) => ({ g, rows: table(g.file, g.id === 'british-american').catch((e) => { console.warn('lalis: group', g.id, e); return null; }) }))
     .sort((a, b) => (b.g.type === 'irregular') - (a.g.type === 'irregular'));
   for (const { g, rows: wait } of ready) {
     try {
@@ -75,6 +81,6 @@ export async function loadCourse(course, groupTypes) {
     } catch (e) { console.warn('lalis: group', g.id, e); }
   }
   course.groupList.sort((a, b) => course.groups.indexOf(a) - course.groups.indexOf(b));
-  course.loaded = true;
+  course.loaded = true; course.variant = variant;
   return course;
 }

@@ -6,7 +6,7 @@
 import { html, useState, useEffect, useLayoutEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, PREVIEW } from '../content/index.js';
-import { t, UI_NAMES, num, uiLang } from '../i18n/index.js';
+import { t, L, UI_NAMES, num, uiLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
 import { Screen, Title, Button, Icon, IconButton, BigWord, cx } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
@@ -77,12 +77,17 @@ export function Welcome({ go }) {
 // 1.2 · Яку мову будемо вчити?
 export function Course({ go, back }) {
   const [course, setCourse] = useState(getState().course || CONFIG.defaultCourse);
+  const [variant, setVariant] = useState(progress('en').variant);
   const cards = [...COURSES, ...PREVIEW.filter((x) => !COURSES.some((c) => c.id === x.id))];
+  // у английского две строки: США и Британия (24.12.2026)
+  const rows = cards.flatMap((c) => (feature('englishVariant') && c.variants ? c.variants.map((v) => ({ c, v })) : [{ c }]));
+  const on = (r) => r.c.id === course && (!r.v || r.v.id === variant);
   const real = (id) => (COURSES.some((c) => c.id === id) ? id : CONFIG.defaultCourse);
   return html`<${Start} n=${2} onBack=${back} big=${cards.find((c) => c.id === course).code} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')}
-    bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); }); go('level'); }} />`}>
-    ${cards.map((c) => html`<${StartRow} key=${c.id} flag=${html`<${Flag} course=${c} size=${40} />`} title=${c.name} on=${c.id === course} onClick=${() => setCourse(c.id)}
-      sub=${(c.words || c.count) && `${num(Math.floor((c.words ? c.words.length : c.count) / 100) * 100)}+ ${t('pl.words.2')}`} />`)}
+    bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); if (rows.some((r) => r.v && r.c.id === course)) progress(course).variant = variant; }); go('level'); }} />`}>
+    ${rows.map((r) => html`<${StartRow} key=${r.c.id + (r.v ? r.v.id : '')} flag=${html`<${Flag} course=${r.c} variant=${r.v && r.v.id} size=${40} />`} title=${r.c.name} on=${on(r)}
+      onClick=${() => { setCourse(r.c.id); if (r.v) setVariant(r.v.id); }}
+      sub=${[r.v && L(r.v.name), (r.c.words || r.c.count) && `${num(Math.floor((r.c.words ? r.c.words.length : r.c.count) / 100) * 100)}+ ${t('pl.words.2')}`].filter(Boolean).join(' · ')} />`)}
   </${Start}>`;
 }
 
