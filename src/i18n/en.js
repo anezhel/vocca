@@ -26,10 +26,9 @@ export default {
   },
   practice: { finish: 'Finish' },   // экран “Що тренуємо” убран 22.12.2026 — осталась только “Закінчити” на итоге занятия
   onboarding: {
-    uiHint: 'Set from your phone’s language. You can change it in Profile.', courseTitle: 'Which language', courseTitle2: 'shall we learn?',
-    hello: 'Hi!', setup: 'Let’s set up Lalis', uiLang: 'Interface language',
+    courseTitle: 'Which language', courseTitle2: 'shall we learn?',
+    hello: 'Hi', setup: 'Choose your', uiLang: 'interface language',
     levelTitle: 'What’s your', levelTitle2: 'level?', levelA: 'Starting from zero', levelAsub: 'First words and phrases', levelB: 'I know the basics', levelBsub: 'I can keep a conversation going', levelC: 'I’m fluent', levelCsub: 'I need rare words and nuances',
-    levelHint: 'You can change levels in Profile.',
     terms: 'By continuing, you accept the {privacy}', privacyLink: 'Privacy policy',
   },
   today: {

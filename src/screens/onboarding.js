@@ -8,73 +8,80 @@ import { CONFIG, feature } from '../config.js';
 import { COURSES, PREVIEW } from '../content/index.js';
 import { t, UI_NAMES, num, uiLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
-import { Screen, Title, Button, Icon, IconButton, Counter, cx } from '../ui/kit.js';
+import { Screen, Title, Button, Icon, IconButton, BigWord, cx } from '../ui/kit.js';
+import { Flag } from '../ui/flags.js';
 
 const STEPS = 3;
+// Прогресс: чёрточки вместо «1 / 3» (24.12.2026)
+const Steps = ({ n }) => html`<span class="start-steps" role="img" aria-label=${`${n} / ${STEPS}`}>${Array.from({ length: STEPS }, (_, i) => html`<i key=${i} class=${cx(i < n && 'on')}></i>`)}</span>`;
 const Head = ({ n, onBack, onClose, brand }) => html`<div class="top-bar">
   ${brand ? html`<span class="t-brand-wordmark brand">Lalis</span>`
     : onClose ? html`<${IconButton} icon="close" size=${48} onClick=${onClose} label=${t('common.close')} />`
     : html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
-  <span class="top-bar__mid"></span><${Counter}>${n} / ${STEPS}</${Counter}></div>`;
+  <span class="top-bar__mid"></span><${Steps} n=${n} /></div>`;
 
 // Круглая радиокнопка (один вариант) и квадратный чекбокс (несколько) — Aura/Checkbox
 export const Radio = ({ on }) => html`<span class=${cx('radio', on && 'radio--on')}>${on && html`<${Icon} name="check" size=${16} />`}</span>`;
 export const Check = ({ on }) => html`<span class=${cx('checkbox', on && 'checkbox--on')}>${on && html`<${Icon} name="check" size=${16} />`}</span>`;
 
-// Строка выбора: крупное значение слева, название и подпись, кружок справа (1.1, 1.4, 1.5, 1.6)
-const OptRow = ({ big, unit, title, sub, on, onClick, disabled }) => html`<button class=${cx('opt-row card', on && 'is-on')} onClick=${onClick} disabled=${disabled}>
-  <span class="opt-row__big"><span class="t-number-m">${big}</span>${unit && html`<span class="t-label-12 muted">${unit}</span>`}</span>
-  <span class="opt-row__text"><span class="t-label-16-regular">${title}</span>${sub && html`<span class="t-label-13 muted">${sub}</span>`}</span>
+// Экран первого запуска (24.12.2026, Figma 1.1 A – 1.3 A): яркий градиент своего цвета на каждом шаге, огромное слово,
+// которое меняется вместе с выбором, заголовок по центру и варианты строками. top — цвет верхнего края: им же красим фон
+// страницы, чтобы полоса состояния iPhone продолжала градиент, а не была белой.
+const TOP = { 1: ['#ab8dff', '#3f3470'], 2: ['#ff94cb', '#6b3355'], 3: ['#93e3b4', '#2b5a42'] };
+function Start({ n, big, main, accent, bottom, children, ...head }) {
+  useEffect(() => {
+    const dark = document.documentElement.dataset.mode === 'dark', color = TOP[n][dark ? 1 : 0];
+    const meta = document.querySelector('meta[name="theme-color"]'), was = meta && meta.content;
+    document.body.style.backgroundColor = color; if (meta) meta.content = color;
+    return () => { document.body.style.backgroundColor = ''; if (meta) meta.content = was; };
+  }, []);
+  return html`<${Screen} cls=${'screen--start screen--grey start--' + n} tone="none" bottom=${bottom}>
+    <div class="start-bg" aria-hidden="true"></div>
+    <${Head} n=${n} ...${head} />
+    <div class="start-big" aria-hidden="true" key=${big}><${BigWord} text=${big} cls="t-number-xl" /></div>
+    <${Title} main=${main} accent=${accent} cls="center" />
+    <div class="start-list">${children}</div>
+  </${Screen}>`;
+}
+// Строка выбора: флаг (если есть), название и подпись, кружок справа
+const StartRow = ({ flag, title, sub, on, onClick }) => html`<button class=${cx('start-row', on && 'is-on', flag && 'start-row--flag')} aria-pressed=${on} onClick=${onClick}>
+  ${flag}<span class="start-row__text"><span class="t-label-17">${title}</span>${sub && html`<span class="t-label-13 muted">${sub}</span>`}</span>
   <${Radio} on=${on} /></button>`;
 
 // 1.1 · Мова інтерфейсу
-const UI_CODE = { uk: 'UA', ru: 'RU', en: 'EN' };
-const UI_SUB = { uk: 'Інтерфейс українською', ru: 'Интерфейс на русском', en: 'Interface in English' };
 export function Welcome({ go }) {
   // Адреса на сайте пока нет — политика открывается своей страницей. «Условия использования» вернуть сюда, когда будет их текст
   const privacy = CONFIG.links.privacy ? html`<a href=${CONFIG.links.privacy} target="_blank" rel="noopener">${t('onboarding.privacyLink')}</a>`
     : html`<button class="terms__link" onClick=${() => go('settings-privacy')}>${t('onboarding.privacyLink')}</button>`;
   const terms = t('onboarding.terms', { privacy: '\u0002' }).split(/(\u0002)/).map((p) => (p === '\u0002' ? privacy : p));
-  // Кнопка над мелким текстом про условия (как в макете 1.1; просьба дизайнера, 06.12.2026)
-  return html`<${Screen} tone="cool" bottom=${html`<${Button} variant="dark" label=${t('common.continue')} onClick=${() => go('course')} />
+  return html`<${Start} n=${1} brand big=${t('onboarding.hello')} main=${t('onboarding.setup')} accent=${t('onboarding.uiLang')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => go('course')} />
       <p class="t-label-12 muted terms">${terms}</p>`}>
-    <${Head} n=${1} brand />
-    <${Title} main=${t('onboarding.hello')} accent=${t('onboarding.setup')} />
-    <div class="t-overline overline">${t('onboarding.uiLang')}</div>
-    <div class="opt-list">${CONFIG.uiLanguages.filter((c) => c !== 'system').map((code) => html`<${OptRow} key=${code} big=${UI_CODE[code]} title=${UI_NAMES[code]} sub=${UI_SUB[code]}
-      on=${uiLang() === code} onClick=${() => update((st) => { st.ui = code; })} />`)}</div>
-    <p class="t-label-13 muted ob-hint">${t('onboarding.uiHint')}</p>
-  </${Screen}>`;
+    ${CONFIG.uiLanguages.filter((c) => c !== 'system').map((code) => html`<${StartRow} key=${code} title=${UI_NAMES[code]} on=${uiLang() === code} onClick=${() => update((st) => { st.ui = code; })} />`)}
+  </${Start}>`;
 }
 
-// 1.2 · Яку мову будемо вчити? Латышский пока не включён — после выбора всё равно учим английский.
+// 1.2 · Яку мову будемо вчити?
 export function Course({ go, back }) {
-  const s = getState();
-  const [course, setCourse] = useState(s.course || CONFIG.defaultCourse);
+  const [course, setCourse] = useState(getState().course || CONFIG.defaultCourse);
   const cards = [...COURSES, ...PREVIEW.filter((x) => !COURSES.some((c) => c.id === x.id))];
   const real = (id) => (COURSES.some((c) => c.id === id) ? id : CONFIG.defaultCourse);
-  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); }); go('level'); }} />`}>
-    <${Head} n=${2} onBack=${back} />
-    <${Title} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')} />
-    <div class="course-cards">${cards.map((c) => html`<button class=${cx('course-card', 'card', c.id === course && 'course-card--on')} onClick=${() => setCourse(c.id)}>
-      <${Radio} on=${c.id === course} />
-      <span class="t-number-l">${c.code}</span><span class="t-label-16-strong">${c.name}</span>
-      ${(c.words || c.count) && html`<span class="t-label-13">${num(Math.floor((c.words ? c.words.length : c.count) / 100) * 100)}+ ${t('pl.words.2')}</span>`}</button>`)}</div>
-  </${Screen}>`;
+  return html`<${Start} n=${2} onBack=${back} big=${cards.find((c) => c.id === course).code} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')}
+    bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); }); go('level'); }} />`}>
+    ${cards.map((c) => html`<${StartRow} key=${c.id} flag=${html`<${Flag} course=${c} size=${40} />`} title=${c.name} on=${c.id === course} onClick=${() => setCourse(c.id)}
+      sub=${(c.words || c.count) && `${num(Math.floor((c.words ? c.words.length : c.count) / 100) * 100)}+ ${t('pl.words.2')}`} />`)}
+  </${Start}>`;
 }
 
 // 1.3 · Рівень: какие слова показывать первыми. Поменять можно в «Профиле» → «Рівні»
 const START = [['A', ['A1', 'A2']], ['B', ['B1', 'B2']], ['C', ['C1', 'C2']]];
 export function Level({ go, back }) {
   const [pick, setPick] = useState('A');
-  const next = () => { update(() => { progress().levels = START.find(([k]) => k === pick)[1]; }); paywallOrFinish(go); };
-  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.continue')} onClick=${next} />`}>
-    <${Head} n=${3} onBack=${back} />
-    <${Title} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')} />
-    <div class="opt-list">${START.map(([k, l]) => html`<${OptRow} key=${k} big=${l[0]} title=${t('onboarding.level' + k)} sub=${t('onboarding.level' + k + 'sub')}
-      on=${pick === k} onClick=${() => setPick(k)} />`)}</div>
-    <p class="t-label-13 muted ob-hint">${t('onboarding.levelHint')}</p>
-  </${Screen}>`;
+  const levels = START.find(([k]) => k === pick)[1];
+  const next = () => { update(() => { progress().levels = levels; }); paywallOrFinish(go); };
+  return html`<${Start} n=${3} onBack=${back} big=${levels[0]} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')}
+    bottom=${html`<${Button} label=${t('common.continue')} onClick=${next} />`}>
+    ${START.map(([k]) => html`<${StartRow} key=${k} title=${t('onboarding.level' + k)} sub=${t('onboarding.level' + k + 'sub')} on=${pick === k} onClick=${() => setPick(k)} />`)}
+  </${Start}>`;
 }
 
 // 1.6a · Свій час: колесо часов и минут (шаг 5 минут), «Застосувати»
