@@ -13,7 +13,7 @@ import { t, L, pn } from '../i18n/index.js';
 import { update, progress, getState } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, Pill, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, Pill, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord } from '../ui/kit.js';
 import { GroupDone } from './done.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
@@ -134,7 +134,7 @@ function VerbForms({ course, v, lang }) {
     <div class="card word-main">
       <div class="word-main__top"><${LevelTag} lvl=${lvl} size="m" /><${Overline}>${t('verbs.irregular')}</${Overline}></div>
       <div class="new-head"><div class="new-head__text">
-        <div class="t-word-xl">${cap(word)}</div>
+        <${BigWord} text=${cap(word)} />
         ${v.ipa[0] && html`<div class="t-label-16-regular muted">/${v.ipa[0]}/</div>`}</div>
         <${SpeakButton} text=${word} lang=${lang} /></div>
       <div class="t-translation-m tr">${cap(L(v.tr))}</div>
@@ -283,7 +283,7 @@ function Trainer({ course, group, back, toast }) {
     <${TopBar} onClose=${back} total=${n} done=${i + (checked ? 1 : 0)} count=${`${i + 1} / ${n}`} />
     <div class="card drill-card" aria-label=${t('drill.task')}>
       <div class="drill-card__head"><div class="drill-card__text">
-        <span class="t-word-xl">${v[FORMS[given]]}</span><span class="t-translation-m muted">${L(v.tr)}</span></div>
+        <${BigWord} text=${v[FORMS[given]]} /><span class="t-translation-m muted">${L(v.tr)}</span></div>
         <${SpeakButton} text=${v[FORMS[given]].replace(' / ', ', ')} lang=${lang} /></div>
       <div class="drill-slots">${['V1', 'V2 · Past', 'V3'].map((head, f) => {
         const k = blanks.indexOf(f);

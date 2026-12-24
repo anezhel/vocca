@@ -8,7 +8,7 @@ import { getState } from '../core/store.js';
 import { startLesson, answer, reanswer, finishLesson, learnPrefs } from '../core/session.js';
 import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines, BigWord } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 // Ссылка «Граматика» под примером — только у курса с грамматикой (у латышского её пока нет, 11.12.2026)
 const gramOn = () => !!getCourse(getState().course).grammar;
@@ -130,7 +130,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
         ${/* у нового слова рядом с уровнем подписи нет — только тег (решение дизайнера, 03.12.2026); у повторения «ПОВТОРЕННЯ» осталось */ ''}
         <div class="word-main__top"><${LevelTag} lvl=${w.lvl} size="m" />${!isNew && html`<${Overline}>${t('lesson.cardReview')}</${Overline}>`}</div>
         <div class="new-head"><div class="new-head__text">
-          <div class="t-word-xl">${word.charAt(0).toUpperCase() + word.slice(1)}</div>
+          <${BigWord} text=${word.charAt(0).toUpperCase() + word.slice(1)} />
           ${ipaOf(course, w) && html`<div class="t-label-16-regular muted">/${ipaOf(course, w)}/</div>`}</div>
           <${SpeakButton} text=${word} lang=${lang} /></div>
         <div class="t-translation-m tr"><${TrLines} text=${L(w.tr)} cap /></div>
