@@ -31,7 +31,7 @@ export default {
   },
   today: {
     statLearned: 'выучено слов', passed: 'Слов сегодня\nпройдено', statStreak: '{d} подряд', statCourse: 'курса',
-    groupsSub: 'Подборки слов и упражнения',
+    groupsSub: 'Слова и упражнения',
     about: '≈ {n} {u}',
     learnWords: 'Учить слова', groupsOther: 'Другие подборки',
     collectionsShort: 'Подборки', trainerSub: '10 заданий', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',

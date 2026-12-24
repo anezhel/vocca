@@ -31,7 +31,7 @@ export default {
   },
   today: {
     statLearned: 'вивчено слів', passed: 'Слів сьогодні\nпройдено', statStreak: '{d} поспіль', statCourse: 'курсу',
-    groupsSub: 'Добірки слів і вправи',
+    groupsSub: 'Слова та вправи',
     about: '≈ {n} {u}',
     learnWords: 'Вчити слова', groupsOther: 'Інші добірки',
     collectionsShort: 'Добірки', trainerSub: '10 завдань', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',

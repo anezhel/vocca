@@ -32,7 +32,7 @@ export default {
   },
   today: {
     statLearned: 'words learned', passed: 'Words done\ntoday', statStreak: '{d} in a row', statCourse: 'of the course',
-    groupsSub: 'Word collections and exercises',
+    groupsSub: 'Words and exercises',
     about: '≈ {n} {u}',
     learnWords: 'Learn words', groupsOther: 'Other collections',
     collectionsShort: 'Collections', trainerSub: '10 tasks', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',

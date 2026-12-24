@@ -383,8 +383,8 @@ button.card { width: 100%; text-align: left; }
 .link { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Тост ── */
-.toast { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); max-width: 360px;
-  background: var(--bg-inverse); color: var(--text-on-inverse); padding: var(--space-12) 18px; border-radius: var(--radius-full); font-size: 14px; font-weight: 500; text-align: center; animation: up .25s; }
+.toast { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); width: max-content; max-width: min(360px, calc(100vw - 40px));
+  background: var(--bg-inverse); color: var(--text-on-inverse); padding: var(--space-12) 18px; border-radius: var(--radius-24); font-size: 14px; font-weight: 500; text-align: center; animation: up .25s; }
 /* Тост сверху (21.12.2026): белая карточка с тенью. «Уже знаю» — вертикально: большой зелёный круг с галочкой, текст, серая кнопка «Отменить».
    Анимация: карточка выезжает сверху → круг «выпрыгивает» → галочка дорисовывается → раскрываются текст и кнопка. */
 .toast--top { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 8px); width: max-content; max-width: calc(100vw - 32px);
