@@ -104,7 +104,7 @@ export function Rail({ course, section, title, go, rail, first }) {
   const tiles = tilesOf(course, section);
   if (!tiles.length) return null;
   return html`<section class="rail-wrap">
-    <div class="rail-head"><h2 class="t-title-l rail-title">${title}</h2><span class="t-label-13 muted">${pn(tiles.length, section === 'words' ? 'topics' : 'levels')}</span></div>
+    <h2 class="t-title-l rail-title">${title}</h2>
     <div class="rail" ref=${ref} onScroll=${(e) => { rail[section] = e.currentTarget.scrollLeft; }}>
       ${first && html`<${Tile} key="first" x=${first.x} big onClick=${first.run} />`}
       ${tiles.map((x) => html`<${Tile} key=${x.id} x=${x} big onClick=${() => go('topic', { section, id: x.id })} />`)}

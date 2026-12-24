@@ -885,8 +885,7 @@ button.card { width: 100%; text-align: left; }
 .tile--act .tile__text { margin-top: auto; }
 /* «Лента»: карточка 286 × 184, зазор 10, следующая выглядывает справа; ряд — до краёв экрана */
 .rail-wrap { display: flex; flex-direction: column; gap: var(--space-12); }
-.rail-head { display: flex; align-items: center; justify-content: space-between; }
-.rail-title { margin: 0; font-size: 20px; line-height: 24px; }
+.rail-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 24px; }
 .rail { display: flex; gap: var(--space-10); margin: 0 calc(var(--layout-screen-x) * -1); padding: 0 var(--layout-screen-x); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;   /* overflow-y: hidden — ряд не двигается по вертикали */
   scroll-snap-type: x mandatory; scroll-padding: 0 var(--layout-screen-x); scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
