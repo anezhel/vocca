@@ -35,7 +35,7 @@ export default {
   today: {
     morning: 'Доброго ранку!', day: 'Доброго дня!', evening: 'Доброго вечора!', night: 'Доброї ночі!',
     timeTo: 'Час повторити слова', allDone: 'На сьогодні все', noLevels: 'Обери рівні слів',
-    levelTitle: 'Твій рівень — {lvl}', levelText: 'Вивчено {p}% слів цього рівня.', noLevelTitle: 'Рівень ще не визначено', noLevelText: 'Вивчених слів поки замало. Рівень з’явиться, коли буде вивчено 80% слів одного з рівнів.', yourLevel: 'твій рівень', statLearned: 'вивчено слів', passed: 'Слів сьогодні\nпройдено', statStreak: '{d} поспіль', statCourse: 'курсу',
+    yourLevel: 'твій рівень', statLearned: 'вивчено слів', passed: 'Слів сьогодні\nпройдено', statStreak: '{d} поспіль', statCourse: 'курсу',
     groupsSub: 'Добірки слів і вправи', learnedShort: 'Вивчено',
     about: '≈ {n} {u}', review: '{n} повторити', fresh: '+{n} нових',
     learnNew: 'Вчити нові слова', learnWords: 'Вчити слова', myLevel: 'Мій рівень', repeatWords: 'Повторити слова', groupsLearning: 'В процесі', groupsNew: 'Нові', groupsDone: 'Пройдені', groupsOther: 'Інші добірки', statsRepeated: 'Повторено слів', statsLearned: 'Додано у вивчені', statsSub: 'Статистика по днях',

@@ -5,7 +5,7 @@ import { COURSES, LEVELS } from '../content/index.js';
 import { t, L, UI_NAMES, pn } from '../i18n/index.js';
 import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
-import { ttsLang, variantOf } from '../core/words.js';
+import { ttsLang, variantOf, flagOf } from '../core/words.js';
 import { learnedStats } from '../core/stats.js';
 import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon, cx } from '../ui/kit.js';
 import { Wheel } from './onboarding.js';
@@ -246,15 +246,13 @@ export function PrivacyPage({ back }) {
 
 // Аккаунт и статистика вверху настроек (10.12.2026, по образцу дизайнера; Figma 4.2). Аккаунтов пока нет (база данных отложена) —
 // «Увійти» показывает тост. Статистика сворачивается: свёрнута — карточка курса с «колодой» под ней, развёрнута — курс и «Додати мову».
-const FLAGS = { us: '🇺🇸', uk: '🇬🇧', lv: '🇱🇻' };   // по варианту языка, у латышского вариантов нет — по курсу (11.12.2026)
 function AccountBlock({ course, toast }) {
   const s = getState();
   const open = s.statsOpen !== false;
   const total = course.words.length, learned = learnedStats(course).inCourse;
   const v = total && learned ? (learned / total) * 100 : 0;
   const pct = v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`;
-  const flag = FLAGS[(variantOf(course) || {}).id] || FLAGS[course.id] || '🌐';
-  const courseCard = html`<div class="card lang-card"><span class="lang-card__flag">${flag}</span>
+  const courseCard = html`<div class="card lang-card"><span class="lang-card__flag">${flagOf(course)}</span>
     <span class="t-label-16-strong grow">${course.name}</span><span class="t-label-16-strong">${pct}</span></div>`;
   return html`<button class="account-row" onClick=${() => toast && toast(t('settings.accountSoon'))}>
       <span class="ib ib--grey" style="--ib:64px"><${Icon} name="user" size=${28} /></span>
