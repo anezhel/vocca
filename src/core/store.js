@@ -95,7 +95,8 @@ export function flush() {
     try { put(); } catch (e2) { console.warn('lalis: cannot save', e2); }
   }
 }
-const save = () => { dirty = true; clearTimeout(timer); timer = setTimeout(flush, 200); };
+// Полсекунды — чтобы запись большого прогресса не попадала на движение карточки; при уходе со страницы сохраняем сразу (ниже)
+const save = () => { dirty = true; clearTimeout(timer); timer = setTimeout(flush, 500); };
 const emit = () => subs.forEach((f) => f());
 
 export function update(fn) { fn(state); save(); emit(); }
