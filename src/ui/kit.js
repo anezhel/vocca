@@ -600,7 +600,8 @@ const NavItems = ({ items, cls, set }) => [...items.map(([name, icon]) => html`<
   <span class="nav__label">${t('nav.' + name)}</span></span>`), set && html`<span key="set" class="nav__set-slot"></span>`];
 
 export function Nav({ active, onNav, tabs }) {
-  const items = TABS.filter(([n]) => tabs.includes(n));
+  // «Профіль» / «Профиль» — человечек, английские Settings — шестерёнка (24.12.2026)
+  const items = TABS.filter(([n]) => tabs.includes(n)).map(([n, i]) => [n, n === 'settings' && uiLang() !== 'en' ? 'user' : i]);
   const hasSet = false;   // отдельной капсулы настроек больше нет — это вкладка (10.12.2026)
   const idx = items.findIndex(([n]) => n === active);   // -1 — открыты «Налаштування»: пузырька в капсуле нет
   const barRef = useRef(null), bubRef = useRef(null), lensRef = useRef(null), st = useRef(null);
