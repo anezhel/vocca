@@ -495,7 +495,8 @@ button.card { width: 100%; text-align: left; }
 .today-head .level-chip { flex: none; }
 .screen--today .title { margin: 0; }
 .screen--today .cta-wrap { margin-top: 0; }
-.screen--today .hero--today { margin-top: -14.5px; }   /* верх цифр — на одной линии с верхом заголовка «Слова» (11.12.2026) */
+.screen--today .hero--today { margin-top: -62px; }   /* верх цифр — на одной линии с верхом чипа уровня (24.12.2026; было -14.5, по заголовку «Слова») */
+.screen--today .today-head { position: relative; z-index: 1; }   /* чип над строкой с числом — нажимается */
 
 /* 04 · Групи слів: заголовок над блоками «В процесі», «Нові», «Пройдені»; группы — через тонкую линию */
 /* «Мій рівень A2» справа от логотипа: текст и белый тег уровня; ведёт к выбору уровней */
@@ -921,7 +922,7 @@ button.card { width: 100%; text-align: left; }
 [data-mode="dark"] .colls-wrap .choice-row.is-open + .colls { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
 
 /* Список темы или уровня (23.12.2026, Figma 2.1f, 2.1g): слева кольцо прогресса 32, название 16, подпись 14 */
-.topic-list { padding: var(--space-4) var(--space-16); }
+.topic-list { padding: var(--space-4) var(--space-16); box-shadow: none; }
 .topic-row { min-height: 65px; padding: var(--space-12) 0; }
 .prog { flex: none; width: 32px; height: 32px; }
 .prog circle { fill: none; stroke: var(--bg-surface-3); stroke-width: 4; }
