@@ -35,7 +35,6 @@ const MK = {
   past: { with: ['PAST', 'PAST_DO', 'PASTC', 'PASS_PAST', 'BE'], t: U('«{m}» — вказує на минуле.', '«{m}» — указывает на прошлое.') },
   perf: { with: ['PP', 'PPC'], t: U('«{m}» — типове слово для Present Perfect.', '«{m}» — типичное слово для Present Perfect.') },
 };
-const sfx = (w) => (/(ss|sh|ch|x|z|o)es$/i.test(w) ? '-es' : /[^aeiou]ies$/i.test(w) ? '-ies (y → ies)' : '-s');
 const BEN = { am: 'am', "'m": 'am', is: 'is', "'s": 'is', are: 'are', "'re": 'are', was: 'was', were: 'were' };
 const NG = { can: 'can’t', could: 'couldn’t', must: 'mustn’t', should: 'shouldn’t', would: 'wouldn’t', may: 'may not', might: 'might not', shall: 'shall not' };
 

@@ -7,7 +7,7 @@ import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { learnedStats } from '../core/stats.js';
-import { Screen, Title, TopBar, SettingsRow, PickSheet, Sheet, SheetHead, ApplyButton, ConfirmSheet, Button, Icon, cx } from '../ui/kit.js';
+import { Screen, Title, TopBar, SettingsRow, ConfirmSheet, Button, Icon, cx } from '../ui/kit.js';
 import { Wheel } from './onboarding.js';
 import { KINDS } from './word-menu.js';
 import { Flag } from '../ui/flags.js';

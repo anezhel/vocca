@@ -116,11 +116,7 @@ button.card { width: 100%; text-align: left; }
 /* Лист белый, варианты в нём — светло-серые без тени, через 4 (решение дизайнера, 20.11.2026; макеты 4.2a, 4.2b, 1.6a) */
 .sheet .card, .sheet .pick { background: var(--bg-surface-2); box-shadow: none; }
 .sheet .pick-list, .sheet .opt-list { gap: var(--space-4); }
-.sheet .opt-toggle { margin-bottom: var(--space-4); }
-/* Кнопка и шапка листа не сжимаются; не влезает — прокручивается только список (.sheet__scroll), кнопка остаётся внизу */
 .sheet > * { flex-shrink: 0; }
-.sheet > .sheet__scroll { flex-shrink: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.sheet > div.sheet__scroll:not(.pick-list) { display: flex; flex-direction: column; gap: var(--space-14); }
 .modal-wrap { position: fixed; z-index: 50; inset: 0; background: var(--bg-dim); display: flex; align-items: center; justify-content: center; padding: var(--space-20); animation: fade .2s; }
 .modal { width: 100%; max-width: 390px; background: var(--bg-surface); border-radius: var(--radius-32); padding: var(--space-24); display: flex; flex-direction: column; align-items: center; gap: var(--space-16); text-align: center; animation: pop .2s ease-out; }
 @keyframes pop { from { transform: scale(.94); opacity: 0; } }
@@ -130,7 +126,6 @@ button.card { width: 100%; text-align: left; }
 .pick { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-14) var(--space-16); border-radius: var(--radius-20); background: var(--bg-surface); width: 100%; }
 .pick__text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .radio { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-radio); background: var(--bg-surface); display: grid; place-items: center; flex: none; }
-.radio--box { border-radius: var(--radius-8); }
 .radio--on { background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-on-inverse); }
 
 /* ── Aura/Tab bar v2 (19.11.2026): стеклянная капсула на ширину контента (экран минус поля 20 + 20) — вкладки делят ширину
@@ -175,7 +170,6 @@ button.card { width: 100%; text-align: left; }
 .settings-note { margin: var(--space-10) var(--space-20) 0; color: var(--text-secondary); }   /* подпись под карточкой (4.2f) */
 .srow__check { width: 20px; height: 20px; color: var(--text-primary); display: grid; flex: none; }   /* выбранный вариант на странице настроек (09.12.2026) */
 .srow__glyph { font-size: 17px; font-weight: 500; line-height: 1; color: var(--text-primary); }   /* значок добірки (≈, ↔, +, V) — «Показувати до слова» */
-.danger-btn { padding: 18px; text-align: center; background: var(--bg-danger); color: var(--text-danger); box-shadow: none; margin-top: var(--space-8); }
 .version { margin-top: var(--space-4); }
 
 /* ── Aura/Word row и списки ── */
@@ -437,8 +431,7 @@ button.card { width: 100%; text-align: left; }
 .new-head > .ib, .drill-card__head > .ib { margin-top: 2px; } /* по верху слова Word/XL */
 .new-head__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .new-head__text .overline { margin: 0; }
-.word-main__top .level-tag { height: 28px; padding: 0 12px; font-size: 14px; font-weight: 600; }
-.word-main__top .level-tag { height: 24px; padding: 0 10px; }   /* в карточке слова поля метки на 2 меньше со всех сторон (06.12.2026; было 28 / 12) */
+.word-main__top .level-tag { height: 24px; padding: 0 10px; font-size: 14px; font-weight: 600; }   /* в карточке слова поля метки на 2 меньше со всех сторон (06.12.2026; было 28 / 12) */
 .word-pair__link { position: relative; z-index: 2; align-self: center; margin: -18px 0; height: 28px; padding: 0 12px; display: inline-flex; align-items: center;
   border-radius: var(--radius-full); background: var(--bg-inverse); color: var(--text-on-inverse); }
 .syn-card { padding: 22px var(--space-20); border-radius: var(--radius-28); }
@@ -491,9 +484,9 @@ button.card { width: 100%; text-align: left; }
 .screen--today .screen__content { gap: var(--space-20); }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
 .today-head { display: flex; align-items: flex-start; justify-content: flex-end; height: 30px; }
-/* Язык, который учат: белая капсула 36 с круглым флагом 24 и кодом; верх — на линии с верхом числа */
-.course-chip { flex: none; height: 36px; display: flex; align-items: center; gap: var(--space-8); padding: 0 var(--space-12) 0 var(--space-6); border-radius: var(--radius-full);
-  background: var(--bg-nav); color: var(--text-primary); font-size: 14px; font-weight: 600; }
+/* Язык, который учат: белая капсула 24 с круглым флагом 16 и кодом; верх — на линии с верхом числа (24.12.2026: в 1,5 раза меньше, было 36 / 24) */
+.course-chip { flex: none; height: 24px; display: flex; align-items: center; gap: 5px; padding: 0 var(--space-8) 0 var(--space-4); border-radius: var(--radius-full);
+  background: var(--bg-nav); color: var(--text-primary); font-size: 11px; font-weight: 600; }
 .flag { display: block; flex: none; border-radius: 50%; background: var(--bg-surface-3); }
 .screen--today .cta-wrap { margin-top: 0; }
 .screen--today .hero--today { margin-top: -62px; margin-bottom: -10.5px; }   /* от низа цифры до плашек — 20, как от плашек до «Учить слова» (24.12.2026) */
@@ -544,7 +537,6 @@ button.card { width: 100%; text-align: left; }
 .opt-row__big { width: 96px; flex: none; display: flex; flex-direction: column; }
 .opt-row__big .t-number-m { line-height: 1; }
 .opt-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.opt-toggle { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16) var(--space-16) var(--space-16) var(--space-20); border-radius: var(--radius-24); margin-bottom: var(--space-10); }
 .ob-hint { margin-top: var(--space-4); }
 /* 1.6: превью уведомления */
 /* 1.6a: колесо часов и минут */
@@ -593,7 +585,7 @@ button.card { width: 100%; text-align: left; }
 /* раскрытая тема: под заголовком линии нет (25.11.2026), отступ сохранён — до первой добірки 18 (12 + 6), между добірками 24, снизу 24 */
 
 /* 4.2: «Скинути прогрес» — розовая карточка с белым кружком */
-.danger-btn { display: flex; align-items: center; justify-content: center; gap: var(--space-8); padding: var(--space-20) var(--space-16); }   /* корзина и текст по центру, красные (11.12.2026, Figma 4.2) */
+.danger-btn { margin-top: var(--space-8); background: var(--bg-danger); color: var(--text-danger); box-shadow: none; display: flex; align-items: center; justify-content: center; gap: var(--space-8); padding: var(--space-20) var(--space-16); }   /* корзина и текст по центру, красные (11.12.2026, Figma 4.2) */
 
 .note-text + .note-text { margin-top: var(--space-12); }   /* отступ между словами с пояснениями (29.11.2026) */
 .note-text b { font-weight: 600; }   /* слово в начале строки пояснення (25.11.2026) */
@@ -786,7 +778,6 @@ button.card { width: 100%; text-align: left; }
 /* Экран правила (11.12.2026): название → перевод в 1,5 раза ближе (11 → 7), под переводом до края — 39 (было 26);
    остальные карточки — сверху и снизу 27 (было 18), по бокам 20, как у карточки правила */
 .rule .word-main { padding-top: 19px; padding-bottom: 20px; }   /* над меткой уровня 19 (12.12.2026; было 24) */   /* перевод → край карточки 20 (12.12.2026; было 39) */
-.rule .word-main .t-translation-m { margin-top: -9px; }
 .rule .card--pad { padding-top: 27px; padding-bottom: 27px; }
 .rule .rule-kind.card--pad { padding-top: 12px; padding-bottom: 18px; }   /* виды предложений: сверху 12 (21.12.2026; было 18), снизу 18 */
 .rule-kind__head + .sch { margin-top: -13px; }   /* шеврон → таблица 11 (21.12.2026; было 16, до того 24) */
@@ -825,7 +816,6 @@ button.card { width: 100%; text-align: left; }
 /* чёрные кнопки светлой темы (стрелки, круглые тёмные кнопки, связка «≈ синонимы», подсказка слова) — в тёмной не светлые, а приподнятые серые:
    светлыми остаются только выбранное (чипы, галочки, прогресс) (21.12.2026) */
 [data-mode="dark"] .nav-arrow, [data-mode="dark"] .ib--dark, [data-mode="dark"] .btn--dark, [data-mode="dark"] .rel__chip, [data-mode="dark"] .word-pair__link, [data-mode="dark"] .word-tip { background: var(--bg-raised); color: var(--text-primary); }
-[data-mode="dark"] .backdrop i { opacity: .55; }   /* пятна вверху слабее — цвет только в акцентах (22.12.2026) */
 
 /* ── Тёмная тема по референсам (22.12.2026): чистый чёрный фон без пятен; карточки #1c1c1e с тонкой светлой обводкой
    и лёгким бликом сверху; цвет — только в иконках (цветной квадрат 15 %) и акцентах; главная кнопка — лаймовая заливка ── */

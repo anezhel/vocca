@@ -6,7 +6,6 @@ const KEY = 'vocca:aura:v1';   // ключ прогресса не меняем 
 const fresh = () => ({
   app: 'vocca', v: 2,
   ui: 'system',
-  theme: CONFIG.themes[0],
   appearance: 'system',   // «Тема» (21.12.2026): light · dark · system — как на телефоне
   practice: 'list',       // вид «Практики» (23.12.2026): list «Список» · mosaic «Мозаика» · lenta «Лента»
   course: null,        // какой язык учим (id пакета)
@@ -45,12 +44,7 @@ export function progress(id = state.course) {
   const c = state.courses[id];
   // уровни слов: по умолчанию — все (06.12.2026: шага «Рівні» в онбординге нет, выбор — только в настройках)
   if (!c.levels || !c.levels.length) c.levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-  c.perDay = c.perDay || CONFIG.perDayDefault;
-  c.newPerDay = c.newPerDay || CONFIG.newPerDayDefault;
-  c.newGoal = c.newGoal || CONFIG.newGoalDefault;        // цель на день: новых слов (1.4)
-  c.repeatGoal = c.repeatGoal || CONFIG.repeatGoalDefault; // цель на день: повторений (1.5)
   c.practice = c.practice || null;                        // выбор на «Що тренуємо» (2.2); null — ещё не меняли
-  c.mode = CONFIG.defaultMode; // один ритм для всех; уже выученные слова переходят на него при следующем повторении
   c.variant = c.variant || 'us';
   c.cards = c.cards || {};     // слово → карточка повторения
   c.custom = c.custom || {};   // слова из групп, которых нет в words.tsv

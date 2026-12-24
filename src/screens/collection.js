@@ -62,7 +62,9 @@ export function Collection({ course, route, go, back, toast }) {
   const [enter, setEnter] = useState(null);
   const step = (p, dir) => { setPos(p); setEnter(dir); scrollTo(0, 0); };
   // у правил кнопки «дальше» нет — правило пройдено, как только открыли
-  useEffect(() => { const x = !done && queue[start + pos]; if (rules && x) T(x.g).markSeen(course, x.g, x.item); }, [start, pos, done]);
+  useEffect(() => { const x = !done && queue[start + pos]; if (rules && x) T(x.g).markSeen(course, x.g, x.item);
+    if (tabs && x) route.from = x.item.id;   // из упражнений вернёмся на ту же вкладку
+  }, [start, pos, done]);
   useSwipe(one || tabs ? null : done ? () => { setDone(false); setEnter('left'); scrollTo(0, 0); } : pos > 0 ? () => step(pos - 1, 'left') : null,
     one || tabs || done ? null : () => (pos < far ? step(pos + 1, 'right') : next('right')));   // вперёд — всегда, как «Далі» (25.11.2026)
   const speakOf = (x) => x && x.g.type === 'relation' ? x.item.w : '';   // что озвучить при перелистывании
@@ -97,5 +99,7 @@ export function Collection({ course, route, go, back, toast }) {
         options=${queue.map((x, i) => ({ value: x.item.id, label: (tabLabels && tabLabels[i]) || x.item.name }))} />`}`
     : one ? html`<${TopBar} onClose=${back} />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye=${!rules} />`}
     <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} />
+    ${/* «Проверь себя» внизу каждой страницы теории (24.12.2026): 10 заданий по теме; у времён — по выбранному времени */
+    rules && (course.topics || []).some((x) => x.id === cur.g.topic && x.section !== 'words') && html`<button class="trainer-btn t-label-16-strong" onClick=${() => go('drill', { topic: cur.g.topic })}>${t('today.trainer')}</button>`}
   </${Screen}>`;
 }

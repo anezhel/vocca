@@ -388,25 +388,6 @@ export const SheetHead = ({ title, sub, onClose }) => html`<div class="sheet__he
   <div class="sheet__titles"><div class="t-heading-h2">${title}</div>${sub && html`<div class="t-label-14 muted">${sub}</div>`}</div>
   <${IconButton} icon="close" kind="grey" onClick=${onClose} label=${t('common.close')} /></div>`;
 
-// Лист выбора (настройки, уровни, режим): выбор применяется только кнопкой «Застосувати» —
-// чёрная, без стрелки (Aura/Button primary). Крестик или тап мимо листа — закрыть без изменений.
-export function PickSheet({ title, sub, options, value, onPick, onClose, multi, confirm, allowEmpty }) {
-  const [sel, setSel] = useState(multi ? [...value] : value);
-  const toggle = (v) => (multi ? setSel(sel.includes(v) ? sel.filter((x) => x !== v) : [...sel, v]) : setSel(v));
-  return html`<${Sheet} onClose=${onClose}>
-    <${SheetHead} title=${title} sub=${sub} onClose=${onClose} />
-    <div class="pick-list sheet__scroll">${options.map((o) => {
-      const on = multi ? sel.includes(o.value) : sel === o.value;
-      return html`<button key=${o.value} class=${cx('pick', on && 'pick--on')} onClick=${() => toggle(o.value)}>
-        ${o.lead}<span class="pick__text"><span class="t-label-16-regular">${o.label}</span>${o.sub && html`<span class="t-label-13 muted">${o.sub}</span>`}</span>
-        <span class=${cx('radio', multi && 'radio--box', on && 'radio--on')}>${on && html`<${Icon} name="check" size=${16} />`}</span></button>`;
-    })}</div>
-    <${ApplyButton} label=${confirm} disabled=${multi && !allowEmpty && !sel.length} onClick=${() => { onPick(sel); onClose(); }} />
-  </${Sheet}>`;
-}
-
-// Кнопка «Застосувати» внизу листа выбора — одна на все листы
-export const ApplyButton = ({ label, disabled, onClick }) => html`<${Button} variant="dark" label=${label || t('common.apply')} disabled=${disabled} onClick=${onClick} />`;
 
 // Подтверждение (выйти из занятия, сбросить прогресс)
 // Текст — с переносами строк из перевода (\n); от текста до кнопок 28 (11.12.2026, было 14)

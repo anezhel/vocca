@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Проверка кода на мусор (22.12.2026). Запуск: python3 tools/check-code.py
 Ищет: экспорты, которыми никто не пользуется; CSS-классы, которых нет в коде; ключи текстов, которые есть
-в одном языке и нет в другом (ru / uk / en); t('…'), у которых нет текста. Ничего не меняет — только список.
+в одном языке и нет в другом (ru / uk / en); t('…'), у которых нет текста; лишние импорты и имена внутри файла;
+переменные CSS, иконки и настройки CONFIG, которыми никто не пользуется (24.12.2026). Ничего не меняет — только список.
 Классы, которые собираются из кусков ('dslot--' + состояние), попадают в список «может, не используется» — их смотреть глазами."""
 import glob, json, os, re, subprocess, sys
 
@@ -46,5 +47,26 @@ keys = set(re.findall(r"\bt\('([\w.]+)'\s*[,)]", code))   # только цел�
 pre = lambda k: any('.'.join(k.split('.')[:i]) in L['uk'] for i in range(1, k.count('.') + 2))   # pl.words.2 — элемент списка pl.words
 bad = [k for k in keys if not pre(k) and not any(x.startswith(k + '.') for x in L['uk'])]
 for k in sorted(bad): print(f"   t('{k}') — нет текста"); problems += 1
+
+nocom = lambda s: re.sub(r'^\s*//.*$|\s//\s.*$', '', s, flags=re.M)
+word = lambda n, s: len(re.findall(r'(?<![\w$])' + re.escape(n) + r'(?![\w$])', s))
+print('— Лишние импорты и имена внутри файла:')
+for f, s in js.items():
+    c = nocom(s)
+    names = [n.strip().split(' as ')[-1].strip() for m in re.finditer(r'^import \{([^}]*)\} from', c, flags=re.M) for n in m.group(1).split(',')]
+    names += re.findall(r'^(?:const|let|function) (\w+)', c, flags=re.M)
+    for n in names:
+        if n and word(n, c) <= 1: print(f'   {f}: {n}'); problems += 1
+print('— Переменные CSS, иконки, настройки:')
+styles = css + code
+SCALE = re.compile(r'--(space|radius)-')   # шкала отступов и скруглений — целиком, как в Figma
+for v in sorted(set(re.findall(r'^\s*(--[\w-]+):', css, flags=re.M))):
+    if not SCALE.match(v) and 'var(' + v not in styles and v not in code: print(f'   {v}'); problems += 1
+for n in re.findall(r"^\s+'?([a-z][\w-]*)'?: ", js['src/ui/icons.js'], flags=re.M):
+    if not re.search('[\'"`]' + re.escape(n) + '[\'"`]', code): print(f'   иконка {n}'); problems += 1
+for n in re.findall(r'^  (\w+):', js['src/config.js'], flags=re.M):
+    if n != 'features' and 'CONFIG.' + n not in code: print(f'   CONFIG.{n}'); problems += 1
+for n in re.findall(r'^    (\w+): (?:true|false)', js['src/config.js'], flags=re.M):
+    if f"feature('{n}')" not in code: print(f'   features.{n}'); problems += 1
 
 print('Всё в порядке' if not problems else f'Найдено: {problems}')
