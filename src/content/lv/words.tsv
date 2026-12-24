@@ -39,7 +39,7 @@ iela	noun	A1	city	улица	вулиця	Mūsu iela ir klusa.	Наша улиц
 veikals	noun	A1	city	магазин	магазин	Veikals ir atvērts līdz deviņiem.	Магазин открыт до девяти.	Магазин відчинений до дев’ятої.
 autobuss	noun	A1	city	автобус	автобус	Es braucu uz darbu ar autobusu.	Я езжу на работу на автобусе.	Я їжджу на роботу автобусом.
 mašīna	noun	A1	city	машина	машина	Viņas mašīna ir sarkana.	Её машина красная.	Її машина червона.
-tirgus	noun	A1	shopping	рынок	ринок	Sestdienās mēs ejam uz tirgu.	По субботам мы ходим на рынок.	По суботах ми ходимо на ринок.
+tirgus	noun	A1	shopping	рынок	ринок	Sestdienās mēs ejam uz tirgu.	По субботам мы ходим на рынок.	Щосуботи ми ходимо на ринок.
 skola	noun	A1	study	школа	школа	Mans dēls iet skolā.	Мой сын ходит в школу.	Мій син ходить до школи.
 grāmata	noun	A1	study	книга	книжка	Šī grāmata ir interesanta.	Эта книга интересная.	Ця книжка цікава.
 skolotājs	noun	A1	study	учитель	вчитель	Mūsu skolotājs ir no Liepājas.	Наш учитель из Лиепаи.	Наш учитель із Лієпаї.
@@ -148,10 +148,10 @@ mīļākais	adj	A2	feelings	любимый	улюблений	Pica ir mans mīļ
 hobijs	noun	A2	leisure	хобби	хобі	Mans hobijs ir fotografēšana.	Моё хобби — фотография.	Моє хобі — фотографія.
 peldēt	verb	A2	leisure	плавать	плавати	Vai tu proti peldēt?	Ты умеешь плавать?	Ти вмієш плавати?
 koncerts	noun	A2	leisure	концерт	концерт	Mums ir biļetes uz koncertu.	У нас билеты на концерт.	У нас квитки на концерт.
-gatavot	verb	A2	food	готовить	готувати	Svētdienās ēst gatavo mans vīrs.	По воскресеньям готовит мой муж.	По неділях готує мій чоловік.
+gatavot	verb	A2	food	готовить	готувати	Svētdienās ēst gatavo mans vīrs.	По воскресеньям готовит мой муж.	Щонеділі готує мій чоловік.
 dārzeņi	noun	A2	food	овощи	овочі	Ēd vairāk dārzeņu!	Ешь больше овощей!	Їж більше овочів!
 gaļa	noun	A2	food	мясо	м’ясо	Vai jūs ēdat gaļu?	Вы едите мясо?	Ви їсте м’ясо?
-zivs	noun	A2	food	рыба	риба	Piektdienās mēs ēdam zivi.	По пятницам мы едим рыбу.	По п’ятницях ми їмо рибу.
+zivs	noun	A2	food	рыба	риба	Piektdienās mēs ēdam zivi.	По пятницам мы едим рыбу.	Щоп’ятниці ми їмо рибу.
 varbūt	adv	A2	basics	может быть	можливо	Varbūt rīt.	Может быть, завтра.	Можливо, завтра.
 pietiekami	adv	A2	basics	достаточно	досить	Vai tev ir pietiekami laika?	У тебя достаточно времени?	У тебе досить часу?
 uzticams	adj	B1	qualities	надёжный	надійний	Autobuss nav īpaši uzticams.	Автобус не очень надёжный.	Автобус не дуже надійний.
@@ -202,7 +202,7 @@ uzsvērt	verb	B2	communication	подчёркивать	наголошувати
 vilcināties	verb	B2	communication	колебаться, медлить	вагатися	Nevilcinieties jautāt!	Не стесняйтесь спрашивать!	Не соромтеся питати!
 atzīt	verb	B2	communication	признавать	визнавати	Viņš atzina savu kļūdu.	Он признал свою ошибку.	Він визнав свою помилку.
 pateicīgs	adj	B1	feelings	благодарный	вдячний	Mēs esam pateicīgi par jūsu palīdzību.	Мы благодарны за вашу помощь.	Ми вдячні за вашу допомогу.
-apņēmīgs	adj	B2	feelings	решительный	рішучий	Viņi ir apņēmīgi uzvarēt.	Они настроены победить.	Вони налаштовані перемогти.
+apņēmīgs	adj	B2	feelings	решительный	рішучий	Viņa ir apņēmīga un nepadodas.	Она решительная и не сдаётся.	Вона рішуча й не здається.
 ilgtspējīgs	adj	B2	nature	устойчивый, экологичный	сталий	Mums vajag ilgtspējīgu enerģiju.	Нам нужна экологичная энергия.	Нам потрібна стала енергетика.
 budžets	noun	B2	shopping	бюджет	бюджет	Mums ir ierobežots budžets.	У нас ограниченный бюджет.	У нас обмежений бюджет.
 īrnieks	noun	B2	home	квартиросъёмщик	орендар	Īrniekam jāmaksā par komunālajiem pakalpojumiem.	Квартиросъёмщик платит за коммунальные услуги.	Орендар платить за комунальні послуги.
@@ -296,13 +296,13 @@ draudzene	noun	A1	people	подруга	подруга	Mana draudzene runā latv
 students	noun	A1	study	студент	студент	Viņš ir students.	Он студент.	Він студент.
 skolēns	noun	A1	study	школьник, ученик	школяр, учень	Skolēni raksta testu.	Ученики пишут тест.	Учні пишуть тест.
 uzvārds	noun	A1	people	фамилия	прізвище	Lūdzu, uzrakstiet savu uzvārdu.	Пожалуйста, напишите свою фамилию.	Будь ласка, напишіть своє прізвище.
-vecums	noun	A1	people	возраст	вік	Kāds ir jūsu vecums?	Какой у вас возраст?	Який у вас вік?
+vecums	noun	A1	people	возраст	вік	Kāds ir jūsu vecums?	Какой у вас возраст?	Скільки вам років?
 adrese	noun	A1	people	адрес	адреса	Kāda ir jūsu adrese?	Какой у вас адрес?	Яка у вас адреса?
 valsts	noun	A1	people	страна, государство	країна, держава	No kuras valsts jūs esat?	Из какой вы страны?	З якої ви країни?
 valoda	noun	A1	communication	язык	мова	Latviešu valoda ir skaista.	Латышский язык красивый.	Латиська мова гарна.
 latviski	adv	A1	communication	по-латышски	латиською	Es mazliet runāju latviski.	Я немного говорю по-латышски.	Я трохи розмовляю латиською.
 angliski	adv	A1	communication	по-английски	англійською	Vai jūs runājat angliski?	Вы говорите по-английски?	Ви розмовляєте англійською?
-krieviski	adv	A1	communication	по-русски	російською	Viņš saprot krieviski.	Он понимает по-русски.	Він розуміє російською.
+krieviski	adv	A1	communication	по-русски	російською	Viņš saprot krieviski.	Он понимает по-русски.	Він розуміє російську.
 ķermenis	noun	A1	health	тело	тіло	Sports ir labs ķermenim.	Спорт полезен для тела.	Спорт корисний для тіла.
 acs	noun	A1	health	глаз	око	Viņai ir zilas acis.	У неё голубые глаза.	У неї блакитні очі.
 auss	noun	A1	health	ухо	вухо	Man sāp auss.	У меня болит ухо.	У мене болить вухо.
@@ -392,7 +392,7 @@ velosipēds	noun	A1	city	велосипед	велосипед	Mēs braucam ar v
 banka	noun	A1	city	банк	банк	Banka ir slēgta.	Банк закрыт.	Банк зачинений.
 pasts	noun	A1	city	почта	пошта	Pasts strādā līdz sešiem.	Почта работает до шести.	Пошта працює до шостої.
 baznīca	noun	A1	city	церковь	церква	Vecā baznīca ir skaista.	Старая церковь красивая.	Стара церква гарна.
-muzejs	noun	A1	city	музей	музей	Muzejs ir slēgts pirmdienās.	Музей закрыт по понедельникам.	Музей зачинений по понеділках.
+muzejs	noun	A1	city	музей	музей	Muzejs ir slēgts pirmdienās.	Музей закрыт по понедельникам.	Музей зачинений щопонеділка.
 teātris	noun	A1	leisure	театр	театр	Vakarā mēs ejam uz teātri.	Вечером мы идём в театр.	Увечері ми йдемо до театру.
 kino	noun	A1	leisure	кино	кіно	Iesim uz kino!	Пойдём в кино!	Ходімо в кіно!
 lielveikals	noun	A1	shopping	супермаркет	супермаркет	Lielveikals ir atvērts.	Супермаркет открыт.	Супермаркет відчинений.
@@ -445,7 +445,7 @@ debesis	noun	A1	nature	небо	небо	Debesis ir zilas.	Небо голубо
 vējš	noun	A1	nature	ветер	вітер	Šodien ir stiprs vējš.	Сегодня сильный ветер.	Сьогодні сильний вітер.
 mākonis	noun	A1	nature	облако	хмара	Debesīs ir mākoņi.	На небе облака.	На небі хмари.
 grādi	noun	A1	nature	градусы	градуси	Ārā ir pieci grādi.	На улице пять градусов.	Надворі п’ять градусів.
-karsts	adj	A1	nature	жаркий, горячий	спекотний, гарячий	Vasarā ir karsti.	Летом жарко.	Улітку спекотно.
+karsts	adj	A1	nature	жаркий, горячий	спекотний, гарячий	Šodien ir karsta diena.	Сегодня жаркий день.	Сьогодні спекотний день.
 līt	verb	A1	nature	идти (о дожде)	іти (про дощ)	Ārā līst.	На улице идёт дождь.	Надворі йде дощ.
 snigt	verb	A1	nature	идти (о снеге)	іти (про сніг)	Ārā snieg.	На улице идёт снег.	Надворі йде сніг.
 koks	noun	A1	nature	дерево	дерево	Pie mājas aug liels koks.	У дома растёт большое дерево.	Біля будинку росте велике дерево.
@@ -489,11 +489,11 @@ labākais	adj	A1	qualities	лучший	найкращий	Tas ir labākais rest
 pareizs	adj	A1	qualities	правильный	правильний	Atbilde ir pareiza.	Ответ правильный.	Відповідь правильна.
 nepareizs	adj	A1	qualities	неправильный	неправильний	Šis numurs ir nepareizs.	Этот номер неправильный.	Цей номер неправильний.
 interesants	adj	A1	qualities	интересный	цікавий	Grāmata ir interesanta.	Книга интересная.	Книжка цікава.
-jauks	adj	A1	qualities	милый, приятный	милий, приємний	Jauka diena!	Приятный день!	Приємний день!
+jauks	adj	A1	qualities	милый, приятный	милий, приємний	Kāda jauka diena!	Какой приятный день!	Який приємний день!
 priecīgs	adj	A1	feelings	радостный	радісний	Bērni ir priecīgi.	Дети радостные.	Діти радісні.
 bēdīgs	adj	A1	feelings	грустный	сумний	Kāpēc viņš ir bēdīgs?	Почему он грустный?	Чому він сумний?
-mierīgs	adj	A1	feelings	спокойный	спокійний	Šeit ir mierīgi.	Здесь спокойно.	Тут спокійно.
-patīkams	adj	A1	feelings	приятный	приємний	Patīkami iepazīties!	Приятно познакомиться!	Приємно познайомитися!
+mierīgs	adj	A1	feelings	спокойный	спокійний	Šis ir mierīgs rajons.	Это спокойный район.	Це спокійний район.
+patīkams	adj	A1	feelings	приятный	приємний	Viņam ir patīkama balss.	У него приятный голос.	У нього приємний голос.
 smieties	verb	A1	feelings	смеяться	сміятися	Bērni smejas.	Дети смеются.	Діти сміються.
 raudāt	verb	A1	feelings	плакать	плакати	Bērns raud.	Ребёнок плачет.	Дитина плаче.
 priecāties	verb	A1	feelings	радоваться	радіти	Mēs priecājamies jūs redzēt.	Мы рады вас видеть.	Ми раді вас бачити.
@@ -641,13 +641,13 @@ zāle	noun	A1	nature	трава	трава	Bērni sēž zālē.	Дети сид�
 lapa	noun	A1	nature	лист; страница	листок; сторінка	Rudenī lapas krīt.	Осенью листья падают.	Восени листя падає.
 mēness	noun	A1	nature	луна	місяць (на небі)	Šonakt mēness ir pilns.	Сегодня ночью полная луна.	Сьогодні вночі повний місяць.
 zvaigzne	noun	A1	nature	звезда	зірка	Debesīs ir daudz zvaigžņu.	На небе много звёзд.	На небі багато зірок.
-uguns	noun	A1	nature	огонь	вогонь	Uguns ir karsts.	Огонь горячий.	Вогонь гарячий.
+uguns	noun	A1	nature	огонь	вогонь	Uguns ir karsta.	Огонь горячий.	Вогонь гарячий.
 gaiss	noun	A1	nature	воздух	повітря	Laukos ir svaigs gaiss.	В деревне свежий воздух.	У селі свіже повітря.
 ēka	noun	A1	city	здание	будівля	Šī ēka ir ļoti veca.	Это здание очень старое.	Ця будівля дуже стара.
-tilts	noun	A1	city	мост	міст	Pār Daugavu ir pieci tilti.	Через Даугаву пять мостов.	Через Даугаву п’ять мостів.
-laukums	noun	A1	city	площадь	площа	Rātslaukumā ir Melngalvju nams.	На Ратушной площади Дом Черноголовых.	На Ратушній площі Будинок Чорноголових.
+tilts	noun	A1	city	мост	міст	Rīgā pār Daugavu ir pieci tilti.	В Риге через Даугаву пять мостов.	У Ризі через Даугаву п’ять мостів.
+laukums	noun	A1	city	площадь	площа	Rātslaukumā ir Melngalvju nams.	На Ратушной площади Дом Черноголовых.	На Ратушній площі стоїть Будинок Чорноголових.
 krustojums	noun	A1	city	перекрёсток	перехрестя	Pie krustojuma pagriezieties pa labi.	На перекрёстке поверните направо.	На перехресті поверніть праворуч.
-policija	noun	A1	city	полиция	поліція	Zvaniet policijai!	Звоните в полицию!	Телефонуйте в поліцію!
+policija	noun	A1	city	полиция	поліція	Zvaniet policijai!	Звоните в полицию!	Телефонуйте до поліції!
 bibliotēka	noun	A1	city	библиотека	бібліотека	Bibliotēka ir klusa.	В библиотеке тихо.	У бібліотеці тихо.
 pārdevējs	noun	A1	work	продавец	продавець	Pārdevējs ir laipns.	Продавец вежливый.	Продавець ввічливий.
 šoferis	noun	A1	work	водитель	водій	Autobusa šoferis gaida.	Водитель автобуса ждёт.	Водій автобуса чекає.
@@ -669,7 +669,7 @@ cept	verb	A1	food	печь, жарить	пекти, смажити	Vecmāmiņa 
 vārīt	verb	A1	food	варить	варити	Mēs vārām zupu.	Мы варим суп.	Ми варимо суп.
 pusdienot	verb	A1	food	обедать	обідати	Mēs pusdienojam divpadsmitos.	Мы обедаем в двенадцать.	Ми обідаємо о дванадцятій.
 brokastot	verb	A1	food	завтракать	снідати	Mēs brokastojam septiņos.	Мы завтракаем в семь.	Ми снідаємо о сьомій.
-vakariņot	verb	A1	food	ужинать	вечеряти	Šovakar mēs vakariņojam ārā.	Сегодня вечером мы ужинаем вне дома.	Сьогодні ввечері ми вечеряємо поза домом.
+vakariņot	verb	A1	food	ужинать	вечеряти	Šovakar mēs vakariņojam pie draugiem.	Сегодня вечером мы ужинаем у друзей.	Сьогодні ввечері ми вечеряємо у друзів.
 ceļot	verb	A1	travel	путешествовать	подорожувати	Mēs mīlam ceļot.	Мы любим путешествовать.	Ми любимо подорожувати.
 atpūta	noun	A1	leisure	отдых	відпочинок	Mums vajag atpūtu.	Нам нужен отдых.	Нам потрібен відпочинок.
 prieks	noun	A1	feelings	радость	радість	Ar prieku!	С радостью!	З радістю!
@@ -712,7 +712,7 @@ gudrs	adj	A2	qualities	умный	розумний	Tas ir gudrs suns.	Это у�
 stulbs	adj	A2	qualities	глупый	дурний	Tas bija stulbs jautājums.	Это был глупый вопрос.	Це було дурне питання.
 kautrīgs	adj	A2	qualities	застенчивый	сором’язливий	Bērns ir kautrīgs.	Ребёнок застенчивый.	Дитина сором’язлива.
 slinks	adj	A2	qualities	ленивый	лінивий	Kaķis ir slinks.	Кот ленивый.	Кіт лінивий.
-čakls	adj	A2	qualities	трудолюбивый	працьовитий	Viņš ir čakls strādnieks.	Он трудолюбивый работник.	Він працьовитий працівник.
+čakls	adj	A2	qualities	трудолюбивый	працьовитий, старанний	Viņš ir čakls strādnieks.	Он трудолюбивый работник.	Він старанний працівник.
 stiprs	adj	A2	qualities	сильный	сильний	Viņš ir ļoti stiprs.	Он очень сильный.	Він дуже сильний.
 vājš	adj	A2	qualities	слабый	слабкий	Pēc slimības viņš ir vājš.	После болезни он слабый.	Після хвороби він слабкий.
 resns	adj	A2	qualities	толстый	товстий	Kaķis ir resns.	Кот толстый.	Кіт товстий.
@@ -802,7 +802,7 @@ drudzis	noun	A2	health	жар, лихорадка	гарячка	Bērnam ir drud
 tablete	noun	A2	health	таблетка	таблетка	Iedzeriet vienu tableti.	Выпейте одну таблетку.	Випийте одну таблетку.
 recepte	noun	A2	health	рецепт	рецепт	Šīm zālēm vajag recepti.	Для этого лекарства нужен рецепт.	Для цих ліків потрібен рецепт.
 pacients	noun	A2	health	пациент	пацієнт	Ārsts pieņem pacientus no rīta.	Врач принимает пациентов утром.	Лікар приймає пацієнтів зранку.
-ātrā palīdzība	noun	A2	health	скорая помощь	швидка допомога	Zvaniet ātrajai palīdzībai!	Звоните в скорую помощь!	Телефонуйте в швидку допомогу!
+ātrā palīdzība	noun	A2	health	скорая помощь	швидка допомога	Zvaniet ātrajai palīdzībai!	Звоните в скорую помощь!	Телефонуйте до швидкої допомоги!
 poliklīnika	noun	A2	health	поликлиника	поліклініка	Poliklīnika ir atvērta līdz astoņiem.	Поликлиника открыта до восьми.	Поліклініка відчинена до восьмої.
 ievainot	verb	A2	health	ранить, поранить	поранити	Viņš ievainoja roku.	Он поранил руку.	Він поранив руку.
 salauzt	verb	A2	health	сломать	зламати	Zēns salauza kāju.	Мальчик сломал ногу.	Хлопчик зламав ногу.
@@ -867,11 +867,11 @@ pasūtīt	verb	A2	shopping	заказать	замовити	Mēs pasūtījām p
 pasūtījums	noun	A2	shopping	заказ	замовлення	Jūsu pasūtījums ir gatavs.	Ваш заказ готов.	Ваше замовлення готове.
 piegāde	noun	A2	shopping	доставка	доставка	Piegāde ir bez maksas.	Доставка бесплатная.	Доставка безкоштовна.
 pakomāts	noun	A2	shopping	пакомат	поштомат	Paka ir pakomātā.	Посылка в пакомате.	Посилка в поштоматі.
-paka	noun	A2	shopping	посылка	посилка	Es gaidu paku no Ukrainas.	Я жду посылку из Украины.	Я чекаю посилку з України.
+paka	noun	A2	shopping	посылка	посилка	Es gaidu paku no Ukrainas.	Я жду посылку из Украины.	Я чекаю на посилку з України.
 bez maksas	adv	A2	shopping	бесплатно	безкоштовно	Ieeja muzejā ir bez maksas.	Вход в музей бесплатный.	Вхід до музею безкоштовний.
 kvalitāte	noun	A2	shopping	качество	якість	Šai jakai ir laba kvalitāte.	У этой куртки хорошее качество.	У цієї куртки добра якість.
 iepakojums	noun	A2	shopping	упаковка	упаковка	Iepakojums ir no papīra.	Упаковка из бумаги.	Упаковка з паперу.
-pudele	noun	A2	food	бутылка	пляшка	Pudele ūdens, lūdzu.	Бутылку воды, пожалуйста.	Пляшку води, будь ласка.
+pudele	noun	A2	food	бутылка	пляшка	Pudeli ūdens, lūdzu.	Бутылку воды, пожалуйста.	Пляшку води, будь ласка.
 bundža	noun	A2	food	банка	банка	Bundža zirņu.	Банка горошка.	Банка горошку.
 paciņa	noun	A2	food	пачка	пачка	Paciņa sviesta.	Пачка масла.	Пачка масла.
 milti	noun	A2	food	мука	борошно	Kūkai vajag miltus un olas.	Для торта нужны мука и яйца.	Для торта потрібні борошно і яйця.
@@ -909,7 +909,7 @@ veģetārietis	noun	A2	food	вегетарианец	вегетаріанець	
 dzēriens	noun	A2	food	напиток	напій	Kādus dzērienus jūs vēlaties?	Какие напитки вы хотите?	Які напої ви бажаєте?
 dzeramnauda	noun	A2	food	чаевые	чайові	Mēs atstājām dzeramnaudu.	Мы оставили чаевые.	Ми залишили чайові.
 rezervēt	verb	A2	travel	бронировать	бронювати	Mēs rezervējām galdiņu.	Мы забронировали столик.	Ми забронювали столик.
-galdiņš	noun	A2	food	столик	столик	Galdiņš diviem, lūdzu.	Столик на двоих, пожалуйста.	Столик на двох, будь ласка.
+galdiņš	noun	A2	food	столик	столик	Galdiņu diviem, lūdzu.	Столик на двоих, пожалуйста.	Столик на двох, будь ласка.
 nogaršot	verb	A2	food	попробовать (на вкус)	скуштувати	Nogaršo šo zupu!	Попробуй этот суп!	Скуштуй цей суп!
 sagriezt	verb	A2	food	нарезать	нарізати	Sagriez maizi.	Нарежь хлеб.	Наріж хліб.
 pievienot	verb	A2	food	добавить	додати	Pievieno sāli.	Добавь соль.	Додай сіль.
@@ -1015,12 +1015,12 @@ sarunāties	verb	A2	communication	разговаривать	розмовлят�
 piezvanīt	verb	A2	communication	позвонить	подзвонити	Piezvani, kad atbrauksi.	Позвони, когда приедешь.	Подзвони, коли приїдеш.
 skaidrs	adj	A2	communication	ясный, понятный	ясний, зрозумілий	Viss ir skaidrs.	Всё ясно.	Усе ясно.
 saprotams	adj	A2	communication	понятный	зрозумілий	Paskaidrojums ir saprotams.	Объяснение понятное.	Пояснення зрозуміле.
-uzzināt	verb	A2	communication	узнать	дізнатися	Kā jūs to uzzinājāt?	Как вы это узнали?	Як ви це дізналися?
+uzzināt	verb	A2	communication	узнать	дізнатися	Kā jūs to uzzinājāt?	Как вы это узнали?	Як ви про це дізналися?
 mācības	noun	A2	study	учёба	навчання	Mācības sākas septembrī.	Учёба начинается в сентябре.	Навчання починається у вересні.
 priekšmets	noun	A2	study	предмет	предмет	Mans mīļākais priekšmets ir vēsture.	Мой любимый предмет — история.	Мій улюблений предмет — історія.
 matemātika	noun	A2	study	математика	математика	Matemātika man padodas.	Математика мне даётся.	Математика мені дається.
 vēsture	noun	A2	study	история	історія	Latvijas vēsture ir interesanta.	История Латвии интересная.	Історія Латвії цікава.
-ģeogrāfija	noun	A2	study	география	географія	Ģeogrāfijas stundā mēs mācāmies kartes.	На уроке географии мы изучаем карты.	На уроці географії ми вивчаємо карти.
+ģeogrāfija	noun	A2	study	география	географія	Ģeogrāfijas stundā mēs strādājam ar karti.	На уроке географии мы работаем с картой.	На уроці географії ми працюємо з картою.
 bioloģija	noun	A2	study	биология	біологія	Bioloģija ir par dzīvo dabu.	Биология — о живой природе.	Біологія — про живу природу.
 fizika	noun	A2	study	физика	фізика	Fizika ir grūta.	Физика трудная.	Фізика складна.
 ķīmija	noun	A2	study	химия	хімія	Ķīmijas stunda ir laboratorijā.	Урок химии в лаборатории.	Урок хімії в лабораторії.
@@ -1130,7 +1130,7 @@ romāns	noun	A2	leisure	роман	роман	Viņš lasa romānu.	Он чита
 dzejolis	noun	A2	leisure	стихотворение	вірш	Bērns mācās dzejoli.	Ребёнок учит стихотворение.	Дитина вчить вірш.
 rakstnieks	noun	A2	leisure	писатель	письменник	Viņš ir slavens rakstnieks.	Он знаменитый писатель.	Він відомий письменник.
 aktieris	noun	A2	leisure	актёр	актор	Aktieris spēlē galveno lomu.	Актёр играет главную роль.	Актор грає головну роль.
-dziedātājs	noun	A2	leisure	певец	співак	Dziedātājs uzstājas Arēnā Rīga.	Певец выступает в Арене Рига.	Співак виступає на Арені Рига.
+dziedātājs	noun	A2	leisure	певец	співак	Dziedātājs uzstājas Arēnā Rīga.	Певец выступает в Арене Рига.	Співак виступає в «Арені Рига».
 grupa	noun	A2	leisure	группа	гурт, група	Man patīk šī grupa.	Мне нравится эта группа.	Мені подобається цей гурт.
 instruments	noun	A2	leisure	инструмент	інструмент	Uz kāda instrumenta tu spēlē?	На каком инструменте ты играешь?	На якому інструменті ти граєш?
 ģitāra	noun	A2	leisure	гитара	гітара	Viņš spēlē ģitāru.	Он играет на гитаре.	Він грає на гітарі.
@@ -1290,7 +1290,7 @@ procents	noun	A2	basics	процент	відсоток	Desmit procentu atlaide.
 metrs	noun	A2	basics	метр	метр	Istaba ir četrus metrus plata.	Комната шириной четыре метра.	Кімната завширшки чотири метри.
 kilometrs	noun	A2	basics	километр	кілометр	Līdz jūrai ir divi kilometri.	До моря два километра.	До моря два кілометри.
 grams	noun	A2	shopping	грамм	грам	Simts gramu siera.	Сто граммов сыра.	Сто грамів сиру.
-ducis	noun	A2	shopping	дюжина	дюжина	Ducis olu.	Десяток яиц.	Десяток яєць.
+ducis	noun	A2	shopping	дюжина	дюжина	Ducis olu.	Дюжина яиц.	Дюжина яєць.
 pirkums	noun	A2	shopping	покупка	покупка	Paldies par pirkumu!	Спасибо за покупку!	Дякую за покупку!
 mainīties	verb	A2	actions	меняться	змінюватися	Laiks ātri mainās.	Погода быстро меняется.	Погода швидко змінюється.
 kļūt	verb	A2	actions	становиться	ставати	Kļūst tumšs.	Становится темно.	Стає темно.
@@ -1332,7 +1332,7 @@ kristies	verb	B1	work	падать, снижаться	падати, знижу�
 izmaksas	noun	B1	work	затраты, стоимость	витрати, вартість	Remonta izmaksas ir lielas.	Затраты на ремонт большие.	Витрати на ремонт великі.
 rēķināt	verb	B1	work	считать, рассчитывать	рахувати, розраховувати	Grāmatvede rēķina nodokļus.	Бухгалтер рассчитывает налоги.	Бухгалтерка розраховує податки.
 ekonomika	noun	B1	work	экономика	економіка	Latvijas ekonomika aug.	Экономика Латвии растёт.	Економіка Латвії зростає.
-tirdzniecība	noun	B1	work	торговля	торгівля	Tirdzniecība ar Ziemeļvalstīm ir svarīga.	Торговля со Скандинавией важна.	Торгівля зі Скандинавією важлива.
+tirdzniecība	noun	B1	work	торговля	торгівля	Tirdzniecība ar Ziemeļvalstīm ir svarīga.	Торговля со странами Северной Европы важна.	Торгівля з країнами Північної Європи важлива.
 ražot	verb	B1	work	производить	виробляти	Šī rūpnīca ražo mēbeles.	Эта фабрика производит мебель.	Ця фабрика виробляє меблі.
 ražošana	noun	B1	work	производство	виробництво	Ražošana ir pārcelta uz Poliju.	Производство перенесено в Польшу.	Виробництво перенесено до Польщі.
 rūpnīca	noun	B1	work	завод, фабрика	завод, фабрика	Viņš strādā rūpnīcā.	Он работает на заводе.	Він працює на заводі.
@@ -1362,7 +1362,7 @@ kompensācija	noun	B1	shopping	компенсация	компенсація	Mē
 iesniegt	verb	B1	work	подать (документ)	подати (документ)	Iesniedziet dokumentus līdz pirmdienai.	Подайте документы до понедельника.	Подайте документи до понеділка.
 apstiprināt	verb	B1	work	подтвердить, утвердить	підтвердити, затвердити	Lūdzu, apstipriniet savu e-pastu.	Пожалуйста, подтвердите свой имейл.	Будь ласка, підтвердіть свій імейл.
 noraidīt	verb	B1	work	отклонить	відхилити	Pieteikums tika noraidīts.	Заявление отклонили.	Заяву відхилили.
-atļauja	noun	B1	work	разрешение	дозвіл	Jums vajag uzturēšanās atļauju.	Вам нужен вид на жительство.	Вам потрібна посвідка на проживання.
+atļauja	noun	B1	work	разрешение	дозвіл	Jums vajag uzturēšanās atļauju.	Вам нужен вид на жительство.	Вам потрібен дозвіл на проживання.
 sanāksme	noun	B1	work	собрание, совещание	збори, нарада	Sanāksme sāksies pēc pusdienām.	Собрание начнётся после обеда.	Збори почнуться після обіду.
 prezentācija	noun	B1	work	презентация	презентація	Rīt man ir prezentācija.	Завтра у меня презентация.	Завтра в мене презентація.
 ziņojums	noun	B1	work	отчёт, доклад	звіт, доповідь	Uzrakstiet ziņojumu līdz piektdienai.	Напишите отчёт до пятницы.	Напишіть звіт до п’ятниці.
@@ -1395,7 +1395,7 @@ sods	noun	B1	people	наказание; штраф	покарання; штра�
 soda nauda	noun	B1	people	штраф	штраф	Viņš samaksāja soda naudu.	Он заплатил штраф.	Він заплатив штраф.
 aizsargāt	verb	B1	people	защищать	захищати	Likums aizsargā bērnus.	Закон защищает детей.	Закон захищає дітей.
 aizsardzība	noun	B1	people	защита, оборона	захист, оборона	Valsts aizsardzība ir svarīga.	Оборона страны важна.	Оборона країни важлива.
-armija	noun	B1	people	армия	армія	Viņa brālis dien armijā.	Её брат служит в армии.	Її брат служить в армії.
+armija	noun	B1	people	армия	армія	Viņa brālis dien armijā.	Его брат служит в армии.	Його брат служить в армії.
 bēglis	noun	B1	people	беженец	біженець	Latvija uzņēma bēgļus no Ukrainas.	Латвия приняла беженцев из Украины.	Латвія прийняла біженців з України.
 imigrants	noun	B1	people	иммигрант	іммігрант	Imigrantiem jāmācās valoda.	Иммигрантам нужно учить язык.	Іммігрантам треба вчити мову.
 integrācija	noun	B1	people	интеграция	інтеграція	Valoda palīdz integrācijai.	Язык помогает интеграции.	Мова допомагає інтеграції.
@@ -1466,7 +1466,7 @@ austrumi	noun	B1	nature	восток	схід	Saule lec austrumos.	Солнце 
 rietumi	noun	B1	nature	запад	захід	Kurzeme ir Latvijas rietumos.	Курземе на западе Латвии.	Курземе на заході Латвії.
 virziens	noun	B1	nature	направление	напрямок	Kurā virzienā ir jūra?	В каком направлении море?	У якому напрямку море?
 attālums	noun	B1	nature	расстояние	відстань	Attālums līdz Tallinai ir trīssimt kilometru.	Расстояние до Таллина — триста километров.	Відстань до Таллінна — триста кілометрів.
-dabisks	adj	B1	nature	натуральный, естественный	натуральний, природний	Šis krēms ir no dabiskiem materiāliem.	Этот крем из натуральных материалов.	Цей крем з натуральних матеріалів.
+dabisks	adj	B1	nature	натуральный, естественный	натуральний, природний	Šis krēms ir no dabiskām sastāvdaļām.	Этот крем из натуральных ингредиентов.	Цей крем із натуральних інгредієнтів.
 mākslīgs	adj	B1	nature	искусственный	штучний	Šie ziedi ir mākslīgi.	Эти цветы искусственные.	Ці квіти штучні.
 materiāls	noun	B1	basics	материал	матеріал	No kāda materiāla tas ir?	Из какого это материала?	З якого це матеріалу?
 koksne	noun	B1	nature	древесина	деревина	Mēbeles ir no koksnes.	Мебель из древесины.	Меблі з деревини.
@@ -1499,7 +1499,7 @@ diagnoze	noun	B1	health	диагноз	діагноз	Ārsts noteica diagnozi.	�
 izveseļoties	verb	B1	health	выздороветь	одужати	Ātri izveseļojies!	Выздоравливай скорее!	Одужуй швидше!
 operācija	noun	B1	health	операция	операція	Operācija noritēja labi.	Операция прошла хорошо.	Операція пройшла добре.
 analīzes	noun	B1	health	анализы	аналізи	Jānodod asins analīzes.	Нужно сдать анализы крови.	Треба здати аналізи крові.
-potēt	verb	B1	health	прививать	щепити	Bērnus poto pret masalām.	Детей прививают от кори.	Дітей щеплять від кору.
+potēt	verb	B1	health	прививать	щепити	Bērnus potē pret masalām.	Детей прививают от кори.	Дітей щеплюють від кору.
 vakcīna	noun	B1	health	вакцина	вакцина	Vakcīna aizsargā pret gripu.	Вакцина защищает от гриппа.	Вакцина захищає від грипу.
 alerģija	noun	B1	health	аллергия	алергія	Viņam ir alerģija pret riekstiem.	У него аллергия на орехи.	У нього алергія на горіхи.
 infekcija	noun	B1	health	инфекция	інфекція	Tā ir vīrusu infekcija.	Это вирусная инфекция.	Це вірусна інфекція.
@@ -1603,7 +1603,7 @@ eseja	noun	B1	study	эссе	есе	Studenti raksta eseju.	Студенты пи
 avots	noun	B1	study	источник	джерело	Norādiet informācijas avotu.	Укажите источник информации.	Укажіть джерело інформації.
 fakts	noun	B1	study	факт	факт	Tas ir fakts.	Это факт.	Це факт.
 statistika	noun	B1	study	статистика	статистика	Statistika rāda, ka cenas aug.	Статистика показывает, что цены растут.	Статистика показує, що ціни зростають.
-aptauja	noun	B1	study	опрос	опитування	Aptaujā piedalījās tūkstoš cilvēku.	В опросе участвовала тысяча человек.	В опитуванні взяли участь тисяча людей.
+aptauja	noun	B1	study	опрос	опитування	Aptaujā piedalījās tūkstoš cilvēku.	В опросе участвовала тысяча человек.	В опитуванні взяла участь тисяча людей.
 piedalīties	verb	B1	actions	участвовать	брати участь	Mēs piedalāmies konkursā.	Мы участвуем в конкурсе.	Ми беремо участь у конкурсі.
 dalībnieks	noun	B1	people	участник	учасник	Konkursā ir divdesmit dalībnieku.	В конкурсе двадцать участников.	У конкурсі двадцять учасників.
 konkurss	noun	B1	leisure	конкурс	конкурс	Viņa uzvarēja konkursā.	Она победила в конкурсе.	Вона перемогла в конкурсі.
@@ -1682,7 +1682,7 @@ izdoties	verb	B1	actions	удаться	вдатися	Viss izdevās!	Всё у�
 neizdoties	verb	B1	actions	не удаться	не вдатися	Plāns neizdevās.	План не удался.	План не вдався.
 mēģinājums	noun	B1	actions	попытка	спроба	Tas bija pirmais mēģinājums.	Это была первая попытка.	Це була перша спроба.
 centieni	noun	B1	actions	усилия, старания	зусилля, старання	Paldies par centieniem!	Спасибо за старания!	Дякую за старання!
-censties	verb	B1	actions	стараться	старатися	Mēs cenšamies runāt latviski.	Мы стараемся говорить по-латышски.	Ми намагаємося говорити латиською.
+censties	verb	B1	actions	стараться	старатися, намагатися	Mēs cenšamies runāt latviski.	Мы стараемся говорить по-латышски.	Ми намагаємося говорити латиською.
 izturēt	verb	B1	actions	выдержать	витримати	Viņš izturēja eksāmenu.	Он выдержал экзамен.	Він витримав іспит.
 pārvarēt	verb	B1	actions	преодолеть	подолати	Mēs pārvarējām grūtības.	Мы преодолели трудности.	Ми подолали труднощі.
 grūtības	noun	B1	actions	трудности	труднощі	Mums ir finansiālas grūtības.	У нас финансовые трудности.	У нас фінансові труднощі.
@@ -1703,7 +1703,7 @@ atjaunot	verb	B1	actions	восстановить, обновить	віднов
 pārvaldīt	verb	B1	actions	управлять	керувати	Viņš pārvalda māju.	Он управляет домом.	Він керує будинком.
 kontrolēt	verb	B1	actions	контролировать	контролювати	Grūti kontrolēt emocijas.	Трудно контролировать эмоции.	Важко контролювати емоції.
 pārbaude	noun	B1	actions	проверка	перевірка	Notiek dokumentu pārbaude.	Идёт проверка документов.	Триває перевірка документів.
-novērtēt	verb	B1	actions	оценить	оцінити	Mēs novērtējam jūsu darbu.	Мы ценим вашу работу.	Ми цінуємо вашу роботу.
+novērtēt	verb	B1	actions	оценить	оцінити, цінувати	Mēs novērtējam jūsu darbu.	Мы ценим вашу работу.	Ми цінуємо вашу роботу.
 salīdzinājums	noun	B1	actions	сравнение	порівняння	Salīdzinājumā ar pagājušo gadu cenas ir augstākas.	По сравнению с прошлым годом цены выше.	Порівняно з минулим роком ціни вищі.
 atšķirība	noun	B1	actions	различие, разница	відмінність, різниця	Kāda ir atšķirība?	Какая разница?	Яка різниця?
 atšķirties	verb	B1	actions	отличаться	відрізнятися	Dvīņi atšķiras pēc rakstura.	Близнецы отличаются характером.	Близнюки відрізняються характером.
@@ -1793,7 +1793,7 @@ dalīties	verb	B1	actions	делиться	ділитися	Dalies ar brāli!	П
 apvienot	verb	B1	actions	объединить	об’єднати	Mēs apvienojām divas grupas.	Мы объединили две группы.	Ми об’єднали дві групи.
 savienot	verb	B1	actions	соединить	з’єднати	Tilts savieno abus krastus.	Мост соединяет оба берега.	Міст з’єднує обидва береги.
 atdalīt	verb	B1	actions	отделить	відокремити	Atdaliet dzeltenumu no baltuma.	Отделите желток от белка.	Відокремте жовток від білка.
-piepildīt	verb	B1	actions	наполнить; исполнить	наповнити; здійснити	Sapnis piepildījās.	Мечта исполнилась.	Мрія здійснилася.
+piepildīt	verb	B1	actions	наполнить; исполнить	наповнити; здійснити	Viņa piepildīja savu sapni.	Она исполнила свою мечту.	Вона здійснила свою мрію.
 iztukšot	verb	B1	actions	опустошить	спорожнити	Iztukšojiet kabatas.	Опустошите карманы.	Спорожніть кишені.
 pārvietot	verb	B1	actions	переместить	перемістити	Pārvietojiet galdu pie loga.	Переместите стол к окну.	Перемістіть стіл до вікна.
 pacelt	verb	B1	actions	поднять	підняти	Paceliet roku.	Поднимите руку.	Підніміть руку.
@@ -1801,14 +1801,14 @@ nolaist	verb	B1	actions	опустить	опустити	Nolaidiet žalūzijas.
 piekārt	verb	B1	actions	повесить	повісити	Piekar bildi pie sienas.	Повесь картину на стену.	Повісь картину на стіну.
 noslēpt	verb	B1	actions	спрятать	сховати	Bērns noslēpa konfekti.	Ребёнок спрятал конфету.	Дитина сховала цукерку.
 slēpt	verb	B1	actions	скрывать, прятать	приховувати, ховати	Viņš neko neslēpj.	Он ничего не скрывает.	Він нічого не приховує.
-atrasties	verb	B1	actions	находиться	знаходитися	Muzejs atrodas centrā.	Музей находится в центре.	Музей знаходиться в центрі.
+atrasties	verb	B1	actions	находиться	знаходитися, бути розташованим	Muzejs atrodas centrā.	Музей находится в центре.	Музей розташований у центрі.
 pastāvēt	verb	B1	actions	существовать	існувати	Šī firma pastāv simts gadus.	Эта фирма существует сто лет.	Ця фірма існує сто років.
 eksistēt	verb	B1	actions	существовать	існувати	Vai spoki eksistē?	Призраки существуют?	Привиди існують?
 parādīties	verb	B1	actions	появиться	з’явитися	Debesīs parādījās saule.	На небе появилось солнце.	На небі з’явилося сонце.
 izskanēt	verb	B1	actions	прозвучать	пролунати	Izskanēja zvans.	Прозвучал звонок.	Пролунав дзвінок.
 pieskarties	verb	B1	actions	прикоснуться	доторкнутися	Nepieskarieties gleznām!	Не прикасайтесь к картинам!	Не торкайтеся картин!
 satvert	verb	B1	actions	схватить	схопити	Bērns satvēra mammas roku.	Ребёнок схватил маму за руку.	Дитина схопила маму за руку.
-grūst	verb	B1	actions	толкать	штовхати	Negrūst!	Не толкайся!	Не штовхайся!
+grūst	verb	B1	actions	толкать	штовхати	Negrūd mani!	Не толкай меня!	Не штовхай мене!
 mēroties	verb	B1	actions	мериться, соревноваться	мірятися, змагатися	Zēni mērojas spēkiem.	Мальчики меряются силой.	Хлопці міряються силою.
 mērīt	verb	B1	actions	мерить, измерять	міряти, вимірювати	Medmāsa mēra spiedienu.	Медсестра меряет давление.	Медсестра міряє тиск.
 svērt	verb	B1	actions	взвешивать; весить	зважувати; важити	Koferis sver piecpadsmit kilogramus.	Чемодан весит пятнадцать килограммов.	Валіза важить п’ятнадцять кілограмів.
@@ -1876,7 +1876,7 @@ uzvedība	noun	B1	people	поведение	поведінка	Viņa uzvedība i
 uzvesties	verb	B1	people	вести себя	поводитися	Uzvedies labi!	Веди себя хорошо!	Поводься добре!
 grūtniecība	noun	B1	health	беременность	вагітність	Grūtniecība ilgst deviņus mēnešus.	Беременность длится девять месяцев.	Вагітність триває дев’ять місяців.
 dzemdības	noun	B1	health	роды	пологи	Dzemdību nodaļa ir otrajā stāvā.	Родильное отделение на втором этаже.	Пологове відділення на другому поверсі.
-bērna kopšanas atvaļinājums	noun	B1	work	отпуск по уходу за ребёнком	відпустка по догляду за дитиною	Viņš ir bērna kopšanas atvaļinājumā.	Он в отпуске по уходу за ребёнком.	Він у відпустці по догляду за дитиною.
+bērna kopšanas atvaļinājums	noun	B1	work	отпуск по уходу за ребёнком	відпустка для догляду за дитиною	Viņš ir bērna kopšanas atvaļinājumā.	Он в отпуске по уходу за ребёнком.	Він у відпустці для догляду за дитиною.
 taču	conj	B1	basics	однако, ведь	проте, адже	Ir auksts, taču saulains.	Холодно, однако солнечно.	Холодно, проте сонячно.
 toties	conj	B1	basics	зато	зате	Dzīvoklis ir mazs, toties lēts.	Квартира маленькая, зато дешёвая.	Квартира маленька, зате дешева.
 kaut arī	conj	B1	basics	хотя, несмотря на то что	хоча	Kaut arī lija, mēs gājām pastaigā.	Хотя шёл дождь, мы пошли гулять.	Хоча йшов дощ, ми пішли гуляти.
@@ -1975,7 +1975,7 @@ treniņš	noun	B1	leisure	тренировка	тренування	Treniņš il
 sacensties	verb	B1	leisure	соревноваться	змагатися	Komandas sacenšas par kausu.	Команды соревнуются за кубок.	Команди змагаються за кубок.
 čempions	noun	B1	leisure	чемпион	чемпіон	Viņš ir pasaules čempions.	Он чемпион мира.	Він чемпіон світу.
 medaļa	noun	B1	leisure	медаль	медаль	Latvija ieguva zelta medaļu.	Латвия получила золотую медаль.	Латвія здобула золоту медаль.
-saprašana	noun	B1	study	понимание	розуміння	Paldies par sapratni!	Спасибо за понимание!	Дякую за розуміння!
+sapratne	noun	B1	study	понимание	розуміння	Paldies par sapratni!	Спасибо за понимание!	Дякую за розуміння!
 iedomāties	verb	B1	actions	представить, вообразить	уявити	Iedomājies, ka tu esi jūras krastā.	Представь, что ты на берегу моря.	Уяви, що ти на березі моря.
 iztēle	noun	B1	actions	воображение	уява	Bērniem ir bagāta iztēle.	У детей богатое воображение.	Діти мають багату уяву.
 izdomāt	verb	B1	actions	придумать	вигадати	Izdomā kādu ideju!	Придумай какую-нибудь идею!	Вигадай якусь ідею!
@@ -2004,7 +2004,7 @@ apsveikt	verb	B1	communication	поздравить	привітати	Mēs apsv
 apsveikums	noun	B1	communication	поздравление	привітання	Paldies par apsveikumu!	Спасибо за поздравление!	Дякую за привітання!
 pateikties	verb	B1	communication	поблагодарить	подякувати	Mēs gribam pateikties visiem.	Мы хотим поблагодарить всех.	Ми хочемо подякувати всім.
 uzrunāt	verb	B1	communication	обратиться (к кому-то)	звернутися (до когось)	Kā uzrunāt skolotāju?	Как обращаться к учителю?	Як звертатися до вчителя?
-jokot	verb	B1	communication	шутить	жартувати	Viņš mīl jokot.	Он любит шутить.	Він любить жартувати.
+jokot	verb	B1	communication	шутить	жартувати	Viņam patīk jokot.	Ему нравится шутить.	Йому подобається жартувати.
 joks	noun	B1	communication	шутка	жарт	Tas bija tikai joks.	Это была всего лишь шутка.	Це був лише жарт.
 smieklīgs	adj	A2	qualities	смешной	смішний	Filma ir ļoti smieklīga.	Фильм очень смешной.	Фільм дуже смішний.
 kliegt	verb	B1	communication	кричать	кричати	Nekliedz!	Не кричи!	Не кричи!
@@ -2051,7 +2051,7 @@ panākumi	noun	B1	work	успех	успіх	Novēlam panākumus!	Желаем �
 gūt	verb	B1	work	получить, добиться	здобути	Viņš guva panākumus biznesā.	Он добился успеха в бизнесе.	Він досяг успіху в бізнесі.
 zaudējums	noun	B1	feelings	потеря	втрата	Tas ir liels zaudējums.	Это большая потеря.	Це велика втрата.
 bailīgs	adj	B1	feelings	пугливый, боязливый	лякливий	Kaķis ir bailīgs.	Кот пугливый.	Кіт лякливий.
-nobijies	adj	B1	feelings	испуганный	переляканий	Suns ir nobijies no pērkona.	Собака испугалась грома.	Собака перелякався грому.
+nobijies	adj	B1	feelings	испуганный	переляканий	Suns ir nobijies no pērkona.	Собака испугалась грома.	Собака злякався грому.
 pārsteigt	verb	B1	feelings	удивить	здивувати	Mēs gribam viņu pārsteigt.	Мы хотим его удивить.	Ми хочемо його здивувати.
 apbrīnot	verb	B1	feelings	восхищаться	захоплюватися	Mēs apbrīnojam viņas talantu.	Мы восхищаемся её талантом.	Ми захоплюємося її талантом.
 apskaust	verb	B1	feelings	завидовать	заздрити	Neapskaud citus!	Не завидуй другим!	Не заздри іншим!
@@ -2063,7 +2063,7 @@ drosme	noun	B1	qualities	смелость	сміливість	Tam vajag drosmi.
 godīgums	noun	B1	qualities	честность	чесність	Godīgums ir svarīgs.	Честность важна.	Чесність важлива.
 pieklājība	noun	B1	qualities	вежливость	ввічливість	Pieklājība neko nemaksā.	Вежливость ничего не стоит.	Ввічливість нічого не коштує.
 humora izjūta	noun	B1	qualities	чувство юмора	почуття гумору	Viņam ir laba humora izjūta.	У него хорошее чувство юмора.	У нього добре почуття гумору.
-pašapziņa	noun	B1	qualities	самоуверенность, самооценка	самовпевненість, самооцінка	Viņai ir zema pašapziņa.	У неё низкая самооценка.	У неї низька самооцінка.
+pašapziņa	noun	B1	qualities	уверенность в себе, самооценка	самооцінка, впевненість у собі	Viņai ir zema pašapziņa.	У неё низкая самооценка.	У неї низька самооцінка.
 dzīvība	noun	B1	people	жизнь (живое существо)	життя (живого)	Ārsti izglāba viņa dzīvību.	Врачи спасли ему жизнь.	Лікарі врятували йому життя.
 dzīvesveids	noun	B1	people	образ жизни	спосіб життя	Viņam ir veselīgs dzīvesveids.	У него здоровый образ жизни.	У нього здоровий спосіб життя.
 ikdiena	noun	B1	people	повседневность, будни	повсякдення, будні	Ikdienā mēs braucam ar velosipēdu.	В повседневной жизни мы ездим на велосипеде.	У повсякденні ми їздимо на велосипеді.
@@ -2086,11 +2086,11 @@ ugunskurs	noun	B1	leisure	костёр	багаття	Jāņos kurina ugunskuru.	
 pikniks	noun	B1	leisure	пикник	пікнік	Svētdien mums ir pikniks.	В воскресенье у нас пикник.	У неділю в нас пікнік.
 pārgājiens	noun	B1	leisure	поход	похід	Mēs devāmies pārgājienā.	Мы отправились в поход.	Ми вирушили в похід.
 doties	verb	B1	travel	отправиться	вирушити	Mēs dodamies ceļā.	Мы отправляемся в путь.	Ми вирушаємо в дорогу.
-laivot	verb	B1	leisure	сплавляться на лодке	сплавлятися на човні	Vasarā mēs laivojam pa Gauju.	Летом мы сплавляемся по Гауе.	Улітку ми сплавляємося Гаујою.
+laivot	verb	B1	leisure	сплавляться на лодке	сплавлятися на човні	Vasarā mēs laivojam pa Gauju.	Летом мы сплавляемся по Гауе.	Улітку ми сплавляємося Гауєю.
 laiva	noun	A2	leisure	лодка	човен	Laiva ir pie krasta.	Лодка у берега.	Човен біля берега.
 sēņot	verb	B1	leisure	собирать грибы	збирати гриби	Rudenī mēs ejam sēņot.	Осенью мы ходим за грибами.	Восени ми ходимо по гриби.
 ogot	verb	B1	leisure	собирать ягоды	збирати ягоди	Jūlijā mēs ogojam mežā.	В июле мы собираем ягоды в лесу.	У липні ми збираємо ягоди в лісі.
-mednieks	noun	B1	leisure	охотник	мисливець	Mednieks dzīvo mežā.	Охотник живёт в лесу.	Мисливець живе в лісі.
+mednieks	noun	B1	leisure	охотник	мисливець	Mednieks dodas uz mežu.	Охотник отправляется в лес.	Мисливець вирушає до лісу.
 kolekcionēt	verb	B1	leisure	коллекционировать	колекціонувати	Viņš kolekcionē pastmarkas.	Он коллекционирует марки.	Він колекціонує марки.
 adīt	verb	B1	leisure	вязать	в’язати	Vecmāmiņa ada zeķes.	Бабушка вяжет носки.	Бабуся в’яже шкарпетки.
 šūt	verb	B1	leisure	шить	шити	Viņa šuj kleitu.	Она шьёт платье.	Вона шиє сукню.
@@ -2241,7 +2241,7 @@ apkopot	verb	B2	study	обобщить, собрать	узагальнити, �
 interpretēt	verb	B2	study	интерпретировать	інтерпретувати	Datus var interpretēt dažādi.	Данные можно интерпретировать по-разному.	Дані можна інтерпретувати по-різному.
 pierādīt	verb	B2	study	доказать	довести	Zinātnieki pierādīja teoriju.	Учёные доказали теорию.	Науковці довели теорію.
 atspēkot	verb	B2	study	опровергнуть	спростувати	Jauni dati atspēkoja teoriju.	Новые данные опровергли теорию.	Нові дані спростували теорію.
-apstiprinājums	noun	B2	study	подтверждение	підтвердження	Mēs gaidām apstiprinājumu.	Мы ждём подтверждения.	Ми чекаємо підтвердження.
+apstiprinājums	noun	B2	study	подтверждение	підтвердження	Mēs gaidām apstiprinājumu.	Мы ждём подтверждения.	Ми чекаємо на підтвердження.
 secība	noun	B2	study	последовательность	послідовність	Ievērojiet pareizo secību.	Соблюдайте правильную последовательность.	Дотримуйтеся правильної послідовності.
 struktūra	noun	B2	study	структура	структура	Teksta struktūra ir loģiska.	Структура текста логичная.	Структура тексту логічна.
 sistēma	noun	B2	study	система	система	Izglītības sistēma mainās.	Система образования меняется.	Система освіти змінюється.
@@ -2256,7 +2256,7 @@ konkrēti	adv	B2	study	конкретно	конкретно	Ko tieši jūs dom�
 būtība	noun	B2	study	суть	суть	Problēmas būtība ir vienkārša.	Суть проблемы проста.	Суть проблеми проста.
 nozīmīgs	adj	B2	qualities	значимый, значительный	значущий, значний	Tas ir nozīmīgs notikums.	Это значимое событие.	Це значуща подія.
 būtiski	adv	B2	qualities	существенно	суттєво	Situācija ir būtiski mainījusies.	Ситуация существенно изменилась.	Ситуація суттєво змінилася.
-ievērojams	adj	B2	qualities	значительный, примечательный	значний, помітний	Cenas ievērojami pieauga.	Цены значительно выросли.	Ціни значно зросли.
+ievērojams	adj	B2	qualities	значительный, примечательный	значний, помітний	Tas ir ievērojams sasniegums.	Это значительное достижение.	Це значне досягнення.
 ievērojami	adv	B2	qualities	значительно	значно	Kvalitāte ir ievērojami uzlabojusies.	Качество значительно улучшилось.	Якість значно покращилася.
 nenozīmīgs	adj	B2	qualities	незначительный	незначний	Tā ir nenozīmīga kļūda.	Это незначительная ошибка.	Це незначна помилка.
 relatīvi	adv	B2	qualities	относительно	відносно	Cenas ir relatīvi zemas.	Цены относительно низкие.	Ціни відносно низькі.
@@ -2371,7 +2371,7 @@ mitrums	noun	B2	nature	влажность	вологість	Gaisa mitrums ir au
 mitrs	adj	B2	nature	влажный	вологий	Gaiss ir mitrs.	Воздух влажный.	Повітря вологе.
 klimatisks	adj	B2	nature	климатический	кліматичний	Klimatiskie apstākļi mainās.	Климатические условия меняются.	Кліматичні умови змінюються.
 dabas katastrofa	noun	B2	nature	стихийное бедствие	стихійне лихо	Plūdi ir dabas katastrofa.	Наводнение — стихийное бедствие.	Повінь — стихійне лихо.
-zemestrīce	noun	B2	nature	землетрясение	землетрус	Latvijā zemestrīces nenotiek.	В Латвии не бывает землетрясений.	У Латвії не буває землетрусів.
+zemestrīce	noun	B2	nature	землетрясение	землетрус	Japānā bieži notiek zemestrīces.	В Японии часто бывают землетрясения.	У Японії часто бувають землетруси.
 vulkāns	noun	B2	nature	вулкан	вулкан	Islandē ir vulkāni.	В Исландии есть вулканы.	В Ісландії є вулкани.
 planēta	noun	B2	nature	планета	планета	Mums ir tikai viena planēta.	У нас только одна планета.	У нас лише одна планета.
 Visums	noun	B2	nature	Вселенная	Всесвіт	Visums ir bezgalīgs.	Вселенная бесконечна.	Всесвіт безмежний.
@@ -2446,10 +2446,10 @@ nepieciešamība	noun	B2	actions	необходимость	необхідніс
 vajadzība	noun	B2	actions	потребность, нужда	потреба	Katram ir savas vajadzības.	У каждого свои потребности.	Кожен має свої потреби.
 personība	noun	B2	qualities	личность	особистість	Viņa ir spilgta personība.	Она яркая личность.	Вона яскрава особистість.
 temperaments	noun	B2	qualities	темперамент	темперамент	Viņam ir mierīgs temperaments.	У него спокойный темперамент.	У нього спокійний темперамент.
-iecietīgs	adj	B2	qualities	терпимый	терплячий, толерантний	Esiet iecietīgi pret citiem.	Будьте терпимы к другим.	Будьте терплячі до інших.
+iecietīgs	adj	B2	qualities	терпимый	терпимий, толерантний	Esiet iecietīgi pret citiem.	Будьте терпимы к другим.	Будьте терпимі до інших.
 pašpārliecināts	adj	B2	qualities	самоуверенный	самовпевнений	Viņš ir pārāk pašpārliecināts.	Он слишком самоуверенный.	Він надто самовпевнений.
 pazemīgs	adj	B2	qualities	скромный, смиренный	смиренний, скромний	Viņš ir pazemīgs cilvēks.	Он скромный человек.	Він скромна людина.
-pieticīgs	adj	B2	qualities	скромный, непритязательный	скромний, невибагливий	Viņi dzīvo pieticīgi.	Они живут скромно.	Вони живуть скромно.
+pieticīgs	adj	B2	qualities	скромный, непритязательный	скромний, невибагливий	Viņi ir pieticīgi un strādīgi.	Они скромные и трудолюбивые.	Вони скромні й працьовиті.
 augstprātīgs	adj	B2	qualities	высокомерный	зарозумілий	Viņš ir augstprātīgs.	Он высокомерный.	Він зарозумілий.
 spītīgs	adj	B2	qualities	упрямый	упертий	Bērns ir ļoti spītīgs.	Ребёнок очень упрямый.	Дитина дуже уперта.
 neatlaidīgs	adj	B2	qualities	настойчивый	наполегливий	Neatlaidīgs darbs nes rezultātus.	Настойчивая работа даёт результаты.	Наполеглива праця дає результати.
@@ -2695,7 +2695,7 @@ iztika	noun	B2	shopping	средства к существованию	засо�
 izīrētājs	noun	B2	home	арендодатель	орендодавець	Izīrētājs paaugstināja īri.	Арендодатель повысил аренду.	Орендодавець підвищив оренду.
 apsaimniekošana	noun	B2	home	управление (недвижимостью)	управління (нерухомістю)	Apsaimniekošanas maksa ir neliela.	Плата за управление небольшая.	Плата за управління невелика.
 siltināšana	noun	B2	home	утепление	утеплення	Mājas siltināšana samazina rēķinus.	Утепление дома снижает счета.	Утеплення будинку зменшує рахунки.
-avārijas dienests	noun	B2	home	аварийная служба	аварійна служба	Zvaniet avārijas dienestam.	Звоните в аварийную службу.	Телефонуйте в аварійну службу.
+avārijas dienests	noun	B2	home	аварийная служба	аварійна служба	Zvaniet avārijas dienestam.	Звоните в аварийную службу.	Телефонуйте до аварійної служби.
 noplūde	noun	B2	home	утечка	витік	Virtuvē ir ūdens noplūde.	На кухне утечка воды.	На кухні витік води.
 bojājums	noun	B2	home	повреждение	пошкодження	Mašīnai ir bojājumi.	У машины повреждения.	Машина має пошкодження.
 zaudējumu atlīdzība	noun	B2	home	возмещение ущерба	відшкодування збитків	Mēs pieprasām zaudējumu atlīdzību.	Мы требуем возмещения ущерба.	Ми вимагаємо відшкодування збитків.
@@ -2796,7 +2796,7 @@ kaunēties	verb	B2	feelings	стыдиться	соромитися	Nav jākauna
 lepoties	verb	B2	feelings	гордиться	пишатися	Mēs lepojamies ar jums.	Мы гордимся вами.	Ми пишаємося вами.
 lepnums	noun	B2	feelings	гордость	гордість	Viņa ir ģimenes lepnums.	Она гордость семьи.	Вона гордість сім’ї.
 aizvainojums	noun	B2	feelings	обида	образа	Viņam ir aizvainojums.	У него обида.	У нього образа.
-naids	noun	B2	feelings	ненависть	ненависть	Naids nav risinājums.	Ненависть — не решение.	Ненависть — не розв’язання.
+naids	noun	B2	feelings	ненависть	ненависть	Naids nav risinājums.	Ненависть — не решение.	Ненависть — не вихід.
 kaislība	noun	B2	feelings	страсть	пристрасть	Mūzika ir viņa kaislība.	Музыка — его страсть.	Музика — його пристрасть.
 entuziasms	noun	B2	feelings	энтузиазм	ентузіазм	Viņš strādā ar entuziasmu.	Он работает с энтузиазмом.	Він працює з ентузіазмом.
 vienaldzīgs	adj	B2	feelings	равнодушный	байдужий	Viņš ir vienaldzīgs pret politiku.	Он равнодушен к политике.	Він байдужий до політики.
@@ -2844,9 +2844,8 @@ ierēdnis	noun	C1	work	чиновник, госслужащий	чиновник
 valsts dienests	noun	C1	work	государственная служба	державна служба	Viņa strādā valsts dienestā.	Она работает на государственной службе.	Вона працює на державній службі.
 pilnvaras	noun	C1	work	полномочия	повноваження	Valdības pilnvaras beidzas.	Полномочия правительства истекают.	Повноваження уряду закінчуються.
 kompetences joma	noun	C1	work	сфера компетенции	сфера компетенції	Tas nav mūsu kompetences jomā.	Это не в нашей сфере компетенции.	Це не в нашій сфері компетенції.
-ieņemt	verb	C1	work	занимать (должность, место)	обіймати, займати	Komanda ieņēma otro vietu.	Команда заняла второе место.	Команда посіла друге місце.
+ieņemt	verb	C1	work	занимать (должность, место)	посісти, обіймати (посаду)	Komanda ieņēma otro vietu.	Команда заняла второе место.	Команда посіла друге місце.
 karjeras izaugsme	noun	C1	work	карьерный рост	кар’єрне зростання	Šeit ir iespējas karjeras izaugsmei.	Здесь есть возможности для карьерного роста.	Тут є можливості для кар’єрного зростання.
-pienākumi	noun	C1	work	обязанности	обов’язки	Darba pienākumi ir aprakstīti līgumā.	Рабочие обязанности описаны в договоре.	Робочі обов’язки описано в договорі.
 pārskats	noun	B2	work	отчёт, обзор	звіт, огляд	Viņš iesniedza pārskatu.	Он сдал отчёт.	Він здав звіт.
 atskaite	noun	B1	work	отчёт	звіт	Atskaite jāiesniedz katru mēnesi.	Отчёт нужно сдавать каждый месяц.	Звіт треба подавати щомісяця.
 protokols	noun	C1	work	протокол	протокол	Sēdes protokolu parakstīja visi.	Протокол заседания подписали все.	Протокол засідання підписали всі.
@@ -2866,7 +2865,7 @@ efektivizēt	verb	C2	work	сделать эффективнее	зробити �
 optimizēt	verb	C1	work	оптимизировать	оптимізувати	Mēs optimizējām izmaksas.	Мы оптимизировали расходы.	Ми оптимізували витрати.
 tāme	noun	C1	work	смета	кошторис	Būvdarbu tāme ir pārāk liela.	Смета строительных работ слишком большая.	Кошторис будівельних робіт завеликий.
 pašizmaksa	noun	C1	work	себестоимость	собівартість	Produkcijas pašizmaksa pieauga.	Себестоимость продукции выросла.	Собівартість продукції зросла.
-cenrādis	noun	C1	shopping	прейскурант	прайс-лист	Jaunais cenrādis stāsies spēkā janvārī.	Новый прейскурант вступит в силу в январе.	Новий прайс-лист набуде чинності в січні.
+cenrādis	noun	C1	shopping	прейскурант	прайс-лист	Jaunais cenrādis stāsies spēkā janvārī.	Новый прейскурант вступит в силу в январе.	Новий прайс-лист набере чинності в січні.
 tirgus daļa	noun	C1	work	доля рынка	частка ринку	Uzņēmuma tirgus daļa pieauga.	Доля рынка компании выросла.	Частка ринку компанії зросла.
 preču zīme	noun	C1	work	товарный знак	торговельна марка	Preču zīme ir reģistrēta.	Товарный знак зарегистрирован.	Торговельну марку зареєстровано.
 patents	noun	C1	work	патент	патент	Viņi saņēma patentu izgudrojumam.	Они получили патент на изобретение.	Вони отримали патент на винахід.
@@ -2997,7 +2996,7 @@ revolūcija	noun	C1	people	революция	революція	Dziesmotā revo
 pretošanās	noun	C1	people	сопротивление	опір	Pretošanās kustība bija spēcīga.	Движение сопротивления было сильным.	Рух опору був сильним.
 deportācija	noun	C2	people	депортация	депортація	Deportāciju upuru piemiņas diena.	День памяти жертв депортаций.	День пам’яті жертв депортацій.
 represijas	noun	C2	people	репрессии	репресії	Represijas skāra tūkstošiem ģimeņu.	Репрессии затронули тысячи семей.	Репресії зачепили тисячі родин.
-piemiņa	noun	C1	feelings	память (о ком-то)	пам’ять (про когось)	Viņi nolika ziedus piemiņai.	Они возложили цветы в память.	Вони поклали квіти на згадку.
+piemiņa	noun	C1	feelings	память (о ком-то)	пам’ять (про когось)	Viņi nolika ziedus piemiņai.	Они возложили цветы в память.	Вони поклали квіти на знак пам’яті.
 vēsturnieks	noun	C1	study	историк	історик	Vēsturnieki pēta arhīvus.	Историки изучают архивы.	Історики вивчають архіви.
 arhīvs	noun	C1	study	архив	архів	Dokumenti glabājas arhīvā.	Документы хранятся в архиве.	Документи зберігаються в архіві.
 laikmets	noun	C1	time	эпоха	епоха	Tas bija sarežģīts laikmets.	Это была сложная эпоха.	Це була складна епоха.
@@ -3010,7 +3009,7 @@ praktisks	adj	C1	qualities	практичный	практичний	Viņai ir p
 pielietojums	noun	C1	study	применение	застосування	Atklājumam ir plašs pielietojums.	У открытия широкое применение.	Відкриття має широке застосування.
 pielietot	verb	C1	study	применять	застосовувати	Zināšanas jāprot pielietot.	Знания нужно уметь применять.	Знання треба вміти застосовувати.
 izpēte	noun	C1	study	изучение, исследование	вивчення, дослідження	Teritorijas izpēte sāksies vasarā.	Изучение территории начнётся летом.	Вивчення території почнеться влітку.
-datu analīze	noun	C1	study	анализ данных	аналіз даних	Datu analīze aizņēma mēnesi.	Анализ данных занял месяц.	Аналіз даних зайняв місяць.
+datu analīze	noun	C1	study	анализ данных	аналіз даних	Datu analīze aizņēma mēnesi.	Анализ данных занял месяц.	На аналіз даних пішов місяць.
 statistiski	adv	C1	study	статистически	статистично	Atšķirība ir statistiski nozīmīga.	Разница статистически значима.	Різниця статистично значуща.
 varbūtība	noun	C1	study	вероятность	імовірність	Varbūtība ir ļoti maza.	Вероятность очень мала.	Імовірність дуже мала.
 korelācija	noun	C2	study	корреляция	кореляція	Starp faktoriem ir korelācija.	Между факторами есть корреляция.	Між чинниками є кореляція.
@@ -3118,11 +3117,10 @@ karantīna	noun	C1	health	карантин	карантин	Skolā izsludināja 
 vakcinēties	verb	C1	health	привиться, вакцинироваться	вакцинуватися	Daudzi vakcinējās rudenī.	Многие привились осенью.	Багато хто вакцинувався восени.
 antibiotikas	noun	C1	health	антибиотики	антибіотики	Ārsts izrakstīja antibiotikas.	Врач выписал антибиотики.	Лікар виписав антибіотики.
 izrakstīt	verb	C1	health	выписать (рецепт, из больницы)	виписати (рецепт, з лікарні)	Pacientu izrakstīja no slimnīcas.	Пациента выписали из больницы.	Пацієнта виписали з лікарні.
-devas	noun	C2	health	дозы	дози	Nepārsniedziet ieteicamās devas.	Не превышайте рекомендуемые дозы.	Не перевищуйте рекомендованих доз.
 lietošanas instrukcija	noun	C1	health	инструкция по применению	інструкція із застосування	Izlasiet lietošanas instrukciju.	Прочитайте инструкцию по применению.	Прочитайте інструкцію із застосування.
 kontrindikācijas	noun	C2	health	противопоказания	протипоказання	Zālēm ir kontrindikācijas.	У лекарства есть противопоказания.	Ліки мають протипоказання.
 alerģisks	adj	C1	health	аллергический	алергічний	Sākās alerģiska reakcija.	Началась аллергическая реакция.	Почалася алергічна реакція.
-astma	noun	C1	health	астма	астма	Bērnam ir astma.	У ребёнка астма.	Дитина має астму.
+astma	noun	C1	health	астма	астма	Bērnam ir astma.	У ребёнка астма.	У дитини астма.
 diabēts	noun	C1	health	диабет	діабет	Diabētu var kontrolēt.	Диабет можно контролировать.	Діабет можна контролювати.
 asinsspiediens	noun	C1	health	кровяное давление	кров’яний тиск	Asinsspiediens ir paaugstināts.	Давление повышено.	Тиск підвищений.
 sirdslēkme	noun	C1	health	сердечный приступ	серцевий напад	Viņam bija sirdslēkme.	У него был сердечный приступ.	У нього був серцевий напад.
@@ -3150,7 +3148,6 @@ pacientu iemaksa	noun	C2	health	взнос пациента	внесок пац�
 imūnsistēma	noun	C1	health	иммунная система	імунна система	Sports stiprina imūnsistēmu.	Спорт укрепляет иммунную систему.	Спорт зміцнює імунну систему.
 vielmaiņa	noun	C1	health	обмен веществ	обмін речовин	Vielmaiņa ar gadiem palēninās.	Обмен веществ с годами замедляется.	Обмін речовин з роками сповільнюється.
 gremošana	noun	C1	health	пищеварение	травлення	Šķiedrvielas uzlabo gremošanu.	Клетчатка улучшает пищеварение.	Клітковина покращує травлення.
-vitamīns	noun	A2	health	витамин	вітамін	Ziemā trūkst D vitamīna.	Зимой не хватает витамина D.	Узимку бракує вітаміну D.
 uztura bagātinātājs	noun	C2	health	пищевая добавка	харчова добавка	Uztura bagātinātāji nav zāles.	Пищевые добавки — не лекарство.	Харчові добавки — не ліки.
 vegāns	noun	C1	food	веган	веган	Restorānā ir ēdieni vegāniem.	В ресторане есть блюда для веганов.	У ресторані є страви для веганів.
 liekais svars	noun	C1	health	лишний вес	зайва вага	Liekais svars kaitē sirdij.	Лишний вес вредит сердцу.	Зайва вага шкодить серцю.
@@ -3195,7 +3192,6 @@ ozona slānis	noun	C2	nature	озоновый слой	озоновий шар	O
 toksisks	adj	C1	nature	токсичный	токсичний	Šīs vielas ir toksiskas.	Эти вещества токсичны.	Ці речовини токсичні.
 indīgs	adj	C1	nature	ядовитый	отруйний	Šī sēne ir indīga.	Этот гриб ядовитый.	Цей гриб отруйний.
 bīstamie atkritumi	noun	C2	nature	опасные отходы	небезпечні відходи	Baterijas ir bīstamie atkritumi.	Батарейки — опасные отходы.	Батарейки — небезпечні відходи.
-otrreizēja pārstrāde	noun	C1	nature	переработка (вторсырья)	переробка (вторсировини)	Plastmasu nodod otrreizējai pārstrādei.	Пластик сдают на переработку.	Пластик здають на переробку.
 pārstrādāt	verb	C1	nature	перерабатывать	переробляти	Papīru var pārstrādāt.	Бумагу можно переработать.	Папір можна переробити.
 izgāztuve	noun	C1	nature	свалка	звалище	Atkritumus ved uz izgāztuvi.	Мусор везут на свалку.	Сміття везуть на звалище.
 poligons	noun	C2	nature	полигон (отходов)	полігон (відходів)	Atkritumu poligons ir pārpildīts.	Полигон отходов переполнен.	Полігон відходів переповнений.
@@ -3252,7 +3248,7 @@ pussala	noun	C1	nature	полуостров	півострів	Kurzeme atrodas u
 arhipelāgs	noun	C2	nature	архипелаг	архіпелаг	Arhipelāgā ir simtiem salu.	В архипелаге сотни островов.	В архіпелазі сотні островів.
 kāpa	noun	C1	nature	дюна	дюна	Pie jūras ir augstas kāpas.	У моря высокие дюны.	Біля моря високі дюни.
 krāce	noun	C2	nature	порог (на реке)	поріг (на річці)	Upē ir bīstamas krāces.	На реке опасные пороги.	На річці небезпечні пороги.
-ūdenskritums	noun	C1	nature	водопад	водоспад	Ventas rumba ir platākais ūdenskritums.	Вентас румба — самый широкий водопад.	Вентас румба — найширший водоспад.
+ūdenskritums	noun	C1	nature	водопад	водоспад	Ventas rumba ir platākais ūdenskritums Eiropā.	Вентас румба — самый широкий водопад Европы.	Вентас румба — найширший водоспад Європи.
 grava	noun	C2	nature	овраг	яр	Ceļš ved gar gravu.	Дорога идёт вдоль оврага.	Дорога йде вздовж яру.
 ieleja	noun	C1	nature	долина	долина	Ielejā tek upe.	По долине течёт река.	Долиною тече річка.
 nogāze	noun	C1	nature	склон	схил	Kalna nogāzē aug priedes.	На склоне горы растут сосны.	На схилі гори ростуть сосни.
@@ -3278,7 +3274,7 @@ kūts	noun	C2	nature	хлев, коровник	хлів, корівник	Kūt�
 biškopība	noun	C2	nature	пчеловодство	бджільництво	Biškopība ir viņa hobijs.	Пчеловодство — его хобби.	Бджільництво — його хобі.
 ražība	noun	C2	nature	урожайность	урожайність	Šogad ražība ir zema.	В этом году урожайность низкая.	Цього року врожайність низька.
 pārtikas drošība	noun	C2	food	продовольственная безопасность	продовольча безпека	Pārtikas drošība ir svarīga.	Продовольственная безопасность важна.	Продовольча безпека важлива.
-apjukums	noun	C1	feelings	растерянность	розгубленість	Viņa sejā bija apjukums.	На её лице была растерянность.	На її обличчі була розгубленість.
+apjukums	noun	C1	feelings	растерянность	розгубленість	Viņa sejā bija apjukums.	На его лице была растерянность.	На його обличчі була розгубленість.
 apjucis	adj	C1	feelings	растерянный	розгублений	Viņš izskatījās apjucis.	Он выглядел растерянным.	Він мав розгублений вигляд.
 samulsis	adj	C1	feelings	смущённый	збентежений	Bērns bija samulsis.	Ребёнок был смущён.	Дитина була збентежена.
 mulsināt	verb	C2	feelings	смущать	бентежити	Šis jautājums viņu mulsina.	Этот вопрос его смущает.	Це питання його бентежить.
@@ -3286,7 +3282,7 @@ neveikls	adj	C1	qualities	неловкий	незграбний	Iestājās nevei
 neērti	adv	C1	feelings	неловко, неудобно	ніяково, незручно	Viņai bija neērti atteikt.	Ей было неловко отказать.	Їй було ніяково відмовити.
 apmulsums	noun	C2	feelings	замешательство	замішання	Apmulsumā viņš neko neteica.	В замешательстве он ничего не сказал.	У замішанні він нічого не сказав.
 izmisums	noun	C1	feelings	отчаяние	відчай	Viņus pārņēma izmisums.	Их охватило отчаяние.	Їх охопив відчай.
-izmisis	adj	C1	feelings	отчаявшийся	зневірений	Izmisušie vecāki meklēja bērnu.	Отчаявшиеся родители искали ребёнка.	Зневірені батьки шукали дитину.
+izmisis	adj	C1	feelings	отчаявшийся	зневірений, у розпачі	Izmisušie vecāki meklēja bērnu.	Отчаявшиеся родители искали ребёнка.	Батьки в розпачі шукали дитину.
 bezcerīgs	adj	C1	feelings	безнадёжный	безнадійний	Situācija šķita bezcerīga.	Ситуация казалась безнадёжной.	Ситуація здавалася безнадійною.
 cerīgs	adj	C1	feelings	обнадёживающий	обнадійливий	Rezultāti ir cerīgi.	Результаты обнадёживают.	Результати обнадійливі.
 optimisms	noun	C1	feelings	оптимизм	оптимізм	Viņš skatās nākotnē ar optimismu.	Он смотрит в будущее с оптимизмом.	Він дивиться в майбутнє з оптимізмом.
@@ -3330,7 +3326,6 @@ bezatbildīgs	adj	C1	qualities	безответственный	безвідпо
 izturēšanās	noun	C1	qualities	отношение, обращение	ставлення, поводження	Pret visiem ir vienāda izturēšanās.	Ко всем одинаковое отношение.	До всіх однакове ставлення.
 rakstura iezīme	noun	C1	qualities	черта характера	риса характеру	Spītība ir viņa rakstura iezīme.	Упрямство — черта его характера.	Упертість — риса його характеру.
 paradums	noun	C1	qualities	привычка	звичка	Viņam ir paradums agri celties.	У него привычка рано вставать.	Він має звичку рано вставати.
-aizspriedums	noun	C1	people	предрассудок	упередження	Tas ir vecs aizspriedums.	Это старый предрассудок.	Це давнє упередження.
 naidīgs	adj	C1	feelings	враждебный	ворожий	Atmosfēra bija naidīga.	Атмосфера была враждебной.	Атмосфера була ворожою.
 draudzīgums	noun	C2	qualities	дружелюбие	доброзичливість	Pārsteidza vietējo draudzīgums.	Удивило дружелюбие местных.	Здивувала доброзичливість місцевих.
 pieķeršanās	noun	C2	feelings	привязанность	прихильність	Starp viņiem ir dziļa pieķeršanās.	Между ними глубокая привязанность.	Між ними глибока прихильність.
@@ -3350,7 +3345,7 @@ apbrīna	noun	C1	feelings	восхищение	захоплення	Tas izraisa 
 izbrīns	noun	C2	feelings	изумление	здивування	Viņš skatījās ar izbrīnu.	Он смотрел с изумлением.	Він дивився зі здивуванням.
 šausmas	noun	C1	feelings	ужас	жах	Viņi ar šausmām skatījās ziņas.	Они с ужасом смотрели новости.	Вони з жахом дивилися новини.
 šausmīgs	adj	A2	feelings	ужасный	жахливий	Notika šausmīga avārija.	Произошла ужасная авария.	Сталася жахлива аварія.
-fobija	noun	C2	feelings	фобия	фобія	Viņai ir augstuma fobija.	У неё боязнь высоты.	Вона має фобію висоти.
+fobija	noun	C2	feelings	фобия	фобія	Viņai ir augstuma fobija.	У неё боязнь высоты.	У неї фобія висоти.
 satraukums	noun	C1	feelings	волнение, тревога	хвилювання, тривога	Pirms eksāmena ir satraukums.	Перед экзаменом волнение.	Перед іспитом хвилювання.
 nemiers	noun	C1	feelings	беспокойство	неспокій	Viņu māc nemiers.	Его одолевает беспокойство.	Його гнітить неспокій.
 nemierīgs	adj	C1	feelings	беспокойный	неспокійний	Bērns bija nemierīgs visu nakti.	Ребёнок был беспокойным всю ночь.	Дитина була неспокійною всю ніч.
@@ -3388,7 +3383,7 @@ uzslava	noun	C1	communication	похвала	похвала	Bērni gaida uzslavu
 uzslavēt	verb	C1	communication	похвалить	похвалити	Skolotāja uzslavēja skolēnus.	Учительница похвалила учеников.	Учителька похвалила учнів.
 kompliments	noun	C1	communication	комплимент	комплімент	Paldies par komplimentu.	Спасибо за комплимент.	Дякую за комплімент.
 atvainošanās	noun	C1	communication	извинение	вибачення	Pieņemiet manu atvainošanos.	Примите мои извинения.	Прийміть мої вибачення.
-draudi	noun	C1	communication	угроза	погроза	Viņš saņēma draudus.	Он получил угрозы.	Він отримав погрози.
+draudi	noun	C1	communication	угроза	погрози, загроза	Viņš saņēma draudus.	Он получил угрозы.	Він отримав погрози.
 atzīšanās	noun	C2	communication	признание	зізнання	Viņš parakstīja atzīšanos.	Он подписал признание.	Він підписав зізнання.
 baumas	noun	C1	communication	слухи	чутки	Pilsētā klīst baumas.	По городу ходят слухи.	Містом ходять чутки.
 tenkot	verb	C2	communication	сплетничать	пліткувати	Kaimiņi mīl tenkot.	Соседи любят сплетничать.	Сусіди люблять пліткувати.
@@ -3487,7 +3482,7 @@ stratēģisks	adj	C1	work	стратегический	стратегічний	
 taktika	noun	C1	work	тактика	тактика	Komanda mainīja taktiku.	Команда сменила тактику.	Команда змінила тактику.
 plānošana	noun	C1	work	планирование	планування	Laba plānošana taupa laiku.	Хорошее планирование экономит время.	Добре планування заощаджує час.
 īstenošana	noun	C1	work	реализация, осуществление	реалізація, здійснення	Projekta īstenošana sāksies rudenī.	Реализация проекта начнётся осенью.	Реалізація проєкту почнеться восени.
-ieviešana	noun	C1	work	внедрение	впровадження	Sistēmas ieviešana aizņems gadu.	Внедрение системы займёт год.	Впровадження системи займе рік.
+ieviešana	noun	C1	work	внедрение	впровадження	Sistēmas ieviešana aizņems gadu.	Внедрение системы займёт год.	Впровадження системи триватиме рік.
 uzraudzība	noun	C1	work	надзор	нагляд	Projekts ir valsts uzraudzībā.	Проект под государственным надзором.	Проєкт під державним наглядом.
 novērtēšana	noun	C1	work	оценивание, оценка	оцінювання	Darba novērtēšana notiek reizi gadā.	Оценка работы проходит раз в год.	Оцінювання роботи відбувається раз на рік.
 rezultativitāte	noun	C2	work	результативность	результативність	Rezultativitāte ir uzlabojusies.	Результативность улучшилась.	Результативність покращилася.
@@ -3497,7 +3492,7 @@ mērķtiecība	noun	C1	qualities	целеустремлённость	цілес
 neatlaidība	noun	C1	qualities	настойчивость	наполегливість	Panākumus nodrošina neatlaidība.	Успех обеспечивает настойчивость.	Успіх забезпечує наполегливість.
 apņēmība	noun	C1	qualities	решимость	рішучість	Viņiem netrūkst apņēmības.	У них нет недостатка в решимости.	Їм не бракує рішучості.
 griba	noun	C1	qualities	воля	воля	Tā bija viņa paša griba.	Это была его собственная воля.	Це була його власна воля.
-gribasspēks	noun	C1	qualities	сила воли	сила волі	Atmest smēķēšanu prasa gribasspēku.	Бросить курить требует силы воли.	Кинути палити потребує сили волі.
+gribasspēks	noun	C1	qualities	сила воли	сила волі	Atmest smēķēšanu prasa gribasspēku.	Бросить курить требует силы воли.	Щоб кинути палити, потрібна сила волі.
 motivēt	verb	C1	work	мотивировать	мотивувати	Labs vadītājs prot motivēt.	Хороший руководитель умеет мотивировать.	Добрий керівник уміє мотивувати.
 stimuls	noun	C1	work	стимул	стимул	Prēmija ir labs stimuls.	Премия — хороший стимул.	Премія — добрий стимул.
 stimulēt	verb	C1	work	стимулировать	стимулювати	Valdība stimulē investīcijas.	Правительство стимулирует инвестиции.	Уряд стимулює інвестиції.
@@ -3505,7 +3500,7 @@ pamudinājums	noun	C2	feelings	побуждение, поощрение	спон
 proaktīvs	adj	C2	qualities	проактивный	проактивний	Darbiniekam jābūt proaktīvam.	Сотрудник должен быть проактивным.	Працівник має бути проактивним.
 pasīvs	adj	C1	qualities	пассивный	пасивний	Viņš ir pasīvs novērotājs.	Он пассивный наблюдатель.	Він пасивний спостерігач.
 aktīvs	adj	C1	qualities	активный	активний	Viņa ir aktīva pilsone.	Она активная гражданка.	Вона активна громадянка.
-aktivitāte	noun	C1	leisure	активность, мероприятие	активність, захід	Bērniem ir daudz aktivitāšu.	У детей много занятий.	Діти мають багато занять.
+aktivitāte	noun	C1	leisure	активность, мероприятие	активність, заняття	Bērniem ir daudz aktivitāšu.	У детей много занятий.	Діти мають багато занять.
 līdzsvars	noun	C1	basics	равновесие, баланс	рівновага, баланс	Svarīgs ir darba un atpūtas līdzsvars.	Важен баланс работы и отдыха.	Важливий баланс роботи й відпочинку.
 nelīdzsvarots	adj	C2	qualities	неуравновешенный	неврівноважений	Viņš ir emocionāli nelīdzsvarots.	Он эмоционально неуравновешен.	Він емоційно неврівноважений.
 stabilitāte	noun	C1	basics	стабильность	стабільність	Ekonomikai vajag stabilitāti.	Экономике нужна стабильность.	Економіці потрібна стабільність.
@@ -3600,7 +3595,7 @@ administrēt	verb	C2	work	администрировать	адміністру�
 administrācija	noun	C1	work	администрация	адміністрація	Vērsieties pie administrācijas.	Обратитесь в администрацию.	Зверніться до адміністрації.
 regulēt	verb	C1	work	регулировать	регулювати	Likums regulē šo jomu.	Закон регулирует эту сферу.	Закон регулює цю сферу.
 regulējums	noun	C2	work	регулирование	регулювання	Nozarē ir stingrs regulējums.	В отрасли строгое регулирование.	У галузі суворе регулювання.
-normatīvais akts	noun	C2	work	нормативный акт	нормативний акт	Jaunais normatīvais akts stāsies spēkā.	Новый нормативный акт вступит в силу.	Новий нормативний акт набуде чинності.
+normatīvais akts	noun	C2	work	нормативный акт	нормативний акт	Jaunais normatīvais akts stāsies spēkā.	Новый нормативный акт вступит в силу.	Новий нормативний акт набере чинності.
 nolikums	noun	C2	work	положение (документ)	положення (документ)	Konkursa nolikums ir publicēts.	Положение о конкурсе опубликовано.	Положення про конкурс опубліковано.
 statūti	noun	C2	work	устав	статут	Biedrības statūti ir jāgroza.	Устав общества нужно изменить.	Статут товариства треба змінити.
 vadlīnijas	noun	C2	work	руководящие принципы	настанови	Ministrija izstrādāja vadlīnijas.	Министерство разработало рекомендации.	Міністерство розробило настанови.
@@ -3694,7 +3689,7 @@ centība	noun	C2	qualities	усердие	старанність	Viņa centība 
 cīnītājs	noun	C1	people	борец	борець	Viņš ir cīnītājs par brīvību.	Он борец за свободу.	Він борець за свободу.
 darbība	noun	B1	actions	действие, деятельность	дія, діяльність	Organizācijas darbība ir pārtraukta.	Деятельность организации приостановлена.	Діяльність організації призупинено.
 degradēt	verb	C2	basics	деградировать, ухудшать	деградувати, погіршувати	Piesārņojums degradē augsni.	Загрязнение ухудшает почву.	Забруднення погіршує ґрунт.
-demonstratīvs	adj	C2	qualities	демонстративный	демонстративний	Viņš demonstratīvi aizgāja.	Он демонстративно ушёл.	Він демонстративно пішов.
+demonstratīvs	adj	C2	qualities	демонстративный	демонстративний	Tas bija demonstratīvs žests.	Это был демонстративный жест.	Це був демонстративний жест.
 dominēt	verb	C1	basics	доминировать	домінувати	Šajā tirgū dominē trīs firmas.	На этом рынке доминируют три фирмы.	На цьому ринку домінують три фірми.
 dominējošs	adj	C1	basics	доминирующий	домінантний	Tas ir dominējošais viedoklis.	Это доминирующее мнение.	Це домінантна думка.
 dzīvotspējīgs	adj	C2	qualities	жизнеспособный	життєздатний	Projekts nav dzīvotspējīgs.	Проект нежизнеспособен.	Проєкт нежиттєздатний.
@@ -3716,7 +3711,7 @@ ielenkt	verb	C2	actions	окружить	оточити	Policija ielenca māju.	
 ierobežots	adj	C1	basics	ограниченный	обмежений	Vietu skaits ir ierobežots.	Количество мест ограничено.	Кількість місць обмежена.
 iesaistīšanās	noun	C2	people	вовлечённость, участие	залученість, участь	Iedzīvotāju iesaistīšanās pieaug.	Вовлечённость жителей растёт.	Залученість мешканців зростає.
 iespaidot	verb	C2	actions	влиять, впечатлять	впливати, вражати	Reklāma iespaido izvēli.	Реклама влияет на выбор.	Реклама впливає на вибір.
-iespaidīgs	adj	C1	qualities	впечатляющий	вражаючий	Skats ir iespaidīgs.	Вид впечатляющий.	Краєвид вражаючий.
+iespaidīgs	adj	C1	qualities	впечатляющий	вражальний	Skats ir iespaidīgs.	Вид впечатляющий.	Краєвид вражає.
 ieteikties	verb	C2	communication	порекомендовать себя, назваться	зголоситися	Viņš ieteicās palīdzēt.	Он вызвался помочь.	Він зголосився допомогти.
 ievads	noun	C1	communication	введение	вступ	Grāmatas ievads ir garš.	Введение книги длинное.	Вступ книжки довгий.
 ievadīt	verb	C1	tech	ввести	ввести	Ievadiet paroli.	Введите пароль.	Введіть пароль.
@@ -3763,7 +3758,7 @@ konkurēt	verb	C1	work	конкурировать	конкурувати	Mazie v
 kopīgot	verb	C1	tech	делиться (в сети)	ділитися (у мережі)	Kopīgojiet ierakstu ar draugiem.	Поделитесь записью с друзьями.	Поділіться дописом із друзями.
 kritiski	adv	C1	qualities	критически	критично	Domājiet kritiski.	Думайте критически.	Думайте критично.
 kulminācija	noun	C2	leisure	кульминация	кульмінація	Filmas kulminācija ir pārsteidzoša.	Кульминация фильма неожиданная.	Кульмінація фільму несподівана.
-ķerties	verb	C2	actions	браться (за что-то)	братися (за щось)	Ķersimies pie darba!	Возьмёмся за работу!	Беріться до роботи!
+ķerties	verb	C2	actions	браться (за что-то)	братися (за щось)	Ķersimies pie darba!	Возьмёмся за работу!	Берімося до роботи!
 labot	verb	C1	actions	исправлять	виправляти	Skolotāja labo kļūdas.	Учительница исправляет ошибки.	Учителька виправляє помилки.
 labojums	noun	C1	basics	исправление, поправка	виправлення, поправка	Dokumentā veikti labojumi.	В документ внесены исправления.	У документ внесено виправлення.
 likvidācija	noun	C2	work	ликвидация	ліквідація	Uzņēmums ir likvidācijas procesā.	Предприятие в процессе ликвидации.	Підприємство в процесі ліквідації.
@@ -3781,7 +3776,7 @@ nolaidīgs	adj	C2	qualities	халатный, небрежный	недбали�
 nomākt	verb	C2	feelings	подавить, угнетать	пригнічувати	Pelēkais laiks nomāc.	Серая погода угнетает.	Сіра погода пригнічує.
 nomākts	adj	C1	feelings	подавленный	пригнічений	Viņš izskatās nomākts.	Он выглядит подавленным.	Він має пригнічений вигляд.
 nopelns	noun	C1	work	заслуга	заслуга	Tas ir viņas nopelns.	Это её заслуга.	Це її заслуга.
-noraidošs	adj	C2	communication	отрицательный, отказной	відмовний	Atbilde bija noraidoša.	Ответ был отрицательным.	Відповідь була відмовною.
+noraidošs	adj	C2	communication	отрицательный, отказной	негативний, заперечний	Atbilde bija noraidoša.	Ответ был отрицательным.	Відповідь була негативною.
 norobežoties	verb	C2	people	отмежеваться	відмежуватися	Partija norobežojās no viņa vārdiem.	Партия отмежевалась от его слов.	Партія відмежувалася від його слів.
 nosodīt	verb	C1	communication	осудить	засудити	Pasaule nosodīja uzbrukumu.	Мир осудил нападение.	Світ засудив напад.
 nosodījums	noun	C2	communication	осуждение	засудження	Rīcība izraisīja nosodījumu.	Поступок вызвал осуждение.	Вчинок викликав засудження.
@@ -3805,7 +3800,7 @@ pārdomas	noun	C1	feelings	размышления	роздуми	Grāmata rosina
 pārdomāt	verb	C1	actions	передумать, обдумать	передумати, обміркувати	Viņa pārdomāja un palika.	Она передумала и осталась.	Вона передумала й залишилася.
 pārkārtot	verb	C2	actions	переставить, перестроить	переставити, перебудувати	Viņi pārkārtoja mēbeles.	Они переставили мебель.	Вони переставили меблі.
 pārmest	verb	C1	communication	упрекать	дорікати	Viņš pārmet sev.	Он упрекает себя.	Він дорікає собі.
-pārmetums	noun	C2	communication	упрёк	докір	Viņa balsī bija pārmetums.	В её голосе был упрёк.	У її голосі був докір.
+pārmetums	noun	C2	communication	упрёк	докір	Viņa balsī bija pārmetums.	В его голосе был упрёк.	У його голосі був докір.
 pārņemšana	noun	C2	work	поглощение, переход	поглинання, перехід	Uzņēmuma pārņemšana ir pabeigta.	Поглощение компании завершено.	Поглинання компанії завершено.
 pārorientēties	verb	C2	work	переориентироваться	переорієнтуватися	Uzņēmums pārorientējās uz eksportu.	Компания переориентировалась на экспорт.	Компанія переорієнтувалася на експорт.
 pārspēt	verb	C1	actions	превзойти, обыграть	перевершити, обіграти	Rezultāts pārspēja gaidas.	Результат превзошёл ожидания.	Результат перевершив очікування.
@@ -3843,7 +3838,7 @@ smelties	verb	C2	actions	черпать	черпати	Viņa smeļas iedvesmu da
 spriedze	noun	C1	feelings	напряжение	напруга	Starp valstīm pieaug spriedze.	Между странами растёт напряжение.	Між країнами зростає напруга.
 stiprināšana	noun	C2	basics	укрепление	зміцнення	Aizsardzības stiprināšana ir prioritāte.	Укрепление обороны — приоритет.	Зміцнення оборони — пріоритет.
 tiekties	verb	C1	actions	стремиться	прагнути	Viņa tiecas pēc pilnības.	Она стремится к совершенству.	Вона прагне досконалості.
-tiekšanās	noun	C2	feelings	стремление	прагнення	Tiekšanās pēc brīvības.	Стремление к свободе.	Прагнення до свободи.
+tiekšanās	noun	C2	feelings	стремление	прагнення	Tiekšanās pēc brīvības.	Стремление к свободе.	Прагнення свободи.
 traucēt	verb	C1	actions	мешать	заважати	Netraucējiet, lūdzu.	Не мешайте, пожалуйста.	Не заважайте, будь ласка.
 tīšām	adv	C1	actions	нарочно	навмисно	Viņš to izdarīja tīšām.	Он сделал это нарочно.	Він зробив це навмисно.
 tīšuprāt	adv	C2	actions	умышленно	умисно	Ugunsgrēks izraisīts tīšuprāt.	Пожар вызван умышленно.	Пожежу спричинено умисно.
@@ -3920,8 +3915,6 @@ aizkari	noun	A2	home	шторы	штори	Aizveriet aizkarus.	Задёрнит�
 žalūzijas	noun	C1	home	жалюзи	жалюзі	Birojā ir žalūzijas.	В офисе жалюзи.	В офісі жалюзі.
 lustra	noun	C1	home	люстра	люстра	Viesistabā ir liela lustra.	В гостиной большая люстра.	У вітальні велика люстра.
 stāvlampa	noun	C1	home	торшер	торшер	Pie dīvāna ir stāvlampa.	У дивана торшер.	Біля дивана торшер.
-putekļu sūcējs	noun	C1	home	пылесос	пилосос	Putekļu sūcējs ir salūzis.	Пылесос сломался.	Пилосос зламався.
-veļasmašīna	noun	A2	home	стиральная машина	пральна машина	Veļasmašīna ir vannas istabā.	Стиральная машина в ванной.	Пральна машина у ванній.
 trauku mazgājamā mašīna	noun	A2	home	посудомоечная машина	посудомийна машина	Ielieciet traukus trauku mazgājamajā mašīnā.	Положите посуду в посудомоечную машину.	Покладіть посуд у посудомийну машину.
 mikroviļņu krāsns	noun	C1	home	микроволновая печь	мікрохвильова піч	Uzsildiet zupu mikroviļņu krāsnī.	Разогрейте суп в микроволновке.	Розігрійте суп у мікрохвильовці.
 tvaika nosūcējs	noun	C2	home	вытяжка	витяжка	Ieslēdziet tvaika nosūcēju.	Включите вытяжку.	Увімкніть витяжку.
@@ -4011,7 +4004,7 @@ maršrutētājs	noun	C1	tech	роутер	маршрутизатор	Restartēji
 joslas platums	noun	C2	tech	пропускная способность	пропускна здатність	Joslas platums ir nepietiekams.	Пропускной способности недостаточно.	Пропускної здатності недостатньо.
 mobilie dati	noun	C1	tech	мобильный интернет	мобільний інтернет	Mobilie dati ir beigušies.	Мобильный интернет закончился.	Мобільний інтернет закінчився.
 viesabonēšana	noun	C1	tech	роуминг	роумінг	ES valstīs viesabonēšana ir bez maksas.	В странах ЕС роуминг бесплатный.	У країнах ЄС роумінг безкоштовний.
-operators	noun	C1	tech	оператор	оператор	Mainīju mobilo operatoru.	Сменили мобильного оператора.	Змінили мобільного оператора.
+operators	noun	C1	tech	оператор	оператор	Mēs nomainījām mobilo operatoru.	Мы сменили мобильного оператора.	Ми змінили мобільного оператора.
 tarifs	noun	C1	tech	тариф	тариф	Izvēlieties izdevīgāku tarifu.	Выберите более выгодный тариф.	Виберіть вигідніший тариф.
 abonēšana	noun	C1	tech	подписка	підписка	Abonēšanu var atcelt jebkurā laikā.	Подписку можно отменить в любое время.	Підписку можна скасувати будь-коли.
 straumēšana	noun	C1	tech	стриминг	стримінг	Mūziku klausāmies straumēšanas platformā.	Музыку слушаем на стриминговой платформе.	Музику слухаємо на стримінговій платформі.
@@ -4100,7 +4093,7 @@ kardamons	noun	C1	food	кардамон	кардамон	Kafijai pievieno kardam
 muskatrieksts	noun	C1	food	мускатный орех	мускатний горіх	Mērcē ieber muskatriekstu.	В соус добавляют мускатный орех.	До соусу додають мускатний горіх.
 rozmarīns	noun	C1	food	розмарин	розмарин	Kartupeļus cep ar rozmarīnu.	Картофель жарят с розмарином.	Картоплю смажать із розмарином.
 timiāns	noun	C1	food	тимьян	чебрець	Pievienojiet nedaudz timiāna.	Добавьте немного тимьяна.	Додайте трохи чебрецю.
-ķimenes	noun	C1	food	тмин	кмин	Jāņu sieram pievieno ķimenes.	В сыр Яня добавляют тмин.	До сиру Яня додають кмин.
+ķimenes	noun	C1	food	тмин	кмин	Jāņu sieram pievieno ķimenes.	В сыр Яня добавляют тмин.	До янівського сиру додають кмин.
 brūklenes	noun	C1	food	брусника	брусниця	Pie gaļas pasniedz brūklenes.	К мясу подают бруснику.	До м’яса подають брусницю.
 dzērvenes	noun	C1	food	клюква	журавлина	Purvā aug dzērvenes.	На болоте растёт клюква.	На болоті росте журавлина.
 upenes	noun	C1	food	чёрная смородина	чорна смородина	No upenēm vāra ievārījumu.	Из чёрной смородины варят варенье.	Із чорної смородини варять варення.
@@ -4144,7 +4137,7 @@ lins	noun	C1	clothes	лён	льон	Vasarā valkā linu.	Летом носят 
 zīds	noun	C1	clothes	шёлк	шовк	Šalle ir no zīda.	Шарф из шёлка.	Шарф із шовку.
 sintētisks	adj	C1	clothes	синтетический	синтетичний	Sintētisks audums neelpo.	Синтетическая ткань не дышит.	Синтетична тканина не дихає.
 ūdensnecaurlaidīgs	adj	C1	clothes	водонепроницаемый	водонепроникний	Viņam ir ūdensnecaurlaidīga jaka.	У него водонепроницаемая куртка.	Він має водонепроникну куртку.
-elpojošs	adj	C1	clothes	дышащий (о ткани)	дихаючий (про тканину)	Sporta krekls ir no elpojoša auduma.	Спортивная футболка из дышащей ткани.	Спортивна футболка з дихаючої тканини.
+elpojošs	adj	C1	clothes	дышащий (о ткани)	що дихає (про тканину)	Sporta krekls ir no elpojoša auduma.	Спортивная футболка из дышащей ткани.	Спортивна футболка з тканини, що дихає.
 ķīmiskā tīrīšana	noun	C1	clothes	химчистка	хімчистка	Mēteli nodeva ķīmiskajā tīrīšanā.	Пальто сдали в химчистку.	Пальто здали в хімчистку.
 gludeklis	noun	C1	home	утюг	праска	Gludeklis ir pārāk karsts.	Утюг слишком горячий.	Праска надто гаряча.
 izbalēt	verb	C1	clothes	выцвести	вицвісти	Krekls izbalēja saulē.	Рубашка выцвела на солнце.	Сорочка вицвіла на сонці.
@@ -4157,7 +4150,6 @@ formas tērps	noun	C1	clothes	форменная одежда	форменний
 aizsargtērps	noun	C1	clothes	защитный костюм	захисний костюм	Ārsti valkāja aizsargtērpus.	Врачи носили защитные костюмы.	Лікарі носили захисні костюми.
 rokassprādze	noun	C1	clothes	браслет	браслет	Viņa valkā sudraba rokassprādzi.	Она носит серебряный браслет.	Вона носить срібний браслет.
 jostas soma	noun	C1	clothes	поясная сумка	поясна сумка	Ceļojumā ērta ir jostas soma.	В путешествии удобна поясная сумка.	У подорожі зручна поясна сумка.
-apskates objekti	noun	C1	travel	достопримечательности	пам’ятки	Pilsētā ir daudz apskates objektu.	В городе много достопримечательностей.	У місті багато пам’яток.
 tūrisma aģentūra	noun	C1	travel	туристическое агентство	туристична агенція	Ceļojumu iegādājās tūrisma aģentūrā.	Путёвку купили в турагентстве.	Путівку купили в туристичній агенції.
 viss iekļauts	noun	C1	travel	всё включено	усе включено	Viesnīcā ir “viss iekļauts”.	В отеле «всё включено».	У готелі «усе включено».
 guļammaiss	noun	C1	travel	спальный мешок	спальний мішок	Paņemiet līdzi guļammaisu.	Возьмите с собой спальник.	Візьміть із собою спальник.
@@ -4166,12 +4158,12 @@ skatu tornis	noun	C1	travel	смотровая башня	оглядова ве�
 laivošana	noun	C1	leisure	сплав на лодках	сплав на човнах	Vasarā populāra ir laivošana pa Gauju.	Летом популярен сплав по Гауе.	Улітку популярний сплав Гауєю.
 airēt	verb	C1	leisure	грести	веслувати	Mēs airējām visu dienu.	Мы гребли весь день.	Ми веслували весь день.
 burāšana	noun	B2	leisure	парусный спорт	вітрильний спорт	Viņš nodarbojas ar burāšanu.	Он занимается парусным спортом.	Він займається вітрильним спортом.
-vējdēlis	noun	C1	leisure	виндсёрфинг	віндсерфінг	Pie jūras var braukt ar vējdēli.	У моря можно кататься на виндсёрфе.	Біля моря можна кататися на віндсерфі.
+vējdēlis	noun	C1	leisure	виндсёрф (доска с парусом)	віндсерф (дошка з вітрилом)	Pie jūras var braukt ar vējdēli.	У моря можно кататься на виндсёрфе.	Біля моря можна кататися на віндсерфі.
 niršana	noun	C1	leisure	дайвинг	дайвінг	Niršana ir aizraujošs hobijs.	Дайвинг — увлекательное хобби.	Дайвінг — захопливе хобі.
 kalnu slēpošana	noun	C1	leisure	горные лыжи	гірськолижний спорт	Ziemā braucam uz kalnu slēpošanu.	Зимой ездим кататься на горных лыжах.	Узимку їздимо кататися на гірських лижах.
 slidotava	noun	C1	leisure	каток	ковзанка	Centrā atvērta slidotava.	В центре открыт каток.	У центрі відкрита ковзанка.
-vieglatlētika	noun	C1	leisure	лёгкая атлетика	легка атлетика	Viņa trenējas vieglatlētikā.	Она тренируется в лёгкой атлетике.	Вона тренується в легкій атлетиці.
-triatlons	noun	C1	leisure	триатлон	триатлон	Triatlons ir ļoti smags sports.	Триатлон — очень тяжёлый спорт.	Тріатлон — дуже важкий спорт.
+vieglatlētika	noun	C1	leisure	лёгкая атлетика	легка атлетика	Viņa trenējas vieglatlētikā.	Она тренируется в лёгкой атлетике.	Вона займається легкою атлетикою.
+triatlons	noun	C1	leisure	триатлон	триатлон	Triatlons ir ļoti smags sports.	Триатлон — очень тяжёлый спорт.	Триатлон — дуже важкий спорт.
 riteņbraukšana	noun	B1	leisure	велоспорт	велоспорт	Riteņbraukšana ir labs treniņš.	Велоспорт — хорошая тренировка.	Велоспорт — добре тренування.
 čempionāts	noun	C1	leisure	чемпионат	чемпіонат	Čempionāts notiks Rīgā.	Чемпионат пройдёт в Риге.	Чемпіонат відбудеться в Ризі.
 olimpiskās spēles	noun	C1	leisure	Олимпийские игры	Олімпійські ігри	Viņš piedalījās olimpiskajās spēlēs.	Он участвовал в Олимпийских играх.	Він брав участь в Олімпійських іграх.
@@ -4185,7 +4177,6 @@ dopings	noun	C1	leisure	допинг	допінг	Sportistu diskvalificēja par 
 sarkanā kartīte	noun	C1	leisure	красная карточка	червона картка	Spēlētājs saņēma sarkano kartīti.	Игрок получил красную карточку.	Гравець отримав червону картку.
 gūt vārtus	verb	C1	leisure	забить гол	забити гол	Viņš guva vārtus pēdējā minūtē.	Он забил гол на последней минуте.	Він забив гол на останній хвилині.
 radniecība	noun	C1	people	родство	спорідненість	Viņus saista tāla radniecība.	Их связывает дальнее родство.	Їх пов’язує далека спорідненість.
-radinieks	noun	C1	people	родственник	родич	Svētkos ieradās visi radinieki.	На праздник приехали все родственники.	На свято приїхали всі родичі.
 tuvinieks	noun	C1	people	близкий (человек)	близька людина	Viņš zaudēja tuvinieku.	Он потерял близкого человека.	Він утратив близьку людину.
 pēcnācējs	noun	C1	people	потомок	нащадок	Viņš ir slavena dzejnieka pēcnācējs.	Он потомок знаменитого поэта.	Він нащадок відомого поета.
 priekštecis	noun	C1	people	предшественник, предок	попередник, предок	Jaunais direktors turpina priekšteča darbu.	Новый директор продолжает дело предшественника.	Новий директор продовжує справу попередника.
@@ -4196,8 +4187,8 @@ aizbildnība	noun	C1	people	опека	опіка	Vecmāmiņa saņēma aizbildn�
 adoptēt	verb	C1	people	усыновить	усиновити	Pāris adoptēja bērnu.	Пара усыновила ребёнка.	Пара всиновила дитину.
 adopcija	noun	C1	people	усыновление	усиновлення	Adopcijas process ir garš.	Процесс усыновления долгий.	Процес усиновлення тривалий.
 laulība	noun	C1	people	брак	шлюб	Viņu laulība ilga piecdesmit gadus.	Их брак длился пятьдесят лет.	Їхній шлюб тривав п’ятдесят років.
-laulāties	verb	C1	people	вступить в брак	одружитися	Viņi laulājās baznīcā.	Они венчались в церкви.	Вони вінчалися в церкві.
-laulātais	noun	C1	people	супруг	чоловік, подружжя	Laulātie saņēma dāvanu.	Супруги получили подарок.	Подружжя отримало подарунок.
+laulāties	verb	C1	people	вступить в брак	вінчатися, брати шлюб	Viņi laulājās baznīcā.	Они венчались в церкви.	Вони вінчалися в церкві.
+laulātais	noun	C1	people	супруг	один із подружжя	Laulātie saņēma dāvanu.	Супруги получили подарок.	Подружжя отримало подарунок.
 šķiršanās	noun	C1	people	развод	розлучення	Šķiršanās bija sarežģīta.	Развод был сложным.	Розлучення було складним.
 vientuļais vecāks	noun	C1	people	одинокий родитель	одинокий батько, одинока мати	Vientuļajiem vecākiem ir atvieglojumi.	У одиноких родителей есть льготы.	Одинокі батьки мають пільги.
 uzturlīdzekļi	noun	C1	people	алименты	аліменти	Tiesa piesprieda uzturlīdzekļus.	Суд присудил алименты.	Суд присудив аліменти.
@@ -4211,7 +4202,6 @@ medusmēnesis	noun	C1	people	медовый месяц	медовий місяц
 kāzu jubileja	noun	C1	people	годовщина свадьбы	річниця весілля	Šodien ir viņu kāzu jubileja.	Сегодня у них годовщина свадьбы.	Сьогодні в них річниця весілля.
 grūtniece	noun	C1	health	беременная	вагітна	Grūtniecēm jāizvairās no alkohola.	Беременным нужно избегать алкоголя.	Вагітним треба уникати алкоголю.
 jaundzimušais	noun	C1	people	новорождённый	новонароджений	Jaundzimušais guļ visu dienu.	Новорождённый спит весь день.	Новонароджений спить увесь день.
-bērnu kopšanas atvaļinājums	noun	C1	work	отпуск по уходу за ребёнком	відпустка по догляду за дитиною	Viņš izmanto bērnu kopšanas atvaļinājumu.	Он взял отпуск по уходу за ребёнком.	Він узяв відпустку по догляду за дитиною.
 auklīte	noun	C1	people	няня	няня	Vakarā ar bērnu paliek auklīte.	Вечером с ребёнком остаётся няня.	Увечері з дитиною залишається няня.
 pirmsskolas	adj	C1	study	дошкольный	дошкільний	Bērns apmeklē pirmsskolas grupu.	Ребёнок посещает дошкольную группу.	Дитина відвідує дошкільну групу.
 pusaudžu gadi	noun	C1	people	подростковые годы	підліткові роки	Pusaudžu gadi ir sarežģīts laiks.	Подростковые годы — сложное время.	Підліткові роки — складний час.
@@ -4258,7 +4248,7 @@ neraugoties uz	prep	C1	basics	несмотря на	незважаючи на	Ne
 pretēji	adv	C1	basics	вопреки, в отличие от	всупереч, на відміну від	Pretēji gaidītajam, viss izdevās.	Вопреки ожиданиям, всё удалось.	Всупереч очікуванням, усе вдалося.
 sakarā ar	prep	C1	basics	в связи с	у зв’язку з	Sakarā ar remontu veikals ir slēgts.	В связи с ремонтом магазин закрыт.	У зв’язку з ремонтом крамниця зачинена.
 saistībā ar	prep	C1	basics	в связи с	у зв’язку з	Viņu nopratināja saistībā ar lietu.	Его допросили в связи с делом.	Його допитали у зв’язку зі справою.
-attiecībā pret	prep	C1	basics	по отношению к	щодо	Attiecībā pret klientiem jābūt pieklājīgiem.	По отношению к клиентам нужно быть вежливыми.	Щодо клієнтів треба бути ввічливими.
+attiecībā pret	prep	C1	basics	по отношению к	щодо, стосовно	Attiecībā pret klientiem jābūt pieklājīgiem.	По отношению к клиентам нужно быть вежливыми.	Щодо клієнтів треба поводитися ввічливо.
 salīdzinot ar	prep	C1	basics	по сравнению с	порівняно з	Salīdzinot ar pērno gadu, cenas pieauga.	По сравнению с прошлым годом цены выросли.	Порівняно з минулим роком ціни зросли.
 atšķirībā no	prep	C1	basics	в отличие от	на відміну від	Atšķirībā no brāļa viņš ir kluss.	В отличие от брата он тихий.	На відміну від брата він тихий.
 līdz ar	prep	C1	basics	вместе с, с (наступлением)	разом із, з (настанням)	Līdz ar pavasari atgriežas putni.	С приходом весны возвращаются птицы.	З настанням весни повертаються птахи.
@@ -4286,8 +4276,8 @@ zināmā mērā	adv	C1	basics	в некоторой степени	певною 
 krietni	adv	C1	basics	значительно, изрядно	значно, неабияк	Cenas krietni pieauga.	Цены значительно выросли.	Ціни значно зросли.
 augstākais	adv	C1	basics	самое большее	щонайбільше	Tas maksās augstākais desmit eiro.	Это будет стоить самое большее десять евро.	Це коштуватиме щонайбільше десять євро.
 maksimāli	adv	C1	basics	максимально	максимально	Mēs centīsimies maksimāli ātri.	Мы постараемся максимально быстро.	Ми постараємося максимально швидко.
-minimāli	adv	C1	basics	минимально	мінімально	Izmaiņas ir minimālas.	Изменения минимальны.	Зміни мінімальні.
-labākajā gadījumā	adv	C1	basics	в лучшем случае	у кращому разі	Labākajā gadījumā tas aizņems nedēļu.	В лучшем случае это займёт неделю.	У кращому разі це займе тиждень.
+minimāli	adv	C1	basics	минимально	мінімально	Izmaksas pieauga minimāli.	Расходы выросли минимально.	Витрати зросли мінімально.
+labākajā gadījumā	adv	C1	basics	в лучшем случае	у кращому разі	Labākajā gadījumā tas aizņems nedēļu.	В лучшем случае это займёт неделю.	У кращому разі на це піде тиждень.
 sliktākajā gadījumā	adv	C1	basics	в худшем случае	у гіршому разі	Sliktākajā gadījumā kavēsimies.	В худшем случае опоздаем.	У гіршому разі запізнимося.
 katrā ziņā	adv	C1	basics	во всяком случае	у будь-якому разі	Katrā ziņā paldies!	Во всяком случае, спасибо!	У будь-якому разі, дякую!
 jebkurā gadījumā	adv	C1	basics	в любом случае	у будь-якому разі	Jebkurā gadījumā piezvaniet.	В любом случае позвоните.	У будь-якому разі зателефонуйте.
@@ -4307,7 +4297,7 @@ oficiāli	adv	C1	basics	официально	офіційно	Rezultāti vēl na
 neoficiāli	adv	C1	basics	неофициально	неофіційно	Neoficiāli zināms, ka viņš aizies.	Неофициально известно, что он уйдёт.	Неофіційно відомо, що він піде.
 publiski	adv	C1	basics	публично	публічно	Viņš publiski atvainojās.	Он публично извинился.	Він публічно вибачився.
 privāti	adv	C1	basics	частным образом, наедине	приватно, наодинці	Par to runāsim privāti.	Об этом поговорим наедине.	Про це поговоримо наодинці.
-personīgi	adv	C1	basics	лично	особисто	Ministrs personīgi ieradās.	Министр лично прибыл.	Міністр особисто прибув.
+personīgi	adv	C1	basics	лично	особисто	Ministrs personīgi ieradās.	Министр лично прибыл.	Міністр прибув особисто.
 individuāli	adv	C1	basics	индивидуально	індивідуально	Katru gadījumu skata individuāli.	Каждый случай рассматривают индивидуально.	Кожен випадок розглядають індивідуально.
 kolektīvi	adv	C1	work	коллективно	колективно	Lēmumu pieņēma kolektīvi.	Решение приняли коллективно.	Рішення ухвалили колективно.
 atsevišķi	adv	C1	basics	отдельно	окремо	Maksājiet atsevišķi.	Платите отдельно.	Платіть окремо.
@@ -4368,7 +4358,7 @@ ota	noun	C1	leisure	кисть	пензель	Viņa glezno ar plānu otu.	Она
 audekls	noun	C1	leisure	холст	полотно	Glezna ir uz audekla.	Картина на холсте.	Картина на полотні.
 molberts	noun	C1	leisure	мольберт	мольберт	Molberts stāv pie loga.	Мольберт стоит у окна.	Мольберт стоїть біля вікна.
 akvarelis	noun	C1	leisure	акварель	акварель	Viņa glezno ar akvareli.	Она рисует акварелью.	Вона малює аквареллю.
-skice	noun	C1	leisure	эскиз, набросок	ескіз, ескіз	Arhitekts uzzīmēja skici.	Архитектор нарисовал эскиз.	Архітектор намалював ескіз.
+skice	noun	C1	leisure	эскиз, набросок	ескіз, начерк	Arhitekts uzzīmēja skici.	Архитектор нарисовал эскиз.	Архітектор намалював ескіз.
 iestudējums	noun	C1	leisure	постановка	постановка	Teātrī ir jauns iestudējums.	В театре новая постановка.	У театрі нова постановка.
 iestudēt	verb	C1	leisure	поставить (спектакль)	поставити (виставу)	Režisors iestudēja Šekspīru.	Режиссёр поставил Шекспира.	Режисер поставив Шекспіра.
 aizkulises	noun	C1	leisure	кулисы, закулисье	лаштунки	Aktieri gaida aizkulisēs.	Актёры ждут за кулисами.	Актори чекають за лаштунками.
@@ -4380,7 +4370,7 @@ publika	noun	C1	leisure	публика	публіка	Publika bija sajūsmā.	П
 kritiķis	noun	C1	leisure	критик	критик	Kritiķi slavēja filmu.	Критики хвалили фильм.	Критики хвалили фільм.
 recenzēt	verb	C1	leisure	рецензировать	рецензувати	Viņš recenzē jaunas grāmatas.	Он рецензирует новые книги.	Він рецензує нові книжки.
 operete	noun	C1	leisure	оперетта	оперета	Vasarā izrāda opereti.	Летом показывают оперетту.	Улітку показують оперету.
-mūzikls	noun	B1	leisure	мюзикл	мюзикл	Mūzikls bija izpārdots.	Мюзикл был распродан.	Мюзикл був розпроданий.
+mūzikls	noun	B1	leisure	мюзикл	мюзикл	Mūzikls bija izpārdots.	Мюзикл был распродан.	Усі квитки на мюзикл були розпродані.
 simfonija	noun	C1	leisure	симфония	симфонія	Orķestris spēlēja simfoniju.	Оркестр играл симфонию.	Оркестр грав симфонію.
 solists	noun	C1	leisure	солист	соліст	Grupai ir jauns solists.	У группы новый солист.	Гурт має нового соліста.
 diriģēt	verb	C1	leisure	дирижировать	диригувати	Viņš diriģē kori.	Он дирижирует хором.	Він диригує хором.
@@ -4456,7 +4446,7 @@ prognozējams	adj	C1	basics	предсказуемый	передбачуван�
 neparedzams	adj	C1	basics	непредсказуемый	непередбачуваний	Laikapstākļi ir neparedzami.	Погода непредсказуема.	Погода непередбачувана.
 paredzams	adj	C1	basics	предвидимый, ожидаемый	передбачуваний, очікуваний	Tas bija paredzams.	Это было ожидаемо.	Це було очікувано.
 gaidas	noun	C1	feelings	ожидания	очікування	Rezultāts pārspēja gaidas.	Результат превзошёл ожидания.	Результат перевершив очікування.
-šokējošs	adj	C1	feelings	шокирующий	шокуючий	Ziņas bija šokējošas.	Новости были шокирующими.	Новини були шокуючими.
+šokējošs	adj	C1	feelings	шокирующий	шокувальний	Ziņas bija šokējošas.	Новости были шокирующими.	Новини шокували.
 satraucošs	adj	C1	feelings	тревожный	тривожний	Tendence ir satraucoša.	Тенденция тревожная.	Тенденція тривожна.
 nomierinošs	adj	C1	feelings	успокаивающий	заспокійливий	Mūzika ir nomierinoša.	Музыка успокаивающая.	Музика заспокійлива.
 iepriecinošs	adj	C1	feelings	отрадный, радующий	втішний	Rezultāti ir iepriecinoši.	Результаты радуют.	Результати втішні.
@@ -4465,25 +4455,24 @@ apkaunojošs	adj	C1	feelings	позорный	ганебний	Tas ir apkaunojo�
 aizvainojošs	adj	C1	feelings	обидный, оскорбительный	образливий	Komentārs bija aizvainojošs.	Комментарий был оскорбительным.	Коментар був образливим.
 uzjautrinošs	adj	C1	feelings	забавный	кумедний	Tas bija uzjautrinošs stāsts.	Это была забавная история.	Це була кумедна історія.
 mulsinošs	adj	C1	feelings	смущающий, сбивающий с толку	бентежний, заплутаний	Instrukcija ir mulsinoša.	Инструкция сбивает с толку.	Інструкція заплутана.
-biedējošs	adj	C1	feelings	пугающий	лякаючий	Doma par to ir biedējoša.	Мысль об этом пугает.	Думка про це лякає.
+biedējošs	adj	C1	feelings	пугающий	лячний, страхітливий	Doma par to ir biedējoša.	Мысль об этом пугает.	Думка про це лякає.
 baisi	adv	C1	feelings	жутко	моторошно	Naktī mežā ir baisi.	Ночью в лесу жутко.	Уночі в лісі моторошно.
 šausminošs	adj	C1	feelings	ужасающий	жахливий	Apstākļi bija šausminoši.	Условия были ужасающими.	Умови були жахливими.
 kaitinošs	adj	C1	feelings	раздражающий	дратівливий	Tas ir kaitinošs troksnis.	Это раздражающий шум.	Це дратівливий шум.
-iedvesmojošs	adj	C1	feelings	вдохновляющий	надихаючий	Viņa runa bija iedvesmojoša.	Её речь была вдохновляющей.	Її промова була надихаючою.
-motivējošs	adj	C1	feelings	мотивирующий	мотивуючий	Tas ir motivējošs piemērs.	Это мотивирующий пример.	Це мотивуючий приклад.
+iedvesmojošs	adj	C1	feelings	вдохновляющий	той, що надихає	Viņa runa bija iedvesmojoša.	Его речь была вдохновляющей.	Його промова надихала.
+motivējošs	adj	C1	feelings	мотивирующий	мотиваційний	Tas ir motivējošs piemērs.	Это мотивирующий пример.	Це мотиваційний приклад.
 izglītojošs	adj	C1	study	образовательный, познавательный	освітній, пізнавальний	Tā ir izglītojoša programma.	Это образовательная программа.	Це освітня програма.
 informatīvs	adj	C1	communication	информативный	інформативний	Lekcija bija informatīva.	Лекция была информативной.	Лекція була інформативною.
 nesaprotams	adj	C1	communication	непонятный	незрозумілий	Teksts ir nesaprotams.	Текст непонятный.	Текст незрозумілий.
 ceļotājs	noun	C1	travel	путешественник	мандрівник	Ceļotāji apmetās pie ezera.	Путешественники остановились у озера.	Мандрівники зупинилися біля озера.
-ceļojuma apdrošināšana	noun	C1	travel	туристическая страховка	туристичне страхування	Neaizmirstiet ceļojuma apdrošināšanu.	Не забудьте туристическую страховку.	Не забудьте туристичне страхування.
 vīzu režīms	noun	C1	travel	визовый режим	візовий режим	Starp valstīm ir vīzu režīms.	Между странами визовый режим.	Між країнами візовий режим.
 bezvīzu	adj	C1	travel	безвизовый	безвізовий	Ar bezvīzu režīmu var ceļot brīvi.	С безвизовым режимом можно путешествовать свободно.	Із безвізовим режимом можна подорожувати вільно.
-robežkontrole	noun	C1	travel	пограничный контроль	прикордонний контроль	Robežkontrole aizņēma stundu.	Пограничный контроль занял час.	Прикордонний контроль зайняв годину.
+robežkontrole	noun	C1	travel	пограничный контроль	прикордонний контроль	Robežkontrole aizņēma stundu.	Пограничный контроль занял час.	Прикордонний контроль тривав годину.
 pases kontrole	noun	C1	travel	паспортный контроль	паспортний контроль	Lidostā ir pases kontrole.	В аэропорту паспортный контроль.	В аеропорту паспортний контроль.
 muitas deklarācija	noun	C1	travel	таможенная декларация	митна декларація	Aizpildiet muitas deklarāciju.	Заполните таможенную декларацию.	Заповніть митну декларацію.
 nodokļu atmaksa	noun	C1	shopping	возврат налога	повернення податку	Tūristi var saņemt nodokļu atmaksu.	Туристы могут получить возврат налога.	Туристи можуть отримати повернення податку.
 bagāžas nodalījums	noun	C1	travel	багажное отделение	багажне відділення	Somu ielieciet bagāžas nodalījumā.	Положите сумку в багажное отделение.	Покладіть сумку в багажне відділення.
-nodot bagāžu	verb	C1	travel	сдать багаж	здати багаж	Bagāžu jānodod divas stundas pirms lidojuma.	Багаж нужно сдать за два часа до вылета.	Багаж треба здати за дві години до вильоту.
+nodot bagāžu	verb	C1	travel	сдать багаж	здати багаж	Bagāža jānodod divas stundas pirms lidojuma.	Багаж нужно сдать за два часа до вылета.	Багаж треба здати за дві години до вильоту.
 lidojuma kavēšanās	noun	C1	travel	задержка рейса	затримка рейсу	Lidojuma kavēšanās dēļ mēs nokavējām pārsēšanos.	Из-за задержки рейса мы опоздали на пересадку.	Через затримку рейсу ми запізнилися на пересадку.
 atcelts reiss	noun	C1	travel	отменённый рейс	скасований рейс	Par atceltu reisu pienākas kompensācija.	За отменённый рейс положена компенсация.	За скасований рейс належить компенсація.
 iekāpšana	noun	C1	travel	посадка	посадка	Iekāpšana sāksies pēc desmit minūtēm.	Посадка начнётся через десять минут.	Посадка почнеться за десять хвилин.
