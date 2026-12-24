@@ -126,7 +126,7 @@ export default {
   error: 'Lalis: couldn’t load the words. Check your internet connection and open the app again.',
   grammar: { scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
   pl: {
-    collections: ['collection', 'collections', 'collections'], topics: ['topic', 'topics', 'topics'], levels: ['level', 'levels', 'levels'],
+    collections: ['collection', 'collections', 'collections'], topics: ['topic', 'topics', 'topics'],
     rules: ['rule', 'rules', 'rules'],
     words: ['word', 'words', 'words'], minutes: ['minute', 'minutes', 'minutes'], days: ['day', 'days', 'days'], 
     verbs: ['verb', 'verbs', 'verbs'], 
