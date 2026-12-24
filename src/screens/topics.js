@@ -62,7 +62,7 @@ export function tilesOf(course, section) {
   }
   // у уровня — среднее по темам: иначе одна тема со словами (Pronouns) перевесила бы все правила
   return LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => ({
-    id: l, lvl: l, title: t('levels.' + l), sub: pn(bs.length, 'topics'),
+    id: l, lvl: l, title: t('levels.' + l), sub: pn(bs.length, 'topics'), kind: t('today.grammar'),   // kind — раздел перед числом тем, в «Ленте» заголовков рядов нет
     share: bs.reduce((a, b) => { const d = doneOf(course, b.items); return a + (d.b ? d.a / d.b : 0); }, 0) / bs.length,
   }));
 }
@@ -85,7 +85,7 @@ function Tile({ x, big, onClick }) {
   return html`<${SpringButton} cls=${cx('tile', big && 'tile--big', x.act && 'tile--act', x.tone && 'tile--' + x.tone)} part=${big ? '.tile__go' : undefined} data-level=${x.lvl} onClick=${onClick}>
     <span class="tile__top">${x.lvl ? html`<span class="tile__lvl">${x.lvl}</span>` : html`<span class="tile__icon"><${Icon} name=${x.icon} size=${big ? 22 : 20} /></span>`}
       ${big && html`<span class="tile__go"><${Icon} name="arrow-right" size=${20} /></span>`}</span>
-    <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}${big && x.words && ` · ${x.words}`}</span></span>
+    <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${big && x.kind && `${x.kind} · `}${x.sub}${big && x.words && ` · ${x.words}`}</span></span>
     ${!x.act && html`<${Bar} share=${x.share} />`}</${SpringButton}>`;
 }
 
