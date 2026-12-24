@@ -18,7 +18,7 @@ import { Screen, TopBar, Button, SpeakButton, SettingsRow, cx } from '../ui/kit.
 import { Ring } from '../groups/done.js';
 
 const T = {
-  title: { uk: 'Перевір себе', ru: 'Проверь себя' },   // было «Тренажер» (переименовано 01.12.2026)
+  title: { uk: 'Тест', ru: 'Тест', en: 'Test' },   // раньше «Тренажер», «Перевір себе»; кнопка — «Пройти тест» (24.12.2026)
   best: { uk: 'Найкраще: {n} / {t}', ru: 'Лучшее: {n} / {t}' },
   never: { uk: 'Ще не тренувалися', ru: 'Ещё не тренировались' },
   grammar: { uk: 'Граматика', ru: 'Грамматика' },

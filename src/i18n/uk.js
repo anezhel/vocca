@@ -36,7 +36,7 @@ export default {
     learnWords: 'Вчити слова', groupsOther: 'Інші добірки',
     collectionsShort: 'Добірки', trainerSub: '10 завдань', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
     statsLevels: 'Вивчено за рівнями',
-    grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Часи', tensesSub: 'Present, Past, Future', level: 'Рівень {l}', trainer: 'Перевір себе', collections: 'Добірки слів', stats: 'Прогрес',
+    grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Часи', tensesSub: 'Present, Past, Future', level: 'Рівень {l}', trainer: 'Пройти тест', collections: 'Добірки слів', stats: 'Прогрес',
   },
   menu: {
     hideTr: 'Сховати переклад', showTr: 'Показати переклад',
