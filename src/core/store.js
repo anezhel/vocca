@@ -94,6 +94,9 @@ export function progress(id = state.course) {
   c.groups = c.groups || {};   // группа → { seen: { экран: время } }
   c.verbs = c.verbs || {};     // неправильный глагол → карточка
   c.best = c.best || {};       // лучший результат теста: подборка или «g:тема» → число
+  c.last = c.last || {};       // прошлый результат теста — для «В прошлый раз — 6 из 10»
+  c.mistakes = c.mistakes || {};   // «Мои ошибки» (core/quiz.js)
+  c.tested = c.tested || {};   // слово → когда его проверяли в тесте «Выученные слова»
   return c;
 }
 

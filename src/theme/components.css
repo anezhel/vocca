@@ -314,12 +314,48 @@ button.card { width: 100%; text-align: left; }
 .drill-result { padding: var(--space-16) 18px; border-radius: var(--radius-24); display: flex; flex-direction: column; gap: var(--space-8); }
 .drill-result__top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8) var(--space-10); }
 .drill-card .pill { align-self: flex-start; padding: 4px 12px; font-size: 13px; font-weight: 600; }
-.drill-sentence { line-height: 1.25; }   /* предложение с пропуском (Б) */
 .drill-opts--list { grid-template-columns: 1fr; }   /* длинные варианты (значения, фразы) — в столбик */
 .drill-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }   /* В · пары: два столбика */
 .drill-pairs__col { display: flex; flex-direction: column; gap: var(--space-8); }
 .dopt--sel { background: var(--tint-lavender); border-color: var(--border-strong); }
-.drill-result .pill { padding: 4px 12px; font-size: 13px; font-weight: 600; }
+
+/* ── Тест (25.12.2026, Figma 3.28–3.32) ── */
+.tile--coral { --tile: var(--tint-coral); }
+.quiz-tiles { margin-top: 0; }
+.tile--off { opacity: .55; }
+.quiz-marks { display: flex; gap: 4px; width: 100%; }
+.quiz-marks i { flex: 1; height: 4px; border-radius: 2px; background: var(--quiz-track); transition: background .2s; }
+.quiz-marks .ok { background: var(--bg-meter); }
+.quiz-marks .err { background: var(--quiz-err); }
+.screen--quiz .screen__content { padding-bottom: var(--quiz-sheet, 0px); }
+.quiz-card { min-height: 200px; padding: var(--space-20) var(--space-20) 22px; border-radius: var(--radius-28); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-14); }
+.quiz-card--low { min-height: 0; }
+.quiz-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: 20px; }
+.quiz-card__main { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-12); }
+.quiz-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.quiz-sentence { line-height: 1.2; overflow-wrap: break-word; }
+.quiz-fill { color: var(--quiz-ok); }
+.screen--quiz .dopt { border-color: var(--border-default); }
+.screen--quiz .dopt--correct, .screen--quiz .dopt--wrong { border-color: transparent; }
+.quiz-sheet { position: fixed; z-index: 20; bottom: 0; left: 50%; width: 100%; max-width: 430px; translate: -50% 0; box-sizing: border-box; padding: var(--space-20) var(--layout-screen-x) calc(env(safe-area-inset-bottom) + 28px);
+  display: flex; flex-direction: column; gap: var(--space-20); background: var(--bg-surface); border-radius: var(--radius-28) var(--radius-28) 0 0; box-shadow: 0 -6px 30px var(--effect-shadow-card); animation: quiz-up .32s cubic-bezier(.2, .9, .3, 1); max-height: 72dvh; overflow-y: auto; }
+@keyframes quiz-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .quiz-sheet { animation: none; } }
+.quiz-sheet__head { display: flex; align-items: center; gap: var(--space-12); }
+.quiz-sheet__icon { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--text-on-pastel); }
+.quiz-sheet__icon--ok { background: var(--tint-mint); }
+.quiz-sheet__icon--err { background: var(--tint-coral); }
+.quiz-sheet__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.quiz-why { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-20); background: var(--bg-surface-2); }
+.quiz-why__row { display: flex; flex-direction: column; gap: 2px; }
+.quiz-why__row + .quiz-why__row { padding-top: var(--space-12); border-top: 1px solid var(--border-default); }
+.quiz-done { gap: var(--space-24); }
+.quiz-review { width: 100%; display: flex; flex-direction: column; gap: var(--space-8); text-align: left; }
+.quiz-review__card { padding: var(--space-4) 0; border-radius: var(--radius-28); }
+.quiz-review__row { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-14) var(--space-16) var(--space-14) var(--space-20); }
+.quiz-review__row + .quiz-review__row { border-top: 1px solid var(--border-muted); }
+.quiz-review__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.quiz-review__word { display: flex; align-items: center; gap: var(--space-8); }
 
 /* ── Первый запуск ── */
 .course-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10); }
