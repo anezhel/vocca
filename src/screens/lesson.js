@@ -3,12 +3,13 @@
 // Свайп вправо — предыдущая карточка (и с итога 2.5 — последняя), влево — обратно вперёд. На пройденной карточке выбранный
 // ответ ярче, остальные бледнее; другой ответ меняет статус слова (reanswer) и ведёт к следующей карточке.
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
-import { t, L, plural } from '../i18n/index.js';
+import { CONFIG } from '../config.js';
+import { t, L, plural, pn } from '../i18n/index.js';
 import { getState } from '../core/store.js';
-import { startLesson, answer, reanswer, finishLesson, learnPrefs } from '../core/session.js';
+import { startLesson, answer, reanswer, finishLesson, learnPrefs, levelsLeft } from '../core/session.js';
 import { wordById, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines, BigWord } from '../ui/kit.js';
+import { Screen, TopBar, Button, SpeakButton, LevelTag, Overline, Example, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines, BigWord } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 // Ссылка «Граматика» под примером — только у курса с грамматикой (у латышского её пока нет, 11.12.2026)
 const gramOn = () => !!getCourse(getState().course).grammar;
@@ -16,6 +17,7 @@ import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
 import { LEVELS, exShown, getCourse } from '../content/index.js';
 import { phraseForms } from '../core/forms.js';
 import { knownToast } from '../ui/known.js';
+import { LevelDone, learnMore, range } from './level-done.js';
 
 export function Lesson({ course, route, go, back , toast }) {
   const [lesson] = useState(() => startLesson(course, route.prefs || learnPrefs(course)));
@@ -38,7 +40,7 @@ export function Lesson({ course, route, go, back , toast }) {
     sheet ? null : view != null ? () => show(view + 1 < hist.length ? view + 1 : null, 'right') : item ? forward : null);
 
   useEffect(() => { if (!item && !lesson.finished && lesson.total) { lesson.finished = true; finishLesson(lesson); redraw((n) => n + 1); } }, [item]);
-  if (!lesson.total) return html`<${Empty} go=${go} />`;
+  if (!lesson.total) return html`<${LevelDone} course=${course} go=${go} />`;
   const bar = { onClose: () => (lesson.done ? setSheet('exit') : back()), total: lesson.total, eye: true };
   // «⋯» — меню слова: обране, сховати переклад, повідомити про помилку (решение дизайнера, 04.12.2026; макеты 2.4d, 2.4e)
   const menus = () => null;   // меню «⋯» убрано 05.12.2026: вместо него кнопка «Сховати / Показати переклад», «Повідомити про помилку» — в настройках
@@ -61,7 +63,7 @@ export function Lesson({ course, route, go, back , toast }) {
       item=${e.item} chosen=${e.st} enter=${enter} onAnswer=${onAnswer}
       onPrev=${view > 0 ? () => show(view - 1, 'left') : null} onNext=${() => show(view + 1 < hist.length ? view + 1 : null, 'right')} />${exit}${menus(w)}`;
   }
-  if (!item) return html`<${Summary} lesson=${lesson} go=${go} enter=${enter} />`;
+  if (!item) return html`<${Summary} course=${course} lesson=${lesson} go=${go} enter=${enter} />`;
 
   const w = wordById(course, item.id);
   if (!w) { lesson.queue.shift(); lesson.total--; redraw((n) => n + 1); return null; }
@@ -84,11 +86,6 @@ export function Lesson({ course, route, go, back , toast }) {
 }
 
 // › на повторении — «помню»: статус на ступень выше (Важкі → Майже вивчені → Вивчено)
-
-// На выбранных в настройках уровнях новых слов не осталось — «Обрати рівні» ведёт в настройки (22.12.2026; раньше — на «Що тренуємо»)
-const Empty = ({ go }) => html`<${Screen} bottom=${html`<div class="done-actions"><${Button} label=${t('lesson.pickLevels')} onClick=${() => go('settings-levels', {}, true)} />
-    <button class="link-btn t-title-m" onClick=${() => go('today', {}, true)}>${t('practice.finish')}</button></div>`}>
-  <div class="top-space"></div><${Title} main=${t('lesson.noWords')} /><p class="t-body-16 muted">${t('lesson.noWordsText')}</p></${Screen}>`;
 
 const counter = (lesson) => `${Math.min(lesson.done + 1, lesson.total)} / ${lesson.total}`;
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
@@ -374,14 +371,18 @@ export function irregularOf(course, w) {
 
 // 2.5 · Підсумок заняття: полное лаймовое кольцо — сколько слов пройдено. «Продовжити» — ещё заход с тем же выбором,
 // «Закінчити» — на «Практика» («Змінити налаштування» убрано вместе с экраном 2.2, 22.12.2026).
-function Summary({ lesson, go, enter }) {
+// На уровнях осталось меньше слов, чем на одно занятие, — предлагаем добавить следующий (2.5c, 24.12.2026): иначе по кругу идут одни и те же.
+function Summary({ course, lesson, go, enter }) {
   const n = lesson.done - lesson.stats.skipped;   // пропущенные слова в итог не идут
+  const { mine, left, next } = levelsLeft(course), few = left > 0 && left < CONFIG.practiceDefault.size && next;
   return html`<${Screen} cls=${cx('screen--done screen--center', enterCls(enter))} tone="none" bottom=${html`<div class="done-actions">
       <${Button} label=${t('common.continue')} onClick=${() => go('lesson', { prefs: lesson.prefs, n: Date.now() }, true)} />
+      ${few && html`<${Button} variant="secondary" label=${t('done.add', { l: next })} onClick=${() => learnMore(course, go, next)} />`}
       <button class="link-btn t-title-m" onClick=${() => go('today', {}, true)}>${t('practice.finish')}</button></div>`}>
     <div class="done">
       <${Ring} value=${n} total=${n} caption=${plural(n, 'words')} cls="ring--lime" />
-      <div class="done__head"><h1 class="t-heading-h1">${t('groups.wellDone')}</h1></div>
+      <div class="done__head"><h1 class="t-heading-h1">${t('groups.wellDone')}</h1>
+        ${few && html`<p class="t-body-16 muted">${t(mine.length > 1 ? 'done.fewMany' : 'done.few', { l: range(mine), x: pn(left, 'words'), n: next })}</p>`}</div>
     </div>
   </${Screen}>`;
 }

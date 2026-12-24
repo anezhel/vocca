@@ -10,7 +10,7 @@ import { setUiLang } from './i18n/index.js';
 import { App, applyTheme } from './app.js';
 
 const s = getState();
-setUiLang(s.ui);
+setUiLang(s.ui, s.tr);
 applyTheme();
 watchTextSize();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

@@ -5,7 +5,7 @@
 // Вариантов всегда четыре: своих не хватает — берём похожие по части речи из этой же подборки, кроме тех, что тоже подошли бы.
 // Ответ проверяется сразу: слово встаёт в пропуск, снизу выезжает лист — верно или нет, «Чем отличаются», «Далее».
 // Ошибка попадает в «Мои ошибки» (core/quiz.js). Лучший и прошлый результат — progress().best и .last.
-// «3 форми дієслів» — свой тренажёр 3.14.
+// «3 форми дієслів» — вставить две формы (3.33, 3.34) или форму в предложение; задания собирает core/verbs.js.
 import { html, useState, useRef, useEffect, useLayoutEffect } from '../../lib/preact-htm.js';
 import { L, t, pn } from '../i18n/index.js';
 import { LEVELS } from '../content/index.js';
@@ -15,6 +15,7 @@ import { tts } from '../core/tts.js';
 import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSheet, LevelTag, BigWord, Icon, cx } from '../ui/kit.js';
 import { memo } from '../core/memo.js';
 import { ROUND, shuffle, low, uniq, plain, marked, near, linked, byLevel, learnedWords, wordRound, askWord, noteAnswer, mistakesOf, explain } from '../core/quiz.js';
+import { formOf, askVerb, verbRound, explainVerb } from '../core/verbs.js';
 import { Ring } from '../groups/done.js';
 
 const T = {
@@ -30,6 +31,9 @@ const T = {
   differ: { uk: 'ЧИМ ВІДРІЗНЯЮТЬСЯ', ru: 'ЧЕМ ОТЛИЧАЮТСЯ', en: 'HOW THEY DIFFER' },
   means: { uk: 'ЩО ОЗНАЧАЄ', ru: 'ЧТО ЗНАЧИТ', en: 'WHAT IT MEANS' },
   when: { uk: 'КОЛИ ВЖИВАЄМО', ru: 'КОГДА ИСПОЛЬЗУЕМ', en: 'WHEN WE USE IT' },
+  forms: { uk: 'ВСТАВ ДВІ ФОРМИ', ru: 'ВСТАВЬ ДВЕ ФОРМЫ', en: 'FILL IN TWO FORMS' },
+  remember: { uk: 'ЯК ЗАПАМ’ЯТАТИ', ru: 'КАК ЗАПОМНИТЬ', en: 'HOW TO REMEMBER' },
+  undo: { uk: 'Прибрати {w}', ru: 'Убрать {w}', en: 'Remove {w}' },
   last: { uk: 'Минулого разу — {n} з {t}', ru: 'В прошлый раз — {n} из {t}', en: 'Last time: {n} of {t}' },
   review: { uk: 'ВАРТО ПОВТОРИТИ', ru: 'СТОИТ ПОВТОРИТЬ', en: 'WORTH REVIEWING' },
   how: { uk: 'ЯК СКАЗАТИ?', ru: 'КАК СКАЗАТЬ?', en: 'HOW DO YOU SAY IT?' },
@@ -46,7 +50,7 @@ const T = {
   of: { uk: 'з {t} правильно', ru: 'из {t} правильно', en: 'of {t} correct' },
   great: { uk: 'Чудово!', ru: 'Отлично!', en: 'Excellent!' },
   good: { uk: 'Гарний результат!', ru: 'Хороший результат!', en: 'Good result!' },
-  more: { uk: 'Варто повторити', ru: 'Стоит повторить', en: 'Worth reviewing' },
+  more: { uk: 'Спробуй ще раз', ru: 'Попробуй ещё раз', en: 'Try once more' },
   gap: { uk: 'ВСТАВ ПРОПУЩЕНЕ', ru: 'ВСТАВЬ ПРОПУЩЕННОЕ', en: 'FILL IN THE GAP' },
   pairs: { uk: 'З’ЄДНАЙ ПАРИ', ru: 'СОЕДИНИ ПАРЫ', en: 'MATCH THE PAIRS' },
   listen: { uk: 'ПОСЛУХАЙ', ru: 'ПОСЛУШАЙ', en: 'LISTEN' },
@@ -191,6 +195,7 @@ function build(mode, it, g, items, course) {
 }
 
 export function makeRound(course, g) {
+  if (g.type === 'irregular') return verbRound(course, g, LABELS());
   const cfg = DRILL[g.id], items = g.items.filter((x) => x.targets && x.targets.length);
   const src = shuffle(byLevel(course, items));
   const qs = []; let pairsUsed = false; const seen = new Set();
@@ -209,10 +214,11 @@ export function makeRound(course, g) {
 }
 
 // «Мои ошибки»: слова курса и экраны подборок вперемешку
-const LABELS = () => ({ gap: L(T.gap), listen: L(T.listen), listenQ: L(T.listenQ), t2w: L(T.how), w2t: L(T.meaning) });
+const LABELS = () => ({ forms: L(T.forms), gap: L(T.gap), listen: L(T.listen), listenQ: L(T.listenQ), t2w: L(T.how), w2t: L(T.meaning) });
 function mistakeRound(course) {
   return shuffle(mistakesOf(course)).slice(0, ROUND).map((m) => {
     if (m.w) return askWord(course, m.w, shuffle(['w2t', 't2w', 'gap'])[0], LABELS()) || askWord(course, m.w, 'w2t', LABELS());
+    if (m.g.type === 'irregular') return askVerb(m.g, m.it, shuffle(['forms', 'gap'])[0], LABELS());
     const items = m.g.items.filter((x) => x.targets && x.targets.length);
     for (const mode of shuffle((DRILL[m.g.id] || { modes: [] }).modes.filter((x) => x !== 'pairs' && x !== 'listen'))) { const q = build(mode, m.it, m.g, items, course); if (q) return q; }
     return null;
@@ -335,7 +341,6 @@ export function DrillPick({ course, go, back, toast }) {
   const best = progress(course.id).best;
   const groups = course.groupList.filter(drillable);
   const blocks = (course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
-  const open = (g) => (g.type === 'irregular' ? go('verbs', { group: g.id, train: true }) : go('drill', { group: g.id }));
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${L(T.title)}</h1>
@@ -347,7 +352,7 @@ export function DrillPick({ course, go, back, toast }) {
       <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}</span></span></button>`)}</div>
     ${blocks.map(({ tp, items }) => html`<div class="t-overline overline">${tp.section === 'grammar' ? L(T.grammar) : L(tp.title)}</div>
       <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} light
-        sub=${best[g.id] != null ? tx('best', { n: best[g.id], t: ROUND }) : L(T.never)} onClick=${() => open(g)} />`)}</div>`)}
+        sub=${best[g.id] != null ? tx('best', { n: best[g.id], t: ROUND }) : L(T.never)} onClick=${() => go('drill', { group: g.id })} />`)}</div>`)}
   </${Screen}>`;
 }
 
@@ -382,6 +387,7 @@ export function Drill({ course, route, back, toast }) {
   if (!R.current && g) start();
   const [i, setI] = useState(0);
   const [pick, setPick] = useState(null);           // выбранный вариант
+  const [slots, setSlots] = useState([]);           // 3 формы: выбранное по порядку
   const [pairSel, setPairSel] = useState(null);     // пары: выбранное слово слева
   const [pairDone, setPairDone] = useState([]);     // найденные пары (слова слева)
   const [pairBad, setPairBad] = useState(null);     // неверная пара — подсветить на миг
@@ -393,7 +399,9 @@ export function Drill({ course, route, back, toast }) {
   useEffect(() => { if (!g || n < (route.set ? 1 : 3)) { toast && toast(L(T.nothing)); back(); } }, []);
   useEffect(() => { if (q && q.auto) setTimeout(() => tts.speak(q.say, lang), 250); }, [i, done]);
   if (!g || !q && !done) return null;
-  const answered = q && (q.mode === 'pairs' ? pairDone.length === q.pairs.length : pick != null);
+  const forms = q && q.mode === 'forms';
+  const answered = q && (q.mode === 'pairs' ? pairDone.length === q.pairs.length : forms ? slots.length === 2 : pick != null);
+  const same = (a) => q.right.map((w, k) => low(a[k]) === low(w));   // 3 формы: какая из двух верна
 
   const result = (ok) => { marks.push(ok); if (!ok) miss.push(q); };
   const choose = (o) => {
@@ -401,6 +409,14 @@ export function Drill({ course, route, back, toast }) {
     const ok = low(o) === low(q.right);
     result(ok); noteAnswer(course, q.key, ok); setPick(o);
     if (getState().autoplay && q.mode !== 'listen' && (!q.grammar || q.say)) tts.speak(q.say, lang);
+  };
+  // выбранный вариант остаётся активным: следующая форма бывает такой же (had — had)
+  const put = (o) => {
+    if (answered) return;
+    const s = [...slots, o]; setSlots(s); if (s.length < 2) return;
+    const ok = same(s).every(Boolean);
+    result(ok); noteAnswer(course, q.key, ok);
+    if (getState().autoplay) tts.speak(q.say, lang);
   };
   const tapLeft = (w) => { if (!pairDone.includes(w)) setPairSel(w); };
   const tapRight = (w) => {
@@ -411,7 +427,7 @@ export function Drill({ course, route, back, toast }) {
       if (nd.length === q.pairs.length) result(pairErr === 0);
     } else { noteAnswer(course, key, false); setPairBad(w); setPairErr(pairErr + 1); setTimeout(() => setPairBad(null), 500); }
   };
-  const clear = () => { setPick(null); setPairSel(null); setPairDone([]); setPairErr(0); scrollTo(0, 0); };
+  const clear = () => { setPick(null); setSlots([]); setPairSel(null); setPairDone([]); setPairErr(0); scrollTo(0, 0); };
   const next = () => {
     if (i + 1 >= n) {
       const r = marks.filter(Boolean).length;
@@ -434,16 +450,17 @@ export function Drill({ course, route, back, toast }) {
           ${prev && html`<p class="t-body-16 muted">${tx('last', prev)}</p>`}</div>
         ${list.length > 0 && html`<div class="quiz-review"><div class="t-overline muted">${L(T.review)}</div>
           <div class="card quiz-review__card">${list.map((x) => html`<div key=${x.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17">${x.w}</span><${LevelTag} lvl=${x.lvl} /></div>
-            ${x.tr && html`<div class="t-label-14 muted">${L(x.tr)}</div>`}</div>${!/ — /.test(x.w) && !tp && html`<${SpeakButton} text=${x.w} lang=${lang} />`}</div>`)}</div></div>`}
+            ${x.tr && html`<div class="t-label-14 muted">${L(x.tr)}</div>`}</div>${(x.say || !/ — /.test(x.w)) && !tp && html`<${SpeakButton} text=${x.say || x.w} lang=${lang} />`}</div>`)}</div></div>`}
       </div>
     </${Screen}>`;
   }
 
-  const pairs = q.mode === 'pairs', ok = pairs ? pairErr === 0 : low(pick) === low(q.right);
-  const st = (o) => (pick == null ? '' : low(o) === low(q.right) ? 'correct' : o === pick ? 'wrong' : 'dim');
+  const pairs = q.mode === 'pairs', ok = pairs ? pairErr === 0 : forms ? answered && same(slots).every(Boolean) : low(pick) === low(q.right);
+  const st = (o) => (forms ? (!answered ? '' : q.right.some((w) => low(w) === low(o)) ? 'correct' : slots.includes(o) ? 'wrong' : 'dim') : pick == null ? '' : low(o) === low(q.right) ? 'correct' : o === pick ? 'wrong' : 'dim');
   const long = q.list || (q.opts || []).some((o) => o.length > 16);
-  const rows = answered && !ok ? explain(course, q, pick) : [];
-  const full = q.answer || q.right, tr = !q.grammar && q.hit && L(q.hit.tr || {});
+  const why = answered && !ok && q.v ? explainVerb(course, q, forms ? slots : [pick]) : null;
+  const rows = why ? why.rows : answered && !ok ? explain(course, q, pick) : [];
+  const full = forms ? q.right.join(', ') : q.answer || q.right, tr = !q.grammar && q.hit && L(q.hit.tr || {});
   const text = q.sentence || q.word || '', gap = text.includes('___');
   const loud = ['listen', 'related', 'meaning', 'tmeaning', 'plural', 'w2t'].includes(q.mode);
   return html`<${Screen} cls=${cx('screen--drill screen--quiz screen--grey', answered && 'is-answered')} tone="sky">
@@ -451,6 +468,11 @@ export function Drill({ course, route, back, toast }) {
     <div class=${cx('card quiz-card', pairs && 'quiz-card--low')}>
       <div class="quiz-card__top"><span class="t-overline muted">${q.label}</span><${LevelTag} lvl=${q.lvl} /></div>
       <div class="quiz-card__main"><div class="quiz-card__text">
+        ${forms && html`<div class="vforms">${[0, 1, 2].map((k) => { const b = q.blanks.indexOf(k), w = formOf(q.v, k), my = slots[b];
+          return html`<div key=${k} class="vforms__row t-word-m"><span class="verb-form__tag t-label-11">V${k + 1}</span>
+            ${b < 0 ? w : answered ? html`${low(my) !== low(w) && html`<s class="muted">${my}</s>`}<span class="quiz-fill">${w}</span>`
+              : my ? html`<button class="vforms__slot vforms__slot--on" onClick=${() => setSlots([])} aria-label=${tx('undo', { w: my })}>${my}</button>`
+              : html`<span class=${cx('vforms__slot', b === slots.length && 'vforms__slot--next')}></span>`}</div>`; })}</div>`}
         ${text && (gap || q.sentence ? html`<div class=${cx('quiz-sentence', text.length > 60 ? 't-word-m' : 't-word-l')}>${gap && answered ? html`<${Filled} text=${text} word=${q.right} />` : text}</div>` : html`<${BigWord} key=${text} text=${text} />`)}
         ${q.sub && html`<div class="t-translation-m muted">${q.sub}</div>`}</div>
         ${loud && html`<${SpeakButton} text=${q.say} lang=${lang} />`}</div>
@@ -461,9 +483,9 @@ export function Drill({ course, route, back, toast }) {
           const got = q.pairs.some((p) => p[1] === w && pairDone.includes(p[0]));
           return html`<button key=${w} class=${cx('dopt', got && 'dopt--dim', pairBad === w && 'dopt--wrong')} onClick=${() => !got && tapRight(w)}>${w}</button>`;
         })}</div></div>`
-      : html`<div class=${cx('drill-opts', long && 'drill-opts--list')}>${q.opts.map((o) => html`<button key=${o} class=${cx('dopt', st(o) && 'dopt--' + st(o))} onClick=${() => choose(o)}>${o}</button>`)}</div>`}
-    ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(q.grammar ? T.when : rows.length > 1 ? T.differ : T.means)} say=${pairs || q.grammar && !q.say ? '' : q.say} lang=${lang} onNext=${next}
-      sub=${pairs ? L(T.pairsOk) : ok ? (q.grammar ? q.answer || '' : tr && low(tr) !== low(full) ? `${q.hit.w} — ${tr}` : full) : tx('rightIs', { w: full === q.answer && q.grammar ? q.right : full })} />`}
+      : html`<div class=${cx('drill-opts', long && 'drill-opts--list')}>${q.opts.map((o) => html`<button key=${o} class=${cx('dopt', st(o) && 'dopt--' + st(o))} onClick=${() => (forms ? put(o) : choose(o))}>${o}</button>`)}</div>`}
+    ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(why ? (why.tip ? T.remember : T.when) : q.grammar ? T.when : rows.length > 1 ? T.differ : T.means)} say=${pairs || q.grammar && !q.say ? '' : q.say} lang=${lang} onNext=${next}
+      sub=${pairs ? L(T.pairsOk) : ok ? (q.v ? q.hit.w : q.grammar ? q.answer || '' : tr && low(tr) !== low(full) ? `${q.hit.w} — ${tr}` : full) : tx('rightIs', { w: full === q.answer && q.grammar ? q.right : full })} />`}
     ${leave && html`<${ConfirmSheet} title=${L(T.leave)} text=${L(T.leaveText)} yes=${t('lesson.exit')} no=${t('lesson.stay')} onYes=${back} onNo=${() => setLeave(false)} />`}
   </${Screen}>`;
 }

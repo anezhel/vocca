@@ -55,6 +55,8 @@ export function Collection({ course, route, go, back, toast }) {
   const [queue] = useState(() => { const q = build(!!route.review); return one ? q.filter((x) => x.item.id === route.from).slice(0, 1) : tabs ? (route.only ? route.only.map((id) => q.find((x) => x.item.id === id)).filter(Boolean) : q.filter((x) => !x.item.kind)) : q; });
   // from — открыть сразу на этом экране (правило из списка «Часи» на «Практика»; 26.11.2026)
   const at0 = route.from ? Math.max(0, queue.findIndex((x) => x.item.id === route.from)) : 0;
+  const passed = () => groups.reduce((a, g) => { const x = T(g).progressOf(course, g); return { seen: a.seen + x.seen, total: a.total + x.total }; }, { seen: 0, total: 0 });
+  const [again] = useState(() => { const x = passed(); return x.seen >= x.total; });   // подборка уже пройдена — идём по второму кругу
   const [start, setStart] = useState(0);
   const [pos, setPos] = useState(at0);
   const [done, setDone] = useState(false);
@@ -77,7 +79,7 @@ export function Collection({ course, route, go, back, toast }) {
   const cur = list[pos];
 
   if (done || !cur) {
-    const pr = groups.reduce((a, g) => { const x = T(g).progressOf(course, g); return { seen: a.seen + x.seen, total: a.total + x.total }; }, { seen: 0, total: 0 });
+    const pr = again ? { seen: start + list.length, total: queue.length } : passed();   // на втором круге — сколько повторено, а не «258 из 258»
     return html`<${GroupDone} title=${groups.map((g) => L(g.title)).join('», «')} many=${groups.length > 1} seen=${pr.seen} total=${pr.total}
       left=${left} next=${Math.min(size, left)} unit=${groups.every((g) => g.type === 'irregular') ? 'verbs' : groups.every((g) => T(g).unit) ? T(groups[0]).unit : 'words'}
       onMore=${() => { setStart(start + list.length); setPos(0); setFar(0); setEnter(null); setDone(false); scrollTo(0, 0); }}

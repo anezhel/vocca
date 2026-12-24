@@ -93,7 +93,7 @@ export function noteAnswer(course, key, ok) {
   if (!key) return;
   update(() => {
     const p = progress(course.id);
-    if (key.startsWith('w:')) p.tested[key.slice(2)] = Date.now();
+    if (key.startsWith('w:') || key.startsWith('irregular/')) p.tested[key.replace(/^w:/, '')] = Date.now();
     if (!ok) p.mistakes[key] = 0;
     else if (key in p.mistakes && ++p.mistakes[key] >= FIXED) delete p.mistakes[key];
   });

@@ -72,7 +72,6 @@ button.card { width: 100%; text-align: left; }
 .status-tag--soon { background: var(--tint-lavender); }
 .pill { display: inline-flex; align-items: center; gap: var(--space-6); padding: var(--space-8) var(--space-14); border-radius: var(--radius-full);
   background: var(--bg-surface); border: 1px solid var(--border-muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
-.tags { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); }
 
 /* ── Aura/Toggle ── */
 /* Aura/Toggle — как переключатель iOS: зелёная дорожка, белая ручка-капсула */
@@ -85,7 +84,8 @@ button.card { width: 100%; text-align: left; }
 /* ── Aura/Stat ── */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
 .stat { padding: 11px var(--space-16);   /* сверху и снизу на 1/5 меньше (24.12.2026; было 14) */ min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.stat .t-label-12 { line-height: 13px; }   /* «выучено / слов» — строки ближе (24.12.2026) */
+.stat .t-label-12 { line-height: 13px; }
+@media (max-width: 350px) { .stat { padding-left: var(--space-12); padding-right: var(--space-10); } .stat .t-stat-m { font-size: 25px; } }   /* 320: «5 818» и «100%» помещаются */   /* «выучено / слов» — строки ближе (24.12.2026) */
 
 /* ── Переключатель-сегменты ── */
 .seg { position: relative; display: flex; padding: var(--space-4); border-radius: var(--radius-full); background: var(--bg-surface); box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
@@ -282,27 +282,9 @@ button.card { width: 100%; text-align: left; }
 .dots { display: inline-flex; gap: 3px; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--bg-inverse); }
 .dots i.on { background: var(--bg-inverse); }
-/* 12b · плашка сложности у глагола: Легко — мятная, Середньо — персиковая, Складно — розовая */
 
-/* 12e · тренажёр трёх форм (Drill из Vocca): V1 дана, V2 и V3 — ячейки в ряд; 6 вариантов в две колонки; итог под вариантами */
+/* Тест: варианты ответа */
 .screen--drill .screen__content { gap: var(--space-16); }
-.pill--lime { background: var(--bg-accent); border-color: transparent; color: var(--text-on-accent); }
-.pill--coral { background: var(--tint-coral); border-color: transparent; color: var(--text-on-pastel); }
-.screen--drill .tags .pill { height: 28px; padding: 0 var(--space-12); font-size: 14px; font-weight: 600; }
-.screen--drill .tags .level-tag { height: 28px; display: inline-flex; align-items: center; }
-.drill-card { padding: var(--space-20); border-radius: var(--radius-28); display: flex; flex-direction: column; gap: var(--space-20); }
-.drill-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
-.drill-card__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.drill-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
-.drill-slots__col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.dslot { height: 52px; padding: 0 6px; border-radius: var(--radius-16); display: flex; align-items: center; justify-content: center; text-align: center;
-  font-size: 17px; font-weight: 500; letter-spacing: -.01em; overflow-wrap: anywhere; line-height: 1.1; transition: background .15s, border-color .15s; }
-.dslot--given { background: var(--bg-surface-2); }
-.dslot--empty { border: 1.5px dashed var(--border-radio); }
-.dslot--active { border: 2px solid var(--border-strong); background: var(--tint-lavender); }
-.dslot--filled { background: var(--bg-inverse); color: var(--text-on-inverse); }
-.dslot--correct { background: var(--tint-mint); color: var(--text-on-pastel); }
-.dslot--wrong { background: var(--tint-coral); color: var(--text-on-pastel); }
 .drill-opts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
 .dopt { min-height: 56px; padding: var(--space-6) var(--space-12); border-radius: var(--radius-full); background: var(--bg-surface); border: 1px solid var(--border-default);
   text-align: center; font-size: 17px; font-weight: 500; letter-spacing: -.01em; overflow-wrap: anywhere; transition: background .12s, color .12s, transform .12s; }
@@ -310,9 +292,6 @@ button.card { width: 100%; text-align: left; }
 .dopt--correct { background: var(--tint-mint); border-color: transparent; color: var(--text-on-pastel); }
 .dopt--wrong { background: var(--tint-coral); border-color: transparent; color: var(--text-on-pastel); }
 .dopt--dim { background: var(--bg-surface-2); border-color: transparent; color: var(--text-tertiary); }
-.drill-result { padding: var(--space-16) 18px; border-radius: var(--radius-24); display: flex; flex-direction: column; gap: var(--space-8); }
-.drill-result__top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8) var(--space-10); }
-.drill-card .pill { align-self: flex-start; padding: 4px 12px; font-size: 13px; font-weight: 600; }
 .drill-opts--list { grid-template-columns: 1fr; }   /* длинные варианты (значения, фразы) — в столбик */
 .drill-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }   /* В · пары: два столбика */
 .drill-pairs__col { display: flex; flex-direction: column; gap: var(--space-8); }
@@ -334,6 +313,14 @@ button.card { width: 100%; text-align: left; }
 .quiz-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .quiz-sentence { line-height: 1.2; overflow-wrap: break-word; }
 .quiz-fill { color: var(--quiz-ok); }
+/* 3.33 · 3 формы глагола: строки V1 — V3, пустые места — цветные плашки; ошибка зачёркнута, рядом верная форма */
+.vforms { display: flex; flex-direction: column; margin-bottom: var(--space-8); }
+.vforms__row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-12); min-height: 49px; padding: var(--space-8) 0; box-sizing: border-box; }
+.vforms__row + .vforms__row { border-top: 1px solid var(--border-muted); }
+.vforms__row:first-child { padding-top: 0; min-height: 40px; } .vforms__row:last-child { padding-bottom: 0; min-height: 41px; }
+.vforms__row .verb-form__tag { margin-top: 0; min-width: 27px; }
+.vforms__slot { min-width: 108px; height: 32px; padding: 0 var(--space-12); border-radius: var(--radius-12); background: var(--bg-surface-2); font: inherit; letter-spacing: inherit; text-align: left; box-sizing: border-box; transition: background .2s; }
+.vforms__slot--next { background: var(--tint-lavender); }
 .screen--quiz .dopt { border-color: var(--border-default); }
 .screen--quiz .dopt--correct, .screen--quiz .dopt--wrong { border-color: transparent; }
 .quiz-sheet { position: fixed; z-index: 20; bottom: 0; left: 50%; width: 100%; max-width: 430px; translate: -50% 0; box-sizing: border-box; padding: var(--space-20) var(--layout-screen-x) calc(env(safe-area-inset-bottom) + 28px);
@@ -357,7 +344,7 @@ button.card { width: 100%; text-align: left; }
 .quiz-review__word { display: flex; align-items: center; gap: var(--space-8); }
 
 /* ── Первый запуск ── */
-.terms { text-align: center; min-height: 34px; margin-top: 5px; }   /* место на две строки: при смене языка ничего не прыгает */
+.terms { text-align: center; min-height: 34px; white-space: pre-line; margin-top: 5px; }   /* место на две строки: при смене языка ничего не прыгает */
 .terms__link { position: relative; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .terms__link::after { content: ""; position: absolute; inset: -14px -8px; }
 .seg--tabs { margin-bottom: var(--space-16); }
@@ -422,6 +409,9 @@ button.card { width: 100%; text-align: left; }
 .ring__dot { fill: var(--bg-inverse); }
 .ring__mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .done-actions { display: flex; flex-direction: column; gap: var(--space-8); }
+/* место под кнопки — по их числу, чтобы текст и конец списка не уходили под них (24.12.2026) */
+.screen--bar:has(.done-actions) { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+.screen--bar:has(.done-actions > :nth-child(3)) { padding-bottom: calc(240px + env(safe-area-inset-bottom)); }
 .link-btn { height: 52px; width: 100%; text-align: center; }
 /* 2.3 новое слово (20.11.2026): ‹ · «Знаю» · «Вчити» · › — стрелки 40 × 40 без фона, кнопки поровну, через 8 */
 .row-arrows { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; gap: var(--space-8); align-items: center; }   /* ‹ · «Уже знаю» / «Вивчати знов» · › (25.11.2026) */
@@ -461,7 +451,7 @@ button.card { width: 100%; text-align: left; }
 .word-main .new-head__text { gap: 2px; }
 .word-main .new-head { margin-top: 0; align-items: flex-start; }
 .word-main > .t-translation-m { margin-top: -5px; }   /* транскрипция → перевод 11 (на 1/3 меньше, 06.12.2026; было 16) */
-.new-head > .ib, .drill-card__head > .ib { margin-top: 2px; } /* по верху слова Word/XL */
+.new-head > .ib { margin-top: 2px; } /* по верху слова Word/XL */
 .new-head__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .new-head__text .overline { margin: 0; }
 .word-main__top .level-tag { height: 24px; padding: 0 10px; font-size: 14px; font-weight: 600; }   /* в карточке слова поля метки на 2 меньше со всех сторон (06.12.2026; было 28 / 12) */
@@ -597,6 +587,7 @@ button.card { width: 100%; text-align: left; }
 /* 2.4: «Важко · Легко · Вивчено» */
 /* 2.5: полное лаймовое кольцо */
 .ring--lime .ring__bar { stroke: var(--bg-accent); }
+@media (max-height: 640px) { .ring { zoom: .66; } .done { gap: var(--space-24); } }   /* низкий экран — подпись под кольцом не уходит под кнопки */
 /* пройденная карточка (вернулись свайпом): ответ, выбранный тогда, — как обычно, остальные бледнее */
 
 /* 2.1: «Добірки слів» раскрываются на месте */
@@ -961,9 +952,11 @@ button.card { width: 100%; text-align: left; }
 .start--1 { --g1: #ab8dff; --g2: #ff8fd2; --g3: #ffc592; --g4: #a9d5ff; }
 .start--2 { --g1: #ff94cb; --g2: #ffb68c; --g3: #ffe19a; --g4: #cfc0ff; }
 .start--3 { --g1: #93e3b4; --g2: #9fd6ff; --g3: #cbbcff; --g4: #e3ef86; }
+.start--4 { --g1: #8cc4ff; --g2: #b9a6ff; --g3: #ffd3ad; --g4: #a9ecd0; }
 [data-mode="dark"] .start--1 { --g1: #3f3470; --g2: #7a3a63; --g3: #6e4a33; --g4: #2f4a68; }
 [data-mode="dark"] .start--2 { --g1: #6b3355; --g2: #7a4a35; --g3: #655229; --g4: #45396e; }
 [data-mode="dark"] .start--3 { --g1: #2b5a42; --g2: #2f5270; --g3: #4a3f78; --g4: #565c27; }
+[data-mode="dark"] .start--4 { --g1: #28486b; --g2: #46397a; --g3: #6b4d34; --g4: #2b5a4a; }
 .start-steps { display: flex; gap: 6px; }
 .start-steps i { width: 28px; height: 4px; border-radius: 2px; background: var(--text-primary); opacity: .18; }
 .start-steps .on { opacity: 1; }

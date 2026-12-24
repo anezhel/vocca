@@ -28,7 +28,9 @@ export function british(text) {
 export const american = (text) => (BACK.size ? text.replace(/[A-Za-z]+/g, (w) => { const to = BACK.get(w.toLowerCase()); return to ? like(w, to) : w; }) : text);
 
 const textOf = (k) => (k === 'ipa' ? 'word' : /^ipa[123]$/.test(k) ? 'v' + k[3] : k.endsWith('_ipa') ? k.slice(0, -4) : '');
+const REGULAR = new Set(['dive', 'prove', 'fit']);   // в британском обычные глаголы: dived, proved, fitted — в «3 формах» не нужны
 export function britishRow(row, line) {
+  if (REGULAR.has(row.v1)) return null;
   const out = { ...row, _id: row.word };
   const text = ANY.test(line);   // у большинства строк меняется только транскрипция
   for (const k of Object.keys(row)) {
@@ -37,5 +39,6 @@ export function britishRow(row, line) {
     if (t) out[k] = IPA.get((row[t] || '') + '|' + v) || v;
     else if (text && !/америк/i.test(v)) out[k] = british(v);   // пояснение «американская форма …» не трогаем
   }
+  if (out.hint === 'us') out.hint = 'twin';   // get — got — got
   return out;
 }

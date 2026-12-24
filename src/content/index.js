@@ -20,7 +20,7 @@ export function parseTSV(text, change) {   // change(row, line) — перепи
     const row = {};
     head.forEach((h, i) => { row[h] = (cells[i] || '').trim(); });
     return change ? change(row, l) : row;
-  });
+  }).filter(Boolean);
 }
 
 export async function fetchTable(course, file, change) {
@@ -34,10 +34,10 @@ export async function fetchTable(course, file, change) {
   }
 }
 
-// Текст на трёх языках из колонок «x», «x_uk», «x_ru» (пустые → null)
+// Слово или пример с переводами из колонок «x», «x_uk», «x_ru» (пустые → null)
 export const tri = (r, base, en = r[base]) => {
   const uk = r[base + '_uk'] || '', ru = r[base + '_ru'] || '';
-  return en || uk || ru ? { en: en || '', uk: uk || ru, ru: ru || uk } : null;
+  return en || uk || ru ? { src: true, en: en || '', uk: uk || ru, ru: ru || uk } : null;
 };
 
 // Примеров на экране — не больше, чем значений в переводе (через «;»): по одному на значение (10.12.2026).

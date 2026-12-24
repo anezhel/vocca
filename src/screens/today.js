@@ -21,7 +21,7 @@ export function Today({ course, go, route = {} }) {
   const open = (...a) => { view.y = scrollY; go(...a); };   // запомнить прокрутку перед уходом
   useEffect(() => { if (view.y) { const y = view.y; view.y = 0; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
   const learned = learnedStats(course);
-  const st = streak();
+  const days = streak();
   const day = todayStats();
   // Заголовков «Час повторити слова» и «Сьогодні план виконано!» нет (19.11.2026): сверху только флаг языка справа,
   // и всё содержимое поднимается выше. Состояния «Обери рівні» больше нет (06.12.2026): по умолчанию выбраны все уровни, выбор — в настройках.
@@ -43,7 +43,7 @@ export function Today({ course, go, route = {} }) {
       <div class="hero__label"><div class="t-label-16 hero__text">${t('today.passed')}</div>
         <div class="t-label-15 muted">${t('today.about', { n: day.minutes, u: plural(day.minutes, 'minutes') })}</div></div></div>
     <div class="stats">
-      <${Stat} value=${num(st.days)} label=${t('today.statStreak', { d: plural(st.days, 'days') })} />
+      <${Stat} value=${num(days)} label=${t('today.statStreak', { d: plural(days, 'days') })} />
       <${Stat} value=${num(learned.total)} label=${t('today.statLearned')} />
       <${Stat} value=${pctText(share(learned.inCourse, totalWords))} label=${t('today.statCourse')} />
     </div>

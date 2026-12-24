@@ -5,7 +5,7 @@
 //             и отправляет в конец его уровня (карточка { st: 'new', at — когда видели }).
 //   learned — «Вивчено»: только «Уже знаю» (на новом слове или на экранах добірок).
 // Старые статусы «Важкі» / «Майже вивчені» (hard / almost) считаются новыми.
-// Карточка: { st, at — когда отметили, n — сколько раз отмечали, learnedAt — когда стало «Вивчено» }.
+// Карточка: { st, at — когда отметили, n — сколько раз отмечали, learnedAt — когда стало «Вивчено», если это не at }.
 
 const DAY = 86400;
 
@@ -22,7 +22,7 @@ export function bucket(card) {
 export function mark(card, st, now = Date.now()) {
   const was = bucket(card);
   const c = { st, at: now, n: ((card && (card.n || card.reps)) || 0) + 1 };
-  if (st === 'learned') c.learnedAt = was === 'learned' && card.learnedAt ? card.learnedAt : now;
+  if (st === 'learned' && was === 'learned') c.learnedAt = card.learnedAt || card.at || now;   // впервые — то же, что at
   return c;
 }
 

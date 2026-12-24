@@ -28,6 +28,7 @@ export default {
   onboarding: {
     courseTitle: 'Which language', courseTitle2: 'shall we learn?',
     hello: 'Hi', setup: 'Choose your', uiLang: 'interface language',
+    trTitle: 'Translate words', trTitle2: 'into which language?', trNote: 'Word translations and grammar rules\nwill be in this language',
     levelTitle: 'What’s your', levelTitle2: 'level?', levelA: 'Starting from zero', levelAsub: 'First words and phrases', levelB: 'I know the basics', levelBsub: 'I can keep a conversation going', levelC: 'I’m fluent', levelCsub: 'I need rare words and nuances',
     terms: 'By continuing, you accept the {privacy}', privacyLink: 'Privacy policy',
   },
@@ -50,7 +51,11 @@ export default {
     cardReview: 'Review', meaning: 'Word explanation', difference: 'How they differ', formsLink: '3 verb forms', backToNew: 'Back to new', alreadyKnow: 'I know it', knownToast: 'Added to known words', knownToastMany: 'Added to known words', undo: 'Undo', knownUndone: '{w} — back in new', basicUse: 'Common use', prevWord: 'Previous word', nextWord: 'Next word',
     examples: 'Examples',
     exitTitle: 'Leave the lesson?', exitText: 'Progress is saved.\nWe’ll review the remaining words later.', exit: 'Leave', stay: 'Stay',
-    noWords: 'No words', noWordsText: 'There are no new words left on the chosen levels. Pick other levels in Profile.', pickLevels: 'Choose levels',
+  },
+  done: {
+    level: 'Level {l}', levelAll: 'complete!', levels: 'Levels {l}', levelsAll: 'complete!', learn: 'Learn {l}', add: 'Add {l}',
+    course: 'The whole course', courseAll: 'complete!', courseText: '{x} learned. Test yourself so you don’t forget them.',
+    few: '{x} left on level {l}. You can add {n}.', fewMany: '{x} left on levels {l}. You can add {n}.',
   },
   groups: {
     nextN: 'Next {x}', repeatSame: 'Repeat this group of words', portionLeftMany: '{x} left in “{title}”. Shall we continue?', allPassedMany: '“{title}” completed.',
@@ -68,8 +73,6 @@ export default {
     pick: 'Choose form {n}', right: 'correct',
     examples: 'Examples',
   },
-  drill: { task: 'Fill in two verb forms', right: 'Correct', wrong: 'Mistake', nextVerb: 'Next verb',
-    done: 'Done: {n} of {total} correct', nothing: 'All verbs have already been reviewed today' },
   words: {
     filter: 'Filter', statusHead: 'Status', levelHead: 'Level', posHead: 'Part of speech', allLevels: 'All levels', allPos: 'All parts of speech',
     posGroup: { noun: 'Nouns', verb: 'Verbs', adj: 'Adjectives', adv: 'Adverbs', other: 'Other' },
@@ -85,7 +88,7 @@ export default {
     systemNote: 'System follows your phone’s language and changes with it. If the app doesn’t have that language, it uses English.',
     title: 'Profile', learning: 'Learning', sound: 'Sound', look: 'Appearance', about: 'About',
     appearance: 'Theme', theme: { system: 'System', light: 'Light', dark: 'Dark' }, colors: 'Colors', viewTitle: 'Practice layout', view: { list: 'List', mosaic: 'Mosaic', lenta: 'Ribbon' }, viewSub: { list: 'Sections expand in place', mosaic: 'Color tiles on a separate screen', lenta: 'Swipe the cards sideways' }, themeNote: 'System matches your phone and changes with it.',
-    uiLang: 'Interface language', course: 'Course', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
+    uiLang: 'Interface language', tr: 'Translations', course: 'Course', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
     reminderTime: 'Reminder time',
     autoplay: 'Read words aloud', off: 'Off', reminders: 'Reminders',
     report: 'Report a mistake', terms: 'Terms of use',

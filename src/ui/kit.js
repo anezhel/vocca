@@ -1,7 +1,7 @@
 // Компоненты Aura — по одному на компонент Figma («Aura · компоненты»). Вид задаёт CSS (src/theme/components.css), здесь только разметка.
 import { html, render, useEffect, useLayoutEffect, useState, useRef } from '../../lib/preact-htm.js';
 import { ICONS } from './icons.js';
-import { t, L } from '../i18n/index.js';
+import { t, L, trLang } from '../i18n/index.js';
 import { tts } from '../core/tts.js';
 import { getState, update } from '../core/store.js';
 import { phraseForms } from '../core/forms.js';
@@ -9,7 +9,6 @@ import { loadGrammar, gramOf, gramItems } from '../core/grammar-notes.js';
 import { lookup } from '../core/lookup.js';
 import { ttsLang } from '../core/words.js';
 import { getCourse } from '../content/index.js';
-import { uiLang } from '../i18n/index.js';
 
 export { html };
 export const cx = (...a) => a.filter(Boolean).join(' ');
@@ -493,7 +492,7 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
     const say = word.replace(/[^A-Za-zÀ-ɏ’' -]/g, '').trim();
     tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(getCourse('en')));
     const atStart = !el.previousSibling && !el.parentElement.previousSibling;
-    setTip({ k, el, info: lookup(word, uiLang(), atStart, ctx) });
+    setTip({ k, el, info: lookup(word, trLang(), atStart, ctx) });
   };
   const view = tip && tip.info && html`<div class="word-tip t-label-14" ref=${tipRef} style="visibility:hidden">
     ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? ` — ${tip.info.tr}` : ''}</div>`;
@@ -529,7 +528,7 @@ function openGrammar(ex) {
   loadGrammar().then(() => {
     if (!gramHost) { gramHost = document.createElement('div'); document.body.appendChild(gramHost); }
     const close = () => render(null, gramHost);
-    const items = gramItems(gramOf(ex.en), uiLang(), ex.en);
+    const items = gramItems(gramOf(ex.en), trLang(), ex.en);
     render(html`<${Modal} cls="gram-modal" onClose=${close}>
       <div class="gram-modal__head"><div class="t-heading-h2">${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
       ${/* заголовок и крестик на месте, прокручивается только содержимое (просьба дизайнера, 08.12.2026) */ ''}

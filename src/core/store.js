@@ -9,6 +9,7 @@ const KEY = 'vocca:aura:v1';   // ключ прогресса не меняем 
 const fresh = () => ({
   app: 'vocca', v: 2,
   ui: 'system',
+  tr: '',                 // английский интерфейс: на какой язык переводить слова и правила — uk или ru
   appearance: 'system',   // «Тема» (21.12.2026): light · dark · system — как на телефоне
   practice: 'list',       // вид «Практики» (23.12.2026): list «Список» · mosaic «Мозаика» · lenta «Лента»
   course: null,        // какой язык учим (id пакета)
@@ -18,10 +19,12 @@ const fresh = () => ({
   reminder: { on: true, time: CONFIG.reminderDefault },   // 1.6 «Нагадування» (уведомлений пока нет)
   courses: {},         // по языкам: настройки и прогресс
   log: {},             // по дням: сколько повторено, новых, секунд
-  freezes: { left: 1, week: '' },
 });
 
 const BACKUP = KEY + ':copy', DAY = 86400000;
+// Браузер даёт приложению около 2,5 млн знаков. Запись больше миллиона (два-три выученных курса) — копию не держим: место нужнее прогрессу
+const COPY_MAX = 1e6;
+const dropCopy = () => { try { localStorage.removeItem(BACKUP); } catch (e) { console.warn('lalis: cannot drop the copy', e); } };
 let lastRaw = null;   // что лежит в памяти телефона — по этой строке видно, что её изменила другая вкладка
 const readKey = (key) => { try { return localStorage.getItem(key); } catch (e) { console.warn('lalis: cannot read progress', e); return null; } };
 
@@ -41,6 +44,8 @@ function upgrade(s) {
     delete s.drillBest;
   }
   if (!s.logSplit) splitLog(s);
+  delete s.freezes;
+  for (const c of Object.values(s.courses)) for (const x of Object.values(c.cards || {})) if (x && x.learnedAt && x.learnedAt === x.at) delete x.learnedAt;   // то же время дважды — треть записи
   return s;
 }
 
@@ -70,7 +75,8 @@ function load() {
   if (!s) return parse(copy && copy.raw) || fresh();
   lastRaw = raw;
   try {
-    if (!copy || Date.now() - copy.at > DAY) localStorage.setItem(BACKUP, JSON.stringify({ at: Date.now(), raw }));
+    if (raw.length > COPY_MAX) dropCopy();
+    else if (!copy || Date.now() - copy.at > DAY) localStorage.setItem(BACKUP, JSON.stringify({ at: Date.now(), raw }));
   } catch (e) { console.warn('lalis: cannot save the copy', e); }
   return s;
 }
@@ -83,9 +89,14 @@ export const getState = () => state;
 export function flush() {
   clearTimeout(timer);
   if (!dirty) return;
-  try { const raw = JSON.stringify(state); localStorage.setItem(KEY, raw); lastRaw = raw; dirty = false; } catch (e) { console.warn('lalis: cannot save', e); }
+  const raw = JSON.stringify(state), put = () => { localStorage.setItem(KEY, raw); lastRaw = raw; dirty = false; };
+  try { put(); } catch (e) {   // место кончилось — освобождаем: копия не важнее самой записи
+    dropCopy();
+    try { put(); } catch (e2) { console.warn('lalis: cannot save', e2); }
+  }
 }
-const save = () => { dirty = true; clearTimeout(timer); timer = setTimeout(flush, 200); };
+// Полсекунды — чтобы запись большого прогресса не попадала на движение карточки; при уходе со страницы сохраняем сразу (ниже)
+const save = () => { dirty = true; clearTimeout(timer); timer = setTimeout(flush, 500); };
 const emit = () => subs.forEach((f) => f());
 
 export function update(fn) { fn(state); save(); emit(); }
