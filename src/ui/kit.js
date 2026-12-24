@@ -663,7 +663,7 @@ export function Nav({ active, onNav, tabs }) {
   useEffect(() => { const s = st.current; if (s && s.goTo && !s.pressed && idx >= 0) s.goTo(idx); }, [idx]);
 
   return html`<div class="nav-dock">
-    <nav class=${cx('nav', idx < 0 && 'nav--none', hasSet && 'nav--set', items.length > 3 && 'nav--4')} ref=${barRef} aria-label="menu" style=${`--tabs:${items.length}`}>
+    <nav class=${cx('nav', idx < 0 && 'nav--none', hasSet && 'nav--set')} ref=${barRef} aria-label="menu" style=${`--tabs:${items.length}`}>
       <div class="nav__row">${items.map(([name, icon]) => html`<button key=${name} class="nav__tab" aria-current=${active === name ? 'page' : null}
         onClick=${() => tap(name)}><${Icon} name=${icon} size=${24} /><span class="nav__label">${t('nav.' + name)}</span></button>`)}
         ${hasSet && html`<button class=${cx('nav__set', active === 'settings' && 'is-active')} aria-label=${t('nav.settings')}
