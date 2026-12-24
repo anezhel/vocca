@@ -11,10 +11,11 @@ export function keyOf(s) {
   for (const ch of norm(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
   return h.toString(16).padStart(8, '0');
 }
-let MAP = null, LOADING = null;
+let MAP = null, LOADING = null, STEPS = {};
 export function loadGrammar() {
   if (MAP) return Promise.resolve(MAP);
-  if (!LOADING) LOADING = fetchTable(getCourse('en'), 'grammar.tsv').then((rows) => (MAP = new Map(rows.map((r) => [r.key, r.gram])))).catch(() => (MAP = new Map()));
+  if (!LOADING) LOADING = Promise.all([fetchTable(getCourse('en'), 'grammar.tsv'), import('../content/en/rule-steps.js')])
+    .then(([rows, m]) => { STEPS = m.default; return (MAP = new Map(rows.map((r) => [r.key, r.gram]))); }).catch(() => (MAP = new Map()));
   return LOADING;
 }
 export const gramOf = (sentence) => (MAP ? MAP.get(keyOf(sentence)) || '' : null);
@@ -171,9 +172,9 @@ function item(c, lang) {
       { const m = MOD[a]; if (!m) return null;
         if (isQ(a)) return [T('Модальне дієслово ', 'Модальный глагол ') + a + T(': питання', ': вопрос'), T(`${a.charAt(0).toUpperCase() + a.slice(1)} + підмет + ${b}? ${m.uk.charAt(0).toUpperCase() + m.uk.slice(1)}. У питанні ${a} ставимо перед підметом, do не потрібне.`, `${a.charAt(0).toUpperCase() + a.slice(1)} + подлежащее + ${b}? ${m.ru.charAt(0).toUpperCase() + m.ru.slice(1)}. В вопросе ${a} ставим перед подлежащим, do не нужен.`)];
         return [T('Модальне дієслово ', 'Модальный глагол ') + a, T(`${d ? NG[a] : a} + ${b}: ${m.uk}. Після ${a} дієслово без to.`, `${d ? NG[a] : a} + ${b}: ${m.ru}. После ${a} глагол без to.`)]; }
-    case 'MODPERF': { const m = MODPERF[a]; if (!m) return null; return [`${a} have + V3`, T(`Про минуле: ${m.uk}.`, `О прошлом: ${m.ru}.`)]; }
+    case 'MODPERF': { const m = MODPERF[a]; if (!m) return null; return [`${a} have + V3`, T(`Про минуле: ${m.uk}`, `О прошлом: ${m.ru}`).replace(/([^…])$/, '$1.')]; }
     case 'PASS_PRES': case 'PASS_PAST': case 'PASS_PERF': case 'PASS_FUT': case 'PASS_MOD': case 'PASS': {
-      const when = { PASS_PRES: 'am / is / are', PASS_PAST: 'was / were', PASS_PERF: 'have / has been', PASS_FUT: 'will be', PASS_MOD: T('модальне + be', 'модальный + be'), PASS: 'be' }[k];
+      const when = { PASS_PRES: 'am / is / are', PASS_PAST: 'was / were', PASS_PERF: 'have / has been', PASS_FUT: 'will be', PASS_MOD: b ? b + ' be' : T('модальне + be', 'модальный + be'), PASS: 'be' }[k];
       const tn = { PASS_PRES: 'Present Simple: ', PASS_PAST: 'Past Simple: ', PASS_PERF: 'Present Perfect: ', PASS_FUT: 'Future Simple: ' }[k] || '';
       return [tn + (tn ? T('пасив', 'пассив') : T('Пасив', 'Пассив')), T(`${when} + ${a} (третя форма): важлива дія, а не хто її зробив.`, `${when} + ${a} (третья форма): важно действие, а не кто его совершил.`)];
     }
@@ -204,15 +205,15 @@ function item(c, lang) {
   }
 }
 // коды → [{ title, text }]: все правила предложения; маркер времени — к своему времени.
-// Порядок (решение дизайнера, 05.12.2026): сначала время (заголовок начинается с названия времени), потом слово-подсказка, потом остальные правила.
+// Порядок (решение дизайнера, 05.12.2026): правило уровня, если есть (24.12.2026), дальше время (заголовок начинается с названия времени), потом слово-подсказка, потом остальные правила.
 const TENSE = /^(Present|Past|Future|Майбутнє|Будущее|Теперішній|Настоящее)/;
 export function gramItems(code, lang, en = '') {
-  const rank = (x) => (x.mk ? 1 : TENSE.test(x.title) ? 0 : 2);
+  const rank = (x) => (x.rule ? -1 : x.mk ? 1 : TENSE.test(x.title) ? 0 : 2);
   const q = quoteFrag(en);
   // what's → what is, where're → where are: вопросительное слово со стянутым to be
   Q = norm(en || '').replace(/\b(what|where|who|how|when|why)'s\b/g, '$1 is').replace(/\b(what|where|who|how|when|why)'re\b/g, '$1 are');
   return gramList(code, lang).map((x, i) => [x, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1])
-    .map(([x]) => ({ title: x.title, text: x.text && q(x.text), lines: x.lines && x.lines.map(([l, t]) => [l, l ? t : q(t)]) }));
+    .map(([x]) => ({ title: x.title, text: x.text && (x.rule ? x.text : q(x.text)), lines: x.lines && x.lines.map(([l, t]) => [l, l ? t : q(t)]) }));
 }
 // Слово или словосочетание из примера в начале пояснения — в кавычках и через тире, без двоеточия (просьба дизайнера, 06.12.2026):
 // «can + ask: умение…» → «can ask» — умение…; «Wash — глагол…» → «Wash» — глагол…; «the biggest: самый…» → «the biggest» — самый…
@@ -235,6 +236,12 @@ function gramList(code, lang) {
   const out = [];
   const heads = cs.map((c) => c[0]);
   for (const c of cs) {
+    // R — правило уровня, на котором построен пример (Wish + Past, Negative Inversion…; 24.12.2026): название и суть — как на странице правила
+    if (c[0] === 'R') {
+      const r = STEPS[c[1]];
+      if (r && r.lead) out.push({ rule: 1, title: c[1], text: T(lang, r.lead.uk, r.lead.ru).replace(/[{}]/g, '') });
+      continue;
+    }
     if (c[0] === 'MK') {
       const m = MK[c[1]]; if (!m || !heads.some((h) => m.with.includes(h))) continue;
       out.push({ mk: 1, title: T(lang, 'Слово-підказка', 'Слово-подсказка'), text: (lang === 'ru' ? m.t.ru : m.t.uk).replace('{m}', c[2]) });

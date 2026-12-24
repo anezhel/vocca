@@ -538,7 +538,7 @@ function openGrammar(ex) {
       <div class="gram-modal__head"><div class="t-heading-h2">${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
       ${/* заголовок и крестик на месте, прокручивается только содержимое (просьба дизайнера, 08.12.2026) */ ''}
       <div class="gram-modal__body"><${GramEx} ex=${ex} />
-      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong gram-item__title">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => (l ? html`<div class="gram-item__sub t-overline">${l}</div>${l === 'Формула' ? html`<div class="gram-formula">${gramParts(l, t).map((x) => html`<div class="t-label-15-medium">${x}</div>`)}</div>` : html`<div class="t-body-15">${t}</div>`}` : html`<div class="t-body-15">${t}</div>`)) : html`<div class="t-body-15">${it.text}</div>`}</div>`)}</div></div>
+      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong gram-item__title">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => (l ? html`<div class="gram-item__sub t-overline">${l}</div>${l === 'Формула' ? html`<div class="gram-formula">${gramParts(l, t).map((x) => html`<div class="t-label-15-medium">${nb(x)}</div>`)}</div>` : html`<div class="t-body-15">${nb(t)}</div>`}` : html`<div class="t-body-15">${nb(t)}</div>`)) : html`<div class="t-body-15">${nb(it.text)}</div>`}</div>`)}</div></div>
     </${Modal}>`, gramHost);
   });
 }

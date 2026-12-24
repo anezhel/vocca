@@ -224,5 +224,16 @@ for lang in sorted(os.listdir(CONTENT)):
     for name in tests:
         warn(os.path.join(folder, 'rule-test.tsv'), 0, f'нет правила «{name}»')
 
+# Пояснения «Грамматика» (en/grammar.tsv): есть у каждого примера обеих версий и не противоречат правилу, на котором он построен (24.12.2026)
+import fix as gram
+GP = os.path.join(CONTENT, 'en', 'grammar.tsv')
+notes = {l.split('\t')[0]: (n, l.split('\t')[1]) for n, l in enumerate(open(GP, encoding='utf-8').read().split('\n'), 1) if '\t' in l and not l.startswith(('#', 'key\t'))}
+for k, (sent, rule) in gram.S.items():
+    if k not in notes:
+        warn(GP, 0, f'нет пояснения к примеру «{sent}» — разметь (tools/gram/run.py или own.txt) и запусти tools/gram/fix.py')
+    elif ';'.join(gram.fix(sent, rule, (gram.OWN.get(k) or notes[k][1]).split(';'))) != notes[k][1]:
+        warn(GP, notes[k][0], f'пояснение к «{sent}» не обновлено — запусти tools/gram/fix.py')
+print(f'  пояснения «Грамматика»: {len(gram.S)} примеров')
+
 print('Всё в порядке' if not problems else f'Найдено замечаний: {problems}')
 sys.exit(1 if problems else 0)
