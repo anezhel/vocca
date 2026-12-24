@@ -491,14 +491,14 @@ button.card { width: 100%; text-align: left; }
 .screen--today .screen__content { gap: var(--space-20); }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
 .today-head { display: flex; align-items: flex-start; justify-content: flex-end; height: 30px; }
-/* Флаг языка: белый круг 36, верх — на линии с верхом числа */
-.course-flag { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-nav); font-size: 21px; line-height: 1; }
-.today-head .title { flex: 1; min-width: 0; }
-.today-head .screen--today .title { margin: 0; }
+/* Язык, который учат: белая капсула 36 с круглым флагом 24 и кодом; верх — на линии с верхом числа */
+.course-chip { flex: none; height: 36px; display: flex; align-items: center; gap: var(--space-8); padding: 0 var(--space-12) 0 var(--space-6); border-radius: var(--radius-full);
+  background: var(--bg-nav); color: var(--text-primary); font-size: 14px; font-weight: 600; }
+.flag { display: block; flex: none; border-radius: 50%; background: var(--bg-surface-3); }
 .screen--today .cta-wrap { margin-top: 0; }
 .screen--today .hero--today { margin-top: -62px; margin-bottom: -10.5px; }   /* от низа цифры до плашек — 20, как от плашек до «Учить слова» (24.12.2026) */
 /* верх цифр — на одной линии с верхом чипа уровня (24.12.2026; было -14.5, по заголовку «Слова») */
-.screen--today .today-head { position: relative; z-index: 1; }   /* чип над строкой с числом — нажимается */
+.screen--today .today-head { position: relative; z-index: 1; }   /* чип над строкой с числом */
 
 /* 04 · Групи слів: заголовок над блоками «В процесі», «Нові», «Пройдені»; группы — через тонкую линию */
 /* «Мій рівень A2» справа от логотипа: текст и белый тег уровня; ведёт к выбору уровней */
