@@ -1,4 +1,4 @@
-/* Сделан tools/gen-tokens.py из tools/figma-tokens.json, дальше правится вручную (json устарел: тёмная тема, bg-success, level-a2-text — только здесь). */
+/* Цвета, отступы и стили текста. Правится вручную. Светлая тема — здесь, тёмная — [data-theme="aura-dark"], «Лента» — [data-theme="aura-lenta"]. */
 
 :root, [data-theme="aura"] {
   --bg-canvas: #f1f0f3;
@@ -6,12 +6,10 @@
   --bg-surface-2: #f7f6f9;
   --bg-surface-3: #ecebf0;
   --bg-inverse: #111113;
-  --bg-inverse-2: #2a2a2e;
   --bg-accent: #e4f25c;
   --bg-cta: #111113;
   --bg-cta-circle: #e4f25c;
   --bg-nav: #ffffff;
-  --bg-nav-active: #111113;
   --bg-meter: #111113;
   --bg-meter-track: #a9a8b3;
   --bg-dim: rgba(17,17,19,0.5);   /* затемнение под окнами и листами (04.12.2026; было 0.35) */
@@ -19,8 +17,6 @@
   --bg-icon-button: rgba(255,255,255,0.7);
   --bg-chip-selected: #111113;
   --bg-danger: #ffe3dc;
-  --bg-segment-track: #ecebf0;
-  --bg-segment: #ffffff;
   --bg-button-secondary: #ffffff;
   --toggle-track-on: #65c466;
   --bg-success: #34c759;   /* зелёный круг с галочкой в тосте «Уже знаю» (21.12.2026) */
@@ -36,11 +32,8 @@
   --text-on-pastel: #2a2a2e;
   --text-on-cta: #ffffff;
   --text-on-cta-circle: #111113;
-  --text-nav: #111113;
-  --text-nav-active: #ffffff;
   --nav-active: #d63554;
   --nav-active-bg: #fbeaee;
-  --text-error: #d04a2e;
   --text-danger: #d04a2e;
   --text-on-chip-selected: #ffffff;
   --border-default: #dcdbe1;
@@ -48,7 +41,6 @@
   --border-muted: #e9e8ed;
   --border-icon-button: #dcdbe1;
   --border-radio: #c9c8cf;
-  --tint-lime: #eef6b8;
   --tint-lavender: #dcd6fa;
   --tint-peach: #ffdcc2;
   --tint-pink: #f8cfea;
@@ -62,20 +54,11 @@
   --level-b2: #f8cfea;
   --level-c1: #d3e5f6;
   --level-c2: #e6f0a0;
-  --rating-again: #ffc9bc;
-  --rating-hard: #ffdcc2;
   --rating-good: #dcd6fa;
-  --rating-easy: #e9f59c;
   --effect-shadow-card: rgba(27,21,48,0.07);
-  --effect-shadow-nav: rgba(27,21,48,0.1);
   --effect-shadow-cta: rgba(0,0,0,0);
-  --effect-shadow-selected: rgba(17,17,19,0.12);
-  --effect-glow-1: #ffc2a6;
-  --effect-glow-2: #f6b3e3;
   --effect-glow-3: #cfc5ff;
-  --effect-glow-strong-1: #ff8f40;
   --effect-glow-strong-2: #ff80cc;
-  --effect-glow-strong-3: #a861ff;
   --effect-card-shadow-radius: 24px;
   --effect-card-shadow-y: 8px;
   --space-2: 2px;
@@ -105,8 +88,6 @@
   --radius-32: 32px;
   --radius-full: 999px;
   --layout-screen-x: 20px;
-  --layout-status-x: 34px;
-  --layout-safe-bottom: 34px;
   --layout-content-bottom: 128px;
 }
 
@@ -119,12 +100,10 @@
   --bg-surface-2: #0b0b0c;
   --bg-surface-3: #2c2c2e;
   --bg-inverse: #f5f5f7;
-  --bg-inverse-2: #d1d1d6;
   --bg-accent: #e4f25c;
   --bg-cta: #2c2c2e;
   --bg-cta-circle: #e4f25c;
   --bg-nav: #1c1c1e;
-  --bg-nav-active: #f5f5f7;
   --bg-meter: #f5f5f7;
   --bg-meter-track: #2c2c2e;
   --bg-dim: rgba(0,0,0,0.6);
@@ -132,8 +111,6 @@
   --bg-icon-button: rgba(255,255,255,0.07);
   --bg-chip-selected: #f5f5f7;
   --bg-danger: #442b2d;
-  --bg-segment-track: #2c2c2e;
-  --bg-segment: #3a3a3c;
   --bg-button-secondary: #2c2c2e;
   --bg-success: #30d158;
   --bg-raised: #2c2c2e;
@@ -150,11 +127,8 @@
   --text-on-pastel: #f5f5f7;
   --text-on-cta: #f5f5f7;
   --text-on-cta-circle: #111113;
-  --text-nav: #f5f5f7;
-  --text-nav-active: #0b0b0c;
   --nav-active: #ff6b8a;
   --nav-active-bg: #452a31;
-  --text-error: #ff8a70;
   --text-danger: #ff8a70;
   --text-on-chip-selected: #0b0b0c;
   --border-default: #38383a;
@@ -162,7 +136,6 @@
   --border-muted: #2c2c2e;
   --border-icon-button: #38383a;
   --border-radio: #636366;
-  --tint-lime: #424837;
   --tint-lavender: #38324a;
   --tint-peach: #493424;
   --tint-pink: #472d3c;
@@ -176,19 +149,10 @@
   --level-b2: #472d3c;
   --level-c1: #2a374a;
   --level-c2: #424837;
-  --rating-again: #482d2f;
-  --rating-hard: #493424;
   --rating-good: #38324a;
-  --rating-easy: #424837;
   --effect-shadow-card: rgba(0,0,0,0.3);
-  --effect-shadow-nav: rgba(0,0,0,0.45);
-  --effect-shadow-selected: rgba(0,0,0,0.4);
-  --effect-glow-1: #2d1a0b;
-  --effect-glow-2: #311724;
   --effect-glow-3: #251f37;
-  --effect-glow-strong-1: #583315;
   --effect-glow-strong-2: #552840;
-  --effect-glow-strong-3: #3a3158;
   --glow-pink: #361928;
 }
 

@@ -25,7 +25,6 @@ const kindOf = (v) => (norm(v.v1) === norm(v.v2) && norm(v.v2) === norm(v.v3) ? 
   : norm(v.v2) === norm(v.v3) || norm(v.v1) === norm(v.v3) || norm(v.v1) === norm(v.v2) ? 'two' : 'diff');
 // подгруппа · сложность · точек
 const KINDS = [['same', 'easy', 1], ['two', 'medium', 2], ['diff', 'hard', 3]];
-const DIFF = { same: 'easy', two: 'medium', diff: 'hard' };
 
 function load(rows) {
   return rows.filter((r) => r.v1 && r.v2 && r.v3).map((r) => {

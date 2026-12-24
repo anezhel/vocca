@@ -5,10 +5,10 @@
 // цели на день — по умолчанию; напоминание — в настройках (ReminderRows ниже используется там).
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
-import { COURSES, PREVIEW, LEVELS } from '../content/index.js';
-import { t, UI_NAMES, num, pn, uiLang } from '../i18n/index.js';
-import { getState, update, progress } from '../core/store.js';
-import { Screen, Title, Button, Icon, IconButton, Counter, Sheet, SheetHead, ApplyButton, Toggle, cx } from '../ui/kit.js';
+import { COURSES, PREVIEW } from '../content/index.js';
+import { t, UI_NAMES, num, uiLang } from '../i18n/index.js';
+import { getState, update } from '../core/store.js';
+import { Screen, Title, Button, Icon, IconButton, Counter, cx } from '../ui/kit.js';
 
 const STEPS = 3;
 const Head = ({ n, onBack, onClose, brand }) => html`<div class="top-bar">
@@ -64,23 +64,6 @@ export function Course({ go, back }) {
 }
 
 
-// Нагадування (лист в настройках; шаг 1.6 онбординга убран 06.12.2026) Переключатель, три готовых времени и «Свій час» (лист 1.6a с колесом)
-export function ReminderRows({ value, onChange }) {
-  const [sheet, setSheet] = useState(false);
-  const presets = CONFIG.reminderTimes.map(([time]) => time);
-  const own = !presets.includes(value.time);
-  const ownTime = own ? value.time : value.custom || '21:30';   // «Свій час» показывает последнее своё время
-  const pick = (time) => onChange({ ...value, time });
-  return html`<div class="card opt-toggle"><span class="opt-row__text"><span class="t-label-16-regular">${t('reminder.on')}</span><span class="t-label-13 muted">${t('reminder.onSub')}</span></span>
-      <${Toggle} on=${value.on} onChange=${(on) => onChange({ ...value, on })} label=${t('reminder.on')} /></div>
-    <div class=${cx('opt-list', !value.on && 'is-dim')}>
-      ${CONFIG.reminderTimes.map(([time, name]) => html`<${OptRow} key=${time} big=${time.replace(/^0/, '')} title=${t('reminder.' + name)} sub=${t('reminder.' + name + 'Sub')}
-        on=${value.time === time} disabled=${!value.on} onClick=${() => pick(time)} />`)}
-      <${OptRow} big=${ownTime.replace(/^0/, '')} title=${t('reminder.own')} sub=${t('reminder.ownSub')} on=${own} disabled=${!value.on} onClick=${() => setSheet(true)} />
-    </div>
-    ${sheet && html`<${TimeSheet} value=${ownTime} onApply=${(time) => onChange({ ...value, time, custom: time })} onClose=${() => setSheet(false)} />`}`;
-}
-
 // 1.6a · Свій час: колесо часов и минут (шаг 5 минут), «Застосувати»
 export function Wheel({ values, value, onChange }) {
   const ref = useRef(null);
@@ -90,20 +73,6 @@ export function Wheel({ values, value, onChange }) {
   return html`<div class="wheel__col" ref=${ref} onScroll=${onScroll}>${values.map((v) => html`<div class=${cx('wheel__item', v === value && 'is-on')}
     onClick=${(e) => e.currentTarget.parentNode.scrollTo({ top: values.indexOf(v) * H, behavior: 'smooth' })}>${v}</div>`)}</div>`;
 }
-const pad = (n) => String(n).padStart(2, '0');
-export function TimeSheet({ value, onApply, onClose }) {
-  const [h, m] = value.split(':');
-  const [hh, setH] = useState(h), [mm, setM] = useState(pad(Math.round(+m / 5) * 5 % 60));
-  return html`<${Sheet} onClose=${onClose}>
-    <${SheetHead} title=${t('reminder.own')} onClose=${onClose} />
-    <div class="wheel"><div class="wheel__band"></div>
-      <${Wheel} values=${Array.from({ length: 24 }, (_, i) => pad(i))} value=${hh} onChange=${setH} />
-      <span class="wheel__colon t-title-l">:</span>
-      <${Wheel} values=${Array.from({ length: 12 }, (_, i) => pad(i * 5))} value=${mm} onChange=${setM} /></div>
-    <${ApplyButton} onClick=${() => { onApply(`${hh}:${mm}`); onClose(); }} />
-  </${Sheet}>`;
-}
-
 // 1.7 · Підписка — заглушка: выбор плана есть, оплаты нет; «Спробувати безкоштовно» и «Продовжити без підписки» ведут на «Практика»
 const paywallOrFinish = (go) => (feature('paywall') ? go('paywall') : finishOnboarding(go));
 export function Paywall({ go, toast }) {

@@ -3,14 +3,13 @@
 // В строках нет меток статуса: звук и стрелка с примерами; у выученных — «Повернути у вивчення».
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { LEVELS, exShown } from '../content/index.js';
-import { t, L, num, plural } from '../i18n/index.js';
+import { t, L } from '../i18n/index.js';
 import { progress } from '../core/store.js';
 import { status } from '../core/srs.js';
 import { shown, ttsLang, returnToLearning } from '../core/words.js';
 import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines } from '../ui/kit.js';
 
 const PAGE = 60;
-const DAY = 86400;
 
 // Поиск: по английскому слову (и британскому написанию) и по переводу. Сначала точное совпадение,
 // потом слова, которые начинаются с введённого, потом — где введённое в начале второго слова, потом — где угодно;

@@ -61,15 +61,19 @@ export async function loadCourse(course, groupTypes) {
   course.byText = new Map();
   for (const w of course.words) if (!course.byText.has(w.w.toLowerCase())) course.byText.set(w.w.toLowerCase(), w);
   course.groupList = [];
-  await Promise.all((course.groups || []).map(async (g) => {
-    const type = groupTypes[g.type];
-    if (!type || !g.file) return;
+  // Скачиваем таблицы одновременно, а разбираем по порядку, неправильные глаголы — первыми: по ним узнаются формы в примерах
+  // (broke down). Раньше порядок зависел от сети, и часть примеров иногда пропадала (24.12.2026).
+  const ready = (course.groups || []).filter((g) => groupTypes[g.type] && g.file)
+    .map((g) => ({ g, rows: fetchTable(course, g.file).catch((e) => { console.warn('lalis: group', g.id, e); return null; }) }))
+    .sort((a, b) => (b.g.type === 'irregular') - (a.g.type === 'irregular'));
+  for (const { g, rows: wait } of ready) {
     try {
-      const rows = await fetchTable(course, g.file);
-      g.items = type.load(rows, g, course);
+      const rows = await wait;
+      if (!rows) continue;
+      g.items = groupTypes[g.type].load(rows, g, course);
       if (g.items.length) course.groupList.push(g);
     } catch (e) { console.warn('lalis: group', g.id, e); }
-  }));
+  }
   course.groupList.sort((a, b) => course.groups.indexOf(a) - course.groups.indexOf(b));
   course.loaded = true;
   return course;

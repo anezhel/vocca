@@ -3,7 +3,7 @@
 // а кнопками на карточке ставит слову статус (src/core/srs.js).
 import { CONFIG } from '../config.js';
 import { LEVELS } from '../content/index.js';
-import { getState, update, progress, dayLog } from './store.js';
+import { update, progress, dayLog } from './store.js';
 import { dayKey } from './dates.js';
 import { bucket, mark } from './srs.js';
 import { wordById } from './words.js';
