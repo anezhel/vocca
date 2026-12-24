@@ -3,6 +3,7 @@
 //   'mosaic' — «Мозаика» (Figma 2.1d–2.1g): строка → экран с переключателем и плитками по две в ряд;
 //   'lenta' — «Лента» (Figma 2.1L): карточки листаются вбок, следующая выглядывает справа.
 // В «Мозаике» и «Ленте» нажатие → список: подборки темы или правила уровня. Данные у всех видов одни.
+import { feature } from '../config.js';
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { LEVELS } from '../content/index.js';
 import { t, L, pn, uiLang } from '../i18n/index.js';
@@ -103,8 +104,9 @@ export function Rail({ course, section, title, go, rail, first }) {
   useEffect(() => { if (rail[section]) ref.current.scrollLeft = rail[section]; }, []);
   const tiles = tilesOf(course, section);
   if (!tiles.length) return null;
-  return html`<section class="rail-wrap">
-    <h2 class="t-title-l rail-title">${title}</h2>
+  const titled = feature('railTitles');
+  return html`<section class=${cx('rail-wrap', !titled && 'rail-wrap--bare')} aria-label=${title}>
+    ${titled && html`<h2 class="t-title-l rail-title">${title}</h2>`}
     <div class="rail" ref=${ref} onScroll=${(e) => { rail[section] = e.currentTarget.scrollLeft; }}>
       ${first && html`<${Tile} key="first" x=${first.x} big onClick=${first.run} />`}
       ${tiles.map((x) => html`<${Tile} key=${x.id} x=${x} big onClick=${() => go('topic', { section, id: x.id })} />`)}
