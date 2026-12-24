@@ -143,7 +143,7 @@ function tense(c, lang) {
       : [T('Present Simple: питання', 'Present Simple: вопрос'), L(T('питання, чи щось є.', 'вопрос, есть ли что-то.'), T('Is there + один предмет або незлічуване? Are there + кілька? Is / are ставимо перед there.', 'Is there + один предмет или неисчисляемое? Are there + несколько? Is / are ставим перед there.'), T('питаємо, чи є щось десь: Is there a bank near here?', 'спрашиваем, есть ли что-то где-то: Is there a bank near here?'))];
       return /^(was|were)$/.test(a)
       ? ['Past Simple: there was / were', L(T('щось було, знаходилося.', 'что-то было, находилось.'), T('There was + один предмет або незлічуване; There were + кілька.', 'There was + один предмет или неисчисляемое; There were + несколько.'),
-        T('кажемо, що колись десь щось було: There was a cinema here.', 'говорим, что когда-то где-то что-то было: There was a cinema here.'))]
+        T('кажемо, що колись десь щось було: There was a movie theater here.', 'говорим, что когда-то где-то что-то было: There was a movie theater here.'))]
       : ['Present Simple: there is / are', L(T('щось є, знаходиться.', 'что-то есть, находится.'), T('There is + один предмет або незлічуване; There are + кілька.', 'There is + один предмет или неисчисляемое; There are + несколько.'),
         T('уперше кажемо, що десь щось є: There is a park near my house.', 'впервые говорим, что где-то что-то есть: There is a park near my house.'))];
     default: return null;

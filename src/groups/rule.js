@@ -20,11 +20,12 @@ const prepare = async (course) => {
 const nl = (s) => s.replace(/¶/g, '\n');
 const Lnb = (x) => nb(L(x));
 
+const OLD = { Nominalization: 'Nominalisation' };   // переименованное правило: отметка «Вивчено» хранится под прежним именем
 function load(rows, g, course) {
   const { det, steps } = TEXT[course.id];
   const ids = new Set();
   return rows.filter((r) => r.name).map((r) => {
-    let id = r.name; while (ids.has(id)) id += '+'; ids.add(id);
+    let id = OLD[r.name] || r.name; while (ids.has(id)) id += '+'; ids.add(id);
     return {
       id, name: r.name, lvl: r.level || '', kind: tr3(r, 'kind', nl), tr: tr3(r),
       use: tr3(r, 'use', nl),
