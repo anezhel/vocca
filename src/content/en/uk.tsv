@@ -116,12 +116,13 @@ i	August	ˈɑːɡəst	ˈɔːɡəst
 i	CEO	ˌsiːiːˈoʊ	ˌsiːiːˈəʊ
 i	December	dɪˈsembər	dɪˈsembə
 i	Excuse me, where is …?	ɪkˈskjuːz miː weər ɪz	ɪkˈskjuːz miː weə ɪz
-i	February	ˈfebjəweri	ˈfebruəri
+i	February	ˈfebrueri	ˈfebruəri
 i	How are you?	haʊ ɑːr juː	haʊ ɑː juː
 i	How much does it cost?	haʊ mʌtʃ dʌz ɪt kɑːst	haʊ mʌtʃ dʌz ɪt kɒst
 i	I don't feel well.	aɪ doʊnt fiːl wel	aɪ dəʊnt fiːl wel
 i	I don't understand.	aɪ doʊnt ˌʌndərˈstænd	aɪ dəʊnt ˌʌndəˈstænd
 i	I have a reservation.	aɪ hæv ə ˌrezərˈveɪʃən	aɪ hæv ə ˌrezəˈveɪʃən
+i	I really appreciate it.	aɪ ˈriːəli əˈpriːʃieɪt ɪt	aɪ ˈrɪəli əˈpriːʃieɪt ɪt
 i	I want …	aɪ wɑːnt	aɪ wɒnt
 i	I'm afraid I can't.	aɪm əˈfreɪd aɪ kænt	aɪm əˈfreɪd aɪ kɑːnt
 i	January	ˈdʒænjueri	ˈdʒænjuəri
@@ -134,7 +135,7 @@ i	No.	noʊ	nəʊ
 i	November	noʊˈvembər	nəʊˈvembə
 i	OK	oʊˈkeɪ	əʊˈkeɪ
 i	October	ɑːkˈtoʊbər	ɒkˈtəʊbə
-i	Saturday	ˈsætərdi	ˈsætədi
+i	Saturday	ˈsætərdeɪ	ˈsætədeɪ
 i	See you later.	siː juː ˈleɪtər	siː juː ˈleɪtə
 i	September	sepˈtembər	sepˈtembə
 i	Sorry, I didn't catch that.	ˈsɑːri aɪ ˈdɪdənt kætʃ ðæt	ˈsɒri aɪ ˈdɪdənt kætʃ ðæt
@@ -143,7 +144,7 @@ i	Sure.	ʃʊr	ʃɔː
 i	T-shirt	ˈtiːʃɜːrt	ˈtiːʃɜːt
 i	Thank you so much.	θæŋk juː soʊ mʌtʃ	θæŋk juː səʊ mʌtʃ
 i	Thursday	ˈθɜːrzdeɪ	ˈθɜːzdeɪ
-i	Tuesday	ˈtuːzdi	ˈtjuːzdi
+i	Tuesday	ˈtuːzdeɪ	ˈtjuːzdeɪ
 i	What do you mean?	wɑːt duː juː miːn	wɒt duː juː miːn
 i	What?	wɑːt	wɒt
 i	Where is …?	weər ɪz	weə ɪz
@@ -153,7 +154,6 @@ i	abhor	əbˈhɔːr	əbˈhɔː
 i	abolish	əˈbɑːlɪʃ	əˈbɒlɪʃ
 i	absorb	əbˈzɔːrb	əbˈzɔːb
 i	absurd	əbˈsɜːrd	əbˈsɜːd
-i	accept	ækˈsept	əkˈsept
 i	accommodate	əˈkɑːmədeɪt	əˈkɒmədeɪt
 i	accommodation	əˌkɑːməˈdeɪʃən	əˌkɒməˈdeɪʃən
 i	accomplish	əˈkɑːmplɪʃ	əˈkɒmplɪʃ
@@ -172,13 +172,12 @@ i	adhere	ədˈhɪr	ədˈhɪə
 i	administer	ədˈmɪnɪstər	ədˈmɪnɪstə
 i	administrative	ədˈmɪnɪstreɪtɪv	ədˈmɪnɪstrətɪv
 i	administrator	ədˈmɪnɪstreɪtər	ədˈmɪnɪstreɪtə
-i	admire	ædˈmaɪr	ædˈmaɪə
 i	admire	ədˈmaɪər	ədˈmaɪə
 i	admonish	ədˈmɑːnɪʃ	ədˈmɒnɪʃ
 i	adopt	əˈdɑːpt	əˈdɒpt
 i	adoption	əˈdɑːpʃn	əˈdɒpʃn
 i	adore	əˈdɔːr	əˈdɔː
-i	adult	ˈædəlt	ˈædʌlt
+i	adult	əˈdʌlt	ˈædʌlt
 i	advance	ədˈvæns	ədˈvɑːns
 i	advanced	ədˈvænst	ədˈvɑːnst
 i	advantage	ədˈvæntɪdʒ	ədˈvɑːntɪdʒ
@@ -200,7 +199,7 @@ i	afterward	ˈæftərwərd	ˈɑːftəwəd
 i	afterwards	ˈæftərwərdz	ˈɑːftəwədz
 i	ago	əˈɡoʊ	əˈɡəʊ
 i	agree on	əˈɡriː ɑːn	əˈɡriː ɒn
-i	agriculture	ˈæɡrɪkəltʃər	ˈæɡrɪkəltʃə
+i	agriculture	ˈæɡrɪkʌltʃər	ˈæɡrɪkʌltʃə
 i	air	er	eə
 i	air conditioner	er kənˈdɪʃənər	eə kənˈdɪʃənə
 i	aircraft	ˈerkræft	ˈeəkrɑːft
@@ -228,6 +227,7 @@ i	ambition	əmˈbɪʃən	æmˈbɪʃən
 i	ambitious	əmˈbɪʃəs	æmˈbɪʃəs
 i	amenable	əˈmenəbəl	əˈmiːnəbəl
 i	amusement park	əˈmjuːzmənt pɑːrk	əˈmjuːzmənt pɑːk
+i	analysis	əˈnæləsəs	əˈnæləsɪs
 i	ancestor	ˈænsestər	ˈænsestə
 i	anchor	ˈæŋkər	ˈæŋkə
 i	anecdotal	ˌænɪkˈdoʊtl	ˌænɪkˈdəʊtl
@@ -264,7 +264,7 @@ i	archive	ˈɑːrkaɪv	ˈɑːkaɪv
 i	arduous	ˈɑːrdʒuəs	ˈɑːdʒuəs
 i	area	ˈeriə	ˈeəriə
 i	arguably	ˈɑːrɡjuəbli	ˈɑːɡjuəbli
-i	argue	ˈɑːrɡju	ˈɑːɡju
+i	argue	ˈɑːrɡjuː	ˈɑːɡjuː
 i	argument	ˈɑːrɡjəmənt	ˈɑːɡjəmənt
 i	arm	ɑːrm	ɑːm
 i	armed	ɑːrmd	ɑːmd
@@ -322,7 +322,6 @@ i	author	ˈɔːθər	ˈɔːθə
 i	authority	əˈθɔːrəti	ɔːˈθɒrəti
 i	auto	ˈɔːtoʊ	ˈɔːtəʊ
 i	autonomy	ɔːˈtɑːnəmi	ɔːˈtɒnəmi
-i	avenue	ˈævənu	ˈævənjuː
 i	avenue	ˈævənuː	ˈævənjuː
 i	avocado	ˌævəˈkɑːdoʊ	ˌævəˈkɑːdəʊ
 i	award	əˈwɔːrd	əˈwɔːd
@@ -345,17 +344,17 @@ i	ballet	bæˈleɪ	ˈbæleɪ
 i	banana	bəˈnænə	bəˈnɑːnə
 i	banner	ˈbænər	ˈbænə
 i	bar	bɑːr	bɑː
-i	barbecue	ˈbɑːrbɪkju	ˈbɑːbɪkju
+i	barbecue	ˈbɑːrbɪkjuː	ˈbɑːbɪkjuː
 i	bare	ber	beə
 i	barely	ˈberli	ˈbeəli
-i	bargain	ˈbɑːrɡən	ˈbɑːɡən
+i	bargain	ˈbɑːrɡən	ˈbɑːɡɪn
 i	barking up the wrong tree	ˈbɑːrkɪŋ ʌp ðə ˌrɔːŋ ˈtriː	ˈbɑːkɪŋ ʌp ðə ˌrɒŋ ˈtriː
 i	barrier	ˈbæriər	ˈbæriə
-i	baseball	beɪsˈbɔːl	ˈbeɪsbɔːl
-i	basket	ˈbæskət	ˈbɑːskət
-i	basketball	ˈbæskətbɔːl	ˈbɑːskətbɔːl
+i	basket	ˈbæskət	ˈbɑːskɪt
+i	basketball	ˈbæskətbɔːl	ˈbɑːskɪtbɔːl
 i	bath	bæθ	bɑːθ
-i	bathroom	ˈbæθrum	ˈbɑːθrum
+i	bathroom	ˈbæθruːm	ˈbɑːθruːm
+i	bathtub	ˈbæθtʌb	ˈbɑːθtʌb
 i	baton	bəˈtɑːn	ˈbætɒn
 i	bear	ber	beə
 i	because	bɪˈkɑːz	bɪˈkɒz
@@ -382,12 +381,14 @@ i	biology	baɪˈɑːlədʒi	baɪˈɒlədʒi
 i	bird	bɜːrd	bɜːd
 i	birth	bɜːrθ	bɜːθ
 i	birthday	ˈbɜːrθdeɪ	ˈbɜːθdeɪ
+i	biscuit	ˈbɪskət	ˈbɪskɪt
 i	bite off more than you can chew	ˌbaɪt ɔːf ˌmɔːr ðən juː kən ˈtʃuː	ˌbaɪt ɒf ˌmɔː ðən juː kən ˈtʃuː
 i	bitter	ˈbɪtər	ˈbɪtə
 i	bitterly	ˈbɪtərli	ˈbɪtəli
 i	bitterly cold	ˌbɪtərli ˈkoʊld	ˌbɪtəli ˈkəʊld
 i	bitterly disappointed	ˌbɪtərli ˌdɪsəˈpɔɪntɪd	ˌbɪtəli ˌdɪsəˈpɔɪntɪd
 i	bizarre	bɪˈzɑːr	bɪˈzɑː
+i	blanket	ˈblæŋkət	ˈblæŋkɪt
 i	blast	blæst	blɑːst
 i	block	blɑːk	blɒk
 i	blog	blɔːɡ	blɒɡ
@@ -431,8 +432,7 @@ i	box	bɑːks	bɒks
 i	boxes	ˈbɑːksɪz	ˈbɒksɪz
 i	brainstorm	ˈbreɪnstɔːrm	ˈbreɪnstɔːm
 i	branch	bræntʃ	brɑːntʃ
-i	break a record	ˌbreɪk ə rəˈkɔːrd	ˌbreɪk ə rəˈkɔːd
-i	break into	ˈbreɪk ˈɪntu	ˈbreɪk ˈɪntuː
+i	break a record	ˌbreɪk ə rɪˈkɔːrd	ˌbreɪk ə rɪˈkɔːd
 i	bring along	ˈbrɪŋ əˈlɔːŋ	ˈbrɪŋ əˈlɒŋ
 i	broadcast	ˈbrɔːdkæst	ˈbrɔːdkɑːst
 i	broadcaster	ˈbrɔːdkæstər	ˈbrɔːdkɑːstə
@@ -441,6 +441,7 @@ i	broke	broʊk	brəʊk
 i	broken	ˈbroʊkən	ˈbrəʊkən
 i	brother	ˈbrʌðər	ˈbrʌðə
 i	browser	ˈbraʊzər	ˈbraʊzə
+i	bucket	ˈbʌkət	ˈbʌkɪt
 i	buffer	ˈbʌfər	ˈbʌfə
 i	buffet	bəˈfeɪ	ˈbʊfeɪ
 i	burden	ˈbɜːrdən	ˈbɜːdən
@@ -454,6 +455,8 @@ i	butter	ˈbʌtər	ˈbʌtə
 i	butterfly	ˈbʌtərflaɪ	ˈbʌtəflaɪ
 i	by and large	ˌbaɪ ən ˈlɑːrdʒ	ˌbaɪ ən ˈlɑːdʒ
 i	by chance	baɪ ˈtʃæns	baɪ ˈtʃɑːns
+i	cabbage	ˈkæbədʒ	ˈkæbɪdʒ
+i	cabin	ˈkæbən	ˈkæbɪn
 i	café	kæˈfeɪ	ˈkæfeɪ
 i	cajole	kəˈdʒoʊl	kəˈdʒəʊl
 i	calculator	ˈkælkjəleɪtər	ˈkælkjəleɪtə
@@ -480,7 +483,7 @@ i	carefully	ˈkerfəli	ˈkeəfəli
 i	careless	ˈkerləs	ˈkeələs
 i	carelessly	ˈkerləsli	ˈkeələsli
 i	cargo	ˈkɑːrɡoʊ	ˈkɑːɡəʊ
-i	carpet	ˈkɑːrpət	ˈkɑːpət
+i	carpet	ˈkɑːrpət	ˈkɑːpɪt
 i	carry on	ˈkæri ˈɑːn	ˈkæri ˈɒn
 i	carry-on	ˈkæriɑːn	ˈkæriɒn
 i	cart	kɑːrt	kɑːt
@@ -507,9 +510,10 @@ i	certificate	sərˈtɪfɪkət	səˈtɪfɪkət
 i	chagrin	ʃəˈɡrɪn	ˈʃæɡrɪn
 i	chair	tʃer	tʃeə
 i	chairman	ˈtʃermən	ˈtʃeəmən
+i	challenge	ˈtʃæləndʒ	ˈtʃælɪndʒ
 i	chamber	ˈtʃeɪmbər	ˈtʃeɪmbə
 i	chance	tʃæns	tʃɑːns
-i	chandelier	ʃændəˈlɪr	ʃændəˈlɪə
+i	chandelier	ˌʃændəˈlɪr	ˌʃændəˈlɪə
 i	chaos	ˈkeɪɑːs	ˈkeɪɒs
 i	chapter	ˈtʃæptər	ˈtʃæptə
 i	character	ˈkerɪktər	ˈkærɪktə
@@ -547,7 +551,7 @@ i	clarify	ˈklerəfaɪ	ˈklærəfaɪ
 i	clarity	ˈklerəti	ˈklærəti
 i	class	klæs	klɑːs
 i	classmate	ˈklæsmeɪt	ˈklɑːsmeɪt
-i	classroom	ˈklæsrum	ˈklɑːsrum
+i	classroom	ˈklæsruːm	ˈklɑːsruːm
 i	clear	klɪr	klɪə
 i	clear up	ˌklɪr ˈʌp	ˌklɪə ˈʌp
 i	clearly	ˈklɪrli	ˈklɪəli
@@ -557,7 +561,7 @@ i	clock	klɑːk	klɒk
 i	close	kloʊz	kləʊz
 i	closed	kloʊzd	kləʊzd
 i	closely	ˈkloʊsli	ˈkləʊsli
-i	closet	ˈklɑːzət	ˈklɒzət
+i	closet	ˈklɑːzət	ˈklɒzɪt
 i	closure	ˈkloʊʒər	ˈkləʊʒə
 i	cloth	klɔːθ	klɒθ
 i	clothes	kloʊðz	kləʊðz
@@ -570,7 +574,7 @@ i	coast	koʊst	kəʊst
 i	coastal	ˈkoʊstl	ˈkəʊstl
 i	coat	koʊt	kəʊt
 i	cocktail	ˈkɑːkteɪl	ˈkɒkteɪl
-i	coconut	ˈkoʊkənət	ˈkəʊkənət
+i	coconut	ˈkoʊkənʌt	ˈkəʊkənʌt
 i	code	koʊd	kəʊd
 i	coerce	koʊˈɜːrs	kəʊˈɜːs
 i	coffee	ˈkɔːfi	ˈkɒfi
@@ -637,7 +641,7 @@ i	compose	kəmˈpoʊz	kəmˈpəʊz
 i	composer	kəmˈpoʊzər	kəmˈpəʊzə
 i	composition	ˌkɑːmpəˈzɪʃn	ˌkɒmpəˈzɪʃn
 i	compound	ˈkɑːmpaʊnd	ˈkɒmpaʊnd
-i	comprehensive	ˌkɑːmpriˈhensɪv	ˌkɒmpriˈhensɪv
+i	comprehensive	ˌkɑːmprɪˈhensɪv	ˌkɒmprɪˈhensɪv
 i	compromise	ˈkɑːmprəmaɪz	ˈkɒmprəmaɪz
 i	computer	kəmˈpjuːtər	kəmˈpjuːtə
 i	concentrate	ˈkɑːnsəntreɪt	ˈkɒnsəntreɪt
@@ -661,7 +665,7 @@ i	confident	ˈkɑːnfɪdənt	ˈkɒnfɪdənt
 i	confirm	kənˈfɜːrm	kənˈfɜːm
 i	confirmation	ˌkɑːnfərˈmeɪʃən	ˌkɒnfəˈmeɪʃən
 i	conflict	ˈkɑːnflɪkt	ˈkɒnflɪkt
-i	confrontation	ˌkɑːnfrənˈteɪʃn	ˌkɒnfrənˈteɪʃn
+i	confrontation	ˌkɑːnfrənˈteɪʃn	ˌkɒnfrʌnˈteɪʃən
 i	congregation	ˌkɑːŋɡrɪˈɡeɪʃn	ˌkɒŋɡrɪˈɡeɪʃn
 i	conjecture	kənˈdʒektʃər	kənˈdʒektʃə
 i	connoisseur	ˌkɑːnəˈsɜːr	ˌkɒnəˈsɜː
@@ -758,13 +762,14 @@ i	cozy	ˈkoʊzi	ˈkəʊzi
 i	craft	kræft	krɑːft
 i	creator	kriˈeɪtər	kriˈeɪtə
 i	creature	ˈkriːtʃər	ˈkriːtʃə
-i	credit card	ˈkredət kɑːrd	ˈkredət kɑːd
+i	credit card	ˈkredɪt kɑːrd	ˈkredɪt kɑːd
+i	crisis	ˈkraɪsəs	ˈkraɪsɪs
 i	criterion	kraɪˈtɪriən	kraɪˈtɪəriən
 i	crop	krɑːp	krɒp
 i	cross	krɔːs	krɒs
 i	cross out	ˌkrɔːs ˈaʊt	ˌkrɒs ˈaʊt
 i	crosswalk	ˈkrɑːswɑːk	ˈkrɒswɔːk
-i	cucumber	ˈkjuːkəmbər	ˈkjuːkəmbə
+i	cucumber	ˈkjuːkʌmbər	ˈkjuːkʌmbə
 i	culture	ˈkʌltʃər	ˈkʌltʃə
 i	cure	kjʊr	kjʊə
 i	curiosity	ˌkjʊriˈɑːsəti	ˌkjʊəriˈɒsəti
@@ -784,6 +789,7 @@ i	cut corners	ˌkʌt ˈkɔːrnərz	ˌkʌt ˈkɔːnəz
 i	cut down on	ˌkʌt daʊn ˈɑːn	ˌkʌt daʊn ˈɒn
 i	cut off	ˌkʌt ˈɔːf	ˌkʌt ˈɒf
 i	dairy	ˈderi	ˈdeəri
+i	damage	ˈdæmədʒ	ˈdæmɪdʒ
 i	dance	dæns	dɑːns
 i	dancer	ˈdænsər	ˈdɑːnsə
 i	dancing	ˈdænsɪŋ	ˈdɑːnsɪŋ
@@ -805,6 +811,7 @@ i	deeply sorry	ˌdiːpli ˈsɑːri	ˌdiːpli ˈsɒri
 i	deer	dɪr	dɪə
 i	defender	dɪˈfendər	dɪˈfendə
 i	deference	ˈdefərəns	ˈdefrəns
+i	deficit	ˈdefəsət	ˈdefəsɪt
 i	deforestation	diːˌfɔːrɪˈsteɪʃən	diːˌfɒrɪˈsteɪʃən
 i	deliver	dɪˈlɪvər	dɪˈlɪvə
 i	demand	dɪˈmænd	dɪˈmɑːnd
@@ -818,7 +825,7 @@ i	department store	dɪˈpɑːrtmənt stɔːr	dɪˈpɑːtmənt stɔː
 i	departure	dɪˈpɑːrtʃər	dɪˈpɑːtʃə
 i	depend on	dɪˈpend ɑːn	dɪˈpend ɒn
 i	deplore	dɪˈplɔːr	dɪˈplɔː
-i	deposit	dəˈpɑːzɪt	dəˈpɒzɪt
+i	deposit	dɪˈpɑːzɪt	dɪˈpɒzɪt
 i	desert	ˈdezərt	ˈdezət
 i	deserve	dɪˈzɜːrv	dɪˈzɜːv
 i	designer	dɪˈzaɪnər	dɪˈzaɪnə
@@ -831,14 +838,14 @@ i	detailed	dɪˈteɪld	ˈdiːteɪld
 i	deter	dɪˈtɜːr	dɪˈtɜː
 i	deteriorate	dɪˈtɪriəreɪt	dɪˈtɪəriəreɪt
 i	determination	dɪˌtɜːrmɪˈneɪʃn	dɪˌtɜːmɪˈneɪʃn
-i	determine	dəˈtɜːrmən	dəˈtɜːmən
+i	determine	dɪˈtɜːrmɪn	dɪˈtɜːmɪn
 i	determined	dɪˈtɜːrmɪnd	dɪˈtɜːmɪnd
 i	detour	ˈdiːtʊr	ˈdiːtʊə
 i	developer	dɪˈveləpər	dɪˈveləpə
 i	devote	dɪˈvoʊt	dɪˈvəʊt
 i	devoted	dɪˈvoʊtɪd	dɪˈvəʊtɪd
 i	diagnose	ˌdaɪəɡˈnoʊs	ˈdaɪəɡnəʊz
-i	diagnosis	ˌdaɪəɡˈnoʊsəs	ˌdaɪəɡˈnəʊsəs
+i	diagnosis	ˌdaɪəɡˈnoʊsəs	ˌdaɪəɡˈnəʊsɪs
 i	dialogue	ˈdaɪəlɔːɡ	ˈdaɪəlɒɡ
 i	dichotomy	daɪˈkɑːtəmi	daɪˈkɒtəmi
 i	dictate	ˈdɪkteɪt	dɪkˈteɪt
@@ -859,6 +866,7 @@ i	disastrous	dɪˈzæstrəs	dɪˈzɑːstrəs
 i	discard	dɪˈskɑːrd	dɪˈskɑːd
 i	discern	dɪˈsɜːrn	dɪˈsɜːn
 i	discharge	dɪsˈtʃɑːrdʒ	dɪsˈtʃɑːdʒ
+i	discipline	ˈdɪsəplən	ˈdɪsəplɪn
 i	disclose	dɪsˈkloʊz	dɪsˈkləʊz
 i	disclosure	dɪsˈkloʊʒər	dɪsˈkləʊʒə
 i	discord	ˈdɪskɔːrd	ˈdɪskɔːd
@@ -898,7 +906,7 @@ i	dog	dɔːɡ	dɒɡ
 i	dogmatic	dɔːɡˈmætɪk	dɒɡˈmætɪk
 i	doll	dɑːl	dɒl
 i	dollar	ˈdɑːlər	ˈdɒlə
-i	dolphin	ˈdɑːlfən	ˈdɒlfən
+i	dolphin	ˈdɑːlfən	ˈdɒlfɪn
 i	domain	doʊˈmeɪn	dəʊˈmeɪn
 i	dominance	ˈdɑːmɪnəns	ˈdɒmɪnəns
 i	dominant	ˈdɑːmənənt	ˈdɒmənənt
@@ -906,7 +914,7 @@ i	dominate	ˈdɑːmɪneɪt	ˈdɒmɪneɪt
 i	donate	ˈdoʊneɪt	ˈdəʊneɪt
 i	donation	doʊˈneɪʃən	dəʊˈneɪʃən
 i	donor	ˈdoʊnər	ˈdəʊnə
-i	donut	ˈdoʊnət	ˈdəʊnət
+i	donut	ˈdoʊnʌt	ˈdəʊnʌt
 i	door	dɔːr	dɔː
 i	doorbell	ˈdɔːrbel	ˈdɔːbel
 i	dorm	dɔːrm	dɔːm
@@ -915,7 +923,7 @@ i	dose	doʊs	dəʊs
 i	dot	dɑːt	dɒt
 i	dove	doʊv	dʌv
 i	download	ˈdaʊnloʊd	ˈdaʊnləʊd
-i	downstairs	daʊnˈsterz	daʊnˈsteəz
+i	downstairs	ˌdaʊnˈsterz	ˌdaʊnˈsteəz
 i	downwards	ˈdaʊnwərdz	ˈdaʊnwədz
 i	draft	dræft	drɑːft
 i	drawer	drɔːr	drɔː
@@ -986,11 +994,10 @@ i	empire	ˈempaɪər	ˈempaɪə
 i	employer	ɪmˈplɔɪər	ɪmˈplɔɪə
 i	empower	ɪmˈpaʊər	ɪmˈpaʊə
 i	encounter	ɪnˈkaʊntər	ɪnˈkaʊntə
-i	encourage	enˈkɜːrɪdʒ	enˈkʌrɪdʒ
 i	encourage	ɪnˈkɜːrɪdʒ	ɪnˈkʌrɪdʒ
 i	encouragement	ɪnˈkɜːrɪdʒmənt	ɪnˈkʌrɪdʒmənt
 i	encouraging	ɪnˈkɜːrɪdʒɪŋ	ɪnˈkʌrɪdʒɪŋ
-i	endanger	enˈdeɪndʒər	enˈdeɪndʒə
+i	endanger	ɪnˈdeɪndʒər	ɪnˈdeɪndʒə
 i	endangered	ɪnˈdeɪndʒərd	ɪnˈdeɪndʒəd
 i	endeavor	ɪnˈdevər	ɪnˈdevə
 i	endorse	ɪnˈdɔːrs	ɪnˈdɔːs
@@ -1000,6 +1007,7 @@ i	energetic	ˌenərˈdʒetɪk	ˌenəˈdʒetɪk
 i	energy	ˈenərdʒi	ˈenədʒi
 i	enforce	ɪnˈfɔːrs	ɪnˈfɔːs
 i	enforcement	ɪnˈfɔːrsmənt	ɪnˈfɔːsmənt
+i	engine	ˈendʒən	ˈendʒɪn
 i	engineer	ˌendʒəˈnɪr	ˌendʒəˈnɪə
 i	engineering	ˌendʒəˈnɪrɪŋ	ˌendʒəˈnɪərɪŋ
 i	enhance	ɪnˈhæns	ɪnˈhɑːns
@@ -1049,9 +1057,10 @@ i	experience	ɪkˈspɪriəns	ɪkˈspɪəriəns
 i	experience in	ɪkˈspɪriəns ɪn	ɪkˈspɪəriəns ɪn
 i	experience of	ɪkˈspɪriəns əv	ɪkˈspɪəriəns əv
 i	experienced	ɪkˈspɪriənst	ɪkˈspɪəriənst
-i	expert	ˈekspərt	ˈekspɜːt
+i	expert	ˈekspɜːrt	ˈekspɜːt
 i	expertise	ˌekspɜːrˈtiːz	ˌekspɜːˈtiːz
 i	expire	ɪkˈspaɪər	ɪkˈspaɪə
+i	explicit	ɪkˈsplɪsət	ɪkˈsplɪsɪt
 i	explode	ɪkˈsploʊd	ɪkˈspləʊd
 i	explore	ɪkˈsplɔːr	ɪkˈsplɔː
 i	explosion	ɪkˈsploʊʒn	ɪkˈspləʊʒn
@@ -1173,6 +1182,7 @@ i	fossil	ˈfɑːsl	ˈfɒsl
 i	fossil fuel	ˈfɑːsəl ˌfjuːəl	ˈfɒsəl ˌfjuːəl
 i	foster	ˈfɑːstər	ˈfɒstə
 i	founder	ˈfaʊndər	ˈfaʊndə
+i	fountain	ˈfaʊntən	ˈfaʊntɪn
 i	four	fɔːr	fɔː
 i	fourteen	ˌfɔːrˈtiːn	ˌfɔːˈtiːn
 i	fourth	fɔːrθ	fɔːθ
@@ -1195,6 +1205,7 @@ i	further	ˈfɜːrðər	ˈfɜːðə
 i	furthermore	ˈfɜːrðərmɔːr	ˈfɜːðəmɔː
 i	futile	ˈfjuːtl	ˈfjuːtaɪl
 i	future	ˈfjuːtʃər	ˈfjuːtʃə
+i	gadget	ˈɡædʒət	ˈɡædʒɪt
 i	garage	ɡəˈrɑːʒ	ˈɡærɑːʒ
 i	garbage	ˈɡɑːrbɪdʒ	ˈɡɑːbɪdʒ
 i	garden	ˈɡɑːrdən	ˈɡɑːdən
@@ -1213,7 +1224,6 @@ i	get along with	ˈɡet əˈlɔːŋ wɪð	ˈɡet əˈlɒŋ wɪð
 i	get better	ˌɡet ˈbetər	ˌɡet ˈbetə
 i	get cold feet	ˌɡet ˌkoʊld ˈfiːt	ˌɡet ˌkəʊld ˈfiːt
 i	get home	ˌɡet ˈhoʊm	ˌɡet ˈhəʊm
-i	get into	ˈɡet ˈɪntu	ˈɡet ˈɪntuː
 i	get lost	ˌɡet ˈlɔːst	ˌɡet ˈlɒst
 i	get off	ˌɡet ˈɔːf	ˌɡet ˈɒf
 i	get on	ˌɡet ˈɑːn	ˌɡet ˈɒn
@@ -1222,6 +1232,7 @@ i	get over	ˌɡet ˈoʊvər	ˌɡet ˈəʊvə
 i	get together	ˌɡet təˈɡeðər	ˌɡet təˈɡeðə
 i	get worse	ˌɡet ˈwɜːrs	ˌɡet ˈwɜːs
 i	ghost	ɡoʊst	ɡəʊst
+i	giraffe	dʒəˈræf	dʒəˈrɑːf
 i	girl	ɡɜːrl	ɡɜːl
 i	girlfriend	ˈɡɜːrlfrend	ˈɡɜːlfrend
 i	glacier	ˈɡleɪʃər	ˈɡleɪʃə
@@ -1242,7 +1253,7 @@ i	go by	ˌɡoʊ ˈbaɪ	ˌɡəʊ ˈbaɪ
 i	go down	ˌɡoʊ ˈdaʊn	ˌɡəʊ ˈdaʊn
 i	go for	ˈɡoʊ fər	ˈɡəʊ fə
 i	go in	ˌɡoʊ ˈɪn	ˌɡəʊ ˈɪn
-i	go into	ˈɡoʊ ˈɪntu	ˈɡəʊ ˈɪntuː
+i	go into	ˈɡoʊ ˈɪntuː	ˈɡəʊ ˈɪntuː
 i	go off	ˌɡoʊ ˈɔːf	ˌɡəʊ ˈɒf
 i	go on	ˌɡoʊ ˈɑːn	ˌɡəʊ ˈɒn
 i	go out	ˌɡoʊ ˈaʊt	ˌɡəʊ ˈaʊt
@@ -1250,7 +1261,7 @@ i	go over	ˌɡoʊ ˈoʊvər	ˌɡəʊ ˈəʊvə
 i	go through	ˌɡoʊ ˈθruː	ˌɡəʊ ˈθruː
 i	go up	ˌɡoʊ ˈʌp	ˌɡəʊ ˈʌp
 i	go with	ˈɡoʊ wɪð	ˈɡəʊ wɪð
-i	go without	ˌɡoʊ wɪˈθaʊt	ˌɡəʊ wɪˈθaʊt
+i	go without	ˌɡoʊ wɪˈðaʊt	ˌɡəʊ wɪˈðaʊt
 i	goal	ɡoʊl	ɡəʊl
 i	god	ɡɑːd	ɡɒd
 i	gold	ɡoʊld	ɡəʊld
@@ -1259,7 +1270,7 @@ i	golf	ɡɑːlf	ɡɒlf
 i	gone	ɡɔːn	ɡɒn
 i	good for	ɡʊd fɔːr	ɡʊd fɔː
 i	gorgeous	ˈɡɔːrdʒəs	ˈɡɔːdʒəs
-i	gossip	ˈɡɑːsəp	ˈɡɒsəp
+i	gossip	ˈɡɑːsəp	ˈɡɒsɪp
 i	got	ɡɑːt	ɡɒt
 i	gotten	ˈɡɑːtən	ɡɒt
 i	govern	ˈɡʌvərn	ˈɡʌvən
@@ -1268,9 +1279,9 @@ i	government	ˈɡʌvərmənt	ˈɡʌvəmənt
 i	governor	ˈɡʌvərnər	ˈɡʌvənə
 i	grammar	ˈɡræmər	ˈɡræmə
 i	granddaughter	ˈɡrændɔːtər	ˈɡrændɔːtə
-i	grandfather	ˈɡrændfɑːðər	ˈɡrændfɑːðə
-i	grandmother	ˈɡrændməðər	ˈɡrændməðə
-i	grandparents	ˈɡrændperənts	ˈɡrændpeərənts
+i	grandfather	ˈɡrænfɑːðər	ˈɡrænfɑːðə
+i	grandmother	ˈɡrænmʌðər	ˈɡrænmʌðə
+i	grandparents	ˈɡrænperənts	ˈɡrænpeərənts
 i	grant	ɡrænt	ɡrɑːnt
 i	grasp	ɡræsp	ɡrɑːsp
 i	grass	ɡræs	ɡrɑːs
@@ -1288,6 +1299,7 @@ i	growth	ɡroʊθ	ɡrəʊθ
 i	guarantee	ˌɡerənˈtiː	ˌɡærənˈtiː
 i	guard	ɡɑːrd	ɡɑːd
 i	guitar	ɡɪˈtɑːr	ɡɪˈtɑː
+i	habit	ˈhæbət	ˈhæbɪt
 i	hacker	ˈhækər	ˈhækə
 i	hair	her	heə
 i	hairdresser	ˈherdresər	ˈheədresə
@@ -1296,7 +1308,7 @@ i	half past	ˈhæf pæst	ˈhɑːf pɑːst
 i	halfway	ˌhæfˈweɪ	ˌhɑːfˈweɪ
 i	hallmark	ˈhɔːlmɑːrk	ˈhɔːlmɑːk
 i	halt	hɔːlt	hɒlt
-i	hamburger	ˈhæmbərɡər	ˈhæmbəɡə
+i	hamburger	ˈhæmbɜːrɡər	ˈhæmbɜːɡə
 i	hammer	ˈhæmər	ˈhæmə
 i	hamper	ˈhæmpər	ˈhæmpə
 i	hand over	ˌhænd ˈoʊvər	ˌhænd ˈəʊvə
@@ -1345,7 +1357,7 @@ i	hockey	ˈhɑːki	ˈhɒki
 i	hold	hoʊld	həʊld
 i	hold back	ˌhoʊld ˈbæk	ˌhəʊld ˈbæk
 i	hold on	ˌhoʊld ˈɑːn	ˌhəʊld ˈɒn
-i	hold onto	ˌhoʊld ˈɑːntu	ˌhəʊld ˈɒntuː
+i	hold onto	ˌhoʊld ˈɑːntuː	ˌhəʊld ˈɒntuː
 i	hold up	ˌhoʊld ˈʌp	ˌhəʊld ˈʌp
 i	hole	hoʊl	həʊl
 i	hollow	ˈhɑːloʊ	ˈhɒləʊ
@@ -1390,13 +1402,15 @@ i	hurry	ˈhɜːri	ˈhʌri
 i	hurry up	ˈhɜːri ˈʌp	ˈhʌri ˈʌp
 i	hurt	hɜːrt	hɜːt
 i	hypocrisy	hɪˈpɑːkrəsi	hɪˈpɒkrəsi
-i	hypothesis	haɪˈpɑːθəsəs	haɪˈpɒθəsəs
+i	hypothesis	haɪˈpɑːθəsəs	haɪˈpɒθəsɪs
 i	icon	ˈaɪkɑːn	ˈaɪkɒn
+i	idea	aɪˈdiːə	aɪˈdɪə
 i	ideological	ˌaɪdiəˈlɑːdʒɪkl	ˌaɪdiəˈlɒdʒɪkl
 i	ideology	ˌaɪdiˈɑːlədʒi	ˌaɪdiˈɒlədʒi
 i	ignore	ɪɡˈnɔːr	ɪɡˈnɔː
 i	imagery	ˈɪmɪdʒəri	ˈɪmɪdʒri
 i	imaginary	ɪˈmædʒɪneri	ɪˈmædʒɪnəri
+i	imagine	ɪˈmædʒən	ɪˈmædʒɪn
 i	impartial	ɪmˈpɑːrʃl	ɪmˈpɑːʃl
 i	impasse	ˈɪmpæs	æmˈpɑːs
 i	import	ˈɪmpɔːrt	ˈɪmpɔːt
@@ -1429,6 +1443,7 @@ i	informal	ɪnˈfɔːrməl	ɪnˈfɔːməl
 i	information	ˌɪnfərˈmeɪʃən	ˌɪnfəˈmeɪʃən
 i	infrastructure	ˈɪnfrəstrʌktʃər	ˈɪnfrəstrʌktʃə
 i	inherent	ɪnˈhɪrənt	ɪnˈhɪərənt
+i	inherit	ɪnˈherət	ɪnˈherɪt
 i	injure	ˈɪndʒər	ˈɪndʒə
 i	injured	ˈɪndʒərd	ˈɪndʒəd
 i	inner	ˈɪnər	ˈɪnə
@@ -1458,7 +1473,7 @@ i	interference	ˌɪntərˈfɪrəns	ˌɪntəˈfɪərəns
 i	interior	ɪnˈtɪriər	ɪnˈtɪəriə
 i	intermediate	ˌɪntərˈmiːdiət	ˌɪntəˈmiːdiət
 i	intermittent	ˌɪntərˈmɪtənt	ˌɪntəˈmɪtənt
-i	intern	ˈɪntərn	ˈɪntən
+i	intern	ˈɪntɜːrn	ˈɪntɜːn
 i	internal	ɪnˈtɜːrnl	ɪnˈtɜːnl
 i	international	ˌɪntərˈnæʃənəl	ˌɪntəˈnæʃənəl
 i	internet	ˈɪntərnet	ˈɪntənet
@@ -1497,9 +1512,10 @@ i	journey	ˈdʒɜːrni	ˈdʒɜːni
 i	junior	ˈdʒuːniər	ˈdʒuːniə
 i	jurisdiction	ˌdʒʊrɪsˈdɪkʃn	ˌdʒʊərɪsˈdɪkʃn
 i	jury	ˈdʒʊri	ˈdʒʊəri
+i	justice	ˈdʒʌstəs	ˈdʒʌstɪs
 i	juxtapose	ˌdʒʌkstəˈpoʊz	ˌdʒʌkstəˈpəʊz
 i	keen on	kiːn ɑːn	kiːn ɒn
-i	keep a promise	ˌkiːp ə ˈprɑːməs	ˌkiːp ə ˈprɒməs
+i	keep a promise	ˌkiːp ə ˈprɑːmɪs	ˌkiːp ə ˈprɒmɪs
 i	keep on	ˌkiːp ˈɑːn	ˌkiːp ˈɒn
 i	keyboard	ˈkiːbɔːrd	ˈkiːbɔːd
 i	kick off	ˌkɪk ˈɔːf	ˌkɪk ˈɒf
@@ -1519,6 +1535,7 @@ i	laconic	ləˈkɑːnɪk	ləˈkɒnɪk
 i	ladder	ˈlædər	ˈlædə
 i	landlord	ˈlændlɔːrd	ˈlændlɔːd
 i	landmark	ˈlændmɑːrk	ˈlændmɑːk
+i	language	ˈlæŋɡwədʒ	ˈlæŋɡwɪdʒ
 i	laptop	ˈlæptɑːp	ˈlæptɒp
 i	large	lɑːrdʒ	lɑːdʒ
 i	large-scale	ˌlɑːrdʒ ˈskeɪl	ˌlɑːdʒ ˈskeɪl
@@ -1553,6 +1570,7 @@ i	liberty	ˈlɪbərti	ˈlɪbəti
 i	librarian	laɪˈbreriən	laɪˈbreəriən
 i	library	ˈlaɪbreri	ˈlaɪbrəri
 i	lifelong	ˈlaɪflɔːŋ	ˈlaɪflɒŋ
+i	limit	ˈlɪmət	ˈlɪmɪt
 i	limited	ˈlɪmətəd	ˈlɪmətɪd
 i	linear	ˈlɪniər	ˈlɪniə
 i	linger	ˈlɪŋɡər	ˈlɪŋɡə
@@ -1589,7 +1607,6 @@ i	look down on	ˌlʊk daʊn ˈɑːn	ˌlʊk daʊn ˈɒn
 i	look for	lʊk fɔːr	lʊk fɔː
 i	look for	ˈlʊk fər	ˈlʊk fə
 i	look forward to	lʊk ˈfɔːrwərd tə	lʊk ˈfɔːwəd tə
-i	look into	ˈlʊk ˈɪntu	ˈlʊk ˈɪntuː
 i	look over	ˌlʊk ˈoʊvər	ˌlʊk ˈəʊvə
 i	lord	lɔːrd	lɔːd
 i	loss	lɔːs	lɒs
@@ -1600,6 +1617,7 @@ i	lottery	ˈlɑːtəri	ˈlɒtəri
 i	loud and clear	ˌlaʊd ən ˈklɪr	ˌlaʊd ən ˈklɪə
 i	low	loʊ	ləʊ
 i	lower	ˈloʊər	ˈləʊə
+i	luggage	ˈlʌɡədʒ	ˈlʌɡɪdʒ
 i	lustre	ˈlʌstər	ˈlʌstə
 i	magazine	ˈmæɡəzin	ˌmæɡəˈziːn
 i	magnitude	ˈmæɡnɪtuːd	ˈmæɡnɪtjuːd
@@ -1619,7 +1637,7 @@ i	margin	ˈmɑːrdʒɪn	ˈmɑːdʒɪn
 i	marginal	ˈmɑːrdʒɪnl	ˈmɑːdʒɪnl
 i	mark	mɑːrk	mɑːk
 i	marker	ˈmɑːrkər	ˈmɑːkə
-i	market	ˈmɑːrkət	ˈmɑːkət
+i	market	ˈmɑːrkət	ˈmɑːkɪt
 i	marketing	ˈmɑːrkɪtɪŋ	ˈmɑːkɪtɪŋ
 i	marketplace	ˈmɑːrkɪtpleɪs	ˈmɑːkɪtpleɪs
 i	married	ˈmerid	ˈmærid
@@ -1630,6 +1648,7 @@ i	master	ˈmæstər	ˈmɑːstə
 i	master's degree	ˈmæstərz dɪˌɡriː	ˈmæstəz dɪˌɡriː
 i	material	məˈtɪriəl	məˈtɪəriəl
 i	maternity leave	məˈtɜːrnəti ˌliːv	məˈtɜːnəti ˌliːv
+i	math	mæθ	mæθs
 i	matter	ˈmætər	ˈmætə
 i	mature	məˈtʃʊr	məˈtʃʊə
 i	mature	məˈtʊr	məˈtʃʊə
@@ -1649,6 +1668,7 @@ i	mere	mɪr	mɪə
 i	merely	ˈmɪrli	ˈmɪəli
 i	merge	mɜːrdʒ	mɜːdʒ
 i	merger	ˈmɜːrdʒər	ˈmɜːdʒə
+i	merit	ˈmerət	ˈmerɪt
 i	metaphor	ˈmetəfɔːr	ˈmetəfɔː
 i	methodology	ˌmeθəˈdɑːlədʒi	ˌmeθəˈdɒlədʒi
 i	microphone	ˈmaɪkrəfoʊn	ˈmaɪkrəfəʊn
@@ -1664,7 +1684,7 @@ i	miss the boat	ˌmɪs ðə ˈboʊt	ˌmɪs ðə ˈbəʊt
 i	missile	ˈmɪsl	ˈmɪsaɪl
 i	mission	ɪmˈpɑːsəbl	ɪmˈpɒsəbl
 i	misunderstand	ˌmɪsʌndərˈstænd	ˌmɪsʌndəˈstænd
-i	misunderstanding	ˌmɪsəndərˈstændɪŋ	ˌmɪsəndəˈstændɪŋ
+i	misunderstanding	ˌmɪsʌndərˈstændɪŋ	ˌmɪsʌndəˈstændɪŋ
 i	mixture	ˈmɪkstʃər	ˈmɪkstʃə
 i	mob	mɑːb	mɒb
 i	mobility	moʊˈbɪləti	məʊˈbɪləti
@@ -1677,7 +1697,7 @@ i	modernize	ˈmɑːdərnaɪz	ˈmɒdənaɪz
 i	modest	ˈmɑːdəst	ˈmɒdɪst
 i	modification	ˌmɑːdɪfɪˈkeɪʃn	ˌmɒdɪfɪˈkeɪʃn
 i	modify	ˈmɑːdɪfaɪ	ˈmɒdɪfaɪ
-i	mom	mɑːm	mɒm
+i	mom	mɑːm	mʌm
 i	moment	ˈmoʊmənt	ˈməʊmənt
 i	momentum	moʊˈmentəm	məʊˈmentəm
 i	monitor	ˈmɑːnətər	ˈmɒnətə
@@ -1715,8 +1735,10 @@ i	motive	ˈmoʊtɪv	ˈməʊtɪv
 i	motor	ˈmoʊtər	ˈməʊtə
 i	motorcycle	ˈmoʊtərsaɪkəl	ˈməʊtəsaɪkəl
 i	motorist	ˈmoʊtərɪst	ˈməʊtərɪst
+i	mountain	ˈmaʊntən	ˈmaʊntɪn
 i	move on	ˌmuːv ˈɑːn	ˌmuːv ˈɒn
 i	movie theater	ˈmuːvi ˈθiːətər	ˈmuːvi ˈθiːətə
+i	muffin	ˈmʌfən	ˈmʌfɪn
 i	murder	ˈmɜːrdər	ˈmɜːdə
 i	mustard	ˈmʌstərd	ˈmʌstəd
 i	mysterious	mɪˈstɪriəs	mɪˈstɪəriəs
@@ -1824,7 +1846,7 @@ i	offender	əˈfendər	əˈfendə
 i	offer	ˈɔːfər	ˈɒfə
 i	offering	ˈɔːfərɪŋ	ˈɒfərɪŋ
 i	office	ˈɔːfɪs	ˈɒfɪs
-i	officer	ˈɑːfɪsər	ˈɒfɪsə
+i	officer	ˈɔːfɪsər	ˈɒfɪsə
 i	offline	ˈɔːflaɪn	ˈɒflaɪn
 i	offspring	ˈɔːfsprɪŋ	ˈɒfsprɪŋ
 i	often	ˈɔːfən	ˈɒfən
@@ -1874,7 +1896,7 @@ i	option	ˈɑːpʃən	ˈɒpʃən
 i	optional	ˈɑːpʃənəl	ˈɒpʃənəl
 i	opulent	ˈɑːpjələnt	ˈɒpjələnt
 i	or	ɔːr	ɔː
-i	orange	ˈɔːrəndʒ	ˈɒrəndʒ
+i	orange	ˈɔːrəndʒ	ˈɒrɪndʒ
 i	orchestra	ˈɔːrkɪstrə	ˈɔːkɪstrə
 i	ordeal	ɔːrˈdiːl	ɔːˈdiːl
 i	order	ˈɔːrdər	ˈɔːdə
@@ -1886,7 +1908,7 @@ i	organizational	ˌɔːrɡənəˈzeɪʃənl	ˌɔːɡənaɪˈzeɪʃənl
 i	organize	ˈɔːrɡənaɪz	ˈɔːɡənaɪz
 i	organized	ˈɔːrɡənaɪzd	ˈɔːɡənaɪzd
 i	organizer	ˈɔːrɡənaɪzər	ˈɔːɡənaɪzə
-i	origin	ˈɔːrədʒən	ˈɒrədʒən
+i	origin	ˈɔːrədʒən	ˈɒrədʒɪn
 i	ostensibly	ɑːˈstensəbli	ɒˈstensəbli
 i	ostentatious	ˌɑːstenˈteɪʃəs	ˌɒstenˈteɪʃəs
 i	other	ˈʌðər	ˈʌðə
@@ -1904,7 +1926,6 @@ i	over	ˈoʊvər	ˈəʊvə
 i	over-	ˈoʊvər	ˈəʊvə
 i	overall	ˈoʊvərɔːl	ˈəʊvərɔːl
 i	overcame	ˌoʊvərˈkeɪm	ˌəʊvəˈkeɪm
-i	overcome	ˈoʊvərkəm	ˈəʊvəkəm
 i	overcome	ˌoʊvərˈkʌm	ˌəʊvəˈkʌm
 i	overcrowded	ˌoʊvərˈkraʊdɪd	ˌəʊvəˈkraʊdɪd
 i	overlook	ˌoʊvərˈlʊk	ˌəʊvəˈlʊk
@@ -1927,6 +1948,7 @@ i	own	oʊn	əʊn
 i	owner	ˈoʊnər	ˈəʊnə
 i	ownership	ˈoʊnərʃɪp	ˈəʊnəʃɪp
 i	oxygen	ˈɑːksɪdʒən	ˈɒksɪdʒən
+i	package	ˈpækədʒ	ˈpækɪdʒ
 i	painter	ˈpeɪntər	ˈpeɪntə
 i	pair	per	peə
 i	pandemic	pənˈdemɪk	pænˈdemɪk
@@ -1943,7 +1965,7 @@ i	parliament	ˈpɑːrləmənt	ˈpɑːləmənt
 i	parliamentary	ˌpɑːrləˈmentri	ˌpɑːləˈmentri
 i	parrot	ˈperət	ˈpærət
 i	part	pɑːrt	pɑːt
-i	part-time	pɑːrtˈtaɪm	pɑːtˈtaɪm
+i	part-time	ˌpɑːrtˈtaɪm	ˌpɑːtˈtaɪm
 i	partake	pɑːrˈteɪk	pɑːˈteɪk
 i	partial	ˈpɑːrʃl	ˈpɑːʃl
 i	partially	ˈpɑːrʃəli	ˈpɑːʃəli
@@ -1975,7 +1997,7 @@ i	pattern	ˈpætərn	ˈpætən
 i	pay a compliment	ˌpeɪ ə ˈkɑːmpləmənt	ˌpeɪ ə ˈkɒmpləmənt
 i	pay for	peɪ fɔːr	peɪ fɔː
 i	pay off	ˌpeɪ ˈɔːf	ˌpeɪ ˈɒf
-i	peanut butter	ˈpiːnət ˈbʌtər	ˈpiːnət ˈbʌtə
+i	peanut butter	ˈpiːnʌt ˈbʌtər	ˈpiːnʌt ˈbʌtə
 i	pear	per	peə
 i	peculiar	pəˈkjuːljər	pəˈkjuːljə
 i	peer	pɪr	pɪə
@@ -2030,25 +2052,26 @@ i	picture	ˈpɪktʃər	ˈpɪktʃə
 i	pillow	ˈpɪloʊ	ˈpɪləʊ
 i	pioneer	ˌpaɪəˈnɪr	ˌpaɪəˈnɪə
 i	placate	ˈpleɪkeɪt	pləˈkeɪt
+i	planet	ˈplænət	ˈplænɪt
 i	plant	plænt	plɑːnt
 i	platform	ˈplætfɔːrm	ˈplætfɔːm
 i	player	ˈpleɪər	ˈpleɪə
 i	pleasure	ˈpleʒər	ˈpleʒə
 i	plot	plɑːt	plɒt
 i	plumber	ˈplʌmər	ˈplʌmə
-i	pocket	ˈpɑːkət	ˈpɒkət
+i	pocket	ˈpɑːkət	ˈpɒkɪt
 i	podcast	ˈpɔːdkæst	ˈpɒdkɑːst
-i	poem	ˈpoʊəm	ˈpəʊəm
-i	poet	ˈpoʊət	ˈpəʊət
+i	poem	ˈpoʊəm	ˈpəʊɪm
+i	poet	ˈpoʊət	ˈpəʊɪt
 i	poetry	ˈpoʊətri	ˈpəʊətri
 i	pole	poʊl	pəʊl
-i	police officer	pəˈliːs ˈɔːfəsər	pəˈliːs ˈɒfəsə
+i	police officer	pəˈliːs ˈɔːfɪsər	pəˈliːs ˈɒfɪsə
 i	policy	ˈpɑːləsi	ˈpɒləsi
 i	politician	ˌpɑːləˈtɪʃən	ˌpɒləˈtɪʃən
 i	politics	ˈpɑːlətɪks	ˈpɒlətɪks
 i	poll	poʊl	pəʊl
 i	pond	pɑːnd	pɒnd
-i	poor	pʊr	pʊə
+i	poor	pʊr	pɔː
 i	pop	pɑːp	pɒp
 i	popcorn	ˈpɑːpkɔːrn	ˈpɒpkɔːn
 i	popular	ˈpɑːpjələr	ˈpɒpjələ
@@ -2083,6 +2106,7 @@ i	powder	ˈpaʊdər	ˈpaʊdə
 i	power	ˈpaʊər	ˈpaʊə
 i	powerful	ˈpaʊərfl	ˈpaʊəfl
 i	powerful	ˈpaʊərfəl	ˈpaʊəfəl
+i	practice	ˈpræktəs	ˈpræktɪs
 i	practitioner	prækˈtɪʃənər	prækˈtɪʃənə
 i	prayer	prer	preə
 i	pre-order	ˌpriːˈɔːrdər	ˌpriːˈɔːdə
@@ -2101,10 +2125,9 @@ i	prepared	prɪˈperd	prɪˈpeəd
 i	preposterous	prɪˈpɑːstərəs	prɪˈpɒstərəs
 i	prerogative	prɪˈrɑːɡətɪv	prɪˈrɒɡətɪv
 i	preservation	ˌprezərˈveɪʃn	ˌprezəˈveɪʃn
-i	preserve	prəˈzɜːrv	prəˈzɜːv
+i	preserve	prɪˈzɜːrv	prɪˈzɜːv
 i	pressure	ˈpreʃər	ˈpreʃə
 i	prestigious	preˈstiːdʒəs	preˈstɪdʒəs
-i	presumably	prəˈzuːməbli	prəˈzjuːməbli
 i	presumably	prɪˈzuːməbli	prɪˈzjuːməbli
 i	presume	prɪˈzuːm	prɪˈzjuːm
 i	primary	ˈpraɪmeri	ˈpraɪməri
@@ -2114,6 +2137,7 @@ i	priority	praɪˈɔːrəti	praɪˈɒrəti
 i	prisoner	ˈprɪznər	ˈprɪznə
 i	privacy	ˈpraɪvəsi	ˈprɪvəsi
 i	privatization	ˌpraɪvətəˈzeɪʃn	ˌpraɪvətaɪˈzeɪʃn
+i	privilege	ˈprɪvlədʒ	ˈprɪvlɪdʒ
 i	probability	ˌprɑːbəˈbɪləti	ˌprɒbəˈbɪləti
 i	probable	ˈprɑːbəbl	ˈprɒbəbl
 i	probably	ˈprɑːbəbli	ˈprɒbəbli
@@ -2130,21 +2154,20 @@ i	proclivity	proʊˈklɪvəti	prəʊˈklɪvəti
 i	procrastinate	proʊˈkræstɪneɪt	prəʊˈkræstɪneɪt
 i	produce	prəˈduːs	prəˈdjuːs
 i	producer	prəˈduːsər	prəˈdjuːsə
-i	product	ˈprɑːdəkt	ˈprɒdəkt
+i	product	ˈprɑːdʌkt	ˈprɒdʌkt
 i	productivity	ˌprɑːdʌkˈtɪvəti	ˌprɒdʌkˈtɪvəti
 i	professor	prəˈfesər	prəˈfesə
 i	profile	ˈproʊfaɪl	ˈprəʊfaɪl
-i	profit	ˈprɑːfət	ˈprɒfət
+i	profit	ˈprɑːfət	ˈprɒfɪt
 i	profitable	ˈprɑːfətəbəl	ˈprɒfətəbəl
 i	program	ˈproʊɡræm	ˈprəʊɡræm
 i	programmer	ˈproʊɡræmər	ˈprəʊɡræmə
 i	programming	ˈproʊɡræmɪŋ	ˈprəʊɡræmɪŋ
 i	progress	ˈprɑːɡres	ˈprəʊɡres
-i	prohibit	proʊˈhɪbət	prəʊˈhɪbət
+i	prohibit	proʊˈhɪbət	prəˈhɪbɪt
 i	prohibitive	proʊˈhɪbətɪv	prəʊˈhɪbətɪv
 i	project	ˈprɑːdʒekt	ˈprɒdʒekt
 i	prominent	ˈprɑːmənənt	ˈprɒmənənt
-i	promise	ˈprɑːməs	ˈprɒməs
 i	promise	ˈprɑːmɪs	ˈprɒmɪs
 i	promising	ˈprɑːməsɪŋ	ˈprɒməsɪŋ
 i	promote	prəˈmoʊt	prəˈməʊt
@@ -2207,6 +2230,7 @@ i	quieter	ˈkwaɪətər	ˈkwaɪətə
 i	quota	ˈkwoʊtə	ˈkwəʊtə
 i	quotation	kwoʊˈteɪʃn	kwəʊˈteɪʃn
 i	quote	kwoʊt	kwəʊt
+i	rabbit	ˈræbət	ˈræbɪt
 i	radar	ˈreɪdɑːr	ˈreɪdɑː
 i	radio	ˈreɪdioʊ	ˈreɪdiəʊ
 i	rain forest	ˈreɪn ˌfɔːrɪst	ˈreɪn ˌfɒrɪst
@@ -2225,17 +2249,18 @@ i	ready for	ˈredi fɔːr	ˈredi fɔː
 i	real	riːl	rɪəl
 i	real estate	ˈriːəl ɪˌsteɪt	rɪəl ɪˌsteɪt
 i	realization	ˌriːələˈzeɪʃn	ˌriːəlaɪˈzeɪʃn
+i	really	ˈriːəli	ˈrɪəli
 i	rear	rɪr	rɪə
 i	reason for	ˈriːzən fɔːr	ˈriːzən fɔː
 i	reassure	ˌriːəˈʃʊr	ˌriːəˈʃʊə
 i	receiver	rɪˈsiːvər	rɪˈsiːvə
-i	record	rəˈkɔːrd	rəˈkɔːd
+i	record	rɪˈkɔːrd	rɪˈkɔːd
 i	recording	rɪˈkɔːrdɪŋ	rɪˈkɔːdɪŋ
 i	recover	rɪˈkʌvər	rɪˈkʌvə
-i	reduce	rəˈduːs	rəˈdjuːs
-i	refer	rəˈfɜːr	rəˈfɜː
+i	reduce	rɪˈduːs	rɪˈdjuːs
+i	refer	rɪˈfɜːr	rɪˈfɜː
 i	reform	rɪˈfɔːrm	rɪˈfɔːm
-i	refrigerator	rəˈfrɪdʒəreɪtər	rəˈfrɪdʒəreɪtə
+i	refrigerator	rɪˈfrɪdʒəreɪtər	rɪˈfrɪdʒəreɪtə
 i	regard	rɪˈɡɑːrd	rɪˈɡɑːd
 i	regardless	rɪˈɡɑːrdləs	rɪˈɡɑːdləs
 i	register	ˈredʒɪstər	ˈredʒɪstə
@@ -2256,31 +2281,29 @@ i	remote	rɪˈmoʊt	rɪˈməʊt
 i	remote control	rɪˈmoʊt kənˈtroʊl	rɪˈməʊt kənˈtrəʊl
 i	render	ˈrendər	ˈrendə
 i	renew	rɪˈnuː	rɪˈnjuː
-i	renewable	riˈnuːəbəl	riˈnjuːəbəl
+i	renewable	rɪˈnuːəbəl	rɪˈnjuːəbəl
 i	repair	rɪˈper	rɪˈpeə
 i	repercussion	ˌriːpərˈkʌʃən	ˌriːpəˈkʌʃən
-i	report	riˈpɔːrt	riˈpɔːt
+i	report	rɪˈpɔːrt	rɪˈpɔːt
 i	reportedly	rɪˈpɔːrtɪdli	rɪˈpɔːtɪdli
 i	reporter	rɪˈpɔːrtər	rɪˈpɔːtə
 i	reporting	rɪˈpɔːrtɪŋ	rɪˈpɔːtɪŋ
 i	reproduce	ˌriːprəˈduːs	ˌriːprəˈdjuːs
-i	require	riːˈkwaɪər	riːˈkwaɪə
 i	require	rɪˈkwaɪər	rɪˈkwaɪə
-i	required	riˈkwaɪərd	riˈkwaɪəd
+i	required	rɪˈkwaɪərd	rɪˈkwaɪəd
 i	requirement	rɪˈkwaɪrmənt	rɪˈkwaɪəmənt
-i	research	ˈriːsərtʃ	rɪˈsɜːtʃ
+i	research	ˈriːsɜːrtʃ	rɪˈsɜːtʃ
 i	researcher	rɪˈsɜːrtʃər	rɪˈsɜːtʃə
 i	reservation	ˌrezərˈveɪʃən	ˌrezəˈveɪʃən
 i	reserve	rɪˈzɜːrv	rɪˈzɜːv
 i	reserved	rɪˈzɜːrvd	rɪˈzɜːvd
 i	residue	ˈrezɪduː	ˈrezɪdjuː
-i	resolve	riˈzɑːlv	riˈzɒlv
+i	resolve	rɪˈzɑːlv	rɪˈzɒlv
 i	resort	rɪˈzɔːrt	rɪˈzɔːt
 i	resource	ˈriːsɔːrs	ˈriːsɔːs
 i	respond	rɪˈspɑːnd	rɪˈspɒnd
 i	response	rɪˈspɑːns	rɪˈspɒns
-i	responsibility	riˌspɑːnsəˈbɪləti	riˌspɒnsəˈbɪləti
-i	responsible	riˈspɑːnsəbəl	riˈspɒnsəbəl
+i	responsibility	rɪˌspɑːnsəˈbɪləti	rɪˌspɒnsəˈbɪləti
 i	responsible	rɪˈspɑːnsəbəl	rɪˈspɒnsəbəl
 i	responsible for	rɪˈspɑːnsəbəl fɔːr	rɪˈspɒnsəbəl fɔː
 i	restart	ˌriːˈstɑːrt	ˌriːˈstɑːt
@@ -2288,9 +2311,9 @@ i	restaurant	ˈrestərɑːnt	ˈrestrɒnt
 i	restore	rɪˈstɔːr	rɪˈstɔː
 i	retire	rɪˈtaɪr	rɪˈtaɪə
 i	retired	rɪˈtaɪərd	rɪˈtaɪəd
-i	retirement	riˈtaɪərmənt	riˈtaɪəmənt
+i	retirement	rɪˈtaɪərmənt	rɪˈtaɪəmənt
 i	return	rɪˈtɜːrn	rɪˈtɜːn
-i	revenue	ˈrevənu	ˈrevənjuː
+i	revenue	ˈrevənuː	ˈrevənjuː
 i	reverence	ˈrevərəns	ˈrevrəns
 i	reverse	rɪˈvɜːrs	rɪˈvɜːs
 i	revolutionary	ˌrevəˈluːʃəneri	ˌrevəˈluːʃənəri
@@ -2318,9 +2341,9 @@ i	rotate	ˈroʊteɪt	rəʊˈteɪt
 i	rotation	roʊˈteɪʃn	rəʊˈteɪʃn
 i	row	roʊ	rəʊ
 i	rubber	ˈrʌbər	ˈrʌbə
+i	ruin	ˈruːən	ˈruːɪn
 i	rumor	ˈruːmər	ˈruːmə
 i	run after	ˈrʌn ˈæftər	ˈrʌn ˈɑːftə
-i	run into	ˈrʌn ˈɪntu	ˈrʌn ˈɪntuː
 i	run over	ˌrʌn ˈoʊvər	ˌrʌn ˈəʊvə
 i	runner	ˈrʌnər	ˈrʌnə
 i	rural	ˈrʊrəl	ˈrʊərəl
@@ -2329,7 +2352,7 @@ i	sacrosanct	ˈsækroʊsæŋkt	ˈsækrəʊsæŋkt
 i	sailor	ˈseɪlər	ˈseɪlə
 i	salesperson	ˈseɪlzpɜːrsən	ˈseɪlzpɜːsən
 i	sarcastic	sɑːrˈkæstɪk	sɑːˈkæstɪk
-i	sausage	ˈsɔːsədʒ	ˈsɒsədʒ
+i	sausage	ˈsɔːsɪdʒ	ˈsɒsɪdʒ
 i	scanner	ˈskænər	ˈskænə
 i	scare	sker	skeə
 i	scared	skerd	skeəd
@@ -2373,7 +2396,7 @@ i	seriously injured	ˌsɪriəsli ˈɪndʒərd	ˈsɪəriəsli ˈɪndʒəd
 i	servant	ˈsɜːrvənt	ˈsɜːvənt
 i	serve	sɜːrv	sɜːv
 i	server	ˈsɜːrvər	ˈsɜːvə
-i	service	ˈsɜːrvəs	ˈsɜːvəs
+i	service	ˈsɜːrvəs	ˈsɜːvɪs
 i	set off	ˌset ˈɔːf	ˌset ˈɒf
 i	settler	ˈsetlər	ˈsetlə
 i	severe	səˈvɪr	səˈvɪə
@@ -2400,7 +2423,7 @@ i	shore	ʃɔːr	ʃɔː
 i	short	ʃɔːrt	ʃɔːt
 i	short story	ˌʃɔːrt ˈstɔːri	ˌʃɔːt ˈstɔːri
 i	short-term	ˌʃɔːrt ˈtɜːrm	ˌʃɔːt ˈtɜːm
-i	shortage	ˈʃɔːrtədʒ	ˈʃɔːtədʒ
+i	shortage	ˈʃɔːrtədʒ	ˈʃɔːtɪdʒ
 i	shortly	ˈʃɔːrtli	ˈʃɔːtli
 i	shorts	ʃɔːrts	ʃɔːts
 i	shot	ʃɑːt	ʃɒt
@@ -2467,7 +2490,6 @@ i	solid	ˈsɑːləd	ˈsɒlɪd
 i	solidarity	ˌsɑːlɪˈdærəti	ˌsɒlɪˈdærəti
 i	solo	ˈsoʊloʊ	ˈsəʊləʊ
 i	solve	sɑːlv	sɒlv
-i	somewhat	sʌmˈwʌt	ˈsʌmwɒt
 i	somewhat	ˈsʌmwʌt	ˈsʌmwɒt
 i	somewhere	ˈsʌmwer	ˈsʌmweə
 i	song	sɔːŋ	sɒŋ
@@ -2534,11 +2556,11 @@ i	stole	stoʊl	stəʊl
 i	stolen	ˈstoʊlən	ˈstəʊlən
 i	stone	stoʊn	stəʊn
 i	stop	stɑːp	stɒp
-i	storage	ˈstɔːrədʒ	ˈstɒrədʒ
+i	storage	ˈstɔːrədʒ	ˈstɒrɪdʒ
 i	store	stɔːr	stɔː
 i	storm	stɔːrm	stɔːm
 i	stove	stoʊv	stəʊv
-i	straightforward	streɪtˈfɔːrwərd	streɪtˈfɔːwəd
+i	straightforward	ˌstreɪtˈfɔːrwərd	ˌstreɪtˈfɔːwəd
 i	stranger	ˈstreɪndʒər	ˈstreɪndʒə
 i	strawberry	ˈstrɔːberi	ˈstrɔːbəri
 i	stroke	stroʊk	strəʊk
@@ -2556,7 +2578,7 @@ i	subordinate	səˈbɔːrdɪnət	səˈbɔːdɪnət
 i	subscriber	səbˈskraɪbər	səbˈskraɪbə
 i	substitute	ˈsʌbstətuːt	ˈsʌbstətjuːt
 i	substitution	ˌsʌbstɪˈtuːʃn	ˌsʌbstɪˈtjuːʃn
-i	suburb	ˈsʌbərb	ˈsʌbəb
+i	suburb	ˈsʌbɜːrb	ˈsʌbɜːb
 i	suburban	səˈbɜːrbən	səˈbɜːbən
 i	successor	səkˈsesər	səkˈsesə
 i	suffer	ˈsʌfər	ˈsʌfə
@@ -2627,9 +2649,8 @@ i	take off	ˌteɪk ˈɔːf	ˌteɪk ˈɒf
 i	take on	ˌteɪk ˈɑːn	ˌteɪk ˈɒn
 i	take over	ˌteɪk ˈoʊvər	ˌteɪk ˈəʊvə
 i	takeover	ˈteɪkoʊvər	ˈteɪkəʊvə
-i	talk into	ˈtɔːk ˈɪntu	ˈtɔːk ˈɪntuː
 i	taller	ˈtɔːlər	ˈtɔːlə
-i	target	ˈtɑːrɡət	ˈtɑːɡət
+i	target	ˈtɑːrɡət	ˈtɑːɡɪt
 i	task	tæsk	tɑːsk
 i	taxpayer	ˈtækspeɪər	ˈtækspeɪə
 i	teacher	ˈtiːtʃər	ˈtiːtʃə
@@ -2647,6 +2668,7 @@ i	temporarily	ˌtempərˈerəli	ˈtempərərəli
 i	temporarily	ˌtempəˈrerəli	ˈtempərərəli
 i	temporary	ˈtempəreri	ˈtempərəri
 i	tender	ˈtendər	ˈtendə
+i	tennis	ˈtenəs	ˈtenɪs
 i	tenure	ˈtenjər	ˈtenjə
 i	terminal	ˈtɜːrmənəl	ˈtɜːmənəl
 i	terminate	ˈtɜːrməneɪt	ˈtɜːməneɪt
@@ -2670,6 +2692,7 @@ i	thereafter	ˌðerˈæftər	ˌðeərˈɑːftə
 i	thereby	ˌðerˈbaɪ	ˌðeəˈbaɪ
 i	therefore	ˈðerfɔːr	ˈðeəfɔː
 i	therefore	ˈðeərfɔːr	ˈðeəfɔː
+i	thesis	ˈθiːsəs	ˈθiːsɪs
 i	they're	ðer	ðeə
 i	think over	ˌθɪŋk ˈoʊvər	ˌθɪŋk ˈəʊvə
 i	third	θɜːrd	θɜːd
@@ -2758,7 +2781,7 @@ i	turn	tɜːrn	tɜːn
 i	turn around	ˌtɜːrn əˈraʊnd	ˌtɜːn əˈraʊnd
 i	turn back	ˌtɜːrn ˈbæk	ˌtɜːn ˈbæk
 i	turn down	ˌtɜːrn ˈdaʊn	ˌtɜːn ˈdaʊn
-i	turn into	ˈtɜːrn ˈɪntu	ˈtɜːn ˈɪntuː
+i	turn into	ˈtɜːrn ˈɪntuː	ˈtɜːn ˈɪntuː
 i	turn off	ˌtɜːrn ˈɔːf	ˌtɜːn ˈɒf
 i	turn on	ˌtɜːrn ˈɑːn	ˌtɜːn ˈɒn
 i	turn out	ˌtɜːrn ˈaʊt	ˌtɜːn ˈaʊt
@@ -2769,15 +2792,15 @@ i	turtle	ˈtɜːrtəl	ˈtɜːtəl
 i	tutor	ˈtuːtər	ˈtjuːtə
 i	twenty-first	ˌtwentiˈfɜːrst	ˌtwentiˈfɜːst
 i	uncertainty	ʌnˈsɜːrtnti	ʌnˈsɜːtnti
-i	unclear	ənˈklɪr	ənˈklɪə
-i	uncomfortable	ənˈkʌmfərtəbəl	ənˈkʌmfətəbəl
+i	unclear	ʌnˈklɪr	ʌnˈklɪə
 i	uncomfortable	ʌnˈkʌmfərtəbl	ʌnˈkʌmfətəbl
-i	uncommon	ənˈkɑːmən	ənˈkɒmən
+i	uncomfortable	ʌnˈkʌmfərtəbəl	ʌnˈkʌmfətəbəl
+i	uncommon	ʌnˈkɑːmən	ʌnˈkɒmən
 i	unconscious	ʌnˈkɑːnʃəs	ʌnˈkɒnʃəs
 i	under	ˈʌndər	ˈʌndə
 i	under the weather	ˈʌndər ðə ˈweðər	ˈʌndə ðə ˈweðə
 i	undergo	ˌʌndərˈɡoʊ	ˌʌndəˈɡəʊ
-i	undergraduate	ˌʌndərˈɡrædʒəwət	ˌʌndəˈɡrædʒəwət
+i	undergraduate	ˌʌndərˈɡrædʒuət	ˌʌndəˈɡrædʒuət
 i	underlying	ˌʌndərˈlaɪɪŋ	ˌʌndəˈlaɪɪŋ
 i	undermine	ˌʌndərˈmaɪn	ˌʌndəˈmaɪn
 i	understand	ˌʌndərˈstænd	ˌʌndəˈstænd
@@ -2791,25 +2814,23 @@ i	underwear	ˈʌndərwer	ˈʌndəweə
 i	unfair	ʌnˈfer	ʌnˈfeə
 i	unfold	ʌnˈfoʊld	ʌnˈfəʊld
 i	unfortunate	ʌnˈfɔːrtʃənət	ʌnˈfɔːtʃənət
-i	unfortunately	ənˈfɔːrtʃənətli	ənˈfɔːtʃənətli
+i	unfortunately	ʌnˈfɔːrtʃənətli	ʌnˈfɔːtʃənətli
 i	uniform	ˈjuːnəfɔːrm	ˈjuːnəfɔːm
-i	unimportant	ənɪmˈpɔːrtənt	ənɪmˈpɔːtənt
+i	unimportant	ˌʌnɪmˈpɔːrtənt	ˌʌnɪmˈpɔːtənt
 i	uninformed	ˌʌnɪnˈfɔːrmd	ˌʌnɪnˈfɔːmd
 i	unite	ˈjuːnaɪt	juːˈnaɪt
 i	universal	ˌjuːnɪˈvɜːrsl	ˌjuːnɪˈvɜːsl
 i	universe	ˈjuːnɪvɜːrs	ˈjuːnɪvɜːs
 i	university	ˌjuːnəˈvɜːrsəti	ˌjuːnəˈvɜːsəti
-i	unknown	ənˈnoʊn	ənˈnəʊn
 i	unknown	ʌnˈnoʊn	ʌnˈnəʊn
 i	unknown	ˌʌnˈnoʊn	ˌʌnˈnəʊn
-i	unnecessary	ənˈnesəseri	ənˈnesəsəri
 i	unnecessary	ʌnˈnesəseri	ʌnˈnesəsəri
-i	unsure	ənˈʃʊr	ənˈʃɔː
+i	unsure	ʌnˈʃʊr	ʌnˈʃɔː
 i	uphold	ʌpˈhoʊld	ʌpˈhəʊld
 i	upload	ˈʌploʊd	ˈʌpləʊd
 i	upon	əˈpɑːn	əˈpɒn
 i	upper	ˈʌpər	ˈʌpə
-i	upstairs	əpˈsterz	əpˈsteəz
+i	upstairs	ˌʌpˈsterz	ˌʌpˈsteəz
 i	upwards	ˈʌpwərdz	ˈʌpwədz
 i	urban	ˈɜːrbən	ˈɜːbən
 i	urge	ɜːrdʒ	ɜːdʒ
@@ -2819,6 +2840,7 @@ i	user	ˈjuːzər	ˈjuːzə
 i	username	ˈjuːzərneɪm	ˈjuːzəneɪm
 i	usurp	juːˈzɜːrp	juːˈzɜːp
 i	utterly	ˈʌtərli	ˈʌtəli
+i	vacation	veɪˈkeɪʃən	vəˈkeɪʃən
 i	vaccine	vækˈsiːn	ˈvæksiːn
 i	variable	ˈværiəbl	ˈveəriəbl
 i	variation	ˌveriˈeɪʃn	ˌveəriˈeɪʃn
@@ -2838,10 +2860,12 @@ i	verse	vɜːrs	vɜːs
 i	version	ˈvɜːrʒən	ˈvɜːʃən
 i	versus	ˈvɜːrsəs	ˈvɜːsəs
 i	vertical	ˈvɜːrtɪkl	ˈvɜːtɪkl
+i	victim	ˈvɪktəm	ˈvɪktɪm
 i	video	ˈvɪdioʊ	ˈvɪdiəʊ
 i	video call	ˈvɪdioʊ kɔːl	ˈvɪdiəʊ kɔːl
 i	video game	ˈvɪdioʊ ɡeɪm	ˈvɪdiəʊ ɡeɪm
 i	viewer	ˈvjuːər	ˈvjuːə
+i	village	ˈvɪlədʒ	ˈvɪlɪdʒ
 i	villager	ˈvɪlɪdʒər	ˈvɪlɪdʒə
 i	vinegar	ˈvɪnəɡər	ˈvɪnəɡə
 i	virtual	ˈvɜːrtʃuəl	ˈvɜːtʃuəl
@@ -2849,7 +2873,7 @@ i	virtue	ˈvɜːrtʃuː	ˈvɜːtʃuː
 i	visitor	ˈvɪzɪtər	ˈvɪzɪtə
 i	vitamin	ˈvaɪtəmən	ˈvɪtəmɪn
 i	vivid	ˈvɪvəd	ˈvɪvɪd
-i	vocabulary	voʊˈkæbjəleri	vəʊˈkæbjələri
+i	vocabulary	voʊˈkæbjəleri	vəˈkæbjələri
 i	vocal	ˈvoʊkl	ˈvəʊkl
 i	volatile	ˈvɑːlətəl	ˈvɒlətaɪl
 i	volcano	vɑːlˈkeɪnoʊ	vɒlˈkeɪnəʊ
@@ -2861,7 +2885,7 @@ i	vote	voʊt	vəʊt
 i	voting	ˈvoʊtɪŋ	ˈvəʊtɪŋ
 i	wait for	weɪt fɔːr	weɪt fɔː
 i	waiter	ˈweɪtər	ˈweɪtə
-i	wallet	ˈwɔːlət	ˈwɒlət
+i	wallet	ˈwɔːlət	ˈwɒlɪt
 i	wallpaper	ˈwɔːlpeɪpər	ˈwɔːlpeɪpə
 i	wander	ˈwɑːndər	ˈwɒndə
 i	want	wɑːnt	wɒnt
@@ -2898,12 +2922,12 @@ i	well-known	ˌwel ˈnoʊn	ˌwel ˈnəʊn
 i	well-mannered	ˌwel ˈmænərd	ˌwel ˈmænəd
 i	western	ˈwestərn	ˈwestən
 i	what	wʌt	wɒt
-i	whatever	wʌˈtevər	wɒˈtevə
+i	whatever	wʌtˈevər	wɒtˈevə
 i	whatsoever	ˌwʌtsoʊˈevər	ˌwɒtsəʊˈevə
 i	wheelchair	ˈwiːltʃer	ˈwiːltʃeə
 i	whenever	weˈnevər	weˈnevə
 i	where	wer	weə
-i	whereas	werˈæz	weərˈæz
+i	whereas	ˌwerˈæz	ˌweərˈæz
 i	whereby	werˈbaɪ	weəˈbaɪ
 i	wherever	werˈevər	weərˈevə
 i	whether	ˈweðər	ˈweðə
