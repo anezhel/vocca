@@ -184,7 +184,7 @@ button.card { width: 100%; text-align: left; }
 
 /* ── Главная ── */
 .hero { display: flex; align-items: flex-end; gap: var(--space-14); }
-.hero .t-number-hero, .hero .t-number-xl { line-height: .9; }
+.hero .t-number-xl { line-height: .9; }
 .hero > div:last-child { padding-bottom: var(--space-10); }
 .level-bar { display: flex; gap: var(--space-4); height: 44px; margin-top: var(--space-8); }
 .chart { width: 100%; height: auto; margin-top: var(--space-10); overflow: visible; }
@@ -485,8 +485,8 @@ button.card { width: 100%; text-align: left; }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
 .today-head { display: flex; align-items: flex-start; justify-content: flex-end; height: 30px; }
 /* Язык, который учат: белая капсула 24 с круглым флагом 16 и кодом; верх — на линии с верхом числа (24.12.2026: в 1,5 раза меньше, было 36 / 24) */
-.course-chip { flex: none; height: 29px; display: flex; align-items: center; gap: 6px; padding: 0 var(--space-10) 0 5px; border-radius: var(--radius-full);
-  background: var(--bg-nav); color: var(--text-primary); font-size: 13px; font-weight: 600; }
+.course-chip { flex: none; height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 11px 0 5.5px; border-radius: var(--radius-full);
+  background: var(--bg-nav); color: var(--text-primary); font-size: 14px; font-weight: 600; }
 .flag { display: block; flex: none; border-radius: 50%; background: var(--bg-surface-3); }
 .screen--today .cta-wrap { margin-top: 0; }
 .screen--today .hero--today { margin-top: -62px; margin-bottom: -10.5px; }   /* от низа цифры до плашек — 20, как от плашек до «Учить слова» (24.12.2026) */
@@ -500,6 +500,9 @@ button.card { width: 100%; text-align: left; }
 /* Лист выбора: заголовок слева, крестик справа */
 .sheet__titles { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 
+.hero--today { min-height: 108px; }
+/* от 100 слов число мельче — иначе подпись заходит под флаг языка (24.12.2026) */
+.hero--wide .t-number-xl { font-size: min(96px, calc(65vw - 157px)); }
 .hero__label { display: flex; flex-direction: column; gap: var(--space-8); padding-bottom: var(--space-8); }
 .hero__text { white-space: pre-line; } /* «Слів сьогодні» / «пройдено» — в две строки, как в 2.1 */
 .screen--today .stats .stat { border-radius: var(--radius-24); }

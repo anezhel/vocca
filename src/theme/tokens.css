@@ -173,7 +173,6 @@
 
 /* Текстовые стили Aura: класс .t-<имя> = стиль «Aura/…» в Figma */
 .t-brand-wordmark { font-weight: 900; font-size: 25px; line-height: normal; letter-spacing: -0.02em; text-transform: uppercase; }
-.t-number-hero { font-weight: 100; font-size: 132px; line-height: 124px; letter-spacing: -0.06em; }
 .t-number-xl { font-weight: 100; font-size: 120px; line-height: 112px; letter-spacing: -0.05em; }
 .t-number-l { font-weight: 100; font-size: 64px; line-height: 70px; letter-spacing: -0.04em; }
 .t-number-m { font-weight: 100; font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
