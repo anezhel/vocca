@@ -4,7 +4,7 @@ const BODY = 17;   // обычный размер текста в iOS
 const NARROW = 320;
 const BASE = 'initial-scale=1, viewport-fit=cover';
 
-export const widthFor = (screenW, body) => (body > BODY ? Math.min(screenW, Math.max(NARROW, Math.round(screenW * BODY / body))) : screenW);
+export const widthFor = (w, body) => (body > BODY ? Math.min(w, Math.max(NARROW, Math.round(w * BODY / body))) : w);
 
 function bodySize() {
   if (!CSS.supports('font', '-apple-system-body')) return BODY;
@@ -15,13 +15,19 @@ function bodySize() {
   return n || BODY;
 }
 
-export function applyTextSize(body = bodySize()) {
-  const meta = document.querySelector('meta[name="viewport"]'), w = Math.min(screen.width, screen.height), need = widthFor(w, body);
-  const next = need < w ? `width=${need}, viewport-fit=cover` : `width=device-width, ${BASE}`;
-  if (meta && meta.content !== next) meta.content = next;
+// Ширина окна в точках экрана, какой бы ширины ни была страница: поворот её меняет, а на iPad окно бывает уже экрана (Split View)
+const windowW = () => { const v = window.visualViewport; return v ? Math.round(v.width * v.scale) : screen.width; };
+
+let size = BODY, now = 0;   // now — какую ширину страницы попросили; 0 — обычная
+export function applyTextSize(body = (size = bodySize())) {
+  const meta = document.querySelector('meta[name="viewport"]'), w = windowW(), need = widthFor(w, body), next = need < w ? need : 0;
+  if (!meta || next === now || (next && now && Math.abs(next - now) < 4)) return;   // разница в пару точек — округление
+  now = next;
+  meta.content = next ? `width=${next}, viewport-fit=cover` : `width=device-width, ${BASE}`;
 }
 
 export function watchTextSize() {
   applyTextSize();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) applyTextSize(); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => applyTextSize(size));   // поворот, Split View
 }

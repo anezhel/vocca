@@ -135,7 +135,7 @@ export function useSwipe(onPrev, onNext) {
       const [x0, t0] = pts[0], [x1, t1] = pts[pts.length - 1];
       const v = t1 > t0 ? (x1 - x0) / (t1 - t0) : 0;  // px/мс за последние движения
       const go = dx > 0 ? cb.current.onPrev : cb.current.onNext;
-      const far = Math.abs(dx) > innerWidth * 0.2, flick = Math.abs(dx) > 24 && Math.abs(v) > 0.3 && Math.sign(v) === Math.sign(dx);
+      const far = Math.abs(dx) > Math.min(innerWidth, 600) * 0.2, flick = Math.abs(dx) > 24 && Math.abs(v) > 0.3 && Math.sign(v) === Math.sign(dx);
       if (go && (far || flick)) {
         busy = true;
         set(Math.sign(dx) * innerWidth, 'out');
