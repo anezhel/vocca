@@ -36,7 +36,7 @@ export default {
   today: {
     morning: 'Good morning!', day: 'Good afternoon!', evening: 'Good evening!', night: 'Good night!',
     timeTo: 'Time to review words', allDone: 'All done for today', noLevels: 'Choose word levels',
-    levelTitle: 'Your level — {lvl}', levelText: '{p}% of this level’s words learned.', noLevelTitle: 'Level not set yet', noLevelText: 'Not enough learned words yet. Your level will appear once 80% of the words of one level are learned.', yourLevel: 'your level', statLearned: 'words learned', passed: 'Words today\ndone', statStreak: '{d} in a row', statCourse: 'of course',
+    yourLevel: 'your level', statLearned: 'words learned', passed: 'Words today\ndone', statStreak: '{d} in a row', statCourse: 'of course',
     groupsSub: 'Word collections and exercises', learnedShort: 'Learned',
     about: '≈ {n} {u}', review: '{n} to review', fresh: '+{n} new',
     learnNew: 'Learn new words', learnWords: 'Learn words', myLevel: 'My level', repeatWords: 'Review words', groupsLearning: 'In progress', groupsNew: 'New', groupsDone: 'Completed', groupsOther: 'Other collections', statsRepeated: 'Words reviewed', statsLearned: 'Added to learned', statsSub: 'Stats by day',

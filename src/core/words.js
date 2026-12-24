@@ -8,6 +8,9 @@ export const wordById = (course, id) => course.byId.get(id) || progress(course.i
 
 export const variantOf = (course) => (course.variants || []).find((v) => v.id === progress(course.id).variant) || (course.variants || [])[0];
 export const ttsLang = (course) => (variantOf(course) || {}).tts || course.tts || 'en-US';
+// Флаг языка, который учат (США / Британия — по варианту): карточка курса и угол «Практики»
+const FLAGS = { us: '🇺🇸', uk: '🇬🇧', lv: '🇱🇻' };   // по варианту языка, у латышского вариантов нет — по курсу (11.12.2026)
+export const flagOf = (course) => FLAGS[(variantOf(course) || {}).id] || FLAGS[course.id] || '🌐';
 
 export const shown = (course, w) => (variantOf(course)?.id === 'uk' && w.wUk) || w.w;
 export const ipaOf = (course, w) => (variantOf(course)?.id === 'uk' && w.ipaUk) || w.ipa || '';

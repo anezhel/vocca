@@ -490,10 +490,11 @@ button.card { width: 100%; text-align: left; }
 .screen--today { padding-top: calc(env(safe-area-inset-top) + 28px); }
 .screen--today .screen__content { gap: var(--space-20); }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
-.today-head { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-12); }
+.today-head { display: flex; align-items: flex-start; justify-content: flex-end; height: 30px; }
+/* Флаг языка: белый круг 36, верх — на линии с верхом числа */
+.course-flag { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-nav); font-size: 21px; line-height: 1; }
 .today-head .title { flex: 1; min-width: 0; }
-.today-head .level-chip { flex: none; }
-.screen--today .title { margin: 0; }
+.today-head .screen--today .title { margin: 0; }
 .screen--today .cta-wrap { margin-top: 0; }
 .screen--today .hero--today { margin-top: -62px; margin-bottom: -10.5px; }   /* от низа цифры до плашек — 20, как от плашек до «Учить слова» (24.12.2026) */
 /* верх цифр — на одной линии с верхом чипа уровня (24.12.2026; было -14.5, по заголовку «Слова») */
@@ -506,12 +507,6 @@ button.card { width: 100%; text-align: left; }
 /* Лист выбора: заголовок слева, крестик справа */
 .sheet__titles { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 
-/* ── 08 · Сьогодні (18.11.2026) — чип «🔥 B1»: огонёк и уровень ── */
-.level-chip { display: inline-flex; align-items: center; gap: var(--space-4); height: 30px; padding: 0 var(--space-12) 0 var(--space-8);
-  border-radius: var(--radius-full); background: var(--bg-nav); color: var(--text-primary); white-space: nowrap; }
-.level-chip b { font-weight: 700; }
-.level-chip svg { color: #ff7758; } /* огонёк заливкой, как в 08 */
-.level-chip svg path { fill: currentColor; }
 .hero__label { display: flex; flex-direction: column; gap: var(--space-8); padding-bottom: var(--space-8); }
 .hero__text { white-space: pre-line; } /* «Слів сьогодні» / «пройдено» — в две строки, как в 2.1 */
 .screen--today .stats .stat { border-radius: var(--radius-24); }
@@ -653,8 +648,6 @@ button.card { width: 100%; text-align: left; }
 .rule-marks__en { color: var(--text-primary); }
 
 /* Модальное окно уровня на «Практика» (2.1d / 2.1e, 25.11.2026): заголовок Heading/H2 и текст Body/16 по центру, через 8, чёрные */
-.level-modal { gap: var(--space-8); }
-.level-modal p { margin: 0; color: var(--text-primary); }
 
 /* Меню слова «⋯» и сообщение об ошибке (04.12.2026; макеты 2.4d, 2.4e) */
 .report-text { width: 100%; margin: var(--space-12) 0; padding: 12px 16px; border-radius: 16px; border: 0; background: var(--bg-surface-2); color: var(--text-primary); resize: none; font-family: inherit; }

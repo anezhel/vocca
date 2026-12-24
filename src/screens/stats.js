@@ -9,7 +9,7 @@ import { Screen, Title } from '../ui/kit.js';
 // доля в процентах: 245 из 3 447 → «7%»; меньше половины процента, но не ноль → «<1%»
 export const share = (a, b) => (!a || !b ? 0 : (a / b) * 100);
 export const pctText = (v) => (v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`);
-export const wordsPerLevel = (course) => Object.fromEntries(LEVELS.map((l) => [l, course.words.filter((w) => w.lvl === l).length]));
+const wordsPerLevel = (course) => Object.fromEntries(LEVELS.map((l) => [l, course.words.filter((w) => w.lvl === l).length]));
 
 export function LevelStats({ course, title }) {
   const { byLevel } = learnedStats(course), per = wordsPerLevel(course);
