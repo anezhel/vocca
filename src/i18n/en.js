@@ -37,7 +37,7 @@ export default {
     learnWords: 'Learn words', groupsOther: 'Other collections',
     collectionsShort: 'Collections', trainerSub: '10 tasks', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
     statsLevels: 'Learned by level',
-    grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tenses', tensesSub: 'Present, Past, Future', level: 'Level {l}', trainer: 'Take a test', collections: 'Word collections', stats: 'Progress',
+    grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tense table', tensesSub: 'Present, Past, Future', level: 'Level {l}', trainer: 'Take a test', collections: 'Word collections', stats: 'Progress',
   },
   menu: {
     hideTr: 'Hide translation', showTr: 'Show translation',

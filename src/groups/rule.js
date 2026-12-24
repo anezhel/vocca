@@ -6,7 +6,7 @@
 import { html, useState } from '../../lib/preact-htm.js';
 import { tri } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
-import { Overline, Example, Note, LevelTag, FormText, Icon, cx } from '../ui/kit.js';
+import { Overline, Example, Note, LevelTag, FormText, Icon, cx, BigWord } from '../ui/kit.js';
 import relation from './relation.js';
 import DETAILS from '../content/en/rule-details.js';
 import DETAILS_LV from '../content/lv/rule-details.js';
@@ -135,7 +135,7 @@ function Steps({ item, group, m }) {
   return html`<div class="verb-stack rule rule--steps">
     <div class="card word-main">
       <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
-      <div class="t-word-xl">${item.name}</div>
+      <${BigWord} text=${item.name} />
       ${(m.tr || item.tr) && html`<div class="t-translation-m tr">${L(m.tr || item.tr)}</div>`}
       ${m.lead && html`<div class="rule-lead"><div class="t-body-16">${L(m.lead)}</div>${m.leadEx ? html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`
         : item.ex[0] && html`<${Example} ex=${item.ex[0]} hl=${[]} />`}</div>`}
@@ -171,8 +171,8 @@ function Item({ group, item }) {
     <div class="rel__pair rule-pair">
       <div class="card word-main">
         ${(item.kind || group.kind) ? html`<div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
-        <div class="t-word-xl">${item.name}</div>`
-        : html`<div class="rule-title"><div class="t-word-xl">${item.name}</div><${LevelTag} lvl=${item.lvl} size="m" /></div>`}
+        <${BigWord} text=${item.name} />`
+        : html`<div class="rule-title"><${BigWord} text=${item.name} /><${LevelTag} lvl=${item.lvl} size="m" /></div>`}
         <div class="t-translation-m tr">${L(m.tr || item.tr)}</div>
       </div>
       <${Forms} m=${m} />
@@ -182,7 +182,7 @@ function Item({ group, item }) {
   return html`<div class="verb-stack rule">
     <div class="card word-main">
       <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
-      <div class="t-word-xl">${item.name}</div>
+      <${BigWord} text=${item.name} />
       ${item.tr && html`<div class="t-translation-m tr">${L(item.tr)}</div>`}
     </div>
     ${item.forms.length > 0 && html`<div class="card card--pad rule-forms"><${Overline}>${t('grammar.forms')}</${Overline}>

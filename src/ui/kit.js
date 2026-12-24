@@ -153,6 +153,22 @@ export function trLines(s) {
 
 export const TrLines = ({ text, cap }) => trLines(text).map((x, i, a) => html`<span class="tr-line">${cap && !i ? x.charAt(0).toUpperCase() + x.slice(1) : x}${i < a.length - 1 ? ';' : ''}</span>`);
 
+// Крупное слово на карточке: если длинное слово не помещается в строку (Misunderstanding, Meklētājprogramma), шрифт уменьшается
+// ровно настолько, чтобы оно влезло и не заходило под кнопку озвучки (25.12.2026). Высота строки прежняя — карточка не прыгает.
+export function BigWord({ text, cls = 't-word-xl' }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const fit = () => {
+      const e = ref.current; if (!e) return;
+      e.style.fontSize = '';
+      if (e.scrollWidth > e.clientWidth + 1) e.style.fontSize = Math.max(18, Math.floor(parseFloat(getComputedStyle(e).fontSize) * e.clientWidth / e.scrollWidth)) + 'px';
+    };
+    fit(); addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, [text]);
+  return html`<div class=${cls} ref=${ref}>${text}</div>`;
+}
+
 export const LevelTag = ({ lvl, size }) => lvl ? html`<span class=${cx('level-tag', size && 'level-tag--' + size)} data-level=${lvl}>${lvl}</span>` : null;
 
 
