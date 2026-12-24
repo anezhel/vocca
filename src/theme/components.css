@@ -480,7 +480,7 @@ button.card { width: 100%; text-align: left; }
 
 /* 04 · отступы по макету 04i: между блоками 20, цифра и чипсы — 12 */
 /* «Практика»: от верхней линии до чипа и числа 28 — вдвое больше, чем на остальных экранах (24.12.2026) */
-.screen--today { padding-top: calc(env(safe-area-inset-top) + 28px); }
+.screen--today { padding-top: calc(env(safe-area-inset-top) + 42px); }
 .screen--today .screen__content { gap: var(--space-20); }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
 .today-head { display: flex; align-items: flex-start; justify-content: flex-end; height: 30px; }
@@ -489,7 +489,7 @@ button.card { width: 100%; text-align: left; }
   background: var(--bg-nav); color: var(--text-primary); font-size: 14px; font-weight: 600; }
 .flag { display: block; flex: none; border-radius: 50%; background: var(--bg-surface-3); }
 .screen--today .cta-wrap { margin-top: 0; }
-.screen--today .hero--today { margin-top: -62px; margin-bottom: -10.5px; }   /* от низа цифры до плашек — 20, как от плашек до «Учить слова» (24.12.2026) */
+.screen--today .hero--today { margin-top: -62px; margin-bottom: -0.5px; }   /* от низа цифры до плашек — 30 (24.12.2026; было 20) */
 /* верх цифр — на одной линии с верхом чипа уровня (24.12.2026; было -14.5, по заголовку «Слова») */
 .screen--today .today-head { position: relative; z-index: 1; }   /* чип над строкой с числом */
 
