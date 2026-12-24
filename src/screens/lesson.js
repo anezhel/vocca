@@ -6,7 +6,7 @@ import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { t, L, plural } from '../i18n/index.js';
 import { getState } from '../core/store.js';
 import { startLesson, answer, reanswer, finishLesson, learnPrefs } from '../core/session.js';
-import { wordById, shown, ipaOf, ttsLang } from '../core/words.js';
+import { wordById, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
 import { Screen, TopBar, Title, Button, SpeakButton, LevelTag, Overline, Example, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines, BigWord } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
@@ -99,7 +99,7 @@ const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 // в конце — «Порівняй» и «У чому різниця» из добірок; карточки через 16 px.
 function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPrev, onNext }) {
   const lang = ttsLang(course);
-  const word = shown(course, w);
+  const word = w.w;
   useEffect(() => { if (getState().autoplay) tts.speak(word, lang); }, [w.id]);
   const isNew = item.kind === 'new';
   // «Показувати до слова» в настройках (29.11.2026): скрытые добірки и «3 форми дієслів» в карточке слова не показываем
@@ -131,7 +131,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
         <div class="word-main__top"><${LevelTag} lvl=${w.lvl} size="m" />${!isNew && html`<${Overline}>${t('lesson.cardReview')}</${Overline}>`}</div>
         <div class="new-head"><div class="new-head__text">
           <${BigWord} text=${word.charAt(0).toUpperCase() + word.slice(1)} />
-          ${ipaOf(course, w) && html`<div class="t-label-16-regular muted">/${ipaOf(course, w)}/</div>`}</div>
+          ${w.ipa && html`<div class="t-label-16-regular muted">/${w.ipa}/</div>`}</div>
           <${SpeakButton} text=${word} lang=${lang} /></div>
         <div class="t-translation-m tr"><${TrLines} text=${L(w.tr)} cap /></div>
       </div>

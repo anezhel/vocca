@@ -4,11 +4,11 @@ import { getState, progress, update } from './store.js';
 import { dayKey, addDays, startOfWeek } from './dates.js';
 import { isLearned } from './srs.js';
 import { wordById } from './words.js';
+import { memo } from './memo.js';
 
 // total — все выученные (как в списке «Вивчені слова», вместе со словами из групп);
 // inCourse и byLevel — только слова курса (words.tsv): по ним считаются «% курсу» и полоски уровней.
-const courseIds = new WeakMap();   // id слов курса — чтобы не перебирать список на каждое слово
-const inCourseSet = (course) => { if (!courseIds.has(course)) courseIds.set(course, new Set(course.words.map((w) => w.id))); return courseIds.get(course); };
+const inCourseSet = (course) => memo(course, 'ids', () => new Set(course.words.map((w) => w.id)));
 
 export function learnedStats(course) {
   const p = progress(course.id);

@@ -13,4 +13,4 @@ const FLAGS = {
 };
 
 // Флаг курса: у английского — по варианту (США / Британия). Нет рисунка — серый круг.
-export const Flag = ({ course, size }) => html`<svg class="flag" width=${size} height=${size} viewBox="0 0 36 36" fill="none" aria-hidden="true">${FLAGS[(variantOf(course) || {}).id] || FLAGS[course.id]}</svg>`;
+export const Flag = ({ course, size, variant }) => html`<svg class="flag" width=${size} height=${size} viewBox="0 0 36 36" fill="none" aria-hidden="true">${FLAGS[variant || (variantOf(course) || {}).id] || FLAGS[course.id]}</svg>`;

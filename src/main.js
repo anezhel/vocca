@@ -3,7 +3,7 @@ import { html, render } from '../lib/preact-htm.js';
 import { CONFIG } from './config.js';
 import { getCourse, loadCourse } from './content/index.js';
 import { GROUP_TYPES } from './groups/index.js';
-import { getState, flush } from './core/store.js';
+import { getState, flush, progress } from './core/store.js';
 import { refreshWhenFree } from './core/refresh.js';
 import { watchTextSize } from './core/textsize.js';
 import { setUiLang } from './i18n/index.js';
@@ -15,7 +15,8 @@ applyTheme();
 watchTextSize();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
-loadCourse(getCourse(s.course || CONFIG.defaultCourse), GROUP_TYPES).then(() => {
+const first = getCourse(s.course || CONFIG.defaultCourse);
+loadCourse(first, GROUP_TYPES, progress(first.id).variant).then(() => {
   render(html`<${App} />`, document.getElementById('app'));
 }).catch((e) => {
   console.error(e);

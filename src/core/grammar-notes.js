@@ -3,8 +3,9 @@
 // Коды — src/content/en/grammar.tsv («ключ \t коды»), размечены tools/gram/analyze.py (spaCy) для всех примеров слов и добірок.
 // Ключ — FNV-1a 32 от предложения в нижнем регистре без [ ]; код — поля через «:», коды через «;».
 import { getCourse, fetchTable } from '../content/index.js';
+import { american } from '../content/variant.js';
 
-const norm = (s) => s.replace(/[[\]]/g, '').replace(/’/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+const norm = (s) => american(s).replace(/[[\]]/g, '').replace(/’/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 export function keyOf(s) {
   let h = 0x811c9dc5;
   for (const ch of norm(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }

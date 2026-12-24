@@ -1,5 +1,6 @@
 // Тест, общая логика (25.12.2026): вопросы по выученным словам, «Мои ошибки», уровни и объяснение ответа.
 // Вопросы по подборкам и грамматике собирает src/screens/drill.js; здесь — то, что не зависит от экрана.
+import { memo } from './memo.js';
 import { L } from '../i18n/index.js';
 import { LEVELS } from '../content/index.js';
 import { progress, update } from './store.js';
@@ -17,18 +18,16 @@ export const marked = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)].map((m) 
 // ── Похожие значения: такой вариант тоже был бы верным, поэтому в неверные его не берём ──
 const bits = (s) => low((s || '').replace(/\([^)]*\)/g, '')).split(/[;,/]/).map((x) => x.trim()).filter(Boolean);
 export const near = (a, b) => !!a && !!b && ['uk', 'ru'].some((l) => { const x = bits(a[l]); return bits(b[l]).some((y) => x.includes(y)); });
-const LINKS = new WeakMap();   // слово → слова, с которыми оно стоит на одном экране подборки (синонимы, похожие…)
-export function linked(course, w) {
-  if (!LINKS.has(course)) {
-    const m = new Map();
-    for (const g of course.groupList) if (g.type === 'relation') for (const it of g.items) {
-      const all = [it.w, ...it.targets.map((x) => x.w)].map(low).filter(Boolean);
-      for (const x of all) { if (!m.has(x)) m.set(x, new Set()); all.forEach((y) => m.get(x).add(y)); }
-    }
-    LINKS.set(course, m);
+// слово → слова, с которыми оно стоит на одном экране подборки (синонимы, похожие…)
+const links = (course) => memo(course, 'links', () => {
+  const m = new Map();
+  for (const g of course.groupList) if (g.type === 'relation') for (const it of g.items) {
+    const all = [it.w, ...it.targets.map((x) => x.w)].map(low).filter(Boolean);
+    for (const x of all) { if (!m.has(x)) m.set(x, new Set()); all.forEach((y) => m.get(x).add(y)); }
   }
-  return LINKS.get(course).get(low(w)) || new Set();
-}
+  return m;
+});
+export const linked = (course, w) => links(course).get(low(w)) || new Set();
 
 // ── Уровни: не выше следующего за тем, который человек сейчас учит (выучено меньше 60 % слов уровня) ──
 export function quizLevels(course) {

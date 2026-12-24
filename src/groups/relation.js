@@ -67,7 +67,7 @@ function load(rows, g, course) {
   return [...by.values()];
 }
 function one(r, course) {
-  const id = r.word;
+  const id = r._id || r.word;
   const targets = [1, 2, 3].map((i) => ({ w: r[`to${i}`] || '', ipa: r[`to${i}_ipa`] || '', lvl: lvlOf(r, i, r[`to${i}`], course), tr: tri(r, `to${i}`) }))
     .filter((x) => x.w || (x.tr && (x.tr.uk || x.tr.ru)));
   return {

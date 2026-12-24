@@ -6,17 +6,17 @@ import { LEVELS, exShown } from '../content/index.js';
 import { t, L } from '../i18n/index.js';
 import { progress } from '../core/store.js';
 import { status } from '../core/srs.js';
-import { shown, ttsLang, returnToLearning } from '../core/words.js';
+import { ttsLang, returnToLearning } from '../core/words.js';
 import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines } from '../ui/kit.js';
 
 const PAGE = 60;
 
-// Поиск: по английскому слову (и британскому написанию) и по переводу. Сначала точное совпадение,
+// Поиск: по английскому слову (британское находится и по-американски) и по переводу. Сначала точное совпадение,
 // потом слова, которые начинаются с введённого, потом — где введённое в начале второго слова, потом — где угодно;
 // переводы — после английских совпадений. Внутри одной группы — порядок курса (от частых слов).
 const norm = (s) => (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[’ʼ`]/g, "'").trim();
 function rank(q, w, tr) {
-  for (const raw of [w.w, w.wUk]) {
+  for (const raw of [w.w, w.us]) {
     const s = norm(raw); if (!s) continue;
     if (s === q) return 0;
     if (s.startsWith(q)) return 1;
@@ -92,7 +92,7 @@ export function Words({ course, toast }) {
   const giveBack = (w) => {
     returnToLearning(course, w.id);
     setAsk(null); redraw((n) => n + 1);
-    if (toast) toast(t('words.returned', { w: shown(course, w) }));
+    if (toast) toast(t('words.returned', { w: w.w }));
   };
   const tog = (l) => { setLevels(l === 'all' ? [] : levels.includes(l) ? levels.filter((x) => x !== l) : [...levels, l]); setShownN(PAGE); };
   const extra = levels.length + (pos !== 'all' ? 1 : 0);
@@ -120,7 +120,7 @@ export function Words({ course, toast }) {
 // Строка слова с примерами (компонент Aura/Word row expand: Collapsed / Expanded) — экран 18.
 // onReturn — только у выученных слов: кнопка «Повернути у вивчення».
 function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
-  const word = shown(course, w);
+  const word = w.w;
   return html`<div class=${cx('learned-row card', open && 'learned-row--open')}>
     <div class="learned-row__top" onClick=${onToggle}>
       <div class="word-row__text word-row__text--cols"><${LevelTag} lvl=${w.lvl} />
@@ -140,7 +140,7 @@ function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
 // Лист 04b: «Повернути у вивчення?»
 function ReturnSheet({ course, w, onClose, onYes }) {
   return html`<${Sheet} onClose=${onClose}>
-    <div class="sheet__head sheet__head--row"><div><div class="t-heading-h2">${shown(course, w)}</div><div class="t-label-15 muted">${L(w.tr)}</div></div>
+    <div class="sheet__head sheet__head--row"><div><div class="t-heading-h2">${w.w}</div><div class="t-label-15 muted">${L(w.tr)}</div></div>
       <${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} /></div>
     <p class="t-body-15 muted">${t('words.returnText')}</p>
     <${Button} variant="dark" label=${t('words.returnToLearning')} onClick=${onYes} />

@@ -13,6 +13,7 @@ import { getState, update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
 import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSheet, LevelTag, BigWord, Icon, cx } from '../ui/kit.js';
+import { memo } from '../core/memo.js';
 import { ROUND, shuffle, low, uniq, plain, marked, near, linked, byLevel, learnedWords, wordRound, askWord, noteAnswer, mistakesOf, explain } from '../core/quiz.js';
 import { Ring } from '../groups/done.js';
 
@@ -233,11 +234,9 @@ const SWAP = [['am', 'is', 'are'], ['was', 'were'], ['has', 'have', 'had'], ['do
   ['too', 'enough'], ['me', 'my', 'mine'], ['him', 'his'], ['them', 'their'], ['us', 'our'], ["isn't", "aren't"], ["doesn't", "don't"],
   ["hasn't", "haven't"], ["wasn't", "weren't"], ['been', 'being']];
 // формы глагола: неправильные — из «3 форми дієслів» (eaten → ate, eat), правильные — по окончанию (talking → talks, talked)
-let IRR = null;
-const irrOf = (course) => IRR || (IRR = new Map(course.groupList.filter((g) => g.type === 'irregular').flatMap((g) => g.items || [])
+const irrOf = (course) => memo(course, 'forms', () => new Map(course.groupList.filter((g) => g.type === 'irregular').flatMap((g) => g.items || [])
   .flatMap((v) => { const fs = uniq([v.v1, ...v.v2.split('/'), ...v.v3.split('/')].map((x) => x.trim())); return fs.map((x) => [low(x), fs]); })));
-let VOC = null;
-const vocOf = (course) => VOC || (VOC = new Set(course.words.filter((w) => w.pos === 'verb').map((w) => low(w.w))));   // только глаголы
+const vocOf = (course) => memo(course, 'verbs', () => new Set(course.words.filter((w) => w.pos === 'verb').map((w) => low(w.w))));   // только глаголы
 const C = (ch) => ch && !'aeiou'.includes(ch);
 const short = (b) => b.length <= 4 && C(b.at(-1)) && !'wxy'.includes(b.at(-1)) && !C(b.at(-2)) && C(b.at(-3));   // stop → stopping
 const sForm = (b) => (/(s|sh|ch|x|z|o)$/.test(b) ? b + 'es' : /y$/.test(b) && C(b.at(-2)) ? b.slice(0, -1) + 'ies' : b + 's');
