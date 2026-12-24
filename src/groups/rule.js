@@ -44,7 +44,7 @@ function stats(course, g) {
 }
 
 // Подробный текст правила (rule-details.js; макет 3.15, 08.12.2026): случаи с примерами (с 09.12.2026 — маркированный список одним шрифтом, без линий), четыре вида предложений, маркеры с переводом
-const ex1 = (en, tr) => ({ en, uk: tr ? tr.uk : '', ru: tr ? tr.ru : '' });
+const ex1 = (en, tr) => ({ src: true, en, uk: tr ? tr.uk : '', ru: tr ? tr.ru : '' });
 // + и − — рисуем линиями: знаки шрифта сидят ниже центра метки на ~1,5 px (09.12.2026)
 const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
   ? html`<svg class="rule-tag-ico" width="12" height="12" viewBox="0 0 12 12" aria-label=${tag}><path d=${tag === '+' ? 'M6 1v10M1 6h10' : 'M1 6h10'} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>`

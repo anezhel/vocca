@@ -357,7 +357,7 @@ button.card { width: 100%; text-align: left; }
 .quiz-review__word { display: flex; align-items: center; gap: var(--space-8); }
 
 /* ── Первый запуск ── */
-.terms { text-align: center; min-height: 34px; margin-top: 5px; }   /* место на две строки: при смене языка ничего не прыгает */
+.terms { text-align: center; min-height: 34px; white-space: pre-line; margin-top: 5px; }   /* место на две строки: при смене языка ничего не прыгает */
 .terms__link { position: relative; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .terms__link::after { content: ""; position: absolute; inset: -14px -8px; }
 .seg--tabs { margin-bottom: var(--space-16); }
@@ -961,9 +961,11 @@ button.card { width: 100%; text-align: left; }
 .start--1 { --g1: #ab8dff; --g2: #ff8fd2; --g3: #ffc592; --g4: #a9d5ff; }
 .start--2 { --g1: #ff94cb; --g2: #ffb68c; --g3: #ffe19a; --g4: #cfc0ff; }
 .start--3 { --g1: #93e3b4; --g2: #9fd6ff; --g3: #cbbcff; --g4: #e3ef86; }
+.start--4 { --g1: #8cc4ff; --g2: #b9a6ff; --g3: #ffd3ad; --g4: #a9ecd0; }
 [data-mode="dark"] .start--1 { --g1: #3f3470; --g2: #7a3a63; --g3: #6e4a33; --g4: #2f4a68; }
 [data-mode="dark"] .start--2 { --g1: #6b3355; --g2: #7a4a35; --g3: #655229; --g4: #45396e; }
 [data-mode="dark"] .start--3 { --g1: #2b5a42; --g2: #2f5270; --g3: #4a3f78; --g4: #565c27; }
+[data-mode="dark"] .start--4 { --g1: #28486b; --g2: #46397a; --g3: #6b4d34; --g4: #2b5a4a; }
 .start-steps { display: flex; gap: 6px; }
 .start-steps i { width: 28px; height: 4px; border-radius: 2px; background: var(--text-primary); opacity: .18; }
 .start-steps .on { opacity: 1; }

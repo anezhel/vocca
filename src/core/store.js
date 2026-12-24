@@ -9,6 +9,7 @@ const KEY = 'vocca:aura:v1';   // ключ прогресса не меняем 
 const fresh = () => ({
   app: 'vocca', v: 2,
   ui: 'system',
+  tr: '',                 // английский интерфейс: на какой язык переводить слова и правила — uk или ru
   appearance: 'system',   // «Тема» (21.12.2026): light · dark · system — как на телефоне
   practice: 'list',       // вид «Практики» (23.12.2026): list «Список» · mosaic «Мозаика» · lenta «Лента»
   course: null,        // какой язык учим (id пакета)

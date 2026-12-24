@@ -6,14 +6,14 @@
 import { html, useState, useEffect, useLayoutEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, PREVIEW } from '../content/index.js';
-import { t, L, UI_NAMES, num, uiLang } from '../i18n/index.js';
+import { t, L, UI_NAMES, num, uiLang, trLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
 import { Screen, Title, Button, Icon, IconButton, BigWord, cx } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 
-const STEPS = 3;
+const steps = () => (uiLang() === 'en' ? 4 : 3);   // в английском интерфейсе есть ещё шаг «на какой язык переводить»
 // Прогресс: чёрточки вместо «1 / 3» (24.12.2026)
-const Steps = ({ n }) => html`<span class="start-steps" role="img" aria-label=${`${n} / ${STEPS}`}>${Array.from({ length: STEPS }, (_, i) => html`<i key=${i} class=${cx(i < n && 'on')}></i>`)}</span>`;
+const Steps = ({ n }) => html`<span class="start-steps" role="img" aria-label=${`${n} / ${steps()}`}>${Array.from({ length: steps() }, (_, i) => html`<i key=${i} class=${cx(i < n && 'on')}></i>`)}</span>`;
 const Head = ({ n, onBack, onClose, brand }) => html`<div class="top-bar">
   ${brand ? html`<span class="t-brand-wordmark brand">Lalis</span>`
     : onClose ? html`<${IconButton} icon="close" size=${48} onClick=${onClose} label=${t('common.close')} />`
@@ -27,7 +27,7 @@ export const Check = ({ on }) => html`<span class=${cx('checkbox', on && 'checkb
 // Экран первого запуска (24.12.2026, Figma 1.1 A – 1.3 A): яркий градиент своего цвета на каждом шаге, огромное слово,
 // которое меняется вместе с выбором, заголовок по центру и варианты строками. top — цвет верхнего края: им же красим фон
 // страницы, чтобы полоса состояния iPhone продолжала градиент, а не была белой.
-const TOP = { 1: ['#ab8dff', '#3f3470'], 2: ['#ff94cb', '#6b3355'], 3: ['#93e3b4', '#2b5a42'] };
+const TOP = { 1: ['#ab8dff', '#3f3470'], 2: ['#ff94cb', '#6b3355'], 3: ['#93e3b4', '#2b5a42'], 4: ['#8cc4ff', '#28486b'] };
 // Слово, заголовок и начало списка на всех шагах на одной высоте; не поместился список — прокручивается сам, низ тает.
 // Выбранная строка видна сразу, даже если она далеко внизу.
 function StartList({ children }) {
@@ -42,14 +42,14 @@ function StartList({ children }) {
   }, []);
   return html`<div class=${cx('start-list', more && 'start-list--more')} ref=${ref} onScroll=${check}>${children}</div>`;
 }
-function Start({ n, big, main, accent, bottom, children, ...head }) {
+function Start({ n, tone = n, big, main, accent, bottom, children, ...head }) {
   useEffect(() => {
-    const dark = document.documentElement.dataset.mode === 'dark', color = TOP[n][dark ? 1 : 0];
+    const dark = document.documentElement.dataset.mode === 'dark', color = TOP[tone][dark ? 1 : 0];
     const meta = document.querySelector('meta[name="theme-color"]'), was = meta && meta.content;
     document.body.style.backgroundColor = color; if (meta) meta.content = color;
     return () => { document.body.style.backgroundColor = ''; if (meta) meta.content = was; };
   }, []);
-  return html`<${Screen} cls=${'screen--start screen--grey start--' + n} tone="none" bottom=${bottom}>
+  return html`<${Screen} cls=${'screen--start screen--grey start--' + tone} tone="none" bottom=${bottom}>
     <div class="start-bg" aria-hidden="true"></div>
     <${Head} n=${n} ...${head} />
     <div class="start-big" aria-hidden="true" key=${big}><${BigWord} text=${big} cls="t-number-xl" /></div>
@@ -68,9 +68,19 @@ export function Welcome({ go }) {
   const privacy = CONFIG.links.privacy ? html`<a href=${CONFIG.links.privacy} target="_blank" rel="noopener">${t('onboarding.privacyLink')}</a>`
     : html`<button class="terms__link" onClick=${() => go('settings-privacy')}>${t('onboarding.privacyLink')}</button>`;
   const terms = t('onboarding.terms', { privacy: '\u0002' }).split(/(\u0002)/).map((p) => (p === '\u0002' ? html`<br />${privacy}` : p.trim()));   // ссылка всегда с новой строки: на всех языках две строки
-  return html`<${Start} n=${1} brand big=${t('onboarding.hello')} main=${t('onboarding.setup')} accent=${t('onboarding.uiLang')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => go('course')} />
+  return html`<${Start} n=${1} brand big=${t('onboarding.hello')} main=${t('onboarding.setup')} accent=${t('onboarding.uiLang')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => go(uiLang() === 'en' ? 'start-tr' : 'course')} />
       <p class="t-label-12 muted terms">${terms}</p>`}>
     ${CONFIG.uiLanguages.filter((c) => c !== 'system').map((code) => html`<${StartRow} key=${code} title=${UI_NAMES[code]} on=${uiLang() === code} onClick=${() => update((st) => { st.ui = code; })} />`)}
+  </${Start}>`;
+}
+
+// 1.1c · Английский интерфейс: на какой язык переводить слова и правила (24.12.2026). Других языков переводов пока нет,
+// и человек узнаёт об этом сразу, а не посреди занятия
+export function Translations({ go, back }) {
+  const tr = trLang();
+  return html`<${Start} n=${2} tone=${4} onBack=${back} big=${tr === 'ru' ? 'RU' : 'UA'} main=${t('onboarding.trTitle')} accent=${t('onboarding.trTitle2')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.tr = tr; }); go('course'); }} />
+      <p class="t-label-12 muted terms">${t('onboarding.trNote')}</p>`}>
+    ${['uk', 'ru'].map((code) => html`<${StartRow} key=${code} title=${UI_NAMES[code]} on=${tr === code} onClick=${() => update((st) => { st.tr = code; })} />`)}
   </${Start}>`;
 }
 
@@ -83,7 +93,7 @@ export function Course({ go, back }) {
   const rows = cards.flatMap((c) => (feature('englishVariant') && c.variants ? c.variants.map((v) => ({ c, v })) : [{ c }]));
   const on = (r) => r.c.id === course && (!r.v || r.v.id === variant);
   const real = (id) => (COURSES.some((c) => c.id === id) ? id : CONFIG.defaultCourse);
-  return html`<${Start} n=${2} onBack=${back} big=${cards.find((c) => c.id === course).code} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')}
+  return html`<${Start} n=${steps() - 1} tone=${2} onBack=${back} big=${cards.find((c) => c.id === course).code} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')}
     bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); if (rows.some((r) => r.v && r.c.id === course)) progress(course).variant = variant; }); go('level'); }} />`}>
     ${rows.map((r) => html`<${StartRow} key=${r.c.id + (r.v ? r.v.id : '')} flag=${html`<${Flag} course=${r.c} variant=${r.v && r.v.id} size=${40} />`} title=${r.c.name} on=${on(r)}
       onClick=${() => { setCourse(r.c.id); if (r.v) setVariant(r.v.id); }}
@@ -97,7 +107,7 @@ export function Level({ go, back }) {
   const [pick, setPick] = useState('A');
   const levels = START.find(([k]) => k === pick)[1];
   const next = () => { update(() => { progress().levels = levels; }); paywallOrFinish(go); };
-  return html`<${Start} n=${3} onBack=${back} big=${levels[0]} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')}
+  return html`<${Start} n=${steps()} tone=${3} onBack=${back} big=${levels[0]} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')}
     bottom=${html`<${Button} label=${t('common.continue')} onClick=${next} />`}>
     ${START.map(([k]) => html`<${StartRow} key=${k} title=${t('onboarding.level' + k)} sub=${t('onboarding.level' + k + 'sub')} on=${pick === k} onClick=${() => setPick(k)} />`)}
   </${Start}>`;
@@ -120,7 +130,7 @@ export function Paywall({ go, toast }) {
   return html`<${Screen} tone="paywall" bottom=${html`<${Button} label=${t('paywall.try')} onClick=${() => { if (toast) toast(t('paywall.soon')); finish(); }} />
       <button class="link-btn paywall__free" onClick=${finish}><span class="t-title-m">${t('paywall.free')}</span><span class="t-label-13 muted">${t('paywall.freeSub')}</span></button>
       <p class="t-label-12 muted center">${t('paywall.footer')}</p>`}>
-    <${Head} n=${3} onClose=${finish} />
+    <${Head} n=${steps()} onClose=${finish} />
     <${Title} main=${t('paywall.title')} accent=${t('paywall.title2')} />
     <div class="t-overline overline">${t('paywall.with')}</div>
     <ul class="benefits">${['b1', 'b2', 'b3'].map((k) => html`<li class="t-label-15-medium"><span class="benefits__check"><${Icon} name="check" size=${14} /></span>${t('paywall.' + k)}</li>`)}</ul>

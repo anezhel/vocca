@@ -28,6 +28,7 @@ export default {
   onboarding: {
     courseTitle: 'Which language', courseTitle2: 'shall we learn?',
     hello: 'Hi', setup: 'Choose your', uiLang: 'interface language',
+    trTitle: 'Translate words', trTitle2: 'into which language?', trNote: 'Word translations and grammar rules\nwill be in this language',
     levelTitle: 'What’s your', levelTitle2: 'level?', levelA: 'Starting from zero', levelAsub: 'First words and phrases', levelB: 'I know the basics', levelBsub: 'I can keep a conversation going', levelC: 'I’m fluent', levelCsub: 'I need rare words and nuances',
     terms: 'By continuing, you accept the {privacy}', privacyLink: 'Privacy policy',
   },
@@ -85,7 +86,7 @@ export default {
     systemNote: 'System follows your phone’s language and changes with it. If the app doesn’t have that language, it uses English.',
     title: 'Profile', learning: 'Learning', sound: 'Sound', look: 'Appearance', about: 'About',
     appearance: 'Theme', theme: { system: 'System', light: 'Light', dark: 'Dark' }, colors: 'Colors', viewTitle: 'Practice layout', view: { list: 'List', mosaic: 'Mosaic', lenta: 'Ribbon' }, viewSub: { list: 'Sections expand in place', mosaic: 'Color tiles on a separate screen', lenta: 'Swipe the cards sideways' }, themeNote: 'System matches your phone and changes with it.',
-    uiLang: 'Interface language', course: 'Course', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
+    uiLang: 'Interface language', tr: 'Translations', course: 'Course', variant: 'Language variant', levels: 'Levels', relShow: 'Show with a word', relAll: 'All', relNone: 'None',
     reminderTime: 'Reminder time',
     autoplay: 'Read words aloud', off: 'Off', reminders: 'Reminders',
     report: 'Report a mistake', terms: 'Terms of use',

@@ -8,10 +8,18 @@ export const UI_NAMES = { system: { uk: 'Системна', ru: 'Системн�
 
 let code = 'uk';
 let current = uk;
+let trCode = 'uk';   // язык переводов слов, примеров и правил: uk или ru
 // 'system' — язык телефона, если он есть среди языков интерфейса, иначе английский (10.12.2026)
 export const systemLang = () => { const d = (navigator.language || '').slice(0, 2); return UI[d] ? d : 'en'; };
-export const setUiLang = (c) => { if (c === 'system') c = systemLang(); code = UI[c] ? c : 'uk'; current = UI[code]; document.documentElement.lang = code; };
+// tr — язык переводов для английского интерфейса (24.12.2026): слова и правила переведены на украинский и русский.
+// В украинском и русском интерфейсе переводы на языке интерфейса.
+export const setUiLang = (c, tr) => {
+  if (c === 'system') c = systemLang();
+  code = UI[c] ? c : 'uk'; current = UI[code]; document.documentElement.lang = code;
+  trCode = code === 'en' ? (tr === 'ru' ? 'ru' : 'uk') : code;
+};
 export const uiLang = () => code;
+export const trLang = () => trCode;
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
 
@@ -24,10 +32,11 @@ export function t(path, vars) {
   return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
 }
 
-// Текст из объекта { uk, ru } на языке интерфейса
+// Текст из объекта { uk, ru, en } на языке интерфейса; нет английского — на языке переводов.
+// src — это слово или пример с переводами: в en лежит сам исходный текст, а не перевод (tri в content/index.js)
 export const L = (obj, vars) => {
   if (!obj) return '';
-  let s = typeof obj === 'string' ? obj : obj[code] || obj.uk || obj.ru || obj.en || '';
+  let s = typeof obj === 'string' ? obj : (obj.src ? '' : obj[code]) || obj[trCode] || obj.uk || obj.ru || obj.en || '';
   if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
   return s;
 };
@@ -44,6 +53,5 @@ export function plural(n, key) {
 }
 export const pn = (n, key) => `${num(n)}\u00a0${plural(n, key)}`;
 
-// 1240 → «1 240»
-export const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-
+// 1240 → «1 240», по-английски — 1,240
+export const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, code === 'en' ? ',' : '\u00a0');

@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, LEVELS } from '../content/index.js';
-import { t, L, UI_NAMES, pn } from '../i18n/index.js';
+import { t, L, UI_NAMES, pn, uiLang, trLang } from '../i18n/index.js';
 import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
@@ -24,6 +24,8 @@ let fromSub = false;   // вернулись со страницы настро�
 const SECTIONS = [
   ['learning', [
     { id: 'uiLang', icon: 'globe', value: (s) => L(UI_NAMES[s.ui]), pick: () => CONFIG.uiLanguages.map((c) => ({ value: c, label: L(UI_NAMES[c]) })), get: (s) => s.ui, put: (v) => set((s) => { s.ui = v; }) },
+    // английский интерфейс: язык переводов слов и правил (24.12.2026)
+    { id: 'tr', icon: 'chat', show: () => uiLang() === 'en', value: () => UI_NAMES[trLang()], pick: () => ['uk', 'ru'].map((c) => ({ value: c, label: UI_NAMES[c] })), get: () => trLang(), put: (v) => set((s) => { s.tr = v; }) },
     { id: 'course', icon: 'cards', value: (s, c) => c.name, pick: () => COURSES.map((c) => ({ value: c.id, label: c.name })), get: (s) => s.course, put: (v) => set((s) => { s.course = v; }) },
     // «Варіант мови / Вариант языка» — без названия языка и без подписи (10.12.2026)
     { id: 'variant', icon: 'chat', show: (c) => feature('englishVariant') && (c.variants || []).length > 1, value: (s, c) => L(variantOf(c).name),

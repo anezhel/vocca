@@ -11,7 +11,7 @@ import { tts } from './core/tts.js';
 import { initHaptics } from './core/haptics.js';
 import { setUiLang, t } from './i18n/index.js';
 import { Nav, Toast, Button } from './ui/kit.js';
-import { Welcome, Course, Paywall, Level } from './screens/onboarding.js';
+import { Welcome, Course, Paywall, Level, Translations } from './screens/onboarding.js';
 import { Today } from './screens/today.js';
 import { Topics, TopicList, practiceView } from './screens/topics.js';
 import { Lesson } from './screens/lesson.js';
@@ -24,6 +24,7 @@ import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
 export const ROUTES = {
   welcome: Welcome, course: Course,                   // 1.1–1.2 первый запуск (дизайн v2, 18.11.2026)
   level: Level, // 1.3 (24.12.2026)
+  'start-tr': Translations, // 1.1c — только в английском интерфейсе (24.12.2026)
   paywall: Paywall, // скрыт, пока нет оплаты (features.paywall)
   today: Today, lesson: Lesson,                                       // 2.1 «Практика», 2.3–2.5 занятие (2.2 «Що тренуємо» убран 22.12.2026)
   topics: Topics, topic: TopicList,                                   // 2.1d–2.1g «Подборки» и «Грамматика»: плитки, списки (23.12.2026)
@@ -39,7 +40,7 @@ export const ROUTES = {
   'settings-about': AboutPage, 'settings-privacy': PrivacyPage,       // блок «Lalis» (10.12.2026)
 };
 
-const START = ['welcome', 'course', 'level', 'settings-privacy'];
+const START = ['welcome', 'start-tr', 'course', 'level', 'settings-privacy'];
 // Пока слова скачиваются. Долго (слабая связь) — объясняем, что происходит
 function Loading({ failed, retry }) {
   const [slow, setSlow] = useState(false);
@@ -73,7 +74,7 @@ export function App() {
   useEffect(() => tts.onChange(force), []);
   useEffect(() => { refreshFreezes(); initHaptics(); }, []);
   const s = getState();
-  setUiLang(s.ui);
+  setUiLang(s.ui, s.tr);
   useEffect(applyTheme, [s.appearance, s.practice]);
 
   const course = getCourse(s.course || CONFIG.defaultCourse);
