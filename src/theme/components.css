@@ -158,8 +158,6 @@ button.card { width: 100%; text-align: left; }
   color: var(--text-secondary); -webkit-tap-highlight-color: transparent; }
 .nav__tab svg { display: block; }
 .nav__label { font-size: 12px; font-weight: 500; line-height: 14px; white-space: nowrap; }
-/* четыре вкладки («Лента»): подписи мельче, чтобы «Налаштування» помещалось */
-.nav--4 .nav__label { font-size: 11px; letter-spacing: -0.02em; }
 .nav__bubble { position: absolute; left: 0; top: 0; border-radius: var(--radius-full); overflow: hidden; pointer-events: none;
   background: var(--nav-active-bg); will-change: transform; }
 .nav__lens .nav__tab { color: var(--nav-active); }
@@ -488,6 +486,8 @@ button.card { width: 100%; text-align: left; }
 .screen--center .done { padding-top: 0; }
 
 /* 04 · отступы по макету 04i: между блоками 20, цифра и чипсы — 12 */
+/* «Практика»: от верхней линии до чипа и числа 28 — вдвое больше, чем на остальных экранах (24.12.2026) */
+.screen--today { padding-top: calc(env(safe-area-inset-top) + 28px); }
 .screen--today .screen__content { gap: var(--space-20); }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
 .today-head { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-12); }
