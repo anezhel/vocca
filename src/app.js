@@ -10,7 +10,7 @@ import { refreshFreezes } from './core/stats.js';
 import { tts } from './core/tts.js';
 import { initHaptics } from './core/haptics.js';
 import { setUiLang, t } from './i18n/index.js';
-import { Nav, Toast } from './ui/kit.js';
+import { Nav, Toast, Button } from './ui/kit.js';
 import { Welcome, Course, Paywall, Level } from './screens/onboarding.js';
 import { Today } from './screens/today.js';
 import { Topics, TopicList, practiceView } from './screens/topics.js';
@@ -38,6 +38,15 @@ export const ROUTES = {
   'settings-pick': PickPage, 'settings-reminder': ReminderPage, 'settings-report': ReportPage,   // 4.2f–4.2h (09.12.2026)
   'settings-about': AboutPage, 'settings-privacy': PrivacyPage,       // блок «Lalis» (10.12.2026)
 };
+
+const START = ['welcome', 'course', 'level', 'settings-privacy'];
+// Пока слова скачиваются. Долго (слабая связь) — объясняем, что происходит
+function Loading({ failed, retry }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const id = setTimeout(() => setSlow(true), 2500); return () => clearTimeout(id); }, []);
+  return html`<div class="loading" role="status"><span class="t-brand-wordmark">Lalis</span>${failed ? html`<p class="t-body-16">${t('error')}</p><${Button} variant="dark" label=${t('retry')} onClick=${retry} />`
+    : html`<i class="loading__bar"></i>${slow && html`<p class="t-label-14 muted">${t('loadingNote')}</p>`}`}</div>`;
+}
 
 let current = null;
 // Вкладки меню. «Групи» убраны из меню 16.11.2026: группы — на главной (блоки «В процесі», «Нові», «Пройдені»).
@@ -71,17 +80,20 @@ export function App() {
   current = course;
   const variant = progress(course.id).variant;   // «США» или «Британия»: смена загружает слова заново
   const [loading, setLoading] = useState(!isLoaded(course, variant));
-  useEffect(() => {
+  const [failed, setFailed] = useState(false);
+  const fetchCourse = () => {
+    setFailed(false);
     if (isLoaded(course, variant)) return;
     setLoading(true);
-    // не загрузился (нет интернета) — остаёмся на прежнем языке, прогресс обоих языков на месте
-    loadCourse(course, GROUP_TYPES, variant).then(() => setLoading(false)).catch((e) => {
+    // не загрузился (нет интернета) — остаёмся на прежнем языке, прогресс обоих языков на месте; первый запуск — кнопка «Повторить»
+    loadCourse(course, GROUP_TYPES, variant).then(() => { setLoading(false); force(); }).catch((e) => {
       console.warn('lalis: course', course.id, e);
-      if (course.loaded) { update(() => { progress(course.id).variant = course.variant; }); setLoading(false); toast(errorText()); return; }
+      if (course.loaded) { update(() => { progress(course.id).variant = course.variant; }); setLoading(false); toast(t('error')); return; }
       const old = COURSES.find((c) => c.loaded);
-      if (old) { update((st) => { st.course = old.id; }); setLoading(false); toast(errorText()); }
+      if (old) { update((st) => { st.course = old.id; }); setLoading(false); toast(t('error')); } else setFailed(true);
     });
-  }, [course.id, variant]);
+  };
+  useEffect(fetchCourse, [course.id, variant]);
   useEffect(() => { if (course.loaded) moveRenamed(course); }, [course.id, loading]);
 
   const [stack, setStack] = useState(() => [{ name: s.onboarded && s.course ? 'today' : 'welcome', n: 0 }]);
@@ -109,7 +121,9 @@ export function App() {
     return () => document.removeEventListener('pointerdown', off, true);
   }, [msg]);
   useEffect(() => { setBusy(!isTab || !s.onboarded); }, [route.name, s.onboarded]);
-  if (loading || !isLoaded(course, variant)) return html`<div class="loading"><span class="t-brand-wordmark">Lalis</span></div>`;
+  // Первый запуск словам не мешает: шаги 1.1–1.3 открываются сразу, слова в это время скачиваются
+  const ready = !loading && isLoaded(course, variant);
+  if (!ready && !(START.includes(route.name) && !s.onboarded)) return html`<${Loading} failed=${failed} retry=${fetchCourse} />`;
   const Screen = ROUTES[route.name] || Today;
   // Тост — ПЕРВЫМ и в постоянной обёртке: иначе при смене экрана Preact переставляет его узел в DOM, и CSS-анимация
   // проигрывается заново («Уже знаю» открывался снова на следующем слове, 21.12.2026)
@@ -119,5 +133,3 @@ export function App() {
     <${Screen} key=${route.name + route.n} course=${course} route=${route} go=${go} back=${back} toast=${toast} />
     ${isTab && s.onboarded && html`<${Nav} active=${route.name} onNav=${go} tabs=${tabs()} />`}`;
 }
-
-export const errorText = () => t('error');

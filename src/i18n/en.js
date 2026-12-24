@@ -93,7 +93,7 @@ export default {
     resetYes: 'Reset', version: 'Lalis {v} · free version', noVoice: 'There is no voice for {lang} on this device — words will have no sound.',
   },
   nav: { today: 'Practice', stats: 'Progress', words: 'Words', groups: 'Groups', settings: 'Profile' },
-  error: 'Lalis: couldn’t load the words. Check your internet connection and open the app again.',
+  error: 'Couldn’t load the words. Check your internet connection and try again.', retry: 'Try again', loadingNote: 'Loading the words. It takes this long only the first time.',
   grammar: { scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
   pl: {
     collections: ['collection', 'collections', 'collections'], topics: ['topic', 'topics', 'topics'],
