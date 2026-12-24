@@ -283,6 +283,9 @@ button.card { width: 100%; text-align: left; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--bg-inverse); }
 .dots i.on { background: var(--bg-inverse); }
 
+/* Для VoiceOver: текст есть, но его не видно */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Тест: варианты ответа */
 .screen--drill .screen__content { gap: var(--space-16); }
 .drill-opts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
@@ -293,9 +296,6 @@ button.card { width: 100%; text-align: left; }
 .dopt--wrong { background: var(--tint-coral); border-color: transparent; color: var(--text-on-pastel); }
 .dopt--dim { background: var(--bg-surface-2); border-color: transparent; color: var(--text-tertiary); }
 .drill-opts--list { grid-template-columns: 1fr; }   /* длинные варианты (значения, фразы) — в столбик */
-.drill-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }   /* В · пары: два столбика */
-.drill-pairs__col { display: flex; flex-direction: column; gap: var(--space-8); }
-.dopt--sel { background: var(--tint-lavender); border-color: var(--border-strong); }
 
 /* ── Тест (25.12.2026, Figma 3.28–3.32) ── */
 .tile--coral { --tile: var(--tint-coral); }
@@ -306,21 +306,10 @@ button.card { width: 100%; text-align: left; }
 .quiz-marks .ok { background: var(--bg-meter); }
 .quiz-marks .err { background: var(--quiz-err); }
 .screen--quiz .screen__content { padding-bottom: var(--quiz-sheet, 0px); }
-.quiz-card { min-height: 200px; padding: var(--space-20) var(--space-20) 22px; border-radius: var(--radius-28); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-14); }
-.quiz-card--low { min-height: 0; }
-.quiz-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: 20px; }
-.quiz-card__main { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-12); }
-.quiz-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.quiz-card { min-height: 176px; padding: var(--space-24) var(--space-20); border-radius: var(--radius-28); box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; }
+.quiz-card__top { display: flex; align-items: center; gap: var(--space-8); margin-bottom: 6px; }   /* уровень — над предложением (24.12.2026) */
 .quiz-sentence { line-height: 1.2; overflow-wrap: break-word; }
 .quiz-fill { color: var(--quiz-ok); }
-/* 3.33 · 3 формы глагола: строки V1 — V3, пустые места — цветные плашки; ошибка зачёркнута, рядом верная форма */
-.vforms { display: flex; flex-direction: column; margin-bottom: var(--space-8); }
-.vforms__row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-12); min-height: 49px; padding: var(--space-8) 0; box-sizing: border-box; }
-.vforms__row + .vforms__row { border-top: 1px solid var(--border-muted); }
-.vforms__row:first-child { padding-top: 0; min-height: 40px; } .vforms__row:last-child { padding-bottom: 0; min-height: 41px; }
-.vforms__row .verb-form__tag { margin-top: 0; min-width: 27px; }
-.vforms__slot { min-width: 108px; height: 32px; padding: 0 var(--space-12); border-radius: var(--radius-12); background: var(--bg-surface-2); font: inherit; letter-spacing: inherit; text-align: left; box-sizing: border-box; transition: background .2s; }
-.vforms__slot--next { background: var(--tint-lavender); }
 .screen--quiz .dopt { border-color: var(--border-default); }
 .screen--quiz .dopt--correct, .screen--quiz .dopt--wrong { border-color: transparent; }
 .quiz-sheet { position: fixed; z-index: 20; bottom: 0; left: 50%; width: 100%; max-width: 430px; translate: -50% 0; box-sizing: border-box; padding: var(--space-20) var(--layout-screen-x) calc(env(safe-area-inset-bottom) + 28px);

@@ -1,7 +1,7 @@
 // Тип группы «relation»: слово и связанные слова (синонимы, антонимы, ложные друзья, идиомы, фразовые глаголы…).
 // Экраны 3.1–3.10 (раньше 11, 19–27). Одна строка таблицы = один экран. Колонки описаны в начале каждой таблицы.
 import { html } from '../../lib/preact-htm.js';
-import { tri, tr3 } from '../content/index.js';
+import { tri, tr3, fakesOf } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
@@ -75,7 +75,7 @@ function one(r, course) {
     tr: tr3(r),
     literal: tr3(r, 'literal', nl),   // «Дослівно:¶«…»» — значение с новой строки (26.11.2026)
     hint: tr3(r, 'hint'),
-    targets, ex: rowSlots([1, 2, 3, 4].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en), targets, r.word, course && course.inflected),   // до 4 примеров: по одному на каждое слово экрана
+    targets, ex: rowSlots([1, 2, 3, 4].map((i) => ({ ...tri(r, 'ex' + i), fakes: r['fakes' + i] && fakesOf(r['fakes' + i]) })).filter((x) => x.en), targets, r.word, course && course.inflected),   // до 4 примеров: по одному на каждое слово экрана
     // пояснение: ¶ в таблице — новая строка (каждое слово, о котором рассказываем, — с новой строки; 20.11.2026)
     note: tr3(r, 'note', nl),
   };

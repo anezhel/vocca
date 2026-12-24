@@ -50,6 +50,15 @@ export const tr3 = (r, base = '', f = (s) => s) => {
   return uk || ru ? { uk: f(uk || ru), ru: f(ru || uk), en: f(en) } : null;
 };
 
+// Неверные варианты для теста: «am, are, be» (rule-test.tsv и колонки fakes1–fakes4 в подборках)
+export const fakesOf = (s) => (s || '').split(',').map((x) => x.trim()).filter(Boolean);
+// Тест по грамматике: название правила → предложения с пропуском
+function testsBy(rows) {
+  const by = new Map();
+  for (const r of rows) { if (!by.has(r.rule)) by.set(r.rule, []); by.get(r.rule).push({ ...tri(r, 'ex'), fakes: fakesOf(r.fakes) }); }
+  return by;
+}
+
 function wordFromRow(r, seen) {
   let id = r.id || r._id || r.word;
   while (seen.has(id)) id += '+';
@@ -89,6 +98,7 @@ async function load(course, groupTypes, variant) {
     .sort((a, b) => (b.g.type === 'irregular') - (a.g.type === 'irregular'));
   // Собираем отдельно и подставляем курсу целиком в конце: пока грузится новый вариант, старый не портится
   const next = Object.create(course), seen = new Set(), items = new Map();
+  const tests = table(course.files.tests).catch((e) => { console.warn('lalis: tests', e); return []; });
   next.words = (await table(course.files.words)).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
   next.byId = new Map(next.words.map((w) => [w.id, w]));
   next.byText = new Map();
@@ -103,6 +113,6 @@ async function load(course, groupTypes, variant) {
   if (course.wait && course.wait.variant !== variant) return course;   // пока грузили, выбрали другой вариант
   items.forEach((list, g) => { g.items = list; });
   const groupList = course.groups ? course.groups.filter((g) => items.has(g) && items.get(g).length) : [];
-  Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, groupList, loaded: true, variant });
+  Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, tests: testsBy(await tests), groupList, loaded: true, variant });
   return course;
 }
