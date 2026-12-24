@@ -16,9 +16,17 @@ a { color: inherit; }
 hr { border: 0; border-top: 1px solid var(--border-muted); margin: 0; width: 100%; }
 svg { flex: none; }
 
-#app { max-width: 430px; margin: 0 auto; min-height: 100dvh; position: relative; overflow-x: clip; }
+/* Колонка с содержимым: телефон — 430, планшет — 600 (24.12.2026). Фон, пятна и ленты — на всю ширину экрана.
+   --side — поле от края экрана до содержимого; --side-vw — то же, когда считаем изнутри колонки */
+:root { --col: 430px; }
+@media (min-width: 700px) { :root { --col: 600px; } .screen--start { --col: 480px; } }
+:root, .screen--start {
+  --side: max(var(--layout-screen-x), calc((100% - var(--col)) / 2 + var(--layout-screen-x)));
+  --side-vw: max(var(--layout-screen-x), calc((100vw - var(--col)) / 2 + var(--layout-screen-x)));
+}
+#app { min-height: 100dvh; position: relative; overflow-x: clip; }
 
-.screen { position: relative; min-height: 100dvh; padding: calc(env(safe-area-inset-top) + 14px) var(--layout-screen-x) 40px; }
+.screen { position: relative; min-height: 100dvh; padding: calc(env(safe-area-inset-top) + 14px) var(--side) 40px; }
 .screen--bar { padding-bottom: calc(var(--layout-content-bottom) + env(safe-area-inset-bottom)); }
 .screen--tab { padding-bottom: calc(84px + max(16px, env(safe-area-inset-bottom))); }
 .screen__content { position: relative; display: flex; flex-direction: column; gap: var(--space-14); }
@@ -40,8 +48,8 @@ svg { flex: none; }
    раньше 28 и сплошной к 35 % — текст под кнопками было видно слишком ярко */
 .bottom-bar {
   --bar-bg: var(--bg-page);
-  position: fixed; z-index: 20; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px;
-  padding: var(--space-56, 56px) var(--layout-screen-x) calc(env(safe-area-inset-bottom) + 20px);
+  position: fixed; z-index: 20; bottom: 0; left: 0; width: 100%;
+  padding: var(--space-56, 56px) var(--side) calc(env(safe-area-inset-bottom) + 20px);
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bar-bg) 80%, transparent) 30%, var(--bar-bg) 42%);
   display: flex; flex-direction: column; gap: var(--space-10);
 }
