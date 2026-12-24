@@ -1,6 +1,6 @@
 // Экран 2.1 «Практика» (вкладка; до 18.11.2026 — «Сьогодні»): сколько слов пройдено сегодня и минут, цель на день,
 // три плитки (дні поспіль · вивчено слів · % курсу), «Вчити слова» → 2.2 «Що тренуємо», «Добірки слів» / «Граматика» — плитки или ленты (topics.js),
-// карточка «Статистика» — доля выученных слов по уровням.
+// карточка «Статистика» — доля выученных слов по уровням (stats.js; в «Ленте» — отдельная вкладка).
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { feature } from '../config.js';
 import { LEVELS } from '../content/index.js';
@@ -12,6 +12,7 @@ const LEVEL_DONE = 0.8;   // доля выученных слов уровня, 
 import { learnedStats, streak, todayStats } from '../core/stats.js';
 import { Screen, Button, Icon, Stat, Modal, cx, SpringButton } from '../ui/kit.js';
 import { topicsOf, practiceView, Rail, tensesTile } from './topics.js';
+import { LevelStats, share, pctText, wordsPerLevel } from './stats.js';
 import { PracticeList } from './practice-list.js';
 
 // Вид «Практика» при возврате: открыли подборку, вернулись — прокрутка, место в лентах и раскрытые списки те же. Помним для этой «Практика»
@@ -33,10 +34,7 @@ export function Today({ course, go, route = {} }) {
   // кнопка всегда «Вчити слова» (просьба дизайнера, 10.12.2026; раньше после цели дня — «Вчити ще»)
   const main = html`<${Button} spring="soft" cls="btn--center" label=${t('today.learnWords')} onClick=${() => go('lesson', { prefs: learnPrefs(course), n: Date.now() })} />`;
   const totalWords = course.words.length;
-  // доля в процентах: 245 из 3 447 → «7%»; меньше половины процента, но не ноль → «<1%»
-  const share = (a, b) => (!a || !b ? 0 : (a / b) * 100);
-  const pctText = (v) => (v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`);
-  const perLevel = Object.fromEntries(LEVELS.map((l) => [l, course.words.filter((w) => w.lvl === l).length]));
+  const perLevel = wordsPerLevel(course);
   // Чип «🔥 A2» (решение дизайнера, 25.11.2026): самый высокий уровень, где в «Вивчено» не меньше 80 % слов уровня
   // (A1 100 % и A2 80 % → A2). Ни один уровень не дошёл до 80 % — «0». Раньше: уровень по тесту или самый высокий из выбранных, по нажатию — лист «Обери рівні».
   const me = [...LEVELS].reverse().find((l) => perLevel[l] && learned.byLevel[l] / perLevel[l] >= LEVEL_DONE) || null;
@@ -78,15 +76,7 @@ export function Today({ course, go, route = {} }) {
         .map((r) => (kind === 'list' ? html`<${PracticeList} key=${r.section} ...${r} course=${course} go=${open} mem=${view.list} onChange=${() => force((x) => x + 1)} />`
           : html`<${Row} key=${r.section} ...${r} onClick=${() => open('topics', { section: r.section })} />`))}
       ${hasTenses && html`<${Row} icon="clock" tone="pink" title=${t('today.tenses')} sub=${tensesSub} onClick=${() => openTenses(course, open)} />`}</div>`}
-    <div class="card learned-levels">
-      <div class="learned-levels__top"><span class="t-label-16-strong">${t('today.stats')}</span></div>
-      <div class="level-bars">${LEVELS.map((l) => {
-        const v = share(learned.byLevel[l], perLevel[l]);
-        return html`<div key=${l} class="level-bars__row"><span class="t-label-13-strong level-bars__lvl">${l}</span>
-          <span class="level-bars__track">${v > 0 && html`<i data-level=${l} style=${`width:${Math.max(v, 8)}%`}></i>`}</span>
-          <span class="t-label-13-strong level-bars__pct">${pctText(v)}</span></div>`;
-      })}</div>
-    </div>
+    ${/* в «Ленте» статистика — на своей вкладке (24.12.2026) */ kind !== 'lenta' && html`<${LevelStats} course=${course} title=${t('today.stats')} />`}
   </${Screen}>`;
 }
 

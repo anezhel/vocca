@@ -42,6 +42,7 @@ export default {
     learnNew: 'Learn new words', learnWords: 'Learn words', myLevel: 'My level', repeatWords: 'Review words', groupsLearning: 'In progress', groupsNew: 'New', groupsDone: 'Completed', groupsOther: 'Other collections', statsRepeated: 'Words reviewed', statsLearned: 'Added to learned', statsSub: 'Stats by day',
     learn: 'Learn words', learnMore: 'Learn more', chooseLevels: 'Choose levels',
     collectionsShort: 'Collections', trainerSub: '10 tasks', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
+    statsLevels: 'Learned by level',
     repeatLearning: 'Review words I’m learning', moreNew: '{n} more new words', grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tenses', tensesSub: 'Present, Past, Future', level: 'Level {l}', trainer: 'Test yourself', trainerSoon: 'Tests are coming soon', collections: 'Word collections', stats: 'Statistics',
     repeated: '{n} reviewed', freshDone: '{n} new',
     learned: 'Words learned', forecast: 'Review forecast', forecastSub: 'Words to review by day', days: '{n} days',

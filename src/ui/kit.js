@@ -591,7 +591,7 @@ export const Note = ({ text, noEx }) => {
 // его можно тянуть пальцем — вкладка выбирается, когда палец отпущен. Нажатие на вкладку — обычный click.
 // Движение — пружина в requestAnimationFrame; стили пишутся прямо в DOM, без перерисовки на каждом кадре.
 // «Групи» в меню нет с 16.11.2026. С 18.11.2026 (Aura/Tab bar v2): в капсуле «Практика · Слова» (до 18.11.2026 — «Сьогодні»);
-// третья вкладка — «Статистика» (19.11.2026, раньше «Прогрес»), пока скрыта: CONFIG.features.statsTab. Капсула — на ширину контента. С 19.11.2026 «Налаштування» — внутри капсулы, справа: иконка без подписи в сером круге 56 px. Пузырёк к нему
+// третья вкладка — «Статистика» (19.11.2026, раньше «Прогрес»), есть только в виде «Лента» (24.12.2026). Капсула — на ширину контента. С 19.11.2026 «Налаштування» — внутри капсулы, справа: иконка без подписи в сером круге 56 px. Пузырёк к нему
 // не едет (ездит только между вкладками): когда открыты настройки, пузырька нет, а круг становится розовым, цвета пузырька.
 // С 10.12.2026 «Налаштування» — обычная третья вкладка с подписью: пузырёк ездит и к ней (во всех направлениях, как между «Практикою» и «Словами»).
 const TABS = [['today', 'bolt'], ['words', 'cards'], ['stats', 'chart'], ['settings', 'settings']];
@@ -663,7 +663,7 @@ export function Nav({ active, onNav, tabs }) {
   useEffect(() => { const s = st.current; if (s && s.goTo && !s.pressed && idx >= 0) s.goTo(idx); }, [idx]);
 
   return html`<div class="nav-dock">
-    <nav class=${cx('nav', idx < 0 && 'nav--none', hasSet && 'nav--set')} ref=${barRef} aria-label="menu" style=${`--tabs:${items.length}`}>
+    <nav class=${cx('nav', idx < 0 && 'nav--none', hasSet && 'nav--set', items.length > 3 && 'nav--4')} ref=${barRef} aria-label="menu" style=${`--tabs:${items.length}`}>
       <div class="nav__row">${items.map(([name, icon]) => html`<button key=${name} class="nav__tab" aria-current=${active === name ? 'page' : null}
         onClick=${() => tap(name)}><${Icon} name=${icon} size=${24} /><span class="nav__label">${t('nav.' + name)}</span></button>`)}
         ${hasSet && html`<button class=${cx('nav__set', active === 'settings' && 'is-active')} aria-label=${t('nav.settings')}
