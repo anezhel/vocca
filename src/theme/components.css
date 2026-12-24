@@ -876,11 +876,11 @@ button.card { width: 100%; text-align: left; }
 .rail { display: flex; gap: var(--space-10); margin: 0 calc(var(--layout-screen-x) * -1); padding: 0 var(--layout-screen-x); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;   /* overflow-y: hidden — ряд не двигается по вертикали */
   scroll-snap-type: x mandatory; scroll-padding: 0 var(--layout-screen-x); scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
-.tile--big { flex: none; width: min(286px, calc(100vw - 104px)); min-height: 170px; gap: 18px; padding: var(--space-20); border-radius: var(--radius-28); scroll-snap-align: start; box-shadow: none; }
+.tile--big { flex: none; width: min(286px, calc(100vw - 104px)); min-height: 164px; gap: 18px; padding: var(--space-20); border-radius: var(--radius-28); scroll-snap-align: start; box-shadow: none; }
 .tile--big .tile__icon { width: 48px; height: 48px; }
 .tile--big .tile__lvl { font-size: 40px; line-height: 48px; }
 .tile--big .tile__title { font-size: 18px; line-height: 22px; font-weight: 500; }
-.tile--big .tile__text { gap: 2px; }
+.tile--big .tile__top { margin-bottom: -4px; }   /* иконка → название 14, уточнение → линия 18 (24.12.2026) */
 .tile__go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; }
 
 /* ── Вид «Список»: разделы раскрываются на «Практике» (practice-list.js) ── */
