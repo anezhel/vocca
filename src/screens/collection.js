@@ -99,7 +99,7 @@ export function Collection({ course, route, go, back, toast }) {
         options=${queue.map((x, i) => ({ value: x.item.id, label: (tabLabels && tabLabels[i]) || x.item.name }))} />`}`
     : one ? html`<${TopBar} onClose=${back} />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye=${!rules} />`}
     <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} />
-    ${/* «Проверь себя» внизу каждой страницы теории (24.12.2026): 10 заданий по теме; у времён — по выбранному времени */
+    ${/* «Пройти тест» внизу каждой страницы теории (24.12.2026): 10 заданий по теме; у времён — по выбранному времени */
     rules && (course.topics || []).some((x) => x.id === cur.g.topic && x.section !== 'words') && html`<button class="trainer-btn t-label-16-strong" onClick=${() => go('drill', { topic: cur.g.topic })}>${t('today.trainer')}</button>`}
   </${Screen}>`;
 }

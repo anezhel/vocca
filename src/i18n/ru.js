@@ -36,7 +36,7 @@ export default {
     learnWords: 'Учить слова', groupsOther: 'Другие подборки',
     collectionsShort: 'Подборки', trainerSub: '10 заданий', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',
     statsLevels: 'Выучено по уровням',
-    grammar: 'Грамматика', grammarSub: 'Правила и упражнения', tenses: 'Времена', tensesSub: 'Present, Past, Future', level: 'Уровень {l}', trainer: 'Проверь себя', collections: 'Подборки слов', stats: 'Прогресс',
+    grammar: 'Грамматика', grammarSub: 'Правила и упражнения', tenses: 'Времена', tensesSub: 'Present, Past, Future', level: 'Уровень {l}', trainer: 'Пройти тест', collections: 'Подборки слов', stats: 'Прогресс',
   },
   menu: {
     hideTr: 'Скрыть перевод', showTr: 'Показать перевод',
