@@ -104,9 +104,8 @@ export function Rail({ course, section, title, go, rail, first }) {
   useEffect(() => { if (rail[section]) ref.current.scrollLeft = rail[section]; }, []);
   const tiles = tilesOf(course, section);
   if (!tiles.length) return null;
-  const titled = feature('railTitles');
-  return html`<section class=${cx('rail-wrap', !titled && 'rail-wrap--bare')} aria-label=${title}>
-    ${titled && html`<h2 class="t-title-l rail-title">${title}</h2>`}
+  return html`<section class="rail-wrap" aria-label=${title}>
+    ${feature('railTitles') && html`<h2 class="t-title-l rail-title">${title}</h2>`}
     <div class="rail" ref=${ref} onScroll=${(e) => { rail[section] = e.currentTarget.scrollLeft; }}>
       ${first && html`<${Tile} key="first" x=${first.x} big onClick=${first.run} />`}
       ${tiles.map((x) => html`<${Tile} key=${x.id} x=${x} big onClick=${() => go('topic', { section, id: x.id })} />`)}
