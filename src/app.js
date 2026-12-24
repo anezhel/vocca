@@ -14,6 +14,7 @@ import { Today } from './screens/today.js';
 import { Topics, TopicList, practiceView } from './screens/topics.js';
 import { Lesson } from './screens/lesson.js';
 import { Collection, GroupRoute } from './screens/collection.js';
+import { Stats } from './screens/stats.js';
 import { Words } from './screens/words.js';
 import { Settings, RelShow, LevelsPage, PickPage, ReminderPage, ReportPage, AboutPage, PrivacyPage } from './screens/settings.js';
 import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
@@ -25,6 +26,7 @@ export const ROUTES = {
   topics: Topics, topic: TopicList,                                   // 2.1d–2.1g «Подборки» и «Грамматика»: плитки, списки (23.12.2026)
   collection: Collection,                                             // 3.1–3.11 занятие по добіркам
   group: GroupRoute, verbs: GroupRoute,                               // 3.12–3.14 «3 форми дієслів»: групи, картки, тренажер
+  stats: Stats,                                                       // 2.6 «Статистика» — вкладка вида «Лента» (24.12.2026)
   words: Words,                                                       // 18
   settings: Settings,                                                 // 10
   'settings-rel': RelShow,                                            // 4.2c «Показувати до слова»
@@ -36,7 +38,7 @@ export const ROUTES = {
 
 let current = null;
 // Вкладки меню. «Групи» убраны из меню 16.11.2026: группы — на главной (блоки «В процесі», «Нові», «Пройдені»).
-const tabs = () => ['today', feature('wordsTab') && 'words', feature('statsTab') && 'stats', 'settings'].filter(Boolean);
+const tabs = () => ['today', feature('wordsTab') && 'words', practiceView() === 'lenta' && 'stats', 'settings'].filter(Boolean);
 
 // «Тема» (21.12.2026): светлая · тёмная · системная (как на телефоне — следим за сменой)
 const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;

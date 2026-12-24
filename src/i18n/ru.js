@@ -41,6 +41,7 @@ export default {
     learnNew: 'Учить новые слова', learnWords: 'Учить слова', myLevel: 'Мой уровень', repeatWords: 'Повторить слова', groupsLearning: 'В процессе', groupsNew: 'Новые', groupsDone: 'Пройденные', groupsOther: 'Другие подборки', statsRepeated: 'Повторено слов', statsLearned: 'Добавлено в выученные', statsSub: 'Статистика по дням',
     learn: 'Учить слова', learnMore: 'Учить ещё', chooseLevels: 'Выбрать уровни',
     collectionsShort: 'Подборки', trainerSub: '10 заданий', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',
+    statsLevels: 'Выучено по уровням',
     repeatLearning: 'Повторить слова, которые учу', moreNew: 'Ещё {n} новых слов', grammar: 'Грамматика', grammarSub: 'Правила и упражнения', tenses: 'Времена', tensesSub: 'Present, Past, Future', level: 'Уровень {l}', trainer: 'Проверь себя', trainerSoon: 'Проверка появится скоро', collections: 'Подборки слов', stats: 'Статистика',
     repeated: '{n} повторено', freshDone: '{n} новых',
     learned: 'Выучено слов', forecast: 'Прогноз повторений', forecastSub: 'Слов к повторению по дням', days: '{n} дней',

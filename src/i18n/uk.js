@@ -41,6 +41,7 @@ export default {
     learnNew: 'Вчити нові слова', learnWords: 'Вчити слова', myLevel: 'Мій рівень', repeatWords: 'Повторити слова', groupsLearning: 'В процесі', groupsNew: 'Нові', groupsDone: 'Пройдені', groupsOther: 'Інші добірки', statsRepeated: 'Повторено слів', statsLearned: 'Додано у вивчені', statsSub: 'Статистика по днях',
     learn: 'Вчити слова', learnMore: 'Вчити ще', chooseLevels: 'Обрати рівні',
     collectionsShort: 'Добірки', trainerSub: '10 завдань', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
+    statsLevels: 'Вивчено за рівнями',
     repeatLearning: 'Повторити слова, які вчу', moreNew: 'Ще {n} нових слів', grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Часи', tensesSub: 'Present, Past, Future', level: 'Рівень {l}', trainer: 'Перевір себе', trainerSoon: 'Перевірка з’явиться незабаром', collections: 'Добірки слів', stats: 'Статистика',
     repeated: '{n} повторено', freshDone: '{n} нових',
     learned: 'Вивчено слів', forecast: 'Прогноз повторень', forecastSub: 'Слів до повторення по днях', days: '{n} днів',
