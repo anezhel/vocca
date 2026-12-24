@@ -8,7 +8,9 @@ body {
 }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; -webkit-user-select: none; user-select: none; }
 button:disabled { cursor: default; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--border-strong); outline-offset: 2px; }
+/* Рамка фокуса — только с клавиатуры (data-keys ставит kit.js): на новом экране фокус переезжает на слово или заголовок для VoiceOver, глазу это не видно */
+:root:not([data-keys]) :focus, main:focus, [role="heading"]:focus, h1:focus, [role="text"]:focus { outline: none; }
+[data-keys] :is(button, a):focus-visible { outline: 2px solid var(--border-strong); outline-offset: 2px; }
 h1, p, ol { margin: 0; }
 a { color: inherit; }
 hr { border: 0; border-top: 1px solid var(--border-muted); margin: 0; width: 100%; }

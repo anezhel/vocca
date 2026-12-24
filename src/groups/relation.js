@@ -5,7 +5,7 @@ import { tri, tr3, fakesOf } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
-import { SpeakButton, Overline, Example, Note, cx, markRegExp, TrLines, BigWord } from '../ui/kit.js';
+import { SpeakButton, Overline, Example, Note, cx, markRegExp, TrLines, BigWord, Chip, textLang } from '../ui/kit.js';
 import { phraseForms } from '../core/forms.js';
 
 const nl = (s) => s.replace(/¶/g, '\n');
@@ -139,13 +139,13 @@ function Item({ course, group, item }) {
   // Нет уровня — нет тега. Ідіоми (group.meaning): в жёлтой карточке значение и подсказка — без тега и озвучки.
   const Row = ({ l, w, say, ipa, tr, kind }) => html`<div class=${cx('rel__lv', kind === 'white' && 'rel__lv--accent')}>
       ${l && html`<span class="rel__lvwrap"><span class="level-tag rel__lvl" data-level=${l}>${l}</span></span>`}
-      <div class="rel__lvtext"><${BigWord} text=${w} cls="t-word-l rel__lvword" />
-        ${(ipa || tr) && html`<div class="rel__lvsub">${ipa && html`<div class="t-label-15">/${ipa}/</div>`}${tr && html`<div class=${cx(kind === 'white' ? 't-label-15' : 't-label-14', 'tr')}><${TrLines} text=${tr} /></div>`}</div>`}</div>
+      <div class="rel__lvtext"><${BigWord} text=${w} cls="t-word-l rel__lvword" h=${kind === 'white' ? 2 : 1} lang=${kind === 'white' && group.meaning ? textLang(w) : lang} />
+        ${(ipa || tr) && html`<div class="rel__lvsub">${ipa && html`<div class="t-label-15" aria-hidden="true">/${ipa}/</div>`}${tr && html`<div class=${cx(kind === 'white' ? 't-label-15' : 't-label-14', 'tr')}><${TrLines} text=${tr} /></div>`}</div>`}</div>
       ${say && html`<${SpeakButton} text=${say} lang=${lang} kind=${kind} />`}</div>`;
   return html`<div class="rel rel--lv">
       <div class="rel__pair">
         <div class="card rel__base"><${Row} l=${item.lvl} w=${item.w} say=${item.w} ipa=${!group.meaning && item.ipa} tr=${L(item.literal) || L(item.tr)} kind="grey" /></div>
-        ${chip && html`<div class="rel__chip t-label-12-strong">${chip}</div>`}
+        ${chip && html`<div class="rel__chip t-label-12-strong" lang=${textLang(chip)}><${Chip} text=${chip} /></div>`}
         <div class="rel__targets">${item.targets.map((tg) => group.meaning
           ? html`<div class="card rel__target"><${Row} w=${L(tg.tr)} tr=${L(item.hint)} kind="white" /></div>`
           : html`<div class="card rel__target"><${Row} l=${tg.lvl} w=${tg.w} say=${tg.w} ipa=${tg.ipa} tr=${L(tg.tr)} kind="white" /></div>`)}</div>

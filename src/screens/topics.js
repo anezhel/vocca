@@ -10,7 +10,7 @@ import { t, L, pn, uiLang } from '../i18n/index.js';
 import { getState, progress } from '../core/store.js';
 import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
-import { Screen, TopBar, Segmented, SpringButton, Icon, cx } from '../ui/kit.js';
+import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
 export const practiceView = () => (PRACTICE_VIEWS.includes(getState().practice) ? getState().practice : 'list');
@@ -164,7 +164,7 @@ export function TopicList({ course, route, go: go0, back }) {
   return html`<${Screen} cls=${cx('screen--grey', enter(route))}>
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${title}</h1>
-    <div class="t-overline overline">${pn(rows.length, one ? (one.items[0].rule ? 'rules' : 'collections') : 'topics')}</div>
+    <${Overline} h=${0}>${pn(rows.length, one ? (one.items[0].rule ? 'rules' : 'collections') : 'topics')}</${Overline}>
     <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${Progress} d=${r.d} />
       <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span></span>
       <span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span></button>`)}</div>

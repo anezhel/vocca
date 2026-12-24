@@ -1,10 +1,11 @@
 // Компоненты Aura — по одному на компонент Figma («Aura · компоненты»). Вид задаёт CSS (src/theme/components.css), здесь только разметка.
 import { html, render, useEffect, useLayoutEffect, useState, useRef } from '../../lib/preact-htm.js';
 import { ICONS } from './icons.js';
-import { t, L, trLang } from '../i18n/index.js';
+import { t, L, trLang, trCodeOf, uiLang } from '../i18n/index.js';
 import { tts } from '../core/tts.js';
 import { getState, update } from '../core/store.js';
 import { phraseForms } from '../core/forms.js';
+import { plain } from '../core/gap.js';
 import { loadGrammar, gramOf, gramItems } from '../core/grammar-notes.js';
 import { lookup } from '../core/lookup.js';
 import { ttsLang } from '../core/words.js';
@@ -19,12 +20,60 @@ export const Icon = ({ name, size = 20 }) =>
 // Цветные пятна фона вверху экрана
 export const Backdrop = ({ tone = 'warm' }) => html`<div class=${cx('backdrop', 'backdrop--' + tone)} aria-hidden="true"><i></i><i></i><i></i></div>`;
 
+// ── VoiceOver (25.12.2026) ──
+// Язык слов и примеров — тот, который учим: английское слово произносит английский голос, а не русский.
+export const courseLang = () => ttsLang(getCourse(getState().course));
+const CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
+// Слово или пример — голосом курса; если внутри есть пояснение на кириллице — голосом этого пояснения
+export const wordLang = (s) => (CYR.test(s) ? trCodeOf(s) : courseLang());
+// Пояснение: на языке интерфейса; в английском интерфейсе бывает на языке переводов; строка целиком на языке курса
+// («It is … who / that») — его голосом
+export const textLang = (s) => (CYR.test(s) ? trCodeOf(s) : uiLang() !== 'en' && /[A-Za-zÀ-ɏ]{2}/.test(s) ? courseLang() : undefined);
+// Safari читает элемент одной фразой, хотя он нарисован кусками: слова примера нажимаются, перевод разбит на строки, число и подпись
+// стоят отдельно. Без role="text" каждый кусок — отдельная остановка.
+export const asText = (text, lang) => ({ role: 'text', 'aria-label': text, lang });
+// Заголовок: по ним переходят жестом, не слушая всё подряд
+export const asHead = (level) => (level ? { role: 'heading', 'aria-level': level } : {});
+// Новый экран — курсор на его начало: слово, вопрос теста или заголовок; нет их — сам экран. nextFocus: 'keep' — не трогать (запуск,
+// вкладки меню), { i, name } — вернулись «Назад»: на строку, с которой ушли. Обычным нажатием это не видно (рамка — только с клавиатуры, base.css).
+let nextAt = 'keep', pressed = null;
+export const nextFocus = (x) => { nextAt = x; };
+const pressables = () => [...document.querySelectorAll('main button')];
+// название кнопки без подписи: «Лучшее: 8 / 10» за время теста могло поменяться
+const nameOf = (b) => { const w = document.createTreeWalker(b, 4); while (w.nextNode()) if (w.currentNode.data.trim()) return w.currentNode.data; return ''; };
+export const lastPressed = () => (pressed && pressed.isConnected ? { i: pressables().indexOf(pressed), name: nameOf(pressed) } : null);
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', (e) => { pressed = e.target.closest && e.target.closest('button'); }, true);
+  const keys = (on) => () => document.documentElement.toggleAttribute('data-keys', on);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pressed = null; else if (e.key === 'Tab' || e.key.startsWith('Arrow')) keys(true)(); }, true);
+  document.addEventListener('pointerdown', keys(false), true);
+}
+export function focusOn(el) {
+  if (!el) return undefined;
+  if (el.tabIndex < 0) el.tabIndex = -1;
+  // сразу после смены экрана VoiceOver фокус не замечает
+  const id = setTimeout(() => el.focus({ preventScroll: true }), 80);
+  return () => clearTimeout(id);
+}
+const START = '[data-start], h1, [role="heading"]';
+export const focusStart = (root) => focusOn(root && (root.querySelector(START) || root));
+
 // Экран: прокручиваемая часть + закреплённая внизу панель с кнопкой (Bottom bar)
-export const Screen = ({ children, bottom, cls, tone, onClick }) => html`<main class=${cx('screen', bottom && 'screen--bar', cls)} onClick=${onClick}>
+export function Screen({ children, bottom, cls, tone, onClick }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const at = nextAt; nextAt = null;
+    if (at === 'keep') return undefined;
+    const list = at ? pressables() : [];
+    const back = at && (list[at.i] && nameOf(list[at.i]) === at.name ? list[at.i] : at.name && list.find((b) => nameOf(b) === at.name));
+    return back ? focusOn(back) : focusStart(ref.current);
+  }, []);
+  return html`<main ref=${ref} class=${cx('screen', bottom && 'screen--bar', cls)} onClick=${onClick}>
   <${Backdrop} tone=${tone} />
   <div class="screen__content">${children}</div>
   ${bottom && html`<div class="bottom-bar">${bottom}</div>`}
 </main>`;
+}
 
 // Свайп по карточкам (с 19.11.2026, плавнее — 19.11.2026): вправо — предыдущая карточка, влево — следующая (только уже
 // просмотренная). Карточки (всё, кроме верхней строки) идут за пальцем 1 : 1; если листать некуда — тянутся с сопротивлением.
@@ -131,7 +180,7 @@ export const IconButton = ({ icon, kind = 'glass', size = 44, onClick, label, di
   <${Icon} name=${icon} size=${ICON_SIZE[size] || 20} /></button>`;
 
 export function SpeakButton({ text, lang, kind = 'grey', size = 40 }) {
-  return html`<${IconButton} icon="speaker" kind=${kind} size=${size} label=${t('common.listen')}
+  return html`<${IconButton} icon="speaker" kind=${kind} size=${size} label=${`${t('common.listen')}: ${text}`}
     onClick=${(e) => { e.stopPropagation(); tts.speak(text, lang); }} />`;
 }
 
@@ -152,11 +201,13 @@ export function trLines(s) {
   return out.filter(Boolean).reduce((a, x) => (a.length && CONJ.has(x.toLowerCase()) ? (a[a.length - 1] += ', ' + x, a) : [...a, x]), []);
 }
 
-export const TrLines = ({ text, cap }) => trLines(text).map((x, i, a) => html`<span class="tr-line">${cap && !i ? x.charAt(0).toUpperCase() + x.slice(1) : x}${i < a.length - 1 ? ';' : ''}</span>`);
+// say — что прочитает VoiceOver, если это не сам перевод
+export const TrLines = ({ text, cap, say }) => html`<span ...${asText(say || text, trCodeOf(text))}>${trLines(text).map((x, i, a) => html`<span class="tr-line">${cap && !i ? x.charAt(0).toUpperCase() + x.slice(1) : x}${i < a.length - 1 ? ';' : ''}</span>`)}</span>`;
 
 // Крупное слово на карточке: если длинное слово не помещается в строку (Misunderstanding, Meklētājprogramma), шрифт уменьшается
 // ровно настолько, чтобы оно влезло и не заходило под кнопку озвучки (25.12.2026). Высота строки прежняя — карточка не прыгает.
-export function BigWord({ text, cls = 't-word-xl' }) {
+// h — уровень заголовка для VoiceOver, lang — язык слова
+export function BigWord({ text, cls = 't-word-xl', h, lang }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     const fit = () => {
@@ -167,10 +218,16 @@ export function BigWord({ text, cls = 't-word-xl' }) {
     fit(); addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
   }, [text]);
-  return html`<div class=${cls} ref=${ref}>${text}</div>`;
+  return html`<div class=${cls} ref=${ref} lang=${lang} ...${asHead(h)}>${text}</div>`;
 }
 
-export const LevelTag = ({ lvl, size }) => lvl ? html`<span class=${cx('level-tag', size && 'level-tag--' + size)} data-level=${lvl}>${lvl}</span>` : null;
+// Подпись связки («≈ синонимы», «→ степени», «🇺🇸 в США»): знак VoiceOver читал бы как «приблизительно равно», «стрелка», «флаг» — от него он скрыт («+ make» остаётся)
+export function Chip({ text }) {
+  const sign = (/^([≈↔≠=→]|[\u{1F1E6}-\u{1F1FF}]{2})\s/u.exec(text) || [''])[0];
+  return html`<span>${sign && html`<span aria-hidden="true">${sign}</span>`}${text.slice(sign.length)}</span>`;
+}
+// quiet — VoiceOver уровень здесь не читает: он уже сказан в другом месте строки
+export const LevelTag = ({ lvl, size, quiet }) => lvl ? html`<span class=${cx('level-tag', size && 'level-tag--' + size)} data-level=${lvl} aria-hidden=${quiet ? 'true' : undefined}>${lvl}</span>` : null;
 
 
 // Простая «таблетка» (часть речи, теги)
@@ -178,20 +235,21 @@ export const Pill = ({ children, cls, onClick }) => onClick
   ? html`<button class=${cx('pill', cls)} onClick=${onClick}>${children}</button>`
   : html`<span class=${cx('pill', cls)}>${children}</span>`;
 
-export const Overline = ({ children, cls }) => html`<div class=${cx('t-overline overline', cls)}>${children}</div>`;
+// Подпись над карточкой — заголовок раздела; h=${0} — просто подпись («Повторение» рядом с уровнем)
+export const Overline = ({ children, cls, h = 2, lang }) => html`<div class=${cx('t-overline overline', cls)} ...${asHead(h)} lang=${lang || (typeof children === 'string' ? textLang(children) : undefined)}>${children}</div>`;
 
-// Aura/Toggle
-export const Toggle = ({ on, onChange, label }) => html`<button class=${cx('toggle', on && 'toggle--on')} role="switch" aria-checked=${on}
-  aria-label=${label} onClick=${(e) => { e.stopPropagation(); onChange(!on); }}><i></i></button>`;
+// Aura/Toggle — рисунок; нажимается вся строка (SettingsRow), она и есть переключатель для VoiceOver
+const Toggle = ({ on }) => html`<span class=${cx('toggle', on && 'toggle--on')}><i></i></span>`;
 
 // Aura/Stat
-export const Stat = ({ value, label }) => html`<div class="stat card"><div class="t-stat-m">${value}</div><div class="t-label-12 muted">${label}</div></div>`;
+export const Stat = ({ value, label }) => html`<div class="stat card" ...${asText(`${value} ${label}`)}><div class="t-stat-m">${value}</div><div class="t-label-12 muted">${label}</div></div>`;
 
 // Шаги вверху занятия: штрих на каждое слово. Больше 16 — сплошная полоса.
 // solid — одна сплошная линия (экраны групп), иначе отрезки; больше 16 шагов — всегда линия
 export function Steps({ total, done, solid }) {
-  if (solid || total > 16) return html`<div class=${cx('steps-bar', solid && 'steps-bar--full')}><i style=${`width:${Math.round((done / Math.max(1, total)) * 100)}%`}></i></div>`;
-  return html`<div class="steps">${Array.from({ length: Math.max(1, total) }, (_, i) => html`<i class=${i <= done ? 'on' : ''}></i>`)}</div>`;
+  const say = asText(t('common.card', { n: Math.min(done, total), t: total }));
+  if (solid || total > 16) return html`<div class=${cx('steps-bar', solid && 'steps-bar--full')} ...${say}><i style=${`width:${Math.round((done / Math.max(1, total)) * 100)}%`}></i></div>`;
+  return html`<div class="steps" ...${say}>${Array.from({ length: Math.max(1, total) }, (_, i) => html`<i class=${i <= done ? 'on' : ''}></i>`)}</div>`;
 }
 
 // Верхняя панель: крестик или «назад», шаги с подписью, справа — место под иконку
@@ -206,7 +264,9 @@ export function SoundToggle() {
 
 // sound — справа от счётчика кнопка звука (экраны со словами: занятие, добірки, карточки глаголов)
 // title — заголовок страницы в одной строке с «Назад» (страницы настроек, 09.12.2026; макеты 4.2c, 4.2d, 4.2f–4.2h)
-export const TopBar = ({ onClose, onBack, label, total, done, right, count, sound, eye, title }) => html`<div class=${cx('top-bar', title && 'top-bar--titled')}>
+export function TopBar({ onClose, onBack, label, total, done, right, count, sound, eye, title }) {
+  useEscape(onClose || onBack);
+  return html`<div class=${cx('top-bar', title && 'top-bar--titled')}>
   ${onClose && html`<${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} />`}
   ${onBack && html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
   ${title && html`<h1 class="top-bar__title t-title-l">${title}</h1>`}
@@ -218,6 +278,7 @@ export const TopBar = ({ onClose, onBack, label, total, done, right, count, soun
   ${eye && html`<${IconButton} icon=${getState().hideTr ? 'eye-off' : 'eye'} cls="sound-toggle" label=${t(getState().hideTr ? 'menu.showTr' : 'menu.hideTr')}
     onClick=${() => { document.querySelectorAll('.tr--shown').forEach((x) => x.classList.remove('tr--shown')); update((s) => { s.hideTr = !s.hideTr; }); }} />`}
 </div>`;
+}
 
 // «Сховати переклад» — на всех экранах со словами и примерами (занятие, добірки, неправильні дієслова; 07.12.2026).
 // Переводы — элементы с классом .tr; экран с hideTr получает .hide-tr. Нажатие на пример — перевод этого примера,
@@ -234,7 +295,7 @@ export const revealTr = (e) => {
 
 // Заголовок экрана: строка + курсивная вторая строка (Heading H1 + H1 Accent)
 // у самого h1 тот же стиль, что у строк: иначе высота строки браузера по умолчанию раздвигает их (Figma: 34 / 34)
-export const Title = ({ main, accent, cls }) => html`<h1 class=${cx('title t-heading-h1', cls)}><span class="t-heading-h1">${main}</span>${accent && html`<br /><span class="t-heading-h1-accent">${accent}</span>`}</h1>`;
+export const Title = ({ main, accent, cls }) => html`<h1 class=${cx('title t-heading-h1', cls)}><span ...${asText(accent ? `${main} ${accent}` : main)}><span class="t-heading-h1">${main}</span>${accent && html`<br /><span class="t-heading-h1-accent">${accent}</span>`}</span></h1>`;
 
 // Переключатель-сегменты
 // Пружинка как у пузырька нижнего меню: жёсткость 420, затухание 0,62 — переезжает с лёгким перелётом.
@@ -301,7 +362,7 @@ export function SpringButton({ cls, onClick, part, delay, children, ...rest }) {
 
 // Переключатель «Усі / Вчу / Вивчено / Нові». Чёрная «таблетка» переезжает к выбранному пункту с пружинкой,
 // как пузырёк в меню; внутри неё — копия подписей белым, поэтому цвет текста меняется ровно там, где таблетка.
-export function Segmented({ options, value, onChange, cls }) {
+export function Segmented({ options, value, onChange, cls, lang }) {
   const ref = useRef(null), pillRef = useRef(null), lensRef = useRef(null), st = useRef(null);
   const idx = Math.max(0, options.findIndex((o) => o.value === value));
   const latest = useRef(idx); latest.current = idx;
@@ -331,7 +392,7 @@ export function Segmented({ options, value, onChange, cls }) {
     return () => { ro.disconnect(); cancelAnimationFrame(s.raf); };
   }, [options.length]);
   useEffect(() => { const s = st.current; if (s && s.goTo) s.goTo(idx); }, [idx]);
-  return html`<div class=${cx('seg', cls)} ref=${ref} role="tablist">${options.map((o) => html`<button key=${o.value} role="tab" aria-selected=${o.value === value}
+  return html`<div class=${cx('seg', cls)} ref=${ref} role="tablist" lang=${lang}>${options.map((o) => html`<button key=${o.value} role="tab" aria-selected=${o.value === value}
     class=${cx('seg__item', o.value === value && 'seg__item--on')} onClick=${() => onChange(o.value)}>${o.label}</button>`)}
     <div class="seg__pill" ref=${pillRef} aria-hidden="true"><div class="seg__lens" ref=${lensRef}>${options.map((o) => html`<span key=${o.value} class="seg__item">${o.label}</span>`)}</div></div>
   </div>`;
@@ -380,34 +441,65 @@ function lockScroll() {
   return () => { if (--locks === 0) { Object.assign(document.body.style, { position: '', top: '', left: '', right: '', overflow: '' }); scrollTo(0, savedY); } };
 }
 
+// Escape, он же жест «назад» в VoiceOver (зигзаг двумя пальцами): закрывает окно, а если окна нет — экран
+export function useEscape(run, dialog) {
+  const cb = useRef(null); cb.current = run;
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key !== 'Escape' || !cb.current) return;
+      if (!dialog && (document.querySelector('[aria-modal]') || (e.target.closest && e.target.closest('input, textarea')))) return;
+      cb.current();
+    };
+    addEventListener('keydown', k);
+    return () => removeEventListener('keydown', k);
+  }, []);
+}
+// Открытое окно: страница под ним стоит (lock), курсор VoiceOver — на заголовке окна, после закрытия — снова на кнопке,
+// которая его открыла; клавиша Tab из окна не выходит
+export function useDialog(onClose, lock = true) {
+  const ref = useRef(null);
+  useEffect(() => (lock ? lockScroll() : undefined), []);
+  useEscape(onClose, true);
+  useEffect(() => {
+    const box = ref.current, from = pressed && pressed.isConnected ? pressed : document.activeElement, off = focusStart(box), head = box.querySelector('[role="heading"]');
+    if (head) box.setAttribute('aria-label', head.textContent);
+    const tab = (e) => {
+      if (e.key !== 'Tab') return;
+      const all = [...box.querySelectorAll('button, input, textarea, a[href]')].filter((x) => !x.disabled), i = all.indexOf(document.activeElement);
+      if (all.length && (e.shiftKey ? i <= 0 : i === all.length - 1)) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); }
+    };
+    box.addEventListener('keydown', tab);
+    return () => { off && off(); if (from && from.isConnected) focusOn(from); };
+  }, []);
+  return ref;
+}
+
 // Нижний лист (bottom sheet)
 export function Sheet({ onClose, children, cls }) {
-  useEffect(lockScroll, []);
-  useEffect(() => { const k = (e) => e.key === 'Escape' && onClose && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
+  const ref = useDialog(onClose);
   return html`<div class="sheet-wrap" onClick=${onClose}>
-    <div class=${cx('sheet', cls)} role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}><div class="sheet__grab"></div>${children}</div>
+    <div ref=${ref} class=${cx('sheet', cls)} role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}><div class="sheet__grab"></div>${children}</div>
   </div>`;
 }
 
 // Модальное окно по центру экрана (например, «20 слів пройдено» в группах)
 export function Modal({ onClose, children, cls }) {
-  useEffect(lockScroll, []);
-  useEffect(() => { const k = (e) => e.key === 'Escape' && onClose && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
+  const ref = useDialog(onClose);
   return html`<div class="modal-wrap" onClick=${onClose}>
-    <div class=${cx('modal', cls)} role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}>${children}</div>
+    <div ref=${ref} class=${cx('modal', cls)} role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}>${children}</div>
   </div>`;
 }
 
 // Шапка листа выбора: заголовок (+ подпись) и крестик — закрыть без изменений
 export const SheetHead = ({ title, sub, onClose }) => html`<div class="sheet__head sheet__head--row">
-  <div class="sheet__titles"><div class="t-heading-h2">${title}</div>${sub && html`<div class="t-label-14 muted">${sub}</div>`}</div>
+  <div class="sheet__titles"><div class="t-heading-h2" ...${asHead(2)}>${title}</div>${sub && html`<div class="t-label-14 muted">${sub}</div>`}</div>
   <${IconButton} icon="close" kind="grey" onClick=${onClose} label=${t('common.close')} /></div>`;
 
 
 // Подтверждение (выйти из занятия, сбросить прогресс)
 // Текст — с переносами строк из перевода (\n); от текста до кнопок 28 (11.12.2026, было 14)
 export const ConfirmSheet = ({ title, text, yes, no, danger, onYes, onNo }) => html`<${Sheet} onClose=${onNo}>
-  <div class="sheet__head confirm-head"><div class="t-heading-h2">${title}</div>${text && html`<p class="t-body-15 muted confirm-text">${text}</p>`}</div>
+  <div class="sheet__head confirm-head"><div class="t-heading-h2" ...${asHead(2)}>${title}</div>${text && html`<p class="t-body-15 muted confirm-text">${text}</p>`}</div>
   <div class="row-2 confirm-row"><${Button} variant="secondary" label=${no} onClick=${onNo} /><${Button} variant=${danger ? 'danger' : 'dark'} label=${yes} onClick=${onYes} /></div>
 </${Sheet}>`;
 
@@ -496,8 +588,7 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
     // одиночную заглавную (I) iPhone читает как «capital I» — произносим строчной (06.12.2026)
     const say = word.replace(/[^A-Za-zÀ-ɏ’' -]/g, '').trim(), course = getCourse(getState().course);
     tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(course));   // голосом того языка, который учим (латышское слово читал английский голос, 24.12.2026)
-    const atStart = !el.previousSibling && !el.parentElement.previousSibling;
-    setTip({ k, el, info: course.id === 'en' ? lookup(word, trLang(), atStart, ctx) : null });   // словарь форм есть только у английского
+    setTip({ k, el, info: course.id === 'en' ? lookup(word, trLang(), k === 0, ctx) : null });   // k === 0: первое слово с заглавной — ещё не имя   // словарь форм есть только у английского
   };
   const view = tip && tip.info && html`<div class="word-tip t-label-14" ref=${tipRef} style="visibility:hidden">
     ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? (tip.info.tr[0] === '=' ? ' ' : ' — ') + tip.info.tr : ''}</div>`;
@@ -512,15 +603,17 @@ export function Example({ ex, hl, pre, gram, alt }) {
   const w = useWordTip(L(ex));
   // предложение — 18 / 24 Medium (было 16 / 22). Кнопки озвучки предложения нет (с 06.12.2026; была с 04.12.2026):
   // нажатие на слово — подсветка, перевод в тултипе и произношение этого слова
-  const sent = html`<div class="example__line"><div class="t-body-18-medium example__en"><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>`
+  const line = (en) => ({ class: 't-body-18-medium example__en', ...asText(plain(en), courseLang()) });   // целиком и своим голосом
+  const tr = html`<div class="t-label-14 muted tr" lang=${trCodeOf(L(ex))}>${L(ex)}</div>`;
+  const sent = html`<div class="example__line"><div ...${line(ex.en)}><${Mark} text=${ex.en} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>`
   // alt — сокращённая форма под полной (20.12.2026, примеры в правилах времён): полная → сокращённая → перевод
-  const sentAlt = alt ? html`${sent}<div class="example__line example__alt"><div class="t-body-18-medium example__en"><${Mark} text=${alt} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>` : sent;
+  const sentAlt = alt ? html`${sent}<div class="example__line example__alt"><div ...${line(alt)}><${Mark} text=${alt} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>` : sent;
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
   ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
-      ${sentAlt}<div class="t-label-14 muted tr">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
+      ${sentAlt}${tr}${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
   : html`<div class="example" ref=${w.box}>${sentAlt}
-  <div class="t-label-14 muted tr">${L(ex)}</div>${gram && html`<${GramLink} ex=${ex} />`}${w.view}</div>`;
+  ${tr}${gram && html`<${GramLink} ex=${ex} />`}${w.view}</div>`;
 }
 
 // Грамматика примера (решение дизайнера, 04.12.2026; макет 2.4 и модальное окно 2.4c): под переводом — ссылка «Граматика»
@@ -535,10 +628,10 @@ function openGrammar(ex) {
     const close = () => render(null, gramHost);
     const items = gramItems(gramOf(ex.en), trLang(), ex.en);
     render(html`<${Modal} cls="gram-modal" onClose=${close}>
-      <div class="gram-modal__head"><div class="t-heading-h2">${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
+      <div class="gram-modal__head"><div class="t-heading-h2" ...${asHead(2)}>${t('lesson.grammar')}</div><${IconButton} icon="close" kind="grey" onClick=${close} label=${t('common.close')} /></div>
       ${/* заголовок и крестик на месте, прокручивается только содержимое (просьба дизайнера, 08.12.2026) */ ''}
       <div class="gram-modal__body"><${GramEx} ex=${ex} />
-      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong gram-item__title">${it.title}</div>${it.lines ? it.lines.map(([l, t]) => (l ? html`<div class="gram-item__sub t-overline">${l}</div>${l === 'Формула' ? html`<div class="gram-formula">${gramParts(l, t).map((x) => html`<div class="t-label-15-medium">${nb(x)}</div>`)}</div>` : html`<div class="t-body-15">${nb(t)}</div>`}` : html`<div class="t-body-15">${nb(t)}</div>`)) : html`<div class="t-body-15">${nb(it.text)}</div>`}</div>`)}</div></div>
+      <div class="gram-modal__list">${items.map((it) => html`<div class="gram-item"><div class="t-label-16-strong gram-item__title" ...${asHead(3)}>${it.title}</div>${it.lines ? it.lines.map(([l, t]) => (l ? html`<div class="gram-item__sub t-overline">${l}</div>${l === 'Формула' ? html`<div class="gram-formula">${gramParts(l, t).map((x) => html`<div class="t-label-15-medium">${nb(x)}</div>`)}</div>` : html`<div class="t-body-15">${nb(t)}</div>`}` : html`<div class="t-body-15">${nb(t)}</div>`)) : html`<div class="t-body-15">${nb(it.text)}</div>`}</div>`)}</div></div>
     </${Modal}>`, gramHost);
   });
 }
@@ -547,7 +640,7 @@ function openGrammar(ex) {
 function GramEx({ ex }) {
   const w = useWordTip(L(ex));
   return html`<div class=${cx('gram-modal__ex', getState().hideTr && 'hide-tr')} ref=${w.box} onClick=${(e) => { const x = e.currentTarget.querySelector('.tr'); if (x) x.classList.add('tr--shown'); }}>
-    <div class="t-body-18-medium"><${Mark} text=${ex.en} tap active=${w.active} onTap=${w.onTap} /></div><div class="t-label-14 muted tr">${L(ex)}</div>${w.view}</div>`;
+    <div class="t-body-18-medium" ...${asText(plain(ex.en), courseLang())}><${Mark} text=${ex.en} tap active=${w.active} onTap=${w.onTap} /></div><div class="t-label-14 muted tr" lang=${trCodeOf(L(ex))}>${L(ex)}</div>${w.view}</div>`;
 }
 const GramLink = ({ ex }) => html`<button class="gram-link t-label-14" onClick=${(e) => { e.stopPropagation(); openGrammar(ex); }}>${t('lesson.grammar')}</button>`;
 
@@ -558,7 +651,6 @@ const GramLink = ({ ex }) => html`<button class="gram-link t-label-14" onClick=$
 const NOTE_HEAD = /^(Протилежне до|Противоположное к) /;
 // noEx — без строк-примеров (английское предложение без кириллицы): в занятии примеры уже в карточках «Приклади» (06.12.2026).
 // Каждая новая мысль — с новой строки: предложения внутри строки разбиваются (просьба дизайнера, 06.12.2026).
-const CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
 // Окончания (-y, -es, -ies, -f, -ves…) в пояснениях — жирным (просьба дизайнера, 07.12.2026):
 // «-» + латиница в начале строки или после пробела / скобки / кавычки; «well-known» не трогаем.
 // Английские вставки в русской / украинской строке — тоже жирным (spend money, a lot of work; 07.12.2026).
@@ -582,7 +674,9 @@ export const Note = ({ text, noEx }) => {
   return html`<div class="note">${head && html`<p class="t-body-15 note-head">${head}</p>`}
     ${blocks.map((bl) => html`<p class="t-body-15 pre-line note-text">${bl.map((line, i) => {
       const b = boldOf(line);
-      return html`${i ? '\n' : ''}${b ? html`<b>${b}</b>${ends(line.slice(b.length))}` : ends(line)}`;
+      const rest = b ? line.slice(b.length) : line;
+      // VoiceOver: слово своим голосом, дальше вся строка целиком (без остановок на каждом английском слове внутри)
+      return html`${i ? '\n' : ''}${b && html`<b lang=${wordLang(b)}>${b}</b>`}<span ...${asText(plain(rest).replace(/^ — /, ''), textLang(rest))}>${ends(rest)}</span>`;
     })}</p>`)}</div>`;
 };
 
@@ -663,7 +757,7 @@ export function Nav({ active, onNav, tabs }) {
   useEffect(() => { const s = st.current; if (s && s.goTo && !s.pressed && idx >= 0) s.goTo(idx); }, [idx]);
 
   return html`<div class="nav-dock">
-    <nav class=${cx('nav', idx < 0 && 'nav--none', hasSet && 'nav--set')} ref=${barRef} aria-label="menu" style=${`--tabs:${items.length}`}>
+    <nav class=${cx('nav', idx < 0 && 'nav--none', hasSet && 'nav--set')} ref=${barRef} aria-label=${t('nav.label')} style=${`--tabs:${items.length}`}>
       <div class="nav__row">${items.map(([name, icon]) => html`<button key=${name} class="nav__tab" aria-current=${active === name ? 'page' : null}
         onClick=${() => tap(name)}><${Icon} name=${icon} size=${24} /><span class="nav__label">${t('nav.' + name)}</span></button>`)}
         ${hasSet && html`<button class=${cx('nav__set', active === 'settings' && 'is-active')} aria-label=${t('nav.settings')}
@@ -678,13 +772,14 @@ export function Nav({ active, onNav, tabs }) {
 // light — название обычным начертанием (16 Regular), «Показувати до слова» (29.11.2026)
 // Название строки — обычным шрифтом Label/16 Regular (просьба дизайнера, 09.12.2026; было Semibold)
 export const SettingsRow = ({ icon, glyph, title, sub, value, trailing = 'chevron', on, onToggle, onClick, dim }) => html`<button
-  class=${cx('srow', dim && 'srow--dim', trailing === 'check' && 'srow--pick')} onClick=${trailing === 'toggle' ? () => onToggle(!on) : onClick} disabled=${dim} aria-pressed=${trailing === 'check' ? String(!!on) : null}>
+  class=${cx('srow', dim && 'srow--dim', trailing === 'check' && 'srow--pick')} onClick=${trailing === 'toggle' ? () => onToggle(!on) : onClick} disabled=${dim}
+  ...${trailing === 'check' ? { 'aria-pressed': String(!!on) } : trailing === 'toggle' ? { role: 'switch', 'aria-checked': String(!!on) } : {}}>
   ${(icon || glyph) && html`<span class=${cx('ib ib--grey srow__icon', glyph && 'srow__glyph')} style="--ib:40px">${glyph || html`<${Icon} name=${icon} size=${20} />`}</span>`}
   <span class="srow__text"><span class="t-label-16-regular">${title}</span>${sub && html`<span class="t-label-12 muted">${sub}</span>`}</span>
   ${value != null && html`<span class="t-label-14 muted srow__value">${value}</span>`}
   ${trailing === 'chevron' && html`<span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span>`}
   ${trailing === 'external' && html`<span class="srow__chev"><${Icon} name="arrow-up-right" size=${18} /></span>`}
-  ${trailing === 'toggle' && html`<${Toggle} on=${on} onChange=${onToggle} label=${title} />`}
+  ${trailing === 'toggle' && html`<${Toggle} on=${on} />`}
   ${trailing === 'soon' && html`<span class="status-tag status-tag--soon">${t('common.soon')}</span>`}
   ${trailing === 'check' && html`<span class="srow__check">${on && html`<${Icon} name="check" size=${20} />`}</span>`}
 </button>`;
@@ -692,4 +787,4 @@ export const SettingsRow = ({ icon, glyph, title, sub, value, trailing = 'chevro
 
 // Тост — короткое сообщение внизу
 // action: { label, run } — кнопка и зелёная галочка; { top: true } — просто сверху (21.12.2026)
-export const Toast = ({ text, action, onAction, onClose }) => html`<div class=${cx('toast', action && 'toast--top', action && action.run && 'toast--action')} role="status">${action && action.run && html`<span class="toast__ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>`}${action && action.run ? html`<span class="toast__body"><span class="toast__lines">${action.title && html`<span class="toast__title">${action.title}</span>`}<span class="toast__text">${text}</span></span><span class="toast__btns"><button class="toast__btn" onClick=${onAction}>${action.label}</button><button class="toast__btn toast__btn--ok" onClick=${onClose}>${t('common.ok')}</button></span></span>` : html`<span class="toast__text">${text}</span>`}</div>`;
+export const Toast = ({ text, action, onAction, onClose }) => html`<div class=${cx('toast', action && 'toast--top', action && action.run && 'toast--action')}>${action && action.run && html`<span class="toast__ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>`}${action && action.run ? html`<span class="toast__body"><span class="toast__lines">${action.title && html`<span class="toast__title">${action.title}</span>`}<span class="toast__text">${text}</span></span><span class="toast__btns"><button class="toast__btn" onClick=${onAction}>${action.label}</button><button class="toast__btn toast__btn--ok" onClick=${onClose}>${t('common.ok')}</button></span></span>` : html`<span class="toast__text">${text}</span>`}</div>`;

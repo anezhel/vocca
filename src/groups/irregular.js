@@ -10,7 +10,7 @@ import { t, L, pn } from '../i18n/index.js';
 import { update, progress, getState } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, Pill, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, Pill, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang } from '../ui/kit.js';
 import { GroupDone } from './done.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
@@ -82,7 +82,7 @@ function Home({ course, group, route, go, back }) {
 // Примеры трёх форм отдельной карточкой «Приклади · 3 форми дієслова» — в занятии (2.3b), перед «Порівняй» (25.11.2026).
 // В компактной карточке форм (compact) примеров нет; на 3.13 они по-прежнему под каждой формой.
 // С 06.12.2026 (просьба дизайнера) «Приклади» — подпись над карточкой, в карточке — «3 форми дієслова».
-export const VerbExamplesCard = ({ v, gram }) => html`<div class="card card--lesson"><${Overline}>${t('lesson.formsLink')}</${Overline}>
+export const VerbExamplesCard = ({ v, gram }) => html`<div class="card card--lesson"><${Overline} h=${3}>${t('lesson.formsLink')}</${Overline}>
   <div class="examples">${v.ex.map((ex, i) => html`<${Example} ex=${ex} pre=${'V' + (i + 1)} hl=${(v['v' + (i + 1)] || '').split(' / ')} gram=${gram} />`)}</div></div>`;
 export const VerbExamples = ({ v, gram }) => html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><${VerbExamplesCard} v=${v} gram=${gram} /></div>`;
 
@@ -93,9 +93,9 @@ export function VerbCard({ v, lang, compact, tr }) {
     const ex = v.ex[n - 1];
     return html`<div key=${n} class=${cx('verb-form', !compact && 'card')}>
       <div class="verb-form__head">
-        <span class="verb-form__tag t-label-11">V${n}</span>
-        <div class="verb-form__text"><div class="t-word-m">${form(n)}</div>
-          ${v.ipa[n - 1] && html`<div class="t-label-14 muted">/${v.ipa[n - 1]}/</div>`}
+        <span class="verb-form__tag t-label-11">${'V' + n}</span>
+        <div class="verb-form__text"><div class="t-word-m" lang=${lang}>${form(n)}</div>
+          ${v.ipa[n - 1] && html`<div class="t-label-14 muted" aria-hidden="true">/${v.ipa[n - 1]}/</div>`}
           ${n === 1 && (!compact || tr) && v.tr && html`<div class="t-label-14 muted tr">${L(v.tr)}</div>`}</div>
         <${SpeakButton} text=${form(n).replace(' / ', ', ')} lang=${lang} />
       </div>
@@ -116,12 +116,12 @@ function VerbForms({ course, v, lang }) {
   const lvl = (course.byText && course.byText.get(word.toLowerCase()) || {}).lvl || v.lvl;
   return html`<div class="verb-stack verb-stack--12">
     <div class="card word-main">
-      <div class="word-main__top"><${LevelTag} lvl=${lvl} size="m" /><${Overline}>${t('verbs.irregular')}</${Overline}></div>
+      <div class="word-main__top"><${LevelTag} lvl=${lvl} size="m" /><${Overline} h=${0}>${t('verbs.irregular')}</${Overline}></div>
       <div class="new-head"><div class="new-head__text">
-        <${BigWord} text=${cap(word)} />
-        ${v.ipa[0] && html`<div class="t-label-16-regular muted">/${v.ipa[0]}/</div>`}</div>
+        <${BigWord} text=${cap(word)} h=${1} lang=${lang} />
+        ${v.ipa[0] && html`<div class="t-label-16-regular muted" aria-hidden="true">/${v.ipa[0]}/</div>`}</div>
         <${SpeakButton} text=${word} lang=${lang} /></div>
-      <div class="t-translation-m tr">${cap(L(v.tr))}</div>
+      <div class="t-translation-m tr" lang=${textLang(L(v.tr))}>${cap(L(v.tr))}</div>
     </div>
     <${VerbCard} v=${v} lang=${lang} compact /><${VerbExamples} v=${v} /></div>`;
 }

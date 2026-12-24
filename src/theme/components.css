@@ -213,7 +213,7 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__rules { display: flex; flex-direction: column; gap: 8px; }   /* «Как строится» — правила списком (Present Simple, 21.12.2026) */
 .rule-kind__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .rule-kind__list li { position: relative; padding-left: 14px; color: var(--text-primary); }
-.rule-kind__list li::before { content: '•'; position: absolute; left: 0; color: var(--text-secondary); }
+.rule-kind__list li::before { content: '•'; content: '•' / ''; position: absolute; left: 0; color: var(--text-secondary); }
 .rule-kind--box .rule-kind__lbl { margin-bottom: -12px; }
 .rule-kind--box .rule-kind__lbl--in { margin-bottom: 0; }   /* «Как строится» внутри плашки: до списка — 8, как между правилами (23.12.2026) */
 .rule-kind--box .fex .example__alt { border-top: 0; margin: 0; padding: 0; }   /* полная и сокращённая — без пунктира (21.12.2026) */
@@ -604,7 +604,7 @@ button.card { width: 100%; text-align: left; }
 /* «Коли вживаємо» — маркированный список одним шрифтом Body/16, без жирного и без линий (просьба дизайнера, 09.12.2026; макет 3.15) */
 .rule-cases { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .rule-case { position: relative; padding-left: 16px; display: flex; flex-direction: column; gap: 1px; }   /* шаг строк 23 — как в маркерах времени (24.12.2026) */
-.rule-case::before { content: '•'; position: absolute; left: 0; top: 0; }
+.rule-case::before { content: '•'; content: '•' / '';   /* после «/» — что читать VoiceOver: ничего */ position: absolute; left: 0; top: 0; }
 .rule-case__head { font-weight: 600; color: var(--text-primary); }   /* случай — жирным (09.12.2026) */
 .rule-case__desc { color: var(--text-primary); white-space: pre-line; }   /* пояснение случая — обычным, чёрным (Present Continuous, 09.12.2026) */
 /* карточка правила и «Коли вживаємо» — как «≈ синоніми» в .rel__pair: без gap, плашка 28 с полями −10 даёт между карточками 8 */

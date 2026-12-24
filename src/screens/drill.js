@@ -4,12 +4,12 @@
 // Ответ проверяется сразу: слово встаёт в пропуск, снизу выезжает лист — верно или нет, «Чем отличаются», «Далее».
 // Ошибка попадает в «Мои ошибки». Лучший и прошлый результат — progress().best и .last.
 import { html, useState, useRef, useEffect, useLayoutEffect } from '../../lib/preact-htm.js';
-import { L, t, pn } from '../i18n/index.js';
+import { L, t, pn, uiLang } from '../i18n/index.js';
 import { LEVELS } from '../content/index.js';
 import { getState, update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSheet, LevelTag, Icon, cx } from '../ui/kit.js';
+import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSheet, LevelTag, Overline, Icon, cx, asText, asHead, focusStart, useEscape } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 import { ROUND, GAP, shuffle, low, plain } from '../core/gap.js';
 import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain } from '../core/quiz.js';
@@ -46,7 +46,8 @@ const T = {
   great: { uk: 'Чудово!', ru: 'Отлично!', en: 'Excellent!' },
   good: { uk: 'Гарний результат!', ru: 'Хороший результат!', en: 'Good result!' },
   more: { uk: 'Спробуй ще раз', ru: 'Попробуй ещё раз', en: 'Try once more' },
-  gap: { uk: 'пропуск', ru: 'пропуск', en: 'blank' },
+  gap: { uk: 'пропуск', ru: 'пропуск', en: 'blank' },   // так VoiceOver читает «___»; в английском предложении — blank
+  at: { uk: 'Завдання {n} з {t}', ru: 'Задание {n} из {t}', en: 'Question {n} of {t}' },
   none: { uk: 'без артикля', ru: 'без артикля', en: 'no article' },
   nothing: { uk: 'У цій добірці поки замало слів для перевірки', ru: 'В этой подборке пока мало слов для проверки', en: 'Not enough words in this collection for a test yet' },
 };
@@ -70,7 +71,7 @@ export function GrammarPick({ course, route = {}, go, back }) {
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${L(T.title)}</h1>
-    ${blocks.map(({ l, items }) => html`${l && html`<div class="t-overline overline">${t('today.level', { l })}</div>`}
+    ${blocks.map(({ l, items }) => html`${l && html`<${Overline}>${t('today.level', { l })}</${Overline}>`}
       <div class="card settings-card">${items.map((tp) => html`<${SettingsRow} key=${tp.id} title=${L(tp.title)} light
         sub=${best[key(tp)] != null ? tx('best', { n: best[key(tp)], t: ROUND }) : L(T.never)} onClick=${() => open(tp)} />`)}</div>`)}
   </${Screen}>`;
@@ -91,27 +92,28 @@ export function DrillPick({ course, go, back, toast }) {
     .map((x) => html`<button key=${x.id} class=${cx('tile', 'tile--' + x.tone, x.off && 'tile--off')} onClick=${() => (x.off ? toast(x.off) : go('drill', { set: x.id }))}>
       <span class="tile__icon"><${Icon} name=${x.icon} size=${20} /></span>
       <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}</span></span></button>`)}</div>
-    ${blocks.map(({ tp, items }) => html`<div class="t-overline overline">${tp.section === 'grammar' ? L(T.grammar) : L(tp.title)}</div>
+    ${blocks.map(({ tp, items }) => html`<${Overline}>${tp.section === 'grammar' ? L(T.grammar) : L(tp.title)}</${Overline}>
       <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} light
         sub=${best[g.id] != null ? tx('best', { n: best[g.id], t: ROUND }) : L(T.never)} onClick=${() => go('drill', { group: g.id })} />`)}</div>`)}
   </${Screen}>`;
 }
 
 // Деления вместо линии: верно — чёрное, ошибка — коралловое, впереди — пустое
-const Marks = ({ marks, n }) => html`<div class="quiz-marks" role="img" aria-label=${`${marks.length} / ${n}`}>${Array.from({ length: n }, (_, i) => html`<i key=${i} class=${marks[i] == null ? '' : marks[i] ? 'ok' : 'err'}></i>`)}</div>`;
+const Marks = ({ marks, n, at }) => html`<div class="quiz-marks" ...${asText(tx('at', { n: at, t: n }))}>${Array.from({ length: n }, (_, i) => html`<i key=${i} class=${marks[i] == null ? '' : marks[i] ? 'ok' : 'err'}></i>`)}</div>`;
 // Предложение: до ответа — пропуск, после — верное слово зелёным
-const Sentence = ({ text, word }) => { const [a, b] = text.split(GAP); return html`${a}${word ? html`<span class="quiz-fill">${word}</span>` : html`<span aria-hidden="true">${GAP}</span><span class="sr-only">${L(T.gap)}</span>`}${b}`; };
+const Sentence = ({ text, word }) => { const [a, b] = text.split(GAP); return html`${a}${word ? html`<span class="quiz-fill">${word}</span>` : GAP}${b}`; };
 
 // 3.30, 3.31 · Лист с ответом: выезжает снизу поверх пустого места, варианты не двигаются
 function Answer({ ok, title, sub, rows, head, say, lang, onNext }) {
   const ref = useRef(null);
+  useEffect(() => focusStart(ref.current), []);   // VoiceOver — сразу на «Правильно» или «Почти»
   useLayoutEffect(() => { const s = ref.current.closest('.screen'); s.style.setProperty('--quiz-sheet', ref.current.offsetHeight + 'px'); return () => s.style.removeProperty('--quiz-sheet'); }, []);
   return html`<div class="quiz-sheet" ref=${ref}>
-    <div class="quiz-sheet__head" role="status"><span class=${cx('quiz-sheet__icon', ok ? 'quiz-sheet__icon--ok' : 'quiz-sheet__icon--err')}><${Icon} name=${ok ? 'check' : 'close'} size=${22} /></span>
-      <div class="quiz-sheet__text"><div class="t-title-l">${title}</div>${sub && html`<div class="t-label-14 muted">${sub}</div>`}</div>
+    <div class="quiz-sheet__head"><span class=${cx('quiz-sheet__icon', ok ? 'quiz-sheet__icon--ok' : 'quiz-sheet__icon--err')}><${Icon} name=${ok ? 'check' : 'close'} size=${22} /></span>
+      <div class="quiz-sheet__text"><div class="t-title-l" ...${asHead(2)}>${title}</div>${sub && html`<div class="t-label-14 muted">${sub}</div>`}</div>
       ${say && html`<${SpeakButton} text=${say} lang=${lang} />`}</div>
-    ${rows.length > 0 && html`<div class="quiz-why"><div class="t-overline muted">${head}</div>
-      ${rows.map((x) => html`<div key=${x.w} class="quiz-why__row"><div class="t-label-16-strong">${x.w}</div><div class="t-label-14 muted">${x.text}</div></div>`)}</div>`}
+    ${rows.length > 0 && html`<div class="quiz-why"><div class="t-overline muted" ...${asHead(3)}>${head}</div>
+      ${rows.map((x) => html`<div key=${x.w} class="quiz-why__row"><div class="t-label-16-strong" lang=${lang}>${x.w}</div><div class="t-label-14 muted">${x.text}</div></div>`)}</div>`}
     <${Button} label=${L(T.next)} onClick=${onNext} /></div>`;
 }
 
@@ -129,6 +131,11 @@ export function Drill({ course, route, back, toast }) {
   const { qs = [], marks = [], miss = [] } = R.current || {};
   const q = qs[i], n = qs.length, answered = pick != null;
   useEffect(() => { if (n < (route.set ? 1 : 3)) { toast && toast(L(T.nothing)); back(); } }, []);
+  const leaving = () => (!done && marks.length ? setLeave(true) : back());
+  useEscape(leaving);
+  // следующее предложение или итог — тот же экран: курсор VoiceOver переводим сами
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return undefined; } return focusStart(document.querySelector('main')); }, [i, done]);
   if (!q && !done) return null;
 
   const choose = (o) => {
@@ -157,8 +164,8 @@ export function Drill({ course, route, back, toast }) {
         <${Ring} value=${r} total=${n} caption=${tx('of', { t: n })} />
         <div class="done__head"><h1 class="t-heading-h1">${L(pct >= 0.8 ? T.great : pct >= 0.5 ? T.good : T.more)}</h1>
           ${prev && html`<p class="t-body-16 muted">${tx('last', prev)}</p>`}</div>
-        ${list.length > 0 && html`<div class="quiz-review"><div class="t-overline muted">${L(T.review)}</div>
-          <div class="card quiz-review__card">${list.map((x) => html`<div key=${x.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17">${x.w}</span><${LevelTag} lvl=${x.lvl} /></div>
+        ${list.length > 0 && html`<div class="quiz-review"><div class="t-overline muted" ...${asHead(2)}>${L(T.review)}</div>
+          <div class="card quiz-review__card">${list.map((x) => html`<div key=${x.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17" lang=${lang}>${x.w}</span><${LevelTag} lvl=${x.lvl} /></div>
             ${x.tr && html`<div class="t-label-14 muted">${plain(L(x.tr)).split('\n')[0]}</div>`}</div>${!topic && html`<${SpeakButton} text=${x.say || x.w} lang=${lang} />`}</div>`)}</div></div>`}
       </div>
     </${Screen}>`;
@@ -168,13 +175,13 @@ export function Drill({ course, route, back, toast }) {
   const why = answered && !ok && q.v ? explainVerb(course, q, pick) : null, rows = why ? why.rows : answered && !ok ? explain(course, q, pick) : [];
   const tr = q.hit && L(q.hit.tr || {});
   return html`<${Screen} cls=${cx('screen--drill screen--quiz screen--grey', answered && 'is-answered')} tone="sky">
-    <div class="top-bar"><${IconButton} icon="close" onClick=${() => (marks.length ? setLeave(true) : back())} label=${t('common.close')} /><div class="top-bar__mid top-bar__mid--line"><${Marks} marks=${marks} n=${n} /></div></div>
+    <div class="top-bar"><${IconButton} icon="close" onClick=${leaving} label=${t('common.close')} /><div class="top-bar__mid top-bar__mid--line"><${Marks} marks=${marks} n=${n} at=${i + 1} /></div></div>
     <div class="card quiz-card">
-      <div class="quiz-card__top"><${LevelTag} lvl=${q.lvl} size="m" />${q.flag && html`<${Flag} course=${course} variant=${q.flag} size=${24} />`}</div>
-      <div class=${cx('quiz-sentence', q.sentence.length > 60 ? 't-word-m' : 't-word-l')}><${Sentence} text=${q.sentence} word=${answered && q.right} /></div>
+      <div class="quiz-card__top"><${LevelTag} lvl=${q.lvl} size="m" />${q.flag && html`<${Flag} course=${course} variant=${q.flag} size=${24} label=${L((course.variants.find((v) => v.id === q.flag) || {}).name)} />`}</div>
+      <div class=${cx('quiz-sentence', q.sentence.length > 60 ? 't-word-m' : 't-word-l')} data-start ...${asText(q.sentence.replace(GAP, answered ? q.right : course.id === 'en' ? T.gap.en : L(T.gap)), lang)}><${Sentence} text=${q.sentence} word=${answered && q.right} /></div>
       ${q.sub && html`<div class="t-translation-m muted">${q.sub}</div>`}
     </div>
-    <div class=${cx('drill-opts', q.opts.some((o) => o.length > 16) && 'drill-opts--list')}>${q.opts.map((o) => html`<button key=${o} class=${cx('dopt', st(o) && 'dopt--' + st(o))} aria-label=${o === '—' ? L(T.none) : undefined} onClick=${() => choose(o)}>${o}</button>`)}</div>
+    <div class=${cx('drill-opts', q.opts.some((o) => o.length > 16) && 'drill-opts--list')} lang=${lang}>${q.opts.map((o) => html`<button key=${o} class=${cx('dopt', st(o) && 'dopt--' + st(o))} ...${o === '—' ? { 'aria-label': L(T.none), lang: uiLang() } : {}} aria-disabled=${answered ? 'true' : undefined} onClick=${() => choose(o)}>${o}</button>`)}</div>
     ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(why ? (why.tip ? T.remember : T.when) : q.grammar ? T.when : rows.length > 1 ? T.differ : T.means)} say=${q.say} lang=${lang} onNext=${next}
       sub=${!ok ? tx('rightIs', { w: q.right }) : q.grammar ? q.answer : q.v || !tr ? q.hit.w : `${q.hit.w} — ${tr}`} />`}
     ${leave && html`<${ConfirmSheet} title=${L(T.leave)} text=${L(T.leaveText)} yes=${t('lesson.exit')} no=${t('lesson.stay')} onYes=${back} onNo=${() => setLeave(false)} />`}

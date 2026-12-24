@@ -10,7 +10,7 @@ import { moveRenamed } from './core/words.js';
 import { tts } from './core/tts.js';
 import { initHaptics } from './core/haptics.js';
 import { setUiLang, t } from './i18n/index.js';
-import { Nav, Toast, Button } from './ui/kit.js';
+import { Nav, Toast, Button, nextFocus, lastPressed } from './ui/kit.js';
 import { Welcome, Course, Paywall, Level, Translations } from './screens/onboarding.js';
 import { Today } from './screens/today.js';
 import { Topics, TopicList, practiceView } from './screens/topics.js';
@@ -113,11 +113,12 @@ export function App() {
 
   const go = (name, params = {}, replace = false) => {
     const next = { name, ...params, n: Date.now() };
+    route.pressed = lastPressed(); nextFocus(null);   // «Назад» вернёт курсор VoiceOver на эту кнопку
     if (tabs().includes(name) && !params.pick) setStack([next]);
     else setStack(replace ? [...stack.slice(0, -1), next] : [...stack, next]);
     scrollTo(0, 0);
   };
-  const back = () => { setStack(stack.length > 1 ? stack.slice(0, -1) : [{ name: 'today', n: Date.now() }]); scrollTo(0, 0); };
+  const back = () => { nextFocus((stack[stack.length - 2] || {}).pressed); setStack(stack.length > 1 ? stack.slice(0, -1) : [{ name: 'today', n: Date.now() }]); scrollTo(0, 0); };
   // action — кнопка в тосте ({ label, run }), напр. «Отменить» после «Уже знаю» (21.12.2026); с кнопкой тост держится дольше
   const toast = (text, action = null) => { setMsg({ text, action }); clearTimeout(timer.current); timer.current = setTimeout(() => setMsg(null), action && action.run ? 2600 : 2200); };
 
@@ -136,8 +137,8 @@ export function App() {
   // Тост — ПЕРВЫМ и в постоянной обёртке: иначе при смене экрана Preact переставляет его узел в DOM, и CSS-анимация
   // проигрывается заново («Уже знаю» открывался снова на следующем слове, 21.12.2026)
   return html`
-    <div class="toast-host">${msg && html`<${Toast} key=${msg.text} text=${msg.text} action=${msg.action} onAction=${() => { clearTimeout(timer.current); setMsg(null); msg.action.run(); }}
+    <div class="toast-host" role="status">${msg && html`<${Toast} key=${msg.text} text=${msg.text} action=${msg.action} onAction=${() => { clearTimeout(timer.current); setMsg(null); msg.action.run(); }}
       onClose=${() => { clearTimeout(timer.current); setMsg(null); }} />`}</div>
     <${Screen} key=${route.name + route.n} course=${course} route=${route} go=${go} back=${back} toast=${toast} />
-    ${isTab && s.onboarded && html`<${Nav} active=${route.name} onNav=${go} tabs=${tabs()} />`}`;
+    ${isTab && s.onboarded && html`<${Nav} active=${route.name} onNav=${(x) => { go(x); nextFocus('keep'); }} tabs=${tabs()} />`}`;
 }

@@ -5,8 +5,9 @@
 // Подсчёт «вивчено», очередь и итог 3.11 — как у добірок (relation.js).
 import { html, useState } from '../../lib/preact-htm.js';
 import { tri, tr3 } from '../content/index.js';
-import { t, L, pn } from '../i18n/index.js';
-import { Overline, Example, Note, LevelTag, FormText, Icon, cx, BigWord, nb } from '../ui/kit.js';
+import { t, L, pn, trCodeOf } from '../i18n/index.js';
+import { Overline, Example, Note, LevelTag, FormText, Icon, cx, BigWord, nb, asText, asHead, courseLang, textLang, wordLang } from '../ui/kit.js';
+import { plain } from '../core/gap.js';
 import relation from './relation.js';
 // Подробные правила курса (rule-details.js) и подача по шагам (rule-steps.js: суть, схема, случаи, ошибки) — грузятся вместе с курсом,
 // а не со всем приложением: это треть кода, а на первом экране они не нужны (24.12.2026)
@@ -48,10 +49,10 @@ function stats(course, g) {
 const ex1 = (en, tr) => ({ src: true, en, uk: tr ? tr.uk : '', ru: tr ? tr.ru : '', eng: tr ? tr.en : '' });
 // + и − — рисуем линиями: знаки шрифта сидят ниже центра метки на ~1,5 px (09.12.2026)
 const TagIcon = (tag) => (tag === '+' || tag === '−' || tag === '-'
-  ? html`<svg class="rule-tag-ico" width="12" height="12" viewBox="0 0 12 12" aria-label=${tag}><path d=${tag === '+' ? 'M6 1v10M1 6h10' : 'M1 6h10'} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>`
+  ? html`<svg class="rule-tag-ico" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d=${tag === '+' ? 'M6 1v10M1 6h10' : 'M1 6h10'} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>`
   : tag);
 const Uses = ({ m }) => html`<div class="card card--pad rule-more rule-uses">
-      <ul class="rule-cases">${m.uses.map(([h, en, tr, d]) => html`<li class="rule-case t-body-16"><div class="rule-case__head">${Lnb(h)}</div>${d && html`<div class="rule-case__desc">${Lnb(d)}</div>`}<${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
+      <ul class="rule-cases">${m.uses.map(([h, en, tr, d]) => html`<li class="rule-case t-body-16"><div class="rule-case__head" lang=${textLang(L(h))}>${Lnb(h)}</div>${d && html`<div class="rule-case__desc" lang=${textLang(L(d))}>${Lnb(d)}</div>`}<${Example} ex=${ex1(en, tr)} hl=${[]} /></li>`)}</ul></div>`;
 // «Як утворюється» — карточки видов предложений (+ / − / ? / wh / be) под карточкой правила; шеврон в строке заголовка: свёрнуто — только схема,
 // развёрнуто — пояснение (или правила «Как строится») и примеры. Схема — контурной таблицей (с 20.12.2026 во всех временах;
 // пузырьки 16–20.12.2026 и плашки-формулы 12.12.2026 убраны 21.12.2026 — остались в Figma 3.15 истории версий).
@@ -62,9 +63,13 @@ const subjLine = (x) => x.replace(/^@@?/, '').split('\n').map((w) => (w === 'I' 
 // pre — тире перед ответом («— Yes,», «— I, you, we, they»), 20.12.2026
 const TblCell = (x, pre = '') => (x[0] === '@' ? html`<span class="tbl-cell tbl-subj">${pre}${subjLine(x)}</span>`
   : html`<span class="tbl-cell"><span>${pre}${x.replace(/\n/g, ' ').replace(/-/g, '\u2011').split(/\{([^}]*)\}/).map((p, i) => (i % 2 ? html`<span class="fhl">${p}</span>` : p))}</span></span>`);   // в таблице части в одну строку (been V-ing), дефис неразрывный — V-ing не рвётся
-function SchTable({ rows: raw }) {
+// VoiceOver читает строку таблицы целиком: «He, she, it does not V1 (doesn’t)» — это подпись первой ячейки, остальные скрыты.
+// sep — что между ячейками: у схемы предложения пробел, у таблицы «Кто — какая форма» пауза
+const rowText = (r, sep) => `${[...r.t.map((x) => (x[0] === '@' ? subjLine(x) : plain(x).replace(/\n/g, ' '))), r.tail].filter(Boolean).join(sep).replace(/ ([?…])$/, '$1')}${r.brace ? ` (${r.brace[2].split('\n').join(', ')})` : ''}`;
+const HIDE = { 'aria-hidden': 'true' };
+function SchTable({ rows: raw, sep = ' ' }) {
   const Lc = (c) => (c && typeof c === 'object' ? L(c) : c);   // ячейка { uk, ru, en } — на языке интерфейса (22.12.2026)
-  const rows = raw.map((r) => ({ ...r, t: r.t.map(Lc), tail: Lc(r.tail) }));
+  const rows = raw.map((r) => ({ ...r, t: r.t.map(Lc), tail: Lc(r.tail), lang: [...r.t, r.tail].some((c) => c && typeof c === 'object') ? undefined : courseLang() }));
   // новая таблица — по sep; строка, где подлежащее в другом столбце (ответ на Wh-вопрос), идёт в той же таблице своей полосой на всю ширину
   const groups = []; rows.forEach((r) => { if (r.sep || !groups.length) groups.push([]); groups[groups.length - 1].push(r); });
   const subjAt = (r) => r.t.findIndex((x) => x[0] === '@');
@@ -77,11 +82,11 @@ function SchTable({ rows: raw }) {
       const cells = [...r.t.map((x, k) => TblCell(x, ans && !k ? '— ' : '')), ...(r.tail ? [html`<span class="tbl-cell tbl-tail">${r.tail}</span>`] : [])];
       const [a, b, txt] = r.brace || [];
       const row = gr; gr += r.brace ? 2 : 1;
-      if (!fits(r)) return html`<div class=${cx('tbl-band', row > 1 && 'tbl-top', ans && 'tbl-ans')} style=${`grid-column: 1 / -1; grid-row: ${row}`}>${cells.map((c, k) => html`<span class=${cx('tbl-slot', k && 'tbl-left', k === cells.length - 1 && 'tbl-grow')}>${c}</span>`)}</div>`;
+      if (!fits(r)) return html`<div class=${cx('tbl-band', row > 1 && 'tbl-top', ans && 'tbl-ans')} style=${`grid-column: 1 / -1; grid-row: ${row}`} ...${asText(rowText(r, sep), r.lang)}>${cells.map((c, k) => html`<span class=${cx('tbl-slot', k && 'tbl-left', k === cells.length - 1 && 'tbl-grow')}>${c}</span>`)}</div>`;
       // сокращение (20.12.2026): части a…b — сверху через вертикальную линию, под ними пунктир и одна ячейка с сокращённой формой (didn’t); остальные ячейки — на обе строки
       const inBr = (k) => r.brace && k >= a && k <= b;
       const col = (k) => (k === cells.length - 1 ? `${k + 1} / -1` : `${k + 1}`);
-      return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left', inBr(k) && 'tbl-br', ans && 'tbl-ans')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short tbl-br', a && 'tbl-left', ans && 'tbl-ans')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
+      return html`${cells.map((c, k) => html`<span class=${cx('tbl-slot', row > 1 && 'tbl-top', k && 'tbl-left', inBr(k) && 'tbl-br', ans && 'tbl-ans')} style=${`grid-column: ${col(k)}; grid-row: ${row}${r.brace && !inBr(k) ? ' / span 2' : ''}`} ...${k ? HIDE : asText(rowText(r, sep), r.lang)}>${c}</span>`)}${r.brace && html`<span class=${cx('tbl-slot tbl-short tbl-br', a && 'tbl-left', ans && 'tbl-ans')} style=${`grid-column: ${a + 1} / ${b === cells.length - 1 ? -1 : b + 2}; grid-row: ${row + 1}`} ...${HIDE}><span class="tbl-cell">${txt.split('\n').join(' · ')}</span></span>`}`;
     })}</div>`; })}</div>`;
 }
 
@@ -97,15 +102,15 @@ function FormEx({ e }) {
 function FormCard({ f }) {
   const [on, setOn] = useState(false);
   return html`<div class=${cx('card card--pad rule-more rule-kind rule-kind--box', f.tag === 'be' && 'rule-kind--be')}>
-        <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
+        <button class="rule-kind__head" aria-expanded=${on} onClick=${() => setOn(!on)}><span class="verb-form__tag t-label-11" aria-hidden="true">${TagIcon(f.tag)}</span><span class="t-title-l rule-kind__title">${L(f.title)}</span>
           <span class="grow"></span><span class="ib ib--grey rule-kind__chev" style="--ib:32px"><${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${18} /></span></button>
         <${SchTable} rows=${f.scheme} />
         ${/* «Как строится» — заголовок внутри серой плашки (23.12.2026) */ ''}
         ${on && f.rules ? html`<div class="rule-kind__note rule-kind__rules">
-          <div class="t-overline muted rule-kind__lbl rule-kind__lbl--in">${t('grammar.how')}</div>
-          <ul class="rule-kind__list">${f.rules.map((x) => html`<li class="t-body-15"><${FormText} text=${Lnb(x)} /></li>`)}</ul></div>`
+          <div class="t-overline muted rule-kind__lbl rule-kind__lbl--in" ...${asHead(3)}>${t('grammar.how')}</div>
+          <ul class="rule-kind__list">${f.rules.map((x) => html`<li class="t-body-15" ...${asText(plain(Lnb(x)), textLang(L(x)))}><${FormText} text=${Lnb(x)} /></li>`)}</ul></div>`
         : on && f.note && html`<div class="t-body-15 muted rule-kind__note">${L(f.note)}</div>`}
-        ${on && html`<div class="t-overline muted rule-kind__lbl">${t('grammar.examples')}</div>`}
+        ${on && html`<div class="t-overline muted rule-kind__lbl" ...${asHead(3)}>${t('grammar.examples')}</div>`}
         ${on && html`<div class="examples rule-kind__ex">${f.ex.map((e) => html`<${FormEx} e=${e} />`)}</div>`}
       </div>`;
 }
@@ -113,12 +118,12 @@ function FormCard({ f }) {
 const FORM_ORDER = ['+', '−', '?', 'wh'];
 const formRank = (f) => { const i = FORM_ORDER.indexOf(f.tag); return i < 0 ? FORM_ORDER.length : i; };
 // Номер раздела в подаче по шагам (22.12.2026, «Am / Is / Are»): кружок с цифрой перед заголовком
-const Step = ({ n, title }) => html`<${Overline} cls="card-section__title rule-step"><span class="rule-step__n">${n}</span>${title}</${Overline}>`;
+const Step = ({ n, title }) => html`<${Overline} cls="card-section__title rule-step" lang=${textLang(title)}><span class="rule-step__n" aria-hidden="true">${n}</span>${title}</${Overline}>`;
 // «Хто — яка форма», «Часта помилка» — новые блоки подачи по шагам
-const Who = ({ m }) => html`<div class="card card--pad rule-more"><${SchTable} rows=${m.who} />${m.whoNote && html`<div class="t-label-14 muted rule-who__note">${L(m.whoNote)}</div>`}</div>`;
+const Who = ({ m }) => html`<div class="card card--pad rule-more"><${SchTable} rows=${m.who} sep="; " />${m.whoNote && html`<div class="t-label-14 muted rule-who__note" lang=${textLang(L(m.whoNote))}>${L(m.whoNote)}</div>`}</div>`;
 // «Частая ошибка»: неправильно, с новой строки → правильно (22.12.2026)
 const Mistakes = ({ m }) => html`<div class="card card--pad rule-more rule-mist">${m.mistakes.map(([bad, good, why]) => html`<div class="rule-mist__row">
-  <div class="t-body-16"><span class="rule-mist__bad">${Lnb(bad)}</span></div><div class="t-body-16">→ <span class="rule-mist__good">${good}</span></div><div class="t-label-14 muted">${Lnb(why)}</div></div>`)}</div>`;
+  <div class="t-body-16"><span class="sr-only">${`${t('grammar.wrong')}: `}</span><span class="rule-mist__bad" lang=${wordLang(L(bad))}>${Lnb(bad)}</span></div><div class="t-body-16"><span class="sr-only">${`${t('grammar.right')}: `}</span><span aria-hidden="true">→ </span><span class="rule-mist__good" lang=${courseLang()}>${good}</span></div><div class="t-label-14 muted" lang=${textLang(L(why))}>${Lnb(why)}</div></div>`)}</div>`;
 // Подача по шагам (22.12.2026, вся грамматика): карточка правила с сутью → разделы по порядку, номера — по тем, что есть:
 // схема / «Хто — яка форма» (who) → «Як утворюється» (+ / − / ?) → «Коли вживаємо» → слова-подсказки → «Часта помилка» (или «Не плутай з …»)
 function Steps({ item, group, m }) {
@@ -129,17 +134,17 @@ function Steps({ item, group, m }) {
     m.uses && m.uses.length ? [t('grammar.use'), html`<${Uses} m=${m} />`]
       : item.use && [t('grammar.use'), html`<div class="card card--pad"><${Note} text=${useRest(L(item.use))} /></div>`],
     !(m.uses && m.uses.length) && item.ex.length > (m.leadEx ? 0 : 1) && [t('grammar.examples'), html`<div class="card card--pad"><div class="examples">${item.ex.slice(m.leadEx ? 0 : 1).map((ex) => html`<${Example} ex=${ex} hl=${[]} />`)}</div></div>`],
-    m.markers && [m.markersTitle ? L(m.markersTitle) : t('grammar.markers'), html`<div class="card card--pad"><div class="rule-marks">${m.markers.map((x) => (x.head ? html`<div class="t-overline rule-marks__head">${L(x.head)}</div>`
-        : html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${x[0]}</span> — <span class="tr">${L(x[1])}</span></div>`))}</div></div>`],
+    m.markers && [m.markersTitle ? L(m.markersTitle) : t('grammar.markers'), html`<div class="card card--pad"><div class="rule-marks">${m.markers.map((x) => (x.head ? html`<div class="t-overline rule-marks__head" ...${asHead(3)} lang=${textLang(L(x.head))}>${L(x.head)}</div>`
+        : html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en" lang=${courseLang()}>${x[0]}</span><span aria-hidden="true"> — </span><span class="tr" lang=${trCodeOf(L(x[1]))}>${L(x[1])}</span></div>`))}</div></div>`],
     m.mistakes && m.mistakes.length && [t('grammar.mistakes'), html`<${Mistakes} m=${m} />`],
     !m.mistakes && item.note && [item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference'), html`<div class="card card--pad"><${Note} text=${L(item.note)} /></div>`],
   ].filter(Boolean);
   return html`<div class="verb-stack rule rule--steps">
     <div class="card word-main">
-      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
-      <${BigWord} text=${nb(item.name)} />
-      ${(m.tr || item.tr) && html`<div class="t-translation-m tr">${Lnb(m.tr || item.tr)}</div>`}
-      ${m.lead && html`<div class="rule-lead"><div class="t-body-16">${Lnb(m.lead)}</div>${m.leadEx ? html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`
+      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline} h=${0}>${L(item.kind || group.kind)}</${Overline}>`}</div>
+      <${BigWord} text=${nb(item.name)} h=${1} lang=${courseLang()} />
+      ${(m.tr || item.tr) && html`<div class="t-translation-m tr" lang=${textLang(L(m.tr || item.tr))}>${Lnb(m.tr || item.tr)}</div>`}
+      ${m.lead && html`<div class="rule-lead"><div class="t-body-16" lang=${textLang(L(m.lead))}>${Lnb(m.lead)}</div>${m.leadEx ? html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`
         : item.ex[0] && html`<${Example} ex=${item.ex[0]} hl=${[]} />`}</div>`}
     </div>
     ${(() => { let n = 0; return secs.map(([title, body]) => html`<section class="card-section">${title && html`<${Step} n=${String(++n)} title=${title} />`}${body}</section>`); })()}   
@@ -149,8 +154,8 @@ function Steps({ item, group, m }) {
 const useRest = (x) => { const p = x.split('\n'); return p.length > 1 ? p.slice(1).join('\n') : x; };
 // схема из строки таблицы (f1–f3) — латышские правила без rule-details (22.12.2026)
 const RowForms = ({ item }) => html`<div class="card card--pad rule-forms"><div class="verb-forms verb-forms--compact rule-forms__list">${item.forms.map((x) => html`<div class="verb-form"><div class="verb-form__head">
-        <span class="verb-form__tag t-label-11">${x.tag}</span>
-        <div class="verb-form__text"><div class="t-word-m">${Lnb(x.tr)}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${L(x.extr).replace(/\[/g, '{').replace(/\]/g, '}')} /></div>`}</div>
+        <span class="verb-form__tag t-label-11" lang=${wordLang(x.tag)}>${x.tag}</span>
+        <div class="verb-form__text"><div class="t-word-m" lang=${textLang(L(x.tr))}>${Lnb(x.tr)}</div>${x.ex && html`<div class="t-label-14 muted" ...${asText(plain(L(x.extr)), textLang(L(x.extr)))}><${FormText} text=${L(x.extr).replace(/\[/g, '{').replace(/\]/g, '}')} /></div>`}</div>
       </div></div>`)}</div></div>`;   // [форма] → подсветка
 const Forms = ({ m }) => html`<div class="rule-cards">${[...m.forms].sort((a, b) => formRank(a) - formRank(b)).map((f) => html`<${FormCard} key=${f.tag} f=${f} />`)}</div>`;
 // ниже — «Коли вживаємо» обычным заголовком над карточкой, потом маркеры и «Не плутай» (11.12.2026)
@@ -158,8 +163,8 @@ function More({ group, item, m }) {
   return html`
     <section class="card-section"><${Overline} cls="card-section__title">${t('grammar.use')}</${Overline}><${Uses} m=${m} /></section>
     ${m.markers && html`<section class="card-section"><${Overline} cls="card-section__title">${m.markersTitle ? L(m.markersTitle) : t('grammar.markers')}</${Overline}>
-      <div class="card card--pad"><div class="rule-marks">${m.markers.map((x) => (x.head ? html`<div class="t-overline rule-marks__head">${L(x.head)}</div>`
-        : html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en">${x[0]}</span> — <span class="tr">${L(x[1])}</span></div>`))}</div></div></section>`}
+      <div class="card card--pad"><div class="rule-marks">${m.markers.map((x) => (x.head ? html`<div class="t-overline rule-marks__head" ...${asHead(3)} lang=${textLang(L(x.head))}>${L(x.head)}</div>`
+        : html`<div class="t-label-15 muted"><span class="t-label-16 rule-marks__en" lang=${courseLang()}>${x[0]}</span><span aria-hidden="true"> — </span><span class="tr" lang=${trCodeOf(L(x[1]))}>${L(x[1])}</span></div>`))}</div></div></section>`}
     ${item.note && html`<div class="card card--pad"><${Overline}>${item.vs ? t('grammar.vs', { x: item.vs }) : t('lesson.difference')}</${Overline}><${Note} text=${L(item.note)} /></div>`}`;
 }
 
@@ -172,10 +177,10 @@ function Item({ group, item }) {
   if (m) return html`<div class="verb-stack rule">
     <div class="rel__pair rule-pair">
       <div class="card word-main">
-        ${(item.kind || group.kind) ? html`<div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline}>${L(item.kind || group.kind)}</${Overline}></div>
-        <${BigWord} text=${nb(item.name)} />`
-        : html`<div class="rule-title"><${BigWord} text=${nb(item.name)} /><${LevelTag} lvl=${item.lvl} size="m" /></div>`}
-        <div class="t-translation-m tr">${Lnb(m.tr || item.tr)}</div>
+        ${(item.kind || group.kind) ? html`<div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" /><${Overline} h=${0}>${L(item.kind || group.kind)}</${Overline}></div>
+        <${BigWord} text=${nb(item.name)} h=${1} lang=${courseLang()} />`
+        : html`<div class="rule-title"><${BigWord} text=${nb(item.name)} h=${1} lang=${courseLang()} /><${LevelTag} lvl=${item.lvl} size="m" /></div>`}
+        <div class="t-translation-m tr" lang=${textLang(L(m.tr || item.tr))}>${Lnb(m.tr || item.tr)}</div>
       </div>
       <${Forms} m=${m} />
     </div>
@@ -183,14 +188,14 @@ function Item({ group, item }) {
   </div>`;
   return html`<div class="verb-stack rule">
     <div class="card word-main">
-      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline}>${L(item.kind || group.kind)}</${Overline}>`}</div>
-      <${BigWord} text=${nb(item.name)} />
-      ${item.tr && html`<div class="t-translation-m tr">${L(item.tr)}</div>`}
+      <div class="word-main__top"><${LevelTag} lvl=${item.lvl} size="m" />${(item.kind || group.kind) && html`<${Overline} h=${0}>${L(item.kind || group.kind)}</${Overline}>`}</div>
+      <${BigWord} text=${nb(item.name)} h=${1} lang=${courseLang()} />
+      ${item.tr && html`<div class="t-translation-m tr" lang=${textLang(L(item.tr))}>${L(item.tr)}</div>`}
     </div>
     ${item.forms.length > 0 && html`<div class="card card--pad rule-forms"><${Overline}>${t('grammar.forms')}</${Overline}>
       <div class="verb-forms verb-forms--compact rule-forms__list">${item.forms.map((x) => html`<div class="verb-form"><div class="verb-form__head">
-        <span class="verb-form__tag t-label-11">${x.tag}</span>
-        <div class="verb-form__text"><div class="t-word-m">${Lnb(x.tr)}</div>${x.ex && html`<div class="t-label-14 muted"><${FormText} text=${L(x.extr)} /></div>`}</div>
+        <span class="verb-form__tag t-label-11" lang=${wordLang(x.tag)}>${x.tag}</span>
+        <div class="verb-form__text"><div class="t-word-m" lang=${textLang(L(x.tr))}>${Lnb(x.tr)}</div>${x.ex && html`<div class="t-label-14 muted" ...${asText(plain(L(x.extr)), textLang(L(x.extr)))}><${FormText} text=${L(x.extr)} /></div>`}</div>
       </div></div>`)}</div></div>`}
     ${item.use && html`<div class="card card--pad"><${Overline}>${t('grammar.use')}</${Overline}><${Note} text=${L(item.use)} /></div>`}
     ${item.markers.length > 0 && html`<div class="card card--pad"><${Overline}>${t('grammar.markers')}</${Overline}>

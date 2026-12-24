@@ -22,6 +22,8 @@ export const setUiLang = (c, tr) => {
 };
 export const uiLang = () => code;
 export const trLang = () => trCode;
+// Язык перевода, когда он не совпадает с языком интерфейса (английский интерфейс, перевод на украинский), — для голоса VoiceOver
+export const trCodeOf = (s) => (code === 'en' && /[а-яёіїєґ]/i.test(s || '') ? trCode : undefined);
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
 
