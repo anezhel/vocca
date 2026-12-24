@@ -7,7 +7,7 @@ import { getState, flush, progress } from './core/store.js';
 import { refreshWhenFree } from './core/refresh.js';
 import { watchTextSize } from './core/textsize.js';
 import { setUiLang } from './i18n/index.js';
-import { App, applyTheme, errorText } from './app.js';
+import { App, applyTheme } from './app.js';
 
 const s = getState();
 setUiLang(s.ui);
@@ -15,15 +15,15 @@ applyTheme();
 watchTextSize();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
+// Экран открываем сразу: первый запуск и заставка слов не ждут
+const root = document.getElementById('app');
+root.replaceChildren();   // убрать заставку из index.html
+render(html`<${App} />`, root);
 const first = getCourse(s.course || CONFIG.defaultCourse);
-loadCourse(first, GROUP_TYPES, progress(first.id).variant).then(() => {
-  render(html`<${App} />`, document.getElementById('app'));
-}).catch((e) => {
-  console.error(e);
-  document.getElementById('app').innerHTML = `<p class="fatal">${errorText()}</p>`;
-});
+const words = loadCourse(first, GROUP_TYPES, progress(first.id).variant).catch(() => {});
 
-// Работа без интернета: sw.js кладёт приложение в кэш телефона.
+// Работа без интернета: sw.js кладёт приложение в кэш телефона. Включаем после слов, чтобы не делить с ними слабую связь.
+// При обновлении скачиваются только изменившиеся файлы (список с отпечатками — в sw.js).
 // Обновление: при запуске и при каждом возвращении в приложение проверяем, нет ли новой версии на сайте.
 // Новая версия скачивается в фоне и сразу берёт управление — тогда страница один раз перезагружается сама,
 // и на телефоне сразу новая версия (раньше она появлялась только после полного перезапуска приложения).
@@ -36,7 +36,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
     reloading = true;
     refreshWhenFree(() => { flush(); location.reload(); });
   });
-  navigator.serviceWorker.register('./sw.js').then((reg) => {
+  words.then(() => navigator.serviceWorker.register('./sw.js')).then((reg) => {
     const check = () => reg.update().catch(() => {});
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
     addEventListener('focus', check);

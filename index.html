@@ -14,14 +14,77 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <script>try { var th = localStorage.getItem('lalis:theme'); if (th) { document.documentElement.dataset.theme = th; document.documentElement.dataset.mode = th === 'aura-dark' ? 'dark' : 'light'; } } catch (e) {}</script>
+  <script>
+    // тема до загрузки стилей — чтобы не мигало: сохранённая, а на первом запуске — как на телефоне
+    try { var th = localStorage.getItem('lalis:theme'); } catch (e) {}
+    th = th || (matchMedia('(prefers-color-scheme: dark)').matches ? 'aura-dark' : 'aura');
+    document.documentElement.dataset.theme = th; document.documentElement.dataset.mode = th === 'aura-dark' ? 'dark' : 'light';
+  </script>
+  <!-- заставка видна сразу, до стилей приложения; те же размеры, что у .loading в base.css -->
+  <style>
+    body { margin: 0; background: #fff; color: #111113; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; }
+    [data-mode="dark"] body { background: #000; color: #f5f5f7; }
+    .splash { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+    .splash b { font-weight: 900; font-size: 25px; letter-spacing: -.02em; text-transform: uppercase; }
+    .splash i { width: 96px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, currentColor 0 0) no-repeat rgba(128, 128, 140, .25); background-size: 40% 100%; animation: splash 1.1s ease-in-out infinite alternate; }
+    @keyframes splash { from { background-position: 0 0; } to { background-position: 100% 0; } }
+  </style>
+  <!-- preload: список пишет tools/make-sw.py -->
+  <link rel="modulepreload" href="src/main.js">
+  <link rel="modulepreload" href="lib/preact-htm.js">
+  <link rel="modulepreload" href="src/config.js">
+  <link rel="modulepreload" href="src/content/index.js">
+  <link rel="modulepreload" href="src/content/en/pack.js">
+  <link rel="modulepreload" href="src/content/variant.js">
+  <link rel="modulepreload" href="src/content/lv/pack.js">
+  <link rel="modulepreload" href="src/groups/index.js">
+  <link rel="modulepreload" href="src/groups/relation.js">
+  <link rel="modulepreload" href="src/i18n/index.js">
+  <link rel="modulepreload" href="src/i18n/uk.js">
+  <link rel="modulepreload" href="src/i18n/ru.js">
+  <link rel="modulepreload" href="src/i18n/en.js">
+  <link rel="modulepreload" href="src/core/store.js">
+  <link rel="modulepreload" href="src/core/dates.js">
+  <link rel="modulepreload" href="src/core/words.js">
+  <link rel="modulepreload" href="src/core/srs.js">
+  <link rel="modulepreload" href="src/ui/kit.js">
+  <link rel="modulepreload" href="src/ui/icons.js">
+  <link rel="modulepreload" href="src/core/tts.js">
+  <link rel="modulepreload" href="src/core/forms.js">
+  <link rel="modulepreload" href="src/core/grammar-notes.js">
+  <link rel="modulepreload" href="src/core/lookup.js">
+  <link rel="modulepreload" href="src/content/en/gloss.js">
+  <link rel="modulepreload" href="src/core/memo.js">
+  <link rel="modulepreload" href="src/groups/irregular.js">
+  <link rel="modulepreload" href="src/groups/done.js">
+  <link rel="modulepreload" href="src/core/session.js">
+  <link rel="modulepreload" href="src/ui/known.js">
+  <link rel="modulepreload" href="src/groups/rule.js">
+  <link rel="modulepreload" href="src/core/refresh.js">
+  <link rel="modulepreload" href="src/core/textsize.js">
+  <link rel="modulepreload" href="src/app.js">
+  <link rel="modulepreload" href="src/core/stats.js">
+  <link rel="modulepreload" href="src/core/haptics.js">
+  <link rel="modulepreload" href="src/screens/onboarding.js">
+  <link rel="modulepreload" href="src/ui/flags.js">
+  <link rel="modulepreload" href="src/screens/today.js">
+  <link rel="modulepreload" href="src/screens/topics.js">
+  <link rel="modulepreload" href="src/screens/stats.js">
+  <link rel="modulepreload" href="src/screens/practice-list.js">
+  <link rel="modulepreload" href="src/screens/lesson.js">
+  <link rel="modulepreload" href="src/screens/collection.js">
+  <link rel="modulepreload" href="src/screens/words.js">
+  <link rel="modulepreload" href="src/screens/settings.js">
+  <link rel="modulepreload" href="src/screens/word-menu.js">
+  <link rel="modulepreload" href="src/screens/drill.js">
+  <link rel="modulepreload" href="src/core/quiz.js">
+  <!-- /preload -->
+</head>
+<body>
+  <div id="app"><div class="splash"><b>Lalis</b><i></i></div></div>
   <link rel="stylesheet" href="src/theme/tokens.css">
   <link rel="stylesheet" href="src/theme/base.css">
   <link rel="stylesheet" href="src/theme/components.css">
-  <link rel="modulepreload" href="lib/preact-htm.js">
-</head>
-<body>
-  <div id="app"></div>
   <noscript>Для Lalis потрібен JavaScript.</noscript>
   <script type="module" src="src/main.js"></script>
 </body>

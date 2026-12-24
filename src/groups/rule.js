@@ -8,19 +8,20 @@ import { tri } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { Overline, Example, Note, LevelTag, FormText, Icon, cx, BigWord } from '../ui/kit.js';
 import relation from './relation.js';
-import DETAILS from '../content/en/rule-details.js';
-import DETAILS_LV from '../content/lv/rule-details.js';
-import STEPS from '../content/en/rule-steps.js';
-import STEPS_LV from '../content/lv/rule-steps.js';
-const STEPS_BY = { en: STEPS, lv: STEPS_LV };   // подача по шагам (22.12.2026): суть, схема, случаи, ошибки — дополняет rule-details
-const DETAILS_BY = { en: DETAILS, lv: DETAILS_LV };   // подробные правила по курсам (латышские времена — 21.12.2026)
+// Подробные правила курса (rule-details.js) и подача по шагам (rule-steps.js: суть, схема, случаи, ошибки) — грузятся вместе с курсом,
+// а не со всем приложением: это треть кода, а на первом экране они не нужны (24.12.2026)
+const TEXT = {};
+const prepare = async (course) => {
+  if (TEXT[course.id]) return;
+  const [d, s] = await Promise.all([import(`../content/${course.id}/rule-details.js`), import(`../content/${course.id}/rule-steps.js`)]);
+  TEXT[course.id] = { det: d.default, steps: s.default };
+};
 
 const nl = (s) => s.replace(/¶/g, '\n');
 const two = (r, base) => (r[base + '_uk'] || r[base + '_ru'] ? { uk: nl(r[base + '_uk'] || r[base + '_ru']), ru: nl(r[base + '_ru'] || r[base + '_uk']) } : null);
 
 function load(rows, g, course) {
-  const det = DETAILS_BY[course && course.id] || DETAILS;
-  const steps = STEPS_BY[course && course.id] || STEPS;
+  const { det, steps } = TEXT[course.id];
   const ids = new Set();
   return rows.filter((r) => r.name).map((r) => {
     let id = r.name; while (ids.has(id)) id += '+'; ids.add(id);
@@ -199,4 +200,4 @@ function Item({ group, item }) {
   </div>`;
 }
 
-export default { ...relation, load, stats, Item, unit: 'rules', knownWords: () => [] };   // у правила слов нет — «Уже знаю» просто дальше
+export default { ...relation, load, prepare, stats, Item, unit: 'rules', knownWords: () => [] };   // у правила слов нет — «Уже знаю» просто дальше

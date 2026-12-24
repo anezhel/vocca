@@ -12,21 +12,26 @@ export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']; // C1 и C2 доба
 export const getCourse = (id) => COURSES.find((c) => c.id === id) || COURSES[0];
 
 // Таблица с табуляцией: первая строка — названия колонок, строки с # — комментарии.
-export function parseTSV(text) {
+export function parseTSV(text, change) {   // change(row, line) — переписать строку (британский вариант)
   const lines = text.replace(/\r/g, '').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
   const head = lines.shift().split('\t').map((s) => s.trim());
   return lines.map((l) => {
     const cells = l.split('\t');
     const row = {};
     head.forEach((h, i) => { row[h] = (cells[i] || '').trim(); });
-    return row;
+    return change ? change(row, l) : row;
   });
 }
 
-export async function fetchTable(course, file) {
-  const res = await fetch(new URL(`./${course.id}/${file}`, import.meta.url));
-  if (!res.ok) throw new Error(`${course.id}/${file}: ${res.status}`);
-  return parseTSV(await res.text());
+export async function fetchTable(course, file, change) {
+  // связь моргнула — ещё две попытки, иначе подборка молча пропала бы с экрана
+  for (let i = 0; ; i++) {
+    try {
+      const res = await fetch(new URL(`./${course.id}/${file}`, import.meta.url));
+      if (!res.ok) throw new Error(`${course.id}/${file}: ${res.status}`);
+      return parseTSV(await res.text(), change);
+    } catch (e) { if (i === 2) throw e; await new Promise((r) => setTimeout(r, 700 * (i + 1))); }
+  }
 }
 
 // Текст на трёх языках из колонок «x», «x_uk», «x_ru» (пустые → null)
@@ -56,31 +61,42 @@ function wordFromRow(r, seen) {
 // Загружает слова и группы выбранного языка. Группа без своей таблицы просто не показывается.
 // variant — «США» или «Британия» (у курса с variants): при смене курс загружается заново.
 export const isLoaded = (course, variant) => !!course.loaded && (!course.variants || course.variant === variant);
-export async function loadCourse(course, groupTypes, variant) {
-  if (isLoaded(course, variant)) return course;
+export function loadCourse(course, groupTypes, variant) {
+  if (isLoaded(course, variant)) return Promise.resolve(course);
+  if (course.wait && course.wait.variant === variant) return course.wait;   // уже грузится
+  const wait = course.wait = Object.assign(load(course, groupTypes, variant), { variant });
+  const done = () => { if (course.wait === wait) course.wait = null; };
+  wait.then(done, done);
+  return wait;
+}
+async function load(course, groupTypes, variant) {
   const uk = !!course.variants && variant === 'uk';
   if (uk) await loadUk(new URL(`./${course.id}/uk.tsv`, import.meta.url));
-  const table = async (file, own) => { const rows = await fetchTable(course, file); return uk && !own ? rows.map(britishRow) : rows; };
-  const seen = new Set();
-  course.words = (await table(course.files.words)).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
-  course.byId = new Map(course.words.map((w) => [w.id, w]));
-  course.byText = new Map();
-  for (const w of course.words) if (!course.byText.has(w.w.toLowerCase())) course.byText.set(w.w.toLowerCase(), w);
-  course.groupList = [];
+  const table = (file, own) => fetchTable(course, file, uk && !own ? britishRow : undefined);
+  // подробные тексты правил и другое, что нужно типам групп этого курса
+  const extra = Promise.all([...new Set((course.groups || []).map((g) => groupTypes[g.type]))].map((x) => x && x.prepare && x.prepare(course)));
+  extra.catch(() => {});
   // Скачиваем таблицы одновременно, а разбираем по порядку, неправильные глаголы — первыми: по ним узнаются формы в примерах
   // (broke down). Раньше порядок зависел от сети, и часть примеров иногда пропадала (24.12.2026).
-  const ready = (course.groups || []).filter((g) => groupTypes[g.type] && g.file)
+  const tables = (course.groups || []).filter((g) => groupTypes[g.type] && g.file)
     .map((g) => ({ g, rows: table(g.file, g.id === 'british-american').catch((e) => { console.warn('lalis: group', g.id, e); return null; }) }))
     .sort((a, b) => (b.g.type === 'irregular') - (a.g.type === 'irregular'));
-  for (const { g, rows: wait } of ready) {
+  // Собираем отдельно и подставляем курсу целиком в конце: пока грузится новый вариант, старый не портится
+  const next = Object.create(course), seen = new Set(), items = new Map();
+  next.words = (await table(course.files.words)).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
+  next.byId = new Map(next.words.map((w) => [w.id, w]));
+  next.byText = new Map();
+  for (const w of next.words) if (!next.byText.has(w.w.toLowerCase())) next.byText.set(w.w.toLowerCase(), w);
+  await extra;
+  for (const { g, rows: wait } of tables) {
     try {
       const rows = await wait;
-      if (!rows) continue;
-      g.items = groupTypes[g.type].load(rows, g, course);
-      if (g.items.length) course.groupList.push(g);
+      if (rows) items.set(g, groupTypes[g.type].load(rows, g, next));
     } catch (e) { console.warn('lalis: group', g.id, e); }
   }
-  course.groupList.sort((a, b) => course.groups.indexOf(a) - course.groups.indexOf(b));
-  course.loaded = true; course.variant = variant;
+  if (course.wait && course.wait.variant !== variant) return course;   // пока грузили, выбрали другой вариант
+  items.forEach((list, g) => { g.items = list; });
+  const groupList = course.groups ? course.groups.filter((g) => items.has(g) && items.get(g).length) : [];
+  Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, groupList, loaded: true, variant });
   return course;
 }
