@@ -56,6 +56,13 @@ for lang in sorted(os.listdir(CONTENT)):
     if not os.path.isdir(folder):
         continue
     print(f'Язык {lang}')
+    # renamed в pack.js: старых слов в таблице быть не должно, новые — должны, иначе отметка «Вивчено» пропадёт
+    pack = os.path.join(folder, 'pack.js')
+    block = re.search(r"renamed: \{(.*?)\n  \}", open(pack, encoding='utf-8').read(), re.S)
+    ids = {r.get('id') or r.get('word') for _, r in table(os.path.join(folder, 'words.tsv'))[1]}
+    for old, new in re.findall(r"'([^']+)': '([^']+)'", block.group(1)) if block else []:
+        if old in ids or new not in ids:
+            warn(pack, 0, f'renamed: «{old}» → «{new}» — ' + ('старое слово ещё есть в таблице' if old in ids else 'нового слова нет в таблице'))
     words = os.path.join(folder, 'words.tsv')
     if os.path.exists(words):
         head, rows = table(words)

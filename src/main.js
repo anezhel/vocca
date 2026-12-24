@@ -4,6 +4,7 @@ import { CONFIG } from './config.js';
 import { getCourse, loadCourse } from './content/index.js';
 import { GROUP_TYPES } from './groups/index.js';
 import { getState, flush } from './core/store.js';
+import { refreshWhenFree } from './core/refresh.js';
 import { setUiLang } from './i18n/index.js';
 import { App, applyTheme, errorText } from './app.js';
 
@@ -23,14 +24,14 @@ loadCourse(getCourse(s.course || CONFIG.defaultCourse), GROUP_TYPES).then(() => 
 // Обновление: при запуске и при каждом возвращении в приложение проверяем, нет ли новой версии на сайте.
 // Новая версия скачивается в фоне и сразу берёт управление — тогда страница один раз перезагружается сама,
 // и на телефоне сразу новая версия (раньше она появлялась только после полного перезапуска приложения).
+// Во время занятия или теста перезагрузка ждёт возвращения на вкладку (core/refresh.js).
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
   const hadOld = !!navigator.serviceWorker.controller;   // первый запуск — перезагружать не нужно
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadOld || reloading) return;
     reloading = true;
-    flush();
-    location.reload();
+    refreshWhenFree(() => { flush(); location.reload(); });
   });
   navigator.serviceWorker.register('./sw.js').then((reg) => {
     const check = () => reg.update().catch(() => {});
