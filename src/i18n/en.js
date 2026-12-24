@@ -69,8 +69,6 @@ export default {
     pick: 'Choose form {n}', right: 'correct',
     examples: 'Examples',
   },
-  drill: { task: 'Fill in two verb forms', right: 'Correct', wrong: 'Mistake', nextVerb: 'Next verb',
-    done: 'Done: {n} of {total} correct', nothing: 'All verbs have already been reviewed today' },
   words: {
     filter: 'Filter', statusHead: 'Status', levelHead: 'Level', posHead: 'Part of speech', allLevels: 'All levels', allPos: 'All parts of speech',
     posGroup: { noun: 'Nouns', verb: 'Verbs', adj: 'Adjectives', adv: 'Adverbs', other: 'Other' },

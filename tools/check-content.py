@@ -23,6 +23,14 @@ RULE_LEVELS = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gram'))
 from rules import RULES, OWN_SHARE, LV
 shares, lower = {}, {}
+# «Как запомнить» у неправильных глаголов: подсказка (verbHints в pack.js) должна подходить к формам
+VERB_HINTS = {
+    'iau': lambda a, b, c: 'i' in a and 'a' in b and 'u' in c, 'same': lambda a, b, c: a == b == c, 'twin': lambda a, b, c: b == c != a,
+    'ought': lambda a, b, c: b == c and re.search('(ought|aught)$', b), 'aba': lambda a, b, c: a == c != b, 'en': lambda a, b, c: c.endswith('n'),
+    'own': lambda a, b, c: b.endswith('ew') and re.search('(own|awn)$', c), 'oken': lambda a, b, c: 'o' in b and re.search('o.*en$', c),
+    'itten': lambda a, b, c: 'o' in b and re.search('i.*en$', c), 'idden': lambda a, b, c: c == b + b[-1] + 'en',
+    'ore': lambda a, b, c: b.endswith('ore') and c.endswith('orn'), 'us': lambda *x: True, 'unique': lambda *x: True,
+}
 
 
 def warn(file, line, text):
@@ -120,6 +128,15 @@ for lang in sorted(os.listdir(CONTENT)):
             elif 'v1' in head:
                 if not (r.get('v1') and r.get('v2') and r.get('v3')):
                     warn(path, n, 'нужны все три формы: v1, v2, v3')
+                elif not VERB_HINTS.get(r.get('hint'), lambda *x: False)(r['v1'], r['v2'], r['v3']):
+                    warn(path, n, f'«{r["v1"]}»: подсказка «{r.get("hint")}» не подходит к формам')
+                fakes, real = {x.strip() for x in r.get('fakes', '').split(',') if x.strip()}, {x.strip() for k in ('v1', 'v2', 'v3') for x in r.get(k, '').split('/')}
+                if len(fakes) < 3 or fakes & real:
+                    warn(path, n, f'«{r.get("v1")}»: в fakes нужно 3–4 неверных формы, без настоящих')
+                for i in (1, 2, 3):   # из примеров собираются задания «вставь пропущенное»
+                    m = re.findall(r'\[([^\]]+)\]', r.get(f'ex{i}') or '')
+                    if len(m) != 1 or m[0].lower() not in [x.strip().lower() for x in r.get(f'v{i}', '').split('/')]:
+                        warn(path, n, f'«{r.get("v1")}»: в ex{i} выдели одну форму V{i}')
             elif not r.get('word'):
                 warn(path, n, 'пустая колонка word')
             elif not (r.get('to1') or r.get('to1_uk') or r.get('to1_ru')):

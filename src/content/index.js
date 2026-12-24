@@ -20,7 +20,7 @@ export function parseTSV(text, change) {   // change(row, line) — перепи
     const row = {};
     head.forEach((h, i) => { row[h] = (cells[i] || '').trim(); });
     return change ? change(row, l) : row;
-  });
+  }).filter(Boolean);
 }
 
 export async function fetchTable(course, file, change) {

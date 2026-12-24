@@ -292,19 +292,20 @@ export default {
       examples: { uk: 'Приклади', ru: 'Примеры', en: 'Examples' }, note: { uk: 'Коли яка форма', ru: 'Когда какая форма', en: 'Which form when' } },
   ],
 
-  // Подсказки тренажёра неправильных глаголов (колонка hint в groups/irregular.tsv)
+  // «Как запомнить» в тесте «3 формы глаголов» (колонка hint в groups/irregular.tsv)
   verbHints: {
-    iau: { ru: 'i → a → u, как sing — sang — sung и swim — swam — swum.', uk: 'i → a → u, як sing — sang — sung і swim — swam — swum.' },
-    same: { ru: 'Все три формы одинаковые, как cut — cut — cut и put — put — put.', uk: 'Усі три форми однакові, як cut — cut — cut і put — put — put.' },
-    ought: { ru: 'Вторая и третья формы на -ought / -aught, как buy — bought — bought и teach — taught — taught.', uk: 'Друга й третя форми на -ought / -aught, як buy — bought — bought і teach — taught — taught.' },
-    twin: { ru: 'Вторая и третья формы совпадают, как send — sent — sent и keep — kept — kept.', uk: 'Друга й третя форми збігаються, як send — sent — sent і keep — kept — kept.' },
-    aba: { ru: 'Третья форма совпадает с первой, как come — came — come и run — ran — run.', uk: 'Третя форма збігається з першою, як come — came — come і run — ran — run.' },
-    en: { ru: 'Третья форма на -en или -n, как take — took — taken и give — gave — given.', uk: 'Третя форма на -en або -n, як take — took — taken і give — gave — given.' },
-    own: { ru: '-ew во второй форме и -own / -awn в третьей, как know — knew — known и draw — drew — drawn.', uk: '-ew у другій формі та -own / -awn у третій, як know — knew — known і draw — drew — drawn.' },
-    oken: { ru: '-o- во второй форме и -o-…-en в третьей, как speak — spoke — spoken и choose — chose — chosen.', uk: '-o- у другій формі та -o-…-en у третій, як speak — spoke — spoken і choose — chose — chosen.' },
-    itten: { ru: '-o- во второй форме и -i-…-en в третьей, как write — wrote — written и drive — drove — driven.', uk: '-o- у другій формі та -i-…-en у третій, як write — wrote — written і drive — drove — driven.' },
-    ore: { ru: '-ore во второй форме и -orn в третьей, как wear — wore — worn и tear — tore — torn.', uk: '-ore у другій формі та -orn у третій, як wear — wore — worn і tear — tore — torn.' },
-    us: { ru: 'Американский вариант: get — got — gotten, prove — proved — proven.', uk: 'Американський варіант: get — got — gotten, prove — proved — proven.' },
-    unique: { ru: 'Особый глагол — формы стоит запомнить целиком.', uk: 'Особливе дієслово — форми варто запам’ятати повністю.' },
+    iau: { ru: 'i → a → u, как sing — sang — sung и swim — swam — swum.', uk: 'i → a → u, як sing — sang — sung і swim — swam — swum.', en: 'i → a → u, like sing — sang — sung and swim — swam — swum.' },
+    same: { ru: 'Все три формы одинаковые, как cut — cut — cut и put — put — put.', uk: 'Усі три форми однакові, як cut — cut — cut і put — put — put.', en: 'All three forms are the same, like cut — cut — cut and put — put — put.' },
+    ought: { ru: 'Вторая и третья формы на -ought / -aught, как buy — bought — bought и teach — taught — taught.', uk: 'Друга й третя форми на -ought / -aught, як buy — bought — bought і teach — taught — taught.', en: 'The second and third forms end in -ought / -aught, like buy — bought — bought and teach — taught — taught.' },
+    twin: { ru: 'Вторая и третья формы совпадают, как send — sent — sent и keep — kept — kept.', uk: 'Друга й третя форми збігаються, як send — sent — sent і keep — kept — kept.', en: 'The second and third forms are the same, like send — sent — sent and keep — kept — kept.' },
+    aba: { ru: 'Третья форма совпадает с первой, как come — came — come и run — ran — run.', uk: 'Третя форма збігається з першою, як come — came — come і run — ran — run.', en: 'The third form is the same as the first, like come — came — come and run — ran — run.' },
+    en: { ru: 'Третья форма на -en или -n, как take — took — taken и give — gave — given.', uk: 'Третя форма на -en або -n, як take — took — taken і give — gave — given.', en: 'The third form ends in -en or -n, like take — took — taken and give — gave — given.' },
+    own: { ru: '-ew во второй форме и -own / -awn в третьей, как know — knew — known и draw — drew — drawn.', uk: '-ew у другій формі та -own / -awn у третій, як know — knew — known і draw — drew — drawn.', en: '-ew in the second form and -own / -awn in the third, like know — knew — known and draw — drew — drawn.' },
+    oken: { ru: '-o- во второй форме и -o-…-en в третьей, как speak — spoke — spoken и choose — chose — chosen.', uk: '-o- у другій формі та -o-…-en у третій, як speak — spoke — spoken і choose — chose — chosen.', en: '-o- in the second form and -o-…-en in the third, like speak — spoke — spoken and choose — chose — chosen.' },
+    itten: { ru: '-o- во второй форме и -i-…-en в третьей, как write — wrote — written и drive — drove — driven.', uk: '-o- у другій формі та -i-…-en у третій, як write — wrote — written і drive — drove — driven.', en: '-o- in the second form and -i-…-en in the third, like write — wrote — written and drive — drove — driven.' },
+    idden: { ru: 'Третья форма — это вторая + -en, как bite — bit — bitten и hide — hid — hidden.', uk: 'Третя форма — це друга + -en, як bite — bit — bitten і hide — hid — hidden.', en: 'The third form is the second one plus -en, like bite — bit — bitten and hide — hid — hidden.' },
+    ore: { ru: '-ore во второй форме и -orn в третьей, как wear — wore — worn и tear — tore — torn.', uk: '-ore у другій формі та -orn у третій, як wear — wore — worn і tear — tore — torn.', en: '-ore in the second form and -orn in the third, like wear — wore — worn and tear — tore — torn.' },
+    us: { ru: 'Американский вариант: get — got — gotten, prove — proved — proven.', uk: 'Американський варіант: get — got — gotten, prove — proved — proven.', en: 'American forms, like get — got — gotten and prove — proved — proven.' },
+    unique: { ru: 'Особый глагол — формы стоит запомнить целиком.', uk: 'Особливе дієслово — форми варто запам’ятати повністю.', en: 'A special verb. It is best to learn its forms as a set.' },
   },
 };

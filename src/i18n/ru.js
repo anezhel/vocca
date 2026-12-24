@@ -68,9 +68,6 @@ export default {
     pick: 'Выбери {n}-ю форму', right: 'правильно',
     examples: 'Примеры',
   },
-  // 12e · тренажёр трёх форм (тексты из Vocca)
-  drill: { task: 'Вставь две формы глагола', right: 'Верно', wrong: 'Ошибка', nextVerb: 'Следующий глагол',
-    done: 'Готово: {n} из {total} верно', nothing: 'Все глаголы уже повторены на сегодня' },
   words: {
     filter: 'Фильтр', statusHead: 'Статус', levelHead: 'Уровень', posHead: 'Часть речи', allLevels: 'Все уровни', allPos: 'Все части речи',
     posGroup: { noun: 'Существительные', verb: 'Глаголы', adj: 'Прилагательные', adv: 'Наречия', other: 'Другое' },

@@ -68,9 +68,6 @@ export default {
     pick: 'Обери {n}-гу форму', right: 'правильно',
     examples: 'Приклади',
   },
-  // 12e · тренажёр трёх форм (тексты из Vocca)
-  drill: { task: 'Встав дві форми дієслова', right: 'Правильно', wrong: 'Помилка', nextVerb: 'Наступне дієслово',
-    done: 'Готово: {n} з {total} правильно', nothing: 'Усі дієслова вже повторені на сьогодні' },
   words: {
     filter: 'Фільтр', statusHead: 'Статус', levelHead: 'Рівень', posHead: 'Частина мови', allLevels: 'Усі рівні', allPos: 'Усі частини мови',
     posGroup: { noun: 'Іменники', verb: 'Дієслова', adj: 'Прикметники', adv: 'Прислівники', other: 'Інше' },
