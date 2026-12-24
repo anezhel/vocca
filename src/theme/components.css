@@ -357,7 +357,7 @@ button.card { width: 100%; text-align: left; }
 .quiz-review__word { display: flex; align-items: center; gap: var(--space-8); }
 
 /* ── Первый запуск ── */
-.terms { text-align: center; min-height: 34px; }   /* место на две строки: при смене языка ничего не прыгает */
+.terms { text-align: center; min-height: 34px; margin-top: 5px; }   /* место на две строки: при смене языка ничего не прыгает */
 .terms__link { position: relative; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .terms__link::after { content: ""; position: absolute; inset: -14px -8px; }
 .seg--tabs { margin-bottom: var(--space-16); }
@@ -968,7 +968,7 @@ button.card { width: 100%; text-align: left; }
 .start-steps i { width: 28px; height: 4px; border-radius: 2px; background: var(--text-primary); opacity: .18; }
 .start-steps .on { opacity: 1; }
 /* высота одна на всех шагах: остаток экрана после трёх строк списка, заголовка и кнопки с мелким текстом */
-.start-big { flex: none; height: clamp(84px, calc(100dvh - env(safe-area-inset-top) - max(14px, env(safe-area-inset-bottom)) - 520px), 300px); display: grid; grid-template-columns: 100%; align-content: center; text-align: center; white-space: nowrap; animation: start-big .25s ease-out; }
+.start-big { flex: none; height: clamp(84px, calc(100dvh - env(safe-area-inset-top) - max(14px, env(safe-area-inset-bottom)) - 525px), 300px); display: grid; grid-template-columns: 100%; align-content: center; text-align: center; white-space: nowrap; animation: start-big .25s ease-out; }
 .start-big > * { min-width: 0; line-height: 1.12; padding-right: .05em; }   /* тугой межбуквенный сдвигает слово вправо — возвращаем в центр */
 @keyframes start-big { from { opacity: 0; } }
 .screen--start .title { margin: 0 0 22px; }

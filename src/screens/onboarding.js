@@ -67,7 +67,7 @@ export function Welcome({ go }) {
   // Адреса на сайте пока нет — политика открывается своей страницей. «Условия использования» вернуть сюда, когда будет их текст
   const privacy = CONFIG.links.privacy ? html`<a href=${CONFIG.links.privacy} target="_blank" rel="noopener">${t('onboarding.privacyLink')}</a>`
     : html`<button class="terms__link" onClick=${() => go('settings-privacy')}>${t('onboarding.privacyLink')}</button>`;
-  const terms = t('onboarding.terms', { privacy: '\u0002' }).split(/(\u0002)/).map((p) => (p === '\u0002' ? privacy : p));
+  const terms = t('onboarding.terms', { privacy: '\u0002' }).split(/(\u0002)/).map((p) => (p === '\u0002' ? html`<br />${privacy}` : p.trim()));   // ссылка всегда с новой строки: на всех языках две строки
   return html`<${Start} n=${1} brand big=${t('onboarding.hello')} main=${t('onboarding.setup')} accent=${t('onboarding.uiLang')} bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => go('course')} />
       <p class="t-label-12 muted terms">${terms}</p>`}>
     ${CONFIG.uiLanguages.filter((c) => c !== 'system').map((code) => html`<${StartRow} key=${code} title=${UI_NAMES[code]} on=${uiLang() === code} onClick=${() => update((st) => { st.ui = code; })} />`)}
