@@ -24,4 +24,4 @@ export function LevelStats({ course, title }) {
 }
 
 export const Stats = ({ course }) => html`<${Screen} cls="screen--tab screen--grey">
-  <${Title} main=${t('nav.stats')} /><${LevelStats} course=${course} title=${t('today.statsLevels')} /></${Screen}>`;
+  <div class="top-space"></div><${Title} main=${t('nav.stats')} /><${LevelStats} course=${course} title=${t('today.statsLevels')} /></${Screen}>`;
