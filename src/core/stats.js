@@ -25,18 +25,19 @@ export function learnedStats(course) {
   return { total, inCourse, byLevel };
 }
 
+// Всё — по выбранному языку.
 // Сегодня (крупное число на «Практика»): сколько слов пройдено — повторено и выучено в «Вчити слова»
 // (вместе с новыми, отмеченными «Я знаю це») и в «Повторити слова, які вчу», — и сколько минут ушло на занятия.
 const dayWords = (d) => (d.reviews || 0) + (d.fresh || 0) + (d.practice || 0) + (d.knownNew || 0);
 export function todayStats(now = Date.now()) {
-  const d = getState().log[dayKey(now)] || {};
+  const d = progress().log[dayKey(now)] || {};
   // не больше 2 минут на пройденное слово — так старые записи (время от начала до конца занятия) тоже показываются разумно
   const sec = Math.min(d.sec || 0, Math.max(dayWords(d), 1) * 120);
   return { words: dayWords(d), minutes: sec > 0 ? Math.max(1, Math.round(sec / 60)) : 0 };
 }
 
 // день засчитывается в серию, если в нём было занятие: «Вчити слова» или «Повторити слова, які вчу»
-const studied = (key) => { const d = getState().log[key]; return !!d && dayWords(d) > 0; };
+const studied = (key) => { const d = progress().log[key]; return !!d && dayWords(d) > 0; };
 
 // Серия: дни подряд с занятием. Один пропущенный день закрывает заморозка (одна в неделю).
 export function streak(now = Date.now()) {
