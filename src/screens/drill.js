@@ -7,11 +7,11 @@
 //   Г «Послухай і вибери» (listen) — звучит слово, выбрать из похожих.
 // Ответ проверяется сразу: верный вариант мятный, ошибка коралловая (как тренажёр глаголов 3.14), ниже — правильный ответ
 // с примером и переводом, «Далі». Итог 3.23: число верных, «Ще раз», «Повторити помилки», «Закінчити»; лучший результат —
-// в state.drillBest и в подписи на 3.18. «3 форми дієслів» — свой тренажёр 3.14.
+// в progress().best (у каждого языка свой) и в подписи на 3.18. «3 форми дієслів» — свой тренажёр 3.14.
 import { html, useState, useRef, useEffect } from '../../lib/preact-htm.js';
 import { L, t } from '../i18n/index.js';
 import { LEVELS } from '../content/index.js';
-import { getState, update } from '../core/store.js';
+import { getState, update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
 import { Screen, TopBar, Button, SpeakButton, SettingsRow, cx } from '../ui/kit.js';
@@ -178,7 +178,7 @@ export function makeRound(g, only) {
 //     пропуск, к которому не набралось хотя бы двух таких вариантов, не задаём;
 //   «Яке це правило?» (3.26) — пример целиком, варианты — правила темы (и «Не плутай з»), списком;
 //   «Слово-підказка» — слово из «Слова-підказки» (только у одного правила темы), варианты — правила.
-// После ответа — название правила, пример и перевод (или формула и «Коли вживаємо»). Лучший результат — drillBest['g:<тема>'].
+// После ответа — название правила, пример и перевод (или формула и «Коли вживаємо»). Лучший результат — best['g:<тема>'].
 const SWAP = [['am', 'is', 'are'], ['was', 'were'], ['has', 'have', 'had'], ['do', 'does', 'did'], ['will', 'would'], ['can', 'could'],
   ['must', 'should'], ['may', 'might'], ['a', 'an', 'the'], ['in', 'on', 'at'], ['much', 'many'], ['some', 'any'], ['few', 'little'],
   ['who', 'which', 'whose', 'where'], ['this', 'these'], ['more', 'most'], ['than', 'as'], ['both', 'either', 'neither'], ['all', 'every', 'whole'],
@@ -266,7 +266,7 @@ export function makeGrammarRound(course, tp, only) {
 
 // 3.24 · Выбор темы граматики: блоки «Рівень A1» … C1, строка — тема, лучший результат, шеврон
 export function GrammarPick({ course, route = {}, go, back }) {
-  const best = getState().drillBest || {};
+  const best = progress(course.id).best;
   const sec = route.section === 'tenses' ? 'tenses' : 'grammar';   // из «Часів» — только Present / Past / Future Tense, без уровней
   const tps = grammarTopics(course, sec);
   const open = (tp) => {
@@ -286,7 +286,7 @@ export function GrammarPick({ course, route = {}, go, back }) {
 
 // 3.18 · Выбор добірки (как страница «Показувати до слова»: блоки по темам, строка — название, лучший результат, шеврон)
 export function DrillPick({ course, go, back }) {
-  const best = getState().drillBest || {};
+  const best = progress(course.id).best;
   const groups = course.groupList.filter(drillable);
   const blocks = (course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
   const open = (g) => (g.type === 'irregular' ? go('verbs', { group: g.id, train: true }) : go('drill', { group: g.id }));
@@ -341,8 +341,8 @@ export function Drill({ course, route, back, toast }) {
   };
   const next = () => {
     if (i + 1 >= n) {
-      const best = Math.max((getState().drillBest || {})[g.id] || 0, R.current.right);
-      update((s) => { s.drillBest = { ...(s.drillBest || {}), [g.id]: best }; });
+      const best = Math.max(progress(course.id).best[g.id] || 0, R.current.right);
+      update(() => { progress(course.id).best[g.id] = best; });
       setDone(true); scrollTo(0, 0); return;
     }
     setI(i + 1); setPick(null); setPairSel(null); setPairDone([]); setPairErr(0); scrollTo(0, 0);
@@ -350,7 +350,7 @@ export function Drill({ course, route, back, toast }) {
   const restart = (only) => { start(only); setI(0); setPick(null); setPairSel(null); setPairDone([]); setPairErr(0); setDone(false); force((x) => x + 1); scrollTo(0, 0); };
 
   if (done) {
-    const r = R.current.right, best = (getState().drillBest || {})[g.id] || r;
+    const r = R.current.right, best = progress(course.id).best[g.id] || r;
     const miss = [...new Set(R.current.miss)];
     const pct = r / n;
     // 3.23 — как итог добірки 3.11: кольцо, заголовок, кнопки внизу

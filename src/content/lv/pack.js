@@ -8,6 +8,12 @@ export default {
   name: 'Latviešu',
   inflected: true,                                      // слова меняют окончания: примеры добірок узнают слово по основе ([liela] → liels)
   count: 4496,
+  // Старое слово → слово, на которое переходит отметка «Вивчено». Дополнять при каждом переименовании или удалении повтора.
+  renamed: {
+    'saprašana': 'sapratne', 'otrreizēja pārstrāde': 'otrreizējā pārstrāde', 'putekļu sūcējs': 'putekļsūcējs', 'veļasmašīna': 'veļas mašīna',
+    'devas': 'deva', 'vitamīns': 'vitamīni', 'aizspriedums': 'aizspriedumi', 'pienākumi': 'pienākums', 'radinieks': 'radinieki',
+    'bērnu kopšanas atvaļinājums': 'bērna kopšanas atvaļinājums', 'apskates objekti': 'apskates objekts', 'ceļojuma apdrošināšana': 'ceļojumu apdrošināšana',
+  },
   tts: 'lv-LV',                                         // голос телефона для озвучки
   inLang: { uk: 'латиською', ru: 'по-латышски', en: 'in Latvian' },        // «Згадай латиською»
   ofLang: { uk: 'латиської', ru: 'латышского', en: 'Latvian' },         // «твій рівень латиської»

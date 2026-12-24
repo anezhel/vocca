@@ -1,9 +1,11 @@
 // Оболочка приложения: какой экран открыт, нижнее меню, тосты. Экраны перечислены в ROUTES — новый экран = одна строка.
 import { html, useState, useEffect, useReducer, useRef } from '../lib/preact-htm.js';
 import { CONFIG, feature } from './config.js';
-import { getCourse, loadCourse } from './content/index.js';
+import { COURSES, getCourse, loadCourse } from './content/index.js';
 import { GROUP_TYPES } from './groups/index.js';
-import { getState, subscribe } from './core/store.js';
+import { getState, subscribe, update } from './core/store.js';
+import { setBusy } from './core/refresh.js';
+import { moveRenamed } from './core/words.js';
 import { refreshFreezes } from './core/stats.js';
 import { tts } from './core/tts.js';
 import { initHaptics } from './core/haptics.js';
@@ -67,12 +69,24 @@ export function App() {
   const course = getCourse(s.course || CONFIG.defaultCourse);
   current = course;
   const [loading, setLoading] = useState(!course.loaded);
-  useEffect(() => { if (!course.loaded) { setLoading(true); loadCourse(course, GROUP_TYPES).then(() => setLoading(false)); } }, [course.id]);
+  useEffect(() => {
+    if (course.loaded) return;
+    setLoading(true);
+    // не загрузился (нет интернета) — остаёмся на прежнем языке, прогресс обоих языков на месте
+    loadCourse(course, GROUP_TYPES).then(() => setLoading(false)).catch((e) => {
+      console.warn('lalis: course', course.id, e);
+      const old = COURSES.find((c) => c.loaded);
+      if (old) { update((st) => { st.course = old.id; }); setLoading(false); toast(errorText()); }
+    });
+  }, [course.id]);
+  useEffect(() => { if (course.loaded) moveRenamed(course); }, [course.id, loading]);
 
   const [stack, setStack] = useState(() => [{ name: s.onboarded && s.course ? 'today' : 'welcome', n: 0 }]);
   const [msg, setMsg] = useState(null);
   const timer = useRef(0);
   const route = stack[stack.length - 1];
+
+  const isTab = tabs().includes(route.name);
 
   const go = (name, params = {}, replace = false) => {
     const next = { name, ...params, n: Date.now() };
@@ -91,9 +105,9 @@ export function App() {
     document.addEventListener('pointerdown', off, true);
     return () => document.removeEventListener('pointerdown', off, true);
   }, [msg]);
-  if (loading) return html`<div class="loading"><span class="t-brand-wordmark">Lalis</span></div>`;
+  useEffect(() => { setBusy(!isTab || !s.onboarded); }, [route.name, s.onboarded]);
+  if (loading || !course.loaded) return html`<div class="loading"><span class="t-brand-wordmark">Lalis</span></div>`;
   const Screen = ROUTES[route.name] || Today;
-  const isTab = tabs().includes(route.name);
   // Тост — ПЕРВЫМ и в постоянной обёртке: иначе при смене экрана Preact переставляет его узел в DOM, и CSS-анимация
   // проигрывается заново («Уже знаю» открывался снова на следующем слове, 21.12.2026)
   return html`

@@ -1,5 +1,5 @@
 // Слово для показа: учитывает вариант английского (США / Британия) и язык интерфейса.
-import { mark } from './srs.js';
+import { mark, isLearned } from './srs.js';
 import { getState, progress, update } from './store.js';
 import { L } from '../i18n/index.js';
 import { dayKey as dayKeyOf } from './dates.js';
@@ -34,6 +34,21 @@ export function isAdded(course, text) {
   return p.queue.includes(id) || !!p.cards[id];
 }
 
+// Слово переименовано или убрано как повтор (renamed в pack.js: старое → новое) — отметка «Вивчено» переходит на новое
+export function moveRenamed(course) {
+  const p = progress(course.id);
+  const old = Object.keys(course.renamed || {}).filter((id) => p.cards[id] || p.skipped[id] || p.queue.includes(id));
+  if (!old.length) return;
+  update(() => {
+    for (const id of old) {
+      const to = course.renamed[id];
+      if (p.cards[id] && (!p.cards[to] || (isLearned(p.cards[id]) && !isLearned(p.cards[to])))) p.cards[to] = p.cards[id];
+      if (p.skipped[id] && !p.skipped[to]) p.skipped[to] = p.skipped[id];
+      delete p.cards[id]; delete p.skipped[id];
+      p.queue = [...new Set(p.queue.map((x) => (x === id ? to : x)))].filter((x) => !p.cards[x]);
+    }
+  });
+}
 
 // «Повернути у вивчення»: выученное слово снова в «Важкі» и попадёт в занятие, если выбрать «Важкі»
 export function returnToLearning(course, id, now = Date.now()) {
