@@ -5,12 +5,14 @@ import { getCourse, loadCourse } from './content/index.js';
 import { GROUP_TYPES } from './groups/index.js';
 import { getState, flush } from './core/store.js';
 import { refreshWhenFree } from './core/refresh.js';
+import { watchTextSize } from './core/textsize.js';
 import { setUiLang } from './i18n/index.js';
 import { App, applyTheme, errorText } from './app.js';
 
 const s = getState();
 setUiLang(s.ui);
 applyTheme();
+watchTextSize();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 loadCourse(getCourse(s.course || CONFIG.defaultCourse), GROUP_TYPES).then(() => {

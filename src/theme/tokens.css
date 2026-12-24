@@ -35,7 +35,7 @@
   --text-on-cta-circle: #111113;
   --nav-active: #d63554;
   --nav-active-bg: #fbeaee;
-  --text-danger: #d04a2e;
+  --text-danger: #b5371d;   /* было #d04a2e: на розовой плашке бледно (25.12.2026) */
   --text-on-chip-selected: #ffffff;
   --border-default: #dcdbe1;
   --border-strong: #111113;
