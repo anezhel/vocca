@@ -3,7 +3,7 @@
 // Подписка скрыта, пока нет оплаты (features.paywall в config.js).
 // Шаги «нових слів на день», «повторень на день» и «нагадування» убраны 06.12.2026 (решение дизайнера):
 // цели на день — по умолчанию; напоминание — в настройках (ReminderRows ниже используется там).
-import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
+import { html, useState, useEffect, useLayoutEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, PREVIEW } from '../content/index.js';
 import { t, UI_NAMES, num, uiLang } from '../i18n/index.js';
@@ -28,6 +28,20 @@ export const Check = ({ on }) => html`<span class=${cx('checkbox', on && 'checkb
 // которое меняется вместе с выбором, заголовок по центру и варианты строками. top — цвет верхнего края: им же красим фон
 // страницы, чтобы полоса состояния iPhone продолжала градиент, а не была белой.
 const TOP = { 1: ['#ab8dff', '#3f3470'], 2: ['#ff94cb', '#6b3355'], 3: ['#93e3b4', '#2b5a42'] };
+// Слово, заголовок и начало списка на всех шагах на одной высоте; не поместился список — прокручивается сам, низ тает.
+// Выбранная строка видна сразу, даже если она далеко внизу.
+function StartList({ children }) {
+  const ref = useRef(null);
+  const [more, setMore] = useState(false);
+  const check = () => { const e = ref.current; if (e) setMore(e.scrollHeight - e.clientHeight - e.scrollTop > 4); };
+  useLayoutEffect(() => {
+    const e = ref.current, on = e.querySelector('.is-on');
+    if (on && on.offsetTop + on.offsetHeight > e.clientHeight) e.scrollTop = on.offsetTop - (e.clientHeight - on.offsetHeight) / 2;
+    check(); addEventListener('resize', check);
+    return () => removeEventListener('resize', check);
+  }, []);
+  return html`<div class=${cx('start-list', more && 'start-list--more')} ref=${ref} onScroll=${check}>${children}</div>`;
+}
 function Start({ n, big, main, accent, bottom, children, ...head }) {
   useEffect(() => {
     const dark = document.documentElement.dataset.mode === 'dark', color = TOP[n][dark ? 1 : 0];
@@ -40,7 +54,7 @@ function Start({ n, big, main, accent, bottom, children, ...head }) {
     <${Head} n=${n} ...${head} />
     <div class="start-big" aria-hidden="true" key=${big}><${BigWord} text=${big} cls="t-number-xl" /></div>
     <${Title} main=${main} accent=${accent} cls="center" />
-    <div class="start-list">${children}</div>
+    <${StartList}>${children}</${StartList}>
   </${Screen}>`;
 }
 // Строка выбора: флаг (если есть), название и подпись, кружок справа
