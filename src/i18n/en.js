@@ -1,5 +1,5 @@
 // Interface texts in English (10.12.2026). Keys are the same as in uk.js / ru.js. {n} is replaced with a number.
-// Only the interface is translated: word translations, explanations, grammar and examples stay in Ukrainian (fallback in L()).
+// The Latvian course is translated into English too. The English course keeps its translations and grammar in Ukrainian or Russian (state.tr).
 export default {
   common: {
     ok: 'OK',

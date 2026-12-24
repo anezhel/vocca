@@ -4,7 +4,7 @@
 // ответ ярче, остальные бледнее; другой ответ меняет статус слова (reanswer) и ведёт к следующей карточке.
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { CONFIG } from '../config.js';
-import { t, L, plural, pn } from '../i18n/index.js';
+import { t, L, plural, pn, uiLang } from '../i18n/index.js';
 import { getState } from '../core/store.js';
 import { startLesson, answer, reanswer, finishLesson, learnPrefs, levelsLeft } from '../core/session.js';
 import { wordById, ttsLang } from '../core/words.js';
@@ -211,10 +211,11 @@ const RelCard = ({ r, lang, w }) => html`<span class="word-pair__link t-label-12
 // Пояснения нескольких добірок: само слово описано один раз (07.12.2026; было «come — прийти…» и «come — двигаться…»).
 // Блок «word — …» (до следующей строки «другое слово — …»); описания самого слова берём из одного пояснения — самого подробного.
 const HEAD = /^[A-Za-zÀ-ɏ][^—\n]{0,40} — /;   // латиница с диакритикой — латышский (ēdiens, ātri; 11.12.2026)
-export function oneDef(texts, word) {
+// eng — пояснения на английском (латышский курс): после «слово — » латиница, но это описание, а не формы
+export function oneDef(texts, word, eng) {
   const key = (word || '').toLowerCase() + ' — ';
   // «good — better — best» (формы) — не описание слова, его не трогаем
-  const isOwn = (line) => line.toLowerCase().startsWith(key) && !/^[A-Za-zÀ-ɏ]/.test(line.slice(key.length));
+  const isOwn = (line) => line.toLowerCase().startsWith(key) && (eng || !/^[A-Za-zÀ-ɏ]/.test(line.slice(key.length)));
   const split = (t) => t.split('\n').reduce((bl, line) => { if (!bl.length || HEAD.test(line)) bl.push([]); bl[bl.length - 1].push(line); return bl; }, []);
   const all = texts.map(split);
   const own = all.flatMap((bls, i) => bls.map((b, j) => ({ i, j, len: b.join(' ').length, own: isOwn(b[0]) }))).filter((x) => x.own);
@@ -240,13 +241,13 @@ const norm = (s) => toks(s).join(' ');
 const tier = (def, m) => (norm(def) === norm(m) ? 3 : toks(def).some((x) => toks(m).includes(x)) ? 2
   : toks(def).some((x) => toks(m).some((y) => y.slice(0, 4) === x.slice(0, 4))) ? 1 : 0);
 const meaningIx = (def, tr) => { const ms = (tr || '').split(';'); let best = -1, bt = 0; ms.forEach((m, i) => { const t = tier(def, m); if (t > bt) { bt = t; best = i; } }); return best; };
-export function orderDef(texts, word, targets, trs) {
+export function orderDef(texts, word, targets, trs, eng) {
   const key = (word || '').toLowerCase();
   const headOf = (b) => { const m = (b[0] || '').match(HEAD); return m ? m[0].slice(0, -3).trim().toLowerCase() : null; };
-  const isOwn = (b) => headOf(b) === key && !/^[A-Za-zÀ-ɏ]/.test((b[0] || '').slice(key.length + 3));   // «hot — hotter — hottest» — формы, не описание
+  const isOwn = (b) => headOf(b) === key && (eng || !/^[A-Za-zÀ-ɏ]/.test((b[0] || '').slice(key.length + 3)));   // «hot — hotter — hottest» — формы, не описание
   const tix = (b) => {
     const h = headOf(b); if (!h) return -1;
-    const i = targets.findIndex((t) => { const x = (t || '').toLowerCase(); return h === x || h.split(/ і | и |, | \/ /).includes(x); });
+    const i = targets.findIndex((t) => { const x = (t || '').toLowerCase(); return h === x || h.split(/ і | и | and |, | \/ /).includes(x); });
     return i < 0 ? targets.length : i;
   };
   const split = (t) => t.split('\n').reduce((bl, line) => { if (!bl.length || HEAD.test(line)) bl.push([]); bl[bl.length - 1].push(line); return bl; }, []);
@@ -341,6 +342,7 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
   const notes = rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.notes);   // lessonNote: false — без пояснений в занятии (числа)
   const one = rel.length === 1 ? rel[0] : null;
   const noteTitle = one ? L(one.g.note, { link: one.link }) : t('lesson.difference');
+  const eng = uiLang() === 'en' && notes.some((n) => n.en);   // пояснения на английском (латышский курс): строки целиком латиницей — не примеры
   const mainEx = ownCard ? own.map((e) => ({ e })) : ex.filter((x) => x.main);
   const groups = rel.map((r) => ({ r, ex: ex.filter((x) => !x.main && x.r === r) })).filter((g) => g.ex.length);
   const card = (title, list, hlw, extra) => html`<div class="card card--lesson"><${Overline}>${title}</${Overline}>
@@ -356,7 +358,7 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
     ${def}
     ${/* «У чому різниця» (или своя подпись добірки) — над карточкой, как «Приклади»; в карточке заголовка нет (просьба дизайнера, 06.12.2026) */ ''}
     ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${titleBold(noteTitle, one && one.link)}</${Overline}><div class="card card--lesson card--def">
-      ${orderDef(oneDef(notes.map((n) => L(n)), w.w), w.w, rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.targets.map((t) => t.w)), shownTr(w, rel)).map((n) => html`<${Note} text=${n} noEx />`)}</div></div>`}`;
+      ${orderDef(oneDef(notes.map((n) => L(n)), w.w, eng), w.w, rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.targets.map((t) => t.w)), shownTr(w, rel), eng).map((n) => html`<${Note} text=${n} noEx=${!eng} />`)}</div></div>`}`;
 }
 
 // 2.3b · Новое слово — неправильный глагол (макет 20.11.2026): под карточкой слова чип «3 форми дієслова» и три карточки V1–V3,

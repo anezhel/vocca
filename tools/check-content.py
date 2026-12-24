@@ -2,7 +2,8 @@
 """Проверка таблиц слов и групп после правок.  Запуск:  python3 tools/check-content.py
 Находит: пустые обязательные колонки, неверный уровень, повторы слов, незакрытые [скобки] в примерах, сдвинутые колонки,
 экраны добірок, где примеров меньше, чем слов (у каждого слова на экране — свой пример, по порядку слов),
-пояснения («У чому різниця» и др.), где названы не все слова экрана, и экраны без пояснения там, где оно нужно; у правил грамматики — пустые обязательные колонки."""
+пояснения («У чому різниця» и др.), где названы не все слова экрана, и экраны без пояснения там, где оно нужно; у правил грамматики — пустые обязательные колонки.
+У курса с английскими переводами (english: true в pack.js — латышский) — всё, что переведено на русский, должно быть переведено и на английский."""
 import re
 import os, sys
 
@@ -59,6 +60,20 @@ def brackets(path, n, r):
             warn(path, n, f'в колонке {k} не закрыта [скобка]: {v[:60]}')
 
 
+def english(path, n, name, r):
+    """Английские переводы (24.12.2026): к каждой колонке …_ru — такая же …_en, без кириллицы, с теми же строками, апостроф ’"""
+    for k, v in r.items():
+        if not v or not (k == 'ru' or k.endswith('_ru')) or re.match(r'f\d', k):
+            continue
+        en = r.get(k[:-2] + 'en', '')
+        if not en:
+            warn(path, n, f'«{name}»: нет перевода на английский ({k[:-2]}en)')
+        elif re.search('[А-Яа-яЁёІіЇїЄєҐґ]', en) or "'" in en:
+            warn(path, n, f'«{name}»: в {k[:-2]}en кириллица или прямой апостроф: {en[:60]}')
+        elif v.count('¶') != en.count('¶'):
+            warn(path, n, f'«{name}»: в {k[:-2]}en другое число строк (¶), чем в {k}')
+
+
 for lang in sorted(os.listdir(CONTENT)):
     folder = os.path.join(CONTENT, lang)
     if not os.path.isdir(folder):
@@ -66,7 +81,14 @@ for lang in sorted(os.listdir(CONTENT)):
     print(f'Язык {lang}')
     # renamed в pack.js: старых слов в таблице быть не должно, новые — должны, иначе отметка «Вивчено» пропадёт
     pack = os.path.join(folder, 'pack.js')
-    block = re.search(r"renamed: \{(.*?)\n  \}", open(pack, encoding='utf-8').read(), re.S)
+    pack_js = open(pack, encoding='utf-8').read()
+    has_en = 'english: true' in pack_js
+    if has_en:   # правила в rule-steps.js и rule-details.js: u(укр., рус., англ.)
+        for f in ('rule-steps.js', 'rule-details.js'):
+            s = r"'(?:[^'\\]|\\.)*'"
+            for x in re.findall(rf"\bu\({s}, {s}\)|\bm\((?:u\([^)]*\)|{s}), {s}, {s}, {s}\)", open(os.path.join(folder, f), encoding='utf-8').read()):
+                warn(os.path.join(folder, f), 0, f'нет перевода на английский: {x[:90]}')
+    block = re.search(r"renamed: \{(.*?)\n  \}", pack_js, re.S)
     ids = {r.get('id') or r.get('word') for _, r in table(os.path.join(folder, 'words.tsv'))[1]}
     for old, new in re.findall(r"'([^']+)': '([^']+)'", block.group(1)) if block else []:
         if old in ids or new not in ids:
@@ -87,6 +109,7 @@ for lang in sorted(os.listdir(CONTENT)):
                 warn(words, n, f'слово «{r.get("word")}» уже есть в строке {seen[key]} (прогресс у них общий не будет)')
             seen.setdefault(key, n)
             brackets(words, n, r)
+            if has_en: english(words, n, r.get('word'), r)
             # грамматика примеров (решение дизайнера, 05.12.2026): у слова уровня из RULE_LEVELS каждый пример — на правиле того же уровня
             if lang == 'en' and r.get('level') in RULE_LEVELS:
                 for sfx in ('', '2', '3', '4'):
@@ -112,8 +135,10 @@ for lang in sorted(os.listdir(CONTENT)):
             continue
         path = os.path.join(gdir, f)
         head, rows = table(path)
+        note_cols = ('note_uk', 'note_ru') + (('note_en',) if has_en else ())
         for n, r in rows:
             brackets(path, n, r)
+            if has_en: english(path, n, r.get('word') or r.get('name'), r)
             if 'name' in head:
                 # правило грамматики (rule.js): название, уровень, перевод, «Коли вживаємо», хотя бы одна формула и пример
                 if r.get('level') not in LEVELS:
@@ -151,7 +176,7 @@ for lang in sorted(os.listdir(CONTENT)):
                 elif have < need:
                     warn(path, n, f'«{r.get("word")}»: примеров {have}, а слов на экране {need} — у каждого слова нужен свой пример')
                 # в пояснениях без двоеточий: точка и новое предложение (решение дизайнера, 07.12.2026); время 3:00 — можно
-                for col in ('note_uk', 'note_ru'):
+                for col in note_cols:
                     if re.search(r'(?<!\d):(?!\d)', r.get(col) or ''):
                         warn(path, n, f'«{r.get("word")}»: двоеточие в {col} — ставь точку и новое предложение')
                 # пояснение: называет все слова экрана (на украинском и на русском)
@@ -161,7 +186,7 @@ for lang in sorted(os.listdir(CONTENT)):
                     if f in NOTE_ALWAYS or (len(targets) >= 2 and f not in NOTE_OPTIONAL):
                         warn(path, n, f'«{r.get("word")}»: нет пояснення (note_uk / note_ru)')
                 elif targets:
-                    for col in ('note_uk', 'note_ru'):
+                    for col in note_cols:
                         miss = [w for w in words if not re.search(r'(?<![A-Za-z])' + re.escape(w) + r'(?![A-Za-z])', r.get(col, ''), re.I)]
                         if miss:
                             warn(path, n, f'«{r.get("word")}»: у {col} не названо {", ".join(miss)}')

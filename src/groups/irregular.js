@@ -5,7 +5,7 @@
 // Тест по формам (раньше свой тренажёр 3.14) — общий: src/screens/drill.js, задания — src/core/verbs.js (24.12.2026).
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { CONFIG } from '../config.js';
-import { tri } from '../content/index.js';
+import { tri, tr3 } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { update, progress, getState } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
@@ -25,8 +25,8 @@ const KINDS = [['same', 'easy', 1], ['two', 'medium', 2], ['diff', 'hard', 3]];
 function load(rows) {
   return rows.filter((r) => r.v1 && r.v2 && r.v3).map((r) => {
     const v = { id: r.v1, v1: r.v1, v2: r.v2, v3: r.v3, ipa: [r.ipa1 || '', r.ipa2 || '', r.ipa3 || ''], lvl: r.level || 'A2', hint: r.hint || '',
-      tr: { uk: r.uk || r.ru, ru: r.ru || r.uk }, fakes: (r.fakes || '').split(',').map((s) => s.trim()).filter(Boolean),
-      note: r.note_uk || r.note_ru ? { uk: r.note_uk || r.note_ru, ru: r.note_ru || r.note_uk } : null,
+      tr: tr3(r), fakes: (r.fakes || '').split(',').map((s) => s.trim()).filter(Boolean),
+      note: tr3(r, 'note'),
       ex: [1, 2, 3].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en) };
     v.kind = kindOf(v);
     addIrregular(r.v1, [r.v2, r.v3].flatMap((f) => f.split('/')).map((f) => f.trim()).filter(Boolean));   // go → went, gone — для выделения в примерах

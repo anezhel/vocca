@@ -139,7 +139,9 @@ export function SpeakButton({ text, lang, kind = 'grey', size = 40 }) {
 // Перевод слова: каждый вариант значения — с новой строки, после всех кроме последнего «;» (10.12.2026 — «Слова», 11.12.2026 — и в занятии, и в добірках).
 // Делим по «;» и по запятым вне скобок; запятую перед союзом («при условии, что», «на случай, если») не трогаем.
 const CONJ = new Set(['что', 'если', 'как', 'чтобы', 'когда', 'що', 'якщо', 'як', 'щоб', 'коли', 'ніж', 'чем']);
+const PHRASE = /\?$|(^|, )(пожалуйста|будь ласка|please)(?=[,!?]|$)/;   // целая фраза («извините, где …?», «счёт, пожалуйста») — одной строкой (24.12.2026)
 export function trLines(s) {
+  if (PHRASE.test(s)) return String(s).split(';').map((x) => x.trim()).filter(Boolean);
   const out = []; let d = 0, cur = '';
   for (const ch of String(s || '')) {
     if (ch === '(') d++; if (ch === ')') d--;
@@ -160,7 +162,7 @@ export function BigWord({ text, cls = 't-word-xl' }) {
     const fit = () => {
       const e = ref.current; if (!e) return;
       e.style.fontSize = '';
-      if (e.scrollWidth > e.clientWidth + 1) e.style.fontSize = Math.max(18, Math.floor(parseFloat(getComputedStyle(e).fontSize) * e.clientWidth / e.scrollWidth)) + 'px';
+      if (e.scrollWidth > e.clientWidth + 1) e.style.fontSize = Math.max(12, Math.floor(parseFloat(getComputedStyle(e).fontSize) * e.clientWidth / e.scrollWidth)) + 'px';
     };
     fit(); addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
@@ -417,7 +419,8 @@ export function markRegExp(hl) {
   if (!markRe.has(key)) {
     const words = [...new Set(hl.flatMap((w) => [...phraseForms(w)]))].sort((a, b) => b.length - a.length)
       .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]"));
-    markRe.set(key, words.length ? new RegExp(`\\b(${words.join('|')})\\b`, 'gi') : null);
+    // границы слова — по буквам любого языка: \b не видит латышские ā, š, ž, и слово ātri не выделялось (24.12.2026)
+    markRe.set(key, words.length ? new RegExp(`(?<![\\p{L}\\d_])(${words.join('|')})(?![\\p{L}\\d_])`, 'giu') : null);
   }
   return markRe.get(key);
 }
@@ -435,6 +438,8 @@ function formMarks(text) {
   };
   return { text: out, paint };
 }
+// Окончание не отрывается от дефиса при переносе строки: «-us → -um», «Divdabis -dams, -dama» (24.12.2026)
+export const nb = (s) => (s || '').replace(/(^|[\s{(/+→])-(?=\p{L})/gu, '$1\u2011');
 export const FormText = ({ text }) => { const f = formMarks(text); return f.paint ? f.paint(f.text, 0) : text; };
 export function Mark({ text: raw, hl = [], tap, active, onTap }) {
   if (!raw) return null;
@@ -489,10 +494,10 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
     if (tip && tip.k === k) return setTip(null);
     // нажатое слово ещё и произносится (просьба дизайнера, 06.12.2026) — вместо кнопки озвучки всего предложения
     // одиночную заглавную (I) iPhone читает как «capital I» — произносим строчной (06.12.2026)
-    const say = word.replace(/[^A-Za-zÀ-ɏ’' -]/g, '').trim();
-    tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(getCourse('en')));
+    const say = word.replace(/[^A-Za-zÀ-ɏ’' -]/g, '').trim(), course = getCourse(getState().course);
+    tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(course));   // голосом того языка, который учим (латышское слово читал английский голос, 24.12.2026)
     const atStart = !el.previousSibling && !el.parentElement.previousSibling;
-    setTip({ k, el, info: lookup(word, trLang(), atStart, ctx) });
+    setTip({ k, el, info: course.id === 'en' ? lookup(word, trLang(), atStart, ctx) : null });   // словарь форм есть только у английского
   };
   const view = tip && tip.info && html`<div class="word-tip t-label-14" ref=${tipRef} style="visibility:hidden">
     ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? ` — ${tip.info.tr}` : ''}</div>`;
@@ -557,12 +562,13 @@ const CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
 // Окончания (-y, -es, -ies, -f, -ves…) в пояснениях — жирным (просьба дизайнера, 07.12.2026):
 // «-» + латиница в начале строки или после пробела / скобки / кавычки; «well-known» не трогаем.
 // Английские вставки в русской / украинской строке — тоже жирным (spend money, a lot of work; 07.12.2026).
-// Строка целиком по-английски (пример) — без выделения.
-const ends = (str) => (!CYR.test(str) ? str.split(/((?:^|(?<=[\s(«]))-[a-z]+)/)
-  : str.split(/((?:^|(?<=[\s(«]))-[a-z]+|[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’-]*(?:[ …]+[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’-]*)*)/)).map((p, i) => (i % 2 ? html`<b>${p}</b>` : p));
+// Строка целиком по-английски (пример) — без выделения. В пояснениях на английском латышские слова стоят в [скобках]:
+// по буквам их от английских не отличить.
+const ends = (str) => (str.includes('[') ? str.split(/\[([^\]]+)\]/) : !CYR.test(str) ? str.split(/((?:^|(?<=[\s(«]))-[a-z]+)/)
+  : str.split(/((?:^|(?<=[\s(«]))-[a-z]+|[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’-]*(?:[ …]+[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’-]*)*)/)).map((p, i) => (i % 2 ? html`<b>${nb(p)}</b>` : nb(p)));
 export const Note = ({ text, noEx }) => {
   // неразрывный пробел после точки не разбивает: «було дешево.\u00a0Однак…» — одна ситуация в две фразы (07.12.2026)
-  let lines = (text || '').split('\n').flatMap((l) => l.split(/(?<=[.!?])[ \t]+(?=[«A-ZА-ЯЁІЇЄҐ])/));
+  let lines = (text || '').split('\n').flatMap((l) => l.split(/(?<=[.!?])[ \t]+(?=[«“[A-ZА-ЯЁІЇЄҐ])/));
   // пример — английское предложение: с заглавной, без кириллицы и без « — »; пары слов (potato — potatoes) остаются
   if (noEx) lines = lines.filter((l) => !/^[A-Z][^—]*[.!?]$/.test(l) || CYR.test(l));
   const head = NOTE_HEAD.test(lines[0]) ? lines[0] : null;

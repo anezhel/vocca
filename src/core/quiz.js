@@ -1,7 +1,7 @@
 // Тест, общая логика (25.12.2026): вопросы по выученным словам, «Мои ошибки», уровни и объяснение ответа.
 // Вопросы по подборкам и грамматике собирает src/screens/drill.js; здесь — то, что не зависит от экрана.
 import { memo } from './memo.js';
-import { L } from '../i18n/index.js';
+import { L, uiLang } from '../i18n/index.js';
 import { LEVELS } from '../content/index.js';
 import { progress, update } from './store.js';
 import { isLearned } from './srs.js';
@@ -17,7 +17,8 @@ export const marked = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)].map((m) 
 
 // ── Похожие значения: такой вариант тоже был бы верным, поэтому в неверные его не берём ──
 const bits = (s) => low((s || '').replace(/\([^)]*\)/g, '')).split(/[;,/]/).map((x) => x.trim()).filter(Boolean);
-export const near = (a, b) => !!a && !!b && ['uk', 'ru'].some((l) => { const x = bits(a[l]); return bits(b[l]).some((y) => x.includes(y)); });
+// в английском интерфейсе сравниваем и английские переводы (латышский курс)
+export const near = (a, b) => !!a && !!b && (uiLang() === 'en' ? ['uk', 'ru', 'en'] : ['uk', 'ru']).some((l) => { const x = bits(a[l]); return bits(b[l]).some((y) => x.includes(y)); });
 // слово → слова, с которыми оно стоит на одном экране подборки (синонимы, похожие…)
 const links = (course) => memo(course, 'links', () => {
   const m = new Map();
@@ -49,8 +50,13 @@ const lvi = (w) => LEVELS.indexOf(w.lvl);
 function others(course, w, n = 3) {
   const link = linked(course, w.w);
   const ok = course.words.filter((x) => x.id !== w.id && x.pos === w.pos && !link.has(low(x.w)) && !near(x.tr, w.tr) && low(first(x)) !== low(first(w)));
-  const same = ok.filter((x) => Math.abs(lvi(x) - lvi(w)) <= 1);
-  return shuffle(same.length >= n ? same : ok).slice(0, n);
+  const same = (x) => Math.abs(lvi(x) - lvi(w)) <= 1, out = new Map();
+  // сначала слова близкого уровня; у двух слов бывает один и тот же перевод (lai gan и kaut gan — «хотя») — берём одно из них
+  for (const x of [...shuffle(ok.filter(same)), ...shuffle(ok.filter((y) => !same(y)))]) {
+    if (out.size === n) break;
+    if (!out.has(low(first(x)))) out.set(low(first(x)), x);
+  }
+  return [...out.values()];
 }
 export function askWord(course, w, mode, labels) {
   const base = { key: 'w:' + w.id, hit: { w: w.w, tr: w.tr, lvl: w.lvl }, lvl: w.lvl, ex: w.ex[0] || null, say: w.w };
@@ -109,15 +115,16 @@ export function mistakesOf(course) {
 
 // ── Объяснение: что значит слово и когда его говорят ──
 // В пояснениях подборок каждое слово — блок «expect — ожидать.», «Используем, когда…», «Например, …»: берём вторую строку
+// (в английских пояснениях латышские слова стоят в [скобках] — здесь они без выделения)
 function noteOf(note, word) {
-  const lines = L(note || {}).split('\n').map((x) => x.replace(/\u00a0/g, ' ').trim());
+  const lines = plain(L(note || {})).split('\n').map((x) => x.replace(/\u00a0/g, ' ').trim());
   const i = lines.findIndex((x) => low(x).startsWith(low(word) + ' — ')); if (i < 0) return '';
   const next = lines[i + 1] || '';
-  return /^(Используем|Використовуємо|Говорим|Говоримо|Кажемо)/.test(next) ? next : lines[i].slice(word.length + 3);
+  return /^(Используем|Використовуємо|Говорим|Говоримо|Кажемо|Used )/.test(next) ? next : lines[i].slice(word.length + 3);
 }
 export function explain(course, q, pick) {
   if (!pick || q.mode === 'pairs') return [];
-  if (q.grammar) return q.why ? [{ w: q.answer || q.right, text: L(q.why) }] : [];
+  if (q.grammar) return q.why ? [{ w: q.answer || q.right, text: plain(L(q.why)) }] : [];
   const items = q.g ? [q.it, ...q.g.items].filter(Boolean) : [];
   const about = (word) => {
     if (!word) return null;

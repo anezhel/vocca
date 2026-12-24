@@ -151,7 +151,7 @@ function build(mode, it, g, items, course) {
       const form = (o) => (e) => ({ e, x: e.slot >= 0 ? o.targets[e.slot] : e.slot === -1 ? { w: o.w, tr: o.tr, lvl: o.lvl } : null, form: low(marked(e.en)) });
       const here = one.map(form(it)).filter((o) => o.x && o.x.w); if (!here.length) return null;
       const c = here[Math.floor(Math.random() * here.length)], up = /^\s*\[/.test(c.e.en) ? cap : (w) => w;
-      const far = others.flatMap((o) => o.ex.filter((e) => (e.en.match(/\[/g) || []).length === 1).map(form(o))).filter((o) => o.x && o.x.w && posOf(course, o.x.w) === posOf(course, c.x.w) && alien([o.x], c.x).length);
+      const far = others.flatMap((o) => o.ex.filter((e) => (e.en.match(/\[/g) || []).length === 1).map(form(o))).filter((o) => o.x && o.x.w && (SAME.has(g.id) || posOf(course, o.x.w) === posOf(course, c.x.w)) && alien([o.x], c.x).length);   // слова-связки подходят по смыслу, какой бы части речи ни были
       return mk(c.x, { label: L(T.gap), sentence: c.e.en.replace(/\[[^\]]+\]/, '___'), sub: L(c.e), right: up(c.form), opts: pad(c.form, SAME.has(g.id) ? [] : here.map((o) => o.form), far.map((o) => o.form)).map(up), ex: c.e, say: plain(c.e.en),
         own: Object.fromEntries([...far, ...here].map((o) => [o.form, { w: o.x.w, tr: o.x.tr, lvl: o.x.lvl }])) });
     }
@@ -272,7 +272,7 @@ const variants = (ans, course) => {
   if (ws.length > 1 && SWAP.some((x) => x.includes(low(ws[0]))) && low(ws[1]) !== 'not') out.push(ws.slice(1).join(' '));   // без вспомогательного: is going → going
   return out;
 };
-const firstLine = (x) => (x ? { uk: (x.uk || '').split('\n')[0], ru: (x.ru || '').split('\n')[0] } : {});
+const firstLine = (x) => (x ? Object.fromEntries(['uk', 'ru', 'en'].map((l) => [l, (x[l] || '').split('\n')[0]])) : {});
 export const grammarTopics = (course, sec = 'grammar') => (course.topics || []).filter((tp) => (sec ? tp.section === sec : tp.section === 'grammar' || tp.section === 'tenses'));   // «Часи» — своя карточка (02.12.2026)
 const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id && g.type === 'rule').flatMap((g) => g.items || []);
 const lvlOf = (course, tp) => {
@@ -283,7 +283,6 @@ const lvlOf = (course, tp) => {
 export function makeGrammarRound(course, tp) {
   const rules = rulesOf(course, tp);
   const names = uniq([...rules.map((r) => r.name), ...rules.map((r) => r.vs).filter((v) => v && v.length < 40)]);
-  const info = (r) => ({ en: r.forms[0] ? L(r.forms[0].tr) : '', ...firstLine(r.use) });   // подпись формы — на языке интерфейса (22.12.2026)
   const gaps = [], whiches = [], hints = [];
   for (const r of rules) {
     for (const e of r.ex) {
@@ -299,13 +298,13 @@ export function makeGrammarRound(course, tp) {
       }
       if (names.length >= 2) {
         const opts = shuffle(uniq([r.name, ...shuffle(names.filter((n) => n !== r.name)).slice(0, 3)]));
-        whiches.push({ mode: 'which', grammar: true, list: true, label: L(T.which), sentence: plain(e.en), sub: L(e), right: r.name, opts, why: firstLine(r.use), lvl: r.lvl, ex: info(r), say: plain(e.en) });
+        whiches.push({ mode: 'which', grammar: true, list: true, label: L(T.which), sentence: plain(e.en), sub: L(e), right: r.name, opts, why: firstLine(r.use), lvl: r.lvl, say: plain(e.en) });
       }
     }
     if (names.length >= 2) for (const mk of r.markers) {
       if (rules.some((x) => x !== r && x.markers.some((y) => low(y) === low(mk)))) continue;
       const opts = shuffle(uniq([r.name, ...shuffle(names.filter((n) => n !== r.name)).slice(0, 3)]));
-      hints.push({ mode: 'marker', grammar: true, list: true, label: L(T.marker), word: mk, sub: L(T.markerQ), right: r.name, opts, why: firstLine(r.use), lvl: r.lvl, ex: info(r) });
+      hints.push({ mode: 'marker', grammar: true, list: true, label: L(T.marker), word: mk, sub: L(T.markerQ), right: r.name, opts, why: firstLine(r.use), lvl: r.lvl });
     }
   }
   // по очереди: пропуск, правило, пропуск, подсказка… — пока не наберётся 10
@@ -450,7 +449,7 @@ export function Drill({ course, route, back, toast }) {
           ${prev && html`<p class="t-body-16 muted">${tx('last', prev)}</p>`}</div>
         ${list.length > 0 && html`<div class="quiz-review"><div class="t-overline muted">${L(T.review)}</div>
           <div class="card quiz-review__card">${list.map((x) => html`<div key=${x.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17">${x.w}</span><${LevelTag} lvl=${x.lvl} /></div>
-            ${x.tr && html`<div class="t-label-14 muted">${L(x.tr)}</div>`}</div>${(x.say || !/ — /.test(x.w)) && !tp && html`<${SpeakButton} text=${x.say || x.w} lang=${lang} />`}</div>`)}</div></div>`}
+            ${x.tr && html`<div class="t-label-14 muted">${plain(L(x.tr))}</div>`}</div>${(x.say || !/ — /.test(x.w)) && !tp && html`<${SpeakButton} text=${x.say || x.w} lang=${lang} />`}</div>`)}</div></div>`}
       </div>
     </${Screen}>`;
   }

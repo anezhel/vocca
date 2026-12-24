@@ -8,15 +8,17 @@ export const UI_NAMES = { system: { uk: 'Системна', ru: 'Системн�
 
 let code = 'uk';
 let current = uk;
-let trCode = 'uk';   // язык переводов слов, примеров и правил: uk или ru
+let trCode = 'uk';   // язык переводов английского курса: uk или ru
 // 'system' — язык телефона, если он есть среди языков интерфейса, иначе английский (10.12.2026)
 export const systemLang = () => { const d = (navigator.language || '').slice(0, 2); return UI[d] ? d : 'en'; };
-// tr — язык переводов для английского интерфейса (24.12.2026): слова и правила переведены на украинский и русский.
-// В украинском и русском интерфейсе переводы на языке интерфейса.
+// tr — на какой язык переводить слова и правила английского курса в английском интерфейсе (24.12.2026): сами себя английские слова
+// не переведут. У латышского переводы есть и на английском. В украинском и русском интерфейсе переводы на языке интерфейса.
+// ещё не выбран — тот из двух языков, который в настройках телефона стоит выше
+const phoneTr = () => ((navigator.languages || []).find((x) => /^(uk|ru)/.test(x)) || 'uk').slice(0, 2);
 export const setUiLang = (c, tr) => {
   if (c === 'system') c = systemLang();
   code = UI[c] ? c : 'uk'; current = UI[code]; document.documentElement.lang = code;
-  trCode = code === 'en' ? (tr === 'ru' ? 'ru' : 'uk') : code;
+  trCode = code === 'en' ? tr || phoneTr() : code;
 };
 export const uiLang = () => code;
 export const trLang = () => trCode;
@@ -33,10 +35,10 @@ export function t(path, vars) {
 }
 
 // Текст из объекта { uk, ru, en } на языке интерфейса; нет английского — на языке переводов.
-// src — это слово или пример с переводами: в en лежит сам исходный текст, а не перевод (tri в content/index.js)
+// src — это слово или пример с переводами: в en лежит сам исходный текст, а перевод на английский — в eng (tri в content/index.js)
 export const L = (obj, vars) => {
   if (!obj) return '';
-  let s = typeof obj === 'string' ? obj : (obj.src ? '' : obj[code]) || obj[trCode] || obj.uk || obj.ru || obj.en || '';
+  let s = typeof obj === 'string' ? obj : obj[obj.src && code === 'en' ? 'eng' : code] || obj[trCode] || obj.uk || obj.ru || obj.en || '';
   if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
   return s;
 };

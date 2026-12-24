@@ -7,24 +7,28 @@ import { t, L } from '../i18n/index.js';
 import { progress } from '../core/store.js';
 import { status } from '../core/srs.js';
 import { ttsLang, returnToLearning } from '../core/words.js';
-import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines } from '../ui/kit.js';
+import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines, BigWord } from '../ui/kit.js';
 
 const PAGE = 60;
 
-// Поиск: по английскому слову (британское находится и по-американски) и по переводу. Сначала точное совпадение,
-// потом слова, которые начинаются с введённого, потом — где введённое в начале второго слова, потом — где угодно;
-// переводы — после английских совпадений. Внутри одной группы — порядок курса (от частых слов).
+// Поиск: по слову (британское находится и по-американски) и по переводу. Сначала точное совпадение — слово, потом перевод
+// (в английском интерфейсе «go» — сразу iet, а уже потом godīgs и govs; 24.12.2026), потом слова, которые начинаются с введённого,
+// потом — где введённое в начале второго слова, потом — где угодно; переводы, совпавшие частично, — в конце.
+// Внутри одной группы — порядок курса (от частых слов). Латышские слова находятся и без значков над буквами: maja → māja.
 const norm = (s) => (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[’ʼ`]/g, "'").trim();
+const bare = (s) => (/[^\x00-\x7f]/.test(s) ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : '');
 function rank(q, w, tr) {
-  for (const raw of [w.w, w.us]) {
-    const s = norm(raw); if (!s) continue;
-    if (s === q) return 0;
-    if (s.startsWith(q)) return 1;
-    if (s.split(/[\s\-\/(]+/).some((part) => part.startsWith(q))) return 2;
-    if (s.includes(q)) return 3;
+  const own = [norm(w.w), norm(w.us), bare(norm(w.w))].filter(Boolean);
+  if (own.includes(q)) return 0;
+  q = q.replace(/^to (?=.)/, '');   // «to go» — то же, что «go»: так переведены латышские глаголы на английский
+  if (own.includes(q)) return 0;
+  const parts = norm(tr).split(/[,;/()]\s*/).map((x) => x.trim().replace(/^to /, ''));
+  if (parts.includes(q)) return 1;
+  for (const s of own) {
+    if (s.startsWith(q)) return 2;
+    if (s.split(/[\s\-\/(]+/).some((part) => part.startsWith(q))) return 3;
+    if (s.includes(q)) return 4;
   }
-  const parts = norm(tr).split(/[,;/()]\s*/).map((x) => x.trim());
-  if (parts.some((x) => x === q)) return 4;
   if (parts.some((x) => x.startsWith(q) || x.split(/\s+/).some((y) => y.startsWith(q)))) return 5;
   if (norm(tr).includes(q)) return 6;
   return -1;
@@ -124,7 +128,7 @@ function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
   return html`<div class=${cx('learned-row card', open && 'learned-row--open')}>
     <div class="learned-row__top" onClick=${onToggle}>
       <div class="word-row__text word-row__text--cols"><${LevelTag} lvl=${w.lvl} />
-        <div class="word-row__body"><div class="word-row__head"><span class="t-label-17">${word}</span>${posShort(w.pos) && html`<span class="word-row__pos t-label-12 muted">${posShort(w.pos)}</span>`}</div>
+        <div class="word-row__body"><div class="word-row__head"><${BigWord} text=${word} cls="t-label-17 word-row__word" />${posShort(w.pos) && html`<span class="word-row__pos t-label-12 muted">${posShort(w.pos)}</span>`}</div>
         ${'' /* транскрипции в списке нет (решение дизайнера, 10.12.2026) — она есть в карточке слова в занятии */}
         <div class="t-label-14 muted"><${TrLines} text=${L(w.tr)} /></div></div></div>
       <${SpeakButton} text=${word} lang=${lang} />
