@@ -223,7 +223,7 @@ button.card { width: 100%; text-align: left; }
 .example--tagged { flex-direction: row; align-items: flex-start; gap: var(--space-8); }
 .example.example--tagged, .card--lesson .example.example--tagged { gap: var(--space-8); }
 .example__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.example__tag { flex: none; height: 20px; display: inline-flex; align-items: center; padding: 0 var(--space-6); margin-top: 1px; border-radius: var(--radius-16); background: var(--bg-accent); color: var(--text-primary); line-height: 13px; }   /* V1–V3 перед примером: жёлтая bg/accent, как метки форм (06.12.2026; с 29.11 была серая bg/canvas) */
+.example__tag { flex: none; height: 20px; display: inline-flex; align-items: center; padding: 0 var(--space-6); margin-top: 1px; border-radius: var(--radius-16); background: var(--bg-accent); color: var(--text-on-accent); line-height: 13px; }   /* V1–V3 перед примером: жёлтая bg/accent, как метки форм (06.12.2026; с 29.11 была серая bg/canvas) */
 .mark { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ── Группы ── */
@@ -241,7 +241,7 @@ button.card { width: 100%; text-align: left; }
 .rel__targets { display: flex; flex-direction: column; gap: var(--space-4); }
 .rel__base { display: flex; padding: var(--space-20); }
 .rel__chip { align-self: center; position: relative; z-index: 2; height: 28px; display: flex; align-items: center; margin: -10px 0; padding: 0 var(--space-12); border-radius: var(--radius-full); background: var(--bg-inverse); color: var(--text-on-inverse); }
-.rel__target { background: var(--bg-accent); color: var(--text-on-accent); border-radius: var(--radius-28); padding: var(--space-20); display: flex; box-shadow: none; }
+.rel__target { --text-secondary: #55565c; background: var(--bg-accent); color: var(--text-on-accent); border-radius: var(--radius-28); padding: var(--space-20); display: flex; box-shadow: none; }
 .rel__lv { flex: 1; min-width: 0; display: flex; align-items: flex-start; }
 .rel__lvwrap { flex: none; display: flex; padding-top: 4px; margin-right: 10px; }
 .rel__lvl { height: 20px; padding: 0 6px; color: var(--text-primary); }
@@ -258,7 +258,7 @@ button.card { width: 100%; text-align: left; }
 /* 25.11.2026: как строка синонима в занятии — тег (ширина от 30) · текст · озвучка через 8, по верху; форма Word/M,
    транскрипция и перевод Label/14, строки через 2. И на 3.13, и в занятии (2.3b) */
 .verb-form__head { display: flex; align-items: flex-start; gap: var(--space-8); }
-.verb-form__tag { flex: none; height: 20px; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; padding: 0 var(--space-6); border-radius: var(--radius-16); background: var(--bg-accent); color: var(--text-primary); line-height: 13px; }   /* макет 2.3b (26.11.2026): высота 20, ширина по тексту, поля 0 / 6, Label/11 Medium, сверху 2 (было 30 × 20; до того от 30 × 22, 12 Semibold) */
+.verb-form__tag { flex: none; height: 20px; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; padding: 0 var(--space-6); border-radius: var(--radius-16); background: var(--bg-accent); color: var(--text-on-accent); line-height: 13px; }   /* макет 2.3b (26.11.2026): высота 20, ширина по тексту, поля 0 / 6, Label/11 Medium, сверху 2 (было 30 × 20; до того от 30 × 22, 12 Semibold) */
 .verb-form .verb-ex__box { padding: var(--space-6) var(--space-16); }
 /* 2.3b (занятие): формы V1–V3 в одной белой карточке, между формами линия — как строки синонимов, отступы 16 (25.11.2026) */
 .verb-stack { display: flex; flex-direction: column; gap: var(--space-16); }   /* 3.13: формы + примеры (25.11.2026) */
@@ -322,7 +322,7 @@ button.card { width: 100%; text-align: left; }
 /* ── Тест (25.12.2026, Figma 3.28–3.32) ── */
 .tile--coral { --tile: var(--tint-coral); }
 .quiz-tiles { margin-top: 0; }
-.tile--off { opacity: .55; }
+.tile--off { opacity: .75; }
 .quiz-marks { display: flex; gap: 4px; width: 100%; }
 .quiz-marks i { flex: 1; height: 4px; border-radius: 2px; background: var(--quiz-track); transition: background .2s; }
 .quiz-marks .ok { background: var(--bg-meter); }
@@ -666,7 +666,7 @@ button.card { width: 100%; text-align: left; }
 .rule-mist { display: flex; flex-direction: column; gap: 14px; }
 .rule-mist__row { display: flex; flex-direction: column; gap: 4px; }   /* неправильно / → правильно / почему — каждое с новой строки (22.12.2026) */
 .rule-mist__bad { color: var(--text-danger); text-decoration: line-through; }
-.rule-mist__good { color: #2f9e55; font-weight: 600; }
+.rule-mist__good { color: var(--quiz-ok); font-weight: 600; }
 [data-mode="dark"] .rule-mist__good { color: #30d158; }   /* плашки «Як утворюється» больше нет (12.12.2026) — карточка правила и виды предложений через 8 */   /* «Як утворюється» — 4 карточки через 8, как карточка правила и «Коли вживаємо» (09.12.2026) */
 .rule-kind__head { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; color: var(--text-primary); }
 .rule-kind__chev { flex: none; color: var(--text-primary); }   /* шеврон «развернуть примеры» (12.12.2026) */
@@ -952,3 +952,13 @@ button.card { width: 100%; text-align: left; }
 .prog circle { fill: none; stroke: var(--bg-surface-3); stroke-width: 4; }
 .prog .prog__arc { stroke: var(--level-a2-text); }
 .prog--done { display: grid; place-items: center; border-radius: 50%; background: var(--tint-mint); color: var(--text-primary); }
+
+/* Доступность (25.12.2026): нажимается не меньше 44 × 44, хотя на вид кнопка прежняя */
+:where(.ib, .toggle, .time-pill, .stats-head, .rule-kind__head, .gram-link) { position: relative; }
+.ib::after, .toggle::after, .time-pill::after, .stats-head::after, .rule-kind__head::after, .gram-link::after { content: ""; position: absolute; inset: -2px; }
+.toggle::after { inset: -8px 0; }
+.time-pill::after { inset: -4px 0; }
+.stats-head::after { inset: -11px 0; }
+.rule-kind__head::after { inset: -6px 0; }
+.gram-link::after { inset: -14px -8px; }
+@media (max-width: 340px) { .choice-row { height: auto; padding-top: var(--space-14); padding-bottom: var(--space-14); } }   /* в две строки — не впритык к краям */
