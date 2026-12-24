@@ -73,7 +73,7 @@ export default {
   },
   'Let’s': {
     lead: u('Пропозиція зробити щось разом: let’s + дієслово.', 'Предложение сделать что-то вместе: let’s + глагол.'),
-    leadEx: ['{Let’s} go to the cinema.', u('Ходімо в кіно.', 'Давай сходим в кино.')],
+    leadEx: ['{Let’s} go to the movies.', u('Ходімо в кіно.', 'Давай сходим в кино.')],
     who: [{ t: ['{Let’s}', 'V1'], tail: '…' }, { t: ['{Let’s not}', 'V1'], tail: '…' }],
     whoNote: u('let’s = let us. Відповідь: Good idea! / OK.', 'let’s = let us. Ответ: Good idea! / OK.'),
     uses: [
@@ -377,7 +377,7 @@ export default {
     who: [{ t: ['@I\nHe\nThey', '{must}', 'V1'] }, { t: ['@I\nYou\nThey', '{have to}', 'V1'] }, { t: ['@He\nShe\nIt', '{has to}', 'V1'] }],
     whoNote: u('mustn’t — не можна; don’t have to — не обов’язково.', 'mustn’t — нельзя; don’t have to — не обязательно.'),
     uses: [
-      [u('Власне рішення', 'Своё решение'), 'I must call my mum.', u('Мені треба подзвонити мамі.', 'Мне надо позвонить маме.')],
+      [u('Власне рішення', 'Своё решение'), 'I must call my mom.', u('Мені треба подзвонити мамі.', 'Мне надо позвонить маме.')],
       [u('Правила', 'Правила'), 'She has to start at 8.', u('Їй треба починати о восьмій.', 'Ей надо начинать в восемь.')],
       [u('Заборона', 'Запрет'), 'You mustn’t smoke here.', u('Тут не можна курити.', 'Здесь нельзя курить.')],
     ],
@@ -615,7 +615,7 @@ export default {
     whoNote: u('Із did — use to, без -d.', 'С did — use to, без -d.'),
     uses: [
       [u('Звичка в минулому', 'Привычка в прошлом'), 'He used to smoke.', u('Раніше він курив.', 'Раньше он курил.')],
-      [u('Стан у минулому', 'Состояние в прошлом'), 'There used to be a cinema here.', u('Колись тут був кінотеатр.', 'Раньше здесь был кинотеатр.')],
+      [u('Стан у минулому', 'Состояние в прошлом'), 'There used to be a movie theater here.', u('Колись тут був кінотеатр.', 'Раньше здесь был кинотеатр.')],
       [u('Питання', 'Вопрос'), 'Did you use to play football?', u('Ви раніше грали у футбол?', 'Вы раньше играли в футбол?')],
     ],
     mistakes: [
@@ -801,7 +801,7 @@ export default {
     who: [{ t: ['…,', '{who / which / whose}', '…,'], tail: '…' }],
     whoNote: u('Завжди коми; that — не можна; who / which не пропускаємо.', 'Всегда запятые; that — нельзя; who / which не пропускаем.'),
     uses: [
-      [u('Про людину', 'О человеке'), 'Anna, who is my neighbour, is a doctor.', u('Анна, моя сусідка, — лікарка.', 'Анна, моя соседка, — врач.')],
+      [u('Про людину', 'О человеке'), 'Anna, who is my neighbor, is a doctor.', u('Анна, моя сусідка, — лікарка.', 'Анна, моя соседка, — врач.')],
       [u('Про річ', 'О вещи'), 'Our car, which is ten years old, still works.', u('Наша машина, якій десять років, досі їздить.', 'Наша машина, которой десять лет, до сих пор ездит.')],
       [u('Про все речення', 'О всём предложении'), 'He was late, which annoyed everyone.', u('Він запізнився, що всіх роздратувало.', 'Он опоздал, что всех раздражило.')],
     ],
@@ -943,7 +943,7 @@ export default {
   },
   'The more … the more': {
     lead: u('«Чим більше…, тим…»: the + порівняльна форма, the + порівняльна форма.', '«Чем больше…, тем…»: the + сравнительная степень, the + сравнительная степень.'),
-    leadEx: ['{The more} you practise, {the better} you get.', u('Що більше практикуєтеся, то краще виходить.', 'Чем больше практикуетесь, тем лучше получается.')],
+    leadEx: ['{The more} you practice, {the better} you get.', u('Що більше практикуєтеся, то краще виходить.', 'Чем больше практикуетесь, тем лучше получается.')],
     who: [{ t: ['{The}', '-er / more …', ',', '{the}', '-er / more …'] }],
     whoNote: u('Обидві частини починаються з the.', 'Обе части начинаются с the.'),
     uses: [
@@ -998,7 +998,7 @@ export default {
   },
   'What-cleft': {
     lead: u('Спершу інтрига, потім головне: What + речення + is / was + те, що виділяємо.', 'Сначала интрига, потом главное: What + предложение + is / was + то, что выделяем.'),
-    leadEx: ['{What I need is} a holiday.', u('Що мені потрібно — так це відпустка.', 'Что мне нужно — так это отпуск.')],
+    leadEx: ['{What I need is} a vacation.', u('Що мені потрібно — так це відпустка.', 'Что мне нужно — так это отпуск.')],
     who: [{ t: ['{What}', w('підмет + дієслово', 'подлежащее + глагол', 'subject + verb'), '{is / was}', 'X'] }],
     whoNote: u('Про дію: What we did was (to) call the police.', 'О действии: What we did was (to) call the police.'),
     uses: [
@@ -1195,7 +1195,7 @@ export default {
       [u('As tired as she was, … (=хоч)', 'As tired as she was, … (=хоть)'), 'Tired as she was, …', u('Без першого as.', 'Без первого as.')],
     ],
   },
-  'Nominalisation': {
+  'Nominalization': {
     lead: u('Офіційний стиль: дію називаємо іменником — decide → decision.', 'Официальный стиль: действие называем существительным — decide → decision.'),
     leadEx: ['The {decision} was made quickly.', u('Рішення ухвалили швидко.', 'Решение приняли быстро.')],
     who: [{ t: ['decide', '→', '{decision}'] }, { t: ['improve', '→', '{improvement}'] }, { t: ['fail', '→', '{failure}'] }, { t: ['arrive', '→', '{arrival}'] }],
@@ -1279,7 +1279,7 @@ export default {
     whoNote: u('X — іменник. Книжний стиль. Звичайний: If it weren’t for…', 'X — существительное. Книжный стиль. Обычный: If it weren’t for…'),
     uses: [
       [u('Зараз', 'Сейчас'), 'Were it not for the rain, we’d go out.', u('Якби не дощ, ми пішли б гуляти.', 'Если бы не дождь, мы пошли бы гулять.')],
-      [u('Минуле', 'Прошлое'), 'Had it not been for him, I would have got lost.', u('Якби не він, можна було б заблукати.', 'Если бы не он, можно было бы заблудиться.')],
+      [u('Минуле', 'Прошлое'), 'Had it not been for him, I would have gotten lost.', u('Якби не він, можна було б заблукати.', 'Если бы не он, можно было бы заблудиться.')],
     ],
     mistakes: [
       ['But for you helped…', 'But for your help…', u('Після but for — іменник, не речення.', 'После but for — существительное, не предложение.')],

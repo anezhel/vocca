@@ -10,7 +10,7 @@ import { ttsLang } from '../core/words.js';
 import { CONFIG } from '../config.js';
 import { GROUP_TYPES } from '../groups/index.js';
 import { t, L } from '../i18n/index.js';
-import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented } from '../ui/kit.js';
+import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented, courseLang } from '../ui/kit.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { GroupDone } from '../groups/done.js';
@@ -32,8 +32,8 @@ function matrixTabs(m, curId, pick) {
   let time = m.times[0], asp = m.aspects[0];
   for (const tm of m.times) for (const a of m.aspects) if (m.ids[tm] && m.ids[tm][a] === curId) { time = tm; asp = a; }
   const to = (tm, a) => { const row = m.ids[tm] || {}; pick(row[a] || Object.values(row)[0]); };
-  return html`<${Segmented} cls="seg--tabs seg--time" value=${time} onChange=${(tm) => to(tm, asp)} options=${m.times.map((x) => ({ value: x, label: x }))} />
-    <div class="aspect-row" ref=${(el) => { const on = el && el.querySelector('.is-on'); if (on) el.scrollTo({ left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); }}>${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((a) => html`<button key=${a} class=${cx('aspect-chip t-label-13-medium', a === asp && 'is-on')} onClick=${() => to(time, a)}>${a === 'Perfect Continuous' ? 'Perfect Cont.' : a}</button>`)}</div>`;
+  return html`<${Segmented} cls="seg--tabs seg--time" lang=${courseLang()} value=${time} onChange=${(tm) => to(tm, asp)} options=${m.times.map((x) => ({ value: x, label: x }))} />
+    <div class="aspect-row" ref=${(el) => { const on = el && el.querySelector('.is-on'); if (on) el.scrollTo({ left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); }}>${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((a) => html`<button key=${a} class=${cx('aspect-chip t-label-13-medium', a === asp && 'is-on')} aria-pressed=${String(a === asp)} aria-label=${a} lang=${courseLang()} onClick=${() => to(time, a)}>${a === 'Perfect Continuous' ? 'Perfect Cont.' : a}</button>`)}</div>`;
 }
 
 export function Collection({ course, route, go, back, toast }) {
@@ -97,7 +97,7 @@ export function Collection({ course, route, go, back, toast }) {
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, (T(cur.g).knownWords || (() => []))(cur.item))); }}   /* остаёмся на слове (21.12.2026), дальше — по «›» */ />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
     ${tabs && route.matrix ? html`<${TopBar} onClose=${back} title=${route.title || ''} />${matrixTabs(route.matrix, cur.item.id, (id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } })}`
-    : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
+    : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" lang=${courseLang()} value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
         options=${queue.map((x, i) => ({ value: x.item.id, label: (tabLabels && tabLabels[i]) || x.item.name }))} />`}`
     : one ? html`<${TopBar} onClose=${back} />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye=${!rules} />`}
     <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} />

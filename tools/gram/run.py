@@ -1,5 +1,6 @@
 # Грамматика ко всем примерам (04.12.2026): все английские предложения из words.tsv и groups/*.tsv →
 # src/content/en/grammar.tsv: «ключ \t коды». Ключ — FNV-1a 32 от нормализованного предложения (как keyOf в src/core/grammar-notes.js).
+# После него — python3 tools/gram/fix.py: правила уровней (R:…), поправки и ручная разметка из own.txt.
 import os, sys, glob, re
 sys.path.insert(0, os.path.dirname(__file__))
 from analyze import analyze, enc, ROOT

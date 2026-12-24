@@ -30,24 +30,20 @@ const CONTR = { "it's": 'it is', "i'm": 'I am', "he's": 'he is', "she's": 'she i
 const PLUR = { children: 'child', women: 'woman', men: 'man', teeth: 'tooth', feet: 'foot', people: 'person', mice: 'mouse' };
 // Доп. словарь для подсказок (07.12.2026): слова из примеров, которых нет среди слов курса (fridge, sofa, grandma…)
 import { GLOSS } from '../content/en/gloss.js';
-import { american } from '../content/variant.js';
+import { american, british } from '../content/variant.js';
 import { memo } from './memo.js';
 const gl = (w) => GLOSS[w] || GLOSS[american(w)];   // словарь записан по-американски
 const irr = (c) => memo(c, 'irr', () => new Map(c.groupList.filter((g) => g.type === 'irregular').flatMap((g) => g.items || [])
   .flatMap((v) => [...v.v2.split('/'), ...v.v3.split('/')].map((f) => [f.trim().toLowerCase(), v.v1]))));
-function lemma(c, w) {
-  const has = (x) => x && c.byText.has(x);
-  if (has(w)) return w;
-  if (BE[w]) return BE[w];
-  if (PLUR[w]) return PLUR[w];
-  const i = irr(c).get(w); if (i && has(i)) return i;
+// из чего могло получиться слово: leaves → leave и leaf, cutest → cut и cute
+function tries0(w) {
   const tries = [];
   if (/ies$/.test(w)) tries.push(w.slice(0, -3) + 'y');
   if (/es$/.test(w)) tries.push(w.slice(0, -2));
   if (/s$/.test(w)) tries.push(w.slice(0, -1));
   if (/ied$/.test(w)) tries.push(w.slice(0, -3) + 'y');
-  if (/ed$/.test(w)) tries.push(w.slice(0, -2), w.slice(0, -1), w.slice(0, -3));
-  if (/ing$/.test(w)) tries.push(w.slice(0, -3), w.slice(0, -3) + 'e', w.slice(0, -4));
+  if (/ed$/.test(w)) tries.push(w.slice(0, -2), w.slice(0, -1));   // удвоенная согласная — ниже: barking — не bar
+  if (/ing$/.test(w)) tries.push(w.slice(0, -3), w.slice(0, -3) + 'e');
   if (/ily$/.test(w)) tries.push(w.slice(0, -3) + 'y');
   if (/ly$/.test(w)) tries.push(w.slice(0, -2), w.slice(0, -2) + 'le');
   if (/ier$|iest$/.test(w)) tries.push(w.replace(/iest$|ier$/, 'y'));
@@ -56,9 +52,18 @@ function lemma(c, w) {
   // 07.12.2026: bigger / biggest / stopped / running — удвоенная согласная; lying → lie; parents' → parent; thieves → thief
   if (/([b-df-hj-np-tv-z])\1(er|est|ed|ing)$/.test(w)) tries.push(w.replace(/([b-df-hj-np-tv-z])\1(er|est|ed|ing)$/, '$1'));
   if (/ying$/.test(w)) tries.push(w.slice(0, -4) + 'ie');
+  if (/ck(ed|ing)$/.test(w)) tries.push(w.replace(/k(ed|ing)$/, ''));   // panicked → panic
   if (/s'$/.test(w)) tries.push(w.slice(0, -2), w.slice(0, -1));
   if (/ves$/.test(w)) tries.push(w.slice(0, -3) + 'f', w.slice(0, -3) + 'fe');
-  const hit = tries.find(has);
+  return tries;
+}
+function lemma(c, w) {
+  const has = (x) => x && c.byText.has(x);
+  if (has(w)) return w;
+  if (BE[w]) return BE[w];
+  if (PLUR[w]) return PLUR[w];
+  const i = irr(c).get(w); if (i && has(i)) return i;
+  const tries = tries0(w), hit = tries.find(has);
   if (hit) return hit;
   // форма от слова, которое есть только в доп. словаре (reached → reach)
   return tries.find((x) => gl(x)) || null;
@@ -67,13 +72,15 @@ function lemma(c, w) {
 // («Клуб отремонтировал теннисный корт» → корт). Не нашли — первое значение.
 let CTX = '';
 const stem = (w) => { const x = w.toLowerCase().replace(/[^а-яёіїєґa-z’'-]/g, ''); return x.length > 4 ? x.slice(0, Math.max(4, x.length - 2)) : x; };
-const first = (s) => {
-  const senses = (s || '').split(';').map((x) => x.trim()).filter(Boolean);
-  if (senses.length < 2 || !CTX) return senses[0] || '';
-  const ctx = CTX.toLowerCase();
-  const hit = senses.find((sn) => sn.replace(/\([^)]*\)/g, '').split(',').some((part) => { const w = part.trim().split(/\s+/)[0]; return w && stem(w).length >= 3 && ctx.includes(stem(w)); }));
-  return hit || senses[0];
+const senses = (s) => (s || '').split(';').map((x) => x.trim()).filter(Boolean);
+// значение, которое есть в переводе примера; нет такого — ''
+const inCtx = (s) => {
+  const ctx = CTX.toLowerCase(); if (!ctx) return '';
+  return senses(s).find((sn) => sn.replace(/\([^)]*\)/g, '').split(',').some((part) => { const w = part.trim().split(/\s+/)[0]; return w && stem(w).length >= 3 && ctx.includes(stem(w)); })) || '';
 };
+const first = (s) => { const all = senses(s); return (all.length > 1 && inCtx(s)) || all[0] || ''; };
+// все строки словаря с этим словом: у mean, light, fat есть и прилагательное, и глагол или существительное
+const rowsOf = (c) => memo(c, 'rowsOf', () => { const m = new Map(); for (const w of c.words) { const k = w.w.toLowerCase(); if (m.has(k)) m.get(k).push(w); else m.set(k, [w]); } return m; });
 // → { word, base, tr } или null; base — словарная форма, если отличается (went → go)
 // Фразы целиком (by accident, look for, a lot of; 08.12.2026): слова курса, слова добірок и их цели
 const AUX = new Set(['have', 'has', 'had', "haven't", "hasn't", "hadn't", 'will', "won't", 'would', "wouldn't", "'d", 'be', 'been', 'being', 'is', 'are', 'am', 'was', 'were', "isn't", "aren't", "wasn't", "weren't",
@@ -108,7 +115,7 @@ function lookupPhrase(c, raw, lang) {
   for (const b of bases(c, h)) for (const [k, v] of m) { const p = k.split(' '); if (p[0] === b && p[p.length - 1] === last && p.length <= rest.length + 2) return trOf(v, lang); }
   return null;
 }
-export function lookup(token, lang, atStart, ctx) {
+export function lookup(token, lang, atStart, ctx, alt) {
   const c = getCourse('en'); if (!c || !c.byText) return null;
   if (ctx !== undefined) CTX = ctx || '';   // перевод примера — чтобы выбрать нужное значение
   if (/\s/.test(token.trim())) {
@@ -125,11 +132,22 @@ export function lookup(token, lang, atStart, ctx) {
   const raw = token.replace(/’/g, "'"), w = raw.toLowerCase();
   if (CONTR[w]) return { word: token, tr: '= ' + CONTR[w] };
   if (FW[w] && !c.byText.has(w)) return { word: token, tr: FW[w][lang] || FW[w].uk };
-  const l = lemma(c, w);
+  // Одно слово могло получиться из разных (leaves — от leave и от leaf) или стоять в словаре несколько раз (light — «свет» и «лёгкий»):
+  // сначала берём то, чей перевод есть в переводе примера (24.12.2026)
+  // Формы на -ed, -ing — только от глаголов, -er, -est — от прилагательных и наречий, -ly не трогаем (partly — «частично», а не part)
+  const tr1 = (e) => e.tr[lang] || e.tr.uk, all = rowsOf(c), kind = /(ed|ing)$/.test(w) ? /verb/ : /(er|est)$/.test(w) ? /adj|adv/ : /ly$/.test(w) ? /^$/ : /./;
+  for (const b of new Set([w, irr(c).get(w), PLUR[w], ...tries0(w)])) for (const e of (b && all.get(b)) || []) {
+    if (b !== w && !kind.test(e.pos)) continue;
+    const x = inCtx(tr1(e)); if (x) return { word: token, base: b !== w ? b : '', tr: x };
+  }
+  // слово есть в доп. словаре — не выводим его из похожего (center — не cent, builder — не build)
+  const l = gl(w) && !c.byText.has(w) ? null : lemma(c, w);
   if (l && c.byText.has(l)) { const e = c.byText.get(l); return { word: token, base: l !== w ? l : '', tr: first(e.tr[lang] || e.tr.uk) }; }
   if (l && FW[l]) return { word: token, base: l !== w ? l : '', tr: FW[l][lang] || FW[l].uk };
   const gk = gl(w) ? w : l && gl(l) ? l : null;
-  if (gk) return { word: token, base: gk !== w ? gk : '', tr: gl(gk)[lang === 'ru' ? 1 : 0] };
+  if (gk) return { word: token, base: gk !== w ? gk : '', tr: inCtx(gl(gk)[lang === 'ru' ? 1 : 0]) || gl(gk)[lang === 'ru' ? 1 : 0] };
+  // другое написание: practised → practiced → practice; colors в таблице «Британия и США» → colours
+  if (!alt) for (const x of [american(raw), british(raw)]) if (x !== raw) { const r = lookup(x, lang, atStart, undefined, true); if (r && r.tr) return { ...r, word: token }; }
   if (/^[A-Z]/.test(raw) && !atStart) return { word: token, tr: lang === 'ru' ? 'имя собственное' : 'власна назва' };
   return { word: token, tr: '' };
 }

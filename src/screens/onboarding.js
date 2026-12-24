@@ -9,14 +9,14 @@ import { CONFIG, feature } from '../config.js';
 import { COURSES, PREVIEW, getCourse } from '../content/index.js';
 import { t, L, UI_NAMES, num, uiLang, trLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
-import { Screen, Title, Button, Icon, IconButton, BigWord, cx } from '../ui/kit.js';
+import { Screen, Title, Button, Icon, IconButton, BigWord, asText, cx } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 
 // Нужен ли шаг «на какой язык переводить»: английский интерфейс и курс без английских переводов (сам английский)
 export const asksTr = (course) => uiLang() === 'en' && !course.english;
 const steps = (course = getCourse(getState().course || CONFIG.defaultCourse)) => (asksTr(course) ? 4 : 3);
 // Прогресс: чёрточки вместо «1 / 3» (24.12.2026)
-const Steps = ({ n, total = steps() }) => html`<span class="start-steps" role="img" aria-label=${`${n} / ${total}`}>${Array.from({ length: total }, (_, i) => html`<i key=${i} class=${cx(i < n && 'on')}></i>`)}</span>`;
+const Steps = ({ n, total = steps() }) => html`<span class="start-steps" ...${asText(t('common.step', { n, t: total }))}>${Array.from({ length: total }, (_, i) => html`<i key=${i} class=${cx(i < n && 'on')}></i>`)}</span>`;
 const Head = ({ n, total, onBack, onClose, brand }) => html`<div class="top-bar">
   ${brand ? html`<span class="t-brand-wordmark brand">Lalis</span>`
     : onClose ? html`<${IconButton} icon="close" size=${48} onClick=${onClose} label=${t('common.close')} />`

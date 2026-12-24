@@ -9,7 +9,7 @@ import { topicsOf, openItem, openTabs, openTrainer } from './topics.js';
 
 const CHEV = '.chev-ib';   // при нажатии на строку пружинит её шеврон
 const chev = (on) => html`<${Icon} name=${on ? 'chevron-up' : 'chevron-down'} size=${20} />`;
-const Go = ({ onClick }) => html`<${SpringButton} cls="learn-arrow" aria-label=${t('groups.learn')} onClick=${onClick}><${Icon} name="arrow-right" size=${20} /></${SpringButton}>`;
+const Go = ({ title, onClick }) => html`<${SpringButton} cls="learn-arrow" aria-label=${`${t('groups.learn')}: ${title}`} onClick=${onClick}><${Icon} name="arrow-right" size=${20} /></${SpringButton}>`;
 
 export function PracticeList({ course, go, mem, section, icon, tone, title, sub, onChange }) {
   const [, force] = useState(0);
@@ -20,7 +20,7 @@ export function PracticeList({ course, go, mem, section, icon, tone, title, sub,
   // тема: с табами или из одной подборки — сразу стрелка, остальные раскрываются
   const topic = (b) => {
     const one = b.tabs ? () => openTabs(go, b) : b.direct ? () => openItem(course, go, b.items[0]) : null;
-    if (one) return html`<div key=${b.id} class="coll-block"><div class="coll-block__head"><span class="t-label-16-strong">${b.title}</span><span class="grow"></span><${Go} onClick=${one} /></div></div>`;
+    if (one) return html`<div key=${b.id} class="coll-block"><div class="coll-block__head"><span class="t-label-16-strong">${b.title}</span><span class="grow"></span><${Go} title=${b.title} onClick=${one} /></div></div>`;
     const on = mem.topic === b.id;
     return html`<div key=${b.id} class="coll-block">
       <${SpringButton} cls="coll-block__head" part=${CHEV} delay=${0} aria-expanded=${on} onClick=${() => set({ topic: on ? null : b.id })}>
@@ -28,7 +28,7 @@ export function PracticeList({ course, go, mem, section, icon, tone, title, sub,
       ${on && html`<div class="coll-rows">${b.items.map((x) => html`<div key=${x.rule ? x.rule.id : x.g.id} class="coll-row"><div class="coll-row__head">
         <div class="coll-row__text"><span class="t-label-16-strong">${x.rule ? x.rule.short : L(x.g.title)}</span>
           ${!x.rule && html`<span class="t-label-12-medium muted">${t('groups.learnedOf', { a: x.s.learned, b: x.s.total })}</span>`}</div>
-        <${Go} onClick=${() => openItem(course, go, x)} /></div></div>`)}</div>`}
+        <${Go} title=${x.rule ? x.rule.short : L(x.g.title)} onClick=${() => openItem(course, go, x)} /></div></div>`)}</div>`}
     </div>`;
   };
   // «Грамматика» — карточки уровней, внутри темы; «Подборки» — каждая тема своей карточкой

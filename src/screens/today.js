@@ -3,10 +3,10 @@
 // карточка «Статистика» — доля выученных слов по уровням (stats.js; в «Ленте» — отдельная вкладка).
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { feature } from '../config.js';
-import { t, plural, num } from '../i18n/index.js';
+import { t, plural, pn, num } from '../i18n/index.js';
 import { learnPrefs } from '../core/session.js';
 import { learnedStats, streak, todayStats } from '../core/stats.js';
-import { Screen, Button, Icon, Stat, cx, SpringButton } from '../ui/kit.js';
+import { Screen, Button, Icon, Stat, cx, SpringButton, asText } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 import { topicsOf, practiceView, Rail, tensesTile } from './topics.js';
 import { LevelStats, share, pctText } from './stats.js';
@@ -39,7 +39,8 @@ export function Today({ course, go, route = {} }) {
   return html`<${Screen} cls="screen--tab screen--today" tone="today">
     ${/* справа вверху — флаг и код языка, который сейчас учат (24.12.2026; раньше чип «🔥 A2» с окном про уровень) */ ''}
     <div class="today-head"><span class="course-chip" role="img" aria-label=${course.name}><${Flag} course=${course} size=${21} />${course.code}</span></div>
-    <div class=${cx('hero hero--today', day.words > 99 && 'hero--wide')}><div class="t-number-xl">${num(day.words)}</div>
+    <div class=${cx('hero hero--today', day.words > 99 && 'hero--wide')} data-start
+      ...${asText(`${t('today.passed').replace('\n', ' ')}: ${num(day.words)}, ${pn(day.minutes, 'minutes')}`)}><div class="t-number-xl">${num(day.words)}</div>
       <div class="hero__label"><div class="t-label-16 hero__text">${t('today.passed')}</div>
         <div class="t-label-15 muted">${t('today.about', { n: day.minutes, u: plural(day.minutes, 'minutes') })}</div></div></div>
     <div class="stats">

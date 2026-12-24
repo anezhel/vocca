@@ -58,7 +58,7 @@ RULES = {
     'BETO': ('advanced-modals/Be to', 'C2', 6),
     'FACTTHAT': ('nominalisation/The fact that', 'C2', 6),
     'CONCAS': ('fronting/Concessive As', 'C2', 5),
-    'NOMIN': ('nominalisation/Nominalisation', 'C2', 5),
+    'NOMIN': ('nominalisation/Nominalization', 'C2', 5),
     'ELLIP': ('ellipsis/Ellipsis', 'C2', 4),
     'SUBST': ('ellipsis/Substitution', 'C2', 4),
     'SPOKEN': ('discourse/Spoken Markers', 'C2', 4),

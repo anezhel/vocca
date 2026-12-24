@@ -1,98 +1,133 @@
-// Тест, общая логика (25.12.2026): вопросы по выученным словам, «Мои ошибки», уровни и объяснение ответа.
-// Вопросы по подборкам и грамматике собирает src/screens/drill.js; здесь — то, что не зависит от экрана.
-import { memo } from './memo.js';
-import { L, uiLang } from '../i18n/index.js';
-import { LEVELS } from '../content/index.js';
+// Тест (24.12.2026, решение дизайнера): одно задание на всё — предложение с пропущенным словом. Экран — src/screens/drill.js.
+// Предложения — примеры слов и подборок, в таблицах ответ стоит в [скобках]; у грамматики — своя таблица rule-test.tsv,
+// у «3 форм глаголов» — примеры из irregular.tsv (verbs.js). Как подбираются варианты — gap.js.
+import { L } from '../i18n/index.js';
 import { progress, update } from './store.js';
 import { isLearned } from './srs.js';
+import { kindOf, inflect } from './forms.js';
+import { ROUND, shuffle, low, uniq, plain, marks, cut, whole, near, alike, byLevel, posOf, asKind, verbal, spare, options } from './gap.js';
+import { askVerb, verbRound } from './verbs.js';
 
-export const ROUND = 10;
 const FIXED = 2;   // столько верных ответов подряд — и слово уходит из «Моих ошибок»
+const forms = (list) => list.map((form) => ({ form }));
 
-export const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
-export const low = (s) => (s || '').trim().toLowerCase();
-export const uniq = (a) => [...new Map(a.filter(Boolean).map((x) => [low(x), x])).values()];
-export const plain = (en) => (en || '').replace(/[[\]]/g, '');
-export const marked = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]).join(' ');
-
-// ── Похожие значения: такой вариант тоже был бы верным, поэтому в неверные его не берём ──
-const bits = (s) => low((s || '').replace(/\([^)]*\)/g, '')).split(/[;,/]/).map((x) => x.trim()).filter(Boolean);
-// в английском интерфейсе сравниваем и английские переводы (латышский курс)
-export const near = (a, b) => !!a && !!b && (uiLang() === 'en' ? ['uk', 'ru', 'en'] : ['uk', 'ru']).some((l) => { const x = bits(a[l]); return bits(b[l]).some((y) => x.includes(y)); });
-// слово → слова, с которыми оно стоит на одном экране подборки (синонимы, похожие…)
-const links = (course) => memo(course, 'links', () => {
-  const m = new Map();
-  for (const g of course.groupList) if (g.type === 'relation') for (const it of g.items) {
-    const all = [it.w, ...it.targets.map((x) => x.w)].map(low).filter(Boolean);
-    for (const x of all) { if (!m.has(x)) m.set(x, new Set()); all.forEach((y) => m.get(x).add(y)); }
-  }
-  return m;
-});
-export const linked = (course, w) => links(course).get(low(w)) || new Set();
-
-// ── Уровни: не выше следующего за тем, который человек сейчас учит (выучено меньше 60 % слов уровня) ──
-export function quizLevels(course) {
-  const p = progress(course.id), mine = LEVELS.filter((l) => p.levels.includes(l));
-  const at = mine.findIndex((l) => { const ws = course.words.filter((w) => w.lvl === l); return ws.length && ws.filter((w) => isLearned(p.cards[w.id])).length / ws.length < 0.6; });
-  return at < 0 ? mine : mine.slice(0, at + 2);
+// ── Слова курса ──
+function askWord(course, w) {
+  const e = shuffle(w.ex.filter(whole))[0]; if (!e) return null;
+  const c = whole(e);
+  return { key: 'w:' + w.id, hit: { w: w.w, tr: w.tr, lvl: w.lvl }, lvl: w.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), ...options(c, [], spare(course, w, c.right, (o) => !alike(course, o, w))) };
 }
-// Экраны подборки по этим уровням; если их мало — добавляем следующие по сложности
-export function byLevel(course, items, need = ROUND) {
-  const lv = quizLevels(course), at = (it) => { const i = LEVELS.indexOf(it.lvl); return i < 0 ? 2 : i; };
-  const ok = items.filter((it) => !it.lvl || lv.includes(it.lvl));
-  if (ok.length >= need) return ok;
-  return [...ok, ...items.filter((it) => !ok.includes(it)).sort((a, b) => at(a) - at(b)).slice(0, need - ok.length)];
-}
-
-// ── Вопросы по словам курса ──
-const first = (w) => L(w.tr).split(';')[0].trim();
-const lvi = (w) => LEVELS.indexOf(w.lvl);
-function others(course, w, n = 3) {
-  const link = linked(course, w.w);
-  const ok = course.words.filter((x) => x.id !== w.id && x.pos === w.pos && !link.has(low(x.w)) && !near(x.tr, w.tr) && low(first(x)) !== low(first(w)));
-  const same = (x) => Math.abs(lvi(x) - lvi(w)) <= 1, out = new Map();
-  // сначала слова близкого уровня; у двух слов бывает один и тот же перевод (lai gan и kaut gan — «хотя») — берём одно из них
-  for (const x of [...shuffle(ok.filter(same)), ...shuffle(ok.filter((y) => !same(y)))]) {
-    if (out.size === n) break;
-    if (!out.has(low(first(x)))) out.set(low(first(x)), x);
-  }
-  return [...out.values()];
-}
-export function askWord(course, w, mode, labels) {
-  const base = { key: 'w:' + w.id, hit: { w: w.w, tr: w.tr, lvl: w.lvl }, lvl: w.lvl, ex: w.ex[0] || null, say: w.w };
-  if (mode === 'gap') {
-    // в примерах латышских слов [скобок] нет — ищем само слово; пропуск — только если оно стоит в начальной форме
-    const e = w.ex.map((x) => (x.en.includes('[') ? x : { ...x, en: x.en.replace(new RegExp('(^|[^\\p{L}])(' + w.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![\\p{L}])', 'iu'), '$1[$2]') }))
-      .find((x) => (x.en.match(/\[/g) || []).length === 1 && low(marked(x.en)) === low(w.w)); if (!e) return null;
-    const up = /^\s*\[/.test(e.en) ? (s) => s.charAt(0).toUpperCase() + s.slice(1) : (s) => s, xs = others(course, w);
-    return { ...base, mode, label: labels.gap, sentence: e.en.replace(/\[[^\]]+\]/, '___'), sub: L(e), right: up(w.w), opts: shuffle([w.w, ...xs.map((x) => x.w)].map(up)), ex: e, say: plain(e.en), own: owners(xs, (x) => up(x.w)) };
-  }
-  if (mode === 'listen') {   // на слух — слова, похожие по буквам
-    const like = (x) => (x.w[0].toLowerCase() === w.w[0].toLowerCase() ? 0 : 2) + Math.abs(x.w.length - w.w.length);
-    const xs = course.words.filter((x) => low(x.w) !== low(w.w) && Math.abs(lvi(x) - lvi(w)) <= 1).map((x) => [like(x) + Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 3).map((x) => x[1]);
-    return { ...base, mode, label: labels.listen, word: '', sub: labels.listenQ, right: w.w, opts: shuffle(uniq([w.w, ...xs.map((x) => x.w)])), auto: true, own: owners(xs, (x) => x.w) };
-  }
-  const xs = others(course, w); if (xs.length < 3) return null;
-  if (mode === 't2w') return { ...base, mode, label: labels.t2w, word: first(w), sub: '', right: w.w, opts: shuffle([w.w, ...xs.map((x) => x.w)]), quiet: true, own: owners(xs, (x) => x.w) };
-  return { ...base, mode: 'w2t', label: labels.w2t, word: w.w, sub: '', right: first(w), opts: shuffle([first(w), ...xs.map(first)]), own: owners(xs, first) };
-}
-const owners = (xs, f) => Object.fromEntries(xs.map((x) => [low(f(x)), { w: x.w, tr: x.tr, lvl: x.lvl }]));   // вариант → чьё это слово
-
 export const learnedWords = (course) => { const p = progress(course.id); return course.words.filter((w) => isLearned(p.cards[w.id])); };
-// Раунд по выученным: сначала те, что давно не проверяли; задания — от узнавания к слуху
-const ORDER = ['w2t', 'w2t', 'w2t', 't2w', 't2w', 't2w', 'gap', 'gap', 'gap', 'listen'];
-export function wordRound(course, labels, only, sound) {
-  const p = progress(course.id);
-  const ws = only || shuffle(learnedWords(course)).sort((a, b) => (p.tested[a.id] || 0) - (p.tested[b.id] || 0)).slice(0, ROUND);
-  const rest = shuffle(ws), qs = [];
-  for (const m of ORDER.slice(0, ws.length)) {
-    const kind = m === 'listen' && !sound ? 't2w' : m;
-    let k = kind === 'gap' ? rest.findIndex((w) => askWord(course, w, 'gap', labels)) : 0; if (k < 0) k = 0;
-    const [w] = rest.splice(k, 1), q = askWord(course, w, kind, labels) || askWord(course, w, 't2w', labels) || askWord(course, w, 'w2t', labels);
-    if (q) qs.push(q);
-  }
-  return qs;
+// Раунд по выученным: сначала те, что давно не проверяли
+function wordRound(course) {
+  const p = progress(course.id), qs = [];
+  for (const w of shuffle(learnedWords(course)).sort((a, b) => (p.tested[a.id] || 0) - (p.tested[b.id] || 0))) { if (qs.length === ROUND) break; const q = askWord(course, w); if (q) qs.push(q); }
+  return shuffle(qs);
 }
+
+// ── Подборки ──
+// part — что пропускаем: tail — предлог или частицу (depend ___), head — глагол или усилитель (___ a decision),
+//   prefix — латышскую приставку (___gājām); без part — всё выделенное.
+// own — слова того же экрана тоже идут в варианты: big — small, quiet — quite. У синонимов нельзя: они подошли бы.
+// any — варианты любой части речи и только из этой подборки: связки, фразы, идиомы
+// Написанные заранее неверные варианты (колонки fakes1–fakes4 в таблице) важнее всего этого.
+const GAPS = {
+  synonyms: {}, 'strong-adjectives': {}, formal: {}, linkers: { any: true }, hedging: { any: true }, situations: { any: true }, idioms: { any: true }, binomials: { any: true },
+  antonyms: { own: true }, confusing: { own: true }, similar: { own: true }, 'false-friends': { own: true }, 'word-family': { own: true }, affixes: { own: true }, diminutives: { own: true },
+  comparatives: { own: true }, pronouns: { own: true }, numbers: { own: true }, 'phrasal-nouns': { own: true }, 'british-american': { own: true, any: true }, plurals: { own: true }, 'irregular-verbs': { own: true },
+  phrasal: { part: 'tail' }, prepositions: { part: 'tail' }, 'adj-prepositions': { part: 'tail' }, 'noun-prepositions': { part: 'tail' }, 'verb-case': { part: 'tail' },
+  collocations: { part: 'head' }, 'make-do': { part: 'head' }, intensifiers: { part: 'head' }, prefixes: { part: 'prefix' },
+};
+export const drillable = (g) => g.type === 'irregular' || !!GAPS[g.id];
+const TAILS = { en: ['up', 'down', 'in', 'out', 'on', 'off', 'away', 'back', 'over', 'for', 'at', 'to', 'of', 'with', 'about', 'from', 'by'], lv: ['ar', 'par', 'uz', 'pie', 'no', 'pēc', 'pa'] };
+const also = (course, k, w) => (((course.also || {})[k] || {})[low(w)] || '').split(' ');   // тоже верно, хотя в подборке этого нет: content/en/also.js
+const word = (o) => o && o.w && !/^-|-$| … /.test(o.w);   // «un-» и «either … or» — не вариант
+const self = (it) => ({ w: it.w, tr: it.tr || (it.targets.find((o) => !o.w) || {}).tr, lvl: it.lvl });   // у идиом перевод — в первой колонке без слова
+const all = (it) => [self(it), ...it.targets].filter(word);
+const at = (it, slot) => (slot === -1 ? self(it) : it.targets[slot]);
+
+const PART = {
+  tail(course, g, it, x, e) {
+    const tail = (o) => (low(o.w).startsWith(low(it.w) + ' ') ? o.w.slice(it.w.length + 1) : ''), t = tail(x), m = marks(e.en).pop(), i = m ? m[1].length - t.length : -1;
+    if (!t || i < 0 || low(m[1].slice(i)) !== low(t)) return null;
+    // у предлогов (arrive in — arrive at) перевод одинаковый, верный решает предложение; фразовый глагол с тем же значением не берём
+    const too = also(course, 'tail', x.w), ok = (o) => !too.includes(o), have = new Set(g.items.flatMap((o) => o.targets.map((z) => low(z.w))));
+    const own = it.targets.filter((o) => o !== x && tail(o) && ok(tail(o)) && (g.id !== 'phrasal' || !near(o.tr, x.tr)));
+    const c = cut(e.en, m.index + 1 + i, m.index + m[0].length, t);
+    return { c, full: (o) => `${it.w} ${o}`, ...options(c, forms(own.map(tail)), forms(shuffle((TAILS[course.id] || TAILS.en).filter((o) => ok(o) && !have.has(`${low(it.w)} ${o}`))))) };
+  },
+  head(course, g, it, x, e) {
+    const m = marks(e.en)[0], head = m[1].split(' ')[0], base = x.w.split(' ')[0], rest = low(x.w.slice(base.length + 1)); if (!rest) return null;
+    const c = cut(e.en, m.index + 1, m.index + 1 + head.length, head), too = also(course, 'head', rest);
+    if (e.fakes) return { c, ...options(c, forms(e.fakes)) };
+    const ok = (v) => too.includes(v) || g.items.some((o) => o.targets.some((z) => low(z.w) === `${v} ${rest}`));   // take a break и have a break — оба верны
+    if (course.inflected) return { c, ...options(c, [], spare(course, { w: base, pos: 'verb', lvl: x.lvl || it.lvl }, low(head), (o) => !ok(low(o.w)))) };
+    const kind = kindOf(base, head), heads = uniq(g.items.flatMap((o) => o.targets.filter((z) => /\s/.test(z.w)).map((z) => z.w.split(' ')[0]))).filter((v) => low(v) !== low(base) && !ok(low(v)));
+    return { c, ...options(c, [], forms([...shuffle(heads), 'put', 'keep'].map((v) => inflect(v, kind)))) };
+  },
+  prefix(course, g, it, x, e) {   // варианты — в таблице (fakes): приставка меняет значение, и часть из них тоже подошла бы
+    const p = x.w.endsWith(it.w) ? x.w.slice(0, -it.w.length) : '', m = marks(e.en)[0]; if (!p || !e.fakes || !low(m[1]).startsWith(p)) return null;
+    const c = cut(e.en, m.index + 1, m.index + 1 + p.length, m[1].slice(0, p.length));
+    return { c, full: (o) => low(o) + it.w, ...options(c, forms(e.fakes)) };
+  },
+  all(course, g, it, x, e) {
+    const c = whole(e), cfg = GAPS[g.id]; if (!c || !word(x)) return null;
+    if (e.fakes) return { c, ...options(c, forms(e.fakes)) };
+    const me = { w: x.w, tr: x.tr || it.tr, lvl: x.lvl || it.lvl, pos: ['word-family', 'affixes', 'phrasal-nouns'].includes(g.id) ? '' : posOf(course, self(it)) }, any = cfg.any || (course.inflected && g.id === 'formal'), sibs = all(it).filter((o) => low(o.w) !== low(x.w));
+    const fit = (o) => word(o) && !all(it).some((z) => alike(course, o, z)), others = shuffle(g.items.filter((o) => o !== it));
+    if (g.id === 'plurals') {   // childs, childrens
+      const p = it.targets[0].w, wrong = [it.w + 's', it.w + 'es', p + 's', p.replace(/en$/, 'ens')].filter((o) => (!/ss$/.test(o) || /ss$/.test(it.w)) && !/^(persons|peoples)$/.test(o));
+      return { c, ...options(c, sibs.map((o) => ({ ...o, form: o.w })), forms(shuffle(wrong))) };
+    }
+    if (g.id === 'irregular-verbs') return { c, ...options(c, forms(it.targets.flatMap((o) => o.w.split(', ').map((s) => s.replace(/^\S+\s/, ''))).concat(it.w))) };   // «es esmu, tu esi, viņš ir» → esmu, esi, ir
+    // у антонимов — только пара: у «big» два противоположных, small и little
+    const own = !cfg.own ? [] : sibs.filter((o) => (g.id === 'british-american' || !near(o.tr, me.tr)) && !(g.id === 'antonyms' && low(x.w) !== low(it.w) && low(o.w) !== low(it.w)));
+    if (course.inflected) {
+      const form = (i, slot) => { const z = i.ex.find((y) => y.slot === slot && whole(y)); return z && low(whole(z).right); }, slotOf = (i, o) => i.targets.findIndex((y) => y.w === o.w);
+      // прилагательное из пары — в том же роде и числе: liela — maza
+      const stem = (w) => low(w).replace(/[sš]$/, ''), end = low(c.right).slice(stem(x.w).length), adj = (o) => posOf(course, o) === 'adj' && posOf(course, me) === 'adj' && low(c.right).startsWith(stem(x.w)) && (/^[sš]$/.test(end) ? o.w : stem(o.w) + end);
+      const sib = own.map((o) => ({ ...o, form: adj(o) || form(it, slotOf(it, o)) }));
+      if (any) return { c, ...options(c, [], shuffle(others.flatMap((i) => all(i).filter(fit).map((o) => ({ ...o, form: form(i, slotOf(i, o)) }))))) };
+      return { c, ...options(c, sib.filter((o) => ['word-family', 'diminutives'].includes(g.id) || (o.form && o.form.slice(-2) === low(c.right).slice(-2))), spare(course, me, low(c.right), fit)) };
+    }
+    const kind = kindOf(x.w, c.right) || '', pos = posOf(course, me), put = (o, sure) => ({ w: o.w, tr: o.tr, lvl: o.lvl, form: !any ? asKind(course, o, kind, sure) : g.id === 'british-american' ? (kind && !/s$/.test(o.w) ? inflect(o.w, kind, true) : o.w) : kind && verbal(course, o.w) ? inflect(o.w, kind) : o.w });
+    if (g.id === 'situations') return { c, ...options(c, [], shuffle(others.flatMap((i) => i.ex.filter((z) => z.slot != null && whole(z) && fit(at(i, z.slot))).map((z) => ({ ...at(i, z.slot), form: whole(z).right }))))) };   // «Can I have», а не «Can I have …?»
+    const there = others.map((i) => at(i, e.slot)).filter(fit);   // слова на том же месте других экранов: better — worse
+    return { c, flag: g.id === 'british-american' && (e.slot === -1 ? 'uk' : 'us'), ...options(c, own.map((o) => put(o, true)),
+      // идиома в прошедшем — и варианты сначала глагольные: spilled the beans → broke the ice
+      any ? [...there, ...shuffle(others.flatMap(all).filter(fit))].sort((a, b) => (kind ? verbal(course, b.w) - verbal(course, a.w) : 0)).map((o) => put(o)) : [...there.filter((o) => !pos || posOf(course, o) === pos).map((o) => put(o, !pos)), ...spare(course, me, c.right, fit)]) };
+  },
+};
+// Предложения с пропуском с одного экрана подборки
+function asks(course, g, it) {
+  const { part } = GAPS[g.id];
+  return shuffle(it.ex).map((e) => {
+    const slot = it.targets.some((o) => o.w) ? e.slot : -1;   // у идиомы одно выражение
+    const x = slot == null || (part && slot < 0) ? null : at(it, slot), r = x && x.w && PART[part || 'all'](course, g, it, x, e);
+    if (!r || r.opts.length < 3) return null;
+    const lvl = x.lvl || it.lvl, { c, ...rest } = r;
+    return { g, it, key: `${g.id}/${it.id}`, hit: { w: x.w, tr: x.tr || it.tr, lvl }, lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), ...rest };
+  }).filter(Boolean);
+}
+// Раунд из списков предложений: по одному с каждого экрана или правила, потом второй круг
+function round(lists) {
+  const qs = [];
+  for (let k = 0; qs.length < ROUND && lists.some((l) => l[k]); k++) for (const l of lists) if (l[k] && qs.length < ROUND) qs.push(l[k]);
+  return shuffle(qs);
+}
+const groupRound = (course, g) => (g.type === 'irregular' ? verbRound(course, g) : round(shuffle(byLevel(course, g.items.filter((x) => x.ex.length))).map((it) => asks(course, g, it))));
+
+// ── Грамматика: предложения и неверные варианты написаны заранее — rule-test.tsv ──
+export const grammarTopics = (course, sec = 'grammar') => (course.topics || []).filter((tp) => (sec ? tp.section === sec : tp.section === 'grammar' || tp.section === 'tenses'));   // «Часи» — своя карточка (02.12.2026)
+function askRule(r, e) {
+  const c = whole(e);
+  return { grammar: true, answer: r.name, why: (r.more && r.more.lead) || r.use, lvl: r.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), opts: shuffle([c.right, ...e.fakes]) };
+}
+const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id && g.type === 'rule').flatMap((g) => g.items || []);
+const grammarRound = (course, tp) => round(shuffle(rulesOf(course, tp)).map((r) => shuffle(course.tests.get(r.name) || []).map((e) => askRule(r, e))));
+
+// ── Раунд: «Выученные слова», «Мои ошибки», тема грамматики или подборка ──
+export const makeRound = (course, { set, topic, group }) => (set === 'learned' ? wordRound(course) : set ? mistakeRound(course) : topic ? grammarRound(course, topic) : groupRound(course, group));
 
 // ── «Мои ошибки»: ключ 'w:<слово>' или '<подборка>/<экран>' → сколько раз подряд уже отвечено верно ──
 export function noteAnswer(course, key, ok) {
@@ -108,31 +143,29 @@ export function noteAnswer(course, key, ok) {
 export function mistakesOf(course) {
   return Object.keys(progress(course.id).mistakes).map((key) => {
     if (key.startsWith('w:')) { const w = course.byId.get(key.slice(2)); return w && { key, w }; }
-    const i = key.indexOf('/'), g = course.groupList.find((x) => x.id === key.slice(0, i)), it = g && g.items.find((x) => x.id === key.slice(i + 1));
+    const i = key.indexOf('/'), g = course.groupList.find((x) => x.id === key.slice(0, i)), it = g && drillable(g) && g.items.find((x) => x.id === key.slice(i + 1));
     return it && { key, g, it };
   }).filter(Boolean);
 }
+const mistakeRound = (course) => shuffle(mistakesOf(course)).map((m) => (m.w ? askWord(course, m.w) : m.g.type === 'irregular' ? askVerb(m.g, m.it) : asks(course, m.g, m.it)[0])).filter(Boolean).slice(0, ROUND);
 
 // ── Объяснение: что значит слово и когда его говорят ──
 // В пояснениях подборок каждое слово — блок «expect — ожидать.», «Используем, когда…», «Например, …»: берём вторую строку
 // (в английских пояснениях латышские слова стоят в [скобках] — здесь они без выделения)
-function noteOf(note, word) {
+function noteOf(note, w) {
   const lines = plain(L(note || {})).split('\n').map((x) => x.replace(/\u00a0/g, ' ').trim());
-  const i = lines.findIndex((x) => low(x).startsWith(low(word) + ' — ')); if (i < 0) return '';
+  const i = lines.findIndex((x) => low(x).startsWith(low(w) + ' — ')); if (i < 0) return '';
   const next = lines[i + 1] || '';
-  return /^(Используем|Використовуємо|Говорим|Говоримо|Кажемо|Used )/.test(next) ? next : lines[i].slice(word.length + 3);
+  return /^(Используем|Використовуємо|Говорим|Говоримо|Кажемо|Used )/.test(next) ? next : lines[i].slice(w.length + 3);
 }
-export function explain(course, q, pick) {
-  if (!pick || q.mode === 'pairs') return [];
-  if (q.grammar) return q.why ? [{ w: q.answer || q.right, text: plain(L(q.why)) }] : [];
-  const items = q.g ? [q.it, ...q.g.items].filter(Boolean) : [];
-  const about = (word) => {
-    if (!word) return null;
-    for (const it of items) { const n = noteOf(it.note, word); if (n) return { w: word, text: n }; }
-    for (const it of items) for (const x of [it, ...it.targets]) if (low(x.w) === low(word) && L(x.tr || {})) return { w: x.w, text: L(x.tr) };
-    const d = course.byText.get(low(word)); return d ? { w: d.w, text: L(d.tr) } : null;
+export function explain(course, q, choice) {
+  if (q.grammar) return [{ w: q.answer, text: plain(L(q.why)).split('\n')[0] }];
+  const items = q.g ? [q.it, ...q.g.items] : [];
+  const about = (w, tr) => {
+    for (const it of items) { const n = noteOf(it.note, w); if (n) return { w, text: n }; }
+    for (const it of items) for (const x of [self(it), ...it.targets]) if (low(x.w) === low(w) && L(x.tr || {})) return { w: x.w, text: L(x.tr) };
+    const d = course.byText.get(low(w)); return { w: d ? d.w : w, text: d ? L(d.tr) : L(tr || {}) };
   };
-  const mine = q.hit ? about(q.hit.w) || { w: q.hit.w, text: L(q.hit.tr || {}) } : about(q.right);
-  const own = q.own && q.own[low(pick)], other = low(pick) === low(q.right) ? null : own ? { w: own.w, text: L(own.tr) } : about(q.full ? q.full(pick) : pick);
-  return [mine, other].filter((x, i, a) => x && x.text && (i === 0 || !a[0] || low(a[0].w) !== low(x.w)));
+  const o = q.owner[low(choice)], mine = about(q.hit.w, q.hit.tr), other = o ? about(o.w, o.tr) : about(q.full ? q.full(choice) : choice);
+  return [mine, other].filter((x, i) => x.text && (!i || low(x.w) !== low(mine.w)));
 }

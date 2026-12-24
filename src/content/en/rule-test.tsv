@@ -1,0 +1,557 @@
+rule	ex	fakes	ex_uk	ex_ru
+# Тест по грамматике: предложения с пропуском. rule — название правила, ex — предложение, [верное] в скобках, fakes — неверные варианты через запятую («—» — без артикля).
+# Не меньше 5 предложений на правило: в раунде 10 заданий. Неверные варианты не должны подходить даже с натяжкой — вместе с переводом верный только один.
+Am / Is / Are	She [is] a doctor.	am, are, be	Вона лікарка.	Она врач.
+Am / Is / Are	We [are] in the park.	is, am, be	Ми в парку.	Мы в парке.
+Am / Is / Are	[Are] they hungry?	Is, Am, Do	Вони голодні?	Они голодные?
+Am / Is / Are	We [are] tired.	is, am, have	Ми втомилися.	Мы устали.
+Am / Is / Are	It [is] cold today.	are, am, has	Сьогодні холодно.	Сегодня холодно.
+Am / Is / Are	I [am] twenty.	have, is, are	Мені двадцять років.	Мне двадцать лет.
+Was / Were	It [was] very hot yesterday.	were, is, did	Учора було дуже спекотно.	Вчера было очень жарко.
+Was / Were	They [were] at school.	was, did, are	Вони були в школі.	Они были в школе.
+Was / Were	[Was] the film good?	Were, Did, Is	Фільм був гарний?	Фильм был хороший?
+Was / Were	We [were] at home.	was, did, be	Ми були вдома.	Мы были дома.
+Was / Were	[Were] they late?	Was, Did, Are	Вони запізнилися?	Они опоздали?
+Yes / No Questions	[Do] you speak English?	Does, Are, Is	Ти розмовляєш англійською?	Ты говоришь по-английски?
+Yes / No Questions	[Does] he live here?	Do, Is, Are	Він тут живе?	Он здесь живёт?
+Yes / No Questions	[Did] they like the film?	Do, Were, Does	Їм сподобався фільм?	Им понравился фильм?
+Yes / No Questions	[Is] she at work?	Does, Are, Do	Вона на роботі?	Она на работе?
+Yes / No Questions	[Does] he play tennis?	Do, Is, Has	Він грає в теніс?	Он играет в теннис?
+Wh- Questions	[Where] do they live?	What, Who, When	Де вони живуть?	Где они живут?
+Wh- Questions	[What] time is it?	How, When, Where	Котра година?	Который час?
+Wh- Questions	[Why] are you late?	What, How, When	Чому ти запізнюєшся?	Почему ты опаздываешь?
+Wh- Questions	Where [is] the bank?	are, does, do	Де банк?	Где банк?
+Wh- Questions	When [does] the film start?	do, is, are	Коли починається фільм?	Когда начинается фильм?
+Imperative	[Close] the door, please.	Closes, Closing, To close	Зачини двері, будь ласка.	Закрой дверь, пожалуйста.
+Imperative	[Don’t worry]!	Not worry, Doesn’t worry, Don’t worried	Не хвилюйся!	Не волнуйся!
+Imperative	[Turn] left at the bank.	Turns, Turning, To turn	Біля банку поверни ліворуч.	У банка поверни налево.
+Imperative	[Don’t touch] it!	Not touch, No touch, Doesn’t touch	Не чіпайте!	Не трогайте!
+Imperative	[Open] the window, please.	Opens, Opening, To open	Відчиніть вікно, будь ласка.	Откройте окно, пожалуйста.
+Let’s	[Let’s go] to the beach.	Let’s going, Let’s to go, Let’s goes	Ходімо на пляж.	Пойдём на пляж.
+Let’s	[Let’s not] tell anyone.	Let’s no, Not let’s, We not	Давай нікому не казатимемо.	Давай никому не скажем.
+Let’s	[Let’s] take a taxi.	Let, Lets, Do	Візьмімо таксі.	Давай возьмём такси.
+Let’s	Let’s [have] lunch.	to have, having, has	Пообідаймо.	Давай пообедаем.
+Let’s	Let’s [start].	to start, starting, started	Почнімо.	Давайте начнём.
+Have got	They [have got] a big dog.	has got, have get, are got	У них великий пес.	У них большая собака.
+Have got	She [hasn’t got] a car.	haven’t got, doesn’t got, isn’t got	У неї немає авто.	У неё нет машины.
+Have got	[Have] you got any questions?	Do, Has, Are	У вас є запитання?	У вас есть вопросы?
+Have got	She [has got] two brothers.	have got, is got, has get	У неї двоє братів.	У неё двое братьев.
+Have got	Has he [got] a cold?	get, gets, getting	У нього застуда?	У него простуда?
+Would like	We [would like] two coffees, please.	like, would liked, will like	Нам дві кави, будь ласка.	Нам два кофе, пожалуйста.
+Would like	[Would] you like some water?	Do, Will, Are	Хочете води?	Хотите воды?
+Would like	They would like [to see] the menu.	see, seeing, saw	Вони хочуть подивитися меню.	Они хотят посмотреть меню.
+Would like	I [would like] the soup, please.	would, am like, will liking	Мені суп, будь ласка.	Мне суп, пожалуйста.
+Would like	She would like [to travel].	travel, traveling, to travels	Вона хотіла б подорожувати.	Она хотела бы путешествовать.
+Possessive ’s	This is [Anna’s] bag.	Anna, of Anna, Annas’	Це сумка Анни.	Это сумка Анны.
+Possessive ’s	My [sister’s] name is Kate.	sister, sisters, of sister	Мою сестру звати Кейт.	Мою сестру зовут Кейт.
+Possessive ’s	We stayed at our [friends’] apartment.	friends, friend, friends’s	Ми зупинилися у квартирі друзів.	Мы остановились в квартире друзей.
+Possessive ’s	[Tom’s] car is red.	Tom, Toms, Of Tom	Машина Тома червона.	Машина Тома красная.
+Possessive ’s	This is the [dog’s] bed.	dog, dogs, of dog	Це лежанка собаки.	Это лежанка собаки.
+Whose	[Whose] phone is ringing?	Who, Who’s, Whom	Чий телефон дзвонить?	Чей телефон звонит?
+Whose	[Whose] shoes are these?	Who, Who’s, Whom	Чиє це взуття?	Чья это обувь?
+Whose	Whose bag is this? — It’s [mine].	my, me, I	Чия це сумка? — Моя.	Чья это сумка? — Моя.
+Whose	Whose keys are [these]?	this, that, it	Чиї це ключі?	Чьи это ключи?
+Whose	Whose car [is] this?	are, does, be	Чия це машина?	Чья это машина?
+Adverbs of Frequency	They [always] get up early.	never, often, sometimes	Вони завжди рано встають.	Они всегда рано встают.
+Adverbs of Frequency	We [sometimes] eat out.	always, never, often	Ми іноді їмо в ресторані.	Мы иногда едим в ресторане.
+Adverbs of Frequency	He is [never] late.	always, often, sometimes	Він ніколи не запізнюється.	Он никогда не опаздывает.
+Adverbs of Frequency	She [always drinks] tea.	drinks always, always drink, is always drinks	Вона завжди п’є чай.	Она всегда пьёт чай.
+Adverbs of Frequency	Do you [often] cook?	always, never, sometimes	Ви часто готуєте?	Вы часто готовите?
+Adverbs of Manner	Please speak [slowly].	slow, quickly, loudly	Говоріть, будь ласка, повільно.	Говорите, пожалуйста, медленно.
+Adverbs of Manner	She sings [well].	good, badly, best	Вона гарно співає.	Она хорошо поёт.
+Adverbs of Manner	They work [hard].	hardly, strongly, heavy	Вони багато працюють.	Они много работают.
+Adverbs of Manner	He drives [carefully].	careful, careless, more careful	Він обережно їздить.	Он аккуратно водит.
+Adverbs of Manner	The kids are playing [quietly].	quiet, quite, in quiet	Діти тихо граються.	Дети тихо играют.
+Present Simple	She [works] in a bank.	work, is work, working	Вона працює в банку.	Она работает в банке.
+Present Simple	We [don’t eat] meat.	doesn’t eat, not eat, aren’t eat	Ми не їмо м’яса.	Мы не едим мясо.
+Present Simple	[Do] you live here?	Does, Are, Is	Ти тут живеш?	Ты здесь живёшь?
+Present Simple	The train [leaves] at 7 o’clock.	leave, is leave, leaving	Потяг відправляється о сьомій годині.	Поезд отправляется в семь часов.
+Present Simple	She [loves] music.	love, is love, loving	Вона любить музику.	Она любит музыку.
+Present Simple	Do you [see] me?	sees, seeing, to see	Ти бачиш мене?	Ты видишь меня?
+Present Continuous	She [is talking] on the phone.	is talk, talking, are talking	Вона розмовляє по телефону.	Она разговаривает по телефону.
+Present Continuous	They [aren’t watching] TV now.	don’t watching, isn’t watching, aren’t watch	Вони зараз не дивляться телевізор.	Они сейчас не смотрят телевизор.
+Present Continuous	[Are] you listening?	Do, Is, Does	Ти слухаєш?	Ты слушаешь?
+Present Continuous	He [is playing] the piano now.	plays, playing, is play	Він зараз грає на піаніно.	Он сейчас играет на пианино.
+Present Continuous	They [are moving] to Kyiv next Monday.	moving, are move, is moving	Вони переїжджають до Києва наступного понеділка.	Они переезжают в Киев в следующий понедельник.
+Present Perfect	We have already [eaten].	eat, ate, eating	Ми вже поїли.	Мы уже поели.
+Present Perfect	She [hasn’t seen] this film.	hasn’t saw, haven’t seen, didn’t seen	Вона не бачила цього фільму.	Она не видела этот фильм.
+Present Perfect	Have they ever [been] to London?	be, was, were	Вони колись були в Лондоні?	Они когда-нибудь были в Лондоне?
+Present Perfect	We [have lost] our keys.	has lost, have lose, are lost	Ми загубили ключі.	Мы потеряли ключи.
+Present Perfect	We have lived here [since] 2019.	for, from, in	Ми живемо тут з 2019 року.	Мы живём здесь с 2019 года.
+Present Perfect	He has [just] left.	yet, ever, since	Він щойно пішов.	Он только что ушёл.
+Present Perfect Continuous	It [has been raining] since morning.	is raining, have been raining, has raining	З ранку йде дощ.	С утра идёт дождь.
+Present Perfect Continuous	They [have been learning] English for two years.	are learning, has been learning, have learning	Вони вчать англійську вже два роки.	Они учат английский уже два года.
+Present Perfect Continuous	How long [have] you been living here?	are, has, do	Скільки ти вже тут живеш?	Сколько ты уже здесь живёшь?
+Present Perfect Continuous	We [have been waiting] for an hour.	are waiting, has been waiting, have waiting	Ми чекаємо вже годину.	Мы ждём уже час.
+Present Perfect Continuous	He [has been working] a lot lately.	is been working, have been working, has working	Останнім часом він багато працює.	В последнее время он много работает.
+Past Simple	We [visited] our grandparents last weekend.	visit, have visited, were visit	Минулих вихідних ми відвідали бабусю й дідуся.	В прошлые выходные мы навестили бабушку и дедушку.
+Past Simple	He [didn’t come] to the party.	didn’t came, doesn’t came, not came	Він не прийшов на вечірку.	Он не пришёл на вечеринку.
+Past Simple	[Did] they call you?	Do, Were, Have	Вони тобі подзвонили?	Они тебе позвонили?
+Past Simple	We [moved] here in 2020.	move, have moved, were move	Ми переїхали сюди у 2020 році.	Мы переехали сюда в 2020 году.
+Past Simple	Shakespeare [wrote] Hamlet.	written, writes, was wrote	Шекспір написав «Гамлета».	Шекспир написал «Гамлета».
+Past Continuous	It [was raining] all day.	were raining, was rain, is raining	Цілий день ішов дощ.	Весь день шёл дождь.
+Past Continuous	They [were watching] TV when we called.	was watching, watching, were watch	Вони дивилися телевізор, коли ми подзвонили.	Они смотрели телевизор, когда мы позвонили.
+Past Continuous	What was she [doing] at 10?	do, did, done	Що вона робила о десятій?	Что она делала в десять?
+Past Continuous	She [was cooking] when the phone rang.	were cooking, was cook, is cooking	Вона готувала, коли задзвонив телефон.	Она готовила, когда зазвонил телефон.
+Past Continuous	At 8 p.m. we [were having] dinner.	was having, were have, having	О 8-й вечора ми вечеряли.	В 8 вечера мы ужинали.
+Past Perfect	The train [had left] before we got to the station.	has left, had leave, have left	Потяг уже пішов, коли ми дісталися вокзалу.	Поезд уже ушёл, когда мы добрались до вокзала.
+Past Perfect	She [hadn’t eaten] all day.	hadn’t ate, hasn’t eat, didn’t eaten	Вона нічого не їла цілий день.	Она ничего не ела весь день.
+Past Perfect	Had they [met] before the party?	meet, meeting, meets	Вони були знайомі до вечірки?	Они были знакомы до вечеринки?
+Past Perfect	When we arrived, the film [had started].	has started, had start, have started	Коли ми прийшли, фільм уже почався.	Когда мы пришли, фильм уже начался.
+Past Perfect	By 2010 she [had moved] to Kyiv.	has moved, had move, was move	До 2010 року вона переїхала до Києва.	К 2010 году она переехала в Киев.
+Past Perfect Continuous	They [had been driving] for hours before they stopped.	have been driving, had driving, were been driving	Вони їхали кілька годин, перш ніж зупинилися.	Они ехали несколько часов, прежде чем остановились.
+Past Perfect Continuous	It [had been snowing] all night.	had snowing, had been snow, have been snowing	Сніг ішов цілу ніч.	Снег шёл всю ночь.
+Past Perfect Continuous	How long [had] she been working there?	was, did, have	Скільки часу вона там пропрацювала?	Сколько времени она там проработала?
+Past Perfect Continuous	We [had been waiting] for an hour when the bus came.	have been waiting, had waiting, were been waiting	Ми чекали вже годину, коли приїхав автобус.	Мы ждали уже час, когда пришёл автобус.
+Past Perfect Continuous	Her eyes were red — she [had been crying].	has been crying, had crying, was been crying	Її очі були червоні — вона плакала.	Её глаза были красными — она плакала.
+Future Simple	I [will call] you tomorrow.	will to call, will calling, am call	Я подзвоню тобі завтра.	Я позвоню тебе завтра.
+Future Simple	It [won’t take] long.	won’t takes, won’t to take, won’t taking	Це не забере багато часу.	Это не займёт много времени.
+Future Simple	Will you [help] me?	to help, helps, helping	Ти мені допоможеш?	Ты мне поможешь?
+Future Simple	I think it [will rain].	rains, will rains, will raining	Думаю, буде дощ.	Думаю, пойдёт дождь.
+Future Simple	She [will be] 30 next year.	will, is be, will is	Наступного року їй буде 30.	В следующем году ей будет 30.
+Be going to	We [are going to travel] this summer.	going to travel, are going travel, is going to travel	Цього літа ми збираємося подорожувати.	Этим летом мы собираемся путешествовать.
+Be going to	He [isn’t going to] stay long.	isn’t going, not going to, doesn’t going to	Він не збирається залишатися надовго.	Он не собирается оставаться надолго.
+Be going to	What [are] you going to do?	do, is, will	Що ти збираєшся робити?	Что ты собираешься делать?
+Be going to	Look at the clouds — it [is going to] rain.	goes to, is going, are going to	Подивіться на хмари — буде дощ.	Посмотрите на тучи — будет дождь.
+Be going to	He is going to [learn] Spanish.	learning, learns, learned	Він збирається вивчити іспанську.	Он собирается выучить испанский.
+Future Continuous	This time tomorrow we [will be lying] on the beach.	will lying, are lying, will be lie	Завтра в цей час ми лежатимемо на пляжі.	Завтра в это время мы будем лежать на пляже.
+Future Continuous	Don’t call at 8 — I [will be driving].	will driving, will be drive, am be driving	Не дзвони о восьмій — я буду за кермом.	Не звони в восемь — я буду за рулём.
+Future Continuous	Will you [be working] on Saturday?	working, be work, be worked	Ти працюватимеш у суботу?	Ты будешь работать в субботу?
+Future Continuous	At 9 tomorrow I [will be flying] to Paris.	will flying, will be fly, be flying	Завтра о 9-й я летітиму до Парижа.	Завтра в 9 я буду лететь в Париж.
+Future Continuous	Will you be [using] the car tonight?	use, used, to use	Ви будете користуватися машиною сьогодні ввечері?	Вы будете пользоваться машиной сегодня вечером?
+Future Perfect	By 2030 they [will have built] a new bridge.	will have build, will has built, have built	До 2030 року вони збудують новий міст.	К 2030 году они построят новый мост.
+Future Perfect	She [won’t have finished] by six.	won’t have finish, won’t has finished, won’t be finish	Вона не встигне закінчити до шостої.	Она не успеет закончить к шести.
+Future Perfect	Will you [have read] it by Monday?	has read, had read, having read	Ти прочитаєш це до понеділка?	Ты прочитаешь это к понедельнику?
+Future Perfect	By Friday we [will have finished] the project.	will have finish, have finished, will finished	До п’ятниці ми закінчимо проєкт.	К пятнице мы закончим проект.
+Future Perfect	By June she [will have saved] enough money.	will has saved, will have save, has saved	До червня вона накопичить достатньо грошей.	К июню она накопит достаточно денег.
+Future Perfect Continuous	Next month they [will have been living] here for a year.	will have living, will has been living, have been living	Наступного місяця буде рік, як вони тут живуть.	В следующем месяце будет год, как они здесь живут.
+Future Perfect Continuous	By 5 we [will have been driving] for ten hours.	will been driving, will have driving, will has been driving	О п’ятій ми будемо в дорозі вже десять годин.	К пяти мы будем в дороге уже десять часов.
+Future Perfect Continuous	How long [will] you have been studying by then?	do, are, have	Скільки часу ти вже вчитимешся на той момент?	Сколько времени ты уже будешь учиться к тому моменту?
+Future Perfect Continuous	In June I [will have been working] here for ten years.	will have working, will has been working, am been working	У червні буде десять років, як я тут працюю.	В июне будет десять лет, как я здесь работаю.
+Future Perfect Continuous	She’ll be tired — she [will have been driving] all day.	will have driving, will has been driving, will been driving	Вона буде втомлена — увесь день за кермом.	Она будет уставшей — весь день за рулём.
+There is / There are	[There is] a park near my house.	There are, It is, There has	Біля мого будинку є парк.	Рядом с моим домом есть парк.
+There is / There are	[There aren’t] any tickets left.	There isn’t, There don’t, They aren’t	Квитків більше немає.	Билетов больше нет.
+There is / There are	How many people [are there] in your family?	is there, there are, are they	Скільки людей у твоїй родині?	Сколько человек в твоей семье?
+There is / There are	[There isn’t] any milk.	There aren’t, It isn’t, There doesn’t	Молока немає.	Молока нет.
+There is / There are	[Is there] a bank near here?	Are there, Is it, There is	Тут поблизу є банк?	Здесь поблизости есть банк?
+There was / There were	[There was] a big storm last night.	There were, There did, There is	Минулої ночі була сильна буря.	Прошлой ночью была сильная буря.
+There was / There were	[There were] a lot of people at the concert.	There was, They were, There did	На концерті було багато людей.	На концерте было много людей.
+There was / There were	[Was there] any milk in the fridge?	Were there, Was it, Did there	У холодильнику було молоко?	В холодильнике было молоко?
+There was / There were	[There weren’t] any taxis.	There wasn’t, There didn’t, They weren’t	Таксі не було.	Такси не было.
+There was / There were	[There was] a park here.	There were, It has, There did	Тут був парк.	Здесь был парк.
+There will be	[There will be] rain tomorrow.	There will, It will be, There is be	Завтра буде дощ.	Завтра будет дождь.
+There will be	[There won’t be] any problems.	There won’t, There not will be, It won’t be	Проблем не буде.	Проблем не будет.
+There will be	[Will there be] food at the party?	Will be there, There will be, Will it be	На вечірці буде їжа?	На вечеринке будет еда?
+There will be	[There will be] a concert on Friday.	There will, There is be, It will	У п’ятницю буде концерт.	В пятницу будет концерт.
+There will be	[There won’t be] any rain.	There won’t, Won’t be there, It won’t	Дощу не буде.	Дождя не будет.
+Zero Conditional	If you mix red and white, you [get] pink.	gets, getting, got	Якщо змішати червоний і білий, вийде рожевий.	Если смешать красный и белый, получится розовый.
+Zero Conditional	If it rains, the streets [get] wet.	gets, getting, got	Коли йде дощ, вулиці стають мокрими.	Когда идёт дождь, улицы становятся мокрыми.
+Zero Conditional	If she [doesn’t sleep] enough, she gets headaches.	don’t sleep, not sleep, won’t sleep	Якщо вона не висипається, у неї болить голова.	Если она не высыпается, у неё болит голова.
+Zero Conditional	If it [rains], the grass gets wet.	will rain, rain, raining	Якщо йде дощ, трава мокне.	Если идёт дождь, трава намокает.
+Zero Conditional	If I’m tired, I [go] to bed early.	goes, went, going	Коли я втомлююсь, лягаю рано.	Когда я устаю, ложусь рано.
+First Conditional	If it [rains], we will stay at home.	will rain, rained, rain	Якщо піде дощ, ми залишимося вдома.	Если пойдёт дождь, мы останемся дома.
+First Conditional	If you study, you [will pass] the exam.	passed, would pass, will passes	Якщо вчитимешся, складеш іспит.	Если будешь учиться, сдашь экзамен.
+First Conditional	She will call you if she [has] time.	will have, had, have	Вона подзвонить тобі, якщо матиме час.	Она позвонит тебе, если у неё будет время.
+First Conditional	If you touch it, it [will break].	broke, would break, will breaks	Якщо торкнетеся, воно зламається.	Если тронете, оно сломается.
+First Conditional	If I [see] her, I’ll tell her.	will see, saw, sees	Якщо побачу її, скажу їй.	Если увижу её, скажу ей.
+Second Conditional	If we [won] the lottery, we would buy a house.	win, would win, will win	Якби ми виграли в лотерею, ми купили б будинок.	Если бы мы выиграли в лотерею, мы купили бы дом.
+Second Conditional	If she were here, she [would know] what to do.	will know, knows, knew	Якби вона була тут, вона знала б, що робити.	Если бы она была здесь, она знала бы, что делать.
+Second Conditional	He would travel more if he [had] more money.	has, would have, have	Він більше подорожував би, якби мав більше грошей.	Он бы больше путешествовал, если бы у него было больше денег.
+Second Conditional	If I [were] you, I would call her.	am, would be, will be	На вашому місці варто було б їй подзвонити.	На вашем месте стоило бы ей позвонить.
+Second Conditional	If it [snowed] in July, people would be surprised.	snows, would snow, will snow	Якби в липні пішов сніг, люди б здивувалися.	Если бы в июле пошёл снег, люди бы удивились.
+Third Conditional	If they [had studied], they would have passed.	have studied, would study, had study	Якби вони вчилися, то склали б іспит.	Если бы они учились, то сдали бы экзамен.
+Third Conditional	If she hadn’t missed the bus, she [wouldn’t have been] late.	won’t have been, wouldn’t had been, wouldn’t been	Якби вона не пропустила автобус, то прийшла б вчасно.	Если бы она не пропустила автобус, то пришла бы вовремя.
+Third Conditional	We would have called if we [had had] your number.	have had, would have, had have	Ми подзвонили б, якби мали твій номер.	Мы бы позвонили, если бы у нас был твой номер.
+Third Conditional	If it [hadn’t rained], we would have gone out.	hasn’t rained, hadn’t rain, wouldn’t rain	Якби не дощ, ми б кудись пішли.	Если бы не дождь, мы бы куда-нибудь пошли.
+Third Conditional	If she had studied, she [would have passed].	would has passed, will have passed, would had passed	Якби вона вчилася, то склала б іспит.	Если бы она училась, то сдала бы экзамен.
+Mixed Conditional	If they [had slept] more, they wouldn’t be so tired now.	have slept, would sleep, had sleep	Якби вони більше спали, то не були б зараз такі втомлені.	Если бы они больше спали, то не были бы сейчас такими уставшими.
+Mixed Conditional	If she had taken the job, she [would live] in Paris now.	will live, lives, would lived	Якби вона погодилася на ту роботу, то зараз жила б у Парижі.	Если бы она согласилась на ту работу, то сейчас жила бы в Париже.
+Mixed Conditional	If he [spoke] English, he would have understood the guide.	speaks, will speak, would speak	Якби він знав англійську, то зрозумів би екскурсовода.	Если бы он знал английский, он бы понял экскурсовода.
+Mixed Conditional	If she [hadn’t missed] the flight, she would be here.	hasn’t missed, hadn’t miss, wouldn’t miss	Якби вона не спізнилася на рейс, вона була б тут.	Если бы она не опоздала на рейс, она была бы здесь.
+Mixed Conditional	If he [were] more careful, he wouldn’t have crashed.	is, will be, would be	Якби він був уважніший, не потрапив би в аварію.	Если бы он был внимательнее, не попал бы в аварию.
+Prepositions of Time	The film starts [at] eight.	in, on, to	Фільм починається о восьмій.	Фильм начинается в восемь.
+Prepositions of Time	We meet [on] Fridays.	in, at, by	Ми зустрічаємося по п’ятницях.	Мы встречаемся по пятницам.
+Prepositions of Time	She was born [in] 1995.	on, at, from	Вона народилася 1995 року.	Она родилась в 1995 году.
+Prepositions of Time	It is very cold here [in] winter.	on, at, by	Узимку тут дуже холодно.	Зимой здесь очень холодно.
+Prepositions of Time	We never work [at] night.	in, on, by	Ми ніколи не працюємо вночі.	Мы никогда не работаем ночью.
+Prepositions of Place	The keys are [in] my bag.	on, at, to	Ключі в моїй сумці.	Ключи в моей сумке.
+Prepositions of Place	Your phone is [on] the table.	in, at, to	Твій телефон на столі.	Твой телефон на столе.
+Prepositions of Place	I’ll wait for you [at] the station.	on, to, from	Чекатиму тебе на вокзалі.	Буду ждать тебя на вокзале.
+Prepositions of Place	The picture is [on] the wall.	in, at, to	Картина на стіні.	Картина на стене.
+Prepositions of Place	The milk is [in] the fridge.	on, at, to	Молоко в холодильнику.	Молоко в холодильнике.
+Prepositions of Place	I’m [at] the bus stop.	in, to, from	Я на зупинці.	Я на остановке.
+A / An	I have [a] dog.	an, the, —	У мене є собака.	У меня есть собака.
+A / An	She is [an] engineer.	a, the, —	Вона інженерка.	Она инженер.
+A / An	Wait [an] hour.	a, the, —	Зачекай годину.	Подожди час.
+A / An	She is [a] doctor.	an, the, —	Вона лікарка.	Она врач.
+A / An	It’s [an] interesting book.	a, the, —	Це цікава книжка.	Это интересная книга.
+The	Close [the] door, please.	a, an, —	Зачини двері, будь ласка.	Закрой дверь, пожалуйста.
+The	[The] sun is hot today.	A, An, —	Сонце сьогодні пече.	Солнце сегодня печёт.
+The	It’s [the] best pizza in town.	a, an, —	Це найкраща піца в місті.	Это лучшая пицца в городе.
+The	We bought a book. [The] book is good.	A, An, —	Ми купили книжку. Книжка гарна.	Мы купили книгу. Книга хорошая.
+The	Look at [the] moon!	a, an, —	Подивіться на місяць!	Посмотрите на луну!
+No Article	I love [music].	the music, a music, musics	Я люблю музику.	Я люблю музыку.
+No Article	[Kids] need sleep.	Kid, A kids, An kids	Дітям потрібен сон.	Детям нужен сон.
+No Article	We go to work [by bus].	by a bus, by the bus, on bus	Ми їздимо на роботу автобусом.	Мы ездим на работу на автобусе.
+No Article	Cats like [fish].	the fish, a fish, fishes	Коти люблять рибу.	Кошки любят рыбу.
+No Article	We visited [Paris].	the Paris, a Paris, in Paris	Ми були в Парижі.	Мы были в Париже.
+Can / Could	She [can] speak three languages.	cans, can to, is can	Вона говорить трьома мовами.	Она говорит на трёх языках.
+Can / Could	[Can] I sit here?	Am, Do, Have	Можна сісти тут?	Можно сесть здесь?
+Can / Could	[Could] you open the window, please?	Did, Are, Should	Відчиніть вікно, будь ласка.	Откройте окно, пожалуйста.
+Can / Could	He [could] read at four.	can, could to, was	Він умів читати в чотири роки.	Он умел читать в четыре года.
+Can / Could	She [can’t] swim.	don’t can, doesn’t can, not can	Вона не вміє плавати.	Она не умеет плавать.
+Must / Have to	You [must] wear a helmet.	must to, have, are must	Треба вдягати шолом.	Нужно надевать шлем.
+Must / Have to	I [have to] get up early tomorrow.	have, must to, has to	Завтра мені треба рано вставати.	Завтра мне надо рано вставать.
+Must / Have to	You [don’t have to] come.	mustn’t, haven’t to, don’t must	Не обов’язково приходити.	Не обязательно приходить.
+Must / Have to	She [has to] start at 8.	have to, has, must to	Їй треба починати о восьмій.	Ей надо начинать в восемь.
+Must / Have to	You [mustn’t] smoke here.	don’t have to, don’t must, not must	Тут не можна курити.	Здесь нельзя курить.
+Should	You [should] try this cake.	should to, shoulds, are should	Тобі варто скуштувати цей торт.	Тебе стоит попробовать этот торт.
+Should	You [shouldn’t] worry.	don’t should, shouldn’t to, not should	Не варто хвилюватися.	Не стоит волноваться.
+Should	What [should] I wear?	should to, am, have	Що мені вдягти?	Что мне надеть?
+Should	You should [sleep] more.	to sleep, sleeping, sleeps	Вам варто більше спати.	Вам стоит больше спать.
+Should	We shouldn’t [be] late.	to be, are, being	Нам не варто запізнюватися.	Нам не стоит опаздывать.
+May / Might	It [might] rain later.	mights, might to, must	Пізніше, можливо, піде дощ.	Позже, возможно, пойдёт дождь.
+May / Might	They [may not] know the answer.	don’t may, may don’t, not may	Вони, можливо, не знають відповіді.	Они, возможно, не знают ответа.
+May / Might	[May] I come in?	Do, Will, Am	Можна ввійти?	Можно войти?
+May / Might	She may [be] at home.	to be, is, being	Можливо, вона вдома.	Возможно, она дома.
+May / Might	We might [go out] tonight.	to go out, going out, goes out	Може, ми сьогодні кудись підемо.	Может, мы сегодня куда-нибудь пойдём.
+Much / Many	How [many] people came?	much, lot, a lot of	Скільки людей прийшло?	Сколько людей пришло?
+Much / Many	We don’t have [much] time.	many, a lot, lots	У нас не так багато часу.	У нас не так много времени.
+Much / Many	She has [a lot of] friends.	much, a lot, lot of	У неї багато друзів.	У неё много друзей.
+Much / Many	How [much] is it?	many, lot, more	Скільки це коштує?	Сколько это стоит?
+Much / Many	I don’t have [many] friends here.	much, a lot, lot of	У мене тут небагато друзів.	У меня здесь немного друзей.
+Some / Any	We bought [some] bread.	any, a, many	Ми купили хліба.	Мы купили хлеба.
+Some / Any	Do you have [any] questions?	a, much, an	У вас є запитання?	У вас есть вопросы?
+Some / Any	Would you like [some] coffee?	many, a few, few	Хочете кави?	Хотите кофе?
+Some / Any	We need [some] sugar.	any, a, many	Нам потрібно трохи цукру.	Нам нужно немного сахара.
+Some / Any	I don’t have [any] money.	some, no, many	У мене зовсім немає грошей.	У меня совсем нет денег.
+A Few / A Little	Wait [a few] minutes.	a little, little, much	Зачекай кілька хвилин.	Подожди несколько минут.
+A Few / A Little	Add [a little] salt.	a few, few, many	Додай трохи солі.	Добавь немного соли.
+A Few / A Little	[Few] people know this.	Little, A little, Much	Мало хто це знає.	Мало кто это знает.
+A Few / A Little	There’s [little] milk left.	few, a few, many	Молока майже не залишилося.	Молока почти не осталось.
+A Few / A Little	We have [a few] questions.	a little, little, much	У нас є кілька запитань.	У нас есть несколько вопросов.
+Comparatives	Tea is [cheaper than] coffee here.	more cheap than, cheap than, cheaper as	Тут чай дешевший за каву.	Здесь чай дешевле кофе.
+Comparatives	This book is [more interesting than] the film.	interestinger than, most interesting than, more interesting as	Ця книжка цікавіша за фільм.	Эта книга интереснее фильма.
+Comparatives	Today is much [better than] yesterday.	gooder than, more good than, best than	Сьогодні набагато краще, ніж учора.	Сегодня намного лучше, чем вчера.
+Comparatives	Today is [colder] than yesterday.	more cold, coldest, the colder	Сьогодні холодніше, ніж учора.	Сегодня холоднее, чем вчера.
+Comparatives	This hotel is [more expensive].	expensiver, most expensive, the expensive	Цей готель дорожчий.	Этот отель дороже.
+Superlatives	It’s [the biggest] city in the country.	the most big, the bigger, biggest	Це найбільше місто країни.	Это самый большой город страны.
+Superlatives	She’s [the most famous] singer here.	the famousest, the more famous, most famous	Вона тут найвідоміша співачка.	Она здесь самая известная певица.
+Superlatives	It was [the best] day ever!	the goodest, the better, best	Це був найкращий день у житті!	Это был лучший день в жизни!
+Superlatives	She is [the youngest] in the family.	the most young, the more young, younger	Вона наймолодша в родині.	Она самая младшая в семье.
+Superlatives	This is [the most interesting] book.	the interestingest, the more interesting, more interesting	Це найцікавіша книжка.	Это самая интересная книга.
+As … as	She’s [as tall as] her dad.	as tall than, so tall than, taller as	Вона така ж висока, як її тато.	Она такая же высокая, как её папа.
+As … as	It’s [not as cold as] yesterday.	not as cold than, not colder as, as not cold as	Сьогодні не так холодно, як учора.	Сегодня не так холодно, как вчера.
+As … as	Call me [as soon as] possible.	so soon as, as soon than, sooner as	Подзвони якнайшвидше.	Позвони как можно скорее.
+As … as	This phone is [as good as] that one.	as good than, so good than, good as	Цей телефон такий самий гарний, як той.	Этот телефон такой же хороший, как тот.
+As … as	Today isn’t as [cold] as yesterday.	colder, the coldest, more cold	Сьогодні не так холодно, як учора.	Сегодня не так холодно, как вчера.
+Passive Voice	This house [was built] in 1920.	built, was build, were built	Цей будинок збудували 1920 року.	Этот дом построили в 1920 году.
+Passive Voice	Breakfast [is served] at eight.	serves, is serve, is serving	Сніданок подають о восьмій.	Завтрак подают в восемь.
+Passive Voice	The song [was written] by a teenager.	was wrote, wrote, were written	Пісню написав підліток.	Песню написал подросток.
+Passive Voice	My bike [was stolen].	was stole, stolen, stole	У мене вкрали велосипед.	У меня украли велосипед.
+Passive Voice	English [is spoken] here.	speaks, is spoke, is speaking	Тут говорять англійською.	Здесь говорят по-английски.
+Reported Speech	“We’re tired.” → They [said] they were tired.	told, said me, asked	«Ми втомилися». → Вони сказали, що втомилися.	«Мы устали». → Они сказали, что устали.
+Reported Speech	“I will call.” → He [told me] he would call.	said me, told, told to me	«Я подзвоню». → Він сказав мені, що подзвонить.	«Я позвоню». → Он сказал мне, что позвонит.
+Reported Speech	“Where do you live?” → She asked where I [lived].	did live, do live, was live	«Де ти живеш?» → Вона запитала, де я живу.	«Где ты живёшь?» → Она спросила, где я живу.
+Reported Speech	“I like it.” → He said he [liked] it.	like, was like, liking	Він сказав, що йому подобається.	Он сказал, что ему нравится.
+Reported Speech	“Sit down.” → He told me [to sit] down.	sit, sat, sitting	Він попросив мене сісти.	Он попросил меня сесть.
+Verb + -ing	I enjoy [cooking] for friends.	cook, to cook, cooked	Я люблю готувати для друзів.	Я люблю готовить для друзей.
+Verb + -ing	Stop [talking], please.	talk, to talk, talked	Припиніть розмовляти, будь ласка.	Перестаньте разговаривать, пожалуйста.
+Verb + -ing	Thanks for [helping] us.	help, to help, helped	Дякуємо за допомогу.	Спасибо за помощь.
+Verb + -ing	She enjoys [reading].	read, to read, reads	Вона любить читати.	Она любит читать.
+Verb + -ing	Have you finished [eating]?	eat, to eat, eaten	Ви вже поїли?	Вы уже поели?
+Verb + to	I want [to learn] Spanish.	learn, learning, to learning	Я хочу вивчати іспанську.	Я хочу учить испанский.
+Verb + to	We decided [to move].	move, moving, to moving	Ми вирішили переїхати.	Мы решили переехать.
+Verb + to	We called [to say] thank you.	say, for say, for to say	Ми подзвонили, щоб подякувати.	Мы позвонили, чтобы поблагодарить.
+Verb + to	He promised [to call].	call, calling, to calling	Він пообіцяв подзвонити.	Он обещал позвонить.
+Verb + to	They hope [to see] us soon.	see, seeing, to seeing	Вони сподіваються скоро нас побачити.	Они надеются скоро нас увидеть.
+Both	It started [to rain].	rain, rained, to raining	Почав іти дощ.	Начался дождь.
+Both	She stopped [eating] sugar.	to eat, eat, eaten	Вона перестала їсти цукор.	Она перестала есть сахар.
+Both	Remember [to call] Mom.	calling, call, called	Не забудь подзвонити мамі.	Не забудь позвонить маме.
+Both	Remember [to lock] the door.	locking, lock, locked	Не забудьте замкнути двері.	Не забудьте запереть дверь.
+Both	I remember [meeting] her.	to meet, meet, met	Пам’ятаю, як ми познайомилися.	Помню, как мы познакомились.
+Used to	We [used to] have long hair.	use to, are used to, used	Колись у нас було довге волосся.	Раньше у нас были длинные волосы.
+Used to	We [didn’t use to] have a car.	didn’t used to, not used to, don’t used to	Раніше в нас не було авто.	Раньше у нас не было машины.
+Used to	Did they [use to] live here?	used to, using to, to use	Вони раніше тут жили?	Они раньше здесь жили?
+Used to	He used to [smoke].	smoking, smoked, smokes	Раніше він курив.	Раньше он курил.
+Used to	There [used to be] a movie theater here.	used to, was used to be, use to be	Колись тут був кінотеатр.	Раньше здесь был кинотеатр.
+Be used to	We [are used to] the cold.	used to, are use to, use to	Ми звикли до холоду.	Мы привыкли к холоду.
+Be used to	She got used to [living] alone.	live, lived, lives	Вона звикла жити сама.	Она привыкла жить одна.
+Be used to	You’ll [get used to] it.	get use to, used to, be use to	Ти звикнеш.	Ты привыкнешь.
+Be used to	We are used to [waking] up early.	wake, woke, wakes	Ми звикли рано вставати.	Мы привыкли рано вставать.
+Be used to	They [aren’t used to] this noise.	don’t used to, didn’t use to, not used to	Вони не звикли до цього шуму.	Они не привыкли к этому шуму.
+Who / Which / That	She’s the doctor [who] helped me.	which, whose, where	Це лікарка, яка мені допомогла.	Это врач, которая мне помогла.
+Who / Which / That	This is the phone [which] I want.	who, whose, where	Це телефон, який я хочу.	Это телефон, который я хочу.
+Who / Which / That	The cake [that] Mom made was great.	who, what, where	Торт, який спекла мама, був чудовий.	Торт, который испекла мама, был отличный.
+Who / Which / That	This is the car [which] we bought.	who, what, where	Це машина, яку ми купили.	Это машина, которую мы купили.
+Who / Which / That	The people [who] live next door are nice.	which, whose, what	Люди, які живуть поруч, приємні.	Люди, которые живут рядом, приятные.
+Where / Whose	This is the house [where] she was born.	which, that, who	Це будинок, де вона народилася.	Это дом, где она родилась.
+Where / Whose	I know a man [whose] son is a pilot.	who, which, who’s	Я знаю чоловіка, чий син — пілот.	Я знаю человека, чей сын — пилот.
+Where / Whose	I remember the day [when] we met.	where, which, who	Пам’ятаю день, коли ми познайомилися.	Помню день, когда мы познакомились.
+Where / Whose	We stayed at a hotel [where] the rooms were tiny.	which, who, whose	Ми жили в готелі, де були крихітні номери.	Мы жили в отеле, где были крошечные номера.
+Where / Whose	She’s the writer [whose] books I love.	who, which, that	Це письменниця, чиї книжки я обожнюю.	Это писательница, чьи книги я обожаю.
+Non-defining	My dad, [who] is 70, still works.	that, which, he	Мій тато, якому 70, досі працює.	Мой папа, которому 70, всё ещё работает.
+Non-defining	Our car, [which] is old, broke down.	that, who, it	Наше авто, яке вже старе, зламалося.	Наша машина, которая уже старая, сломалась.
+Non-defining	He was late, [which] made me angry.	that, what, it	Він запізнився, і це мене розлютило.	Он опоздал, и это меня разозлило.
+Non-defining	Anna, [who] is my neighbor, is a doctor.	that, which, she	Анна, моя сусідка, — лікарка.	Анна, моя соседка, — врач.
+Non-defining	Paris, [which] we love, is always crowded.	that, who, where	У Парижі, який ми обожнюємо, завжди людно.	В Париже, который мы обожаем, всегда много людей.
+Too / Enough	This coffee is [too hot].	too much hot, enough hot, too hotter	Ця кава занадто гаряча.	Этот кофе слишком горячий.
+Too / Enough	Is the room [big enough]?	enough big, too enough, big too	Кімната досить велика?	Комната достаточно большая?
+Too / Enough	We don’t have [enough time].	enough of time, too time, enough times	У нас замало часу.	У нас недостаточно времени.
+Too / Enough	This bag is [too heavy].	enough heavy, too much heavy, too heavier	Ця сумка занадто важка.	Эта сумка слишком тяжёлая.
+Too / Enough	He isn’t [old enough].	enough old, too old enough, enough older	Він ще замалий.	Он ещё недостаточно взрослый.
+So / Such	The film was [so] boring!	such, such a, very much	Фільм був такий нудний!	Фильм был такой скучный!
+So / Such	It’s [such a] nice day!	so, such, so a	Сьогодні такий гарний день!	Сегодня такой хороший день!
+So / Such	It was so hot [that] we went to the beach.	what, than, as	Було так спекотно, що ми пішли на пляж.	Было так жарко, что мы пошли на пляж.
+So / Such	She is [such a] nice person.	so, such, so a	Вона така приємна людина.	Она такой приятный человек.
+So / Such	It was [so] hot that we stayed inside.	such, such a, too	Було так спекотно, що ми сиділи вдома.	Было так жарко, что мы сидели дома.
+Stative Verbs	I [love] your outfit!	loving, loves, am love	Обожнюю твоє вбрання!	Обожаю твой наряд!
+Stative Verbs	Now I [understand] the rule.	am understanding, understands, understanding	Тепер я розумію правило.	Теперь я понимаю правило.
+Stative Verbs	This bag [belongs] to my sister.	is belonging, belong, is belong	Ця сумка належить моїй сестрі.	Эта сумка принадлежит моей сестре.
+Stative Verbs	I [think] it’s a good idea.	am thinking, thinks, am think	Думаю, це гарна ідея.	Думаю, это хорошая идея.
+Stative Verbs	She [wants] a new phone.	is wanting, want, is want	Вона хоче новий телефон.	Она хочет новый телефон.
+State or Action	We’re [having] lunch now.	have, has, had	Ми зараз обідаємо.	Мы сейчас обедаем.
+State or Action	I [think] it’s a good idea.	am thinking, thinking, am think	Думаю, це гарна ідея.	Думаю, это хорошая идея.
+State or Action	She’s [seeing] the doctor tomorrow.	see, sees, saw	Завтра вона йде до лікаря.	Завтра она идёт к врачу.
+State or Action	She [has] a car.	is having, have, having	У неї є машина.	У неё есть машина.
+State or Action	I [am seeing] Tom tonight.	am see, seeing, sees	Сьогодні ввечері я бачуся з Томом.	Сегодня вечером я встречаюсь с Томом.
+Question Tags	It’s cold today, [isn’t it]?	is it, doesn’t it, aren’t it	Сьогодні холодно, правда?	Сегодня холодно, да?
+Question Tags	You live here, [don’t you]?	do you, aren’t you, doesn’t you	Ви тут живете, так?	Вы здесь живёте, да?
+Question Tags	She can’t swim, [can she]?	can’t she, does she, is she	Вона не вміє плавати, так?	Она не умеет плавать, да?
+Question Tags	She lives here, [doesn’t she]?	does she, isn’t she, don’t she	Вона тут живе, так?	Она здесь живёт, да?
+Question Tags	You can’t swim, [can you]?	can’t you, do you, are you	Ви не вмієте плавати, так?	Вы не умеете плавать, да?
+Question Tags	They were late, [weren’t they]?	were they, didn’t they, wasn’t they	Вони запізнилися, так?	Они опоздали, да?
+Question Tags	You didn’t call, [did you]?	didn’t you, do you, were you	Ви не дзвонили, так?	Вы не звонили, да?
+Question Tags	He has left, [hasn’t he]?	has he, isn’t he, didn’t he	Він пішов, так?	Он ушёл, да?
+Question Tags	We won’t be late, [will we]?	won’t we, do we, are we	Ми не запізнимося, правда?	Мы не опоздаем, правда?
+Question Tags	You are ready, [aren’t you]?	are you, don’t you, isn’t you	Ви готові, так?	Вы готовы, да?
+Must have / Can’t have	The streets are wet. It [must have rained].	must rained, must has rained, can’t have rained	Вулиці мокрі. Напевно, був дощ.	Улицы мокрые. Наверное, был дождь.
+Must have / Can’t have	He [can’t have] finished already!	can’t has, can’t, can have	Не може бути, щоб він уже закінчив!	Не может быть, чтобы он уже закончил!
+Must have / Can’t have	They [must have been] tired.	must been, must were, must has been	Вони, мабуть, дуже втомилися.	Они, наверное, очень устали.
+Must have / Can’t have	She must have [forgotten].	forgot, forget, forgetting	Вона, мабуть, забула.	Она, наверное, забыла.
+Must have / Can’t have	He can’t have [seen] us.	saw, see, seeing	Він не міг нас бачити.	Он не мог нас видеть.
+Might have / Could have	He [might have] left his keys at work.	might, might has, might had	Можливо, він залишив ключі на роботі.	Возможно, он оставил ключи на работе.
+Might have / Could have	She [may have] forgotten.	may, may has, may had	Можливо, вона забула.	Возможно, она забыла.
+Might have / Could have	You [could have] told us!	could, could has, could had	Можна ж було нам сказати!	Можно же было нам сказать!
+Might have / Could have	They might have [gone] home.	went, go, going	Можливо, вони пішли додому.	Возможно, они ушли домой.
+Might have / Could have	You could have [called]!	call, calling, calls	Ви могли б подзвонити!	Вы могли бы позвонить!
+Should have	We [should have] booked a table.	should, should has, should had	Варто було забронювати столик.	Стоило забронировать столик.
+Should have	You [shouldn’t have] bought it.	shouldn’t, shouldn’t has, didn’t should	Не варто було це купувати.	Не стоило это покупать.
+Should have	I should have [listened] to you.	listen, listening, listens	Треба було тебе послухати.	Надо было тебя послушать.
+Should have	They should have [told] us.	tell, telling, tells	Їм варто було нам сказати.	Им стоило нам сказать.
+Should have	They [shouldn’t have] left so early.	shouldn’t, shouldn’t has, haven’t should	Не варто було їм іти так рано.	Не стоило им уходить так рано.
+Wish + Past	I wish I [had] more time.	have, will have, has	Шкода, що в мене мало часу.	Жаль, что у меня мало времени.
+Wish + Past	I wish it [were] summer.	is, will be, be	Хотілося б, щоб було літо.	Хотелось бы, чтобы было лето.
+Wish + Past	I wish I [could] speak French.	can, will, am	Шкода, що я не говорю французькою.	Жаль, что я не говорю по-французски.
+Wish + Past	I wish I [were] taller.	am, will be, be	Хотілося б бути вищим.	Хотелось бы быть выше.
+Wish + Past	I wish you [would] stop.	will, do, are	Хоч би ви перестали.	Хоть бы вы перестали.
+Wish + Past Perfect	I wish I [had taken] a photo.	have taken, had took, would took	Шкода, що не вийшло сфотографувати.	Жаль, что не получилось сфотографировать.
+Wish + Past Perfect	I wish we [hadn’t argued].	haven’t argued, hadn’t argue, wouldn’t argued	Шкода, що ми посварилися.	Жаль, что мы поссорились.
+Wish + Past Perfect	She wishes she [had listened].	has listened, had listen, would listened	Їй шкода, що вона не послухала.	Ей жаль, что она не послушала.
+Wish + Past Perfect	We wish we [had come] earlier.	have come, had came, would came	Шкода, що ми не прийшли раніше.	Жаль, что мы не пришли раньше.
+Wish + Past Perfect	She wishes she [hadn’t said] that.	hasn’t said, hadn’t say, didn’t said	Їй шкода, що вона це сказала.	Ей жаль, что она это сказала.
+If only	If only we [were] rich!	are, will be, be	Якби ж ми були багатими!	Если бы только мы были богаты!
+If only	If only we [had left] earlier!	have left, had leave, would left	Якби ж ми вийшли раніше!	Если бы только мы вышли раньше!
+If only	If only it [would stop] raining!	will stop, would stops, is stop	Якби ж дощ ущух!	Если бы только дождь прекратился!
+If only	If only I [knew] her number!	know, will know, known	Знати б її номер!	Знать бы её номер!
+If only	If only we [had listened]!	have listened, had listen, would listened	Якби ж ми послухали!	Если бы мы только послушали!
+Have something done	I had my hair [cut] yesterday.	cutting, to cut, cuts	Учора мене підстригли.	Вчера меня подстригли.
+Have something done	We’re having the kitchen [painted].	paint, painting, to paint	Нам фарбують кухню.	Нам красят кухню.
+Have something done	You should have your eyes [tested].	test, testing, to test	Тобі варто перевірити зір.	Тебе стоит проверить зрение.
+Have something done	We had the car [repaired].	repair, repairing, to repair	Нам полагодили машину.	Нам починили машину.
+Have something done	He had his phone [stolen].	stole, steal, stealing	У нього вкрали телефон.	У него украли телефон.
+Get something done	I need to get my car [fixed].	fix, fixing, to fix	Мені треба полагодити авто.	Мне нужно починить машину.
+Get something done	Where did you get your nails [done]?	did, do, doing	Де тобі зробили манікюр?	Где тебе сделали маникюр?
+Get something done	We finally got the heating [repaired].	repair, repairing, to repair	Нам нарешті полагодили опалення.	Нам наконец починили отопление.
+Get something done	We need to get the windows [washed].	wash, washing, to wash	Нам треба помити вікна.	Нам нужно помыть окна.
+Get something done	Get it [done] by Friday.	did, do, doing	Зробіть це до п’ятниці.	Сделайте это к пятнице.
+Both / Either / Neither	[Both] my parents are teachers.	Either, Neither, Every	Обоє моїх батьків — учителі.	Оба моих родителя — учителя.
+Both / Either / Neither	You can sit on [either] side.	both, all, two	Можна сісти з будь-якого боку.	Можно сесть с любой стороны.
+Both / Either / Neither	[Neither] of them was at home.	Either, Both, Nobody	Жодного з них не було вдома.	Никого из них не было дома.
+Both / Either / Neither	[Both] my sisters live abroad.	Either, Neither, Each	Обидві мої сестри живуть за кордоном.	Обе мои сестры живут за границей.
+Both / Either / Neither	[Neither] answer is correct.	Either, Both, None	Жодна з двох відповідей не правильна.	Ни один из двух ответов не верен.
+So do I / Neither do I	We love jazz. — [So do] they.	So are, Neither do, So does	Ми любимо джаз. — Вони теж.	Мы любим джаз. — Они тоже.
+So do I / Neither do I	She isn’t ready. — [Neither am] I.	So am, Neither do, Neither is	Вона не готова. — Я теж ні.	Она не готова. — Я тоже нет.
+So do I / Neither do I	They can drive. — [So can] we.	So do, Neither can, So are	Вони вміють кермувати. — Ми теж.	Они умеют водить. — Мы тоже.
+So do I / Neither do I	— I’m hungry. — [So am] I.	So do, Neither am, So is	— Я хочу їсти. — Я теж.	— Я хочу есть. — Я тоже.
+So do I / Neither do I	— I don’t smoke. — [Neither do] I.	So do, Neither am, So don’t	— Я не палю. — Я теж.	— Я не курю. — Я тоже.
+Indirect Questions	Do you know [where the bank is]?	where is the bank, where the bank, the bank is where	Ви не знаєте, де банк?	Вы не знаете, где банк?
+Indirect Questions	Could you tell me [how much it costs]?	how much does it cost, how much it cost, how much costs it	Підкажіть, скільки це коштує?	Подскажите, сколько это стоит?
+Indirect Questions	I wonder [if they are at home].	are they at home, if are they at home, that they are at home	Цікаво, чи вони вдома.	Интересно, дома ли они.
+Indirect Questions	Do you know [when the shop opens]?	when does the shop open, when opens the shop, when the shop open	Не знаєте, коли відчиняється магазин?	Не знаете, когда открывается магазин?
+Indirect Questions	I wonder [if] she’s coming.	that, do, what	Цікаво, чи вона прийде.	Интересно, придёт ли она.
+Indirect Questions	Can you tell me [what time it is]?	what time is it, what is it time, what time it	Підкажіть, котра година?	Подскажите, который час?
+Indirect Questions	Do you know [why] they left?	what, that, who	Ви не знаєте, чому вони пішли?	Вы не знаете, почему они ушли?
+Indirect Questions	I don’t know [where she lives].	where does she live, where she live, where lives she	Я не знаю, де вона живе.	Я не знаю, где она живёт.
+Indirect Questions	Could you tell me [if] there is a bank near here?	that, do, where	Підкажіть, чи є тут поруч банк?	Подскажите, есть ли здесь рядом банк?
+Indirect Questions	I’d like to know [what you think].	what do you think, what you thinks, what think you	Хотілося б дізнатися, що ви думаєте.	Хотелось бы узнать, что вы думаете.
+Had better	You [had better] take an umbrella.	have better, had better to, would better	Краще візьми парасольку.	Лучше возьми зонт.
+Had better	We [had better not] wait.	hadn’t better, had not better, had better don’t	Нам краще не чекати.	Нам лучше не ждать.
+Had better	They had better [call] the doctor.	to call, calling, called	Їм краще викликати лікаря.	Им лучше вызвать врача.
+Had better	We had better [leave] now.	to leave, leaving, left	Нам краще вже йти.	Нам лучше уже идти.
+Had better	You had better not [be] late.	to be, are, being	Краще не запізнюйтеся.	Лучше не опаздывайте.
+Would rather	We [would rather] eat at home.	would rather to, had rather to, will rather	Ми радше поїмо вдома.	Мы лучше поедим дома.
+Would rather	They [would rather not] say.	wouldn’t rather, would rather don’t, would not rather	Вони воліють не казати.	Они предпочитают не говорить.
+Would rather	We would rather they [didn’t] tell anyone.	don’t, won’t, haven’t	Ми б хотіли, щоб вони нікому не розповідали.	Мы бы хотели, чтобы они никому не рассказывали.
+Would rather	I would rather [walk] than take a taxi.	to walk, walking, walked	Я краще пройдуся, ніж поїду на таксі.	Я лучше пройдусь, чем поеду на такси.
+Would rather	I would rather you [didn’t] smoke here.	don’t, won’t, not	Краще тут не паліть.	Лучше здесь не курите.
+All / Every / Each	[All] the shops are closed.	Every, Each, Whole	Усі крамниці зачинені.	Все магазины закрыты.
+All / Every / Each	We go there [every] summer.	all, all the, whole	Ми їздимо туди щоліта.	Мы ездим туда каждое лето.
+All / Every / Each	[Each] guest got a gift.	All, Both, All of	Кожен гість отримав подарунок.	Каждый гость получил подарок.
+All / Every / Each	I go there [every] week.	all, the all, whole	Я буваю там щотижня.	Я бываю там каждую неделю.
+All / Every / Each	[Each] room has a balcony.	All, Both, All the	У кожній кімнаті є балкон.	В каждой комнате есть балкон.
+Whole	It rained [the whole] day.	whole, all the whole, the all	Дощ ішов цілий день.	Дождь шёл весь день.
+Whole	They ate [a whole] pizza.	all, an all, whole	Вони з’їли цілу піцу.	Они съели целую пиццу.
+Whole	[The whole] city was dark.	All, Whole, The all	Усе місто було в темряві.	Весь город был в темноте.
+Whole	She told me [the whole] story.	whole, all, the all	Вона розповіла мені всю історію.	Она рассказала мне всю историю.
+Whole	It rained [the whole] week.	whole, the all, all the whole	Дощ ішов увесь тиждень.	Дождь шёл всю неделю.
+As if / As though	It looks [as if] it will snow.	as, if, as of	Схоже, що піде сніг.	Похоже, что пойдёт снег.
+As if / As though	He talks as if he [knew] her.	know, has know, knowing	Він говорить так, ніби знає її.	Он говорит так, будто знает её.
+As if / As though	It feels [as though] we’re on vacation.	though, as through, although	Таке відчуття, ніби ми у відпустці.	Такое чувство, будто мы в отпуске.
+As if / As though	It looks as if it’s [going to] rain.	go to, goes to, gone to	Схоже, що буде дощ.	Похоже, что будет дождь.
+As if / As though	She acts as if she [were] the boss.	be, will be, been	Вона поводиться так, ніби вона начальниця.	Она ведёт себя так, будто она начальница.
+As if / As though	You look [as if] you need a rest.	as, if, that	Схоже, вам потрібен відпочинок.	Похоже, вам нужен отдых.
+As if / As though	They behave [as though] nothing happened.	though, although, so	Вони поводяться так, ніби нічого не сталося.	Они ведут себя так, будто ничего не случилось.
+As if / As though	He spends money as if he [had] a million dollars.	have, having, will have	Він витрачає гроші так, ніби має мільйон.	Он тратит деньги так, будто у него миллион.
+As if / As though	It [sounds] as if you had fun.	sound, is sound, sounding	Схоже, вам було весело.	Похоже, вам было весело.
+As if / As though	She looked at us as if we [were] strangers.	be, been, will be	Вона подивилася на нас так, ніби ми чужі.	Она посмотрела на нас так, будто мы чужие.
+Negative Inversion	[Never have] we seen so much snow.	Never we have, Never did, Never are	Ми ніколи не бачили стільки снігу.	Мы никогда не видели столько снега.
+Negative Inversion	[Not only did] they win, but they also broke a record.	Not only they, Not only they did, Not only have	Вони не лише перемогли, а й побили рекорд.	Они не только победили, но и побили рекорд.
+Negative Inversion	[Under no circumstances should] you open this door.	Under no circumstances you should, In no circumstances you, Under no circumstances to	За жодних обставин не відчиняйте ці двері.	Ни при каких обстоятельствах не открывайте эту дверь.
+Negative Inversion	Rarely [do we see] such talent.	we see, we do see, see we	Такий талант трапляється рідко.	Такой талант встречается редко.
+Negative Inversion	No sooner [had we arrived] than it started raining.	we had arrived, have we arrived, we arrived	Щойно ми приїхали, як пішов дощ.	Едва мы приехали, как пошёл дождь.
+Inverted Conditionals	[Should] you need anything, just ask.	Would, Do, Had	Якщо щось знадобиться, просто попросіть.	Если что-то понадобится, просто попросите.
+Inverted Conditionals	[Had] we known, we would have come.	If, Have, Did	Якби ми знали, ми б прийшли.	Если бы мы знали, мы бы пришли.
+Inverted Conditionals	[Were] it not for the rain, we’d go out.	If, Had, Would	Якби не дощ, ми б вийшли.	Если бы не дождь, мы бы вышли.
+Inverted Conditionals	[Were] I in your place, I would wait.	If, Am, Would	На вашому місці варто було б почекати.	На вашем месте стоило бы подождать.
+Inverted Conditionals	[Had] we left earlier, we wouldn’t have missed it.	Have, Did, Were	Якби ми вийшли раніше, не пропустили б.	Если бы мы вышли раньше, не пропустили бы.
+It-cleft	It was Maria [who] solved the problem.	which, what, whom	Саме Марія розв’язала проблему.	Именно Мария решила проблему.
+It-cleft	It’s the noise [that] bothers them.	what, who, it	Їм заважає саме шум.	Им мешает именно шум.
+It-cleft	[It was] in Paris that they met.	There was, It, This	Саме в Парижі вони познайомилися.	Именно в Париже они познакомились.
+It-cleft	It’s my sister [who] lives in Paris.	which, what, she	Саме моя сестра живе в Парижі.	Именно моя сестра живёт в Париже.
+It-cleft	It was in 2010 [that] we met.	which, what, who	Познайомилися ми саме у 2010-му.	Познакомились мы именно в 2010-м.
+What-cleft	[What] they need is a vacation.	That, Which, It	Їм потрібна саме відпустка.	Им нужен именно отпуск.
+What-cleft	What surprised us [was] the price.	were, it was, that	Нас здивувала саме ціна.	Нас удивила именно цена.
+What-cleft	All we did [was] ask a question.	were, did, is	Ми лише поставили запитання.	Мы всего лишь задали вопрос.
+What-cleft	[What] I love is the sea.	That, Which, It	Що я люблю — так це море.	Что я люблю — так это море.
+What-cleft	What she did [was] leave early.	did, were, that	А вона просто пішла раніше.	А она просто ушла раньше.
+Present Participle Clauses	[Looking] out of the window, they saw snow.	Look, Looked, To look	Визирнувши у вікно, вони побачили сніг.	Выглянув в окно, они увидели снег.
+Present Participle Clauses	[Not knowing] what to say, we stayed silent.	Not know, Didn’t know, Don’t knowing	Не знаючи, що сказати, ми мовчали.	Не зная, что сказать, мы молчали.
+Present Participle Clauses	[Living] in Kyiv, she speaks Ukrainian.	Live, Lives, Lived	Живучи в Києві, вона говорить українською.	Живя в Киеве, она говорит по-украински.
+Present Participle Clauses	[Walking] home, I met Tom.	Walk, Walked, To walk	Дорогою додому — зустріч із Томом.	По дороге домой — встреча с Томом.
+Present Participle Clauses	[Having finished], he left.	Have finished, Having finish, Finish	Закінчивши, він пішов.	Закончив, он ушёл.
+Past Participle Clauses	[Built] in 1850, the bridge is still in use.	Building, Build, Was built	Міст, збудований 1850 року, досі працює.	Мост, построенный в 1850 году, до сих пор используется.
+Past Participle Clauses	[Having lost] the keys, we called a locksmith.	Having lose, Have lost, Being lost	Загубивши ключі, ми викликали майстра.	Потеряв ключи, мы вызвали мастера.
+Past Participle Clauses	[Known] for its food, the city attracts tourists.	Knowing, Knew, Knows	Місто, відоме своєю кухнею, приваблює туристів.	Город, известный своей кухней, привлекает туристов.
+Past Participle Clauses	[Shocked] by the news, she sat down.	Shocking, Shock, Was shocked	Приголомшена новиною, вона сіла.	Потрясённая новостью, она села.
+Past Participle Clauses	The book [written] by her became a hit.	writing, wrote, was written	Книжка, яку вона написала, стала хітом.	Книга, которую она написала, стала хитом.
+Impersonal Passive	[It is said that] the lake is very deep.	It is say that, It is saying that, There is said that	Кажуть, що озеро дуже глибоке.	Говорят, что озеро очень глубокое.
+Impersonal Passive	The painting is believed [to be] a fake.	be, is, being	Вважають, що картина — підробка.	Считается, что картина — подделка.
+Impersonal Passive	The thieves are thought [to have] escaped.	have, to had, having	Вважають, що злодії втекли.	Считается, что воры сбежали.
+Impersonal Passive	[It is believed] that the fire started at night.	It believes, There is believed, It is believing	Вважають, що пожежа почалася вночі.	Считается, что пожар начался ночью.
+Impersonal Passive	She [is thought] to be in Paris.	thinks, is thinking, thought	Вважають, що вона в Парижі.	Считается, что она в Париже.
+Passive Infinitive & Gerund	This form must [be signed].	sign, be sign, to be signed	Цю форму треба підписати.	Эту форму нужно подписать.
+Passive Infinitive & Gerund	They hate [being kept] waiting.	keep, being keep, be kept	Вони ненавидять, коли їх змушують чекати.	Они ненавидят, когда их заставляют ждать.
+Passive Infinitive & Gerund	The room needs [painting].	paint, to paint, be painted	Кімнату треба пофарбувати.	Комнату нужно покрасить.
+Passive Infinitive & Gerund	The work needs to [be finished] today.	finish, be finish, finished	Роботу треба закінчити сьогодні.	Работу нужно закончить сегодня.
+Passive Infinitive & Gerund	He avoided [being seen].	to be seen, be seen, seen	Він намагався, щоб його не побачили.	Он старался, чтобы его не увидели.
+Subjunctive	They insisted that he [come] with them.	comes, coming, to come	Вони наполягли, щоб він пішов з ними.	Они настояли, чтобы он пошёл с ними.
+Subjunctive	It’s essential that she [be] there.	is, was, being	Дуже важливо, щоб вона була там.	Очень важно, чтобы она была там.
+Subjunctive	We suggest that the meeting [start] at nine.	starts, starting, to start	Пропонуємо почати зустріч о дев’ятій.	Предлагаем начать встречу в девять.
+Subjunctive	I suggest that she [see] a doctor.	sees, seeing, to see	Раджу їй звернутися до лікаря.	Советую ей обратиться к врачу.
+Subjunctive	It is vital that everyone [arrive] on time.	arrives, arriving, to arrive	Дуже важливо, щоб усі прийшли вчасно.	Очень важно, чтобы все пришли вовремя.
+It’s time	It’s time we [left].	leave, leaves, will leave	Нам уже час іти.	Нам уже пора идти.
+It’s time	It’s high time they [cleaned] the house.	clean, cleans, will clean	Їм давно час прибрати в домі.	Им давно пора убраться в доме.
+It’s time	It’s about time you [called] your parents.	call, calling, will call	Давно час подзвонити батькам.	Давно пора позвонить родителям.
+It’s time	It’s time [to go].	go, going, went	Час іти.	Пора идти.
+It’s time	It’s high time you [found] a job.	find, finds, will find	Вам давно час знайти роботу.	Вам давно пора найти работу.
+Future in the Past	They promised they [would] come.	would to, had, are	Вони пообіцяли, що прийдуть.	Они пообещали, что придут.
+Future in the Past	We [were going to] buy it, but it sold out.	are going to, was going to, will going to	Ми збиралися купити, але все розпродали.	Мы собирались купить, но всё распродали.
+Future in the Past	The train [was about to] leave.	is about to, was about, were about to	Потяг ось-ось мав рушити.	Поезд вот-вот должен был отправиться.
+Future in the Past	We knew it [would rain].	will rain, rains, would rained	Ми знали, що буде дощ.	Мы знали, что будет дождь.
+Future in the Past	We were going to [call], but forgot.	calling, called, calls	Ми збиралися подзвонити, але забули.	Мы собирались позвонить, но забыли.
+Future in the Past	She said she [would] help us.	has, is, did	Вона сказала, що допоможе нам.	Она сказала, что поможет нам.
+Future in the Past	He was [about to] say something, but stopped.	about, going, to about	Він уже хотів щось сказати, але зупинився.	Он уже хотел что-то сказать, но остановился.
+Future in the Past	We thought they [would be] late.	will be, are be, would	Ми думали, що вони запізняться.	Мы думали, что они опоздают.
+Future in the Past	We [were going to] eat out, but it was late.	are going to, were going, was going to	Ми збиралися повечеряти в ресторані, але було пізно.	Мы собирались поужинать в ресторане, но было поздно.
+Future in the Past	They hoped she [would win].	will win, wins, would won	Вони сподівалися, що вона переможе.	Они надеялись, что она победит.
+Emphatic Do	We [do] understand your problem.	are, does, done	Ми справді розуміємо вашу проблему.	Мы правда понимаем вашу проблему.
+Emphatic Do	He [did] tell us the truth.	done, was, has	Він таки сказав нам правду.	Он всё-таки сказал нам правду.
+Emphatic Do	[Do] come in!	Does, Are, Be	Заходьте ж!	Заходите же!
+Emphatic Do	We [did] call you!	were, done, have	Ми ж вам дзвонили!	Мы же вам звонили!
+Emphatic Do	[Do] sit down.	Does, Be, Are	Сідайте, будь ласка.	Садитесь, пожалуйста.
+The more … the more	[The more] they talked, the more they agreed.	More, The most, As more	Що більше вони говорили, то більше погоджувалися.	Чем больше они говорили, тем больше соглашались.
+The more … the more	The sooner we start, [the better].	better, the best, the more good	Що раніше почнемо, то краще.	Чем раньше начнём, тем лучше.
+The more … the more	[The older] it gets, the more valuable it is.	Older, The oldest, The more old	Що старіше, то цінніше.	Чем старше, тем ценнее.
+The more … the more	[The sooner], the better.	Sooner, The soonest, As soon	Що раніше, то краще.	Чем раньше, тем лучше.
+The more … the more	The older he gets, [the calmer] he becomes.	calmer, the calmest, more calm	Що старшим він стає, то спокійнішим.	Чем старше он становится, тем спокойнее.
+So / Such … that	[So strong was] the wind that the trees fell.	Such strong was, So strong, So was strong	Вітер був такий сильний, що дерева падали.	Ветер был такой сильный, что деревья падали.
+So / Such … that	[Such was] their joy that they cried.	So was, Such were, Such	Їхня радість була така велика, що вони плакали.	Их радость была так велика, что они плакали.
+So / Such … that	So quickly [did the news spread] that everyone knew by noon.	the news spread, spread the news, did spread the news	Новина розлетілася так швидко, що до полудня всі знали.	Новость разлетелась так быстро, что к полудню все знали.
+So / Such … that	So loud [was] the music that we left.	did, were, it was	Музика була така гучна, що ми пішли.	Музыка была такой громкой, что мы ушли.
+So / Such … that	[Such] was his anger that nobody spoke.	So, What, As	Він був такий злий, що всі мовчали.	Он был так зол, что все молчали.
+Only / Not until	Only then [did we realize] the mistake.	we realized, did we realized, realized we	Лише тоді ми усвідомили помилку.	Только тогда мы осознали ошибку.
+Only / Not until	Not until the end [did the truth come] out.	the truth came, did the truth came, came the truth	Правда з’ясувалася лише наприкінці.	Правда выяснилась только в конце.
+Only / Not until	[Only by] working together can we win.	Only, By only, Just	Лише разом ми зможемо перемогти.	Только вместе мы сможем победить.
+Only / Not until	Only then [did I understand].	I understood, did I understood, I did understand	Лише тоді все стало зрозуміло.	Только тогда всё стало понятно.
+Only / Not until	Only after the meeting [did they decide].	they decided, did they decided, they did decide	Вони вирішили лише після зустрічі.	Они решили только после встречи.
+Substitution	These shoes are nice, but I prefer the black [ones].	one, them, it	Ці туфлі гарні, але мені більше подобаються чорні.	Эти туфли красивые, но мне больше нравятся чёрные.
+Substitution	Is the shop open? — I think [so].	it, yes, such	Крамниця відчинена? — Думаю, так.	Магазин открыт? — Думаю, да.
+Substitution	Leave if you wish to [do so].	so, does so, doing so	Можете піти, якщо бажаєте.	Можете уйти, если желаете.
+Substitution	I like the red [one].	ones, it, that	Мені подобається червоний.	Мне нравится красный.
+Substitution	— Will it rain? — I hope [not].	no, don’t, it isn’t	— Буде дощ? — Сподіваюся, що ні.	— Будет дождь? — Надеюсь, нет.
+Ellipsis	Can you come? — I’d love [to].	do, so, coming	Прийдете? — Із задоволенням.	Придёте? — С удовольствием.
+Ellipsis	They’ve read the book, but we [haven’t].	aren’t, don’t, hasn’t	Вони прочитали книжку, а ми ні.	Они прочитали книгу, а мы нет.
+Ellipsis	She can sing better than I [can].	am, have, is	Вона співає краще, ніж я.	Она поёт лучше, чем я.
+Ellipsis	— Have you finished? — Not yet, I [haven’t].	don’t, am not, hasn’t	— Ви закінчили? — Ще ні.	— Вы закончили? — Ещё нет.
+Ellipsis	He wanted to leave, but she [didn’t].	wasn’t, hasn’t, isn’t	Він хотів піти, а вона ні.	Он хотел уйти, а она нет.
+Fronting	[That] I will never forget.	What, It, Which	Цього я ніколи не забуду.	Этого я никогда не забуду.
+Fronting	On the table [lay] a single letter.	lied, laid, did lay	На столі лежав один-єдиний лист.	На столе лежало одно-единственное письмо.
+Fronting	Down [came] the rain.	did come, coming, it came	І тут полив дощ.	И тут полил дождь.
+Fronting	Strange people [they were].	were they, were, they be	Дивні це були люди.	Странные это были люди.
+Fronting	On the hill [stood] a castle.	did stand, standing, it stood	На пагорбі стояв замок.	На холме стоял замок.
+Concessive As	Strange [as] it may seem, it’s true.	although, how, so	Хоч як дивно це звучить, це правда.	Как ни странно это звучит, это правда.
+Concessive As	[Much as] we like the apartment, it’s too small.	As much, Very as, Many as	Хоч як нам подобається квартира, вона замала.	Как бы нам ни нравилась квартира, она слишком маленькая.
+Concessive As	Try [as she might], she couldn’t sleep.	as might she, she might, how she might	Хоч як вона старалася, заснути не вдавалося.	Как она ни старалась, уснуть не получалось.
+Concessive As	Rich [as] he is, he isn’t happy.	although, how, so	Хоч він і багатий, щастя немає.	Хоть он и богат, счастья нет.
+Concessive As	Hard [as] we tried, we failed.	although, how, so	Як ми не старалися, не вийшло.	Как мы ни старались, не вышло.
+Nominalization	[The introduction] of the new rules caused problems.	The introduce, Introduced, To introduce	Запровадження нових правил спричинило проблеми.	Введение новых правил вызвало проблемы.
+Nominalization	Their [refusal] to pay surprised us.	refuse, refused, refuses	Їхня відмова платити нас здивувала.	Их отказ платить нас удивил.
+Nominalization	The rapid [growth] of cities is a challenge.	grow, grown, grows	Швидке зростання міст — це виклик.	Быстрый рост городов — это вызов.
+Nominalization	There has been an [improvement] in sales.	improve, improving, improved	Продажі покращилися.	Продажи улучшились.
+Nominalization	The [arrival] of the president was delayed.	arrive, arriving, arrived	Приїзд президента затримався.	Приезд президента задержался.
+The fact that	[The fact that] nobody called is strange.	The fact what, That fact, The fact of	Дивно, що ніхто не подзвонив.	Странно, что никто не позвонил.
+The fact that	We went out [despite the fact that] it was raining.	despite, despite that, although the fact that	Ми вийшли, хоча йшов дощ.	Мы вышли, хотя шёл дождь.
+The fact that	The delay was [due to the fact that] the road was closed.	due to, due that, because of that	Затримка сталася через те, що дорогу закрили.	Задержка случилась из-за того, что дорогу закрыли.
+The fact that	The fact [that] it’s free is a bonus.	what, which, of	Те, що це безкоштовно, — плюс.	То, что это бесплатно, — плюс.
+The fact that	[Despite] the fact that it rained, we went out.	Although, Because, However	Попри дощ, ми пішли гуляти.	Несмотря на дождь, мы пошли гулять.
+Needn’t have / Didn’t need to	You [needn’t have brought] food — there was plenty.	needn’t brought, needn’t has brought, don’t need bring	Не треба було приносити їжу — її було вдосталь.	Не нужно было приносить еду — её было много.
+Needn’t have / Didn’t need to	We [didn’t need to] book, so we just went.	didn’t needed to, needn’t to, not needed to	Бронювати не довелося, тож ми просто пішли.	Бронировать не пришлось, так что мы просто пошли.
+Needn’t have / Didn’t need to	They [needn’t have hurried]; the train was late.	needn’t hurried, needn’t have hurry, needn’t has hurried	Даремно вони поспішали: потяг запізнився.	Зря они спешили: поезд опоздал.
+Needn’t have / Didn’t need to	We needn’t have [hurried].	hurry, hurrying, hurries	Даремно ми поспішали.	Зря мы спешили.
+Needn’t have / Didn’t need to	She didn’t [need to] work on Monday.	needed to, needs to, needing to	У понеділок їй не треба було працювати.	В понедельник ей не нужно было работать.
+Be to	The meeting [is to take] place on Monday.	is take, is to taking, are to take	Засідання має відбутися в понеділок.	Заседание должно состояться в понедельник.
+Be to	You [are to leave] the room by noon.	are leave, is to leave, are to leaving	Ви маєте звільнити кімнату до полудня.	Вы должны освободить номер до полудня.
+Be to	Little did they know they [were to marry].	were marry, was to marry, were to married	Вони й гадки не мали, що їм судилося побратися.	Они и не подозревали, что им суждено пожениться.
+Be to	You are [to stay] here.	stay, to staying, stayed	Ви повинні залишатися тут.	Вы должны оставаться здесь.
+Be to	The president [is to visit] Riga in May.	is visit, are to visit, is to visiting	Президент має відвідати Ригу в травні.	Президент должен посетить Ригу в мае.
+Spoken Markers	The hotel was old. [Mind you], it was clean.	Mind it, So to speak, Hence	Готель був старий. Утім, там було чисто.	Отель был старый. Впрочем, там было чисто.
+Spoken Markers	It’s risky. [That said], we should try.	That saying, It said, For that	Це ризиковано. Попри це, варто спробувати.	Это рискованно. При этом стоит попробовать.
+Spoken Markers	She is the heart of the company, [so to speak].	mind you, that said, to so speak	Вона, так би мовити, серце компанії.	Она, так сказать, сердце компании.
+Spoken Markers	[Actually], the plans have changed.	At last, So to speak, Otherwise	Насправді плани змінилися.	Вообще-то планы изменились.
+Spoken Markers	[Anyway], let’s get back to work.	Otherwise, Hence, At last	Загалом, повернімося до роботи.	В общем, вернёмся к работе.
+Formal Markers	The road was closed, [hence] the delay.	because, despite, otherwise	Дорогу закрили, звідси й затримка.	Дорогу закрыли, отсюда и задержка.
+Formal Markers	They lowered prices, [thereby] attracting new clients.	however, despite, whereas	Вони знизили ціни й тим самим залучили нових клієнтів.	Они снизили цены и тем самым привлекли новых клиентов.
+Formal Markers	[Notwithstanding] the risks, the plan was approved.	Although, However, Because	Попри ризики, план схвалили.	Несмотря на риски, план одобрили.
+Formal Markers	The plan is good. [Nevertheless], it’s expensive.	Therefore, Hence, Thereby	План гарний. Утім, дорогий.	План хороший. Тем не менее, дорогой.
+Formal Markers	Prices rose. [Therefore], sales fell.	Nevertheless, Notwithstanding, However	Ціни зросли. Тому продажі впали.	Цены выросли. Поэтому продажи упали.
+But for / Were it not for	[But for] the traffic, we’d be home by now.	But, If not, For	Якби не затори, ми вже були б удома.	Если бы не пробки, мы бы уже были дома.
+But for / Were it not for	[Were it not for] her support, the project would stop.	It were not for, Was it not, Were not it for	Якби не її підтримка, проєкт зупинився б.	Если бы не её поддержка, проект бы остановился.
+But for / Were it not for	[Had it not been for] the doctor, things could have been worse.	It had not been for, Had not it been, Had it not been	Якби не лікар, усе могло б бути гірше.	Если бы не врач, всё могло быть хуже.
+But for / Were it not for	Were it [not for] the rain, we’d go out.	for not, not, no for	Якби не дощ, ми б вийшли.	Если бы не дождь, мы бы вышли.
+But for / Were it not for	Had it not [been for] him, I would have gotten lost.	been, be for, being for	Якби не він, можна було б заблукати.	Если бы не он, можно было бы заблудиться.
+Otherwise / Provided that	Write it down, [otherwise] you’ll forget.	unless, provided that, as long as	Запиши, інакше забудеш.	Запиши, иначе забудешь.
+Otherwise / Provided that	You can borrow it, [provided that] you return it.	otherwise, unless, in case	Можна позичити, за умови, що повернеш.	Можно взять, при условии, что вернёшь.
+Otherwise / Provided that	It’s safe [as long as] you’re careful.	otherwise, unless, as far as	Це безпечно, якщо бути обережними.	Это безопасно, если быть осторожными.
+Otherwise / Provided that	Take a map, [otherwise] you’ll get lost.	provided that, unless, as long as	Візьміть карту, інакше заблукаєте.	Возьмите карту, иначе заблудитесь.
+Otherwise / Provided that	We’ll go [unless] it rains.	if, otherwise, provided that	Підемо, якщо не буде дощу.	Пойдём, если не будет дождя.

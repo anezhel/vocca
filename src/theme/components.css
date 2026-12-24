@@ -52,7 +52,7 @@ button.card { width: 100%; text-align: left; }
 .ib:active:not(:disabled) { transform: scale(.94); }
 /* Glass с 18.11.2026 — сплошной белый, без прозрачности и контура; цвет иконки прежний */
 .ib--glass { background: var(--bg-surface); }
-.ib--grey { background: var(--bg-canvas); }
+.ib--grey { background: var(--bg-fill); }
 .ib--white { background: var(--bg-surface); }
 .ib--dark { background: var(--bg-inverse); color: var(--text-on-inverse); }
 .ib--lime { background: var(--bg-chart-today); border: 1px solid var(--border-icon-button); }
@@ -113,7 +113,7 @@ button.card { width: 100%; text-align: left; }
 .sheet__head { display: flex; flex-direction: column; gap: var(--space-4); }
 .sheet__head--row { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-12); }
 /* Лист белый, варианты в нём — светло-серые без тени, через 4 (решение дизайнера, 20.11.2026; макеты 4.2a, 4.2b, 1.6a) */
-.sheet .card, .sheet .pick { background: var(--bg-surface-2); box-shadow: none; }
+.sheet .card, .sheet .pick { background: var(--bg-plate); box-shadow: none; }
 .sheet .pick-list { gap: var(--space-4); }
 .sheet > * { flex-shrink: 0; }
 .modal-wrap { position: fixed; z-index: 50; inset: 0; background: var(--bg-dim); display: flex; align-items: center; justify-content: center; padding: var(--space-20); animation: fade .2s; }
@@ -209,11 +209,11 @@ button.card { width: 100%; text-align: left; }
 .fex__ans { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .fex__ans .example + .example { border-top: 0; padding-top: 0; }
 /* вариант 'box' (21.12.2026): пояснение плашкой, подзаголовок «Примеры». Примеры — одним списком без контура, через линию (22.12.2026; были контурные плашки) */
-.rule-kind--box .rule-kind__note { background: var(--bg-surface-2); border-radius: 12px; padding: 12px 14px; }
+.rule-kind--box .rule-kind__note { background: var(--bg-plate); border-radius: 12px; padding: 12px 14px; }
 .rule-kind__rules { display: flex; flex-direction: column; gap: 8px; }   /* «Как строится» — правила списком (Present Simple, 21.12.2026) */
 .rule-kind__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .rule-kind__list li { position: relative; padding-left: 14px; color: var(--text-primary); }
-.rule-kind__list li::before { content: '•'; position: absolute; left: 0; color: var(--text-secondary); }
+.rule-kind__list li::before { content: '•'; content: '•' / ''; position: absolute; left: 0; color: var(--text-secondary); }
 .rule-kind--box .rule-kind__lbl { margin-bottom: -12px; }
 .rule-kind--box .rule-kind__lbl--in { margin-bottom: 0; }   /* «Как строится» внутри плашки: до списка — 8, как между правилами (23.12.2026) */
 .rule-kind--box .fex .example__alt { border-top: 0; margin: 0; padding: 0; }   /* полная и сокращённая — без пунктира (21.12.2026) */
@@ -266,7 +266,7 @@ button.card { width: 100%; text-align: left; }
 .verb-forms--compact .verb-form { padding: 0; border-radius: 0; }
 .verb-forms--compact .verb-form + .verb-form { border-top: 1px solid var(--border-muted); margin-top: var(--space-16); padding-top: var(--space-16); }   /* 16 вокруг линии (у синонимов 12) */
 .verb-form__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; margin-right: 2px; }
-.verb-ex__box { display: flex; flex-direction: column; gap: var(--space-4); padding: 14px var(--space-16); border-radius: var(--radius-16); background: var(--bg-surface-2); }
+.verb-ex__box { display: flex; flex-direction: column; gap: var(--space-4); padding: 14px var(--space-16); border-radius: var(--radius-16); background: var(--bg-plate); }
 
 /* ── Неправильные глаголы: экран 12 (как до 16.11.2026, карточки сложности — лаймовые) ── */
 /* 3.12 · групи (20.11.2026): белые карточки без тени через 8, лаймовые пилюли с формами, прогресс 6 px */
@@ -276,12 +276,15 @@ button.card { width: 100%; text-align: left; }
 .diff-card__top { display: flex; align-items: center; gap: var(--space-8); }
 .diff-card__go { margin-left: auto; }
 .diff-card__forms { display: flex; gap: var(--space-6); flex-wrap: wrap; padding: var(--space-6) 0; }
-.diff-card__forms .pill { background: var(--bg-accent); border: 0; color: var(--text-primary); font-size: 16px; font-weight: 400; }
+.diff-card__forms .pill { background: var(--bg-accent); border: 0; color: var(--text-on-accent); font-size: 16px; font-weight: 400; }
 .diff-card__meter .meter { height: 6px; border-radius: var(--radius-full); background: var(--bg-surface-3); }
 .diff-card__meter .meter i { border-radius: var(--radius-full); background: var(--bg-inverse); }
 .dots { display: inline-flex; gap: 3px; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--bg-inverse); }
 .dots i.on { background: var(--bg-inverse); }
+
+/* Для VoiceOver: текст есть, но его не видно */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Тест: варианты ответа */
 .screen--drill .screen__content { gap: var(--space-16); }
@@ -293,12 +296,8 @@ button.card { width: 100%; text-align: left; }
 .dopt--wrong { background: var(--tint-coral); border-color: transparent; color: var(--text-on-pastel); }
 .dopt--dim { background: var(--bg-surface-2); border-color: transparent; color: var(--text-tertiary); }
 .drill-opts--list { grid-template-columns: 1fr; }   /* длинные варианты (значения, фразы) — в столбик */
-.drill-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }   /* В · пары: два столбика */
-.drill-pairs__col { display: flex; flex-direction: column; gap: var(--space-8); }
-.dopt--sel { background: var(--tint-lavender); border-color: var(--border-strong); }
 
 /* ── Тест (25.12.2026, Figma 3.28–3.32) ── */
-.tile--coral { --tile: var(--tint-coral); }
 .quiz-tiles { margin-top: 0; }
 .tile--off { opacity: .75; }
 .quiz-marks { display: flex; gap: 4px; width: 100%; }
@@ -306,21 +305,10 @@ button.card { width: 100%; text-align: left; }
 .quiz-marks .ok { background: var(--bg-meter); }
 .quiz-marks .err { background: var(--quiz-err); }
 .screen--quiz .screen__content { padding-bottom: var(--quiz-sheet, 0px); }
-.quiz-card { min-height: 200px; padding: var(--space-20) var(--space-20) 22px; border-radius: var(--radius-28); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-14); }
-.quiz-card--low { min-height: 0; }
-.quiz-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: 20px; }
-.quiz-card__main { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-12); }
-.quiz-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.quiz-card { min-height: 176px; padding: var(--space-24) var(--space-20); border-radius: var(--radius-28); box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; }
+.quiz-card__top { display: flex; align-items: center; gap: var(--space-8); margin-bottom: 6px; }   /* уровень — над предложением (24.12.2026) */
 .quiz-sentence { line-height: 1.2; overflow-wrap: break-word; }
 .quiz-fill { color: var(--quiz-ok); }
-/* 3.33 · 3 формы глагола: строки V1 — V3, пустые места — цветные плашки; ошибка зачёркнута, рядом верная форма */
-.vforms { display: flex; flex-direction: column; margin-bottom: var(--space-8); }
-.vforms__row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-12); min-height: 49px; padding: var(--space-8) 0; box-sizing: border-box; }
-.vforms__row + .vforms__row { border-top: 1px solid var(--border-muted); }
-.vforms__row:first-child { padding-top: 0; min-height: 40px; } .vforms__row:last-child { padding-bottom: 0; min-height: 41px; }
-.vforms__row .verb-form__tag { margin-top: 0; min-width: 27px; }
-.vforms__slot { min-width: 108px; height: 32px; padding: 0 var(--space-12); border-radius: var(--radius-12); background: var(--bg-surface-2); font: inherit; letter-spacing: inherit; text-align: left; box-sizing: border-box; transition: background .2s; }
-.vforms__slot--next { background: var(--tint-lavender); }
 .screen--quiz .dopt { border-color: var(--border-default); }
 .screen--quiz .dopt--correct, .screen--quiz .dopt--wrong { border-color: transparent; }
 .quiz-sheet { position: fixed; z-index: 20; bottom: 0; left: 50%; width: 100%; max-width: 430px; translate: -50% 0; box-sizing: border-box; padding: var(--space-20) var(--layout-screen-x) calc(env(safe-area-inset-bottom) + 28px);
@@ -332,7 +320,7 @@ button.card { width: 100%; text-align: left; }
 .quiz-sheet__icon--ok { background: var(--tint-mint); }
 .quiz-sheet__icon--err { background: var(--tint-coral); }
 .quiz-sheet__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
-.quiz-why { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-20); background: var(--bg-surface-2); }
+.quiz-why { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-20); background: var(--bg-plate); }
 .quiz-why__row { display: flex; flex-direction: column; gap: 2px; }
 .quiz-why__row + .quiz-why__row { padding-top: var(--space-12); border-top: 1px solid var(--border-default); }
 .quiz-done { gap: var(--space-24); }
@@ -358,20 +346,13 @@ button.card { width: 100%; text-align: left; }
 /* 09 · Слова: фильтр статуса ниже — пункты 36 px (вся капсула 44) */
 .screen--words .seg__item { height: 36px; }
 
-/* ── Тест уровня ── */
-.how { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-12); }
-.how li { display: flex; gap: var(--space-12); align-items: flex-start; }
-.answer { padding: 18px var(--space-20); border-radius: var(--radius-24); border: 2px solid transparent; }
-.chosen { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-16); flex-wrap: wrap; }
-.link { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; }
-
 /* ── Тост ── */
 .toast { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); width: max-content; max-width: min(360px, calc(100vw - 40px));
   background: var(--bg-inverse); color: var(--text-on-inverse); padding: var(--space-12) 18px; border-radius: var(--radius-24); font-size: 14px; font-weight: 500; text-align: center; animation: up .25s; }
 /* Тост сверху (21.12.2026): белая карточка с тенью. «Уже знаю» — вертикально: большой зелёный круг с галочкой, текст, серая кнопка «Отменить».
    Анимация: карточка выезжает сверху → круг «выпрыгивает» → галочка дорисовывается → раскрываются текст и кнопка. */
 .toast--top { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 8px); width: max-content; max-width: calc(100vw - 32px);
-  background: var(--bg-surface); color: var(--text-primary); padding: 14px 22px; border-radius: 20px; font-size: 15px;
+  background: var(--bg-pop); color: var(--text-primary); padding: 14px 22px; border-radius: 20px; font-size: 15px;
   box-shadow: 0 12px 32px rgba(27,21,48,0.16), 0 2px 6px rgba(27,21,48,0.06); animation: toast-drop .3s cubic-bezier(.2, .9, .3, 1.2); }
 /* за окном «Уже знаю» — широкая размытая тёмная тень (21.12.2026; было как у тоста 0 12 32 / 16 %) */
 .toast--action { box-shadow: 0 24px 90px 24px rgba(17,17,19,0.30), 0 6px 20px rgba(17,17,19,0.10); display: flex; flex-direction: column; align-items: center; min-width: 240px; padding: 24px 28px 30px; border-radius: 28px;
@@ -403,7 +384,7 @@ button.card { width: 100%; text-align: left; }
 .done::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 120px; width: 560px; height: 440px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--bg-surface), transparent); pointer-events: none; }
 .done__head { display: flex; flex-direction: column; gap: var(--space-8); padding: 0 var(--space-8); }
 .ring { position: relative; width: var(--ring); height: var(--ring); flex: none; }
-.ring svg { display: block; }
+.ring svg { display: block; overflow: visible; }   /* точка на конце дуги шире линии — не обрезается */
 .ring__track { stroke: var(--bg-accent); }
 .ring__bar { stroke: var(--bg-inverse); transition: stroke-dasharray .6s ease-out; }
 .ring__dot { fill: var(--bg-inverse); }
@@ -433,7 +414,7 @@ button.card { width: 100%; text-align: left; }
 .learned-row__chev svg { transition: transform .2s; }
 .learned-row--open .learned-row__chev svg { transform: rotate(180deg); }
 .learned-row__body { display: flex; flex-direction: column; gap: var(--space-14); }
-.learned-row__back { width: 100%; height: 45px; border-radius: var(--radius-full); background: var(--bg-canvas); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.learned-row__back { width: 100%; height: 45px; border-radius: var(--radius-full); background: var(--bg-fill); display: flex; align-items: center; justify-content: center; gap: 6px; }
 
 /* 04 · кнопки: лаймовая «Повторити слова, які вчу» с иконкой в белом кружке, у чёрной — белый кружок */
 .btn--accent { background: var(--bg-accent); color: var(--text-on-accent); border: 1px solid var(--border-default); justify-content: space-between; padding: 0 var(--space-8) 0 var(--space-24); }
@@ -478,8 +459,9 @@ button.card { width: 100%; text-align: left; }
 .example__line { display: flex; align-items: flex-start; gap: var(--space-12); }
 .example__en { flex: 1; min-width: 0; }
 .tw { cursor: pointer; border-radius: 6px; padding: 1px 0; transition: background 120ms; -webkit-tap-highlight-color: transparent; }
-.tw--on { background: var(--bg-accent); box-shadow: 0 0 0 3px var(--bg-accent); }   /* нажатое слово примера — акцентный жёлтый (04.12.2026) */
-.word-tip { position: absolute; z-index: 20; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--bg-inverse); color: var(--text-on-inverse); box-shadow: var(--shadow-card, 0 4px 16px rgba(0,0,0,.12)); pointer-events: auto; }
+.tw--on { background: var(--bg-accent); color: var(--text-on-accent); padding: 4px 3px; margin: 0 -3px; border-radius: 9px; }   /* нажатое слово примера — акцентный жёлтый (04.12.2026) */
+.mark:has(.tw--on) { text-decoration-color: var(--text-on-accent); }
+.word-tip { position: absolute; z-index: 20; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--bg-inverse); color: var(--text-on-inverse); box-shadow: 0 4px 16px rgba(0, 0, 0, .12); pointer-events: auto; }
 .word-tip__base { opacity: .7; }
 .gram-link { align-self: flex-start; margin-top: 10px; padding: 0; background: none; border: 0; color: var(--text-secondary); text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1.5px; cursor: pointer; }   /* «Граматика» под переводом примера (04.12.2026); сверху 10 вместо 8 (06.12.2026) */
 .gram-modal { max-height: 84vh; overflow: hidden; text-align: left; align-items: stretch; gap: 0; padding-bottom: 0; }
@@ -545,7 +527,7 @@ button.card { width: 100%; text-align: left; }
 .level-bars { display: flex; flex-direction: column; gap: var(--space-10); }
 .level-bars__row { display: flex; align-items: center; gap: var(--space-10); }
 .level-bars__lvl { width: 26px; flex: none; }
-.level-bars__track { flex: 1; height: 22px; border-radius: var(--radius-full); background: var(--bg-canvas); overflow: hidden; }
+.level-bars__track { flex: 1; height: 22px; border-radius: var(--radius-full); background: var(--bg-fill); overflow: hidden; }
 .level-bars__track i { display: block; height: 100%; border-radius: var(--radius-full); }
 .level-bars__pct { width: 38px; flex: none; text-align: right; }
 
@@ -596,7 +578,7 @@ button.card { width: 100%; text-align: left; }
 .trainer-btn { height: 52px; display: grid; place-items: center; width: 100%; margin-top: var(--space-8); border-radius: var(--radius-full); background: var(--bg-inverse); color: var(--text-on-inverse); transition: transform .12s; }   /* «Тренажер» под темами (2.1c, 25.11.2026): чёрная, 52 — как «Уже знаю» (04.12.2026; было 48), через 12 от карточек */
 .trainer-btn:active { transform: scale(.97); }
 /* Контур на тон темнее фона (22.12.2026; 23.12.2026 — мягче: 7% чёрного вместо 14%): «Подборки слов» — лавандовый, «Грамматика» — голубой, «Времена» — розовый. Внутренней линией, размер не меняется;
-   раскрытая строка и её список — одна фигура: у строки нет линии снизу, у списка — сверху. В тёмной теме — свой контур (ниже) */
+   раскрытая строка и её список — одна фигура: у строки нет линии снизу, у списка — сверху. В тёмной теме контур — --edge */
 .choice-row, .colls { --rim: color-mix(in srgb, var(--tint-lavender) 93%, #000); box-shadow: inset 0 0 0 1px var(--rim); }
 .choice-row--sky, .colls--sky { --rim: color-mix(in srgb, var(--tint-sky) 93%, #000); }
 .choice-row--pink { --rim: color-mix(in srgb, var(--level-b2) 93%, #000); }
@@ -616,13 +598,13 @@ button.card { width: 100%; text-align: left; }
 .rule-forms__list { padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .rule-forms .overline { margin-bottom: var(--space-16); }
 .rule-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.rule-chip { padding: 6px 12px; border-radius: var(--radius-full); background: var(--bg-surface-2); color: var(--text-primary); }
+.rule-chip { padding: 6px 12px; border-radius: var(--radius-full); background: var(--bg-plate); color: var(--text-primary); }
 /* подробное правило (макет 3.15, 08.12.2026): случаи и виды предложений через линию 18, маркеры списком */
 .rule-more .overline { margin-bottom: 16px; }
 /* «Коли вживаємо» — маркированный список одним шрифтом Body/16, без жирного и без линий (просьба дизайнера, 09.12.2026; макет 3.15) */
 .rule-cases { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .rule-case { position: relative; padding-left: 16px; display: flex; flex-direction: column; gap: 1px; }   /* шаг строк 23 — как в маркерах времени (24.12.2026) */
-.rule-case::before { content: '•'; position: absolute; left: 0; top: 0; }
+.rule-case::before { content: '•'; content: '•' / '';   /* после «/» — что читать VoiceOver: ничего */ position: absolute; left: 0; top: 0; }
 .rule-case__head { font-weight: 600; color: var(--text-primary); }   /* случай — жирным (09.12.2026) */
 .rule-case__desc { color: var(--text-primary); white-space: pre-line; }   /* пояснение случая — обычным, чёрным (Present Continuous, 09.12.2026) */
 /* карточка правила и «Коли вживаємо» — как «≈ синоніми» в .rel__pair: без gap, плашка 28 с полями −10 даёт между карточками 8 */
@@ -660,12 +642,12 @@ button.card { width: 100%; text-align: left; }
 /* Модальное окно уровня на «Практика» (2.1d / 2.1e, 25.11.2026): заголовок Heading/H2 и текст Body/16 по центру, через 8, чёрные */
 
 /* Меню слова «⋯» и сообщение об ошибке (04.12.2026; макеты 2.4d, 2.4e) */
-.report-text { width: 100%; margin: var(--space-12) 0; padding: 12px 16px; border-radius: 16px; border: 0; background: var(--bg-surface-2); color: var(--text-primary); resize: none; font-family: inherit; }
+.report-text { width: 100%; margin: var(--space-12) 0; padding: 12px 16px; border-radius: 16px; border: 0; background: var(--bg-plate); color: var(--text-primary); resize: none; font-family: inherit; }
 /* «Сховати переклад»: переводы размыты, нажатие — показать */
 .hide-tr .tr:not(.tr--shown) { display: none; }   /* «Сховати переклад»: перевода не видно, нажатие на карточку / пример — показать (05.12.2026; было размытие) */
 /* «Формула» и «Когда» у времени — серые подписи Overline, формула — в серой плашке (решение дизайнера, 05.12.2026; макет 2.4c) */
 .gram-item__sub { margin-top: var(--space-12); margin-bottom: 2px; color: var(--text-secondary); }
-.gram-formula { display: flex; flex-direction: column; gap: var(--space-4); padding: 10px 14px; border-radius: 12px; background: var(--bg-canvas); }
+.gram-formula { display: flex; flex-direction: column; gap: var(--space-4); padding: 10px 14px; border-radius: 12px; background: var(--bg-fill); }
 
 /* Подпись над карточкой «Приклади» (06.12.2026; макеты 2.3, 2.3a, 2.3b, 2.4, 3.13): Overline, серый, отступ слева 20, до карточки 15 (06.12.2026: было 10, потом 20), сверху 8 */
 .card-section { display: flex; flex-direction: column; gap: 12px; padding-top: var(--space-8); }   /* «Приклади» → карточка 12 (07.12.2026; было 15) */
@@ -692,7 +674,7 @@ button.card { width: 100%; text-align: left; }
 .filter-btn__n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-inverse); color: var(--text-on-inverse); }
 .fmenu__dim { position: fixed; inset: 0; z-index: 30; }
 .fmenu { position: fixed; z-index: 31; top: calc(env(safe-area-inset-top) + 72px); right: max(var(--layout-screen-x), calc((100vw - 430px) / 2 + var(--layout-screen-x))); width: 240px; max-height: calc(100dvh - 200px); overflow-y: auto; padding: 10px 0;
-  background: var(--bg-surface); border-radius: 24px; box-shadow: 0 8px 32px rgba(0, 0, 0, .14); display: flex; flex-direction: column; }
+  background: var(--bg-pop); border-radius: 24px; box-shadow: 0 8px 32px rgba(0, 0, 0, .14); display: flex; flex-direction: column; }
 .fmenu__head { padding: 8px 18px 4px; }
 .fmenu__item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 0; background: none; color: var(--text-primary); text-align: left; }
 .fmenu__check { width: 18px; height: 18px; display: grid; flex: none; }
@@ -712,7 +694,7 @@ button.card { width: 100%; text-align: left; }
 /* пока ищем — список не короче экрана, чтобы страница не прыгала и поле оставалось на месте */
 .word-list--search { min-height: 100svh; }
 /* После прокрутки (свёрнутый вид, 10.12.2026; макет 4.1c): поиск и фильтр серые (bg/canvas), без тени */
-.words-search--small .search, .nav-small--words .filter-btn { background: var(--bg-canvas); box-shadow: none; }
+.words-search--small .search, .nav-small--words .filter-btn { background: var(--bg-fill); box-shadow: none; }
 /* «Про застосунок» и «Політика конфіденційності» (10.12.2026) */
 /* «Про застосунок» (12.12.2026, Figma 4.2j): иконка с розовым свечением, название, слоган, вступление, карточка возможностей */
 .about-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: var(--space-8); }
@@ -736,7 +718,7 @@ button.card { width: 100%; text-align: left; }
 .stats-head { display: inline-flex; align-items: center; gap: var(--space-8); margin-bottom: var(--space-12); color: var(--text-primary); }
 .lang-cards { display: flex; flex-direction: column; gap: var(--space-8); margin-bottom: var(--space-24); }
 .lang-card { display: flex; align-items: center; gap: var(--space-14); width: 100%; padding: var(--space-12) var(--space-20) var(--space-12) var(--space-14); border-radius: var(--radius-24); text-align: left; color: var(--text-primary); }
-.lang-card__flag, .lang-card__plus { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; line-height: 1; background: var(--bg-canvas); }
+.lang-card__flag, .lang-card__plus { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; line-height: 1; background: var(--bg-fill); }
 .lang-card__plus { background: none; border: 1.5px solid var(--border-muted); color: var(--text-secondary); }
 /* свёрнуто — под карточкой край второй, как колода */
 .lang-cards--stack { position: relative; isolation: isolate; padding-bottom: 10px; }
@@ -763,7 +745,7 @@ button.card { width: 100%; text-align: left; }
 @keyframes fade-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
 
 /* крестик «закрыть поиск»: в начале страницы белый, как поле; после прокрутки поле серое — и крестик серый (10.12.2026, Figma 4.1d / 4.1e) */
-.words-search--small .search-row__close { background: var(--bg-canvas); box-shadow: none; }
+.words-search--small .search-row__close { background: var(--bg-fill); box-shadow: none; }
 
 /* iPhone + клавиатура: полоса «Слова» и поиск следуют за видимой областью экрана (--vv-top задаёт words.js) (10.12.2026) */
 .nav-small--words { transform: translateY(var(--vv-top, 0px)); }
@@ -775,7 +757,7 @@ button.card { width: 100%; text-align: left; }
 
 /* 4.2i «Нагадування» (11.12.2026): плашка времени и спливне вікно с колесом под строкой «Час» */
 .time-card { position: relative; overflow: visible; }
-.time-pill { flex: none; padding: var(--space-8) var(--space-14); border-radius: var(--radius-full); background: var(--bg-canvas); color: var(--text-primary); font-variant-numeric: tabular-nums; transition: background .15s; }
+.time-pill { flex: none; padding: var(--space-8) var(--space-14); border-radius: var(--radius-full); background: var(--bg-fill); color: var(--text-primary); font-variant-numeric: tabular-nums; transition: background .15s; }
 .time-pill.is-open { background: var(--bg-surface-3); }
 .time-pill:disabled { color: var(--text-secondary); }
 .time-pop__backdrop { position: fixed; inset: 0; z-index: 30; }
@@ -827,39 +809,46 @@ button.card { width: 100%; text-align: left; }
 .tbl-band { display: flex; } .tbl-band .tbl-subj { width: auto; white-space: nowrap; }   /* строка на всю ширину таблицы со своими ячейками (ответ на Wh-вопрос) */
 .tbl-grow { flex: 1; }
 .tbl-ans { background: color-mix(in srgb, var(--tint-sky) 55%, var(--bg-surface)); }   /* строки ответа — голубой фон, как у пузырьков (20.12.2026) */
+.tbl-ans .fhl { color: color-mix(in srgb, var(--level-a2-text) 86%, #000); }   /* фиолетовый на голубом — темнее, чтобы читался */
 .tbl-br { min-height: 0; } .tbl-br .tbl-cell { padding-top: 2px; padding-bottom: 2px; }   /* −2, 21.12.2026 (было 4) */   /* ячейки с сокращением (did | not и didn’t) — поля сверху и снизу в 1,5 раза меньше (8 → 5) */   /* сокращённая форма (didn’t) — ячейка под частями, через пунктир (20.12.2026) */
 
-/* ── Тёмная тема (21.12.2026): то, что не сводится к токенам ── */
-[data-mode="dark"] .nav { background: color-mix(in srgb, var(--bg-surface) 70%, transparent); border-color: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 12px 32px rgba(0, 0, 0, .5); }
-[data-mode="dark"] .toast--top { box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
-[data-mode="dark"] .toast--action { box-shadow: 0 24px 90px 24px rgba(0, 0, 0, .6), 0 6px 20px rgba(0, 0, 0, .4); }
-/* чёрные кнопки светлой темы (стрелки, круглые тёмные кнопки, связка «≈ синонимы», подсказка слова) — в тёмной не светлые, а приподнятые серые:
-   светлыми остаются только выбранное (чипы, галочки, прогресс) (21.12.2026) */
-[data-mode="dark"] .nav-arrow, [data-mode="dark"] .ib--dark, [data-mode="dark"] .btn--dark, [data-mode="dark"] .rel__chip, [data-mode="dark"] .word-pair__link, [data-mode="dark"] .word-tip { background: var(--bg-raised); color: var(--text-primary); }
-
-/* ── Тёмная тема по референсам (22.12.2026): чистый чёрный фон без пятен; карточки #1c1c1e с тонкой светлой обводкой
-   и лёгким бликом сверху; цвет — только в иконках (цветной квадрат 15 %) и акцентах; главная кнопка — лаймовая заливка ── */
+/* ── Тёмная тема: то, что не сводится к токенам (по референсам 22.12.2026; иконки, линии и тени — 24.12.2026) ──
+   Чистый чёрный фон без пятен. Теней нет: край карточек, полей и кнопок держит тонкая светлая обводка --edge, сверху лёгкий блик.
+   Серое на карточке светлее карточки (--bg-fill, --bg-plate), окна поверх страницы светлее карточек (--bg-pop).
+   Светлое — только выбранное, цвет — в иконках и акцентах, главная кнопка лаймовая. */
 [data-mode="dark"] .backdrop i { display: none; }
-[data-mode="dark"] .card:not(.rel__target):not(.danger-btn):not(.plan--year):not(.plan--month), [data-mode="dark"] .choice-row, [data-mode="dark"] .colls, [data-mode="dark"] .stat {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 55%), var(--bg-surface);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
-/* «Подборки» / «Грамматика» / «Времена»: строка нейтральная, цвет — в квадрате иконки */
+/* карточки */
+[data-mode="dark"] :is(.card:not(.rel__target, .danger-btn, .plan--year, .plan--month, .time-pop), .choice-row, .stat) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 55%), var(--bg-surface); box-shadow: inset 0 0 0 1px var(--edge); }
+[data-mode="dark"] :is(.choice-row, .colls) { --rim: var(--edge); }
+[data-mode="dark"] .colls { background: var(--bg-surface); }
+[data-mode="dark"] :is(.seg, .search, .filter-btn, .course-chip, .ib--glass) { box-shadow: inset 0 0 0 1px var(--edge); }
+/* окна поверх страницы */
+[data-mode="dark"] :is(.fmenu, .time-pop, .toast--top) { --bg-surface-3: #3e3e41; --border-muted: #3e3e41; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 16px 48px rgba(0, 0, 0, .6); }
+[data-mode="dark"] .time-pop { background: var(--bg-pop); }
+[data-mode="dark"] .toast--action { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 24px 90px 24px rgba(0, 0, 0, .7); }
+[data-mode="dark"] .word-tip { background: #3e3e41; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+[data-mode="dark"] :is(.sheet, .quiz-sheet) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+/* кнопки: чёрные светлой темы — приподнятые серые, ответы и стрелки — с бликом; обводка одна */
+[data-mode="dark"] :is(.ib--dark, .btn--dark, .rel__chip, .word-pair__link) { background: var(--bg-raised); color: var(--text-primary); }
+[data-mode="dark"] :is(.nav-arrow, .btn--secondary, .dopt:not(.dopt--correct, .dopt--wrong, .dopt--dim)) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)) border-box, var(--bg-surface); border: 1px solid rgba(255, 255, 255, .1); color: var(--text-primary); }
+[data-mode="dark"] .btn--cta { background: var(--bg-accent); color: var(--text-on-accent); }
+[data-mode="dark"] .btn--cta .btn__circle { background: #111113; color: var(--bg-accent); }
+/* контур невыбранного — приглушённый */
+[data-mode="dark"] .choice-row .ib--outline { border-color: rgba(255, 255, 255, .16); }
+[data-mode="dark"] :is(.aspect-chip:not(.is-on), .tile__go) { border-color: rgba(255, 255, 255, .28); }
+/* цветные квадраты иконок: «Практика» — цвет раздела, «Профиль» — розовый */
 [data-mode="dark"] .choice-row .ib--white { --tone: #c4b5fd; background: color-mix(in srgb, var(--tone) 16%, transparent); color: var(--tone); border-radius: 14px; }
 [data-mode="dark"] .choice-row--sky .ib--white { --tone: #93c5fd; }
 [data-mode="dark"] .choice-row--pink .ib--white { --tone: #f9a8d4; }
-[data-mode="dark"] .choice-row .ib--outline { border-color: rgba(255, 255, 255, .16); }
 [data-mode="dark"] .choice-row__text .t-label-13 { color: var(--text-secondary); }
-/* главная кнопка — лаймовая, круг со стрелкой — тёмный */
-[data-mode="dark"] .btn--cta { background: var(--bg-accent); color: var(--text-on-accent); }
-[data-mode="dark"] .btn--cta .btn__circle { background: #111113; color: var(--bg-accent); }
-/* кнопки ответов, стрелки, вторичные кнопки — тёмные с бликом и обводкой */
-[data-mode="dark"] .nav-arrow, [data-mode="dark"] .btn--secondary, [data-mode="dark"] .dopt:not(.dopt--correct):not(.dopt--wrong):not(.dopt--sel) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)), var(--bg-surface); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); color: var(--text-primary); }
+[data-mode="dark"] .srow__icon { background: color-mix(in srgb, var(--nav-active) 16%, transparent); color: var(--nav-active); border-radius: 12px; }
+/* полоски уровней — яркие, как в светлой «Ленте»: приглушённые плашки на сером почти не видно */
+[data-mode="dark"] .level-bars { --level-a1: #a8e6bf; --level-a2: #c6b8ff; --level-b1: #ffc797; --level-b2: #ffb5e0; --level-c1: #aed6ff; --level-c2: #dcec72; }
 /* меню: тёмное стекло, у активной вкладки — пузырёк темнее фона, иконка розовая */
 [data-mode="dark"] { --nav-active-bg: #0b0b0c; }
-/* иконки в настройках — розовые квадраты 15 %, как акценты (по референсам) */
-[data-mode="dark"] .srow__icon { background: color-mix(in srgb, var(--nav-active) 16%, transparent); color: var(--nav-active); border-radius: 12px; }
-[data-mode="dark"] .level-bars__track { background: var(--bg-surface-3); }
+[data-mode="dark"] .nav { background: color-mix(in srgb, var(--bg-surface) 70%, transparent); border-color: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 12px 32px rgba(0, 0, 0, .5); }
 
 /* Пружинка сильнее (22.12.2026, просьба дизайнера): обычные кнопки без useSpringPress сжимаются заметнее (до 0,92–0,9)
    и отпускаются с перелётом — переход по transform с «отскоком» (cubic-bezier с перелётом), нажатие — быстро. */
@@ -875,7 +864,7 @@ button.card { width: 100%; text-align: left; }
 .tiles { margin-top: var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
 .tile { --tile: var(--tint-lavender); min-width: 0; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); padding: var(--space-16);
   border-radius: var(--radius-24); background: var(--tile); color: var(--text-primary); text-align: left; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 7%, transparent); }
-.tile--sky { --tile: var(--tint-sky); } .tile--mint { --tile: var(--tint-mint); } .tile--peach { --tile: var(--tint-peach); } .tile--pink { --tile: var(--tint-pink); }
+.tile--sky { --tile: var(--tint-sky); } .tile--mint { --tile: var(--tint-mint); } .tile--peach { --tile: var(--tint-peach); } .tile--pink { --tile: var(--tint-pink); } .tile--coral { --tile: var(--tint-coral); }
 .tile[data-level="A1"] { --tile: var(--level-a1); } .tile[data-level="A2"] { --tile: var(--level-a2); } .tile[data-level="B1"] { --tile: var(--level-b1); }
 .tile[data-level="B2"] { --tile: var(--level-b2); } .tile[data-level="C1"] { --tile: var(--level-c1); } .tile[data-level="C2"] { --tile: var(--level-c2); }
 .tile--act { --tile: var(--bg-inverse); color: var(--text-on-inverse); box-shadow: none; }
@@ -907,8 +896,8 @@ button.card { width: 100%; text-align: left; }
 .colls-wrap .choice-row.is-open + .colls { border-top-left-radius: 0; border-top-right-radius: 0; }
 .colls { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-16); border-radius: var(--radius-24); background: var(--tint-lavender); }
 .colls--sky { background: var(--tint-sky); } /* «Граматика» раскрыта — голубая, как её строка */
-:root:not([data-mode="dark"]) .colls-wrap .choice-row.is-open { box-shadow: inset 0 1px 0 var(--rim), inset 1px 0 0 var(--rim), inset -1px 0 0 var(--rim); }
-:root:not([data-mode="dark"]) .colls-wrap .choice-row.is-open + .colls { box-shadow: inset 0 -1px 0 var(--rim), inset 1px 0 0 var(--rim), inset -1px 0 0 var(--rim); }
+.colls-wrap .choice-row.is-open { box-shadow: inset 0 1px 0 var(--rim), inset 1px 0 0 var(--rim), inset -1px 0 0 var(--rim); }
+.colls-wrap .choice-row.is-open + .colls { box-shadow: inset 0 -1px 0 var(--rim), inset 1px 0 0 var(--rim), inset -1px 0 0 var(--rim); }
 .coll-list { padding: 0; border-radius: var(--radius-16); overflow: hidden; box-shadow: none; }   /* все темы на одной белой карточке, скругление 16 (макет 2.1c дизайнера, 25.11.2026) */
 .coll-block { padding: 0; }
 .coll-block + .coll-block { position: relative; }
@@ -923,7 +912,6 @@ button.card { width: 100%; text-align: left; }
 .coll-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
 .chev-ib:active, .learn-arrow:active { transform: none; }
 .learn-arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-cta-circle); color: var(--text-on-cta-circle); }   /* сжатие рисует пружинка (SpringButton, 11.12.2026) */
-[data-mode="dark"] .colls-wrap .choice-row.is-open + .colls { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
 
 /* Список темы или уровня (23.12.2026, Figma 2.1f, 2.1g): слева кольцо прогресса 32, название 16, подпись 14 */
 .topic-list { padding: var(--space-4) var(--space-16); box-shadow: none; }

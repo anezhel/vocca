@@ -13,4 +13,5 @@ const FLAGS = {
 };
 
 // Флаг курса: у английского — по варианту (США / Британия). Нет рисунка — серый круг.
-export const Flag = ({ course, size, variant }) => html`<svg class="flag" width=${size} height=${size} viewBox="0 0 36 36" fill="none" aria-hidden="true">${FLAGS[variant || (variantOf(course) || {}).id] || FLAGS[course.id]}</svg>`;
+// label — если рядом нет подписи: что прочитает VoiceOver
+export const Flag = ({ course, size, variant, label }) => html`<svg class="flag" width=${size} height=${size} viewBox="0 0 36 36" fill="none" ...${label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' }}>${FLAGS[variant || (variantOf(course) || {}).id] || FLAGS[course.id]}</svg>`;

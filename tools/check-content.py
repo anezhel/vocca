@@ -74,6 +74,17 @@ def english(path, n, name, r):
             warn(path, n, f'«{name}»: в {k[:-2]}en другое число строк (¶), чем в {k}')
 
 
+def gaps(path, n, name, r, ex, fakes):
+    """Тест — предложения с пропуском (24.12.2026): в каждом примере выделен ответ, среди неверных вариантов его нет"""
+    marks = [m.lower() for m in re.findall(r'\[([^\]]+)\]', r.get(ex) or '')]
+    if r.get(ex) and not marks:
+        warn(path, n, f'«{name}»: в {ex} выдели [слово] — без этого не будет задания в тесте')
+    wrong = [x.strip() for x in (r.get(fakes) or '').split(',') if x.strip()]
+    if wrong and (not 2 <= len(wrong) <= 3 or len({x.lower() for x in wrong}) < len(wrong) or any(x.lower() in marks for x in wrong)):
+        warn(path, n, f'«{name}»: в {fakes} нужно 2–3 разных неверных варианта, без самого ответа')
+    return marks, wrong
+
+
 for lang in sorted(os.listdir(CONTENT)):
     folder = os.path.join(CONTENT, lang)
     if not os.path.isdir(folder):
@@ -110,6 +121,7 @@ for lang in sorted(os.listdir(CONTENT)):
             seen.setdefault(key, n)
             brackets(words, n, r)
             if has_en: english(words, n, r.get('word'), r)
+            for sfx in ('', '2', '3', '4'): gaps(words, n, r.get('word'), r, 'example' + sfx, '')
             # грамматика примеров (решение дизайнера, 05.12.2026): у слова уровня из RULE_LEVELS каждый пример — на правиле того же уровня
             if lang == 'en' and r.get('level') in RULE_LEVELS:
                 for sfx in ('', '2', '3', '4'):
@@ -130,15 +142,32 @@ for lang in sorted(os.listdir(CONTENT)):
             if lv in OWN_SHARE and abs(100 * tot / (tot + lower.get(lv, 0)) - OWN_SHARE[lv]) > 5:
                 warn(words, 0, f'{lv}: правил своего уровня {100 * tot / (tot + lower.get(lv, 0)):.0f}% (цель {OWN_SHARE[lv]}% ±5)')
     gdir = os.path.join(folder, 'groups')
+    # тест по грамматике: правило → предложения с пропуском
+    path = os.path.join(folder, 'rule-test.tsv')
+    tests = {}
+    for n, r in table(path)[1]:
+        brackets(path, n, r)
+        marks, wrong = gaps(path, n, r.get('rule'), r, 'ex', 'fakes')
+        if len(marks) != 1 or not wrong or not (r.get('ex_uk') and r.get('ex_ru')):
+            warn(path, n, f'«{r.get("rule")}»: нужны предложение с одним [ответом], неверные варианты и перевод')
+        if has_en: english(path, n, r.get('rule'), r)
+        tests[r.get('rule')] = tests.get(r.get('rule'), 0) + 1
+    print(f'  rule-test.tsv: {sum(tests.values())} предложений')
     for f in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
         if not f.endswith('.tsv'):
             continue
         path = os.path.join(gdir, f)
         head, rows = table(path)
+        if 'name' in head:   # в раунде теста 10 заданий
+            some = [tests.pop(r['name'], 0) for _, r in rows]
+            if sum(some) < 10 or min(some) < 3:
+                warn(path, 0, f'в rule-test.tsv мало предложений по этой теме: {some} — нужно 10 на тему и 3 на правило')
         note_cols = ('note_uk', 'note_ru') + (('note_en',) if has_en else ())
         for n, r in rows:
             brackets(path, n, r)
             if has_en: english(path, n, r.get('word') or r.get('name'), r)
+            if 'word' in head:
+                for i in range(1, MAX_EX + 1): gaps(path, n, r.get('word'), r, f'ex{i}', f'fakes{i}')
             if 'name' in head:
                 # правило грамматики (rule.js): название, уровень, перевод, «Коли вживаємо», хотя бы одна формула и пример
                 if r.get('level') not in LEVELS:
@@ -191,6 +220,20 @@ for lang in sorted(os.listdir(CONTENT)):
                         if miss:
                             warn(path, n, f'«{r.get("word")}»: у {col} не названо {", ".join(miss)}')
         print(f'  groups/{f}: {len(rows)} строк')
+
+    for name in tests:
+        warn(os.path.join(folder, 'rule-test.tsv'), 0, f'нет правила «{name}»')
+
+# Пояснения «Грамматика» (en/grammar.tsv): есть у каждого примера обеих версий и не противоречат правилу, на котором он построен (24.12.2026)
+import fix as gram
+GP = os.path.join(CONTENT, 'en', 'grammar.tsv')
+notes = {l.split('\t')[0]: (n, l.split('\t')[1]) for n, l in enumerate(open(GP, encoding='utf-8').read().split('\n'), 1) if '\t' in l and not l.startswith(('#', 'key\t'))}
+for k, (sent, rule) in gram.S.items():
+    if k not in notes:
+        warn(GP, 0, f'нет пояснения к примеру «{sent}» — разметь (tools/gram/run.py или own.txt) и запусти tools/gram/fix.py')
+    elif ';'.join(gram.fix(sent, rule, (gram.OWN.get(k) or notes[k][1]).split(';'))) != notes[k][1]:
+        warn(GP, notes[k][0], f'пояснение к «{sent}» не обновлено — запусти tools/gram/fix.py')
+print(f'  пояснения «Грамматика»: {len(gram.S)} примеров')
 
 print('Всё в порядке' if not problems else f'Найдено замечаний: {problems}')
 sys.exit(1 if problems else 0)

@@ -7,7 +7,7 @@ import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { learnedStats } from '../core/stats.js';
-import { Screen, Title, TopBar, SettingsRow, ConfirmSheet, Button, Icon, cx } from '../ui/kit.js';
+import { Screen, Title, TopBar, SettingsRow, ConfirmSheet, Button, Icon, Overline, asText, cx } from '../ui/kit.js';
 import { Wheel, asksTr } from './onboarding.js';
 import { KINDS } from './word-menu.js';
 import { Flag } from '../ui/flags.js';
@@ -94,7 +94,7 @@ export function Settings({ course, route, go, toast }) {
     ${!tts.has(ttsLang(course)) && html`<p class="t-label-13 muted pad-x">${t('settings.noVoice', { lang: L(course.ofLang) })}</p>`}
     ${SECTIONS.map(([name, rows]) => {
       const items = rows.map(row).filter(Boolean);
-      return items.length ? html`<div class="t-overline overline">${t('settings.' + name)}</div><div class="card settings-card">${items}</div>` : null;
+      return items.length ? html`<${Overline}>${t('settings.' + name)}</${Overline}><div class="card settings-card">${items}</div>` : null;
     })}
     <button class="card danger-btn t-label-16-regular" onClick=${() => setOpen('reset')}><${Icon} name="trash" size=${24} />${t('settings.reset')}</button>
     <p class="t-label-13 muted reset-note">${t('settings.resetNote')}</p>   ${'' /* что удаляет сброс (10.12.2026) */}
@@ -117,7 +117,7 @@ export function RelShow({ course, back }) {
   if (rest.length) blocks.push({ tp: null, items: rest });
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('settings.relShow')} />   ${'' /* H2 24 (29.11.2026), в строке с «Назад» (09.12.2026) */}
-    ${blocks.map(({ tp, items }) => html`${tp && html`<div class="t-overline overline">${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</div>`}
+    ${blocks.map(({ tp, items }) => html`${tp && html`<${Overline}>${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</${Overline}>`}
       <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="check" light
         on=${!hide.includes(g.id)} onClick=${() => flip(g.id, hide.includes(g.id))} />`)}</div>`)}
   </${Screen}>`;
@@ -169,12 +169,12 @@ export function PickPage({ course, route, back }) {
   const cur = r.get(s, p);
   const title = t('settings.' + r.id);
   return html`<${SubPage} title=${title} back=${back}>
-    ${r.id === 'appearance' && html`<div class="t-overline overline">${t('settings.colors')}</div>`}
+    ${r.id === 'appearance' && html`<${Overline}>${t('settings.colors')}</${Overline}>`}
     <div class="card settings-card">${r.pick(course).map((o) => html`<${SettingsRow} key=${o.value} title=${o.label} sub=${o.sub} trailing="check" on=${o.value === cur}
       onClick=${() => o.value !== cur && r.put(o.value)} />`)}</div>
     ${r.id === 'uiLang' && html`<p class="t-label-14 settings-note">${t('settings.systemNote')}</p>`}
     ${r.id === 'appearance' && html`<p class="t-label-14 settings-note">${t('settings.themeNote')}</p>
-      <div class="t-overline overline">${t('settings.viewTitle')}</div>
+      <${Overline}>${t('settings.viewTitle')}</${Overline}>
       <div class="card settings-card">${PRACTICE_VIEWS.map((v) => html`<${SettingsRow} key=${v} title=${t('settings.view.' + v)} sub=${t('settings.viewSub.' + v)} trailing="check"
         on=${v === practiceView()} onClick=${() => set((s) => { s.practice = v; })} />`)}</div>`}</${SubPage}>`;
 }
@@ -191,7 +191,7 @@ export function ReminderPage({ back }) {
   const setTime = (h, m) => put({ time: `${h}:${m}`, custom: `${h}:${m}` });
   return html`<${SubPage} title=${t('settings.reminders')} back=${back}>
     <div class="card settings-card"><${SettingsRow} icon="bell" title=${t('reminder.daily')} trailing="toggle" on=${r.on} onToggle=${(v) => { put({ on: v }); if (!v) setOpen(false); }} /></div>
-    <div class="t-overline overline">${t('settings.reminderTime')}</div>
+    <${Overline}>${t('settings.reminderTime')}</${Overline}>
     <div class=${cx('card settings-card time-card', !r.on && 'is-dim')}>
       <div class="srow"><span class="ib ib--grey srow__icon" style="--ib:40px"><${Icon} name="clock" size=${20} /></span>
         <span class="srow__text"><span class="t-label-16-regular">${t('reminder.time')}</span></span>
@@ -215,7 +215,7 @@ export function ReportPage({ course, back, toast }) {
     toast && toast(t('menu.reportDone')); fromSub = true; back();
   };
   return html`<${SubPage} title=${t('settings.report')} back=${back}>
-    <div class="t-overline overline">${t('menu.reportTitle')}</div>
+    <${Overline}>${t('menu.reportTitle')}</${Overline}>
     <div class="card settings-card">${KINDS.map((k) => html`<${SettingsRow} key=${k} title=${t('menu.k_' + k)} trailing="check" on=${kind === k} onClick=${() => setKind(k)} />`)}</div>
     <textarea class="card report-text report-text--page t-label-16" rows="3" placeholder=${t('menu.reportPh')} value=${text} onInput=${(e) => setText(e.target.value)}></textarea>
     <${Button} variant="dark" label=${t('menu.send')} onClick=${send} />
@@ -230,7 +230,7 @@ export function AboutPage({ back }) {
     <div class="about-hero"><img class="about-icon" src="icons/icon-192.png" alt="" width="96" height="96" />
       <div class="t-heading-h1 about-name">Lalis</div>
       <div class="t-label-16-regular about-tag">${t('settings.aboutTag')}</div></div>
-    <p class="t-body-16 about-intro">${bold(t('settings.aboutIntro'))}</p>
+    <p class="t-body-16 about-intro" ...${asText(t('settings.aboutIntro').replace(/\*\*/g, ''))}>${bold(t('settings.aboutIntro'))}</p>
     <div class="card card--pad about-feats">${ABOUT.map(([ic, k, tint]) => html`<div class="about-feat">
       <span class="about-feat__ico" style=${`background: var(--tint-${tint})`}><${Icon} name=${ic} size=${22} /></span>
       <div class="about-feat__text"><div class="t-label-16-strong">${t('settings.' + k)}</div><div class="t-label-14 muted">${t('settings.' + k + 'd')}</div></div></div>`)}</div>
@@ -255,7 +255,7 @@ function AccountBlock({ course, toast }) {
   const total = course.words.length, learned = learnedStats(course).inCourse;
   const v = total && learned ? (learned / total) * 100 : 0;
   const pct = v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`;
-  const courseCard = html`<div class="card lang-card"><span class="lang-card__flag"><${Flag} course=${course} size=${32} /></span>
+  const courseCard = html`<div class="card lang-card" ...${asText(`${course.name}: ${pct}`)}><span class="lang-card__flag"><${Flag} course=${course} size=${32} /></span>
     <span class="t-label-16-strong grow">${course.name}</span><span class="t-label-16-strong">${pct}</span></div>`;
   return html`<button class="account-row" onClick=${() => toast && toast(t('settings.accountSoon'))}>
       <span class="ib ib--grey" style="--ib:64px"><${Icon} name="user" size=${28} /></span>

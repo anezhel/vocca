@@ -9,7 +9,7 @@ import { getState } from '../core/store.js';
 import { startLesson, answer, reanswer, finishLesson, learnPrefs, levelsLeft } from '../core/session.js';
 import { wordById, ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Button, SpeakButton, LevelTag, Overline, Example, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines, BigWord } from '../ui/kit.js';
+import { Screen, TopBar, Button, SpeakButton, LevelTag, Overline, Example, markRegExp, ConfirmSheet, useSwipe, enterCls, cx, Icon, Note, hideTrCls, revealTr, TrLines, BigWord, Chip, asHead, textLang } from '../ui/kit.js';
 import { Ring } from '../groups/done.js';
 // Ссылка «Граматика» под примером — только у курса с грамматикой (у латышского её пока нет, 11.12.2026)
 const gramOn = () => !!getCourse(getState().course).grammar;
@@ -107,7 +107,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
   const ownEx = !verb && w.ex.length > 0;
   // «Пояснення слова» — после всех примеров, перед «У чому різниця» (решение дизайнера, 25.11.2026; раньше — сразу после карточек слова)
   const def = w.def && html`<div class="card card--lesson card--def"><${Overline}>${t('lesson.meaning')}</${Overline}>
-      ${w.def.en && html`<p class="t-body-16-medium">${w.def.en}</p>`}<p class="t-label-14 muted">${L(w.def)}</p></div>`;
+      ${w.def.en && html`<p class="t-body-16-medium" lang=${lang}>${w.def.en}</p>`}<p class="t-label-14 muted">${L(w.def)}</p></div>`;
   const relEx = rel.some((r) => r.ex.length > 0);
   // Нижний ряд (25.11.2026): ‹ · кнопка · › — как в добірках (макет 3.8): все 48, стрелки чёрные 72, кнопка лавандовая. Новое слово: «Уже знаю» → Вивчено, › = начать учить (→ Важкі).
   // Повторение: «Вивчати знов» (RU «Учить снова»; было «Повернути у вивчення») → Важкі, › = помню (Важкі → Майже вивчені → Вивчено). Раньше: «Важко» · «Легко» · «Вивчено».
@@ -125,14 +125,14 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
     <div class="word-pair">
       <div class="card word-main">
         ${/* у нового слова рядом с уровнем подписи нет — только тег (решение дизайнера, 03.12.2026); у повторения «ПОВТОРЕННЯ» осталось */ ''}
-        <div class="word-main__top"><${LevelTag} lvl=${w.lvl} size="m" />${!isNew && html`<${Overline}>${t('lesson.cardReview')}</${Overline}>`}</div>
+        <div class="word-main__top"><${LevelTag} lvl=${w.lvl} size="m" />${!isNew && html`<${Overline} h=${0}>${t('lesson.cardReview')}</${Overline}>`}</div>
         <div class="new-head"><div class="new-head__text">
-          <${BigWord} text=${word.charAt(0).toUpperCase() + word.slice(1)} />
-          ${w.ipa && html`<div class="t-label-16-regular muted">/${w.ipa}/</div>`}</div>
+          <${BigWord} text=${word.charAt(0).toUpperCase() + word.slice(1)} h=${1} lang=${lang} />
+          ${w.ipa && html`<div class="t-label-16-regular muted" aria-hidden="true">/${w.ipa}/</div>`}</div>
           <${SpeakButton} text=${word} lang=${lang} /></div>
         <div class="t-translation-m tr"><${TrLines} text=${L(w.tr)} cap /></div>
       </div>
-      ${verb && html`<span class="word-pair__link t-label-12-medium">${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
+      ${verb && html`<span class="word-pair__link t-label-12-medium" ...${asHead(2)}>${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
       ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} w=${w.w} />`)}
     </div>
     <${Examples} w=${w} rel=${rel} verb=${verb && verb.ex.length > 0 ? verb : null} own=${ownEx ? exShown(w) : null} ownCard=${ownEx && !relEx} def=${def} />
@@ -197,9 +197,9 @@ export function relatedOf(course, w) {
 
 // chipFor — своя подпись для части слов добірки (числа: «родственные числа», а не «как читать»; 07.12.2026)
 const chipOf = (r, w) => (r.g.chipFor && r.g.chipFor.words.includes((w || '').toLowerCase()) ? r.g.chipFor.chip : r.g.chip);
-const RelCard = ({ r, lang, w }) => html`<span class="word-pair__link t-label-12-medium">${L(chipOf(r, w), { link: r.link })}</span>
+const RelCard = ({ r, lang, w }) => html`<span class="word-pair__link t-label-12-medium" ...${asHead(2)} lang=${textLang(L(chipOf(r, w), { link: r.link }))}><${Chip} text=${L(chipOf(r, w), { link: r.link })} /></span>
   <div class="card syn-card">${r.targets.map((s) => html`<div class="syn-row">${s.w && s.lvl && html`<span class="syn-row__lvl t-label-11" data-level=${s.lvl}>${s.lvl}</span>`}<div class="syn-row__text">
-    <span class="t-word-m">${s.w || L(s.tr)}</span>${s.w && s.ipa && html`<span class="t-label-14 muted">/${s.ipa}/</span>`}
+    <span class="t-word-m" lang=${s.w && lang}>${s.w || L(s.tr)}</span>${s.w && s.ipa && html`<span class="t-label-14 muted" aria-hidden="true">/${s.ipa}/</span>`}
     ${s.w && s.tr && L(s.tr) && html`<span class="t-label-14 muted tr"><${TrLines} text=${L(s.tr)} /></span>`}</div>
     ${s.w && html`<${SpeakButton} text=${s.w} lang=${lang} />`}</div>`)}</div>`;
 
@@ -345,7 +345,7 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
   const eng = uiLang() === 'en' && notes.some((n) => n.en);   // пояснения на английском (латышский курс): строки целиком латиницей — не примеры
   const mainEx = ownCard ? own.map((e) => ({ e })) : ex.filter((x) => x.main);
   const groups = rel.map((r) => ({ r, ex: ex.filter((x) => !x.main && x.r === r) })).filter((g) => g.ex.length);
-  const card = (title, list, hlw, extra) => html`<div class="card card--lesson"><${Overline}>${title}</${Overline}>
+  const card = (title, list, hlw, extra) => html`<div class="card card--lesson"><${Overline} h=${3}>${title}</${Overline}>
     <div class="examples">${list.map(({ e }) => html`<${Example} ex=${e} hl=${hlw} gram=${gramOn()} />`)}</div></div>`;
   const cards = [
     verb && html`<${VerbExamplesCard} v=${verb} gram=${gramOn()} />`,

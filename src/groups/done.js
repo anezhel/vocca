@@ -3,21 +3,22 @@
 // «Продовжити вчити» (следующая порция), «Повторити» (эти же слова), «Повернутися» (к списку групп).
 import { html } from '../../lib/preact-htm.js';
 import { t, pn } from '../i18n/index.js';
-import { Screen, Button } from '../ui/kit.js';
+import { Screen, Button, asText } from '../ui/kit.js';
 
 // Кольцо прогресса: лаймовая дорожка, чёрная дуга от верха по часовой, точка на конце дуги
 export function Ring({ value, total, caption, size = 240, stroke = 10, cls }) {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r, mid = size / 2;
   const f = total ? Math.min(1, value / total) : 0;
   const a = -Math.PI / 2 + 2 * Math.PI * f;
-  return html`<div class=${'ring' + (cls ? ' ' + cls : '')} style=${`--ring:${size}px`}>
+  const text = caption || t('groups.ofInGroup', { n: total });
+  return html`<div class=${'ring' + (cls ? ' ' + cls : '')} style=${`--ring:${size}px`} ...${asText(`${value} ${text}`)}>
     <svg viewBox=${`0 0 ${size} ${size}`} width=${size} height=${size} aria-hidden="true">
       <circle class="ring__track" cx=${mid} cy=${mid} r=${r} stroke-width=${stroke} fill="none" />
       <circle class="ring__bar" cx=${mid} cy=${mid} r=${r} stroke-width=${stroke} fill="none"
         stroke-dasharray=${`${c * f} ${c}`} transform=${`rotate(-90 ${mid} ${mid})`} />
       ${f > 0 && f < 1 && html`<circle class="ring__dot" cx=${mid + r * Math.cos(a)} cy=${mid + r * Math.sin(a)} r="11" />`}
     </svg>
-    <div class="ring__mid"><div class="t-number-xl">${value}</div><div class="t-label-15 muted">${caption || t('groups.ofInGroup', { n: total })}</div></div>
+    <div class="ring__mid"><div class="t-number-xl">${value}</div><div class="t-label-15 muted">${text}</div></div>
   </div>`;
 }
 

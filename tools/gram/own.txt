@@ -1,0 +1,115 @@
+# Предложения, которые analyze.py понял неверно (24.12.2026): предложение | коды. Читает tools/gram/fix.py.
+Rabbits love carrots. | PS:Rabbits:love:::Rabbits love;STAT:love
+We have never swum in the ocean. | PP:We:swum:::We have never swum;MK:perf:never;ART:the:ocean
+That guy dances really well. | PS3:That guy:dances:::That guy dances
+She types very quickly. | PS3:She:types:::She types
+She skis really fast. | PS3:She:skis:::She skis
+The waitress smiled at us kindly. | PAST:The waitress:smiled:smile:r:The waitress smiled;ART:the:waitress
+The kids enjoy doing crafts. | PS:The kids:enjoy:::The kids enjoy;GER:enjoy:doing;ART:the:kids
+The kids love giving hugs. | PS:The kids:love:::The kids love;STAT:love;GER:love:giving;ART:the:kids
+Every season, for example, the menu changes. | PS3:the menu:changes:::the menu changes;MK:habit:every season;ART:the:menu
+Rarely have we read such an intriguing story. | PP:we:read:::have we read;ART:an:intriguing story
+You needn't use such colloquial words in an essay. | ART:an:essay
+The growing disparity between rich and poor worries economists. | PS3:disparity:worries:::disparity between rich and poor worries;ART:the:disparity
+The kids love collecting shells on the beach. | PS:The kids:love:::The kids love;STAT:love;GER:love:collecting;ART:the:kids;ART:the:beach
+Rarely do the photos correspond to reality. | MK:habit:rarely;ART:the:photos
+The data, moreover, refute his claim. | PS:The data:refute:::The data, moreover, refute;ART:the:data
+Of the old castle, only a remnant remains. | PS3:a remnant:remains:::a remnant remains;ART:the:castle;ART:a:remnant
+We like rustic chairs more than the modern ones. | PS:We:like:::We like;STAT:like;CMP:more;ART:the:ones
+Swimming builds strength. | PS3:Swimming:builds:::Swimming builds
+First and foremost, stay calm. | IMP:stay:
+Has the post come yet? | PP:the post:come:::Has the post come;MK:perf:yet;ART:the:post
+Lay the book on the table. | IMP:Lay:;ART:the:book;ART:the:table
+I enjoy cooking for friends. | PS:I:enjoy:::I enjoy;GER:enjoy:cooking
+Oh, speak of the devil! | IMP:speak:;ART:the:devil
+Tomatoes grow well here. | PS:Tomatoes:grow:::Tomatoes grow
+The phone rang at midnight. | PAST:The phone:rang:ring:i:The phone rang;ART:the:phone
+A mosquito bit me. | PAST:A mosquito:bit:bite:i:A mosquito bit;ART:a:mosquito
+Cats hide under the bed. | PS:Cats:hide:::Cats hide;ART:the:bed
+The book has lain on the shelf for years. | PP:The book:lain:::The book has lain;MK:perf:for years;ART:the:book;ART:the:shelf
+Spread butter on the bread. | IMP:Spread:;ART:the:bread
+The road bent to the left. | PAST:The road:bent:bend:i:The road bent;ART:the:road;ART:the:left
+Wet clothes cling to your body. | PS:Wet clothes:cling:::Wet clothes cling
+The child clung to her mother. | PAST:The child:clung:cling:i:The child clung;ART:the:child
+The dress fit perfectly. | PAST:The dress:fit:fit:i:The dress fit;ART:the:dress
+This coat has always fit me well. | PP:This coat:fit:::This coat has always fit
+First, wash your hands. | IMP:wash:
+Then cut the bread. | IMP:cut:;ART:the:bread
+Finally, add the salt. | IMP:add:;ART:the:salt
+Just do your best! | IMP:do:
+Their refusal to pay surprised us. | PAST:Their refusal:surprised:surprise:r:Their refusal to pay surprised
+Back up your files every week. | IMP:Back:
+Lay out the cards on the table. | IMP:Lay:;ART:the:cards;ART:the:table
+Just shut up and listen! | IMP:shut:
+Hand in your essays on Monday. | IMP:Hand:
+Lay the baby on the bed. | IMP:Lay:;ART:the:baby;ART:the:bed
+Stick to the plan. | IMP:Stick:;ART:the:plan
+My left foot hurts. | PS3:My left foot:hurts:::My left foot hurts
+Focus on your goals. | IMP:Focus:
+First eat, then play. | IMP:eat:
+Breathe slowly. | IMP:Breathe:
+Hey, wait for me! | IMP:wait:
+Bye! Call me. | IMP:Call:
+Turn left at the corner. | IMP:Turn:;ART:the:corner
+Turn left at the bank. | IMP:Turn:;ART:the:bank
+If he hadn't inherited the house, he would have had to rent. | C3;ART:the:house
+If he had walked closer to the cliff, he would have fallen. | C3;ART:the:cliff
+Does the job entail travel? We think so. | PS_DO:the job:does:entail:q:Does the job entail;PS:We:think:::We think;ART:the:job
+She's hardworking and used to long days. | BE:She:'s:::She's
+Rarely had the child taken even a tentative step towards the water. | PASTP:the child:taken:::had the child taken;ART:the:child;ART:a:step;ART:the:water
+Hardly had the sun's first beam appeared when the birds started singing. | PASTP:beam:appeared:::first beam appeared;PAST:the birds:started:start:r:the birds started;GER:started:singing;POSS:sun;ART:the:birds
+Hardly had the first ray of light appeared when we set off. | PASTP:ray:appeared:::ray of light appeared;PAST:we:set:set:i:we set;ART:the:ray
+Hardly had she walked onto the stage when she stumbled. | PASTP:she:walked:::had she walked;PAST:she:stumbled:stumble:r:she stumbled;ART:the:stage
+Never before had the king proclaimed such a law. | PASTP:the king:proclaimed:::had the king proclaimed;ART:the:king;ART:a:law
+Rarely had we heard such a perfunctory apology. | PASTP:we:heard:::had we heard;ART:a:perfunctory apology
+Never had the answer been so unequivocal. | PASTP:the answer:been:::had the answer been;ART:the:answer
+Never had the soldiers been in real combat before. | PASTP:the soldiers:been:::had the soldiers been;ART:the:soldiers
+Never had the students seen such a long equation. | PASTP:the students:seen:::had the students seen;ART:the:students;ART:a:long equation
+Never had the country been so rich as during her reign. | PASTP:the country:been:::had the country been;ART:the:country
+Never had the small team enjoyed such a triumph. | PASTP:the small team:enjoyed:::had the small team enjoyed;ART:the:team;ART:a:triumph
+Never had the villagers seen such a malevolent look. | PASTP:the villagers:seen:::had the villagers seen;ART:the:villagers;ART:a:look
+Seldom has an earthquake of this magnitude hit the city. | PP:an earthquake:hit:::hit the city;ART:an:earthquake;ART:the:city
+Rarely has a coach made such a clever tactical move. | PP:a coach:made:::has a coach made;ART:a:coach;ART:a:move
+Only when we read the note did the bewildering events make sense. | PAST:we:read:read:i:we read;ART:the:note;ART:the:events
+We're going to paint the kitchen yellow. | GOING:We:paint;ART:the:kitchen
+You'd better ask at the lost and found. | ART:the:lost and found
+The more people recycle, the bigger the impact. | PS:people:recycle:::people recycle;ART:the:impact
+Not once did the ministry reply to our letter. | ART:the:ministry
+We had the interior painted white. | PAST:We:had:have:i:We had;ART:the:interior
+We got the garden weeded while we were away. | PAST:We:got:get:i:We got;BE:we:were:::we were;ART:the:garden
+You can swim here, provided you keep the beach pristine. | MOD:can:swim:;PS:you:keep:::you keep;ART:the:beach
+She wishes she had done a master's degree. | PS3:She:wishes:::She wishes;STAT:wish;ART:a:master's degree
+We rent an apartment downtown. | PS:We:rent:::We rent;ART:an:apartment
+We ran into an old friend downtown. | PAST:We:ran:run:i:We ran;ART:an:old friend
+We had the wood split for the fire. | PAST:We:had:have:i:We had;ART:the:wood;ART:the:fire
+What time does the train arrive? | PS_DO:the train:does:arrive:q:does the train arrive;WH:what;ART:the:train
+We pre-ordered the game. | PAST:We:pre-ordered:pre-order:r:We pre-ordered;ART:the:game
+They wish they had worked overseas when they were young. | PS:They:wish:::They wish;STAT:wish
+Working in the aftermath of the flood, volunteers rebuilt homes. | PAST:volunteers:rebuilt:rebuild:i:volunteers rebuilt;ART:the:aftermath;ART:the:flood
+The trash can is too full. | BE:The trash can:is:::The trash can is;ART:the:trash can
+What we couldn't decipher was the last line. | BE::was:::was;ART:the:line
+Mind you, he's always been a bit of an enigma. | PP:he:been:::he's always been;QA:a bit;ART:an:enigma
+She's been on cloud nine since the wedding. | PP:She:been:::She's been;MK:perf:since;ART:the:wedding
+I take the bus to work. | PS:I:take:::I take;ART:the:bus
+How do you get to work? | PS_DO:you:do:get:q:do you get;WH:how
+She rides a bicycle to work. | PS3:She:rides:::She rides;ART:a:bicycle
+It had been getting increasingly difficult to find an apartment. | PASTPC:It:getting:::It had been getting;ART:an:apartment
+Seldom does a storm come without wind preceding it. | ART:a:storm
+I have some odds and ends to do. | PS:I:have:::I have
+He told a joke to break the ice. | PAST:He:told:tell:i:He told;ART:a:joke;ART:the:ice
+The actors said break a leg to each other. | PAST:The actors:said:say:i:The actors said;ART:the:actors;ART:a:leg
+Which sport do you like the most? | PS_DO:you:do:like:q:do you like;STAT:like;WH:which;SUP:most
+Not only does the program foster creativity, but it also builds confidence. | PS3:it:builds:::it also builds;ART:the:program
+Never does she cease to amaze us. | MK:habit:never;INF:cease:amaze
+Under no circumstances is smoking allowed here — it's prohibited. | PASS_PRES:allowed
+Rarely does his calm demeanor change. | MK:habit:rarely
+Never have these tires lost their grip on the road. | PP:these tires:lost:::have these tires lost;ART:the:road
+Only after the elections did the political turmoil end. | ART:the:elections;ART:the:turmoil
+Her brother is single and doesn't want a family yet. | BE:Her brother:is:::Her brother is;PS_DO:her brother:does:want:n:doesn't want;STAT:want;ART:a:family
+Tom, who was convinced he was right, didn't listen. | BE:who:was:::who was;PAST_DO:Tom:listen:n::didn't listen;REL:who
+Do you mind if I open the window? | PS_DO:you:do:mind:q:Do you mind;STAT:mind;ART:the:window
+Be wary of strangers online, otherwise you may be cheated. | IMP:Be:;PASS_MOD:cheated:may
+He hasn't been eating much — he's lost his appetite. | PPC:He:eating:::He hasn't been eating;PP:he:lost:::he's lost
+“We're tired.” → They said they were tired. | PAST:They:said:say:i:They said;BE:they:were:::they were
+They got married last year. | PAST:They:got:get:i:They got;MK:past:last year
+Be careful, don't break the glass. | IMP:Be:;ART:the:glass

@@ -10,6 +10,8 @@
 //   'rule'      — правило грамматики: времена, условные предложения (3.15, 3.16) — src/groups/rule.js; kind — подпись над названием
 // chip — подпись-связка между карточками, examples / note — заголовки блоков «Порівняй» и пояснения.
 
+import also from './also.js';
+
 export default {
   id: 'en',
   code: 'EN',
@@ -18,7 +20,7 @@ export default {
   grammar: true,                                        // есть «Граматика» и «Часи» (у латышского пока нет — блоки и ссылка «Граматика» скрыты)
   inLang: { uk: 'англійською', ru: 'по-английски', en: 'in English' },   // «Згадай англійською»
   ofLang: { uk: 'англійської', ru: 'английского', en: 'English' },    // «твій рівень англійської»
-  files: { words: 'words.tsv' },
+  files: { words: 'words.tsv', tests: 'rule-test.tsv' }, also,
 
   // Вариант английского (Настройки → «Англійська · вимова й слова»). tts — голос телефона для озвучки.
   variants: [
@@ -84,7 +86,7 @@ export default {
     { id: 'advanced-inversion', section: 'grammar', title: { uk: 'Advanced Inversion', ru: 'Advanced Inversion' }, tr: { uk: 'Складна інверсія', ru: 'Сложная инверсия', en: 'Advanced inversion' }, tabs: ['So / Such', 'Only'], list: 'items' },
     { id: 'ellipsis', section: 'grammar', title: { uk: 'Ellipsis & Substitution', ru: 'Ellipsis & Substitution' }, tr: { uk: 'Пропуск і заміна слів', ru: 'Пропуск и замена слов', en: 'Leaving out and replacing words' }, tabs: ['Substitution', 'Ellipsis'], list: 'items' },
     { id: 'fronting', section: 'grammar', title: { uk: 'Fronting', ru: 'Fronting' }, tr: { uk: 'Винесення на початок речення', ru: 'Вынос в начало предложения', en: 'Moving to the front' }, tabs: ['Fronting', 'As'], list: 'items' },
-    { id: 'nominalisation', section: 'grammar', title: { uk: 'Nominalisation', ru: 'Nominalisation' }, tr: { uk: 'Іменник замість дієслова', ru: 'Существительное вместо глагола', en: 'Noun instead of a verb' }, tabs: ['Nominalisation', 'The fact that'], list: 'items' },
+    { id: 'nominalisation', section: 'grammar', title: { uk: 'Nominalization', ru: 'Nominalization' }, tr: { uk: 'Іменник замість дієслова', ru: 'Существительное вместо глагола', en: 'Noun instead of a verb' }, tabs: ['Nominalization', 'The fact that'], list: 'items' },
     { id: 'advanced-modals', section: 'grammar', title: { uk: 'Advanced Modals', ru: 'Advanced Modals' }, tr: { uk: 'Складні модальні конструкції', ru: 'Сложные модальные конструкции', en: 'Advanced modal structures' }, tabs: ['Needn’t have', 'Be to'], list: 'items' },
     { id: 'discourse', section: 'grammar', title: { uk: 'Discourse Markers', ru: 'Discourse Markers' }, tr: { uk: 'Слова-зв’язки в мовленні', ru: 'Слова-связки в речи', en: 'Linking words in speech' }, tabs: ['Spoken', 'Formal'], list: 'items' },
     { id: 'implied-conditionals', section: 'grammar', title: { uk: 'Implied Conditionals', ru: 'Implied Conditionals' }, tr: { uk: 'Приховані умови', ru: 'Скрытые условия', en: 'Hidden conditions' }, tabs: ['But for', 'Otherwise'], list: 'items' },

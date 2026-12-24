@@ -6,6 +6,7 @@ export default {
     continue: 'Continue', close: 'Close', back: 'Back',
     soon: 'Soon', cancel: 'Cancel', listen: 'Listen', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
     more: 'Show more',
+    card: 'Card {n} of {t}', step: 'Step {n} of {t}',   // что читает VoiceOver вместо линии прогресса
   },
   levels: {
     all: 'All levels', many: 'You can pick several levels.',
@@ -77,6 +78,7 @@ export default {
     filter: 'Filter', statusHead: 'Status', levelHead: 'Level', posHead: 'Part of speech', allLevels: 'All levels', allPos: 'All parts of speech',
     posGroup: { noun: 'Nouns', verb: 'Verbs', adj: 'Adjectives', adv: 'Adverbs', other: 'Other' },
     posShort: { noun: 'n.', verb: 'v.', adj: 'adj.', adv: 'adv.', prep: 'prep.', conj: 'conj.', pron: 'pron.', num: 'num.', number: 'num.', det: 'det.', int: 'interj.', phr: 'phrase' },
+    posFull: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', conj: 'conjunction', pron: 'pronoun', num: 'number', number: 'number', det: 'determiner', int: 'interjection', phr: 'phrase' },   // для VoiceOver
     title: 'Words', all: 'All', learning: 'Learning', learned: 'Learned', fresh: 'New',
     empty: 'Nothing here yet', search: 'Search for a word', clearSearch: 'Clear search', notFound: 'Nothing found for “{q}”', returnToLearning: 'Back to new', returned: '{w} — back in new', examples: 'Examples',
     returnText: 'The word is learned and no longer shown. Move it back to new? It will appear in lessons again.',
@@ -95,9 +97,9 @@ export default {
     reset: 'Reset progress', resetTitle: 'Reset progress?', resetText: 'Learned words, completed collections and test results of this course will be deleted, and setup will start from the first step. This can’t be undone.',
     resetYes: 'Reset', version: 'Lalis {v} · free version', noVoice: 'There is no voice for {lang} on this device — words will have no sound.',
   },
-  nav: { today: 'Practice', stats: 'Progress', words: 'Words', groups: 'Groups', settings: 'Profile' },
+  nav: { label: 'Menu', today: 'Practice', stats: 'Progress', words: 'Words', groups: 'Groups', settings: 'Profile' },
   error: 'Couldn’t load the words. Check your internet connection and try again.', retry: 'Try again', loadingNote: 'Loading the words. It takes this long only the first time.',
-  grammar: { scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
+  grammar: { wrong: 'Wrong', right: 'Right', scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
   pl: {
     collections: ['collection', 'collections', 'collections'], topics: ['topic', 'topics', 'topics'],
     rules: ['rule', 'rules', 'rules'],

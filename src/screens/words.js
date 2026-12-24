@@ -3,11 +3,11 @@
 // В строках нет меток статуса: звук и стрелка с примерами; у выученных — «Повернути у вивчення».
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { LEVELS, exShown } from '../content/index.js';
-import { t, L } from '../i18n/index.js';
+import { t, L, pn } from '../i18n/index.js';
 import { progress } from '../core/store.js';
 import { status } from '../core/srs.js';
 import { ttsLang, returnToLearning } from '../core/words.js';
-import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines, BigWord } from '../ui/kit.js';
+import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines, BigWord, asHead, useDialog } from '../ui/kit.js';
 
 const PAGE = 60;
 
@@ -100,7 +100,7 @@ export function Words({ course, toast }) {
   };
   const tog = (l) => { setLevels(l === 'all' ? [] : levels.includes(l) ? levels.filter((x) => x !== l) : [...levels, l]); setShownN(PAGE); };
   const extra = levels.length + (pos !== 'all' ? 1 : 0);
-  const filterBtn = html`<button class="filter-btn t-label-16" aria-expanded=${menu} aria-label=${t('words.filter')} onClick=${() => setMenu(!menu)}>
+  const filterBtn = html`<button class="filter-btn t-label-16" aria-expanded=${menu} aria-label=${`${t('words.filter')}: ${[t('words.' + filter), ...levels, pos !== 'all' && t('words.posGroup')[pos]].filter(Boolean).join(', ')}`} onClick=${() => setMenu(!menu)}>
       <${Icon} name="filter" size=${20} /><span>${t('words.' + filter)}</span>${extra > 0 && html`<span class="filter-btn__n t-label-11">${extra}</span>`}</button>`;
   // Заголовок — просто «Слова» (без «5 818 слів у курсі»); фильтры свёрнуты в кнопку справа вверху (решение дизайнера, 10.12.2026; макеты 4.1, 4.1b)
   return html`<${Screen} cls="screen--tab screen--words" tone="words">
@@ -112,6 +112,7 @@ export function Words({ course, toast }) {
       onFilter=${(v) => { setFilter(v); setShownN(PAGE); }} onLevel=${tog} onPos=${(v) => { setPos(v); setShownN(PAGE); }} />`}
     <div class="words-search-slot" ref=${slotRef}><div class=${'words-search' + (pinned ? ' words-search--small' : '')}>
       <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} closeLabel=${t('common.close')} keepScroll /></div></div>
+    <p class="sr-only" role="status">${q && pn(list.length, 'words')}</p>
     <div class=${'word-list word-list--tight' + (q ? ' word-list--search' : '')}>${list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
       open=${open === w.id} onToggle=${() => setOpen(open === w.id ? null : w.id)}
       onReturn=${status(p.cards[w.id]) === 'learned' ? () => setAsk(w) : null} />`)
@@ -127,12 +128,12 @@ function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
   const word = w.w;
   return html`<div class=${cx('learned-row card', open && 'learned-row--open')}>
     <div class="learned-row__top" onClick=${onToggle}>
-      <div class="word-row__text word-row__text--cols"><${LevelTag} lvl=${w.lvl} />
-        <div class="word-row__body"><div class="word-row__head"><${BigWord} text=${word} cls="t-label-17 word-row__word" />${posShort(w.pos) && html`<span class="word-row__pos t-label-12 muted">${posShort(w.pos)}</span>`}</div>
+      <div class="word-row__text word-row__text--cols"><${LevelTag} lvl=${w.lvl} quiet />
+        <div class="word-row__body"><div class="word-row__head"><${BigWord} text=${word} cls="t-label-17 word-row__word" lang=${lang} />${posShort(w.pos) && html`<span class="word-row__pos t-label-12 muted" aria-hidden="true">${posShort(w.pos)}</span>`}</div>
         ${'' /* транскрипции в списке нет (решение дизайнера, 10.12.2026) — она есть в карточке слова в занятии */}
-        <div class="t-label-14 muted"><${TrLines} text=${L(w.tr)} /></div></div></div>
+        <div class="t-label-14 muted"><${TrLines} text=${L(w.tr)} say=${`${L(w.tr)}. ${posFull(w.pos)}, ${w.lvl}`} /></div></div></div>
       <${SpeakButton} text=${word} lang=${lang} />
-      <span class="ib ib--grey learned-row__chev" style="--ib:40px" role="button" aria-expanded=${open} aria-label=${t('words.examples')}><${Icon} name="chevron-down" size=${18} /></span>
+      <button class="ib ib--grey learned-row__chev" style="--ib:40px" aria-expanded=${open} aria-label=${`${t('words.examples')}: ${word}`}><${Icon} name="chevron-down" size=${18} /></button>
     </div>
     ${open && html`<div class="learned-row__body">
       ${w.ex.length > 0 && html`<div class="examples">${exShown(w).map((ex) => html`<${Example} ex=${ex} hl=${[w.w]} />`)}</div>`}
@@ -144,7 +145,7 @@ function ExpandRow({ course, w, lang, open, onToggle, onReturn }) {
 // Лист 04b: «Повернути у вивчення?»
 function ReturnSheet({ course, w, onClose, onYes }) {
   return html`<${Sheet} onClose=${onClose}>
-    <div class="sheet__head sheet__head--row"><div><div class="t-heading-h2">${w.w}</div><div class="t-label-15 muted">${L(w.tr)}</div></div>
+    <div class="sheet__head sheet__head--row"><div><div class="t-heading-h2" lang=${ttsLang(course)} ...${asHead(2)}>${w.w}</div><div class="t-label-15 muted">${L(w.tr)}</div></div>
       <${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} /></div>
     <p class="t-body-15 muted">${t('words.returnText')}</p>
     <${Button} variant="dark" label=${t('words.returnToLearning')} onClick=${onYes} />
@@ -155,20 +156,22 @@ function ReturnSheet({ course, w, onClose, onYes }) {
 const POS_GROUPS = ['noun', 'verb', 'adj', 'adv', 'other'];
 const posGroup = (p) => (['noun', 'verb', 'adj', 'adv'].includes(p) ? p : 'other');
 const posShort = (p) => (p && t('words.posShort')[p]) || '';
+const posFull = (p) => t('words.posFull')[p] || posShort(p);   // VoiceOver: «существительное», а не «сущ.»
 
 // Меню фильтров (макет 4.1b): под кнопкой справа, белое, скругление 24, тень. Статус — один; рівні — несколько («Усі рівні» сбрасывает);
 // частина мови — одна. Закрывается нажатием мимо меню.
 function FilterMenu({ top, filter, levels, pos, onFilter, onLevel, onPos, onClose }) {
   const item = (on, label, onClick) => html`<button class="fmenu__item t-label-16-regular" aria-pressed=${on} onClick=${onClick}>
     <span class="fmenu__check">${on && html`<${Icon} name="check" size=${18} />`}</span>${label}</button>`;
+  const ref = useDialog(onClose, false);
   return html`<div class="fmenu__dim" onClick=${onClose}></div>
-    <div class=${'fmenu' + (top ? ' fmenu--top' : '')} role="menu">
-      <div class="fmenu__head t-label-13 muted">${t('words.statusHead')}</div>
+    <div ref=${ref} class=${'fmenu' + (top ? ' fmenu--top' : '')} role="dialog" aria-modal="true">
+      <div class="fmenu__head t-label-13 muted" ...${asHead(2)}>${t('words.statusHead')}</div>
       ${['all', 'learned', 'fresh'].map((v) => item(filter === v, t('words.' + v), () => onFilter(v)))}
-      <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted">${t('words.levelHead')}</div>
+      <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted" ...${asHead(2)}>${t('words.levelHead')}</div>
       ${item(!levels.length, t('words.allLevels'), () => onLevel('all'))}
       ${LEVELS.map((l) => item(levels.includes(l), l, () => onLevel(l)))}
-      <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted">${t('words.posHead')}</div>
+      <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted" ...${asHead(2)}>${t('words.posHead')}</div>
       ${item(pos === 'all', t('words.allPos'), () => onPos('all'))}
       ${POS_GROUPS.map((g) => item(pos === g, t('words.posGroup')[g], () => onPos(g)))}
     </div>`;
