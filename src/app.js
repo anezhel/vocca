@@ -64,8 +64,8 @@ export function applyTheme() {
   document.documentElement.dataset.theme = th;
   document.documentElement.dataset.mode = th === 'aura-dark' ? 'dark' : 'light';
   try { localStorage.setItem('lalis:theme', th); } catch (e) { /* без хранилища — тема просто не запомнится до загрузки */ }
-  const canvas = getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim();
-  if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', canvas);
+  const page = getComputedStyle(document.documentElement).getPropertyValue('--bg-page').trim();
+  if (page) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', page);
 }
 
 export function App() {

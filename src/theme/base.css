@@ -2,7 +2,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  margin: 0; min-height: 100dvh; background: var(--bg-surface); color: var(--text-primary);
+  margin: 0; min-height: 100dvh; background: var(--bg-page); color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none;
 }
@@ -37,7 +37,7 @@ svg { flex: none; }
    Переход выше и плотнее (решение дизайнера, 26.11.2026): 56 над кнопками, к 30 % высоты уже 80 %, у верха кнопок — сплошной;
    раньше 28 и сплошной к 35 % — текст под кнопками было видно слишком ярко */
 .bottom-bar {
-  --bar-bg: var(--bg-surface);
+  --bar-bg: var(--bg-page);
   position: fixed; z-index: 20; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px;
   padding: var(--space-56, 56px) var(--layout-screen-x) calc(env(safe-area-inset-bottom) + 20px);
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bar-bg) 80%, transparent) 30%, var(--bar-bg) 42%);
@@ -96,6 +96,3 @@ svg { flex: none; }
 .loading { min-height: 100dvh; padding: 0 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
 .loading__bar { width: 96px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--bg-meter) 0 0) no-repeat var(--bg-surface-3); background-size: 40% 100%; animation: loading 1.1s ease-in-out infinite alternate; }
 @keyframes loading { from { background-position: 0 0; } to { background-position: 100% 0; } }
-
-/* Тёмная тема (21.12.2026): страница темнее карточек; пятна вверху — приглушённые */
-[data-mode="dark"] body { background: var(--bg-canvas); }

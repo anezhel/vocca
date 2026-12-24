@@ -500,7 +500,7 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
     setTip({ k, el, info: course.id === 'en' ? lookup(word, trLang(), atStart, ctx) : null });   // словарь форм есть только у английского
   };
   const view = tip && tip.info && html`<div class="word-tip t-label-14" ref=${tipRef} style="visibility:hidden">
-    ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? ` — ${tip.info.tr}` : ''}</div>`;
+    ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? (tip.info.tr[0] === '=' ? ' ' : ' — ') + tip.info.tr : ''}</div>`;
   return { box, active: tip ? tip.k : -1, onTap, view };
 }
 
