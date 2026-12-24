@@ -364,6 +364,8 @@ button.card { width: 100%; text-align: left; }
 .course-card .t-number-l { margin-bottom: var(--space-12); }
 .course-card--on { background: linear-gradient(160deg, var(--effect-glow-strong-2), var(--tint-peach) 110%); }
 .terms { text-align: center; }
+.terms__link { position: relative; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.terms__link::after { content: ""; position: absolute; inset: -14px -8px; }
 .seg--tabs { margin-bottom: var(--space-16); }
 .seg--time { margin-top: -13px; margin-bottom: -1px; }   /* от кнопки «закрыть» до переключателя 13 (было 26, 21.12.2026) */   /* «Часи»: время, под ним вид (12.12.2026) */
 /* «Часи»: вид — контурные кнопки 40 с полями 16, полные названия; ряд листается вбок до краёв экрана (12.12.2026, Figma 3.15b) */
@@ -574,7 +576,7 @@ button.card { width: 100%; text-align: left; }
 .opt-list.is-dim { opacity: .45; }
 .opt-row { width: 100%; min-height: 72px; display: flex; align-items: center; gap: var(--space-14); padding: var(--space-12) var(--space-16) var(--space-12) var(--space-20); border-radius: var(--radius-24); text-align: left; }
 .opt-row:disabled { cursor: default; }
-.opt-row__big { width: 96px; flex: none; display: flex; flex-direction: column; }
+.opt-row__big { width: 50px; flex: none; display: flex; flex-direction: column; }
 .opt-row__big .t-number-m { line-height: 1; }
 .opt-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ob-hint { margin-top: var(--space-4); }

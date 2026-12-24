@@ -11,7 +11,7 @@ import { tts } from './core/tts.js';
 import { initHaptics } from './core/haptics.js';
 import { setUiLang, t } from './i18n/index.js';
 import { Nav, Toast } from './ui/kit.js';
-import { Welcome, Course, Paywall } from './screens/onboarding.js';
+import { Welcome, Course, Paywall, Level } from './screens/onboarding.js';
 import { Today } from './screens/today.js';
 import { Topics, TopicList, practiceView } from './screens/topics.js';
 import { Lesson } from './screens/lesson.js';
@@ -23,7 +23,8 @@ import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
 
 export const ROUTES = {
   welcome: Welcome, course: Course,                   // 1.1–1.2 первый запуск (дизайн v2, 18.11.2026)
-  paywall: Paywall, // 1.3 (шаги «рівні», «цель на день» и «нагадування» убраны 06.12.2026)
+  level: Level, // 1.3 (24.12.2026)
+  paywall: Paywall, // скрыт, пока нет оплаты (features.paywall)
   today: Today, lesson: Lesson,                                       // 2.1 «Практика», 2.3–2.5 занятие (2.2 «Що тренуємо» убран 22.12.2026)
   topics: Topics, topic: TopicList,                                   // 2.1d–2.1g «Подборки» и «Грамматика»: плитки, списки (23.12.2026)
   collection: Collection,                                             // 3.1–3.11 занятие по добіркам
