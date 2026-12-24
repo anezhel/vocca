@@ -1,5 +1,6 @@
 // Весь прогресс хранится на телефоне (localStorage). Сервер не нужен.
 import { CONFIG } from '../config.js';
+import { dayKey } from './dates.js';
 
 // Прогресс не должен пропасть (24.12.2026): раз в день при запуске сохраняется копия (BACKUP); если основная запись
 // пропала или повреждена, берём копию. Две открытые вкладки не затирают друг друга: каждая подхватывает чужую запись.
@@ -39,7 +40,27 @@ function upgrade(s) {
     c.best = { ...s.drillBest, ...(c.best || {}) };
     delete s.drillBest;
   }
+  if (!s.logSplit) splitLog(s);
   return s;
+}
+
+// Слова и минуты за день и серия дней были общими для всех языков (исправлено 24.12.2026): теперь у каждого языка свой log.
+// Старые дни отдаём тому языку, слова которого в этот день отмечали; не видно, какому, — тому, где отмечено больше слов.
+function splitLog(s) {
+  const ids = Object.keys(s.courses || {}), at = {}, size = {};
+  for (const id of ids) {
+    const c = s.courses[id], marks = [...Object.values(c.cards || {}).map((x) => x && (x.at || x.last)), ...Object.values(c.skipped || {})].filter(Boolean);
+    size[id] = marks.length;
+    for (const t of marks) { const k = dayKey(t); at[k] = at[k] || {}; at[k][id] = (at[k][id] || 0) + 1; }
+  }
+  const top = (o) => Object.keys(o).sort((a, b) => o[b] - o[a])[0];
+  const main = size[top(size)] ? top(size) : s.course || CONFIG.defaultCourse;
+  for (const [k, d] of Object.entries(s.log || {})) {
+    const id = at[k] ? top(at[k]) : main;
+    const c = s.courses[id] = s.courses[id] || {};
+    c.log = { ...(c.log || {}), [k]: d };
+  }
+  s.logSplit = true;
 }
 
 function load() {
@@ -94,6 +115,7 @@ export function progress(id = state.course) {
   c.skipped = c.skipped || {}; // новые слова, пропущенные кнопкой «Пізніше» (слово → время) — идут в конце своего уровня
   c.groups = c.groups || {};   // группа → { seen: { экран: время } }
   c.verbs = c.verbs || {};     // неправильный глагол → карточка
+  c.log = c.log || {};         // день → сколько слов пройдено и секунд занятий (на этом языке)
   c.best = c.best || {};       // лучший результат теста: подборка или «g:тема» → число
   c.last = c.last || {};       // прошлый результат теста — для «В прошлый раз — 6 из 10»
   c.mistakes = c.mistakes || {};   // «Мои ошибки» (core/quiz.js)
@@ -104,8 +126,8 @@ export function progress(id = state.course) {
 export function resetCourse(id) { update((s) => { delete s.courses[id]; }); }
 
 export function dayLog(key) {
-  if (!state.log[key]) state.log[key] = { reviews: 0, fresh: 0, sec: 0 };
-  return state.log[key];
+  const log = progress().log;
+  return log[key] = log[key] || { reviews: 0, fresh: 0, sec: 0 };
 }
 
 addEventListener('pagehide', flush);

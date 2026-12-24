@@ -1,6 +1,6 @@
 // Слово для показа: учитывает вариант английского (США / Британия) и язык интерфейса.
 import { mark, isLearned } from './srs.js';
-import { getState, progress, update } from './store.js';
+import { progress, update } from './store.js';
 import { L } from '../i18n/index.js';
 import { dayKey as dayKeyOf } from './dates.js';
 
@@ -56,7 +56,7 @@ export function returnToLearning(course, id, now = Date.now()) {
     const p = progress(course.id), c = p.cards[id] || {};
     const today = new Date(now).toDateString();
     const learnedAt = c.learnedAt || (c.known ? c.last : null);
-    if (learnedAt && new Date(learnedAt).toDateString() === today) { const d = getState().log[dayKeyOf(now)]; if (d && d.learned) d.learned--; }
+    if (learnedAt && new Date(learnedAt).toDateString() === today) { const d = p.log[dayKeyOf(now)]; if (d && d.learned) d.learned--; }
     p.cards[id] = mark(c, 'new', now);
   });
 }
