@@ -495,7 +495,8 @@ button.card { width: 100%; text-align: left; }
 .today-head .level-chip { flex: none; }
 .screen--today .title { margin: 0; }
 .screen--today .cta-wrap { margin-top: 0; }
-.screen--today .hero--today { margin-top: -62px; }   /* верх цифр — на одной линии с верхом чипа уровня (24.12.2026; было -14.5, по заголовку «Слова») */
+.screen--today .hero--today { margin-top: -62px; margin-bottom: -10.5px; }   /* от низа цифры до плашек — 20, как от плашек до «Учить слова» (24.12.2026) */
+/* верх цифр — на одной линии с верхом чипа уровня (24.12.2026; было -14.5, по заголовку «Слова») */
 .screen--today .today-head { position: relative; z-index: 1; }   /* чип над строкой с числом — нажимается */
 
 /* 04 · Групи слів: заголовок над блоками «В процесі», «Нові», «Пройдені»; группы — через тонкую линию */
