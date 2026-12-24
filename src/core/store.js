@@ -83,8 +83,9 @@ function pull() {
 export function progress(id = state.course) {
   if (!state.courses[id]) state.courses[id] = {};
   const c = state.courses[id];
-  // уровни слов: по умолчанию — все (06.12.2026: шага «Рівні» в онбординге нет, выбор — только в настройках)
-  if (!c.levels || !c.levels.length) c.levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  // уровни слов: выбирают на шаге 1.3 (24.12.2026). Добавили второй язык — начинаем с A1–A2, меняется в «Профиле»;
+  // у старых записей без уровней — все
+  if (!c.levels || !c.levels.length) c.levels = Object.keys(c.cards || {}).length ? ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] : ['A1', 'A2'];
   c.practice = c.practice || null;                        // выбор на «Що тренуємо» (2.2); null — ещё не меняли
   c.variant = c.variant || 'us';
   c.cards = c.cards || {};     // слово → карточка повторения

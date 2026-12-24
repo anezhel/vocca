@@ -1,13 +1,13 @@
 // Первый запуск (дизайн v2, 18.11.2026), 3 шага:
-// 1.1 мова інтерфейсу → 1.2 що вивчаємо → 1.3 підписка (заглушка: оплаты нет — всё бесплатно).
-// Шаг «Рівні слів» убран 06.12.2026: уровни выбираются на экране «Що тренуємо» (по умолчанию — все).
+// 1.1 мова інтерфейсу → 1.2 що вивчаємо → 1.3 рівень (24.12.2026: без него первые слова шли вперемешку от A1 до C2).
+// Подписка скрыта, пока нет оплаты (features.paywall в config.js).
 // Шаги «нових слів на день», «повторень на день» и «нагадування» убраны 06.12.2026 (решение дизайнера):
 // цели на день — по умолчанию; напоминание — в настройках (ReminderRows ниже используется там).
 import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG, feature } from '../config.js';
 import { COURSES, PREVIEW } from '../content/index.js';
 import { t, UI_NAMES, num, uiLang } from '../i18n/index.js';
-import { getState, update } from '../core/store.js';
+import { getState, update, progress } from '../core/store.js';
 import { Screen, Title, Button, Icon, IconButton, Counter, cx } from '../ui/kit.js';
 
 const STEPS = 3;
@@ -31,10 +31,10 @@ const OptRow = ({ big, unit, title, sub, on, onClick, disabled }) => html`<butto
 const UI_CODE = { uk: 'UA', ru: 'RU', en: 'EN' };
 const UI_SUB = { uk: 'Інтерфейс українською', ru: 'Интерфейс на русском', en: 'Interface in English' };
 export function Welcome({ go }) {
-  const s = getState();
-  const link = (key, label) => CONFIG.links[key] ? html`<a href=${CONFIG.links[key]} target="_blank" rel="noopener">${label}</a>` : html`<u>${label}</u>`;
-  const terms = t('onboarding.terms', { terms: '\u0001', privacy: '\u0002' }).split(/([\u0001\u0002])/).map((p) =>
-    p === '\u0001' ? link('terms', t('onboarding.termsLink')) : p === '\u0002' ? link('privacy', t('onboarding.privacyLink')) : p);
+  // Адреса на сайте пока нет — политика открывается своей страницей. «Условия использования» вернуть сюда, когда будет их текст
+  const privacy = CONFIG.links.privacy ? html`<a href=${CONFIG.links.privacy} target="_blank" rel="noopener">${t('onboarding.privacyLink')}</a>`
+    : html`<button class="terms__link" onClick=${() => go('settings-privacy')}>${t('onboarding.privacyLink')}</button>`;
+  const terms = t('onboarding.terms', { privacy: '\u0002' }).split(/(\u0002)/).map((p) => (p === '\u0002' ? privacy : p));
   // Кнопка над мелким текстом про условия (как в макете 1.1; просьба дизайнера, 06.12.2026)
   return html`<${Screen} tone="cool" bottom=${html`<${Button} variant="dark" label=${t('common.continue')} onClick=${() => go('course')} />
       <p class="t-label-12 muted terms">${terms}</p>`}>
@@ -53,7 +53,7 @@ export function Course({ go, back }) {
   const [course, setCourse] = useState(s.course || CONFIG.defaultCourse);
   const cards = [...COURSES, ...PREVIEW.filter((x) => !COURSES.some((c) => c.id === x.id))];
   const real = (id) => (COURSES.some((c) => c.id === id) ? id : CONFIG.defaultCourse);
-  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); }); paywallOrFinish(go); }} />`}>
+  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.continue')} onClick=${() => { update((st) => { st.course = real(course); }); go('level'); }} />`}>
     <${Head} n=${2} onBack=${back} />
     <${Title} main=${t('onboarding.courseTitle')} accent=${t('onboarding.courseTitle2')} />
     <div class="course-cards">${cards.map((c) => html`<button class=${cx('course-card', 'card', c.id === course && 'course-card--on')} onClick=${() => setCourse(c.id)}>
@@ -63,6 +63,19 @@ export function Course({ go, back }) {
   </${Screen}>`;
 }
 
+// 1.3 · Рівень: какие слова показывать первыми. Поменять можно в «Профиле» → «Рівні»
+const START = [['A', ['A1', 'A2']], ['B', ['B1', 'B2']], ['C', ['C1', 'C2']]];
+export function Level({ go, back }) {
+  const [pick, setPick] = useState('A');
+  const next = () => { update(() => { progress().levels = START.find(([k]) => k === pick)[1]; }); paywallOrFinish(go); };
+  return html`<${Screen} tone="cool" bottom=${html`<${Button} label=${t('common.continue')} onClick=${next} />`}>
+    <${Head} n=${3} onBack=${back} />
+    <${Title} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')} />
+    <div class="opt-list">${START.map(([k, l]) => html`<${OptRow} key=${k} big=${l[0]} title=${t('onboarding.level' + k)} sub=${t('onboarding.level' + k + 'sub')}
+      on=${pick === k} onClick=${() => setPick(k)} />`)}</div>
+    <p class="t-label-13 muted ob-hint">${t('onboarding.levelHint')}</p>
+  </${Screen}>`;
+}
 
 // 1.6a · Свій час: колесо часов и минут (шаг 5 минут), «Застосувати»
 export function Wheel({ values, value, onChange }) {
