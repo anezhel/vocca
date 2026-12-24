@@ -133,8 +133,9 @@ function VerbCards({ course, group, route, back, toast }) {
   const N = route.size === 'all' ? Infinity : route.size || CONFIG.verbSessionSize;   // «Кількість слів» с 2.2
   const kind = route.kind || 'two';
   const of = group.items.filter((v) => v.kind === kind);
-  // сначала непросмотренные; если просмотрены все — вся подгруппа заново
-  const [queue] = useState(() => { const cs = cards(course); const unseen = of.filter((v) => !seen(cs[v.id])); return unseen.length ? unseen : of; });
+  // сначала непросмотренные; если просмотрены все — вся подгруппа заново, начиная с давно виденных
+  const [{ queue, again }] = useState(() => { const cs = cards(course), unseen = of.filter((v) => !seen(cs[v.id]));
+    return unseen.length ? { queue: unseen } : { again: true, queue: [...of].sort((a, b) => (cs[a.id].seen || 0) - (cs[b.id].seen || 0)) }; });
   const [start, setStart] = useState(0);
   const [pos, setPos] = useState(0);
   const [done, setDone] = useState(false);
@@ -153,7 +154,7 @@ function VerbCards({ course, group, route, back, toast }) {
 
   if (done || !v) {
     const cs = cards(course);
-    return html`<${GroupDone} title=${kindTitle} seen=${of.filter((x) => seen(cs[x.id])).length} total=${of.length}
+    return html`<${GroupDone} title=${kindTitle} seen=${again ? start + list.length : of.filter((x) => seen(cs[x.id])).length} total=${of.length}
       left=${left} next=${Math.min(N, left)} unit="verbs" onFinish=${back} onMore=${() => restart(start + N)} onRepeat=${() => restart(start)} />`;
   }
   function next(dir = null) {

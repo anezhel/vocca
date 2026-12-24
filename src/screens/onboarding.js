@@ -18,7 +18,7 @@ const Head = ({ n, onBack, onClose, brand }) => html`<div class="top-bar">
   ${brand ? html`<span class="t-brand-wordmark brand">Lalis</span>`
     : onClose ? html`<${IconButton} icon="close" size=${48} onClick=${onClose} label=${t('common.close')} />`
     : html`<${IconButton} icon="arrow-left" size=${48} onClick=${onBack} label=${t('common.back')} />`}
-  <span class="top-bar__mid"></span><${Steps} n=${n} /></div>`;
+  <span class="top-bar__mid"></span>${n && html`<${Steps} n=${n} />`}</div>`;
 
 // Круглая радиокнопка (один вариант) и квадратный чекбокс (несколько) — Aura/Checkbox
 export const Radio = ({ on }) => html`<span class=${cx('radio', on && 'radio--on')}>${on && html`<${Icon} name="check" size=${16} />`}</span>`;
@@ -42,7 +42,8 @@ function StartList({ children }) {
   }, []);
   return html`<div class=${cx('start-list', more && 'start-list--more')} ref=${ref} onScroll=${check}>${children}</div>`;
 }
-function Start({ n, tone = n, big, main, accent, bottom, children, ...head }) {
+// n — номер шага; без него (экран «Уровень пройден», level-done.js) чёрточек нет
+export function Start({ n, tone = n, big, main, accent, bottom, children, ...head }) {
   useEffect(() => {
     const dark = document.documentElement.dataset.mode === 'dark', color = TOP[tone][dark ? 1 : 0];
     const meta = document.querySelector('meta[name="theme-color"]'), was = meta && meta.content;
@@ -58,7 +59,7 @@ function Start({ n, tone = n, big, main, accent, bottom, children, ...head }) {
   </${Screen}>`;
 }
 // Строка выбора: флаг (если есть), название и подпись, кружок справа
-const StartRow = ({ flag, title, sub, on, onClick }) => html`<button class=${cx('start-row', on && 'is-on', flag && 'start-row--flag')} aria-pressed=${on} onClick=${onClick}>
+export const StartRow = ({ flag, title, sub, on, onClick }) => html`<button class=${cx('start-row', on && 'is-on', flag && 'start-row--flag')} aria-pressed=${on} onClick=${onClick}>
   ${flag}<span class="start-row__text"><span class="t-label-17">${title}</span>${sub && html`<span class="t-label-13 muted">${sub}</span>`}</span>
   <${Radio} on=${on} /></button>`;
 

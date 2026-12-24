@@ -5,8 +5,8 @@ import { COURSES, getCourse, loadCourse, isLoaded } from './content/index.js';
 import { GROUP_TYPES } from './groups/index.js';
 import { getState, subscribe, update, progress } from './core/store.js';
 import { setBusy } from './core/refresh.js';
+import { dayKey } from './core/dates.js';
 import { moveRenamed } from './core/words.js';
-import { refreshFreezes } from './core/stats.js';
 import { tts } from './core/tts.js';
 import { initHaptics } from './core/haptics.js';
 import { setUiLang, t } from './i18n/index.js';
@@ -72,7 +72,14 @@ export function App() {
   const [, force] = useReducer((x) => x + 1, 0);
   useEffect(() => subscribe(force), []);
   useEffect(() => tts.onChange(force), []);
-  useEffect(() => { refreshFreezes(); initHaptics(); }, []);
+  useEffect(() => { initHaptics(); }, []);
+  // Приложение осталось открытым со вчера: вернулись — «Слов сегодня» и серия дней считаются заново (24.12.2026)
+  useEffect(() => {
+    let day = dayKey();
+    const check = () => { if (document.visibilityState === 'visible' && day !== dayKey()) { day = dayKey(); force(); } };
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
+  }, []);
   const s = getState();
   setUiLang(s.ui, s.tr);
   useEffect(applyTheme, [s.appearance, s.practice]);

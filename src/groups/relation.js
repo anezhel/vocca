@@ -94,11 +94,13 @@ function stats(course, g) {
   return { total, learned, due: 0, status, subtitle };
 }
 
-// Очередь на заход: сначала непросмотренные; если всё просмотрено или «Повторити» — вся добірка
+// Очередь на заход: сначала непросмотренные; если всё просмотрено — вся подборка, начиная с того, что видели раньше всего
+// (24.12.2026: раньше повторение каждый раз начиналось с одних и тех же первых 20 слов). Правила — всегда по порядку таблицы.
 function queue(course, g, review) {
   const seen = state(course, g).seen;
   const unseen = g.items.filter((i) => !seen[i.id]);
-  return review || !unseen.length ? g.items : unseen;
+  if (unseen.length && !review) return unseen;
+  return g.type === 'rule' ? g.items : [...g.items].sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
 }
 function markSeen(course, g, item) {
   update(() => { const p = progress(course.id); p.groups[g.id] = p.groups[g.id] || { seen: {} }; p.groups[g.id].seen[item.id] = Date.now(); });

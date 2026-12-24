@@ -53,7 +53,7 @@ export function returnToLearning(course, id, now = Date.now()) {
   update(() => {
     const p = progress(course.id), c = p.cards[id] || {};
     const today = new Date(now).toDateString();
-    const learnedAt = c.learnedAt || (c.known ? c.last : null);
+    const learnedAt = c.learnedAt || (c.known ? c.last : c.at);
     if (learnedAt && new Date(learnedAt).toDateString() === today) { const d = p.log[dayKeyOf(now)]; if (d && d.learned) d.learned--; }
     p.cards[id] = mark(c, 'new', now);
   });

@@ -64,19 +64,16 @@ function known(course, p, b, levels) {
     .map(([id]) => id);
 }
 
-// 2.2: сколько слов каждого уровня есть под выбранные типы (новые — ещё без карточки; важкі / майже вивчені — по статусу).
-// Уровень без слов на 2.2 неактивен. Свои слова (без уровня) не считаем — они попадают в занятие при любом уровне.
-export function levelCounts(course, kinds) {
-  const p = progress(course.id);
-  const out = Object.fromEntries(LEVELS.map((l) => [l, 0]));
-  if (kinds.includes('new')) for (const w of course.words) if (!p.cards[w.id] && w.lvl in out) out[w.lvl]++;
-  for (const [id, c] of Object.entries(p.cards)) {
-    if (!kinds.includes(bucket(c))) continue;
-    const w = wordById(course, id);
-    if (w && !w.custom && w.lvl in out) out[w.lvl]++;
-  }
-  return out;
+// Что осталось (24.12.2026): count — новые слова по уровням, left — на выбранных уровнях, more — невыбранные уровни, где слова ещё есть,
+// next — какой предложить: следующий по сложности, а если выше ничего нет — самый высокий из оставшихся
+export function levelsLeft(course) {
+  const p = progress(course.id), count = Object.fromEntries(LEVELS.map((l) => [l, 0]));
+  for (const w of course.words) if (w.lvl in count && bucket(p.cards[w.id]) === 'new') count[w.lvl]++;
+  const mine = learnPrefs(course).levels, more = LEVELS.filter((l) => !mine.includes(l) && count[l]);
+  const next = more.find((l) => l > mine[mine.length - 1]) || more[more.length - 1] || null;
+  return { mine, more, next, count, left: mine.reduce((n, l) => n + count[l], 0) };
 }
+export const addLevel = (course, l) => update(() => { const p = progress(course.id); p.levels = LEVELS.filter((x) => x === l || p.levels.includes(x)); });
 
 // Очередь занятия: выбранные группы слов поровну (по одному по кругу), потом по порядку — «Важкі», «Майже вивчені», «Нові»
 export function buildQueue(course, prefs) {

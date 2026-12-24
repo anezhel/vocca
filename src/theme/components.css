@@ -84,7 +84,8 @@ button.card { width: 100%; text-align: left; }
 /* ── Aura/Stat ── */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
 .stat { padding: 11px var(--space-16);   /* сверху и снизу на 1/5 меньше (24.12.2026; было 14) */ min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.stat .t-label-12 { line-height: 13px; }   /* «выучено / слов» — строки ближе (24.12.2026) */
+.stat .t-label-12 { line-height: 13px; }
+@media (max-width: 350px) { .stat { padding-left: var(--space-12); padding-right: var(--space-10); } .stat .t-stat-m { font-size: 25px; } }   /* 320: «5 818» и «100%» помещаются */   /* «выучено / слов» — строки ближе (24.12.2026) */
 
 /* ── Переключатель-сегменты ── */
 .seg { position: relative; display: flex; padding: var(--space-4); border-radius: var(--radius-full); background: var(--bg-surface); box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
@@ -408,6 +409,9 @@ button.card { width: 100%; text-align: left; }
 .ring__dot { fill: var(--bg-inverse); }
 .ring__mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .done-actions { display: flex; flex-direction: column; gap: var(--space-8); }
+/* место под кнопки — по их числу, чтобы текст и конец списка не уходили под них (24.12.2026) */
+.screen--bar:has(.done-actions) { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+.screen--bar:has(.done-actions > :nth-child(3)) { padding-bottom: calc(240px + env(safe-area-inset-bottom)); }
 .link-btn { height: 52px; width: 100%; text-align: center; }
 /* 2.3 новое слово (20.11.2026): ‹ · «Знаю» · «Вчити» · › — стрелки 40 × 40 без фона, кнопки поровну, через 8 */
 .row-arrows { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; gap: var(--space-8); align-items: center; }   /* ‹ · «Уже знаю» / «Вивчати знов» · › (25.11.2026) */
@@ -583,6 +587,7 @@ button.card { width: 100%; text-align: left; }
 /* 2.4: «Важко · Легко · Вивчено» */
 /* 2.5: полное лаймовое кольцо */
 .ring--lime .ring__bar { stroke: var(--bg-accent); }
+@media (max-height: 640px) { .ring { zoom: .66; } .done { gap: var(--space-24); } }   /* низкий экран — подпись под кольцом не уходит под кнопки */
 /* пройденная карточка (вернулись свайпом): ответ, выбранный тогда, — как обычно, остальные бледнее */
 
 /* 2.1: «Добірки слів» раскрываются на месте */

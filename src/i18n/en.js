@@ -51,7 +51,11 @@ export default {
     cardReview: 'Review', meaning: 'Word explanation', difference: 'How they differ', formsLink: '3 verb forms', backToNew: 'Back to new', alreadyKnow: 'I know it', knownToast: 'Added to known words', knownToastMany: 'Added to known words', undo: 'Undo', knownUndone: '{w} — back in new', basicUse: 'Common use', prevWord: 'Previous word', nextWord: 'Next word',
     examples: 'Examples',
     exitTitle: 'Leave the lesson?', exitText: 'Progress is saved.\nWe’ll review the remaining words later.', exit: 'Leave', stay: 'Stay',
-    noWords: 'No words', noWordsText: 'There are no new words left on the chosen levels. Pick other levels in Profile.', pickLevels: 'Choose levels',
+  },
+  done: {
+    level: 'Level {l}', levelAll: 'complete!', levels: 'Levels {l}', levelsAll: 'complete!', learn: 'Learn {l}', add: 'Add {l}',
+    course: 'The whole course', courseAll: 'complete!', courseText: '{x} learned. Test yourself so you don’t forget them.',
+    few: '{x} left on level {l}. You can add {n}.', fewMany: '{x} left on levels {l}. You can add {n}.',
   },
   groups: {
     nextN: 'Next {x}', repeatSame: 'Repeat this group of words', portionLeftMany: '{x} left in “{title}”. Shall we continue?', allPassedMany: '“{title}” completed.',

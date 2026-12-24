@@ -1,6 +1,6 @@
 // Цифры для главной и итогов: выучено, прогноз, серия дней, неделя.
 import { LEVELS } from '../content/index.js';
-import { getState, progress, update } from './store.js';
+import { progress } from './store.js';
 import { dayKey, addDays, startOfWeek } from './dates.js';
 import { isLearned } from './srs.js';
 import { wordById } from './words.js';
@@ -39,25 +39,15 @@ export function todayStats(now = Date.now()) {
 // день засчитывается в серию, если в нём было занятие: «Вчити слова» или «Повторити слова, які вчу»
 const studied = (key) => { const d = progress().log[key]; return !!d && dayWords(d) > 0; };
 
-// Серия: дни подряд с занятием. Один пропущенный день закрывает заморозка (одна в неделю).
+// Серия: дни подряд с занятием. В каждой неделе один пропущенный день не прерывает серию (24.12.2026: раньше прощался один
+// пропуск за всю серию, и счёт останавливался на 400 днях).
 export function streak(now = Date.now()) {
-  let n = 0, freezes = freezesLeft(now), day = now;
+  let n = 0, day = now, forgiven = '';
   if (!studied(dayKey(day))) day = addDays(day, -1);
-  for (let i = 0; i < 400; i++) {
-    if (studied(dayKey(day))) n++;
-    else if (freezes > 0 && studied(dayKey(addDays(day, -1)))) freezes--;
-    else break;
-    day = addDays(day, -1);
+  for (;; day = addDays(day, -1)) {
+    if (studied(dayKey(day))) { n++; continue; }
+    const week = dayKey(startOfWeek(day));
+    if (week === forgiven || !studied(dayKey(addDays(day, -1)))) return n;
+    forgiven = week;
   }
-  return { days: n, freezes: freezesLeft(now) };
-}
-
-function weekId(ts) { return dayKey(startOfWeek(ts)); }
-export function freezesLeft(now = Date.now()) {
-  const f = getState().freezes;
-  return f.week === weekId(now) ? f.left : 1;
-}
-export function refreshFreezes(now = Date.now()) {
-  const f = getState().freezes;
-  if (f.week !== weekId(now)) update((s) => { s.freezes = { left: 1, week: weekId(now) }; });
 }
