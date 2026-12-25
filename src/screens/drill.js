@@ -115,14 +115,13 @@ const Row = ({ q, lang, answered }) => html`<div class="quiz-row" data-start ...
 const Sentence = ({ text, word }) => { const [a, b] = text.split(GAP); return html`${a}${word ? html`<span class="quiz-fill">${word}</span>` : GAP}${b}`; };
 
 // 3.30, 3.31 · Лист с ответом: выезжает снизу поверх пустого места, варианты не двигаются
-function Answer({ ok, title, sub, rows, head, say, lang, onNext }) {
+function Answer({ ok, title, sub, rows, head, lang, onNext }) {
   const ref = useRef(null);
   useEffect(() => focusStart(ref.current), []);   // VoiceOver — сразу на «Правильно» или «Почти»
   useLayoutEffect(() => { const s = ref.current.closest('.screen'); s.style.setProperty('--quiz-sheet', ref.current.offsetHeight + 'px'); return () => s.style.removeProperty('--quiz-sheet'); }, []);
   return html`<div class="quiz-sheet" ref=${ref}>
     <div class="quiz-sheet__head"><span class=${cx('quiz-sheet__icon', ok ? 'quiz-sheet__icon--ok' : 'quiz-sheet__icon--err')}><${Icon} name=${ok ? 'check' : 'close'} size=${22} /></span>
-      <div class="quiz-sheet__text"><div class="t-title-l" ...${asHead(2)}>${title}</div>${sub && html`<div class="t-label-14 muted">${sub}</div>`}</div>
-      ${say && html`<${SpeakButton} text=${say} lang=${lang} />`}</div>
+      <div class="quiz-sheet__text"><div class="t-title-l" ...${asHead(2)}>${title}</div>${sub && html`<div class="t-label-14 muted">${sub}</div>`}</div></div>
     ${rows.length > 0 && html`<div class="quiz-why"><div class="t-overline muted" ...${asHead(3)}>${head}</div>
       ${rows.map((x) => html`<div key=${x.w} class="quiz-why__row"><div class="t-label-16-strong" lang=${lang}>${x.w}</div><div class="t-label-14 muted">${x.text}</div></div>`)}</div>`}
     <${Button} label=${L(T.next)} onClick=${onNext} /></div>`;
@@ -196,7 +195,7 @@ export function Drill({ course, route, back, toast }) {
       ${q.sub && html`<div class="t-translation-m muted">${q.sub}</div>`}
     </div>
     <div class=${cx('drill-opts', q.opts.some((o) => o.length > 16) && 'drill-opts--list')} lang=${lang}>${q.opts.map((o) => html`<button key=${o} class=${cx('dopt', st(o) && 'dopt--' + st(o))} ...${o === '—' ? { 'aria-label': L(T.none), lang: uiLang() } : {}} aria-disabled=${answered ? 'true' : undefined} onClick=${() => choose(o)}>${o}</button>`)}</div>
-    ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(why ? (why.tip ? T.remember : T.when) : q.grammar ? T.when : rows.length > 1 ? T.differ : T.means)} say=${q.say} lang=${lang} onNext=${next}
+    ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(why ? (why.tip ? T.remember : T.when) : q.grammar ? T.when : rows.length > 1 ? T.differ : T.means)} lang=${lang} onNext=${next}
       sub=${!ok ? tx('rightIs', { w: q.right }) : q.grammar ? q.answer : q.v || !tr ? q.hit.w : `${q.hit.w} — ${tr}`} />`}
     ${leave && html`<${ConfirmSheet} title=${L(T.leave)} text=${L(long ? T.keepText : T.leaveText)} yes=${t('lesson.exit')} no=${t('lesson.stay')} onYes=${back} onNo=${() => setLeave(false)} />`}
     ${again && !leave && html`<${ConfirmSheet} title=${L(T.resume)} text=${tx('resumeText', again)} yes=${L(T.goOn)} no=${L(T.anew)} onYes=${() => setAgain(null)} onClose=${() => setAgain(null)} onNo=${() => { saveTest(course, x, null); setAgain(null); restart(); }} />`}
