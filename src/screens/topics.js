@@ -103,7 +103,7 @@ function Tile({ x, big, onClick }) {
 
 // «Таблица времён» — первая карточка ленты «Грамматика» (23.12.2026); полоска — от всех заданий в тестах Past, Present и Future
 export const tensesTile = (course, sub) => ({ id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: testShare(course, grammarTopics(course, 'tenses')) });
-const trainerTile = (section) => ({ act: true, icon: 'check', title: t('today.trainer'), sub: t(section === 'words' ? 'today.trainerSub' : 'today.trainerTopics') });
+const trainerTile = (section) => ({ act: true, icon: 'question', title: t('today.trainer'), sub: t(section === 'words' ? 'today.trainerSub' : 'today.trainerTopics') });
 export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
 
 // «Лента»: ряд карточек, листается вбок. Место в ряду помним — вернулись из списка на ту же карточку (rail — объект экрана «Практика»).
