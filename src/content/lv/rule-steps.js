@@ -92,7 +92,7 @@ export default {
     [m('Jūra ir redzams.', 'Jūra ir redzama.', 'jūra — жіночий рід: redzama.', 'jūra — женский род: redzama.', 'jūra is feminine: redzama.')]),
   'Divdabis -dams, -dama': L(u('Роблячи: друга дія того самого підмета.', 'Делая: второе действие того же подлежащего.', 'While doing: a second action by the same subject.'),
     [m('Viņa gāja, dziedādams.', 'Viņa gāja, dziedādama.', 'Узгоджується з підметом: viņa — -dama.', 'Согласуется с подлежащим: viņa — -dama.', 'It agrees with the subject: viņa takes -dama.')]),
-  'Divdabis -ot': L(u('Незмінна форма: дія іншої особи або книжний зворот.', 'Неизменяемая форма: действие другого лица или книжный оборот.', 'A form that never changes: another person’s action or a formal phrase.'),
+  'Divdabis -ot': L(u('Незмінна форма: що ще відбувається в той самий час.', 'Неизменяемая форма: что ещё происходит в то же время.', 'A form that never changes: what else is happening at the same time.'),
     [m('Ierodot Rīgā, zvaniet.', 'Ierodoties Rīgā, zvaniet.', 'Зворотні дієслова — -oties.', 'Возвратные глаголы — -oties.', 'Reflexive verbs take -oties.')]),
   // ── Пасив ──
   'Ciešamā kārta ar tikt': L(u('Процес: tikt + -ts / -ta — «будується», «ремонтують».', 'Процесс: tikt + -ts / -ta — «строится», «ремонтируют».', 'A process: tikt + -ts / -ta, “is being built”, “is being repaired”.'),
