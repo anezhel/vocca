@@ -84,7 +84,7 @@ export function Words({ course, route, go, toast }) {
   const pick = (v) => { setPart(v); route.part = v; setShownN(PAGE); };
   const openFound = (x) => { route.y = scrollY; const { group: g, open: o } = x;
     if (g ? g.type === 'irregular' : o.verbs) return go(...(g ? ['group', { group: g.id }] : ['verbs', { group: o.verbs, from: o.from }]));
-    return go('collection', g ? { groups: [g.id], size: 'all', review: true } : o); };
+    return go(o && o.group ? 'group' : 'collection', g ? { groups: [g.id], size: 'all', review: true } : o); };
   const giveBack = (w) => {
     returnToLearning(course, w.id);
     setAsk(null); redraw((n) => n + 1);

@@ -278,9 +278,28 @@ button.card { width: 100%; text-align: left; }
 .verb-tile__foot { display: flex; align-items: center; gap: var(--space-12); }
 .verb-tile__foot .meter { margin-top: 0; height: 6px; border-radius: var(--radius-full); background: var(--bg-surface); }
 .verb-tile__foot .meter i { border-radius: var(--radius-full); background: var(--bg-inverse); }
-.verbs-again { padding: var(--space-4) var(--space-20); }
-.verbs-again__row { display: flex; flex-direction: column; gap: 2px; padding: var(--space-12) 0; overflow-wrap: anywhere; }
-.verbs-again__row + .verbs-again__row { border-top: 1px solid var(--border-muted); }
+.text-rows { padding: var(--space-4) var(--space-20); }
+.text-rows__row { display: flex; flex-direction: column; gap: 2px; padding: var(--space-12) 0; overflow-wrap: anywhere; }
+.text-rows__row + .text-rows__row { border-top: 1px solid var(--border-muted); }
+/* 3.16b · «Алфавит и чтение» (25.12.2026): карточка буквы и плитки по семь в ряд, на планшете по одиннадцать. --tone — цвет правила чтения */
+.screen--alphabet .screen__content { gap: var(--space-14); }
+.screen--alphabet .title { margin-bottom: 0; }
+.screen--alphabet .card { border-radius: var(--radius-28); }
+.letter-card { display: flex; align-items: center; gap: var(--space-16); padding: var(--space-16); }
+.letter-card__tile { flex: none; align-self: stretch; width: 104px; min-height: 112px; display: grid; place-items: center; border-radius: 22px; background: var(--tone, var(--bg-fill)); color: var(--text-on-pastel); }
+.letter-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6); }
+.letter-card__fit { display: grid; }
+.letter-card__about { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-2); }
+.letter-card__about.is-ghost { visibility: hidden; }
+.letter-card__word { display: flex; align-items: center; gap: var(--space-8); }
+.letters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+.letter { height: 48px; border: 0; border-radius: var(--radius-14); display: grid; place-items: center; background: var(--tone, var(--bg-surface)); color: var(--text-on-pastel); }
+.letter.is-on { background: var(--bg-chip-selected); color: var(--text-on-chip-selected); }
+.letters-key { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-14); }
+.letters-key span { display: inline-flex; align-items: center; gap: var(--space-6); }
+.letters-key i { width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--tone); }
+@media (min-width: 700px) { .letters { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
+@media (max-width: 340px) { .letter-card { gap: var(--space-12); } .letter-card__tile { width: 84px; } }
 
 /* Для VoiceOver: текст есть, но его не видно */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -932,7 +951,7 @@ button.card { width: 100%; text-align: left; }
   background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 55%), var(--bg-surface); box-shadow: inset 0 0 0 1px var(--edge); }
 [data-mode="dark"] :is(.choice-row, .colls) { --rim: var(--edge); }
 [data-mode="dark"] .colls { background: var(--bg-surface); }
-[data-mode="dark"] :is(.seg, .search, .filter-btn, .course-chip, .ib--glass, .tense-btn) { box-shadow: inset 0 0 0 1px var(--edge); }
+[data-mode="dark"] :is(.seg, .search, .filter-btn, .course-chip, .ib--glass, .tense-btn, .letter:not(.is-on)) { box-shadow: inset 0 0 0 1px var(--edge); }
 /* окна поверх страницы */
 [data-mode="dark"] :is(.fmenu, .time-pop, .toast--top) { --bg-surface-3: #3e3e41; --border-muted: #3e3e41; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 16px 48px rgba(0, 0, 0, .6); }
 [data-mode="dark"] .time-pop { background: var(--bg-pop); }
@@ -963,12 +982,12 @@ button.card { width: 100%; text-align: left; }
 /* Пружинка сильнее (22.12.2026, просьба дизайнера): обычные кнопки без useSpringPress сжимаются заметнее (до 0,92–0,9)
    и отпускаются с перелётом — переход по transform с «отскоком» (cubic-bezier с перелётом), нажатие — быстро. */
 /* вторая правка (22.12.2026): мягче — почти как было (.98 / .94), отскок небольшой */
-.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
+.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind, .letter { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
 .btn:active:not(:disabled), .trainer-btn:active, .test-btn:active, .tests-card:active, .dopt:active, .tense-btn:active, .tense-kind:active { transform: scale(.97); transition: transform .08s ease-out; }
-.ib:active:not(:disabled), .nav-arrow:active:not(:disabled) { transform: scale(.93); transition: transform .08s ease-out; }
+.ib:active:not(:disabled), .nav-arrow:active:not(:disabled), .letter:active { transform: scale(.93); transition: transform .08s ease-out; }
 .srow:active:not(:disabled) { transform: scale(.99); transition: transform .08s ease-out; }
 .btn--spring, .btn--spring:active:not(:disabled) { transition: opacity .2s; transform: none; }
-@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind, .letter { transition: none; } }
 
 /* ── «Подборки» и «Грамматика» (23.12.2026): плитки «Мозаики» (Aura/Topic tile) и карточки «Ленты» (Aura/Swipe card) ── */
 .tiles { margin-top: var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }

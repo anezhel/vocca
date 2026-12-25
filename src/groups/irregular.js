@@ -83,7 +83,7 @@ function Home({ course, group, route, go, back }) {
       </button>`;
     })}</div>
     ${again.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('verbs.again')}</${Overline}>
-      <div class="card verbs-again">${again.map((v) => html`<div key=${v.id} class="verbs-again__row"><div class="t-word-m" lang=${lang}>${[v.v1, v.v2, v.v3].join(' — ')}</div><div class="t-label-14 muted" lang=${textLang(L(v.tr))}>${L(v.tr)}</div></div>`)}</div></div>`}
+      <div class="card text-rows">${again.map((v) => html`<div key=${v.id} class="text-rows__row"><div class="t-word-m" lang=${lang}>${[v.v1, v.v2, v.v3].join(' — ')}</div><div class="t-label-14 muted" lang=${textLang(L(v.tr))}>${L(v.tr)}</div></div>`)}</div></div>`}
   </${Screen}>`;
 }
 

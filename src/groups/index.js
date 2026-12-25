@@ -2,5 +2,6 @@
 import relation from './relation.js';
 import irregular from './irregular.js';
 import rule from './rule.js';
+import alphabet from './alphabet.js';
 
-export const GROUP_TYPES = { relation, irregular, rule };
+export const GROUP_TYPES = { relation, irregular, rule, alphabet };

@@ -1,0 +1,36 @@
+letter	kind	name_uk	name_ru	name_en	sound_uk	sound_ru	sound_en	word	uk	ru	en
+# «Алфавит и чтение» (25.12.2026): 33 буквы по порядку. kind — правило чтения (name из read в pack.js): долгие, мягкие, шипящие; пусто — обычная буква.
+# name — название на карточке, sound — на что похож звук, word — слово из words.tsv, которое начинается с этой буквы, и его перевод (uk, ru, en).
+A		Коротке a	Короткое a	Short a	Як у слові «мама»	Как в слове «мама»	Like u in “cup”	adrese	адреса	адрес	address
+Ā	Garie patskaņi	Довге a	Долгое a	Long a	Те саме «а», удвічі довше	То же «а», вдвое дольше	Like a in “father”	ābols	яблуко	яблоко	apple
+B		Звук «б»	Звук «б»	Sounds like b	Як у слові «брат»	Как в слове «брат»	As in “book”	bērns	дитина	ребёнок	child
+C		Звук «ц»	Звук «ц»	Sounds like ts	Як у слові «цукор»	Как в слове «цирк»	As in “cats”	cukurs	цукор	сахар	sugar
+Č	Šņāceņi	Звук «ч»	Звук «ч»	Sounds like ch	Як у слові «чотири»	Чуть твёрже, чем в слове «час»	As in “chair”	četri	чотири	четыре	four
+D		Звук «д»	Звук «д»	Sounds like d	Як у слові «дах»	Как в слове «дом»	As in “day”	diena	день	день	day
+E		Коротке e	Короткое e	Short e	Як «е», часом ближче до «я»	Как «э», иногда ближе к «я»	As in “bed”, sometimes as in “cat”	egle	ялинка	ёлка	spruce
+Ē	Garie patskaņi	Довге e	Долгое e	Long e	Те саме «е», удвічі довше	То же «э», вдвое дольше	The same sound, twice as long	ēdiens	їжа	еда	food
+F		Звук «ф»	Звук «ф»	Sounds like f	Як у слові «фото»	Как в слове «фото»	As in “film”	filma	фільм	фильм	movie
+G		Звук «ґ»	Звук «г»	Sounds like g	Як у слові «ґанок»	Как в слове «год»	As in “go”	grāmata	книжка	книга	book
+Ģ	Mīkstie līdzskaņi	М’яке g	Мягкое g	Soft g	Звук між «ґь» і «дь»	Звук между «гь» и «дь»	Close to g in “argue”	ģimene	родина	семья	family
+H		Звук «х»	Звук «х»	Sounds like kh	Як у слові «хокей»	Как в слове «хоккей»	Like ch in “loch”	hokejs	хокей	хоккей	hockey
+I		Коротке i	Короткое i	Short i	Як у слові «ліс»	Как в слове «мир»	Like y in “happy”	istaba	кімната	комната	room
+Ī	Garie patskaņi	Довге i	Долгое i	Long i	Те саме «і», удвічі довше	То же «и», вдвое дольше	Like ee in “see”	īss	короткий	короткий	short
+J		Звук «й»	Звук «й»	Sounds like y	Як у слові «йод»	Как в слове «йод»	As in “yes”	jūra	море	море	sea
+K		Звук «к»	Звук «к»	Sounds like k	Як у слові «кава»	Как в слове «кофе»	As in “sky”	kafija	кава	кофе	coffee
+Ķ	Mīkstie līdzskaņi	М’яке k	Мягкое k	Soft k	Звук між «кь» і «ть»	Звук между «кь» и «ть»	Close to c in “cute”	ķirsis	вишня	вишня	cherry
+L		Звук «л»	Звук «л»	Sounds like l	Як у слові «лампа»	Как в слове «лампа»	As in “lamp”	logs	вікно	окно	window
+Ļ	Mīkstie līdzskaņi	М’яке l	Мягкое l	Soft l	Як «ль» у слові «сіль»	Как «ль» в слове «соль»	Like lli in “million”	ļoti	дуже	очень	very
+M		Звук «м»	Звук «м»	Sounds like m	Як у слові «мама»	Как в слове «мама»	As in “mother”	māja	дім	дом	house
+N		Звук «н»	Звук «н»	Sounds like n	Як у слові «наш»	Как в слове «наш»	As in “night”	nakts	ніч	ночь	night
+Ņ	Mīkstie līdzskaņi	М’яке n	Мягкое n	Soft n	Як «нь» у слові «день»	Как «нь» в слове «день»	Like ny in “canyon”	ņemt	брати	брать	to take
+O		Звук «уо»	Звук «уо»	Sounds like uo	У запозичених словах просто «о»	В заимствованных словах просто «о»	In loanwords it is a plain o	ola	яйце	яйцо	egg
+P		Звук «п»	Звук «п»	Sounds like p	Як у слові «парк»	Как в слове «парк»	As in “spot”	piens	молоко	молоко	milk
+R		Звук «р»	Звук «р»	Rolled r	Як у слові «рука»	Как в слове «рука»	As in Spanish “perro”	roka	рука	рука	hand
+S		Звук «с»	Звук «с»	Sounds like s	Як у слові «сад»	Как в слове «сад»	As in “sun”	saule	сонце	солнце	sun
+Š	Šņāceņi	Звук «ш»	Звук «ш»	Sounds like sh	Як у слові «школа»	Как в слове «школа»	As in “ship”	šodien	сьогодні	сегодня	today
+T		Звук «т»	Звук «т»	Sounds like t	Як у слові «там»	Как в слове «там»	As in “stop”	tēja	чай	чай	tea
+U		Коротке u	Короткое u	Short u	Як у слові «тут»	Как в слове «тут»	As in “put”	upe	річка	река	river
+Ū	Garie patskaņi	Довге u	Долгое u	Long u	Те саме «у», удвічі довше	То же «у», вдвое дольше	Like oo in “food”	ūdens	вода	вода	water
+V		Звук «в»	Звук «в»	Sounds like v	Як у слові «ваза»	Как в слове «ваза»	As in “very”	vakars	вечір	вечер	evening
+Z		Звук «з»	Звук «з»	Sounds like z	Як у слові «зал»	Как в слове «зал»	As in “zoo”	ziema	зима	зима	winter
+Ž	Šņāceņi	Звук «ж»	Звук «ж»	Sounds like zh	Як у слові «журнал»	Как в слове «журнал»	Like s in “measure”	žurnāls	журнал	журнал	magazine

@@ -80,10 +80,10 @@ export function tilesOf(course, section) {
 }
 
 // ── Что открывается ──
-// подборка — занятие («3 формы глаголов» — свой экран), правило — его экран
+// подборка — занятие, правило — его экран; «3 формы глаголов» и алфавит — свои экраны (алфавит из итога теста — сразу на букве этого правила)
 export function openItem(course, go, { g, s, rule }) {
+  if (GROUP_TYPES[g.type].Screen) return go('group', { group: g.id, letter: rule && g.items.find((x) => x.kind === rule.name).id });
   if (rule) return go('collection', { groups: [g.id], from: rule.id, review: true });
-  if (GROUP_TYPES[g.type].Screen) return go('group', { group: g.id });
   return go('collection', { groups: [g.id], size: learnPrefs(course).size, review: s.status === 'done' });
 }
 // тема с табами — один экран с переключателем правил вверху

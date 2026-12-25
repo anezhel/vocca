@@ -87,6 +87,29 @@ def gaps(path, n, name, r, ex, fakes):
     return marks, wrong
 
 
+# «Алфавит и чтение» (25.12.2026): буквы по порядку; BASE — буквы без значков, шипящие и свистящие вместе
+ALPHABET = {'lv': 'AĀBCČDEĒFGĢHIĪJKĶLĻMNŅOPRSŠTUŪVZŽ'}
+BASE = str.maketrans('āēīūģķļņčšžzc', 'aeiugklnsssss')
+
+
+def alphabet(path, lang, head, rows, words, tests):
+    """Таблица букв и её тест: слово начинается с этой буквы и есть в words.tsv с тем же переводом, варианты в тесте отличаются только значками"""
+    if ''.join(r['letter'] for _, r in rows) != ALPHABET.get(lang):
+        warn(path, 0, 'буквы не все или не по порядку')
+    for n, r in rows:
+        name, w = r['letter'], words.get(r.get('word'), {})
+        empty = [c for c in head if c != 'kind' and not r.get(c)]
+        if empty: warn(path, n, f'«{name}»: пустые колонки {", ".join(empty)}')
+        if r.get('word', '')[:1].upper() != name: warn(path, n, f'«{name}»: слово «{r.get("word")}» начинается с другой буквы')
+        if any(r.get(l) not in re.split(r'[;,] ', w.get(l, '')) for l in ('uk', 'ru', 'en')): warn(path, n, f'«{r.get("word")}»: нет в words.tsv или перевод там другой')
+        if any(':' in r.get(c, '') for c in head): warn(path, n, f'«{name}»: двоеточие в пояснении')
+    kinds = {r['kind'] for _, r in rows if r.get('kind')}
+    for n, rule, marks, wrong in tests:
+        if rule in kinds and any(len(x) != len(marks[0]) or x.lower().translate(BASE) != marks[0].translate(BASE) for x in wrong):
+            warn(os.path.join(os.path.dirname(os.path.dirname(path)), 'rule-test.tsv'), n, f'«{rule}»: вариант отличается от «{marks[0]}» не только значками над буквами')
+    return kinds
+
+
 for lang in sorted(os.listdir(CONTENT)):
     folder = os.path.join(CONTENT, lang)
     if not os.path.isdir(folder):
@@ -146,7 +169,7 @@ for lang in sorted(os.listdir(CONTENT)):
     gdir = os.path.join(folder, 'groups')
     # тест по грамматике: правило → предложения с пропуском
     path = os.path.join(folder, 'rule-test.tsv')
-    tests, seen_ex = {}, set()
+    tests, rows_of, seen_ex = {}, [], set()
     plain_ex = lambda x: re.sub(r'[\[\]]', '', x or '')
     for n, r in table(path)[1]:
         brackets(path, n, r)
@@ -159,19 +182,21 @@ for lang in sorted(os.listdir(CONTENT)):
         if key in seen_ex and not has_en: warn(path, n, f'предложение повторяется: {key}')
         seen_ex.add(key)
         tests[r.get('rule')] = tests.get(r.get('rule'), 0) + 1
+        rows_of.append((n, r.get('rule'), marks, wrong))
     print(f'  rule-test.tsv: {sum(tests.values())} предложений')
     for f in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
         if not f.endswith('.tsv'):
             continue
         path = os.path.join(gdir, f)
         head, rows = table(path)
-        if 'name' in head:   # в тесте 50 заданий на тему
-            some = [tests.pop(r['name'], 0) for _, r in rows]
+        letters = 'letter' in head and alphabet(path, lang, head, rows, {r['word']: r for _, r in table(words)[1]}, rows_of)
+        if 'name' in head or letters:   # в тесте 50 заданий на тему; у алфавита 20, но из запаса не меньше 50
+            some = [tests.pop(x, 0) for x in (sorted(letters) if letters else [r['name'] for _, r in rows])]
             need = 50
             if sum(some) < need or min(some) < 3:
                 warn(path, 0, f'в rule-test.tsv мало предложений по этой теме: {some} — нужно {need} на тему и 3 на правило')
         note_cols = ('note_uk', 'note_ru') + (('note_en',) if has_en else ())
-        for n, r in rows:
+        for n, r in rows if not letters else []:
             brackets(path, n, r)
             if has_en: english(path, n, r.get('word') or r.get('name'), r)
             if 'word' in head:

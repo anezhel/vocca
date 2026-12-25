@@ -1,6 +1,75 @@
 rule	ex	fakes	lvl	ex_uk	ex_ru	ex_en
 # Тест по грамматике: предложения с пропуском. rule — название правила, ex — предложение, [верное] в скобках, fakes — неверные варианты через запятую, lvl — уровень предложения.
 # Не меньше 50 предложений на тему: столько заданий в тесте (25.12.2026). Уровни — плюс-минус один от уровня правила. Неверные варианты не должны подходить: вместе с переводом верный только один.
+Garie patskaņi	Mana [māja] ir liela.	maja, majā, mājā	A1	Мій будинок великий.	Мой дом большой.	My house is big.
+Garie patskaņi	Es katru dienu ēdu [ābolu].	abolu, abolū, ābolū	A1	Я щодня їм яблуко.	Я каждый день ем яблоко.	I eat an apple every day.
+Garie patskaņi	Es dzeru [ūdeni].	udeni, udēni, ūdēni	A1	Я п’ю воду.	Я пью воду.	I’m drinking water.
+Garie patskaņi	Vai vēlaties [tēju]?	teju, tejū, tējū	A1	Бажаєте чаю?	Хотите чаю?	Would you like some tea?
+Garie patskaņi	Rīga ir liela [pilsēta].	pilseta, pīlseta, pīlsēta	A1	Рига — велике місто.	Рига — большой город.	Riga is a big city.
+Garie patskaņi	No [rīta] es dzeru kafiju.	rita, ritā, rītā	A1	Уранці я п’ю каву.	Утром я пью кофе.	I drink coffee in the morning.
+Garie patskaņi	Vasarā mēs braucam uz [jūru].	juru, jurū, jūrū	A1	Улітку ми їздимо на море.	Летом мы ездим на море.	In summer we go to the sea.
+Garie patskaņi	Man [patīk] šī dziesma.	patik, pātik, pātīk	A1	Мені подобається ця пісня.	Мне нравится эта песня.	I like this song.
+Garie patskaņi	Viņš runā [ātri].	atri, atrī, ātrī	A1	Він говорить швидко.	Он говорит быстро.	He speaks fast.
+Garie patskaņi	Šī [grāmata] ir interesanta.	gramata, gramatā, grāmatā	A1	Ця книжка цікава.	Эта книга интересная.	This book is interesting.
+Garie patskaņi	Vienu kafiju, [lūdzu].	ludzu, ludzū, lūdzū	A1	Одну каву, будь ласка.	Один кофе, пожалуйста.	One coffee, please.
+Garie patskaņi	Es [strādāju] no mājām.	stradaju, stradāju, strādaju	A1	Я працюю з дому.	Я работаю из дома.	I work from home.
+Garie patskaņi	Mana [māte] strādā skolā.	mate, matē, mātē	A1	Моя мама працює в школі.	Моя мама работает в школе.	My mother works at a school.
+Garie patskaņi	Padod, lūdzu, [sāli].	sali, salī, sālī	A1	Передай, будь ласка, сіль.	Передай, пожалуйста, соль.	Pass the salt, please.
+Garie patskaņi	Rudenī [lapas] krīt.	lāpas, lapās, lāpās	A1	Восени листя падає.	Осенью листья падают.	Leaves fall in autumn.
+Garie patskaņi	[Virs] galda ir lampa.	Vīrs, Vīrš, Virš	A1	Над столом лампа.	Над столом лампа.	There’s a lamp above the table.
+Garie patskaņi	Šī ir mana [istaba].	istāba, īstaba, īstāba	A1	Це моя кімната.	Это моя комната.	This is my room.
+Garie patskaņi	Daugava ir liela [upe].	ūpe, upē, ūpē	A1	Даугава — велика річка.	Даугава — большая река.	The Daugava is a big river.
+Garie patskaņi	Viņas [vīrs] ir no Ventspils.	virs, vīrš, virš	A2	Її чоловік із Вентспілса.	Её муж из Вентспилса.	Her husband is from Ventspils.
+Garie patskaņi	[Kāzas] būs augustā.	Kazas, Kāžas, Kažas	A2	Весілля буде в серпні.	Свадьба будет в августе.	The wedding will be in August.
+Garie patskaņi	[Kaza] ēd zāli.	Kāza, Kazā, Kāzā	A2	Коза їсть траву.	Коза ест траву.	The goat is eating grass.
+Garie patskaņi	Ezerā peld [pīles].	piles, pilēs, pīlēs	A2	На озері плавають качки.	На озере плавают утки.	Ducks are swimming in the lake.
+Garie patskaņi	Naktī būs [sals].	sāls, salš, sālš	A2	Уночі буде мороз.	Ночью будет мороз.	There will be a frost at night.
+Mīkstie līdzskaņi	Man ir liela [ģimene].	gimene, ģimeņe, gimeņe	A1	У мене велика родина.	У меня большая семья.	I have a big family.
+Mīkstie līdzskaņi	[Kaķis] guļ uz dīvāna.	Kakis, Ķakis, Ķaķis	A1	Кіт спить на дивані.	Кот спит на диване.	The cat is sleeping on the couch.
+Mīkstie līdzskaņi	[Viņš] strādā bankā.	Vinš, Viņs, Vins	A1	Він працює в банку.	Он работает в банке.	He works at a bank.
+Mīkstie līdzskaņi	[Viņa] ir skolotāja.	Vina, Vīna, Vīņa	A1	Вона вчителька.	Она учительница.	She is a teacher.
+Mīkstie līdzskaņi	[Ļoti] garšīgi!	Loti, Ļotī, Lotī	A1	Дуже смачно!	Очень вкусно!	Very tasty!
+Mīkstie līdzskaņi	Nedēļā ir [septiņas] dienas.	septinas, šeptinas, šeptiņas	A1	У тижні сім днів.	В неделе семь дней.	There are seven days in a week.
+Mīkstie līdzskaņi	Kur ir manas [zeķes]?	zekes, žekes, žeķes	A1	Де мої шкарпетки?	Где мои носки?	Where are my socks?
+Mīkstie līdzskaņi	[Augļi] ir veselīgi.	Augli, Auģļi, Auģli	A1	Фрукти корисні.	Фрукты полезные.	Fruit is healthy.
+Mīkstie līdzskaņi	Salāti ar [gurķiem].	gurkiem, ģurķiem, ģurkiem	A1	Салат з огірками.	Салат с огурцами.	Salad with cucumbers.
+Mīkstie līdzskaņi	[Rēķinu], lūdzu.	Rēkinu, Rēkiņu, Rēķiņu	A1	Рахунок, будь ласка.	Счёт, пожалуйста.	The check, please.
+Mīkstie līdzskaņi	[Ņem] lietussargu!	Nem, Ņēm, Nēm	A1	Візьми парасольку!	Возьми зонт!	Take an umbrella!
+Mīkstie līdzskaņi	[Ceļš] uz jūru ir garš.	Celš, Ceļs, Cels	A1	Дорога до моря довга.	Дорога к морю длинная.	The road to the sea is long.
+Mīkstie līdzskaņi	Mēs braucam ar [kuģi] uz Stokholmu.	kugi, ķugi, ķuģi	A1	Ми пливемо поромом до Стокгольма.	Мы плывём на пароме в Стокгольм.	We’re going to Stockholm by ferry.
+Mīkstie līdzskaņi	Zāle ir [zaļa].	zala, žala, žaļa	A1	Трава зелена.	Трава зелёная.	The grass is green.
+Mīkstie līdzskaņi	Vakarā mēs skatāmies [ziņas].	zinas, žinas, žiņas	A1	Увечері ми дивимося новини.	Вечером мы смотрим новости.	In the evening we watch the news.
+Mīkstie līdzskaņi	Viņa visu [zina].	ziņa, zīna, zīņa	A1	Вона все знає.	Она всё знает.	She knows everything.
+Mīkstie līdzskaņi	Man vajag [biļeti] uz Liepāju.	bileti, bīleti, bīļeti	A1	Мені потрібен квиток до Лієпаї.	Мне нужен билет до Лиепаи.	I need a ticket to Liepāja.
+Mīkstie līdzskaņi	Atslēgas ir uz [galda].	gaļda, ģalda, ģaļda	A1	Ключі на столі.	Ключи на столе.	The keys are on the table.
+Mīkstie līdzskaņi	Ar labu [nakti]!	ņakti, naķti, ņaķti	A1	На добраніч!	Спокойной ночи!	Good night!
+Mīkstie līdzskaņi	Man nav [laika].	ļaika, laiķa, ļaiķa	A1	У мене немає часу.	У меня нет времени.	I don’t have time.
+Mīkstie līdzskaņi	Vai jūs ēdat [gaļu]?	galu, ģalu, ģaļu	A2	Ви їсте м’ясо?	Вы едите мясо?	Do you eat meat?
+Mīkstie līdzskaņi	[Ķirši] jau ir sarkani.	Kirši, Kirsi, Ķirsi	A2	Вишні вже червоні.	Вишни уже красные.	The cherries are already red.
+Mīkstie līdzskaņi	Viņš spēlē [ģitāru].	gitāru, gitaru, ģitaru	A2	Він грає на гітарі.	Он играет на гитаре.	He plays the guitar.
+Šņāceņi	[Šodien] ir auksts.	Sodien, Žodien, Čodien	A1	Сьогодні холодно.	Сегодня холодно.	It’s cold today.
+Šņāceņi	Viņas [mašīna] ir sarkana.	masīna, mažīna, mačīna	A1	Її машина червона.	Её машина красная.	Her car is red.
+Šņāceņi	[Šis] veikals ir liels.	Sis, Žis, Čis	A1	Цей магазин великий.	Этот магазин большой.	This store is big.
+Šņāceņi	[Četri] cilvēki gaida autobusu.	Cetri, Šetri, Žetri	A1	Четверо людей чекають на автобус.	Четыре человека ждут автобус.	Four people are waiting for the bus.
+Šņāceņi	Darbs sākas [sešos].	sesos, šesos, šešos	A1	Робота починається о шостій.	Работа начинается в шесть.	Work starts at six.
+Šņāceņi	Uz galda ir [žurnāls].	zurnāls, šurnāls, čurnāls	A1	На столі журнал.	На столе журнал.	There’s a magazine on the table.
+Šņāceņi	Zupa ir ļoti [garšīga].	garsīga, garžīga, garčīga	A1	Суп дуже смачний.	Суп очень вкусный.	The soup is very tasty.
+Šņāceņi	Man vajag [dakšu].	daksu, dakžu, dakču	A1	Мені потрібна виделка.	Мне нужна вилка.	I need a fork.
+Šņāceņi	Mēs [bieži] braucam uz jūru.	biezi, bieši, bieči	A1	Ми часто їздимо на море.	Мы часто ездим на море.	We often go to the sea.
+Šņāceņi	Šodien ir stiprs [vējš].	vējs, vējž, vējč	A1	Сьогодні сильний вітер.	Сегодня сильный ветер.	There’s a strong wind today.
+Šņāceņi	Ceļš ir [garš].	gars, garž, garč	A1	Дорога довга.	Дорога длинная.	The road is long.
+Šņāceņi	Istaba ir [gaiša].	gaisa, gaiža, gaiča	A1	Кімната світла.	Комната светлая.	The room is bright.
+Šņāceņi	Laukos ir svaigs [gaiss].	gaišs, gaižs, gaičs	A1	У селі свіже повітря.	В деревне свежий воздух.	The air is fresh in the countryside.
+Šņāceņi	Ziemā vakari ir [tumši].	tumsi, tumži, tumči	A1	Узимку вечори темні.	Зимой вечера тёмные.	Winter evenings are dark.
+Šņāceņi	[Čau]! Kā iet?	Cau, Šau, Žau	A1	Привіт! Як справи?	Привет! Как дела?	Hi! How’s it going?
+Šņāceņi	Viņam ir [oranža] cepure.	oranza, oranša, oranča	A1	У нього помаранчева шапка.	У него оранжевая шапка.	He has an orange hat.
+Šņāceņi	Autobusa [šoferis] gaida.	soferis, žoferis, čoferis	A1	Водій автобуса чекає.	Водитель автобуса ждёт.	The bus driver is waiting.
+Šņāceņi	Spīd [saule].	šaule, žaule, zaule	A1	Світить сонце.	Светит солнце.	The sun is shining.
+Šņāceņi	Tēju bez [cukura].	čukura, šukura, sukura	A1	Чай без цукру.	Чай без сахара.	Tea without sugar.
+Šņāceņi	[Ziemā] ir daudz sniega.	Žiemā, Šiemā, Siemā	A1	Узимку багато снігу.	Зимой много снега.	There’s a lot of snow in winter.
+Šņāceņi	Latvijas [šokolāde] ir garšīga.	sokolāde, žokolāde, čokolāde	A2	Латвійський шоколад смачний.	Латвийский шоколад вкусный.	Latvian chocolate is delicious.
+Šņāceņi	Ap māju ir balts [žogs].	zogs, šogs, čogs	A2	Навколо будинку білий паркан.	Вокруг дома белый забор.	There’s a white fence around the house.
+Šņāceņi	Viņš uzdāvināja sievai [rozes].	rožes, rošes, roses	A2	Він подарував дружині троянди.	Он подарил жене розы.	He gave his wife roses.
 Vīriešu dzimte	[Mans] draugs ir students.	Mana, Manu, Manai	A1	Мій друг — студент.	Мой друг — студент.	My friend is a student.
 Vīriešu dzimte	Vējš ir [stiprs].	stipra, stipru, stiprā	A1	Вітер сильний.	Ветер сильный.	The wind is strong.
 Vīriešu dzimte	[Šis] skapis ir vecs.	Šī, Šo, Šajā	A1	Ця шафа стара.	Этот шкаф старый.	This wardrobe is old.

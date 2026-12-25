@@ -4,7 +4,7 @@ import { html, useState } from '../../lib/preact-htm.js';
 import { L, t, plural, pn } from '../i18n/index.js';
 import { ttsLang } from '../core/words.js';
 import { plain } from '../core/gap.js';
-import { learnedWords, mistakesOf } from '../core/quiz.js';
+import { learnedWords, mistakesOf, findRule } from '../core/quiz.js';
 import { breakdown, rightIn } from '../core/test-state.js';
 import { verbForms } from '../core/verbs.js';
 import { Screen, TopBar, Button, SpeakButton, LevelTag, Stat, Icon, cx, nb, asHead, asText } from '../ui/kit.js';
@@ -52,7 +52,7 @@ const toneOf = (x) => (x.ok === x.t ? 'mint' : x.ok / x.t >= 0.8 ? 'lime' : x.ok
 function Part({ x, group, lang, onClick }) {
   const bad = x.t - x.ok, form = !x.w && verbForms(group)[x.form], body = html`<span class="tile__top">${x.w ? html`<${LevelTag} lvl=${x.lvl} size="white" />` : html`<span class="level-tag level-tag--white">${form.tag}</span>`}
       ${(onClick || !bad) && html`<${Icon} name=${bad ? 'chevron-right' : 'check'} size=${18} />`}</span>
-    <span class="tile__text"><span class="tile__title" lang=${x.w ? lang : undefined}>${x.w ? nb(x.w) : L(form.name)}</span><span class="t-label-13">${bad ? pn(bad, 'mistakes').replace('\u00a0', ' ') : L(T.clean)}</span><${Bar} share=${x.ok / x.t} /></span>`;
+    <span class="tile__text"><span class="tile__title" lang=${x.w && !x.title ? lang : undefined}>${x.title ? L(x.title) : x.w ? nb(x.w) : L(form.name)}</span><span class="t-label-13">${bad ? pn(bad, 'mistakes').replace('\u00a0', ' ') : L(T.clean)}</span><${Bar} share=${x.ok / x.t} /></span>`;
   const cls = cx('tile part-tile', 'tile--' + toneOf(x));
   return onClick ? html`<button class=${cls} onClick=${onClick}>${body}</button>` : html`<div class=${cls}>${body}</div>`;
 }
@@ -79,7 +79,7 @@ export function DrillDone({ course, x, title, round, route, go: go0, onRestart, 
   const parts = x.set ? null : breakdown(qs, marks), rules = parts && parts[0].w;
   const words = rules ? [] : [...new Map(miss.map((q) => q.hit || { w: q.answer, tr: q.why, lvl: q.ruleLvl, rule: true }).map((w) => [w.w, w])).values()];
   const list = all || words.length <= FEW + 2 ? words : words.slice(0, FEW);
-  const open = (name) => { const g = course.groupList.find((y) => y.type === 'rule' && y.items.some((i) => i.name === name)); openItem(course, go, { g, rule: g.items.find((i) => i.name === name) }); };
+  const open = (name) => openItem(course, go, findRule(course, name));
   const stats = numbers(course, x, round);
   return html`<${Screen} cls="screen--grey" tone="sky" bottom=${html`<div class="done-actions">
       <${Button} label=${L(miss.length ? T.mistakes : T.again)} onClick=${() => onRestart(miss.length ? miss : null)} />

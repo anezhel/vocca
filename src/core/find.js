@@ -60,8 +60,9 @@ const best = (q, list) => list.map((x, i) => [x, rankIn(q, x), i]).filter((x) =>
 export function findRules(course, query, ok = () => true) {
   const q = norm(query); if (q.length < 2) return [];
   const topics = new Map((course.topics || []).map((x) => [x.id, x]));
-  return best(q, course.groupList.filter((g) => g.type === 'rule').flatMap((g) => g.items.filter((r) => ok(r.lvl)).map((r) => {
+  return best(q, course.groupList.filter((g) => g.type === 'rule' || g.type === 'alphabet').flatMap((g) => (g.type === 'alphabet' ? [g] : g.items).filter((r) => ok(r.lvl || 'A1')).map((r) => {
     const tp = topics.get(g.topic), about = tp ? [L(tp.title), L(tp.tr || {})] : [], sub = L(r.tr || {});
+    if (r === g) return { names: [about[0]], tr: `${about[1]}, ${L(ALSO.alphabet)}`, row: { id: g.id, lvl: 'A1', title: about[0], sub: about[1], open: { group: g.id } } };
     return { names: [r.name], tr: [sub, L(g.title), ...about].filter(Boolean).join(', '),
       row: { id: g.id + '/' + r.id, lvl: r.lvl, title: r.name, sub, open: { groups: [g.id], from: r.id, review: true, tabs: !!(tp && tp.tabs) } } };
   })));
@@ -77,12 +78,13 @@ const ALSO = {
   plurals: { uk: 'неправильна множина', ru: 'множественное число', en: 'plural nouns' }, numbers: { uk: 'числівники', ru: 'числительные', en: 'numerals' },
   'british-american': { uk: 'британська й американська англійська', ru: 'британский и американский английский', en: 'American English' },
   formal: { uk: 'неформальні', ru: 'неформальные', en: 'informal' },
+  alphabet: { uk: 'букви, абетка, вимова, звуки, наголос, довгі голосні, м’які приголосні, шиплячі', ru: 'буквы, азбука, произношение, звуки, ударение, долгие гласные, мягкие согласные, шипящие', en: 'letters, pronunciation, sounds, stress, long vowels, soft consonants' },
 };
 
 // Подборки: сама подборка — по названию и ALSO, её экраны — по слову, связанным словам и переводу
 export function findCollections(course, query, ok = () => true) {
   const q = norm(query); if (q.length < 2) return [];
-  return best(q, course.groupList.filter((g) => g.type !== 'rule').flatMap((g) => {
+  return best(q, course.groupList.filter((g) => g.type !== 'rule' && g.type !== 'alphabet').flatMap((g) => {
     const name = L(g.title), group = { first: true, names: [name], tr: L(ALSO[g.id] || {}), row: { id: g.id, title: name, group: g } };
     return [group, ...g.items.filter((it) => ok(it.lvl)).map((it) => {
       const row = { id: g.id + '/' + it.id, lvl: it.lvl, more: name };
