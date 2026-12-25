@@ -95,7 +95,7 @@ export function Words({ course, route, go, toast }) {
   const filterBtn = html`<button class="filter-btn t-label-13-medium" aria-expanded=${menu} aria-label=${`${t('words.filter')}: ${[t('words.' + filter), ...levels, pos !== 'all' && t('words.posGroup')[pos]].filter(Boolean).join(', ')}`} onClick=${() => setMenu(!menu)}>
       <${Icon} name="filter" size=${17} /><span>${t('words.' + filter)}</span>${extra > 0 && html`<span class="filter-btn__n t-label-11">${extra}</span>`}</button>`;
   // Заголовок — просто «Слова» (без «5 818 слів у курсі»); фильтры свёрнуты в кнопку справа вверху (решение дизайнера, 10.12.2026; макеты 4.1, 4.1b)
-  return html`<${Screen} cls="screen--tab screen--words" tone="words">
+  return html`<${Screen} cls="screen--tab screen--words">
     <div class="words-top">${filterBtn}</div>
     <div ref=${titleRef}><${Title} main=${t('words.title')} /></div>
     <div ref=${barRef} class=${'nav-small nav-small--words' + (small ? ' nav-small--on' : '')} aria-hidden=${small ? 'false' : 'true'}>
