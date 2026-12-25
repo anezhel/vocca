@@ -395,6 +395,7 @@ button.card { width: 100%; text-align: left; }
 .tense-btn { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: var(--space-12); padding: 0 var(--space-14) 0 var(--space-16); border-radius: var(--radius-full); background: var(--bg-surface); color: var(--text-primary); text-align: left; }
 .tense-btn__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tense-btn > svg { flex: none; }
+@media (max-width: 359px) { .tense-btn > .tense-sign { display: none; } }   /* узкий телефон: место — названию */
 .tense-sign { display: block; fill: currentColor; }
 .tense-sign__axis { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .35; }
 .tense-axis { --axis: color-mix(in srgb, var(--text-primary) 28%, var(--bg-surface)); display: flex; align-items: center; }
