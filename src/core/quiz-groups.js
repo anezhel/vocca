@@ -67,7 +67,8 @@ const PART = {
       const form = (i, slot) => { const z = i.ex.find((y) => y.slot === slot && whole(y)); return z && low(whole(z).right); }, slotOf = (i, o) => i.targets.findIndex((y) => y.w === o.w);
       // прилагательное из пары — в том же роде и числе: liela — maza
       const stem = (w) => low(w).replace(/[sš]$/, ''), end = low(c.right).slice(stem(x.w).length), adj = (o) => posOf(course, o) === 'adj' && posOf(course, me) === 'adj' && low(c.right).startsWith(stem(x.w)) && (/^[sš]$/.test(end) ? o.w : stem(o.w) + end);
-      const sib = own.map((o) => ({ ...o, form: adj(o) || form(it, slotOf(it, o)) }));
+      const F = course.forms, slots = F ? F.slotsOf(x.w, mePos, c.right, '') : [], exact = (o) => slots.length && posOf(course, o) === mePos && F.genderOf(o.w, mePos) === F.genderOf(x.w, mePos) && F.formAs(o.w, mePos, slots);   // та же форма по таблицам (25.12.2026)
+      const sib = own.map((o) => ({ ...o, form: exact(o) || adj(o) || form(it, slotOf(it, o)) }));
       if (any) return { c, ...options(c, [], shuffle(others.flatMap((i) => all(i).filter(fit).map((o) => ({ ...o, form: form(i, slotOf(i, o)) }))))) };
       return { c, ...options(c, sib.filter((o) => ['word-family', 'diminutives'].includes(g.id) || (o.form && o.form.slice(-2) === low(c.right).slice(-2))), spare(course, me, low(c.right), fit)) };
     }

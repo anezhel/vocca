@@ -106,13 +106,18 @@ export function* take(list, fit, form, tests = [() => true]) { const all = shuff
 export function* chain(...lists) { for (const l of lists) yield* l; }
 // Слова курса той же части речи в той же форме, что ответ: сначала самые похожие — та же тема, близкий уровень, столько же слов
 const VERBAL = /^(would|excuse|bless|see|never)\b/;   // would like, excuse me — по лицам и временам не изменяем
-export function* spare(course, x, right, fit) {
+const proper = (w) => w !== low(w);   // Latvija, Jāņi — только к таким же
+export function* spare(course, x, right, fit, after = '') {   // after — что стоит за пропуском
   const kind = course.inflected ? null : kindOf(x.w, right), pos = VERB.has(kind) && listed(course, x.w) !== 'phr' ? 'verb' : posOf(course, x), level = (o) => close(o.lvl, x.lvl);
   // та же тема — только если слов в ней хватает на разные варианты; basics — смесь наречий и служебных слов
   const topic = x.topic || topicOf(course, x.w, pos), near = (o) => o.topic === topic && level(o), theme = topic && topic !== 'basics' && course.words.filter((o) => o.pos === pos && near(o)).length > 11 ? near : () => false;
-  if (course.inflected) {   // латышский: то же окончание — māju → grāmatu, pilsētu
-    const base = low(right) === low(x.w), form = (o) => (base ? o.w : o.form), same = (n) => (o) => size(form(o)) === size(right) && form(o).slice(-n) === right.slice(-n);
-    yield* take(seen(course).filter((o) => (!pos || o.pos === pos) && (base || !o.base)), fit, form, [(o) => same(2)(o) && theme(o), (o) => same(2)(o) && level(o), same(2), (o) => same(1)(o) && level(o), same(1), () => true]);
+  if (course.inflected) {
+    // латышский (25.12.2026): тот же падеж, род и число или то же время — uz [sienas] → uz grīdas, uz gultas
+    const F = course.forms, slots = F ? F.slotsOf(x.w, pos, right, (/[^\s.,!?]+/.exec(after) || [''])[0]) : [], self = (o) => /ties$/.test(o.w) === /ties$/.test(x.w);
+    if (slots.length) yield* take(course.words.filter((o) => o.pos === pos && level(o) && size(o.w) === size(x.w) && proper(o.w) === proper(x.w) && F.genderOf(o.w, pos) === F.genderOf(x.w, pos)), fit, (o) => F.formAs(o.w, pos, slots), [(o) => theme(o) && self(o), self, () => true]);
+    // форму не узнали — по окончанию: māju → grāmatu, pilsētu; уровень важнее окончания
+    const base = low(right) === low(x.w), form = (o) => (base ? o.w : o.form), words = (o) => size(form(o)) === size(right), same = (n) => (o) => words(o) && form(o).slice(-n) === right.slice(-n);
+    yield* take(seen(course).filter((o) => (!pos || o.pos === pos) && (base || !o.base)), fit, form, [(o) => same(2)(o) && theme(o), (o) => same(2)(o) && level(o), (o) => same(1)(o) && level(o), (o) => words(o) && level(o), same(2), same(1), () => true]);
     return;
   }
   const suf = kind === null && /(ly|ness)$/.exec(right);   // quiet → [quietly], deft → [deftness]

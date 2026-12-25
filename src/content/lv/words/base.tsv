@@ -1,4 +1,4 @@
-# c060139cdc
+# 548b6bbb08
 word	pos	level	topic	example
 sveiki	int	A1	communication	[Sveiki]! Kā jums iet?
 paldies	int	A1	communication	[Paldies] par palīdzību!
@@ -137,7 +137,7 @@ vilciens	noun	A2	travel	[Vilciens] atiet astoņos.
 viesnīca	noun	A2	travel	[Viesnīca] ir netālu no jūras.
 ceļojums	noun	A2	travel	Kā pagāja [ceļojums]?
 karte	noun	A2	travel	Vai varat parādīt [kartē]?
-jautāt	verb	A2	communication	Vai drīkstu jums ko [pajautāt]?
+jautāt	verb	A2	communication	Par ko jūs [jautājat]?
 atbildēt	verb	A2	communication	Lūdzu, [atbildiet] uz jautājumu.
 ziņa	noun	A2	communication	Es tev aizsūtīšu [ziņu].
 zvanīt	verb	A2	communication	[Zvani] man vakarā!
@@ -646,7 +646,7 @@ teikums	noun	A1	study	Izlasiet [teikumu].
 burts	noun	A1	study	Latviešu alfabētā ir 33 [burti].
 zīmēt	verb	A1	study	Bērni [zīmē] māju.
 atkārtot	verb	A1	study	Lūdzu, [atkārtojiet]!
-tulkot	verb	A1	study	Vai varat [iztulkot] šo vārdu?
+tulkot	verb	A1	study	Viņa [tulko] no angļu valodas.
 saruna	noun	A1	communication	Tā bija laba [saruna].
 vēstule	noun	A1	communication	Es rakstu [vēstuli].
 sveicināt	verb	A1	communication	[Sveicini] mammu!
@@ -666,7 +666,7 @@ nest	verb	A1	actions	Viņš [nes] koferi.
 vest	verb	A1	actions	Tētis [ved] bērnus uz skolu.
 saņemt	verb	A1	actions	Mēs [saņēmām] vēstuli.
 sūtīt	verb	A1	communication	Es [sūtu] ziņu draugam.
-rādīt	verb	A1	actions	[Parādiet], lūdzu, karti.
+rādīt	verb	A1	actions	Pulkstenis [rāda] desmit.
 mēģināt	verb	A1	actions	[Mēģini] vēlreiz!
 gatavs	adj	A1	qualities	Vakariņas ir [gatavas].
 brīvs	adj	A1	qualities	Vai šī vieta ir [brīva]?
@@ -1838,7 +1838,7 @@ nacionālais parks	noun	B1	nature	Gaujas [nacionālais parks] ir ļoti skaists.
 dzīvotne	noun	B1	nature	Mežs ir lāču [dzīvotne].
 suga	noun	B1	nature	Šī [suga] ir reta.
 izzust	verb	B1	nature	Daudzas sugas var [izzust].
-glābt	verb	A2	nature	Glābēji [izglāba] suni.
+glābt	verb	A2	nature	Ugunsdzēsēji [glābj] cilvēkus.
 glābējs	noun	B1	people	Pludmalē strādā [glābēji].
 ainava	noun	B1	nature	No kalna paveras skaista [ainava].
 apkārtne	noun	B1	nature	[Apkārtnē] ir daudz ezeru.
@@ -2217,7 +2217,7 @@ iedzīvotāju skaits	noun	B1	people	[Iedzīvotāju skaits] samazinās.
 paaudze	noun	B1	people	Jaunā [paaudze] domā citādi.
 pusaudzis	noun	A2	people	[Pusaudži] bieži strīdas ar vecākiem.
 seniors	noun	B1	people	[Senioriem] ir atlaides.
-invalīds	noun	B1	people	Ēkā ir lifts cilvēkiem ar [invaliditāti].
+cilvēks ar invaliditāti	noun	B1	people	Ēkā ir lifts [cilvēkiem ar invaliditāti].
 kopiena	noun	B1	people	Ukraiņu [kopiena] Rīgā ir liela.
 kaimiņattiecības	noun	B1	people	Mums ir labas [kaimiņattiecības].
 pazīšanās	noun	B1	people	Prieks par [pazīšanos]!
@@ -3117,7 +3117,7 @@ akadēmisks	adj	B2	study	[Akadēmiskais] gads sākas septembrī.
 disertācija	noun	B2	study	Viņa aizstāvēja [disertāciju].
 doktora grāds	noun	B2	study	Viņam ir [doktora grāds].
 profesors	noun	B1	study	[Profesors] lasa lekciju.
-docents	noun	B2	study	Viņa ir [docente] universitātē.
+docents	noun	B2	study	Viņš ir [docents] universitātē.
 semestris	noun	B1	study	[Semestris] beidzas janvārī.
 sesija	noun	B2	study	Studentiem ir [sesija].
 kredītpunkts	noun	B2	study	Kursā var iegūt trīs [kredītpunktus].
