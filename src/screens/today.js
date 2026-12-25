@@ -4,7 +4,7 @@
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { feature } from '../config.js';
 import { t, plural, pn, num } from '../i18n/index.js';
-import { learnPrefs } from '../core/session.js';
+import { learnPrefs, levelsText } from '../core/session.js';
 import { learnedStats, streak, todayStats } from '../core/stats.js';
 import { Screen, Button, Icon, Stat, cx, SpringButton, asText } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
@@ -27,7 +27,8 @@ export function Today({ course, go, route = {} }) {
   // и всё содержимое поднимается выше. Состояния «Обери рівні» больше нет (06.12.2026): по умолчанию выбраны все уровни, выбор — в настройках.
   // Главная кнопка ведёт на 2.2 «Що тренуємо». Цель на день выполнена — «Вчити ще», иначе «Вчити слова».
   // кнопка всегда «Вчити слова» (просьба дизайнера, 10.12.2026; раньше после цели дня — «Вчити ще»)
-  const main = html`<${Button} spring="soft" cls="btn--center" label=${t('today.learnWords')} onClick=${() => go('lesson', { prefs: learnPrefs(course), n: Date.now() })} />`;
+  // под названием — уровни из «Профиля», с которых придут слова (25.12.2026)
+  const main = html`<${Button} spring="soft" cls="btn--center" label=${html`<span>${t('today.learnWords')}</span><span class="btn__sub t-label-13">${levelsText(learnPrefs(course).levels)}</span>`} onClick=${() => go('lesson', { prefs: learnPrefs(course), n: Date.now() })} />`;
   const totalWords = course.words.length;
   const kind = practiceView();
   const [, force] = useState(0);   // «Список»: открыли один раздел — второй сворачивается

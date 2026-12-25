@@ -16,6 +16,12 @@ export function learnPrefs(course) {
   const levels = LEVELS.filter((l) => p.levels.includes(l));
   return { kind: 'new', levels: levels.length ? levels : [LEVELS[0]], group: null, size: CONFIG.practiceDefault.size };
 }
+// Уровни коротко (25.12.2026): три подряд и больше — через тире, иначе через запятую: «A1, A2», «A1–C1», «A1, B1–C1»
+export function levelsText(levels) {
+  const runs = [];
+  for (const l of levels) { const r = runs[runs.length - 1]; if (r && LEVELS.indexOf(l) === LEVELS.indexOf(r[r.length - 1]) + 1) r.push(l); else runs.push([l]); }
+  return runs.map((r) => (r.length > 2 ? `${r[0]}–${r[r.length - 1]}` : r.join(', '))).join(', ');
+}
 const kindsOf = (prefs) => prefs.kinds || (prefs.kind ? [prefs.kind] : []);
 
 // Новые слова выбранных уровней: сначала добавленные из групп, потом вразнобой с выбранных уровней — поровну
