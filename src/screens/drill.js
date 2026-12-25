@@ -1,4 +1,4 @@
-// Тест (решение дизайнера, 30.11.2026; вид — 25.12.2026, Figma 3.28–3.32). С 24.12.2026 задание одно: предложение, в которое нужно
+// Тест (решение дизайнера, 30.11.2026; вид — 25.12.2026, Figma 3.28–3.39). С 24.12.2026 задание одно: предложение, в которое нужно
 // вставить пропущенное слово; заголовка над ним нет, только уровень. Задания собирает core/quiz.js.
 // 3.28 старт: «Выученные слова» и «Мои ошибки», ниже подборки по темам (для грамматики — 3.24, темы по уровням) → раунд из 10 предложений;
 // по теме грамматики — 50 предложений от простых к сложным, у «3 форм глаголов» — 150 заданий (25.12.2026). Длинный тест можно закрыть и продолжить.
@@ -13,8 +13,8 @@ import { tts } from '../core/tts.js';
 import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSheet, LevelTag, Overline, Icon, cx, asText, asHead, focusStart, useEscape } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 import { ROUND, GAP, shuffle, low, plain } from '../core/gap.js';
-import { testLine } from '../ui/test-button.js';
-import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain, testId, lastTest, topicTest, startedTest, testState, saveTest, resumeTest } from '../core/quiz.js';
+import { testLine, ShareRing } from '../ui/test-button.js';
+import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain, testId, lastTest, topicTest, startedTest, testState, saveTest, resumeTest, breakdown } from '../core/quiz.js';
 import { explainVerb } from '../core/verbs.js';
 import { Ring } from '../groups/done.js';
 
@@ -34,6 +34,8 @@ const T = {
   remember: { uk: 'ЯК ЗАПАМ’ЯТАТИ', ru: 'КАК ЗАПОМНИТЬ', en: 'HOW TO REMEMBER' },
   last: { uk: 'Минулого разу — {n} з {t}', ru: 'В прошлый раз — {n} из {t}', en: 'Last time: {n} of {t}' },
   review: { uk: 'ВАРТО ПОВТОРИТИ', ru: 'СТОИТ ПОВТОРИТЬ', en: 'WORTH REVIEWING' },
+  byRule: { uk: 'ЗА ПРАВИЛАМИ', ru: 'ПО ПРАВИЛАМ', en: 'BY RULE' },
+  byForm: { uk: 'ЗА ФОРМАМИ', ru: 'ПО ФОРМАМ', en: 'BY FORM' },
   leave: { uk: 'Вийти з тесту?', ru: 'Выйти из теста?', en: 'Leave the test?' },
   leaveText: { uk: 'Помилки збережено, а результат цього раунду — ні.', ru: 'Ошибки сохранены, а результат этого раунда — нет.', en: 'Your mistakes are saved, but the result of this round is not.' },
   keepText: { uk: 'Відповіді збережено. Тест можна продовжити з цього місця.', ru: 'Ответы сохранены. Тест можно продолжить с этого места.', en: 'Your answers are saved. You can continue the test from here.' },
@@ -58,6 +60,7 @@ const T = {
   none: { uk: 'без артикля', ru: 'без артикля', en: 'no article' },
   nothing: { uk: 'У цій добірці поки замало слів для перевірки', ru: 'В этой подборке пока мало слов для проверки', en: 'Not enough words in this collection for a test yet' },
 };
+const FORMS = [{ uk: 'Перша форма, V1', ru: 'Первая форма, V1', en: 'First form, V1' }, { uk: 'Друга форма, V2', ru: 'Вторая форма, V2', en: 'Second form, V2' }, { uk: 'Третя форма, V3', ru: 'Третья форма, V3', en: 'Third form, V3' }];
 const tx = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replace('{' + a + '}', b), L(T[k]));
 const lvlOf = (course, tp) => {
   const its = course.groupList.filter((g) => g.topic === tp.id).flatMap((g) => g.items || []);
@@ -127,6 +130,12 @@ function Answer({ ok, title, sub, rows, head, lang, onNext }) {
     <${Button} label=${L(T.next)} onClick=${onNext} /></div>`;
 }
 
+// 3.38, 3.39 · «По правилам» и «По формам» в итоге длинного теста (25.12.2026): сколько верно и мятное кольцо, слабые места — сверху
+const Parts = ({ rows, lang }) => html`<div class="quiz-review"><div class="t-overline muted" ...${asHead(2)}>${L(rows[0].w ? T.byRule : T.byForm)}</div>
+  <div class="card quiz-review__card">${rows.map((x) => html`<div key=${x.w || x.form} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word">
+    <span class="t-label-17" ...${x.w ? { lang } : {}}>${x.w || L(FORMS[x.form])}</span>${x.lvl && html`<${LevelTag} lvl=${x.lvl} />`}</div><div class="t-label-14 muted">${t('test.last', x)}</div></div>
+    <${ShareRing} a=${x.ok} b=${x.t} cls="prog--test" /></div>`)}</div></div>`;
+
 // 3.29–3.32 · Раунд: подборка (route.group), тема грамматики (route.topic), «Выученные слова» и «Мои ошибки» (route.set)
 export function Drill({ course, route, back, toast }) {
   const topic = route.topic && grammarTopics(course, null).find((x) => x.id === route.topic), group = course.groupList.find((x) => x.id === route.group);
@@ -169,14 +178,16 @@ export function Drill({ course, route, back, toast }) {
 
   if (done) {   // 3.32 · Итог
     const r = marks.filter(Boolean).length, pct = r / n, prev = R.current.prev;
-    const list = [...new Map(miss.map((x) => x.hit || { w: x.answer, tr: x.why, lvl: x.ruleLvl }).map((x) => [x.w, x])).values()];
-    return html`<${Screen} cls=${cx('screen--done', !list.length && 'screen--center')} tone="none" bottom=${html`<div class="done-actions">
+    const parts = R.current.only ? null : breakdown(qs, marks);
+    const list = parts && parts[0].w ? [] : [...new Map(miss.map((x) => x.hit || { w: x.answer, tr: x.why, lvl: x.ruleLvl }).map((x) => [x.w, x])).values()];
+    return html`<${Screen} cls=${cx('screen--done', !list.length && !parts && 'screen--center')} tone="none" bottom=${html`<div class="done-actions">
         <${Button} label=${L(miss.length ? T.mistakes : T.again)} onClick=${() => restart(miss.length ? miss : null)} />
         <button class="link-btn t-title-m" onClick=${back}>${L(T.finish)}</button></div>`}>
       <div class="done quiz-done">
         <${Ring} value=${r} total=${n} caption=${tx('of', { t: n })} />
         <div class="done__head"><h1 class="t-heading-h1">${L(pct >= 0.8 ? T.great : pct >= 0.5 ? T.good : T.more)}</h1>
           ${prev && html`<p class="t-body-16 muted">${tx('last', prev)}</p>`}</div>
+        ${parts && html`<${Parts} rows=${parts} lang=${lang} />`}
         ${list.length > 0 && html`<div class="quiz-review"><div class="t-overline muted" ...${asHead(2)}>${L(T.review)}</div>
           <div class="card quiz-review__card">${list.map((x) => html`<div key=${x.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17" lang=${lang}>${x.w}</span><${LevelTag} lvl=${x.lvl} /></div>
             ${x.tr && html`<div class="t-label-14 muted">${plain(L(x.tr)).split('\n')[0]}</div>`}</div>${!topic && html`<${SpeakButton} text=${x.say || x.w} lang=${lang} />`}</div>`)}</div></div>`}
