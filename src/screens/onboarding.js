@@ -112,7 +112,7 @@ export function Level({ go, back }) {
   const [pick, setPick] = useState('A');
   const levels = START.find(([k]) => k === pick)[1];
   const next = () => { update(() => { progress().levels = levels; }); paywallOrFinish(go); };
-  return html`<${Start} n=${steps()} tone=${3} onBack=${back} big=${levels[0]} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')}
+  return html`<${Start} n=${steps()} tone=${3} onBack=${back} big=${levels.join('\u2009–\u2009')} main=${t('onboarding.levelTitle')} accent=${t('onboarding.levelTitle2')}
     bottom=${html`<${Button} label=${t('common.continue')} onClick=${next} />`}>
     ${START.map(([k]) => html`<${StartRow} key=${k} title=${t('onboarding.level' + k)} sub=${t('onboarding.level' + k + 'sub')} on=${pick === k} onClick=${() => setPick(k)} />`)}
   </${Start}>`;
