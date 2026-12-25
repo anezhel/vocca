@@ -1012,10 +1012,11 @@ button.card { width: 100%; text-align: left; }
 /* «Лента»: карточка 286 × 184, зазор 10, следующая выглядывает справа; ряд — до краёв экрана */
 .rail-wrap { display: flex; flex-direction: column; gap: var(--space-12); }
 .rail-title { margin: 0; font-size: 18px; font-weight: 500; line-height: 22px; }
-.rail { display: flex; gap: var(--space-10); margin: 0 calc(var(--side-vw) * -1); padding: 0 var(--side-vw); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;   /* overflow-y: hidden — ряд не двигается по вертикали */
+.rail { display: flex; gap: var(--space-10); margin: -4px calc(var(--side-vw) * -1); padding: 4px var(--side-vw); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;   /* overflow-y: hidden — ряд не двигается по вертикали; 4 px сверху и снизу — место для отскока карточки */
   scroll-snap-type: x mandatory; scroll-padding: 0 var(--side-vw); scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
-.tile--big { flex: none; width: min(286px, calc(100vw - 104px)); min-height: 164px; gap: 18px; padding: var(--space-20); border-radius: var(--radius-28); scroll-snap-align: start; box-shadow: none; }
+.rail__cell { flex: none; display: flex; scroll-snap-align: start; }   /* прилипание ряда — у обёртки: сама карточка сжимается, и ряд бы дёргался (25.12.2026) */
+.tile--big { flex: none; width: min(286px, calc(100vw - 104px)); min-height: 164px; gap: 18px; padding: var(--space-20); border-radius: var(--radius-28); box-shadow: none; }
 .tile--big .tile__icon { width: 48px; height: 48px; }
 .tile--big .tile__lvl { font-size: 40px; line-height: 48px; }
 .tile--big .tile__title { font-size: 18px; line-height: 22px; font-weight: 500; }

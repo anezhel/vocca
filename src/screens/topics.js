@@ -92,9 +92,9 @@ export const openTabs = (go, b) => go('collection', { groups: [b.items[0].g.id],
 // ── Плитка («Мозаика») и карточка («Лента») ──
 export const Bar = ({ share }) => html`<span class="tile__bar"><i style=${`width:${share > 0 ? Math.max(share * 100, 4) : 0}%`}></i></span>`;
 
-// В ленте пружинит только стрелка: если сжимать всю карточку, при свайпе она «прыгает» вверх-вниз и обрезается (23.12.2026)
+// Пружинит вся карточка; в ленте — только от нажатия, при свайпе стоит на месте (spring="tap", 25.12.2026)
 function Tile({ x, big, onClick }) {
-  return html`<${SpringButton} cls=${cx('tile', big && 'tile--big', x.act && 'tile--act', x.tone && 'tile--' + x.tone)} part=${big ? '.tile__go' : undefined} data-level=${x.lvl} onClick=${onClick}>
+  return html`<${SpringButton} cls=${cx('tile', big && 'tile--big', x.act && 'tile--act', x.tone && 'tile--' + x.tone)} spring=${big ? 'tap' : true} data-level=${x.lvl} onClick=${onClick}>
     <span class="tile__top">${x.lvl ? html`<span class="tile__lvl">${x.lvl}</span>` : html`<span class="tile__icon"><${Icon} name=${x.icon} size=${big ? 22 : 20} /></span>`}
       ${big && html`<span class="tile__go"><${Icon} name="arrow-right" size=${20} /></span>`}</span>
     <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${big && x.kind && `${x.kind} · `}${x.sub}${big && x.words && ` · ${x.words}`}</span></span>
@@ -116,9 +116,9 @@ export function Rail({ course, section, title, go, rail, first }) {
   return html`<section class="rail-wrap" aria-label=${title}>
     ${feature('railTitles') && html`<h2 class="t-title-l rail-title">${title}</h2>`}
     <div class="rail" ref=${ref} onScroll=${(e) => { rail[section] = e.currentTarget.scrollLeft; }}>
-      ${first && html`<${Tile} key="first" x=${first.x} big onClick=${first.run} />`}
-      ${tiles.map((x) => html`<${Tile} key=${x.id} x=${x} big onClick=${() => go('topic', { section, id: x.id })} />`)}
-      <${Tile} key="act" x=${trainerTile(section)} big onClick=${() => openTrainer(go, section)} /></div></section>`;
+      ${first && html`<div key="first" class="rail__cell"><${Tile} x=${first.x} big onClick=${first.run} /></div>`}
+      ${tiles.map((x) => html`<div key=${x.id} class="rail__cell"><${Tile} x=${x} big onClick=${() => go('topic', { section, id: x.id })} /></div>`)}
+      <div key="act" class="rail__cell"><${Tile} x=${trainerTile(section)} big onClick=${() => openTrainer(go, section)} /></div></div></section>`;
 }
 
 // Прокрутка экрана помнится в самом route: он остаётся в стеке, пока открыт следующий экран

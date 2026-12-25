@@ -308,6 +308,10 @@ const PRESS_DELAY = 200;
 const PRESS = { scale: 0.93, k: 400, zeta: 0.5, kick: 3.8 };
 // spring="soft" — слабее, для большой «Вчити слова» (22.12.2026): сжатие 0,96, перелёт ~1,015
 const PRESS_SOFT = { scale: 0.96, k: 420, zeta: 0.55, kick: 2.8 };
+// spring="tap" — карточки «Ленты» (25.12.2026): ряд листается пальцем, поэтому сжимаем только нажатие. Палец едет — карточка стоит:
+// сжатие начинается через TAP_WAIT мс и отменяется, как только палец сдвинулся; отмена — без толчка наружу
+const PRESS_TAP = { scale: 0.95, k: 400, zeta: 0.5, kick: 2.4 };
+const TAP_WAIT = 80, TAP_MOVE = 6;
 // part — что сжимается (селектор внутри кнопки, напр. шеврон строки); delay — через сколько выполнить действие (раскрытие — сразу, 0)
 function useSpringPress(on, onClick, part, delay = PRESS_DELAY) {
   const ref = useRef(null), st = useRef(null);
@@ -315,7 +319,7 @@ function useSpringPress(on, onClick, part, delay = PRESS_DELAY) {
     const el = ref.current;
     if (!on || !el) return undefined;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const P = on === 'soft' ? PRESS_SOFT : PRESS;
+    const tap = on === 'tap', P = tap ? PRESS_TAP : on === 'soft' ? PRESS_SOFT : PRESS;
     const s = (st.current = { x: 1, v: 0, target: 1, pressed: false, raf: 0, last: 0, reduce, busy: false });
     const tgt = () => (part && el.querySelector(part)) || el;
     const draw = () => { tgt().style.transform = Math.abs(s.x - 1) < 0.0005 ? '' : `scale(${s.x.toFixed(4)})`; };
@@ -327,14 +331,28 @@ function useSpringPress(on, onClick, part, delay = PRESS_DELAY) {
       else { s.x = s.target; s.v = 0; s.raf = 0; s.last = 0; draw(); }
     };
     s.kick = () => { if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(step); } };
-    const down = (e) => { if (reduce || e.button > 0 || el.disabled) return; s.pressed = true; s.target = P.scale; s.kick(); };
+    const press = () => { s.pressed = true; s.target = P.scale; s.kick(); };
+    let wait = 0, from = null;
+    const down = (e) => {
+      if (reduce || e.button > 0 || el.disabled) return;
+      if (!tap) { press(); return; }
+      from = e; clearTimeout(wait); wait = setTimeout(press, TAP_WAIT);
+    };
     // отпустил — толчок наружу: кнопка на миг чуть больше обычной (~1,02) и пружинит обратно
-    const up = () => { if (!s.pressed) return; s.pressed = false; s.target = 1; s.v += P.kick; s.kick(); };
+    const up = (e) => {
+      clearTimeout(wait); from = null;
+      if (!s.pressed) return;
+      s.pressed = false; s.target = 1;
+      if (!tap) s.v += P.kick; else if (e.type === 'pointerup') s.v += P.kick * Math.min(1, (1 - s.x) / (1 - P.scale));   // коротко нажали — толчок слабее
+      s.kick();
+    };
+    const move = (e) => { if (from && Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) > TAP_MOVE) up(e); };
     el.addEventListener('pointerdown', down);
+    if (tap) el.addEventListener('pointermove', move);
     for (const t of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(t, up);
     return () => {
-      cancelAnimationFrame(s.raf); tgt().style.transform = '';
-      el.removeEventListener('pointerdown', down);
+      clearTimeout(wait); cancelAnimationFrame(s.raf); tgt().style.transform = '';
+      el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move);
       for (const t of ['pointerup', 'pointercancel', 'pointerleave']) el.removeEventListener(t, up);
     };
   }, [on]);
@@ -343,15 +361,15 @@ function useSpringPress(on, onClick, part, delay = PRESS_DELAY) {
     if (!s || s.reduce) { onClick(e); return; }
     if (s.busy) return;   // второе нажатие во время отскока не повторяет действие
     s.busy = true;
-    if (!s.pressed && s.x > 0.99) { s.v = -2.2; s.kick(); }   // нажатие с клавиатуры — короткий толчок
+    if (!s.pressed && s.x > 0.98) { s.v = -2.2; s.kick(); }   // с клавиатуры или быстрое касание карточки — короткий толчок
     if (!delay) { s.busy = false; onClick(e); return; }
     setTimeout(() => { s.busy = false; onClick(e); }, delay);
   };
   return [ref, click];
 }
 // Кнопка с пружинкой (11.12.2026): «Вчити» на «Практиці», строки с шевроном (part — сжимается только шеврон, delay 0 — раскрывается сразу)
-export function SpringButton({ cls, onClick, part, delay, children, ...rest }) {
-  const [ref, click] = useSpringPress(true, onClick, part, delay);
+export function SpringButton({ cls, onClick, part, delay, spring = true, children, ...rest }) {
+  const [ref, click] = useSpringPress(spring, onClick, part, delay);
   return html`<button ref=${ref} class=${cls} onClick=${click} ...${rest}>${children}</button>`;
 }
 
