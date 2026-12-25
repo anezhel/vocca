@@ -1,6 +1,7 @@
 key	gram
 # Ключ — FNV-1a от примера (нижний регистр, без [ ]); коды — tools/gram/analyze.py, текст — src/core/grammar-notes.js
 000b310a	PS:I:drink:::I drink;ART:the:morning
+000f225c	PAST:We:stayed:stay:r:We stayed;ART:the:rain
 0010c302	PASS_PAST:announced;MK:now:today;ART:the:takeover
 001a0dab	R:Had better;ART:the:receipt
 001e9297	BE:It:'s:::It's;PS3:that:affects:::that affects;REL:that;ART:a:disease;PLIRR:people:person
@@ -121,6 +122,7 @@ key	gram
 03770283	FUT:we:stay:::we'll stay
 0382858f	PAST:She:won:win:i:She won
 03904d1d	PPC:She:feeling:::She's been feeling;QA:a lot
+0395e7ff	MOD:would:like:;INF:like:make;ART:an:appointment;ART:the:dentist
 039b5146	PAST:It:began:begin:i:It began;INF:began:rain
 03ab219a	R:Would rather;ART:a:pace
 03b8f86a	C2
@@ -147,6 +149,7 @@ key	gram
 0425ac4b	BE:This area:is:::This area is
 0425c0f8	R:Be used to;MK:perf:yet;ART:the:culture
 042bed35	PASS_FUT:provided
+042e15e7	PS:Kids:get:::Kids get;MK:habit:often
 042f3b26	PASTPC:She:working:::She had been working;MK:perf:for years
 043786ec	MODPERF:must
 0460e2a1	IMP:worry:1;FUT:the ambulance:be:::the ambulance will be;ART:the:ambulance
@@ -169,7 +172,6 @@ key	gram
 04aef87a	PS:I:sleep:::I sleep
 04b7c5ec	PS3:She:works:::She works;REL:that;ART:the:department
 04ba4bcd	R:Indirect Questions;MOD:can:explain:;BE:distinction:is:::distinction between the two words is;ART:the:distinction
-04c61d70	PP:Someone:broken:::Someone has broken;ART:the:chair
 04cac3b7	R:Would rather;ART:a:comedy
 04cafa69	MOD:may:be:;ART:the:rent
 04cb7c03	R:Negative Inversion;BE::is:::is
@@ -249,6 +251,7 @@ key	gram
 06d68d97	R:Question Tags;BE:This car:is:::This car is
 06dd0f08	R:As if / As though;PAST:The narrow passage:felt:feel:i:The narrow passage felt;MK:habit:never;ART:the:passage
 06dd3c5c	R:Indirect Questions;PS:I:wonder:::I wonder;BE:they:are:::they are
+06e1231b	IMP:stay:
 06e3b7ed	R:Wish + Past Perfect;PS:We:wish:::We wish;STAT:wish;ART:the:cake
 06e70653	PASTPC:The scientist:working:::The scientist had been working;MK:perf:for years;ART:the:scientist;ART:an:obscure lab
 06e8b2da	PASTC:The police:barking:::The police were barking;ART:the:police
@@ -286,6 +289,7 @@ key	gram
 07c3a8a3	PS:Exams:make:::Exams make
 07cddbb5	PP:We:got:::We have got;ART:an:invitation;ART:the:wedding
 07d9fc36	C3;ART:the:job
+07dd2d07	IMP:Be:;ART:the:plate
 07eb4460	MODPERF:might;ART:the:signs
 07f09e83	MOD:should:keep:;ART:the:receipt
 0808e1b7	BE:These:are:::These are;SUP:biggest;ART:the:strawberries
@@ -310,6 +314,7 @@ key	gram
 08c896b4	PAST:She:won:win:i:She won
 08ddb235	MODPERF:should;ART:the:settings
 08e09a5e	R:So / Such;BE:The bus:was:::The bus was;PAST:we:walked:walk:r:we walked;ART:the:bus
+08f5f2a3	MOD:can:swim:;BE:an adult:is:::an adult is;ART:an:adult
 08ff8625	MOD:should:take:;ART:a:blanket
 09022fa0	MODPERF:might;ART:a:drone
 09049889	C2
@@ -340,6 +345,7 @@ key	gram
 09c7c740	R:As if / As though;PAST:He:explained:explain:r:He explained;ART:the:concept
 09cc62c6	R:All / Every / Each;MOD:must:stop:;ART:the:crosswalk
 09d92485	R:Future in the Past;PAST:Everyone:knew:know:i:Everyone knew;STAT:know
+09dbed52	PS:The kids:take:::The kids take;ART:the:kids
 09e1ae80	BE:This:is:::This is;ART:a:beach
 09e8956e	BE:This coffee:is:::This coffee is
 0a00a4dc	R:Question Tags;FUT:You:help:::You'll help
@@ -409,6 +415,7 @@ key	gram
 0be2ab6d	MODPERF:should;ART:an:elementary mistake
 0be5a998	BE:This:is:::This is;ART:the:film
 0be76420	PPC:They:suffering:::They've been suffering;ART:a:lack
+0bee88a7	PS:They:arrive:::They arrive;ART:a:week
 0bf15579	PASS_PAST:built;MK:past:in 1920
 0bf67d1d	R:The more … the more;ART:the:household
 0c0a3183	MOD:should:put:;ART:the:plant;ART:a:pot
@@ -418,6 +425,7 @@ key	gram
 0c19d923	PS3:This:calls:::This calls;ART:a:celebration
 0c1cd853	BE:She:'s:::She's;PAST:who:helped:help:r:who helped;REL:who;ART:the:doctor
 0c1f325b	PAST:She:noticed:notice:r:She noticed;PASTP:she:gotten:::she had gotten;ART:a:spot
+0c1f6e89	IMP:tell:;MK:habit:always;ART:the:truth
 0c28a1a0	FUT:We:meet:::We'll meet;ART:the:mall
 0c34de79	HAVETO:have:wait
 0c35c861	PASTPC:The phone:ringing:::The phone had been ringing;ART:the:phone
@@ -536,6 +544,7 @@ key	gram
 0f155fa5	PAST:The kids:hid:hide:i:The kids hid;ART:the:kids
 0f21cf11	MODPERF:must
 0f27110d	PPC:The sun:shining:::The sun has been shining;ART:the:sun
+0f2b009b	PS3:The house:appears:::The house appears;STAT:appear;ART:the:house
 0f2bc78e	C3;ART:the:orphanage
 0f330558	R:So / Such;BE:The street:is:::The street is;MOD:can:pass:1;ART:the:street
 0f3d9a77	BE:This:is:::This is;SUP:highest;ART:the:building
@@ -579,6 +588,7 @@ key	gram
 10b44d7f	R:So / Such;BE:It:'s:::It's;ART:a:risk
 10bd8a48	PASTPC:Demand:growing:::Demand had been growing;PAST:prices:went:go:i:prices went
 10bdebc5	PP:His business:grown:::His business has grown;QA:a lot
+10c94c0a	PAST:the trip:went:go:i:the trip went;ART:the:whole
 10cc4d95	PS:The results:indicate:::The results indicate;ART:the:results;ART:a:problem
 10cfd358	IMP:Stick:;ART:the:photo
 10d6f2a3	PP:She:seen:1::She hasn't seen
@@ -641,10 +651,12 @@ key	gram
 12597e0a	IMP:write:
 125d8a36	BE:This car:is:::This car is
 1265c74e	PP:We:found:::We have found;ART:an:error;ART:the:report
+127cbdd7	PS3:The trip:takes:::The trip takes;ART:the:trip
 12802a64	R:Present Participle Clauses;PAST:she:started:start:r:she started;GER:started:reading;ART:an:intermediate level
 128b5d08	PASS_PAST:stolen
 1295c7d3	IMP:Blow:;ART:the:candles
 1295f980	GOING:people:live;PLIRR:people:person
+1297a0cf	BE:the trip:was:::the trip was;ART:the:trip;ART:a:success
 12a46051	USEDTO:have
 12aafbab	BE:your favorite sport:'s:::'s;WH:what
 12b40a33	R:Non-defining;BE:which:is:::which is;MK:habit:never;REL:which;ART:the:bond
@@ -656,6 +668,7 @@ key	gram
 12e2edf4	PAST:A bee:stung:sting:i:A bee stung;ART:a:bee;ART:the:hand
 12e52e27	IMP:remain:
 12f0c3db	C3;MK:habit:never
+12fb96ea	IMP:Put:;FUT:you:catch:::you'll catch;ART:a:hat
 13107044	R:Be used to
 13149382	R:Impersonal Passive;PASS_PRES:believed;ART:the:signature
 131ba033	PS:We:love:::We love;STAT:love
@@ -690,7 +703,7 @@ key	gram
 13e55482	FP:the scouts:done:::the scouts will have done;ART:the:end;ART:a:deed
 13f2d6e2	R:Needn’t have / Didn’t need to;BE:She:was:::She was;PAST_DO:we:need:n::we didn't need;STAT:need;INF:need:pay
 13f76dc1	PS:We:like:::We like;STAT:like;ART:the:shirt
-13f9f278	R:Future in the Past;PAST:They:hoped:hop:r:They hoped
+13f9f278	R:Future in the Past;PAST:They:hoped:hope:r:They hoped
 13fdffad	R:Have something done;PAST:We:had:have:i:We had;ART:the:processor
 14121652	R:Ellipsis;PAST::agreed:agree:r:agreed;STAT:agree;ART:the:plan;QA:a few
 14198a59	MODPERF:should
@@ -710,6 +723,7 @@ key	gram
 14901635	BE:The station:is:::The station is;PAST:it:seemed:seem:r:it seemed;STAT:seem;CMP:farther;ART:the:station
 14965e60	MODPERF:should;ART:the:food
 149dcacc	R:So / Such;BE:The weather:was:::The weather was;PAST:we:stayed:stay:r:we stayed;ART:the:weather
+14a061ce	PS:People:say:::People say;BE:it:'s:::it's;ART:a:school;PLIRR:People:person
 14c8f977	MODPERF:might;ART:the:aircraft;ART:a:problem
 14d33804	BE:This:is:::This is;POSS:uncle
 14e5396c	MODPERF:must
@@ -751,6 +765,7 @@ key	gram
 160b2a22	R:Had better;ART:the:shade
 160fb06b	BE:The jeans:are:::The jeans are;ART:the:jeans
 1613b865	MOD:may:take:
+16251889	THERE:are::::There are;MOD:can:pay:
 163047b3	BE:Silver:is:::Silver is;CMP:cheaper
 1630d26e	BE:She:'s:::She's
 1636a017	PPC:She:making:::She's been making
@@ -789,7 +804,7 @@ key	gram
 17050a08	R:As if / As though;PAST:they:looked:look:r:they looked;ART:the:defeat
 1706b3fb	R:Inverted Conditionals;MOD:would:be:;ART:the:village
 17086bcc	R:Non-defining;PAST:who:owned:own:r:who owned;STAT:own;REL:who;ART:the:lord
-171546a3	R:Future in the Past;PAST:They:hoped:hop:r:They hoped;ART:the:merger
+171546a3	R:Future in the Past;PAST:They:hoped:hope:r:They hoped;ART:the:merger
 1724a471	R:Impersonal Passive;PASS_PRES:thought;INF:thought:be;ART:the:pain
 172ccf2b	R:Emphatic Do;ART:the:school
 1730002d	THERE:were::::There were;ART:the:reception
@@ -896,6 +911,7 @@ key	gram
 19d92056	R:Would rather
 19e05c40	MODPERF:must;ART:a:child
 19e304e1	R:Past Participle Clauses;BE:the cereal:is:::the cereal is;ART:the:cereal
+19e4c2f4	IMP:Wash:
 19ed7935	R:Would rather
 19fbebe4	MODPERF:should
 1a064b9e	MOD:can:dance:
@@ -915,6 +931,7 @@ key	gram
 1a46d9e3	R:Wish + Past;PS:We:wish:::We wish;STAT:wish
 1a5122b0	R:Past Participle Clauses;MOD:could:think:;ART:the:soldiers
 1a624d72	PS3:This tie:goes:::This tie goes
+1a679292	PC:The kids:making:::The kids are making;ART:the:kids
 1a6eb6d8	R:Wish + Past Perfect;PS:We:wish:::We wish;STAT:wish;ART:the:family
 1a74007f	PASTPC:The wolves:hunting:::The wolves had been hunting;ART:the:wolves
 1a76c6f5	MODPERF:must;ART:the:weather;ART:an:important factor
@@ -997,6 +1014,7 @@ key	gram
 1c24cdab	MODPERF:should;ART:the:government
 1c25e92e	C2
 1c2efb90	MODPERF:could
+1c341b1e	IMP:Keep:
 1c3705f1	BE:the remote control:is:::is;PP:We:looked:::We have looked;ART:the:control
 1c3bab8f	R:Non-defining;PS3:which:has:::which has;REL:which;ART:the:plan
 1c3c69e3	MOD:may:rain:
@@ -1053,6 +1071,7 @@ key	gram
 1d778467	C3;ART:the:doctors
 1d7de6bc	BE:Two students:are:::Two students are
 1d806a1d	MOD:may:become:
+1d9161c6	MOD:can:tell:;ART:the:difference
 1dab0fa7	R:Where / Whose;IMP:Meet:;BE:the big sign:is:::the big sign is;ART:the:entrance
 1dac9a15	R:Get something done;PAST:We:got:get:i:We got
 1db0790d	BE:the other kids:are:::are;WH:where;ART:the:kids
@@ -1149,6 +1168,7 @@ key	gram
 207d4403	BE:He:is:::He is
 207fb105	C3;ART:the:kids
 2081862c	R:Reported Speech;PAST:He:told:tell:i:He told;ART:the:trip
+208bb1a4	BE:Nobody:is:::Nobody is;PAST:what:happened:happen:r:what happened
 208d369d	R:Prepositions of Time;BE:The weather:is:::The weather is;ART:the:weather
 20976cb0	THERE:were::::There were;ART:the:room;PLIRR:people:person
 2097f146	THERE:was::::There was;ART:a:picture;ART:the:bed
@@ -1222,6 +1242,7 @@ key	gram
 22749996	PASS_PERF:withdrawn;ART:the:offer
 2276cf89	MOD:should:put:;ART:the:case
 22773e22	BE:Our aim:is:::Our aim is;PS:we:enjoy:::we enjoy;REL:that;ART:a:job
+227ce662	PS3:The festival:takes:::The festival takes;ART:the:festival
 227d13e7	USEDTO:be;ART:the:countries
 22815086	IMP:bring:
 228cdc57	PP:Their son:started:::Their son has just started;MK:perf:just
@@ -1236,7 +1257,7 @@ key	gram
 22dc8355	FUT:they:find:::they will find
 22dd452a	MODPERF:should;ART:a:reference;ART:the:source
 22e59ba0	PAST:He:took:take:i:He took;ART:the:radio
-22eb3f99	PAST:Our guide:led:lead:r:Our guide led;ART:the:town
+22eb3f99	PAST:Our guide:led:lead:i:Our guide led;ART:the:town
 22f2146d	R:Present Participle Clauses;PAST:he:finished:finish:r:he finished;ART:the:pain
 22f90211	PASTP:She:eaten:::She hadn't eaten
 23031555	C2;MK:habit:every day;ART:an:entry
@@ -1396,7 +1417,7 @@ key	gram
 274758be	R:Reported Speech;PAST:The news:said:say:i:The news said;THERE:was::::there was;ART:the:news;ART:a:ban
 274e2ead	THERE:is::::There is
 275d382a	R:It’s time;BE:It:'s:::It's;ART:the:contract
-2761cbcc	R:Future in the Past;PAST:We:hoped:hop:r:We hoped;ART:the:weekend
+2761cbcc	R:Future in the Past;PAST:We:hoped:hope:r:We hoped;ART:the:weekend
 2765e524	R:Present Participle Clauses;PAST:she:made:make:i:she never made;MK:habit:never
 27687acf	R:It-cleft;BE:It:was:::It was;PAST:that:impressed:impress:r:that impressed
 2770c52f	THERE:is::::there is;MOD:can:call:1
@@ -1436,6 +1457,7 @@ key	gram
 28e6881f	C1
 28e71b0c	R:The more … the more;BE:the fewer cars:are:::the fewer cars there are;ART:the:transport
 28f5c0a0	FUT:We:respond:::We will respond
+28f7ed86	IMP:Speak:;MOD:can:hear:
 2901b522	R:Too / Enough;BE:The price:is:::The price is;ART:the:price
 290256a1	BE:The signal:is:::The signal is;ART:the:signal
 290434a5	R:Impersonal Passive;PASS_PRES:said;ART:the:philosopher;ART:a:barrel
@@ -1443,6 +1465,7 @@ key	gram
 2907c927	IMP:Hang:
 290af7e2	MODPERF:must;ART:the:ash
 29124fc7	IMP:Lay:;ART:the:baby;ART:the:bed
+29125985	BE:The film:was:::The film was;ART:the:film
 29174bcf	MOD:may:need:;ART:a:prescription
 291c20ab	R:Non-defining;BE::was:::;PAST:parents:called:call:r:parents, who were concerned, called;REL:who;ART:the:police
 291f4da1	R:As … as;BE:This sleeve:is:1::This sleeve isn't;ART:the:one
@@ -1530,8 +1553,10 @@ key	gram
 2b197983	R:But for / Were it not for;MOD:would:have:
 2b227593	R:Wish + Past Perfect;PS:We:wish:::We wish;STAT:wish
 2b27bc73	BE:It:'s:::It's;PS3:that:uses:::that uses;REL:that;ART:a:station
+2b2915d4	FUT:I:have:::I'll have;ART:the:fish
 2b2e0a85	PS:We:have:::We have
 2b3b1811	R:Wish + Past Perfect;PS3:He:wishes:::He wishes;STAT:wish;ART:a:therapist
+2b3ca5a9	BE:We:'re:1::We're not;ART:the:date
 2b45f3fa	PASTPC:He:working:::He had been working;ART:the:desk
 2b486b6f	MOD:can:tell:;PS_DO:We:do:know:n:We don't know;STAT:know;ART:the:answer
 2b5b1ddc	IMP:Come:
@@ -1544,6 +1569,7 @@ key	gram
 2b9351bc	R:Reported Speech;PAST:The news:said:say:i:The news said;ART:the:news
 2b94a743	R:Present Participle Clauses;PAST:he:left:leave:i:he left;ART:a:comment;ART:the:room
 2b99192b	R:Impersonal Passive;PASS_PRES:believed;ART:the:facts
+2bb18910	BE:it:is:::is
 2bc8009c	FUT:We:cook:::We'll cook;ART:a:turkey
 2bca1242	R:Passive Infinitive & Gerund;HAVETO:has:be;ART:the:plan
 2bce29be	R:Impersonal Passive;PASS_PRES:known;INF:known:have
@@ -1636,6 +1662,7 @@ key	gram
 2e94fa22	R:Impersonal Passive;PASS_PRES:said;INF:said:be;ART:the:disease
 2e9c690d	BE:The ball:is:::The ball is;MK:now:now;ART:the:ball
 2eba539c	R:Question Tags;BE:It:'s:::It's;MK:now:today
+2ec7d809	PS3:Everyone:has:::Everyone has;ART:an:opinion
 2ec7e0d5	PASS_PAST:selected;ART:the:trip
 2ed2e9e1	BE:The internet:was:::The internet was;MK:past:yesterday;ART:the:internet
 2ef43bf0	C1;ART:a:picnic
@@ -1661,6 +1688,7 @@ key	gram
 2f9b9dab	PS:We:want:::We want;STAT:want;INF:want:protect;ART:the:forest
 2f9d1332	IMP:shut:;ART:the:door
 2fa67ea6	C1;ART:the:rent
+2fb6a050	FUT:prices:rise:::prices will rise
 2fbc35c6	BE:it:'s:::it's;PS:your lips:get:::your lips get
 2fbc4878	R:Negative Inversion;ART:the:contrary
 2fbf066a	GOING:We:cook;ART:a:dish
@@ -1700,6 +1728,7 @@ key	gram
 30cd02b8	R:Non-defining;BE:who:is:::who is;PS3:teacher:makes:::makes;REL:who
 30cd693f	MODPERF:should;ART:an:offensive joke
 30cd9545	MODPERF:must;ART:the:core
+30d3c06f	PAST:We:ran:run:i:We ran;ART:a:bus
 30daa042	R:Indirect Questions;PS_DO:you:do:know:q:Do you know;STAT:know;PS3:the noise:bothers:::the noise bothers;ART:the:noise
 30dd7de3	FP:we:finished:::we'll have finished;ART:the:survey
 30eff450	R:It’s time;BE:It:'s:::It's;GER:stopped:making
@@ -1739,6 +1768,7 @@ key	gram
 31946667	R:Mixed Conditional;MOD:would:live:;MK:now:now;ART:the:job
 319c1aca	PASTPC:Doctors:monitoring:::Doctors had been monitoring
 31a12e8b	R:Mixed Conditional;MOD:would:fit:;MK:now:now;ART:the:dimensions
+31a3a5d4	PAST:they:forgot:forget:i:they forgot;STAT:forget
 31a99a2a	R:Have something done;PAST:We:had:have:i:We had;ART:the:garage
 31aba982	MOD:can:count:
 31ac6087	IMP:Give:;ART:a:truthful answer
@@ -1789,6 +1819,7 @@ key	gram
 331ec41a	PASS_PAST:surprised;ART:the:news
 332315f1	PP:Their granddaughter:learned:::Their granddaughter has learned;INF:learned:swim
 3324e1fa	R:Non-defining;PS3:which:employs:::which employs;BE:industry:is:::industry, which employs thousands, is;REL:which;ART:the:industry
+332bd8a7	PS3:Walking:reduces:::Walking greatly reduces
 333b6314	R:Mixed Conditional;MOD:would:be:;MK:now:now
 33468e97	MOD:can:have:;ART:a:look
 334e5f4e	BE:A helicopter:is:::A helicopter is;SUP:fastest;ART:a:helicopter;ART:the:way
@@ -1834,6 +1865,7 @@ key	gram
 344e44e5	PS:We:prefer:::We prefer;STAT:prefer
 344e74d2	R:As if / As though;ART:the:lake;ART:a:mirror
 3458b7ac	C3;ART:the:terrain
+345c3028	PAST:Ten teams:took:take:i:Ten teams took;ART:the:contest
 345c83ae	R:Would rather;ART:the:rear
 3463c020	THERE:was::::There wasn't;ART:a:plug;ART:the:bathtub
 34650526	PPC:They:struggling:::They've been struggling;INF:struggling:pay;ART:the:rent
@@ -1898,6 +1930,7 @@ key	gram
 3607dcf3	BE:She:'s:::She's;PS3:who:has:::who has;REL:who;ART:a:sense
 360e49c4	PP:She:joined:::She has joined;ART:a:club
 3616403f	PAST:We:found:find:i:We found;PASS_PAST:lost;REL:that;ART:a:kitten
+361f3efa	BE:You:'re:::You're
 36239f58	MODPERF:should
 3623e1a0	FPC:the trial:going:::the trial will have been going;ART:the:time;ART:a:year
 3637b81f	R:Adverbs of Manner;PS3:She:sings:::She sings
@@ -1968,6 +2001,7 @@ key	gram
 378d6d20	BE:It:was:::It was;ART:an:amazing trip
 37938e7c	PAST:It:rained:rain:r:It rained;MK:past:yesterday
 3793e0e6	BE:Sugar:is:::Sugar is;PLIRR:teeth:tooth
+37a0f889	BE:This bird:is:::This bird is
 37a6f7f4	R:Reported Speech;PAST:she:said:say:i:she said;PASTC:she:moving:::she was moving
 37aa1217	PASS_PAST:defeated;ART:the:rebels;ART:a:fight
 37aad5c6	C2;QA:a lot
@@ -2039,6 +2073,7 @@ key	gram
 3945145f	R:Have something done;PAST:We:had:have:i:We had;ART:the:wheel
 394a75c3	PS_DO:She:does:need:n:She doesn't need;STAT:need;PS3:she:looks:::she looks
 395d133c	PP:She:been:::She's been;MK:perf:since;ART:the:wedding
+3960211f	PAST:We:whispered:whisper:r:We whispered;ART:the:baby
 396abdd2	R:Mixed Conditional;MOD:would:scare:1;MK:now:now;ART:the:bills
 396ea6b6	R:Get something done;PAST:We:got:get:i:We got;ART:the:house
 39843f95	MODPERF:must;ART:the:building
@@ -2091,6 +2126,7 @@ key	gram
 3b06a7df	R:Both / Either / Neither;BE:points:are:::points of view are
 3b1b4653	R:Reported Speech;PAST:The team:conceded:concede:r:The team finally conceded;PASTP:they:made:::they had made;ART:the:team;ART:a:mistake
 3b22c667	FUT:I:get:::I'll get;ART:a:towel
+3b26a62f	BE:The two languages:are:::The two languages are;ART:the:languages
 3b2b9107	MODPERF:must
 3b31263a	C2;INF:know:look;ART:a:clue
 3b401731	PASTPC:They:looking:::They had been looking;PAST:they:found:find:i:they found;ART:an:apartment
@@ -2153,6 +2189,7 @@ key	gram
 3c5e6c25	PC:We:going:::We're going
 3c696f01	C3;ART:the:house
 3c6b641d	BE:The results:were:::The results were;ART:the:results
+3c6e0ec1	PAST:They:left:leave:i:They left;ART:the:train
 3c6f70ea	R:Present Participle Clauses;PAST:the manager:apologized:apologize:r:the manager apologized;ART:a:tone;ART:the:manager
 3c72c7e2	MODPERF:might;ART:the:reminder
 3c7d7804	R:Non-defining;PASTP:who:lost:::who had lost;PASTP:refugees:found:::refugees, who had lost everything, found;REL:who;ART:the:refugees;ART:a:home
@@ -2168,6 +2205,7 @@ key	gram
 3ccdfbb6	MODPERF:could;ART:the:acid
 3cd0d2ca	THERE:were::::There were;ART:the:market
 3cd6513e	BE:this:is:::Is
+3cecba26	BE:The apartment:is:::The apartment is;ART:the:apartment
 3cf2c23d	PAST:A great wall:stood:stand:i:A great wall stood;ART:a:wall;ART:the:city
 3d029a35	MOD:can:hear:1
 3d03694f	PS:We:meet:::We meet;MK:now:now
@@ -2281,6 +2319,7 @@ key	gram
 3fe3fd20	R:If only;ART:the:neighbors
 3ff2633b	PASTC:People:using:::People were using;PLIRR:People:person
 3ffc5e09	PASTC:A little lamb:running:::A little lamb was running;QA:a little
+4007a796	BE:It:'s:::It's;PS:I:agree:::I agree;STAT:agree
 4010d9a4	HAVETO:have:be;ART:the:airport
 4011e352	PAST:We:paid:pay:i:We paid;ART:the:tickets
 4013873a	HAVEGOT:you
@@ -2316,6 +2355,7 @@ key	gram
 40fca84e	MOD:may:burst:;ART:the:bags
 4100d336	MODPERF:should
 412bf0f4	PAST:The storm:did:do:i:The storm did;ART:the:storm;QA:a lot
+4130c387	THERE:is::::There's
 413ab52a	PAST:we:came:come:i:we came;PASTP:the cat:disappeared:::the cat had disappeared;ART:the:cat
 413ad335	MOD:can:call:
 413e4568	PP:She:found:::She has found
@@ -2323,6 +2363,7 @@ key	gram
 414e7fe4	BE:She:is:::She is;ART:a:new employee
 414f1a6e	BE:The child:is:::The child is;ART:the:child
 415e6daf	R:Mixed Conditional;MOD:would:be:1;MK:now:now;ART:the:planning
+4164628b	PAST:The kids:lost:lose:i:The kids lost;ART:the:kids
 416c9daa	R:Be used to;GERP:to:having
 416ce0bd	R:If only;MK:habit:every day;ART:the:weather
 41739918	R:Indirect Questions;MOD:can:explain:;PS3:this:works:::this works
@@ -2392,12 +2433,14 @@ key	gram
 42f903fc	R:Reported Speech;PAST:The news:said:say:i:The news said;THERE:was::::there was;ART:the:news;ART:a:rise
 4304097c	PASTP:They:lost:::They had lost;ART:the:year
 430d5326	BE:Thousands of fans:were:::Thousands of fans were
+4311bb41	PAST:She:broke:break:i:She broke;ART:a:record;ART:the:games
 431a12b8	C3;ART:the:bus
 4320e2a4	FC:They:having:::They'll be having;ART:a:debate
 432fe585	R:Have something done;PAST:We:had:have:i:We had;ART:the:engine
 43301187	R:Non-defining;BE:which:is:::which is;REL:which
 4342c7b2	HAVEGOT:They;ART:a:dog
 434673f3	GOING:you:do;WH:what
+43528f5e	PAST:Grandpa:told:tell:i:Grandpa told;ART:a:story;ART:the:sea
 435361f5	C3;ART:the:car
 435e4a88	PASTC:The kids:getting:::The kids were getting;ART:the:kids
 43600608	PS:Cats:hide:::Cats hide;ART:the:bed
@@ -2408,6 +2451,7 @@ key	gram
 43741601	LETS;ART:the:lesson
 4382aec2	R:A Few / A Little;PS:We:have:::We have
 43888933	PAST:We:pre-ordered:pre-order:r:We pre-ordered;ART:the:game
+439957b0	PS3:It:appears:::It appears;STAT:appear;BE:the file:is:::the file is;ART:the:file
 439af7d5	R:Be used to;GERP:to:residing
 439cafd7	MOD:may:be:
 43a1f329	R:Reported Speech;PAST:She:said:say:i:She said;BE:it:was:::it was;ART:a:question
@@ -2421,6 +2465,7 @@ key	gram
 43d94b07	R:Negative Inversion
 43eb9953	R:As if / As though;PAST:The curtains:moved:move:r:The curtains moved;ART:the:curtains
 43f88ed6	R:Past Participle Clauses;PAST:she:lost:lose:i:she rarely lost;MK:habit:rarely;ART:an:investor
+43f9da50	IMP:Wait:;PS:I:come:::I come
 44198ef3	R:The more … the more;BE:you:are:::you are;PS:you:learn:::you learn
 4423b79e	IMP:Visit:
 44250575	C3;ART:the:problem
@@ -2479,10 +2524,12 @@ key	gram
 45c20dd1	MODPERF:should;ART:the:distribution
 45c5bfb5	PC:He:playing:::He's playing;MK:now:now
 45ce258a	R:Mixed Conditional;MOD:would:feel:1;MK:past:last year;ART:the:grave
+45d9b6f4	MOD:should:pay:;ART:a:visit
 45dd5b88	R:Negative Inversion;BE::is:::is;ART:the:study
 45e14599	R:Get something done;PAST:We:got:get:i:We got;ART:the:tire;ART:a:station
 45e3104f	PS_DO:you:do:take:q:Do you take
 45e8475c	PS:I:know:::I know;STAT:know;MODPERF:must;MK:perf:already
+45e9b6bd	PAST:we:arrived:arrive:r:we arrived;PASTP:the show:started:::the show had started;ART:the:time
 45e9c0a6	R:Wish + Past;PS3:She:wishes:::She wishes;STAT:wish
 45ee2f7c	PAST:We:split:split:i:We split;ART:the:cake
 460128ac	R:So / Such … that;BE:brothers:were:::were;PAST:one:was:be:i:one was;ART:the:brothers
@@ -2525,6 +2572,7 @@ key	gram
 471372c3	R:Formal Markers;FUT:we:skip:::we will thus skip;ART:the:sake
 47194255	PAST:She:wrote:write:i:She wrote;MK:past:yesterday;ART:a:letter
 471af76d	PS:You:need:::You need;STAT:need;INF:need:write
+47203e08	BE:This song:is:::This song is
 472201dc	MODPERF:could;ART:the:outcome
 4724fca0	R:No Article;BE:Hiking:is:::Hiking is
 4725030e	MODPERF:could;ART:the:workers
@@ -2538,6 +2586,7 @@ key	gram
 475fede3	PS:They:help:::They help;BE:who:are:::who are;REL:who;PLIRR:people:person
 476186e6	BE:The horse:is:::The horse is;ART:the:horse
 476313b8	PAST:We:climbed:climb:r:We climbed;ART:the:top
+4765c6f9	PS:Online tickets:save:::Online tickets save
 476994d4	PS:They:have:::They have;ART:a:house
 477f506f	R:No Article;PS3:Yoga:helps:::Yoga helps;INF:helps:relax;PLIRR:people:person
 477f6053	R:As … as;BE:The river:is:::The river is;ART:the:river;ART:a:lake
@@ -2549,6 +2598,7 @@ key	gram
 47a51c8b	PP:He:put:::He has put;ART:the:table
 47ae202e	R:The more … the more;PS3:the easier life:becomes:::the easier life becomes;ART:the:advance
 47c2c6a8	R:Non-defining;PAST:They:set:set:i:They set;PS3:everyone:gets:::everyone gets;REL:which;ART:a:system
+47c8bd6a	FUT:Everything:be:::Everything will be;PS:I:hope:::I hope
 47d065b0	PAST:We:complained:complain:r:We complained;ART:the:manager
 47d0be7c	R:Wish + Past Perfect;PS3:The broadcaster:wishes:::The broadcaster wishes;STAT:wish;ART:the:broadcaster
 47d3963a	MOD:could:invent:;MOD:would:be:
@@ -2608,6 +2658,7 @@ key	gram
 49574046	C2;ART:a:room
 495c24a0	R:Wish + Past;PS:We:wish:::We wish;STAT:wish;ART:the:coverage
 49600746	R:Be used to
+49611750	PAST:She:laughed:laugh:r:She laughed;ART:the:time
 49625e3c	BE:power:is:::power of the wind is;ART:the:power
 496381a4	R:Both;PS:They:prefer:::They prefer;STAT:prefer;GER:prefer:walking
 4969b524	R:A Few / A Little;THERE:are::::There are;ART:the:shelf
@@ -2662,6 +2713,7 @@ key	gram
 4b21c38a	MODPERF:must;ART:the:journalist;ART:a:source
 4b227e9a	MODPERF:should;ART:the:draft
 4b2a339d	R:Negative Inversion;PP:anyone:achieved:::has anyone achieved;MK:habit:rarely;ART:a:feat
+4b35ca5a	PS3:The bus:comes:::The bus comes;LETS;ART:the:bus;ART:an:hour
 4b45916e	PS3:The bank:has:::The bank has;BE:that:is:::that is;REL:that;ART:the:bank;ART:a:branch
 4b4da42a	BE:The child:is:::The child is;ART:the:child
 4b4f5a60	R:Future in the Past;PAST:Everyone:knew:know:i:Everyone knew;STAT:know;ART:the:coalition
@@ -2684,6 +2736,7 @@ key	gram
 4ba10524	FPC:we:using:::we will have been using;ART:the:system
 4ba97f7b	C3
 4bac20b3	PAST:We:went:go:i:We went;ART:the:store
+4bbb4595	IMP:Watch:;THERE:is::::There's;ART:a:car
 4bc04959	IMP:Lay:;ART:the:cards;ART:the:table
 4bc30099	MODPERF:must;ART:the:prize
 4bc7dd90	R:Subjunctive;PAST:The librarian:recommended:recommend:r:The librarian recommended;ART:the:librarian
@@ -2694,6 +2747,7 @@ key	gram
 4bd7727e	BE:Our niece:is:::Our niece is;PC:who:wearing:::who is wearing;REL:who;ART:the:girl;ART:a:dress
 4bea38db	IMP:Make:;PASS_PRES:locked;ART:the:door
 4bf04739	MOD:may:be:
+4bf04b64	PS:We:need:::We really need;STAT:need
 4bf193d7	PS3:He:has:::He has;SUP:strongest;ART:the:build
 4bfb4a28	BE:We:were:::We were;ART:the:price
 4bfcb3df	PAST:He:made:make:i:He made;ART:an:effort
@@ -2818,6 +2872,7 @@ key	gram
 4f803147	BE:The staff:were:::The staff were;ART:the:staff
 4f81e2ad	IMP:read:;ART:the:handout
 4f874b46	R:So / Such;BE:The job market:is:::The job market is;MK:now:now;ART:the:market
+4f89fb7f	BE:The train:is:::The train is;ART:the:train
 4f8bc9b9	PAST:They:fired:fire:r:They fired
 4f995b01	HAVETO:have:pack
 4fa1352e	PAST:We:stuck:stick:i:We stuck;ART:the:plan
@@ -2853,6 +2908,7 @@ key	gram
 507cb51d	PASTP:He:injured:::He had injured;ART:the:week
 507de978	PAST:They:had:have:i:They had;ART:a:fight
 5080588d	R:Inverted Conditionals;MOD:would:be:1
+50825d16	THERE:is::::There's;FUT:it:snow:::it'll snow;ART:a:chance
 508bddbc	C3
 508f30d2	R:As if / As though;PAST:He:looked:look:r:He looked;ART:the:phone;ART:an:object
 508f3e0f	BE:They:are:::They are
@@ -2874,6 +2930,7 @@ key	gram
 50f12a31	BE:I:'m:::I'm
 50f9864e	R:Adverbs of Manner;IMP:Hold:;ART:the:glass
 50fbeefe	R:Get something done;PAST:We:got:get:i:We got;MK:past:last month;ART:the:panels
+510001d9	BE:you:are:::are
 510962e1	PAST:We:had:have:i:We had;ART:an:unexpected visit
 510b6d35	FP:the partnership:lasted:::the partnership will have lasted;ART:the:partnership
 511544db	PS:I:know:::I know;STAT:know;BE:it:'s:::it's
@@ -2886,14 +2943,17 @@ key	gram
 513d593d	USEDTO:heat;PLIRR:People:person
 513efdba	PS3:She:studies:::She studies
 5140beb1	R:Adverbs of Manner;PASTC:The kids:playing:::The kids were playing;ART:the:kids
+51430dd7	PS:Doctors:give:::Doctors give
 5155bd13	PAST:her English:improved:improve:r:her English improved
 515ceea5	PAST:The teacher:explained:explain:r:The teacher explained;GERP:by:drawing;ART:the:teacher;ART:a:diagram
+5192ff1e	PS:I:think:::I think;BE:the café:is:::the café is;ART:the:café
 5197c0ed	C3;ART:the:exit
 51992a3e	R:All / Every / Each;PS3:Each set:comes:::Each set comes
 51a30f85	BE:You:'re:::You're;FUT:we:help:::we'll help
 51b34d4e	R:As if / As though;PAST:He:got:get:i:He got
 51b5a290	R:Wish + Past Perfect;PS3:He:wishes:::He wishes;STAT:wish
 51b69f5f	R:Both;PAST:The rain:continued:continue:r:The rain continued;GER:continued:falling;ART:the:rain
+51ba8264	FRAG
 51c7efdc	R:Too / Enough;BE:The process:is:::The process is;ART:the:process
 51d2bd18	BE:The hotel:is:::The hotel is;ART:the:hotel
 51d38cce	R:It-cleft;BE:It:was:::It was;PAST:that:raised:raise:r:that raised;ART:the:surge
@@ -2914,6 +2974,7 @@ key	gram
 5245e9bd	R:Emphatic Do;ART:the:illness
 52475283	R:The more … the more;ART:the:diversity
 524bedd5	R:Non-defining;BE:which:is:::which is;PS3:cabin:has:::has;REL:which;ART:the:cabin
+524d77f5	BE:they:were:::they were;ART:a:way
 524f702a	HAVETO:have:return;ART:the:books
 525c46ee	BE:It:was:::It was;ART:a:ceremony
 525dd06f	MODPERF:could;ART:the:attack
@@ -3009,6 +3070,7 @@ key	gram
 552a5063	PPC:Teenagers:spending:::Teenagers have been spending
 552fe83c	R:All / Every / Each;MOD:should:know:
 5532386e	PPC:They:working:::They've been working;ART:the:shelter
+5533ff65	PAST_DO:the plan:work:n::the plan didn't work;ART:the:plan
 553b5a8c	R:Present Participle Clauses;PAST:she:asked:ask:r:she asked;ART:the:opportunity;ART:a:raise
 5542abef	BE:you:are:::are
 55476c7e	USEDTO:be;ART:the:soil
@@ -3018,6 +3080,7 @@ key	gram
 556f69e5	MOD:can:keep:;ART:a:secret
 557730af	R:Mixed Conditional;MOD:would:be:1;MK:now:now;ART:a:check
 557ff71d	R:Wish + Past;PS:We:wish:::We wish;STAT:wish;ART:the:school
+559a20e8	BE:All the windows:were:::All the windows were;ART:the:windows
 559e1d46	PASTP:The accident:occurred:::The accident had occurred;PAST:the police:arrived:arrive:r:the police arrived;ART:the:accident
 55ab3a92	R:As if / As though;BE:The meat:was:::The meat was;ART:the:meat
 55b387b9	FRAG;ART:an:ugly view
@@ -3108,6 +3171,7 @@ key	gram
 580d253d	FC:The theater:showing:::The theater will be showing;ART:the:theater;ART:a:production
 581041a3	PP:Someone:taken:::Someone has taken
 5811a12e	THERE:is::::There is;ART:a:clock;ART:the:wall
+58196893	FRAG;ART:the:coffee
 581e6ff1	PS_DO:you:do:mean:q:do you mean;STAT:mean;WH:what
 5822e3b0	FPC:she:devoting:::she will have been devoting;ART:the:book;ART:a:year
 582427bb	R:Wish + Past Perfect;PS:We:wish:::We wish;STAT:wish
@@ -3145,8 +3209,10 @@ key	gram
 58e757c9	R:Past Participle Clauses;PAST:the contract:left:leave:i:the contract left;ART:the:contract
 58f49ef2	BE:My boss:is:::My boss is
 58f5b24a	BE:Her face:was:::Her face was
+58ffd83b	MOD:can:come:1;MOD:can:reschedule:;MK:now:today
 5904e80c	R:Mixed Conditional;MOD:would:be:;ART:the:firms
 59075781	R:Wish + Past;PS:We:wish:::We wish;STAT:wish;STAT:know;ART:the:lyrics
+591009f2	BE:The last question:was:::The last question was;ART:the:question
 5910944e	PS::Thank:::Thank;ART:the:flowers
 59245191	R:Wish + Past Perfect;PS3:He:wishes:::He wishes;STAT:wish
 592d34ae	PAST:A crystal chandelier:hung:hang:i:A crystal chandelier hung;ART:a:chandelier;ART:the:hall
@@ -3200,6 +3266,7 @@ key	gram
 5a9a3b59	PASS_PRES:made
 5aa493e5	R:Be used to;PASS_PRES:reserved;GERP:to:talking
 5aa51bdf	USEDTO:live;ART:a:studio
+5ab18639	BE:Sleep:is:::Sleep is
 5ab4ada6	BE:These:are:::These are;ART:the:cherries
 5ab656e6	PS_DO:The kids:do:mind:n:The kids don't mind;STAT:mind;GER:mind:doing;ART:the:kids
 5abcedf8	IMP:eat:1
@@ -3245,6 +3312,7 @@ key	gram
 5bfd9e14	LETS
 5c00ea45	PPC:stream:coming:::stream of people has been coming;ART:a:stream;PLIRR:people:person
 5c01b031	C3
+5c03cd66	PS:Prices:depend:::Prices depend;STAT:depend;ART:the:season
 5c140b30	R:Past Participle Clauses;BE:the tower:is:::the tower is;MK:past:in 1900;ART:the:tower;ART:a:symbol
 5c19091f	PC:He:feeling:::He's feeling;MK:now:today
 5c1e8f0c	MOD:would:like:;ART:a:salad
@@ -3272,6 +3340,7 @@ key	gram
 5cd90b81	R:It’s time;BE:It:'s:::It's
 5cebf699	R:Only / Not until;PAST:the storm:abated:abate:r:Not until the storm abated;MOD:could:leave:;ART:the:storm
 5cfa34be	BE:Grandpa:is:::Grandpa is
+5cfed022	BE:The second book:is:::The second book is;ART:the:book
 5d00b6b1	R:So / Such … that;BE:quaint:was:::quaint was;PAST:we:stayed:stay:r:we stayed;ART:the:village;ART:an:extra day
 5d04901f	R:Wish + Past Perfect;PS:We:wish:::We wish;STAT:wish;ART:the:workshop
 5d0c9b6b	R:Be used to;GERP:to:driving
@@ -3452,6 +3521,7 @@ key	gram
 61f4976b	PP:We:bought:::We have bought;ART:a:laptop
 61ffc0eb	R:Past Participle Clauses;BE:the interactive museum:is:::the interactive museum is;MK:habit:always;ART:the:museum
 6200e64c	IMP:put:1
+62158335	BE:All the answers:are:::All the answers are;ART:the:answers
 6215be6b	PP:She:driven:::She has driven;ART:a:truck
 621f375e	R:No Article;BE:Gardening:is:::Gardening is
 62214a42	PASS_PRES:considered;SUP:best;ART:the:teacher
@@ -3508,11 +3578,13 @@ key	gram
 634f6677	R:Had better;ART:a:table
 6357c5c2	R:As … as;BE:Her opinion:is:::Her opinion is
 636022d2	C3;ART:the:pathway
+636bbb51	FRAG
 637634e9	BE:we:'re:::we're
 637b80d0	BE:It:'s:::It's;ART:an:important meeting
 637d2a7c	R:Past Participle Clauses;PAST:they:stayed:stay:r:they stayed;ART:a:family
 6383703a	PAST:We:flew:fly:i:We flew;MK:past:last may
 6384c765	R:Non-defining;PAST:everyone:respected:respect:r:everyone respected;REL:which;ART:the:company
+6389a772	PAST:We:lost:lose:i:We lost
 638f4548	PS:I:know:::I know;STAT:know;ART:the:answer
 639335c8	C1
 639f6ff3	PS3:The film:starts:::The film starts;ART:the:film
@@ -3623,6 +3695,7 @@ key	gram
 66198844	PS:you:need:::you need;STAT:need;ART:the:teacher
 661e8147	IMP:lose:1
 661ee142	PASTP:The memories:haunted:::The memories had haunted;MK:perf:for years;ART:the:memories
+6622d0ba	BE:The museum:is:::The museum is;ART:the:museum;ART:a:visit
 66247dbb	R:Had better;ART:the:contract
 66333eca	BE:He:is:::He is
 66376d09	PAST:She:brought:bring:i:She brought;ART:a:cake
@@ -3725,6 +3798,7 @@ key	gram
 6955b478	PASS_PAST:lit;ART:the:street
 695ab69e	R:So / Such;BE:It:was:::It was;ART:a:day;ART:the:country
 695bc7d4	PAST:Only a minority:voted:vote:r:Only a minority voted;ART:a:minority
+6960b376	PS3:Your plan:makes:::Your plan makes
 696cacb5	MODPERF:must
 6973e0fe	PP:She:lent:::She has lent
 6975849b	R:Mixed Conditional;MOD:would:be:;MK:now:now;ART:the:merger
@@ -3734,6 +3808,7 @@ key	gram
 69ac1483	R:Present Participle Clauses;PAST:the little girl:fell:fall:i:the little girl fell;POSS:grandmother;ART:the:girl
 69b21d60	R:Wish + Past;PS:We:wish:::We wish;STAT:wish
 69b54892	BE:the museum:is:::Is;ART:the:museum
+69bef7cc	PASS_PRES:said;ART:the:castle
 69c0d194	MOD:might:annoy:;ART:the:noise
 69c84fbb	PS:They:live:::They live;ART:a:house
 69d22c28	R:Wish + Past;PS:We:wish:::We wish;STAT:wish;ART:the:doors
@@ -3776,6 +3851,7 @@ key	gram
 6aad615f	R:Wish + Past;PS:We:wish:::We wish;STAT:wish;ART:a:charger
 6ac05666	R:Present Participle Clauses;PAST:the activists:marched:march:r:the activists marched;ART:the:activists
 6ac6c6bc	FC:she:graduating:::she'll be graduating
+6ac92bb6	PS:I:suppose:::I suppose;STAT:suppose;BE:you:'re:::you're
 6acc520f	C3;ART:the:casino
 6ae1b9f3	R:Much / Many;PS:We:have:::We have
 6aed2e36	PAST:The plate:slid:slide:i:The plate slid;ART:the:plate
@@ -3789,6 +3865,7 @@ key	gram
 6b2711ba	PASTP:They:purchased:::They had purchased;ART:the:tickets
 6b28d280	MOD:can:find:1
 6b2d2b72	MODPERF:might;ART:the:film
+6b2e6bd1	PS_DO:you:do:recommend:q:do you recommend;BE:The soup:is:::The soup is;ART:the:soup
 6b2ed32d	PAST:The sun:broke:break:i:The sun broke;ART:the:sun
 6b30e0a1	BE:My number:is:::My number is
 6b31ca99	BE:the toilet:is:::is;WH:where;ART:the:toilet
@@ -3840,7 +3917,6 @@ key	gram
 6c754564	R:Present Participle Clauses;PAST:the guests:kept:keep:i:the guests kept;GER:kept:talking;ART:the:door
 6c84027f	BE:The Sahara:is:::The Sahara is;ART:the:Sahara;ART:a:desert
 6c8527e6	R:Present Participle Clauses;PAST:dad:bought:buy:i:dad bought;INF:Trying:placate;ART:the:kids
-6c85849b	BE:I:'m:::I'm;PAST:She:said:say:i:She said
 6c8deeab	PPC:The weather:getting:::The weather has been gradually getting;ART:the:weather
 6c9409b5	R:The more … the more;PS:chunks:take:::chunks, the longer they take;INF:take:cook;ART:the:chunks
 6c9a8c08	R:Negative Inversion;PP:anyone:passed:::has anyone passed;ART:the:exam
@@ -3856,6 +3932,7 @@ key	gram
 6ce873b7	MODPERF:must
 6ceb80b5	R:A Few / A Little;THERE:is::::There's;ART:the:refrigerator
 6cebe165	BE:Fresh pineapple:is:::Fresh pineapple is;CMP:better;ART:a:can
+6cefccc9	BE:I:'m:::I'm
 6cfd4ac7	BE:Our neighbors:are:::Our neighbors are
 6cfda141	PASS_PRES:visited;MK:habit:every year;ART:the:palace
 6d01d6a1	PASTP:The singer:canceled:::The singer had reportedly canceled;ART:the:singer
@@ -3875,6 +3952,7 @@ key	gram
 6d64b32f	PS:We:get:::We get
 6d694c59	PS_DO:you:do:want:q:Do you want;STAT:want;ART:a:color
 6d6a56b2	THERE:was::::There was;ART:a:tree
+6d6abd81	PS:They:do:::They do
 6d6f1754	PS3:She:looks:::She looks
 6d70b982	IMP:close:;ART:the:window
 6d7b1ff3	PS3:It:costs:::It costs;STAT:cost
@@ -3930,6 +4008,7 @@ key	gram
 6ef80be5	R:Prepositions of Place;BE:The cat:is:::The cat is;ART:the:cat
 6efd7789	PS3:The city:grows:::The city grows;MK:habit:every year;ART:the:city
 6f03bfc2	BE:the kids:are:::Are;ART:the:kids
+6f06306b	PS:people:like:::people like;STAT:like;ART:the:park;PLIRR:people:person
 6f067b5d	FUT:What:happen:::What will happen;WH:what
 6f07c44e	PAST:The majority:voted:vote:r:The majority voted;ART:the:majority
 6f0e9179	R:Where / Whose;PS:I:know:::I know;STAT:know;BE:whose son:is:::whose son is;ART:a:man
@@ -3962,9 +4041,11 @@ key	gram
 700103be	MODPERF:should;ART:the:icon
 70132be4	MODPERF:might;ART:an:impulsive person
 70280a4b	MODPERF:should
+702d91b1	MOD:can:come:1;PS3:he:has:::he has;ART:a:cold
 70483278	FUT:I:get:::I'll get
 7048ffc6	R:Impersonal Passive;PASS_PRES:said;MK:perf:just;INF:said:work
 7049bf70	FUT:We:have:::We'll have
+704d3451	PAST:We:cooked:cook:r:We cooked;ART:the:kids
 70628f0c	R:So / Such … that;BE:wind:was:::was;PAST:the trees:fell:fall:i:the trees fell;ART:the:wind
 706fba8e	R:Subjunctive;PS3:tenet:requires:::tenet of the club requires;ART:a:tenet;ART:the:club
 70731510	BE:highlight:was:::highlight of the trip was;PAST:we:took:take:i:we took;REL:that;ART:the:highlight;ART:a:boat
@@ -4036,7 +4117,6 @@ key	gram
 729c5a9e	BE:difference:'s:::'s;WH:what;ART:the:difference
 72a8422a	PAST:He:did:do:i:He did
 72b5ed3a	FUT:I:send:::I'll send;ART:a:message
-72b757b6	PASTP:snow:covered:::snow had covered;ART:the:town
 72bae7c5	BE:It:'s:::It's;ART:a:decision
 72bb5682	PASS_PAST:predicted;MK:past:last week;ART:the:storm
 72c22deb	BE:She:'s:::She's;PS:I:know:::I know;STAT:know;SUP:nicest;ART:the:person
@@ -4054,6 +4134,8 @@ key	gram
 730db306	PS:They:hate:::They hate;STAT:hate;ART:the:rain
 731e6fa4	R:Would rather;ART:a:bunch
 732b314d	MODPERF:should;ART:a:check
+732ee12b	PS_DO:I:do:get:q:do I get;WH:how;ART:the:airport
+7339ee2f	PS:most dogs:love:::most dogs love;STAT:love
 73488d53	R:Non-defining;BE:which:are:::which are;REL:which
 734db5d6	BE::'s:::'s;ART:the:devil
 73a2cce4	BE:That:'s:::That's;ART:a:question
@@ -4063,7 +4145,7 @@ key	gram
 73b49418	IMP:Mail:;MK:now:today;ART:the:letter
 73b98ed2	MODPERF:should;ART:a:plan
 73bed005	R:Future in the Past;PAST:He:knew:know:i:He knew;STAT:know
-73cefbb9	R:Future in the Past;PAST:We:hoped:hop:r:We hoped;ART:the:method
+73cefbb9	R:Future in the Past;PAST:We:hoped:hope:r:We hoped;ART:the:method
 73d06c67	PAST:We:gave:give:i:We gave;ART:the:book
 73d5ee9d	R:As if / As though;BE:The task:was:::The task was;ART:the:task
 73d6f2ad	C2
@@ -4087,6 +4169,7 @@ key	gram
 7428bca1	MODPERF:must
 742a3e62	R:Get something done;PAST:We:got:get:i:We got;ART:the:water;ART:a:lab
 74331111	C3;ART:the:bill
+74432d10	BE:it:is:::Is;PS3:It:depends:::It depends;STAT:depend
 7449b8dc	MODPERF:should;ART:the:airport
 744ec298	PS:Many people:admire:::Many people admire;PLIRR:people:person
 745a6823	R:Much / Many;PS_DO:we:do:have:q:do we have;WH:how
@@ -4121,6 +4204,7 @@ key	gram
 75306b23	R:Have something done;PAST:We:had:have:i:We had;ART:the:revision;ART:a:lawyer
 754b56b5	R:Wish + Past Perfect;PS3:The foundation:wishes:::The foundation wishes;STAT:wish;ART:the:foundation
 75554cec	BE:Fast food:is:::Fast food is;CMP:more
+755bf7c4	PS_DO:Good friends:do:break:n:Good friends don't break;ART:a:promise
 756436f4	BE:it:is:::Is
 756fe779	R:Wish + Past Perfect;PS:Many people:wish:::Many people wish;STAT:wish;ART:the:plan;PLIRR:people:person
 757a5aa1	PASS_PAST:covered;ART:the:cake
@@ -4282,10 +4366,12 @@ key	gram
 79d5ff78	R:Would rather
 79dbaf24	R:The fact that;PS3:it:'s:::it's;PS_DO:fact:does:make:n:doesn't make;ART:the:fact
 79e1f1ea	PAST:Everyone:joined:join:r:Everyone joined;ART:the:song
+79e5c125	MOD:can:pay:
 79f47cf7	MODPERF:must;ART:the:photographer
 79f9be97	C2;ART:the:train
 7a080f19	BE:A tiger:is:::A tiger is;CMP:bigger;ART:a:tiger
 7a183d36	PASS_PAST:warned;ART:the:storm
+7a19bcc3	PAST:Something:went:go:i:Something went
 7a1ae878	R:Present Participle Clauses;PAST:the teacher:called:call:r:the teacher called;ART:the:teacher
 7a2012c4	MODPERF:should;ART:the:kids
 7a2920f4	BE:This:is:::This is;POSS:sister
@@ -4328,6 +4414,7 @@ key	gram
 7b715360	R:Get something done;PAST:She:got:get:i:She got;ART:a:reference
 7b715ca5	R:Emphatic Do;ART:the:evening
 7b7bf77c	PASTPC:They:sailing:::They had been sailing;ART:the:canal
+7b7e8559	IMP:Try:;INF:Try:lose
 7b8219f9	PASTC:We:walking:::We were walking;ART:the:woods
 7b861726	R:Future in the Past;PAST:We:had:have:i:We had;ART:the:trip
 7b86f73e	PC:The boy:playing:::The boy is playing;ART:the:boy
@@ -4341,6 +4428,7 @@ key	gram
 7bb1dc7d	C1;ART:the:hotel
 7bc53c6b	MODPERF:might
 7bce1b69	BE:The food here:is:::The food here is;CMP:better;ART:the:food
+7be95f45	PASS_PAST:watched;ART:the:match
 7bfce1cf	C3;ART:the:weather
 7bfd5ab6	C1
 7c002514	MODPERF:must;ART:a:more plausible explanation
@@ -4367,6 +4455,7 @@ key	gram
 7c8fb937	PS:Kids:make:::Kids make
 7c931909	MOD:should:get:
 7c98526d	R:Would rather;ART:the:option
+7ca56441	PS3:Grandma:takes:::Grandma takes;ART:a:nap
 7cacdf49	PC:My old shoes:falling:::My old shoes are falling
 7cb425ea	BE:Everything:is:::Everything is
 7cbd4f24	R:Wish + Past;PS:We:wish:::We wish;STAT:wish;ART:the:mountains
@@ -4394,7 +4483,9 @@ key	gram
 7d5ccc1b	R:Future in the Past;PAST:We:knew:know:i:We knew;STAT:know;ART:the:results;ART:a:benchmark
 7d65a8e1	R:Non-defining;BE:which:is:::which is;PASS_PRES:populated;REL:which;ART:the:Strip
 7d6cad9b	BE:the store:is:::Is;ART:the:store
+7d6cc28c	PS3:The trip:takes:::The trip takes;ART:the:trip;ART:an:hour
 7d6f4650	PPC:He:building:::He's been building;ART:the:gym
+7d7608d4	BE:it:'s:::it's
 7d78e567	C3;ART:the:alarm
 7d79c285	R:It-cleft;BE:It:was:::It was;PAST:who:scored:score:r:who scored;SUP:youngest;ART:the:player
 7d86bf12	MODPERF:should;ART:the:coach
@@ -4460,6 +4551,7 @@ key	gram
 7f0712b9	R:No Article;PS3:Painting:helps:::Painting helps;INF:helps:relax
 7f0bef67	C3;ART:the:scholarship
 7f162633	PS3:Everyone:makes:::Everyone makes
+7f166c1d	IMP:pay:;ART:the:signs
 7f1d855b	PS:They:work:::They work;ART:a:week
 7f1dc008	PAST:We:took:take:i:We took;ART:the:home
 7f1ee2c8	PAST:We:visited:visit:r:We visited
@@ -4590,6 +4682,7 @@ key	gram
 82b02002	BE:I:'m:::I'm
 82b05629	R:A Few / A Little;IMP:Put:
 82b6f827	PASS_PAST:closed;ART:a:result;ART:the:road
+82bcc9dc	PS_DO:Size:does:matter:n:Size doesn't really matter;STAT:matter
 82bf0e95	MOD:might:rain:;FUT:we:stay:::we'll stay
 82c6a74f	PASTP:The coach:made:::The coach had made;ART:the:coach;ART:a:substitution
 82ca80f8	C0;ART:the:teacher
@@ -4618,6 +4711,7 @@ key	gram
 834e834d	HAVETO:have:pack
 8352b5cf	BE:The work:is:::The work is;ART:the:work
 835cb2f1	R:No Article;BE:Sailing:is:::Sailing is
+8361c8a7	BE:Parents:are:::Parents are;ART:the:school
 8367eee3	FUT:We:hang:::We'll hang;ART:the:picture
 836cc66e	THERE:is::::There is;ART:a:park
 836ea328	USEDTO:be
@@ -4627,6 +4721,7 @@ key	gram
 837f563a	IMP:Turn:;ART:the:corner
 837fa6eb	PAST:Mom:made:make:i:Mom made;BE:cake:was:::cake that Mom made was;REL:that;ART:the:cake
 8382e61f	FC:We:waiting:::We'll be waiting;PS:you:come:::you come
+83832b4b	C1
 83837644	R:So / Such … that;PAST:the press:backed:back:r:the press backed;ART:the:claims
 838fba31	PASTP:they:solved:::they had solved;ART:the:problem
 838fce07	R:What-cleft;BE::was:::was;ART:the:lad;ART:a:chance
@@ -4644,6 +4739,7 @@ key	gram
 83f915c4	PASTP:A crowd:gathered:::A crowd had gathered;ART:a:crowd;ART:the:shop
 8401d1cb	R:Impersonal Passive;PASS_PRES:believed
 8403defa	R:Negative Inversion;ART:a:storm
+8407f4ad	BE:It:'s:::It's;ART:the:flight
 8409ccdf	PAST:She:got:get:i:She got
 84167d04	R:As … as;BE:quality:is:::quality of the new phone is;ART:the:quality
 8421450a	R:Would rather
@@ -4750,6 +4846,7 @@ key	gram
 878aad46	R:Adverbs of Manner;PAST:The monkeys:climbed:climb:r:The monkeys climbed;ART:the:monkeys
 878af1d4	MODPERF:must;ART:a:cop;ART:the:accident
 878b406a	R:Wish + Past;PS:We:wish:::We wish;STAT:wish
+87974152	BE:it:was:::it was;PAST:nobody:left:leave:i:nobody left
 8797dbc3	HAVETO:have:write;ART:a:short introduction
 879a4c51	GOING:They:look
 87aaf6c6	PS:Parents:educate:::Parents educate;PLIRR:children:child
@@ -4887,6 +4984,7 @@ key	gram
 8b4ee3f2	PASS_FUT:closed;ART:the:news
 8b595f1f	MODPERF:should;ART:the:requirements
 8b6a8db4	R:Emphatic Do
+8b6b0d83	PS:They:keep:::They always keep;MK:habit:always;ART:a:promise
 8b77c2bb	PASTPC:Two soldiers:guarding:::Two soldiers had been guarding;ART:the:gate
 8b7c6a3d	BE:It:was:::It was;ART:a:period
 8b82c3b2	R:As … as;BE:The trip:was:1::The trip wasn't;ART:the:trip
@@ -4952,6 +5050,7 @@ key	gram
 8d04aaec	R:Passive Infinitive & Gerund;PASS_PERF:set;PS3:it:needs:::it needs;STAT:need;ART:a:date
 8d1665e9	R:As if / As though;PS3:He:talks:::He talks;STAT:know
 8d1bde76	R:Mixed Conditional;MOD:would:be:1;MK:now:now;ART:a:shortage
+8d1cd638	THERE:is::::Is
 8d25acb1	PASTP:The volcano:been:::The volcano had been;ART:the:volcano;ART:a:years
 8d2a2992	BE:This app:is:::This app is
 8d2c22cf	R:Past Participle Clauses;PAST:the city:waited:wait:r:the city waited;ART:the:city
@@ -4974,6 +5073,7 @@ key	gram
 8d7ab2b5	MODPERF:must;ART:the:crack
 8d7d177e	R:No Article;BE:History:is:::History is
 8d89e76b	R:Get something done;PAST:We:got:get:i:We got;ART:the:certificate
+8d8f683a	LETS;PS:we:go:::we go;GER:go:shopping;ART:a:list
 8d9d9888	LETS;BE:we:'re:::we're;ART:the:page
 8da5d64c	R:It-cleft;BE:It:was:::It was;PAST:that:started:start:r:that started;ART:an:innocuous comment;ART:the:argument
 8da6ca79	PASS_FUT:held;ART:the:meeting;ART:an:international hotel
@@ -5049,6 +5149,7 @@ key	gram
 8fc0ab3f	MODPERF:should;ART:the:ladder
 8fc8f391	IMP:Cheer:;BE:It:'s:1::It's not
 8fce5cbf	PAST:They:built:build:i:They built;ART:a:bridge
+8fd49bb8	FRAG
 8fd4dcb3	FRAG
 8fd8f807	R:It-cleft;BE:It:was:::It was;PAST:that:stopped:stop:r:that stopped;ART:the:plan
 8fe1140f	R:Emphatic Do
@@ -5095,6 +5196,7 @@ key	gram
 90f9a925	R:Too / Enough;BE:This beer:is:::This beer is
 90fae659	R:Reported Speech;PAST:They:said:say:i:They said;THERE:was::::there was;ART:an:increase
 90fb641f	PAST:We:went:go:i:We went;MK:past:last summer;ART:the:sea
+90fbcaef	PS:They:eat:::They eat;MK:habit:often
 90fc2b17	BE:No one:was:::No one was
 9101548b	BE:Peaches:are:::Peaches are
 9104312f	PAST:She:showed:show:r:She showed
@@ -5139,6 +5241,7 @@ key	gram
 91e4145c	BE:This fabric:is:::This fabric is
 92000a8c	R:Mixed Conditional;MODPERF:would;MK:perf:already;ART:the:project
 920a7f2f	R:Past Participle Clauses;PAST:she:went:go:i:she later went
+92135742	BE:The general idea:is:::The general idea is;ART:the:idea
 921561af	BE:The flight:is:::The flight is;ART:the:flight
 9222739f	FUT:We:invite:::We'll invite
 9228aac8	C3;ART:the:house
@@ -5155,6 +5258,7 @@ key	gram
 926fa7ce	FP:prices:seen:::prices will have seen;ART:a:rise
 927781c6	R:Future in the Past;PAST:We:knew:know:i:We knew;STAT:know;ART:the:news
 927aa941	R:Non-defining;PAST:who:predicted:predict:r:who predicted;REL:who;ART:the:economist
+927b3a2a	PS_DO:we:do:watch:q:don't we watch;WH:why;ART:a:movie
 9283859e	MODPERF:must;ART:the:building;ART:a:factory
 9287532b	PAST:A fire:broke:break:i:A fire broke;ART:a:fire;ART:the:kitchen
 928a9fa3	PASTPC:They:supplying:::They had been supplying;MK:perf:for years;ART:the:shop
@@ -5226,7 +5330,6 @@ key	gram
 94c535fc	PS:They:live:::They live;ART:a:house
 94c6ef93	PAST:The temperature:went:go:i:The temperature went;ART:the:temperature
 94c9413a	R:Mixed Conditional;MODPERF:would;ART:the:apartment;ART:a:more desirable area
-94cad532	IMP:Call:
 94cc9da7	BE:It:'s:::It's;FUT:we:forget:1::we'll never forget;MK:habit:never;ART:a:memory
 94cfe6ae	R:Question Tags;BE:This drink:is:1::This drink isn't
 94d19a63	PS:Nurses:care:::Nurses care;STAT:care
@@ -5240,6 +5343,7 @@ key	gram
 94fdbba5	MOD:should:take:;MK:habit:sometimes;ART:a:break
 9510d6fc	PS3:Stress:weakens:::Stress weakens;ART:the:body
 9518cb9a	PASTP:The wheel:come:::The wheel had come;ART:the:wheel
+95193a81	PAST:We:had:have:i:We had;ART:the:rain
 951a9a56	PS:We:win:::We always win;MK:habit:always
 951ff683	R:A Few / A Little;PAST:She:gave:give:i:She gave
 9523eec4	R:Spoken Markers;PAST:we:deleted:delete:r:we deleted;ART:the:file
@@ -5382,8 +5486,10 @@ key	gram
 990c3312	FUT:We:stay:::We'll stay;QA:a couple
 9914a50f	MOD:may:be:
 991532d3	R:Would rather;ART:a:gallon
+9916b0c6	PS:I:guess:::I guess;BE:they:'re:::they're
 991ee300	FP:we:paid:::we'll have paid;ART:the:end;QA:a lot
 9920a2d3	R:Subjunctive;PAST:The doctor:advised:advise:r:The doctor advised;ART:the:doctor
+9933ef71	MOD:could:be:;PS3:the shop:closes:::the shop closes;ART:the:shop
 99342f68	R:Non-defining;PAST:which:seemed:seem:r:which seemed;STAT:seem;PASS_PAST:solved;REL:which;ART:the:dilemma;ART:a:day
 99370584	R:Past Participle Clauses;FUT:the upcoming match:start:::the upcoming match will start;ART:the:rain
 993db7b5	MODPERF:might
@@ -5397,6 +5503,7 @@ key	gram
 9987c0d6	BE:The shop:is:::The shop is;ART:the:shop
 999519cd	BE:An elephant:is:::An elephant is;CMP:heavier;ART:an:elephant;ART:a:car
 9995344d	R:Mixed Conditional;MOD:would:be:;ART:the:government;ART:a:stimulus
+99985233	BE:It:'s:::It's;MOD:can:buy:1
 999bced2	PS:They:want:::They want;STAT:want;INF:want:build;ART:a:bridge
 99a4cf6c	PC:you:listening:::Are you listening
 99a691b2	PASTPC:Grandpa:growing:::Grandpa had been growing;MK:perf:for years;ART:the:greenhouse
@@ -5407,6 +5514,7 @@ key	gram
 99bcae63	PS3:Time:goes:::Time goes
 99c82c9b	PS:They:have:::They have;ART:a:garden
 99c8acf8	THERE:are::::There are
+99d5017e	BE:It:'s:1::It's not;ART:the:train
 99da2367	PP:Our flight:been:::Our flight has been
 99ded7eb	IMP:Drive:
 99ebf61c	BE:The firefighter:was:::The firefighter was;ART:the:firefighter
@@ -5440,6 +5548,7 @@ key	gram
 9aa538f1	IMP:worry:1;BE:it:'s:::it's;ART:a:piece
 9aa5e1d7	MODPERF:might;ART:the:meal
 9aa88d56	R:Non-defining;BE:who:was:::who was;PAST:Grandma:hugged:hug:r:hugged;REL:who;ART:the:gift
+9aac8f79	PAST:Someone:paid:pay:i:Someone paid;MK:now:today;ART:a:compliment
 9aafb0b5	MOD:should:eat:1
 9ab9853b	C3;ART:the:problems
 9abe849f	R:Past Participle Clauses;PASS_PRES:answered;ART:a:day
@@ -5451,9 +5560,11 @@ key	gram
 9ad666ba	R:Be used to;GERP:to:working;QA:a lot
 9addce6e	IMP:spend:1
 9ae46802	R:Subjunctive;PAST:The editor:insisted:insist:r:The editor insisted;ART:the:editor
+9aeb0dc4	BE:it:'s:::it's;ART:the:hand;ART:a:job
 9aedd5a5	R:If only
 9aeeb140	PAST:She:spoke:speak:i:She spoke
 9afb2028	R:Reported Speech;PAST:He:said:say:i:He said
+9afbf132	PAST:we:finished:finish:r:we finished
 9afe9252	MODPERF:should
 9b143904	R:Be used to;BE:she:'s:::she's;GERP:to:working
 9b2cfcb9	MOD:may:have:;ART:an:infection
@@ -5520,6 +5631,7 @@ key	gram
 9c9b937f	PS3:My tooth:hurts:::My tooth hurts
 9c9bc635	PC:The kids:having:::The kids are having;ART:the:kids
 9c9c1b27	MODPERF:should;ART:the:teacher
+9ca62655	PS3:The problem:appears:::The problem appears;STAT:appear;INF:appears:be;ART:the:problem
 9ca64d82	HAVEGOT:
 9ca6baf1	R:Past Participle Clauses;MOD:could:move:1;ART:a:mob;ART:the:singer
 9ca81dba	BE:This:is:::This is;PS:we:use:::we use;REL:that;ART:the:bin
@@ -5584,10 +5696,12 @@ key	gram
 9e053e2f	R:Get something done;PAST:we:got:get:i:we got;ART:the:windows
 9e083bb2	R:Mixed Conditional;MOD:would:walking:;MK:now:now;GER:started:crawling;ART:the:baby
 9e0a2f02	MOD:should:make:;ART:a:list
+9e0cd5e9	BE:you:are:::Are
 9e0ddfe0	R:All / Every / Each;PASS_PAST:painted;ART:the:room
 9e0edff8	R:Impersonal Passive;PASS_PRES:known;INF:known:be;ART:the:exploitation
 9e0f3fa7	R:But for / Were it not for;MODPERF:could;ART:the:doctor
 9e1365e1	R:What-cleft;BE::is:::is;ART:the:painting;ART:a:sense
+9e16063f	FRAG
 9e248dd3	R:Future in the Past;PAST:We:knew:know:i:We knew;STAT:know;ART:the:city
 9e27a05b	MOD:may:go:;PS3:it:rains:::it rains;ART:a:walk
 9e30d585	R:Non-defining;PAST:who:started:start:r:who started;BE:manager:is:::manager, who started last week, is;MK:past:last week;REL:who;ART:the:manager
@@ -5640,6 +5754,7 @@ key	gram
 9f3a2026	R:Have something done;PAST:We:had:have:i:We had;ART:the:furniture;ART:a:professional
 9f46f855	PPC:Their marriage:going:::Their marriage has been going
 9f499428	R:Non-defining;PAST:which:surprised:surprise:r:which surprised;REL:which;ART:the:concession
+9f541f7e	BE:This soup:is:::This soup is
 9f5df425	PP:They:felt:::They have felt;ART:an:earthquake
 9f6b11aa	R:Future in the Past;PAST:We:had:have:i:We had;ART:the:weeks
 9f6c1aac	C0;ART:the:page
@@ -5708,6 +5823,7 @@ a1988b42	FP:our team:won:::our team will have won;ART:the:end
 a19c966e	BE:He:is:::He is;ART:an:honest man
 a19cd4c0	R:Future in the Past;PAST:We:knew:know:i:We knew;STAT:know;ART:the:weather
 a1a08d87	BE:It:'s:1::It's not
+a1a55514	GOING:Who:do;WH:who;ART:the:laundry
 a1aa46b7	R:Future in the Past;PAST:Nobody:knew:know:i:Nobody knew;STAT:know;ART:the:liberation
 a1ae5f6b	MODPERF:must;ART:the:water;QA:a lot
 a1b2772e	PS3:The company:employs:::The company employs;ART:the:company;PLIRR:people:person
@@ -5727,6 +5843,7 @@ a1f09903	BE:That:'s:::That's;ART:the:answer
 a1f7f991	MOD:may:delay:;ART:the:storm
 a20232b7	BE:She:is:::She is;MK:habit:always
 a20936d5	BE:the door:is:::the door is;ART:the:door
+a20e41d2	IMP:make:;ART:an:effort
 a213e0dd	USEDTO:live;ART:the:suburbs
 a217a833	R:Past Participle Clauses;BE:the academy:is:::the academy is;SUP:oldest;ART:the:academy
 a218337e	PASTC:everyone:feeling:::everyone was feeling;ART:the:end
@@ -5744,6 +5861,7 @@ a27dfba7	PASS_PRES:saved;ART:the:data
 a27fb098	PAST:We:had:have:i:We had;ART:a:trip
 a290b8a6	R:Be used to;GERP:to:distinguishing
 a295627e	MODPERF:might;ART:a:syndrome
+a295afb4	BE:the second song:is:::the second song is;ART:the:song
 a2a66baa	HAVETO:will have:wait
 a2ac3242	C3;ART:the:school
 a2acec0a	R:Have something done;PAST:We:had:have:i:We had;ART:the:text;ART:an:editor
@@ -5782,6 +5900,7 @@ a39b9bca	BE:That:was:::That was;ART:a:workout
 a39bc526	R:Mixed Conditional;MOD:would:have:;MK:now:now;ART:a:systematic approach;ART:the:answer
 a3a839e6	BE:It:'s:::It's;ART:an:unfair decision
 a3b064ae	PPC:She:doing:::She's been doing;MK:habit:every morning
+a3b3a8f2	BE:The new model:is:::The new model is;ART:the:model
 a3b8df05	GOING:We:buy
 a3bb21ab	BE:Our grandmother:was:::Our grandmother was;MK:past:last week;ART:the:hospital
 a3cb5696	MODPERF:might;ART:the:plan
@@ -5806,6 +5925,7 @@ a40eca27	PS:We:eat:::We often eat;MK:habit:often
 a413010b	FPC:the two teams:collaborating:::the two teams will have been collaborating;ART:the:teams;ART:a:year
 a415deea	IMP:Try:;GER:Try:cleaning;ART:the:surface;ART:a:cloth
 a4210a18	R:Would rather;BE:it:'s:::it's;ART:the:outlet
+a42dfaf5	IMP:take:;ART:the:lecture
 a4378016	IMP:Let:
 a43e4254	MOD:should:check:;ART:the:price
 a44e0943	FP:they:finished:::they will have finished;ART:the:development
@@ -5860,10 +5980,12 @@ a54a37fd	R:Impersonal Passive;PASS_PRES:expected;INF:expected:be;ART:the:turnout
 a54d2c97	IMP:Hang:;ART:a:second
 a554ab05	IMP:Try:;INF:Try:avoid;ART:the:exam
 a559fa58	BE:It:'s:::It's
+a562adbd	IMP:Turn:;ART:the:lights
 a5633893	PS:you:think:::you think;PAST:Tom:took:take:i:Tom took;PC:you:barking:::you're barking;ART:the:tree
 a571cba2	FP:he:fulfilled:::he will have fulfilled;ART:the:end
 a57cebae	BE:It:'s:::It's;ART:a:day
 a57e1f58	BE:We:'re:::We're;ART:the:delay
+a582ea95	PAST:The old house:caught:catch:i:The old house caught;ART:the:house
 a58dad7c	R:Impersonal Passive;PASS_PRES:expected;INF:expected:vote;ART:the:legislature
 a5981699	FP:approximately 500 people:signed:::approximately 500 people will have signed;PLIRR:people:person
 a5a0e767	C3;ART:the:result;PLIRR:people:person
@@ -5878,11 +6000,13 @@ a60e7694	MODPERF:should;ART:the:plan
 a60e97a2	PS:I:get:::I get
 a6130fbc	MOD:should:stay:1
 a61962bf	USEDTO:keep;BE:she:was:::she was;MK:past:when she was;ART:a:journal
+a619cdc3	WH:how;ART:a:cup
 a61ef694	MODPERF:should;ART:the:definition
 a61f39a7	THERE:is::::There's;ART:a:shop;ART:the:corner
 a6284571	PASTPC:The troops:marching:::The troops had been marching;ART:the:troops
 a62a165d	C3;ART:the:navigation
 a6317037	R:Would rather
+a63accd3	LETS;ART:a:walk
 a64552c1	BE:She:is:::She is
 a64ae974	R:Mixed Conditional;MK:now:now;ART:the:passport
 a656bf07	R:Indirect Questions;PS_DO:you:do:know:q:Do you know;STAT:know;PS3::turns:::turns;ART:the:sound
@@ -5896,10 +6020,12 @@ a6785de8	R:So / Such;BE:It:'s:::It's;ART:a:café
 a686509e	R:As … as;BE:He:is:::He is;ART:the:man
 a68e8e25	PS:We:love:::We love;STAT:love
 a69ba6f0	R:Wish + Past Perfect;PS3:He:wishes:::He wishes;STAT:wish;MK:habit:never;ART:the:affair
+a6a79bbb	PAST:they:went:go:i:they went;GER:went:swimming;ART:the:cold
 a6a7eb59	R:What-cleft;BE:the jury:was:::the jury was;ART:the:jury
 a6bf137a	PS:I:catch:::I catch;ART:the:bus
 a6c7932e	R:Future in the Past;PAST:His lawyer:said:say:i:His lawyer said
 a6cdc11a	BE:They:'re:::They're;GERP:of:waiting
+a6d09f9f	BE:The cities:are:::The cities are;ART:the:cities
 a6d34c9f	R:Reported Speech;PAST:He:told:tell:i:He told
 a6dbad6e	GOING:We:spend
 a6ec2720	THERE:is::::There's;ART:a:shop;ART:the:corner
@@ -5968,6 +6094,7 @@ a858cdf1	LETS;ART:the:pros
 a85dd501	PPC:He:eating:::He hasn't been eating;PP:he:lost:::he's lost
 a8616a0c	BE:I:'m:::I'm
 a871fc44	R:Passive Infinitive & Gerund;PS:The allegations:need:::The allegations need;STAT:need;ART:the:allegations
+a87c0e62	IMP:get:1
 a87f35ed	PASS_FUT:read;ART:the:manager
 a8911c0b	MOD:can:try:
 a89e6941	R:Passive Infinitive & Gerund;PASS_PRES:supposed;ART:the:crops
@@ -6286,7 +6413,7 @@ b150ee80	R:Wish + Past Perfect;PS:The organizers:wish:::The organizers wish;STAT
 b1576407	PASS_PAST:hired;MK:past:last week
 b15bbb6a	R:The fact that;PAST:he:ignored:ignore:r:he ignored;BE:fact:was:::fact that he ignored the warnings was;ART:the:fact
 b15d52f2	R:Future in the Past;PAST:Nobody:expected:expect:r:Nobody expected;ART:the:protest
-b165b4b5	R:It-cleft;BE:It:was:::It was;PASS_PAST:lost;PAST:that:scared:scar:r:that scared;ART:the:realization
+b165b4b5	R:It-cleft;BE:It:was:::It was;PASS_PAST:lost;PAST:that:scared:scare:r:that scared;ART:the:realization
 b16eb16b	IMP:Remember:;INF:Remember:lay;ART:the:table
 b17adb37	BE:He:is:::He is
 b17d107b	R:Wish + Past;PS:We:wish:::We wish;STAT:wish
@@ -6325,6 +6452,7 @@ b27461b0	HAVETO:has:wear
 b276ed2f	PAST:He:took:take:i:He took;MK:past:last year
 b27a7305	R:Reported Speech;PAST:They:said:say:i:They said
 b27cf303	PPC:The economy:growing:::The economy has been growing;ART:the:economy
+b27f0dfd	FRAG
 b282e58a	R:Wish + Past;PS:We:wish:::We wish;STAT:wish
 b2889e7f	PAST:All my friends:came:come:i:All my friends came;ART:the:party
 b29acb55	PAST:They:spent:spend:i:They spent;GER:spent:gossiping;ART:the:evening
@@ -6360,6 +6488,7 @@ b37e40e2	FC:We:watching:::We'll definitely be watching;ART:the:match
 b37eec37	BE:We:are:::We are
 b3935219	PS:Closed windows:keep:::Closed windows keep;ART:the:warmer
 b3951ab3	IMP:Say:
+b3a008b4	PAST:She:did:do:i:She did;ART:the:test
 b3a748b6	C3;ART:the:job
 b3b1d34e	MODPERF:should;ART:the:student
 b3babfd1	LETS
@@ -6391,6 +6520,7 @@ b4398200	MOD:might:seem:
 b44adc1a	PP:We:found:::We have found;ART:the:information
 b455c10c	PASTPC:He:waiting:::He had been waiting;ART:the:trial
 b4640fd5	PAST:Her hair:lost:lose:i:Her hair lost
+b465e761	PS:I:apologize:::I apologize;ART:the:delay
 b468151e	MOD:can:finished:1;MK:perf:already
 b475597f	BE:It:'s:::It's;MOD:might:stay:;ART:a:hotel
 b483d250	IMP:Spin:;ART:the:wheel
@@ -6414,11 +6544,14 @@ b4b8d525	PASTPC:They:working:::They had been working;MK:perf:for years
 b4c5ebf2	MOD:can:get:;ART:the:check
 b4c968cd	R:What-cleft;BE::is:::is
 b4cc00af	R:All / Every / Each;MOD:should:have:;PLIRR:people:person
+b4d40441	PAST:The company:broke:break:i:The company broke;ART:the:company
 b4db9fc2	R:Had better;ART:the:doctor
 b4dd9fa5	IMP:switch:;ART:the:light
 b4e4f3ce	PASTPC:She:working:::She had been working;ART:the:institute
 b4e86f8c	PAST:Guests:complained:complain:r:Guests complained;ART:the:noise
 b4f33259	R:It-cleft;BE:It:'s:::It's;PS3:that:keeps:::that keeps;ART:the:town
+b5028b0b	BE:everyone:was:::everyone was;ART:the:trip
+b508d5a9	BE:The town:is:::The town is;ART:the:town
 b51c463b	R:Mixed Conditional;C3;ART:the:complexity
 b51cc9fb	BE:Our teacher:is:::Our teacher is
 b51ccfd6	MOD:should:leave:;ART:a:tip;ART:the:waiter
@@ -6444,7 +6577,7 @@ b5ad16b4	PASTP:The traffic:started:::The traffic had already started;PAST:we:lef
 b5b6749b	GOING:She:learn;ART:the:guitar
 b5c11b19	PAST:The cat:lay:lie:i:The cat lay;ART:the:cat
 b5c26f76	BE:The party:was:::The party was;ART:the:party
-b5dc79e4	R:Future in the Past;PAST:They:hoped:hop:r:They hoped;ART:the:leader
+b5dc79e4	R:Future in the Past;PAST:They:hoped:hope:r:They hoped;ART:the:leader
 b5e20d2f	R:Get something done;PAST:We:got:get:i:We finally got;ART:the:plan
 b5e815ae	R:All / Every / Each;BE:All the shops:are:::All the shops are;ART:the:shops
 b6176e61	R:Be used to
@@ -6452,6 +6585,7 @@ b617cc7b	PP:I:known:::I have known;MK:perf:for years
 b6214325	R:Question Tags;BE:it:'s:1::it's not;MK:habit:never
 b627f2c1	R:Mixed Conditional;MODPERF:would;ART:a:wit;ART:the:debate
 b629a15f	PS:You:have:::You have
+b62e7a31	PS:We:appreciate:::We greatly appreciate
 b63289b1	PAST:An elderly woman:sat:sit:i:An elderly woman sat;ART:an:elderly woman
 b6335769	FUT:He:clean:::He'll clean;PS:pigs:fly:::pigs fly
 b6379d54	MOD:can:give:
@@ -6464,6 +6598,7 @@ b6604c18	BE:The plants:were:::The plants were;PASTC:nobody:watering:::nobody was
 b6644689	C2
 b67a454b	R:Non-defining;PS3:which:costs:::which costs;STAT:cost;BE:exploration:is:::exploration, which costs billions, is;REL:which
 b67caa84	C0;ART:the:grass
+b6859faf	BE:The kids:are:::The kids are;ART:the:kids
 b68a392d	BE:It:was:::It was;ART:an:excellent trip
 b68b2dfd	BE:The kids:are:::The kids are;ART:the:kids
 b6913889	R:It-cleft;BE:It:'s:::It's;ART:the:pool
@@ -6487,7 +6622,7 @@ b71819a1	R:Nominalization;PAST:audacity:surprised:surprise:r:audacity of the pla
 b71ff43e	R:Both;PS:The kids:love:::The kids love;STAT:love;GER:love:blowing;ART:the:kids
 b726907f	PAST:We:saw:see:i:We saw;ART:the:airport
 b729d98f	R:Had better;ART:the:hike
-b72fd75b	R:It-cleft;BE:It:was:::It was;PAST:who:led:lead:r:who led;ART:a:naval officer;ART:the:rescue
+b72fd75b	R:It-cleft;BE:It:was:::It was;PAST:who:led:lead:i:who led;ART:a:naval officer;ART:the:rescue
 b736946a	R:Wish + Past Perfect;PS:Their grandparents:wish:::Their grandparents wish;STAT:wish;ART:the:kids
 b740bd3b	BE:The kids:are:::The kids are;ART:the:kids
 b768e1c4	R:Both;PAST:The dog:started:start:r:The dog started;GER:started:running;ART:the:dog;PLIRR:children:child
@@ -6504,6 +6639,7 @@ b79aec1a	PASS_PRES:closed;ART:the:museum
 b7a49c9d	MODPERF:could;ART:the:offender
 b7a99190	PAST:We:found:find:i:We found;ART:a:solution;ART:the:problem
 b7aec1fd	BE:The bus:was:::The bus was;ART:the:bus
+b7b0b24d	BE:The last scene:is:::The last scene is;ART:the:scene
 b7b9a0cc	R:It’s time;BE:It:'s:::It's
 b7bb643c	C3;ART:the:sofa
 b7be281d	PS:I:get:::I often get;MK:habit:often
@@ -6691,6 +6827,7 @@ bccfe50f	PS:I:read:::I read
 bcd157c7	R:No Article;BE:Farming:is:::Farming is
 bcd26dac	PAST:My alarm:went:go:i:My alarm went
 bcdcc5d6	BE:The offer:is:::The offer is;ART:the:offer
+bce1e683	PP:The new road:improved:::The new road has greatly improved;ART:the:road
 bcea68ec	R:What-cleft;BE::is:::is;ART:the:system
 bcf14e34	R:Wish + Past Perfect;PS:The kids:wish:::The kids wish;STAT:wish;ART:the:kids
 bcf4d1a5	R:Present Participle Clauses;PAST:the client:chose:choose:i:the client chose;ART:the:client;ART:a:design
@@ -6710,6 +6847,7 @@ bd712628	R:It-cleft;BE:It:was:::It was;PAST:who:told:tell:i:who told;ART:the:sur
 bd7423ae	R:Present Participle Clauses;PAST:we:watched:watch:r:we watched;ART:the:sunrise
 bd77cc06	FP:this trend:changed:::this trend will have changed
 bd7d6630	PS_DO:you:do:sell:q:Do you sell
+bd8085b1	FRAG
 bd8cfc0d	R:Future in the Past;BE:We:were:::We were
 bd93857a	PAST:She:passed:pass:r:She passed;ART:the:heat
 bd97cfe1	PS:we:arrive:::we arrive;FUT:I:text:::I'll text
@@ -6722,6 +6860,7 @@ bda58caf	R:Impersonal Passive;PASS_PRES:considered;INF:considered:be;ART:the:fil
 bda639a2	BE:it:is:::is;WH:what
 bda944b0	R:Wish + Past Perfect;PS:We:wish:::We wish;STAT:wish
 bdaa0561	C1
+bdaa7c62	BE:They:'re:::They're
 bdae06be	THERE:were::::There were;ART:the:classroom
 bdbba86e	R:Nominalization;PS3:disparity:worries:::disparity between rich and poor worries;ART:the:disparity
 bdbbebc5	MODPERF:should
@@ -6748,6 +6887,7 @@ be51a23c	R:Emphatic Do;PAST:nothing:happened:happen:r:nothing happened;ART:the:c
 be5a06d8	C2
 be5b242d	MOD:may:be:;ART:an:extra fee
 be5b3569	C3
+be66ae70	PAST:Costs:rose:rise:i:Costs rose;ART:the:company
 be74dff4	LETS
 be75b929	R:Be used to;GERP:to:getting
 be7ecfe2	IMP:Come:
@@ -6801,6 +6941,7 @@ bf956060	MODPERF:should;ART:the:sun
 bf99a422	THERE:were::::There were;ART:the:hall;PLIRR:people:person
 bfa365f3	R:It-cleft;BE:It:was:::It was;PAST:that:triumphed:triumph:r:that triumphed;ART:the:team
 bfa8dda9	GOING:They:move
+bfaca74c	PC:We:saving:::We're saving;ART:a:trip
 bfbb2673	PPC:he:training:::he's been training;PS3:he:feels:::he still feels;QA:a lot
 bfbc8721	C3;ART:the:invasion
 bfbd7479	IMP:Do:
@@ -6831,6 +6972,7 @@ c0779838	BE:Soccer:is:::Soccer is;CMP:more
 c07bfe74	R:So / Such … that;BE:Such:was:::Such was;PAST:she:stopped:stop:r:she stopped;GER:stopped:reading;ART:the:deluge
 c08557da	FUT:the Earth:be:::Will the Earth be;ART:the:Earth
 c0860e91	PASTPC:They:donating:::They had been donating;MK:perf:for years;ART:the:hospital
+c090f99b	PS_DO:the museum:does:open:q:does the museum open;WH:what;ART:the:museum
 c09280a2	PAST:Scientists:made:make:i:Scientists made;ART:a:breakthrough
 c092c9ee	PASTPC:they:training:::they had been training;MK:perf:for years
 c0a768ea	BE:What:'s:::What's;WH:what
@@ -6891,6 +7033,7 @@ c24d540a	C2
 c2501c1d	BE:The actual price:was:::The actual price was;ART:the:price
 c2518c04	BE:That:was:::That was;ART:a:remark
 c2526677	IMP:Put:
+c2563e81	PS:I:see:::I see;BE:it:'s:::it's
 c265af7c	C2;ART:a:marathon
 c27ec7cf	R:Wish + Past Perfect;STAT:wish;MK:habit:never;ART:the:project
 c2817e07	PP:you:seen:::Have you seen
@@ -7030,6 +7173,7 @@ c5ea1cd6	MODPERF:should;ART:the:topic
 c5fa7fa6	R:Mixed Conditional;MODPERF:would;ART:the:study
 c6042647	MODPERF:should
 c606f94f	BE:It:'s:::It's;ART:a:matter
+c60f0283	BE:I:'m:::I'm;ART:the:mess
 c61caaa1	R:Non-defining;PS3:everyone:admires:::everyone admires;PAST:ethic:made:make:i:ethic, which everyone admires, made;REL:which
 c620a347	PAST:The birds:scattered:scatter:r:The birds scattered;ART:the:birds
 c6224d1a	BE:This:is:::This is;ART:a:beach
@@ -7048,7 +7192,7 @@ c67ddaa3	FUT:We:consider:::We will consider
 c67ee497	R:Adverbs of Manner;IMP:Check:
 c686101e	PS3:Nobody:knows:::Nobody knows;STAT:know
 c68cf924	THERE:is::::There's;ART:a:rise
-c6916179	PAST:They:bred:breed:r:They bred
+c6916179	PAST:They:bred:breed:i:They bred
 c6a65c3d	R:Needn’t have / Didn’t need to;PAST_DO:We:need:n::We didn't need;STAT:need;PAST:people:gave:give:i:people gave;INF:need:solicit;PLIRR:people:person
 c6a9729f	PS_DO:I:do:understand:n:I don't understand;STAT:understand
 c6a9ed88	FPC:they:working:::they will have been working;ART:the:restoration
@@ -7075,6 +7219,7 @@ c72e592f	R:Emphatic Do;STAT:know;ART:the:commentator;QA:a lot
 c72eae41	R:Impersonal Passive;PASS_PRES:known;INF:known:reproduce
 c73c0e30	FP:all participants:registered:::all participants will have registered
 c74382e9	BE:that:is:::that is;REL:that;ART:the:car
+c7537a3f	BE:both options:are:::both options are
 c753b4a9	R:Mixed Conditional;MOD:would:be:1;MK:now:now
 c75e37b5	C3;ART:the:job
 c760273f	IMP:throw:1;ART:the:box
@@ -7122,6 +7267,7 @@ c8b62455	PS:We:read:::We read
 c8cb328c	C2
 c8cc99fd	R:Reported Speech;PAST:The agent:told:tell:i:The agent told;BE:the apartment:was:::the apartment was;ART:the:agent
 c8debb24	R:Reported Speech;PAST:The captain:said:say:i:The captain said;ART:the:captain
+c8e870c5	BE:My English:is:1::My English isn't
 c8eb4205	PS:She:fit:::She quickly fit;STAT:fit
 c8ed5c21	MODPERF:should;ART:the:tickets
 c8f11653	R:Negative Inversion;PASTP:what:happened:::what had happened
@@ -7134,6 +7280,8 @@ c8f8fcc1	PP:The video:gotten:::The video has gotten;ART:the:video
 c8fafaf2	PASS_PRES:worn
 c8ffbb4a	PPC:They:living:::They've been living;ART:a:decade
 c900fd8f	BE:He:is:::He is;ART:a:friend
+c913f123	PAST:The company:broke:break:i:The company allegedly broke;ART:the:company
+c914f787	PASS_PRES:influenced
 c9153d7d	PASTPC:The case:going:::The case had been going;MK:perf:for years;ART:the:case
 c91ef1ef	R:As … as;BE:This fabric:is:::This fabric is
 c926762f	C1;ART:the:machine
@@ -7219,6 +7367,7 @@ cb5571c2	R:Both / Either / Neither;BE:Neither of them:was:::Neither of them was
 cb5aac99	R:Wish + Past Perfect;PS:They:wish:::They wish;STAT:wish;ART:the:zone
 cb659e43	R:Question Tags;BE:That:was:::That was;ART:a:question
 cb6d3a91	FUT:We:send:::We'll send;ART:a:card
+cb7149ed	PS:Some people:love:::Some people love;STAT:love;PLIRR:people:person
 cb79a7be	PASTC:The kids:waving:::The kids were waving;ART:the:kids
 cb7c5c7c	HAVETO:have:empty;ART:the:fridge
 cb880786	HAVETO:have:get;ART:the:trip
@@ -7251,6 +7400,7 @@ cc1f83b4	R:Mixed Conditional;MOD:would:exist:1;MK:now:today;ART:the:project
 cc239999	PC:They:having:::They're having;ART:a:party
 cc33eeb7	PS3:The shop:closes:::The shop closes;ART:the:shop
 cc47a90e	FC:They:shooting:::They'll be shooting;ART:the:film
+cc4854a4	MOD:can:help:;PC:I:looking:::I'm just looking;MK:perf:just
 cc4a148c	MOD:should:wait:
 cc54011a	R:Impersonal Passive;PASS_PRES:said
 cc54a610	PASTPC:The police:investigating:::The police had been investigating;ART:the:police
@@ -7280,6 +7430,7 @@ ccef8801	R:As if / As though;PAST:The song:played:play:r:The song played;MK:habi
 ccf372e1	R:Be used to;ART:the:villagers
 cd0c63cd	R:The fact that;PAST:the divorce:was:be:i:the divorce was;ART:the:fact
 cd0e18ad	PP:Our team:won:::Our team has won
+cd0f2d80	IMP:mention:1;ART:the:ride
 cd1e765a	C3;ART:a:flashlight
 cd1f1768	MODPERF:must;ART:the:smoke
 cd203ed8	BE:your name:is:::is;WH:what
@@ -7337,6 +7488,7 @@ ce9a71a0	PP:We:changed:::We have changed;ART:the:wheel
 ce9d5de0	R:So / Such;BE:The landscape:was:::The landscape was;PAST:we:stopped:stop:r:we stopped;ART:the:landscape
 cea44ec2	PP:The weather:been:::The weather has been;MK:now:today;ART:the:weather
 cea91d83	MODPERF:might;ART:the:separation
+ceaa8455	PS_DO:you:do:have:q:Do you have;ART:a:size
 ceaad0ce	THERE:are::::There aren't
 ceafa78c	R:Negative Inversion;MOD:should:open:
 ceb3f803	R:A Few / A Little;THERE:are::::There are;ART:the:jar
@@ -7372,6 +7524,7 @@ cf6d9084	PPC:It:raining:::It's been raining;ART:the:week
 cf76d110	PASS_PAST:drawn;ART:a:child
 cf7970cc	PS3:She:sings:::She sings;ART:an:angel
 cf7da907	BE:The sheep:are:::The sheep are;ART:the:sheep
+cfa714cd	BE:The internet:is:::The internet is;MK:now:today;ART:the:internet
 cfb215cd	PS3:He:runs:::He always runs;MK:habit:always;ART:the:park
 cfbb42a7	R:Reported Speech;PAST:She:said:say:i:She said
 cfc60a17	R:Present Participle Clauses;PAST:the scientists:ran:run:i:the scientists ran;ART:a:time;ART:the:scientists
@@ -7380,6 +7533,7 @@ cfcae0ab	R:As … as;BE:The medium size:is:::The medium size is;ART:the:size
 cfcc479f	PS:They:live:::They live;ART:the:floor
 cfdc7ea6	PAST:We:saw:see:i:We saw;ART:an:increase
 cfefb7b5	BE:The river:is:::The river is;ART:the:river
+cfffafff	BE:The price:is:::The price is;ART:the:price
 d0036c83	PS:These shoes:hurt:::These shoes hurt;PLIRR:feet:foot
 d01af85f	R:Impersonal Passive;PASS_PRES:expected;INF:expected:uphold;ART:the:court
 d0202a75	R:Be used to;GERP:to:dealing
@@ -7477,8 +7631,10 @@ d229d2b2	MODPERF:should;MOD:could:slip:;ART:the:ice;PLIRR:people:person
 d22be13c	FRAG
 d2368f49	MODPERF:must
 d2476d6f	R:Question Tags;PASS_PERF:stressed;MK:perf:lately
+d24d3d0c	FRAG
 d25403d2	PASTP:The artist:made:::The artist had made;ART:the:artist;ART:a:sketch
 d25977ee	R:Have something done;PAST:We:had:have:i:We had;ART:the:video
+d259a239	PS3:Every dollar:makes:::Every dollar makes;ART:a:difference
 d260efe1	R:A Few / A Little;PS:We:need:::We need;STAT:need
 d265d51a	PASS_PERF:married;ART:the:divorce
 d27d07d4	PAST:who:came:come:i:who came;REL:who
@@ -7494,6 +7650,7 @@ d2b4920f	R:A Few / A Little;IMP:Add:
 d2b5f040	MOD:must:smoke:1
 d2b866f0	PS3:The city:has:::The city has;ART:the:city;ART:a:modern image
 d2c0815a	PASTC:We:driving:::We were driving;ART:the:forest
+d2c621ef	BE:Sleep and health:are:::Sleep and health are
 d2d48ddd	R:Wish + Past Perfect;PS3:He:wishes:::He wishes;STAT:wish;ART:the:examination
 d2eb0cde	MOD:should:choose:;ART:a:background;ART:the:photo
 d2ed921b	PAST:We:swam:swim:i:We swam;MK:habit:every day;ART:the:sea
@@ -7509,6 +7666,7 @@ d339ec5e	R:No Article;BE:Teaching:is:::Teaching is;ART:a:job
 d33fef01	FP:creation:finished:::creation of the park will have finished;ART:the:end
 d34d0529	PASTPC:The prisoner:sitting:::The prisoner had been sitting;MK:perf:for years;ART:the:prisoner
 d34fb59b	MODPERF:should;ART:the:driver
+d36962f5	BE:It:'s:::It's;ART:the:kids
 d369783f	R:As if / As though;ART:the:fireworks;ART:a:spectacle
 d36ab98b	MOD:can:tell:;PS3:everything:works:::everything works
 d36c8c8f	PS:I:need:::I need;STAT:need;INF:need:lie;ART:a:minute
@@ -7547,6 +7705,7 @@ d427621c	R:Adverbs of Manner;PS3:She:paints:::She paints
 d42c29c9	PS3:She:wears:::She always wears;MK:habit:always
 d42f9c31	R:Would rather;CMP:better;ART:a:salary
 d431b03c	PS:They:want:::They want;STAT:want;INF:want:destroy;ART:a:bridge
+d43e8ee6	BE:it:is:::Is
 d4429db7	BE:The land here:is:::The land here is;CMP:flatter;ART:the:land
 d443810d	R:Be used to;GERP:to:living
 d4470348	GOING:The company:fire;ART:the:company;PLIRR:people:person
@@ -7561,6 +7720,7 @@ d4726c89	R:Non-defining;PAST:which:opened:open:r:which opened;BE:facility:is:::f
 d47c10ca	C2;ART:an:electrician;QA:a lot
 d47e44ce	PAST:We:threw:throw:i:We threw;ART:the:sofa
 d4868a3c	R:Some / Any;MOD:would:like:
+d497d7e0	FUT:The meeting:be:::The meeting will most likely be;ART:the:meeting
 d4abeb73	PS3:Practice:helps:::Practice helps
 d4b97f4f	BE:He:is:::He is
 d4be343a	IMP:oversleep:1
@@ -7765,6 +7925,7 @@ d9c94ab8	PASTPC:Marine biologists:studying:::Marine biologists had been studying
 d9d14e19	R:Indirect Questions;MOD:can:tell:
 d9e368f4	BE:My son:is:::My son is;ART:the:dark
 d9e77e4f	R:Ellipsis;PP:They:read:::They've read;PS:we:have:::we haven't;ART:the:book
+d9e99fde	PASS_PAST:canceled;ART:the:flight
 d9ee468a	R:Wish + Past;PS:We:wish:::We wish;STAT:wish;HAVETO:didn't have:do
 da0690b6	BE:The results:were:::The results were;PAST:we:thought:think:i:we thought;CMP:more;ART:the:results
 da0d1658	R:Wish + Past Perfect;PS3:He:wishes:::He wishes;STAT:wish;GERP:from:studying
@@ -7861,6 +8022,7 @@ dc88d04b	R:If only
 dc900a13	R:Mixed Conditional;MOD:would:have:1;MK:now:now;ART:a:university
 dc94cd9c	GOING:We:start;ART:a:project
 dc96bf4d	FP:the company:completed:::the company will have completed;ART:the:company
+dc993e38	PS:I:like:::I like;STAT:like;MOD:can:try:
 dca3f685	R:Would rather
 dcad288d	PC:you:doing:::are you doing;WH:what
 dcbd0860	PASTP:they:won:::they had won;PP::qualified:::have qualified;ART:the:final
@@ -7954,7 +8116,6 @@ deb93523	PS_DO:you:do:like:q:do you like;STAT:like;WH:what
 decc56a1	PS:We:want:::We want;STAT:want;INF:want:reduce;ART:the:amount
 deccdcb5	BE:She:is:::She is;ART:a:postgraduate;ART:the:university
 dece71a4	R:As if / As though;PAST:He:spoke:speak:i:He spoke;STAT:believe;ART:a:word
-ded19768	FRAG
 dee2071e	PS:We:watch:::We often watch;MK:habit:often;ART:the:evening
 dee312d3	BE:That woman:is:::That woman is;ART:a:teacher
 deeb5474	BE:It:'s:::It's
@@ -7962,7 +8123,7 @@ def22d4a	MOD:should:buy:;ART:a:map;ART:the:city
 deffc796	PS3:The bus:comes:::The bus comes;ART:the:bus
 df0de0bc	BE:He:is:::He is;SUP:most;ART:the:actor
 df10fbbc	PAST:She:bought:buy:i:She bought
-df1bb8b8	R:It-cleft;BE:It:was:::It was;PAST:that:scared:scar:r:that scared;ART:the:thought
+df1bb8b8	R:It-cleft;BE:It:was:::It was;PAST:that:scared:scare:r:that scared;ART:the:thought
 df20979f	BE:My son:is:::My son is
 df228e89	FP:we:attended:::we'll have attended
 df25aca3	BE:Good ideas:are:::Good ideas are;ART:a:dime
@@ -8019,7 +8180,7 @@ e050be39	FUT:Scientists:find:::Scientists will find;ART:a:cure
 e054c6bb	BE:It:'s:::It's;ART:an:unimportant detail
 e057f432	BE:The old system:is:::The old system is;ART:the:system
 e05a7160	IMP:Shake:;ART:the:bottle
-e05f5733	PAST:We:fed:feed:r:We fed;ART:the:ducks
+e05f5733	PAST:We:fed:feed:i:We fed;ART:the:ducks
 e0610781	IMP:Fill:;ART:the:words
 e070a278	C3;ART:the:instructions
 e081b39e	PS3:The village:offers:::The village offers;ART:the:village
@@ -8057,7 +8218,7 @@ e1369be3	MODPERF:should;ART:the:rules
 e13e6ed5	PS::Have:::Have;ART:the:concert
 e140a6ba	R:Both;PS:The kids:love:::The kids love;STAT:love;GER:love:picking;ART:the:kids
 e14683cc	PASS_PAST:displaced;ART:the:flood;PLIRR:people:person
-e14cac0a	R:Future in the Past;PAST:They:hoped:hop:r:They hoped;POSS:court;ART:the:court
+e14cac0a	R:Future in the Past;PAST:They:hoped:hope:r:They hoped;POSS:court;ART:the:court
 e15bd425	BE:We:are:::We are;ART:the:result
 e15bfb4b	USEDTO:have;QA:a lot
 e15d83cf	R:Both;PS:The kids:love:::The kids love;STAT:love;GER:love:collecting;ART:the:kids;ART:the:beach
@@ -8081,6 +8242,7 @@ e1df1d41	BE:you:are:::are;WH:how
 e1e32786	PP:We:lost:::We have lost
 e1f7ac8c	R:Impersonal Passive;PASS_PRES:expected;ART:the:trains
 e1fed267	MODPERF:should;ART:a:witness
+e2108674	IMP:Get:;BE:it:'s:::it's
 e21f1ef4	R:Be to;PAST_DO:they:know:::did they know;STAT:know;BE:they:were:::they were
 e2242a42	R:Passive Infinitive & Gerund;BE:The plan:is:::The plan is;ART:the:plan
 e22a2b59	PC:I:going:::I'm going;ART:the:store
@@ -8134,6 +8296,7 @@ e386d489	PASTPC:They:saving:::They had been saving;MK:perf:for years;ART:a:consi
 e38cdf3e	R:Substitution;PAST:We:wanted:want:r:We wanted;STAT:want;ART:a:restaurant
 e3917b53	BE:It:was:::It was
 e3996eda	MOD:should:sleep:
+e3a493f1	MOD:could:speak:
 e3b1c156	PPC:Exports:growing:::Exports have been growing
 e3b379fc	FUT:The trip:take:::The trip will take;ART:the:trip;ART:an:hour
 e3b4019b	R:Be used to;MK:habit:every morning;GERP:to:practicing
@@ -8271,12 +8434,14 @@ e7b1b79d	C1
 e7c460e0	R:Be used to
 e7c56a02	PS:I:like:::I like;STAT:like;ART:the:layout
 e7cb75f2	PASTPC:Insects:invading:::Insects had been invading;ART:the:kitchen
+e7e77807	BE:We:'re:::We're;ART:the:noise
 e7f47375	R:Negative Inversion;ART:the:court
 e7fd09d7	R:As … as;IMP:Be:;ART:the:baby
 e80ab53c	R:It-cleft;BE:It:was:::It was;PAST:that:made:make:i:that made;ART:the:architect
 e80e8d9a	MODPERF:could
 e811eb37	BE:It:'s:::It's;SUP:biggest;ART:the:city
 e826ae36	PASTPC:The police:running:::The police had been running;ART:the:police;ART:an:inquiry
+e8291d67	PAST:It:rained:rain:r:It rained;PASS_PAST:closed;ART:a:result;ART:the:road
 e835c685	BE:His height:is:::His height is;MK:now:now;CMP:greater;POSS:father
 e83ff71c	IMP:waste:1
 e8419cd5	IMP:criticize:1
@@ -8286,7 +8451,6 @@ e850bfed	BE:Both dates:are:::Both dates are;MOD:should:choose:
 e850ef90	FRAG
 e855b232	R:Be used to
 e856335a	MOD:should:get:
-e8607175	PP:He:lost:::He has lost
 e866cb3b	LETS;ART:a:cake
 e869918b	PS:They:try:::They try;GER:avoid:driving;INF:try:avoid;ART:the:hour
 e86cac12	BE:who:were:::who were;PAST:students:passed:pass:r:students who were present passed;REL:who;ART:the:students
@@ -8399,6 +8563,7 @@ ebb14eb0	R:Reported Speech;PAST:They:told:tell:i:They told;BE:they:were:::they w
 ebb3a70e	R:Wish + Past;PS:We:wish:::We wish;STAT:wish
 ebb3eaa6	PASTPC:Her palms:sweating:::Her palms had been sweating;ART:the:interview
 ebb763c6	R:What-cleft;BE::is:::is;ART:the:country
+ebba3773	IMP:Keep:;ART:the:change
 ebbf5d8b	PS:We:live:::We live
 ebc021e4	USEDTO:flow;ART:the:river
 ebc27a6a	MODPERF:may
@@ -8431,6 +8596,7 @@ ec8748d8	BE:It:'s:::It's;SUP:tallest;ART:the:tower
 ec900601	R:Have something done;PAST:We:had:have:i:We had;ART:a:statement
 ec90c248	BE:He:'s:::He's;REL:who;ART:a:person
 eca00e1f	BE:This old key:is:::This old key is
+eca77f88	BE:This:is:::This is;SUP:oldest;ART:the:tree
 eca83370	PAST:The lake:froze:freeze:i:The lake froze;MK:past:last winter;ART:the:lake
 ecadb264	FP:you:acquired:::you will have acquired;ART:the:end
 ecb44526	PS_DO:you:do:get:q:do you get;WH:what
@@ -8474,12 +8640,14 @@ edcacbc3	FUT:The train:leave:::The train will leave;ART:the:train;ART:a:quarter;
 edd96d7a	PASTC:person:listening:::person was listening;ART:a:person
 edddbd4e	FUT:The waiter:bring:::The waiter will bring;ART:the:waiter
 edee7809	THERE:was::::Was;ART:the:fridge
+edf0d49e	PAST:The mayor:gave:give:i:The mayor gave;ART:the:mayor;ART:a:speech
 edf7a959	IMP:Keep:;ART:the:edge
 edf820e2	R:As if / As though;PAST:The meeting:felt:feel:i:The meeting felt;MK:habit:never;ART:the:meeting
 ee201fe7	R:Fronting;PAST:the writer:published:publish:r:the writer published;MK:habit:every year;ART:the:writer;ART:a:book
 ee2136b9	C3;ART:the:peak
 ee3b5b06	BE:The river:is:::The river is;ART:the:river
 ee3cc8d6	PASTP:They:made:::They had made;ART:the:meeting
+ee4b03be	MOD:can:stay:;BE:you:'re:::you're
 ee4c8a95	R:It-cleft;BE:It:'s:::It's;PS3:she:resembles:::she resembles;STAT:resemble
 ee51de54	BE:Dolphins:are:::Dolphins are
 ee5689d8	C3;ART:the:preparation
@@ -8574,6 +8742,7 @@ f089d1a3	R:Mixed Conditional;MODPERF:would
 f09a4e73	PASS_PAST:presented;ART:the:prize
 f0a610d7	MOD:may:contain:
 f0a93df7	R:It-cleft;BE:It:was:::It was;PAST:that:won:win:i:that won
+f0aafe06	BE:We:'re:::We're;ART:the:problem
 f0b0466b	PAST:Our team:lost:lose:i:Our team lost;ART:the:game
 f0b0c24a	PASS_PAST:recommended;ART:a:friend
 f0b146a1	BE:It:'s:::It's;PS3:everyone:knows:::everyone knows;STAT:know;REL:that;ART:a:quotation
@@ -8701,6 +8870,8 @@ f367ed49	MODPERF:should;ART:the:tenant
 f3690e08	R:Non-defining;BE:which:is:::which is;PS3:town:attracts:::attracts;REL:which;ART:the:town
 f36b6106	R:Non-defining;PS3:who:lives:::who lives;PAST:father:called:call:r:father, who lives in Spain, called;REL:who
 f36cb68d	FUT:There:be:::There will be;ART:a:festival
+f376644f	PS_DO:anyone:does:have:q:Does anyone have;ART:an:idea
+f37c9e29	MOD:can:make:;ART:an:appointment
 f37fc683	PS:We:need:::We need;STAT:need;BE:who:is:::who is;REL:who;ART:a:photographer
 f3803e17	MOD:might:be:1;MK:perf:yet
 f3859aed	BE:My father:is:::My father is
@@ -8724,6 +8895,7 @@ f4128124	MODPERF:should;ART:a:doctor
 f41a7763	R:So / Such … that;PAST:everyone:knew:know:i:everyone knew;STAT:know;ART:the:news
 f42c116e	MODPERF:might;ART:a:competitor
 f43105ea	PC:Dad:listening:::Dad is listening;ART:the:radio
+f4319067	IMP:worry:1;PS:we:have:::we have
 f43c94a9	R:Present Participle Clauses;PAST:we:saw:see:i:we saw;ART:the:mountain;ART:a:bear
 f441e506	R:Both;PAST:The kids:started:start:r:The kids started;GER:started:screaming;ART:the:kids
 f4474ad1	MODPERF:could;ART:the:storm;ART:a:danger
@@ -8768,6 +8940,7 @@ f542d087	R:Emphatic Do;ART:a:violation;ART:the:rules
 f5563a6f	PASS_PRES:included;ART:the:price
 f5630eed	R:Wish + Past;PS:They:wish:::They wish;STAT:wish
 f56691f3	BE:This:is:::This is;SUP:quietest;ART:the:neighborhood
+f56726ec	PS:we:need:::we need;STAT:need
 f56e6728	FPC:we:working:::we will have been working;ART:the:integration;ART:a:year
 f56f7436	BE:It:'s:::It's
 f57037b0	FP:they:heard:::they will have heard;PASS_PRES:bound;ART:the:news
@@ -8789,6 +8962,7 @@ f5ca2ed2	IMP:Put:
 f5dfe091	R:Both;PAST:The baby:started:start:r:The baby started;GER:started:touching;POSS:Mom;ART:the:baby
 f5f0671e	PC:A man:waiting:::A man is waiting;ART:a:man
 f5f5c8d3	FUT:I:send:::I'll send;ART:the:link
+f5fb4fd0	BE:It:was:::It was;PASTP:nobody:prepared:::nobody had prepared
 f60bd733	MOD:might:change:;ART:the:plan
 f614b7c1	PAST:He:said:say:i:He said
 f6160c06	GOING:She:find;ART:a:job
@@ -8850,6 +9024,7 @@ f8135b00	BE:She:'s:::She's;SUP:most;ART:the:singer
 f817d393	R:Where / Whose;PAST:We:found:find:i:We found;ART:a:dog
 f818ad65	BE:She:is:::She is;ART:a:girl
 f81d544a	PS:I:put:::I always put;MK:habit:always
+f81f8108	PS:we:need:::we need;STAT:need
 f8272bf5	BE:The film:was:::The film was;ART:the:film
 f829d09b	PAST:Our car:broke:break:i:Our car broke;ART:the:way
 f83a330a	R:Had better;ART:a:specialist
@@ -8871,6 +9046,7 @@ f8b20623	R:A Few / A Little;IMP:Put:;ART:the:pot
 f8b88912	MOD:can:break:;ART:the:record
 f8b9395f	PASS_PERF:said
 f8ba96cc	MOD:may:take:1;ART:the:plane
+f8c2104c	IMP:Watch:;BE:The floor:is:::The floor is;ART:the:floor
 f8c68c2e	PS:I:see:::I see;MK:habit:every day
 f8cff5ca	MODPERF:must;ART:the:tank
 f8d55806	BE:Our neighbors:are:::Our neighbors are
@@ -8999,6 +9175,7 @@ fc116aba	PC:She:writing:::She's writing;ART:a:letter
 fc11c3a0	R:Impersonal Passive;PASS_PRES:thought
 fc2576b3	R:Mixed Conditional;MOD:would:be:1;MK:now:now
 fc26c5c5	R:The more … the more;PS:you:have:::you have;BE:it:is:::it is;ART:the:motivation
+fc2a5cd8	HAVETO:have:take;MK:habit:sometimes;ART:a:risk
 fc2c1319	R:Emphatic Do;PAST:we:finished:finish:r:we finished;QA:a few
 fc2d414f	PP:The bus:come:::The bus has finally come;ART:the:bus
 fc2f06e0	MODPERF:could;ART:the:missile
@@ -9016,9 +9193,9 @@ fca18a4c	R:Adverbs of Manner;IMP:Learn:;ART:the:step
 fca609d8	IMP:Be:;ART:the:glass
 fcad5ce6	R:Impersonal Passive;PASS_PRES:expected
 fcc3a1c1	R:Adverbs of Manner;PS3:The dancer:moves:::The dancer moves;ART:the:dancer
-fcca509f	FRAG
 fcd1795f	R:The more … the more;PS:you:work:::you work
 fcd9f742	PP:We:eaten:::We have already eaten;MK:perf:already
+fce1c543	PS_DO:you:do:have:q:do you have;ART:the:time
 fce91e7e	BE:the pan:is:::the pan is;ART:the:pan
 fce92cdc	THERE:is::::There's;PC:that:lying:::that is lying;REL:that;ART:a:book;ART:the:table
 fcee6541	C3;ART:an:odd number
@@ -9097,6 +9274,7 @@ feacfb95	R:Wish + Past;PS:We:wish:::We wish;STAT:wish
 fec492af	MODPERF:could;ART:the:bridge
 fec678f3	MODPERF:could
 fec994d0	R:Be used to;GERP:to:living
+fece0c9b	PS:Kids:love:::Kids love;STAT:love
 fed164d3	THERE:are::::There are;PLIRR:people:person
 fed3626d	THERE:is::::There's
 fedab195	PS3:The table:has:::The table has;ART:the:table
@@ -9104,6 +9282,7 @@ fede39aa	R:What-cleft;BE::is:1::is not
 fee15059	R:Negative Inversion;PASTP:the king:proclaimed:::had the king proclaimed;ART:the:king;ART:a:law
 fee331cf	R:Would rather;ART:the:window
 feeedb1d	IMP:whisper:1
+fefa8357	BE:My last name:is:::My last name is;PS_DO:you:do:spell:q:do you spell
 ff014f4b	PAST_DO:We:realize:n::We didn't realize;STAT:realize;BE:it:was:::it was
 ff0796c5	PASTP:She:forgotten:::She had completely forgotten;ART:the:meeting
 ff07d293	R:Be used to;GERP:to:working
@@ -9128,6 +9307,7 @@ ff8b4d0b	R:Emphatic Do;STAT:care
 ff9b07f6	R:Non-defining;PAST:which:belonged:belong:r:which once belonged;STAT:belong;BE:territory:is:::is;MK:now:now;REL:which;ART:the:territory
 ff9ea7b6	PAST:The fire:destroyed:destroy:r:The fire destroyed;ART:the:fire
 ffa4fef6	R:Impersonal Passive;PASS_PRES:expected;ART:the:withdrawal
+ffb21edc	BE:The soup:is:::The soup is;ART:the:soup;QA:a bit
 ffb33231	FP:the school:changed:::the school will have changed;ART:the:school
 ffb7e4a4	R:Negative Inversion;PP:we:seen:::have we seen;ART:a:noble act
 ffb9b118	BE:The grass:is:::The grass is;ART:the:grass
