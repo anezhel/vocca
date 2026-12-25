@@ -100,6 +100,17 @@ const save = () => { dirty = true; clearTimeout(timer); timer = setTimeout(flush
 const emit = () => subs.forEach((f) => f());
 
 export function update(fn) { fn(state); save(); emit(); }
+
+// Копия в файл (25.12.2026, экран «Копия прогресса»). Чужой или повреждённый файл — null. restored — когда прогресс взяли из файла:
+// по этой метке приложение переносит переименованные слова, как при запуске
+export const toFile = () => JSON.stringify({ app: 'lalis', at: Date.now(), state });
+export function fromFile(text) {
+  try {
+    const x = JSON.parse(text), s = x && x.app === 'lalis' && x.state && x.state.courses ? parse(JSON.stringify(x.state)) : null;
+    return s && { at: x.at || Date.now(), state: s };
+  } catch (e) { return null; }
+}
+export function replaceWith(s) { state = { ...s, onboarded: true, restored: Date.now() }; dirty = true; flush(); emit(); }
 export const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 
 // Прогресс изменился в другой вкладке: берём его, если здесь нет несохранённого

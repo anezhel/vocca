@@ -60,6 +60,7 @@ const SECTIONS = [
     { id: 'privacy', icon: 'shield', act: (toast, go) => (CONFIG.links.privacy ? window.open(CONFIG.links.privacy, '_blank') : go('settings-privacy')),
       trailing: () => (CONFIG.links.privacy ? 'external' : 'chevron') },
   ]],
+  ['data', [{ id: 'copy', icon: 'download', page: 'settings-copy' }]],   // «Копия прогресса» (25.12.2026) — рядом со сбросом
 ];
 
 // «Поділитися застосунком»: системное меню «Поделиться»; нет его — ссылка копируется
@@ -158,7 +159,7 @@ function CollapsingTitle({ text }) {
 }
 
 // Страница настроек: «Назад», заголовок H2, белые карточки (как 4.2c, 4.2d). Въезжает справа, назад — настройки въезжают слева.
-const SubPage = ({ title, back, children }) => html`<${Screen} cls="screen--tab screen--from-right">
+export const SubPage = ({ title, back, children }) => html`<${Screen} cls="screen--tab screen--from-right">
   <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${title} />${children}</${Screen}>`;
 
 // 4.2f «Мова інтерфейсу», «Вивчаю», «Англійська» (09.12.2026; раньше листы снизу): варианты списком, у выбранного — галочка; меняется сразу.
