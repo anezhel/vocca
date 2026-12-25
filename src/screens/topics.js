@@ -10,6 +10,8 @@ import { t, L, pn, uiLang } from '../i18n/index.js';
 import { getState, progress } from '../core/store.js';
 import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
+import { TEST } from '../core/gap.js';
+import { grammarTopics } from '../core/quiz.js';
 import { topicTest, testState } from '../core/test-state.js';
 import { ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
@@ -91,10 +93,11 @@ function Tile({ x, big, onClick }) {
     ${!x.act && html`<${Bar} share=${x.share} />`}</${SpringButton}>`;
 }
 
-// «Времена» — первая карточка ленты «Грамматика» (23.12.2026); полоска — сколько времён открыто
+// «Таблица времён» — первая карточка ленты «Грамматика» (23.12.2026); полоска — верные ответы от всех заданий в тестах Past, Present
+// и Future (25.12.2026; раньше — сколько времён открыто). Предложения для тестов ещё скачиваются — считаем, что в тесте 50 заданий.
 export function tensesTile(course, sub) {
-  const d = doneOf(course, topicsOf(course, 'tenses').flatMap((b) => b.items));
-  return { id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: d.b ? d.a / d.b : 0 };
+  const tests = grammarTopics(course, 'tenses').map((tp) => testState(course, topicTest(course, tp))), sum = (f) => tests.reduce((a, s) => a + f(s), 0);
+  return { id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: tests.length ? sum((s) => s.ok) / sum((s) => s.t || TEST) : 0 };
 }
 const trainerTile = (section) => ({ act: true, icon: 'check', title: t('today.trainer'), sub: t(section === 'words' ? 'today.trainerSub' : 'today.trainerTopics') });
 export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
