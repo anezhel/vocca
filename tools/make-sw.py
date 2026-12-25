@@ -3,10 +3,12 @@
 and the modulepreload list in index.html (the browser asks for all modules at once instead of one after another).
 Run after any change:  python3 tools/make-sw.py   (the new version reaches phones on the next launch)."""
 import hashlib, os, re
+import make_words
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'tools', '.git', '.github', 'node_modules'}
 SKIP_FILES = {'sw.js', 'README.md', '.DS_Store', 'LICENSE.md'}
+make_words.build()   # words.tsv → words/base.tsv, uk.tsv, ru.tsv…
 read = lambda rel: open(os.path.join(ROOT, rel), 'rb').read()
 
 # модули, которые нужны сразу: всё, что main.js подключает через import … from
@@ -26,7 +28,7 @@ files, h = [], hashlib.sha256()
 for d, dirs, names in os.walk(ROOT):
     dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS and not x.startswith('.'))
     for n in sorted(names):
-        if n in SKIP_FILES or n.startswith('.'): continue
+        if n in SKIP_FILES or n.startswith('.') or n == 'words.tsv': continue   # вместо words.tsv телефон берёт папку words/
         rel = os.path.relpath(os.path.join(d, n), ROOT).replace(os.sep, '/')
         body = read(rel)
         files.append(('./' + (rel[:-10] if rel.endswith('index.html') else rel), hashlib.sha256(body).hexdigest()[:16]))   # страницы — по адресу папки: privacy/

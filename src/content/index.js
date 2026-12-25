@@ -1,4 +1,5 @@
 // Языки, которые можно учить. Новый язык = папка src/content/<код>/ (pack.js + words.tsv) и ОДНА строка в COURSES.
+import { uiLang, trLang } from '../i18n/index.js';
 import en from './en/pack.js';
 import { loadUk, britishRow } from './variant.js';
 import lv from './lv/pack.js';   // латышский — включён 11.12.2026 (A1 полностью)
@@ -23,14 +24,43 @@ export function parseTSV(text, change) {   // change(row, line) — перепи
   }).filter(Boolean);
 }
 
-export async function fetchTable(course, file, change) {
+async function fetchText(course, file, cache) {
   // связь моргнула — ещё две попытки, иначе подборка молча пропала бы с экрана
   for (let i = 0; ; i++) {
     try {
-      const res = await fetch(new URL(`./${course.id}/${file}`, import.meta.url));
+      const res = await fetch(new URL(`./${course.id}/${file}`, import.meta.url), { cache });
       if (!res.ok) throw new Error(`${course.id}/${file}: ${res.status}`);
-      return parseTSV(await res.text(), change);
+      return await res.text();
     } catch (e) { if (i === 2) throw e; await new Promise((r) => setTimeout(r, 700 * (i + 1))); }
+  }
+}
+export const fetchTable = async (course, file, change) => parseTSV(await fetchText(course, file), change);
+
+// ── Слова (25.12.2026) ── words.tsv разделена по языкам перевода (tools/make_words.py): сначала скачиваем base и язык интерфейса,
+// остальные языки — после (loadRest). Первая строка каждого файла — метка: у всех частей она должна быть одна, иначе строки не совпадут.
+const wordLangs = (course) => (course.english ? ['uk', 'ru', 'en'] : ['uk', 'ru']);
+const firstLang = (course) => (course.english ? uiLang() : trLang());
+// have — уже скачанные части { имя: текст }
+async function fetchParts(course, langs, have = {}) {
+  for (const cache of ['default', 'reload']) {   // метки разные — сайт только что обновился: берём всё заново мимо кэша браузера
+    const names = ['base', ...langs], texts = await Promise.all(names.map((x) => (cache === 'default' && have[x]) || fetchText(course, `${course.files.words}/${x}.tsv`, cache)));
+    if (new Set(texts.map((x) => x.slice(0, x.indexOf('\n')))).size === 1) return Object.fromEntries(names.map((x, k) => [x, texts[k]]));
+  }
+  throw new Error(`${course.id}: parts of words do not match`);
+}
+// Части → слова: строки склеиваем обратно и разбираем как одну таблицу
+function wordsFrom(files, change) {
+  const seen = new Set(), parts = Object.values(files).map((x) => x.split('\n').slice(1, -1));
+  return parseTSV(parts[0].map((l, i) => parts.map((p) => p[i]).join('\t')).join('\n'), change).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
+}
+// Остальные переводы — в те же слова: на них уже ссылаются подборки и экраны
+function fillWords(words, full) {
+  const put = (o, x) => (o && x ? Object.assign(o, x) : x);
+  const by = new Map(full.map((f) => [f.id, f]));
+  for (const w of words) {
+    const f = by.get(w.id); if (!f) continue;
+    w.tr = put(w.tr, f.tr); w.def = put(w.def, f.def); w.note = put(w.note, f.note);
+    w.ex.forEach((e, k) => { if (f.ex[k] && f.ex[k].en === e.en) Object.assign(e, f.ex[k]); });
   }
 }
 
@@ -97,8 +127,9 @@ async function load(course, groupTypes, variant) {
     .map((g) => ({ g, rows: table(g.file, g.id === 'british-american').catch((e) => { console.warn('lalis: group', g.id, e); return null; }) }))
     .sort((a, b) => (b.g.type === 'irregular') - (a.g.type === 'irregular'));
   // Собираем отдельно и подставляем курсу целиком в конце: пока грузится новый вариант, старый не портится
-  const next = Object.create(course), seen = new Set(), items = new Map();
-  next.words = (await table(course.files.words)).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
+  const next = Object.create(course), items = new Map();
+  const parts = await fetchParts(course, [firstLang(course)]);
+  next.words = wordsFrom(parts, uk ? britishRow : undefined);
   next.byId = new Map(next.words.map((w) => [w.id, w]));
   next.byText = new Map();
   for (const w of next.words) if (!next.byText.has(w.w.toLowerCase())) next.byText.set(w.w.toLowerCase(), w);
@@ -113,18 +144,21 @@ async function load(course, groupTypes, variant) {
   items.forEach((list, g) => { g.items = list; });
   const groupList = course.groups ? course.groups.filter((g) => items.has(g) && items.get(g).length) : [];
   Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, tests: null, groupList, loaded: true, variant });
-  loadTests(course).catch((e) => console.warn('lalis: tests', e));   // уже не ждём: главная открывается раньше
+  course.parts = parts;
+  loadRest(course).catch((e) => console.warn('lalis: rest', e));   // уже не ждём: главная открывается раньше
   return course;
 }
-// Предложения для тестов по грамматике (170 КБ) нужны только в тесте — скачиваем после слов и подборок (25.12.2026).
-// Не скачались — следующий вызов попробует снова. Пока их нет, course.tests — null
-export function loadTests(course) {
+// Для главной и занятий хватает одного языка перевода. Остальные языки и предложения для тестов по грамматике (170 КБ) нужны тестам
+// (по обоим переводам видно, что вариант тоже подошёл бы) и при смене языка — скачиваем после слов и подборок (25.12.2026).
+// Не скачалось — следующий вызов попробует снова. Пока не всё, course.tests — null
+export function loadRest(course) {
   if (course.tests) return Promise.resolve();
-  const { variant } = course;
-  if (course.testsWait && course.testsWait.variant === variant) return course.testsWait;
-  const wait = course.testsWait = Object.assign(fetchTable(course, course.files.tests, variant === 'uk' ? britishRow : undefined)
-    .then((rows) => { if (course.variant === variant) course.tests = testsBy(rows); }), { variant });
-  const done = () => { if (course.testsWait === wait) course.testsWait = null; };
+  const { variant, words } = course;
+  if (course.rest && course.rest.words === words) return course.rest;
+  const change = variant === 'uk' ? britishRow : undefined;
+  const wait = course.rest = Object.assign(Promise.all([fetchParts(course, wordLangs(course), course.parts), fetchTable(course, course.files.tests, change)])
+    .then(([parts, tests]) => { if (course.words === words) { fillWords(words, wordsFrom(parts, change)); course.tests = testsBy(tests); course.parts = null; } }), { words });
+  const done = () => { if (course.rest === wait) course.rest = null; };
   wait.then(done, done);
   return wait;
 }

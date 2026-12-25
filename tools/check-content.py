@@ -6,6 +6,7 @@
 У курса с английскими переводами (english: true в pack.js — латышский) — всё, что переведено на русский, должно быть переведено и на английский."""
 import re
 import os, sys
+import make_words
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'src', 'content')
@@ -240,6 +241,8 @@ for k, (sent, rule) in gram.S.items():
     elif ';'.join(gram.fix(sent, rule, (gram.OWN.get(k) or notes[k][1]).split(';'))) != notes[k][1]:
         warn(GP, notes[k][0], f'пояснение к «{sent}» не обновлено — запусти tools/gram/fix.py')
 print(f'  пояснения «Грамматика»: {len(gram.S)} примеров')
+
+for f in make_words.stale(): warn(f, 0, 'собран не из нынешней words.tsv — запусти tools/make-sw.py')
 
 print('Всё в порядке' if not problems else f'Найдено замечаний: {problems}')
 sys.exit(1 if problems else 0)
