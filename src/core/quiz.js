@@ -64,14 +64,17 @@ function inTurn(course, g) {
 export const grammarTopics = (course, sec = 'grammar') => (course.topics || []).filter((tp) => (sec ? tp.section === sec : tp.section === 'grammar' || tp.section === 'tenses'));   // «Часи» — своя карточка (02.12.2026)
 export function askRule(r, e) {
   const c = whole(e);
-  return { grammar: true, id: `${r.name}|${e.en}`, answer: r.name, why: (r.more && r.more.lead) || r.use, lvl: e.lvl || r.lvl, ruleLvl: r.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), opts: shuffle([c.right, ...e.fakes]) };
+  return { grammar: true, id: `${r.name}|${e.en}`, answer: r.name, title: r.title, letters: r.letters, why: (r.more && r.more.lead) || r.use, lvl: e.lvl || r.lvl, ruleLvl: r.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), opts: shuffle([c.right, ...e.fakes]) };
 }
-const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id && g.type === 'rule').flatMap((g) => g.items || []);
+// Правила группы, по которым есть тест: строки таблицы или правила чтения алфавита (read с name в pack.js; title — название на языке интерфейса)
+const rulesIn = (g) => (g.type === 'rule' ? g.items : (g.read || []).filter((r) => r.name).map((r) => ({ ...r, lvl: 'A1', letters: g.items })));
+export function findRule(course, name) { for (const g of course.groupList) { const rule = rulesIn(g).find((r) => r.name === name); if (rule) return { g, rule }; } return null; }
+const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id).flatMap(rulesIn);
 export const testsOf = (course, tp) => rulesOf(course, tp).map((r) => ((course.tests && course.tests.get(r.name)) || []).map((e) => ({ r, e })));
 // правил поровну, от простых предложений к сложным; предложения, где в прошлый раз была ошибка, попадают в тест первыми (25.12.2026)
 function grammarRound(course, tp) {
   const wrong = progress(course.id).wrong['g:' + tp.id] || [], had = (x) => wrong.includes(`${x.r.name}|${x.e.en}`);
-  return rising(round(shuffle(testsOf(course, tp)), (l) => shuffle(l).sort((a, b) => had(b) - had(a)).map(({ r, e }) => askRule(r, e)), TEST));
+  return rising(round(shuffle(testsOf(course, tp)), (l) => shuffle(l).sort((a, b) => had(b) - had(a)).map(({ r, e }) => askRule(r, e)), tp.test || TEST));
 }
 const rising = (qs) => qs.sort((a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl));
 export const inGrammar = (course, g) => (course.topics || []).some((tp) => tp.id === g.topic && tp.section === 'grammar');   // «Местоимения» — подборка в «Грамматике»
@@ -112,6 +115,10 @@ function noteOf(note, w) {
   return /^(Используем|Використовуємо|Говорим|Говоримо|Кажемо|Used )/.test(next) ? next : lines[i].slice(w.length + 3);
 }
 export function explain(course, q, choice) {
+  if (q.letters) {   // алфавит: буквы, которые стоят на одном месте в верном слове и в выбранном (māja — maja: Ā и A)
+    const k = [...q.right].findIndex((c, i) => low(c) !== low(choice[i]));
+    return [q.right[k], choice[k]].map((c) => q.letters.find((x) => low(x.id) === low(c))).map((x) => ({ w: x.id, text: `${L(x.name)}. ${L(x.sound)}.` }));
+  }
   if (q.grammar) return [{ w: q.answer, text: plain(L(q.why)).split('\n')[0] }];
   const items = q.g ? [q.it, ...q.g.items] : [];
   const about = (w, tr) => {

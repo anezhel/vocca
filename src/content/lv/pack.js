@@ -29,6 +29,8 @@ export default {
     { id: 'confusing', section: 'words', title: { uk: 'Не плутай', ru: 'Не путай', en: 'Don’t confuse' } },
     // Граматика (21.12.2026): наклонения — одна тема с табами; «Часи» — сетка Pagātne · Tagadne · Nākotne × Vienkāršā · Saliktā
     // Граматика по рівнях (21.12.2026): теми з табами, рівень теми — найнижчий з її правил
+    // «Алфавит и чтение» (25.12.2026): своя страница (groups/alphabet.js); test — сколько заданий в тесте, без него 50
+    { id: 'gr-alphabet', section: 'grammar', title: { uk: 'Alfabēts', ru: 'Alfabēts' }, tr: { uk: 'Алфавіт і читання', ru: 'Алфавит и чтение', en: 'Alphabet and reading' }, direct: true, test: 20 },
     { id: 'gr-nouns', section: 'grammar', title: { uk: 'Lietvārds', ru: 'Lietvārds' }, tr: { uk: 'Іменник', ru: 'Имя существительное', en: 'Noun' }, tabs: ['Vīr. dzimte', 'Siev. dzimte', 'Daudzskaitlis'], list: 'items' },
     { id: 'gr-pronouns', section: 'grammar', title: { uk: 'Vietniekvārdi', ru: 'Vietniekvārdi' }, tr: { uk: 'Займенники', ru: 'Местоимения', en: 'Pronouns' }, tabs: ['Personu', 'Piederības', 'Nenoteiktie'], list: 'items' },
     { id: 'gr-questions', section: 'grammar', title: { uk: 'Jautājumi', ru: 'Jautājumi' }, tr: { uk: 'Питання', ru: 'Вопросы', en: 'Questions' }, tabs: ['Vai', 'Jautājamie vārdi'], list: 'items' },
@@ -123,6 +125,25 @@ export default {
     { id: 'idioms', topic: 'phrases', type: 'relation', file: 'groups/idioms.tsv', meaning: true, ownExamples: false,
       title: { uk: 'Ідіоми', ru: 'Идиомы', en: 'Idioms' }, chip: { uk: '= насправді', ru: '= на самом деле', en: '= actually' },
       examples: { uk: 'Приклади', ru: 'Примеры', en: 'Examples' }, note: { uk: 'Коли кажуть', ru: 'Когда говорят', en: 'When people say it' } },
+    // read — «Как читать»: h — правило, text — примеры. У строк с name есть свой цвет плиток (tone), подпись под буквами (label) и предложения
+    // в тесте (rule в rule-test.tsv — это name, title — как оно называется в итоге); какие буквы к ним относятся — kind в groups/alphabet.tsv
+    { id: 'alphabet', topic: 'gr-alphabet', type: 'alphabet', file: 'groups/alphabet.tsv',
+      title: { uk: 'Алфавіт і читання', ru: 'Алфавит и чтение', en: 'Alphabet and reading' },
+      read: [
+        { h: { uk: 'Наголос на першому складі', ru: 'Ударение на первом слоге', en: 'Stress the first syllable' },
+          text: { uk: 'māja, skola, brālis\nВинятки — paldies, labdien, labrīt', ru: 'māja, skola, brālis\nИсключения — paldies, labdien, labrīt', en: 'māja, skola, brālis\nExceptions — paldies, labdien, labrīt' } },
+        { name: 'Garie patskaņi', tone: 'peach', label: { uk: 'довгі', ru: 'долгие', en: 'long' }, title: { uk: 'Довгі голосні', ru: 'Долгие гласные', en: 'Long vowels' },
+          h: { uk: 'Риска робить звук довгим', ru: 'Чёрточка делает звук долгим', en: 'A line makes a vowel long' },
+          text: { uk: 'kazas — кози, kāzas — весілля', ru: 'kazas — козы, kāzas — свадьба', en: 'kazas — goats, kāzas — wedding' } },
+        { name: 'Mīkstie līdzskaņi', tone: 'lavender', label: { uk: 'м’які', ru: 'мягкие', en: 'soft' }, title: { uk: 'М’які приголосні', ru: 'Мягкие согласные', en: 'Soft consonants' },
+          h: { uk: 'Хвостик робить звук м’яким', ru: 'Хвостик делает звук мягким', en: 'A tail makes a consonant soft' },
+          text: { uk: 'zina — знає, ziņa — повідомлення', ru: 'zina — знает, ziņa — сообщение', en: 'zina — knows, ziņa — message' } },
+        { name: 'Šņāceņi', tone: 'sky', label: { uk: 'шиплячі', ru: 'шипящие', en: 'sh, zh, ch' }, title: { uk: 'Шиплячі', ru: 'Шипящие', en: 'Letters č, š, ž' },
+          h: { uk: 'Галочка робить звук шиплячим', ru: 'Галочка делает звук шипящим', en: 'A hook makes sh, zh, ch' },
+          text: { uk: 'gaiss — повітря, gaišs — світлий', ru: 'gaiss — воздух, gaišs — светлый', en: 'gaiss — air, gaišs — bright' } },
+        { h: { uk: 'O читаємо як «уо»', ru: 'O читаем как «уо»', en: 'O is read as uo' },
+          text: { uk: 'skola — школа, ola — яйце', ru: 'skola — школа, ola — яйцо', en: 'skola — school, ola — egg' } },
+      ] },
     { id: 'gr-nouns', topic: 'gr-nouns', type: 'rule', file: 'groups/gr-nouns.tsv',
       title: { uk: 'Іменник', ru: 'Существительное', en: 'Noun' }, kind: { uk: 'Іменник', ru: 'Существительное', en: 'Noun' } },
     { id: 'gr-pronouns', topic: 'gr-pronouns', type: 'rule', file: 'groups/gr-pronouns.tsv',

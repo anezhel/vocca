@@ -4,13 +4,13 @@ import { progress, update } from './store.js';
 import { memo } from './memo.js';
 import { ROUND, TEST } from './gap.js';
 import { drillable, asks } from './quiz-groups.js';
-import { testsOf, askRule, inGrammar } from './quiz.js';
+import { testsOf, askRule, inGrammar, findRule } from './quiz.js';
 import { verbById, VERB_TEST } from './verbs.js';
 import { LEVELS } from '../content/index.js';
 
 export const testId = ({ set, topic, group }) => (topic ? 'g:' + topic.id : set || (group && group.id));
 export function testSize(course, { topic, group }) {
-  if (topic) return Math.min(TEST, testsOf(course, topic).reduce((a, l) => a + l.length, 0));
+  if (topic) return Math.min(topic.test || TEST, testsOf(course, topic).reduce((a, l) => a + l.length, 0));
   if (group.type === 'irregular') return VERB_TEST;
   return inGrammar(course, group) ? memo(course, 'size:' + group.id, () => { let n = 0; for (const it of group.items) if (n < TEST) n += asks(course, group, it).length; return Math.min(TEST, n); }) : ROUND;
 }
@@ -36,7 +36,7 @@ export function breakdown(qs, marks) {
   const by = new Map();
   qs.forEach((q, i) => {
     const key = q.grammar ? q.answer : q.v ? q.form : null; if (key == null) return;
-    const x = by.get(key) || { w: q.answer, form: q.form, lvl: q.ruleLvl, ok: 0, t: 0 };
+    const x = by.get(key) || { w: q.answer, title: q.title, form: q.form, lvl: q.ruleLvl, ok: 0, t: 0 };
     x.t++; if (marks[i]) x.ok++; by.set(key, x);
   });
   return by.size ? [...by.values()].sort((a, b) => (a.lvl ? a.ok / a.t - b.ok / b.t : a.form - b.form)) : null;
@@ -75,8 +75,8 @@ export function weakSpots(course, limit = 3) {
   const { wrong, mistakes } = progress(course.id), by = new Map();
   const add = (key, x, lvl) => { const y = by.get(key) || { ...x, n: 0, lvl }; y.n++; if (LEVELS.indexOf(lvl) < LEVELS.indexOf(y.lvl)) y.lvl = lvl; by.set(key, y); };
   for (const id of Object.values(wrong).flat()) {
-    const name = id.split('|')[0], g = course.groupList.find((y) => y.type === 'rule' && y.items.some((i) => i.name === name));
-    if (g) { const rule = g.items.find((i) => i.name === name); add('r:' + name, { g, rule }, rule.lvl); }
+    const name = id.split('|')[0], x = findRule(course, name);
+    if (x) add('r:' + name, x, x.rule.lvl);
   }
   for (const id of Object.keys(mistakes)) {
     const at = id.indexOf('/'), g = !id.startsWith('w:') && at > 0 && course.groupList.find((y) => y.id === id.slice(0, at));

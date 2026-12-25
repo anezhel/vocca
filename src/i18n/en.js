@@ -106,10 +106,11 @@ export default {
   nav: { label: 'Menu', today: 'Practice', stats: 'Progress', words: 'Words', groups: 'Groups', settings: 'Profile' },
   error: 'Couldn’t load the words. Check your internet connection and try again.', retry: 'Try again', loadingNote: 'Loading the words. It takes this long only the first time.',
   grammar: { pickTense: 'Choose a tense', wrong: 'Wrong', right: 'Right', scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
+  alphabet: { tap: 'tap to hear', how: 'How to read' },
   pl: {
     collections: ['collection', 'collections', 'collections'], topics: ['topic', 'topics', 'topics'],
     rules: ['rule', 'rules', 'rules'], mistakes: ['mistake', 'mistakes', 'mistakes'],
     words: ['word', 'words', 'words'], minutes: ['minute', 'minutes', 'minutes'], days: ['day', 'days', 'days'],
-    verbs: ['verb', 'verbs', 'verbs'],
+    verbs: ['verb', 'verbs', 'verbs'], letters: ['letter', 'letters', 'letters'],
   },
 };

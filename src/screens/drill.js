@@ -120,8 +120,8 @@ export function Drill({ course, route, go, back, toast }) {
       ${q.sub && html`<div class="t-translation-m muted">${q.sub}</div>`}
     </div>
     <div class=${cx('drill-opts', q.opts.some((o) => o.length > 16) && 'drill-opts--list')} lang=${lang}>${q.opts.map((o) => html`<button key=${o} class=${cx('dopt', st(o) && 'dopt--' + st(o))} ...${o === '—' ? { 'aria-label': L(T.none), lang: uiLang() } : {}} aria-disabled=${answered ? 'true' : undefined} onClick=${() => choose(o)}>${o}</button>`)}</div>
-    ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(why ? (why.tip ? T.remember : T.when) : q.grammar ? T.when : rows.length > 1 ? T.differ : T.means)} lang=${lang} onNext=${next}
-      sub=${!ok ? L(T.rightIs, { w: q.right }) : q.grammar ? q.answer : q.v || !tr ? q.hit.w : `${q.hit.w} — ${tr}`} />`}
+    ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(why ? (why.tip ? T.remember : T.when) : q.grammar && !q.letters ? T.when : rows.length > 1 ? T.differ : T.means)} lang=${lang} onNext=${next}
+      sub=${!ok ? L(T.rightIs, { w: q.right }) : q.grammar ? (q.title ? L(q.title) : q.answer) : q.v || !tr ? q.hit.w : `${q.hit.w} — ${tr}`} />`}
     ${leave && html`<${ConfirmSheet} title=${L(T.leave)} text=${L(long ? T.keepText : T.leaveText)} yes=${t('lesson.exit')} no=${t('lesson.stay')} onYes=${back} onNo=${() => setLeave(false)} />`}
     ${again && !leave && html`<${ConfirmSheet} title=${L(T.resume)} text=${L(T.resumeText, again)} yes=${L(T.goOn)} no=${L(T.anew)} onYes=${() => setAgain(null)} onClose=${() => setAgain(null)} onNo=${() => { saveTest(course, x, null); setAgain(null); restart(); }} />`}
   </${Screen}>`;

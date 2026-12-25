@@ -60,7 +60,7 @@ function Tests({ course, go }) {
 function Weak({ course, go }) {
   const list = weakSpots(course);
   return list.length > 0 && html`<section><${Overline}>${t('progress.weak')}</${Overline}>
-    <div class="card settings-card">${list.map(({ g, rule, n, lvl }) => html`<${SettingsRow} key=${rule ? rule.name : g.id} title=${rule ? html`<span lang=${ttsLang(course)}>${nb(rule.name)}</span>` : L(g.title)} sub=${pn(n, 'mistakes')} lvl=${lvl}
+    <div class="card settings-card">${list.map(({ g, rule, n, lvl }) => html`<${SettingsRow} key=${rule ? rule.name : g.id} title=${rule && !rule.title ? html`<span lang=${ttsLang(course)}>${nb(rule.name)}</span>` : L((rule || g).title)} sub=${pn(n, 'mistakes')} lvl=${lvl}
       onClick=${() => (rule ? openItem(course, go, { g, rule }) : go('drill', { group: g.id }))} />`)}</div></section>`;
 }
 
