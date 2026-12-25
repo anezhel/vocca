@@ -11,7 +11,7 @@ export const testId = ({ set, topic, group }) => (topic ? 'g:' + topic.id : set 
 export function testSize(course, { topic, group }) {
   if (topic) return Math.min(TEST, testsOf(course, topic).reduce((a, l) => a + l.length, 0));
   if (group.type === 'irregular') return VERB_TEST;
-  return inGrammar(course, group) ? memo(course, 'size:' + group.id, () => Math.min(TEST, group.items.reduce((a, it) => a + asks(course, group, it).length, 0))) : ROUND;
+  return inGrammar(course, group) ? memo(course, 'size:' + group.id, () => { let n = 0; for (const it of group.items) if (n < TEST) n += asks(course, group, it).length; return Math.min(TEST, n); }) : ROUND;
 }
 // последний пройденный тест: { n, t }; не проходили — null
 export const lastTest = (course, x) => progress(course.id).last[testId(x)] || null;
@@ -40,7 +40,7 @@ export function resumeTest(course, x) {
   const s = progress(course.id).test[testId(x)]; if (!s || !s.marks.length) return null;
   const { topic, group } = x, by = new Map();
   if (topic) testsOf(course, topic).flat().forEach(({ r, e }) => by.set(`${r.name}|${e.en}`, () => askRule(r, e)));
-  else if (group.type !== 'irregular') group.items.flatMap((it) => asks(course, group, it)).forEach((q) => by.set(q.id, () => q));
+  else if (group.type !== 'irregular') group.items.filter((it) => s.ids.some((id) => id.startsWith(it.id + '|'))).flatMap((it) => asks(course, group, it)).forEach((q) => by.set(q.id, () => q));
   const qs = s.ids.map((id) => (by.size ? by.has(id) && by.get(id)() : verbById(group, id)));
   return qs.every(Boolean) ? { qs, marks: [...s.marks] } : null;
 }

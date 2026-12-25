@@ -1,7 +1,7 @@
 // Задания по подборкам: что пропускаем в предложении и откуда берём варианты. Раунды собирает quiz.js, общие правила для вариантов — gap.js.
 import { L } from '../i18n/index.js';
 import { kindOf, inflect } from './forms.js';
-import { shuffle, low, uniq, plain, marks, cut, whole, near, alike, posOf, asKind, verbal, spare, options } from './gap.js';
+import { shuffle, low, uniq, plain, marks, cut, whole, near, alike, posOf, asKind, verbal, spare, take, chain, options } from './gap.js';
 
 const forms = (list) => list.map((form) => ({ form }));
 
@@ -52,8 +52,8 @@ const PART = {
   all(course, g, it, x, e) {
     const c = whole(e), cfg = GAPS[g.id]; if (!c || !word(x)) return null;
     if (e.fakes) return { c, ...options(c, forms(e.fakes)) };
-    const me = { w: x.w, tr: x.tr || it.tr, lvl: x.lvl || it.lvl, pos: ['word-family', 'affixes', 'phrasal-nouns'].includes(g.id) ? '' : posOf(course, self(it)) }, any = cfg.any || (course.inflected && g.id === 'formal'), sibs = all(it).filter((o) => low(o.w) !== low(x.w));
-    const fit = (o) => word(o) && !all(it).some((z) => alike(course, o, z)), others = shuffle(g.items.filter((o) => o !== it));
+    const me = { w: x.w, tr: x.tr || it.tr, lvl: x.lvl || it.lvl, pos: ['word-family', 'affixes', 'phrasal-nouns'].includes(g.id) ? '' : posOf(course, self(it)) }, any = cfg.any || (course.inflected && g.id === 'formal'), mine = all(it), sibs = mine.filter((o) => low(o.w) !== low(x.w));
+    const fit = (o) => word(o) && !mine.some((z) => alike(course, o, z)), others = shuffle(g.items.filter((o) => o !== it));
     if (g.id === 'plurals') {   // childs, childrens
       const p = it.targets[0].w, wrong = [it.w + 's', it.w + 'es', p + 's', p.replace(/en$/, 'ens')].filter((o) => (!/ss$/.test(o) || /ss$/.test(it.w)) && !/^(persons|peoples)$/.test(o));
       return { c, ...options(c, sibs.map((o) => ({ ...o, form: o.w })), forms(shuffle(wrong))) };
@@ -71,10 +71,11 @@ const PART = {
     }
     const kind = kindOf(x.w, c.right) || '', pos = posOf(course, me), put = (o, sure) => ({ w: o.w, tr: o.tr, lvl: o.lvl, form: !any ? asKind(course, o, kind, sure) : g.id === 'british-american' ? (kind && !/s$/.test(o.w) ? inflect(o.w, kind, true) : o.w) : kind && verbal(course, o.w) ? inflect(o.w, kind) : o.w });
     if (g.id === 'situations') return { c, ...options(c, [], shuffle(others.flatMap((i) => i.ex.filter((z) => z.slot != null && whole(z) && fit(at(i, z.slot))).map((z) => ({ ...at(i, z.slot), form: whole(z).right }))))) };   // «Can I have», а не «Can I have …?»
-    const there = others.map((i) => at(i, e.slot)).filter(fit);   // слова на том же месте других экранов: better — worse
+    const there = others.map((i) => at(i, e.slot));   // слова на том же месте других экранов: better — worse
     return { c, flag: g.id === 'british-american' && (e.slot === -1 ? 'uk' : 'us'), ...options(c, own.map((o) => put(o, true)),
       // идиома в прошедшем — и варианты сначала глагольные: spilled the beans → broke the ice
-      any ? [...there, ...shuffle(others.flatMap(all).filter(fit))].sort((a, b) => (kind ? verbal(course, b.w) - verbal(course, a.w) : 0)).map((o) => put(o)) : [...there.filter((o) => !pos || posOf(course, o) === pos).map((o) => put(o, !pos)), ...spare(course, me, c.right, fit)]) };
+      any ? [...there.filter(fit), ...shuffle(others.flatMap(all).filter(fit))].sort((a, b) => (kind ? verbal(course, b.w) - verbal(course, a.w) : 0)).map((o) => put(o))
+        : chain(take(there.filter(Boolean), (o) => fit(o) && (!pos || posOf(course, o) === pos), (o) => put(o, !pos).form), spare(course, me, c.right, fit))) };
   },
 };
 // Предложения с пропуском с одного экрана подборки

@@ -26,15 +26,23 @@ function wordRound(course) {
   return shuffle(qs);
 }
 
-// Раунд из списков предложений: по одному с каждого экрана или правила, потом второй круг
-function round(lists, n = ROUND) {
-  const qs = [];
-  for (let k = 0; qs.length < n && lists.some((l) => l[k]); k++) for (const l of lists) if (l[k] && qs.length < n) qs.push(l[k]);
+// Раунд: по одному заданию с каждого экрана или правила, потом второй круг. list(x) — задания экрана; собираем их по мере надобности,
+// ради десяти заданий незачем готовить все 570 (25.12.2026)
+function round(items, list, n = ROUND) {
+  const qs = [], lists = new Map();
+  for (let k = 0, more = true; more; k++) {
+    more = false;
+    for (const x of items) {
+      if (qs.length === n) return shuffle(qs);
+      if (!lists.has(x)) lists.set(x, list(x));
+      const q = lists.get(x)[k]; if (q) { qs.push(q); more = true; }
+    }
+  }
   return shuffle(qs);
 }
 const groupRound = (course, g) => (g.type === 'irregular' ? verbTest(course, g)
-  : inGrammar(course, g) ? rising(round(missedFirst(course, g, shuffle(g.items)).map((it) => asks(course, g, it)), TEST))
-  : round(missedFirst(course, g, shuffle(byLevel(course, g.items.filter((x) => x.ex.length)))).map((it) => asks(course, g, it))));
+  : inGrammar(course, g) ? rising(round(missedFirst(course, g, shuffle(g.items)), (it) => asks(course, g, it), TEST))
+  : round(missedFirst(course, g, shuffle(byLevel(course, g.items.filter((x) => x.ex.length)))), (it) => asks(course, g, it)));
 // Экраны, где были ошибки, — в начало (25.12.2026), но не больше половины короткого теста: остальное — то, что ещё не спрашивали
 function missedFirst(course, g, items) {
   const { mistakes } = progress(course.id), bad = items.filter((it) => `${g.id}/${it.id}` in mistakes).slice(0, ROUND / 2);
@@ -52,7 +60,7 @@ export const testsOf = (course, tp) => rulesOf(course, tp).map((r) => ((course.t
 // правил поровну, от простых предложений к сложным; предложения, где в прошлый раз была ошибка, попадают в тест первыми (25.12.2026)
 function grammarRound(course, tp) {
   const wrong = progress(course.id).wrong['g:' + tp.id] || [], had = (x) => wrong.includes(`${x.r.name}|${x.e.en}`);
-  return rising(round(shuffle(testsOf(course, tp)).map((l) => shuffle(l).sort((a, b) => had(b) - had(a)).map(({ r, e }) => askRule(r, e))), TEST));
+  return rising(round(shuffle(testsOf(course, tp)), (l) => shuffle(l).sort((a, b) => had(b) - had(a)).map(({ r, e }) => askRule(r, e)), TEST));
 }
 const rising = (qs) => qs.sort((a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl));
 export const inGrammar = (course, g) => (course.topics || []).some((tp) => tp.id === g.topic && tp.section === 'grammar');   // «Местоимения» — подборка в «Грамматике»
@@ -78,7 +86,7 @@ export function mistakesOf(course) {
     return it && { key, g, it };
   }).filter(Boolean);
 }
-const mistakeRound = (course) => shuffle(mistakesOf(course)).map((m) => (m.w ? askWord(course, m.w) : m.g.type === 'irregular' ? askVerb(m.g, m.it) : asks(course, m.g, m.it)[0])).filter(Boolean).slice(0, ROUND);
+const mistakeRound = (course) => round(shuffle(mistakesOf(course)), (m) => [m.w ? askWord(course, m.w) : m.g.type === 'irregular' ? askVerb(m.g, m.it) : asks(course, m.g, m.it)[0]]);
 
 // ── Объяснение: что значит слово и когда его говорят ──
 // В пояснениях подборок каждое слово — блок «expect — ожидать.», «Используем, когда…», «Например, …»: берём вторую строку
