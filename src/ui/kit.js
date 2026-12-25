@@ -363,12 +363,13 @@ export function Segmented({ options, value, onChange, cls, lang }) {
   const latest = useRef(idx); latest.current = idx;
   useLayoutEffect(() => {
     const el = ref.current, pill = pillRef.current, lens = lensRef.current, PADS = 4;
-    const s = (st.current = { x: 0, v: 0, target: 0, raf: 0, last: 0 });
+    const s = (st.current = { x: 0, v: 0, w: 0, u: 0, target: 0, width: 0, raf: 0, last: 0 });   // x, v — центр таблетки и его скорость; w, u — ширина
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const measure = () => { s.W = el.clientWidth; s.H = el.clientHeight; s.tw = (s.W - 2 * PADS) / options.length; lens.style.width = s.W + 'px'; lens.style.height = s.H + 'px'; };
-    const center = (i) => PADS + s.tw * (i + 0.5);
+    const measure = () => { s.W = el.clientWidth; s.H = el.clientHeight; lens.style.width = s.W + 'px'; lens.style.height = s.H + 'px'; };
+    // пункты бывают разной ширины (табы правил — по длине подписи), поэтому место и ширину берём у самого пункта (25.12.2026)
+    const aim = (i) => { const b = el.children[i]; s.target = b.offsetLeft + b.offsetWidth / 2; s.width = b.offsetWidth; };
     const draw = () => {
-      const w = s.tw, h = s.H - 2 * PADS;
+      const w = s.w, h = s.H - 2 * PADS;
       pill.style.width = w + 'px'; pill.style.height = h + 'px';
       pill.style.transform = `translate(${s.x - w / 2}px, ${PADS}px)`;
       lens.style.transform = `translate(${w / 2 - s.x}px, ${-PADS}px)`;
@@ -377,13 +378,15 @@ export function Segmented({ options, value, onChange, cls, lang }) {
       const dt = Math.min(0.032, (time - (s.last || time)) / 1000); s.last = time;
       const c = 2 * Math.sqrt(SPRING.k) * (reduce ? 1 : SPRING.zeta);
       s.v += (SPRING.k * (s.target - s.x) - c * s.v) * dt; s.x += s.v * dt;
+      s.u += (SPRING.k * (s.width - s.w) - 2 * Math.sqrt(SPRING.k) * s.u) * dt; s.w += s.u * dt;   // ширина — без отскока
       draw();
-      if (Math.abs(s.v) > 2 || Math.abs(s.target - s.x) > 0.3) s.raf = requestAnimationFrame(step);
-      else { s.x = s.target; s.v = 0; s.raf = 0; s.last = 0; draw(); }
+      if (Math.abs(s.v) > 2 || Math.abs(s.target - s.x) > 0.3 || Math.abs(s.width - s.w) > 0.3) s.raf = requestAnimationFrame(step);
+      else { set(); s.raf = 0; s.last = 0; draw(); }
     };
-    s.goTo = (i) => { s.target = center(i); if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(step); } };
-    const ro = new ResizeObserver(() => { measure(); cancelAnimationFrame(s.raf); s.raf = 0; s.x = s.target = center(latest.current); s.v = 0; draw(); });
-    ro.observe(el); measure(); s.x = s.target = center(latest.current); draw();
+    const set = () => { s.x = s.target; s.w = s.width; s.v = s.u = 0; };
+    s.goTo = (i) => { aim(i); if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(step); } };
+    const ro = new ResizeObserver(() => { measure(); cancelAnimationFrame(s.raf); s.raf = 0; aim(latest.current); set(); draw(); });
+    ro.observe(el); measure(); aim(latest.current); set(); draw();
     return () => { ro.disconnect(); cancelAnimationFrame(s.raf); };
   }, [options.length]);
   useEffect(() => { const s = st.current; if (s && s.goTo) s.goTo(idx); }, [idx]);
