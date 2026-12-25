@@ -179,6 +179,11 @@
   --level-c1: #aed6ff;
   --level-c2: #dcec72;
 }
+/* Яркие цвета — только у больших карточек. Метки уровня, рода и плитки форм — светлые, как в светлой теме: мелкий текст читается легче (25.12.2026) */
+[data-theme="aura-lenta"] :is(.level-tag, .syn-row__lvl, .word-chip, .word-form) {
+  --tint-lavender: #dcd6fa; --tint-sky: #d3e5f6; --tint-mint: #c6ebd2; --tint-peach: #ffdcc2; --tint-pink: #f8cfea;
+  --level-a1: #c6ebd2; --level-a2: #dcd6fa; --level-b1: #ffdcc2; --level-b2: #f8cfea; --level-c1: #d3e5f6; --level-c2: #e6f0a0;
+}
 
 /* Текстовые стили Aura: класс .t-<имя> = стиль «Aura/…» в Figma */
 .t-brand-wordmark { font-weight: 900; font-size: 25px; line-height: normal; letter-spacing: -0.02em; text-transform: uppercase; }
