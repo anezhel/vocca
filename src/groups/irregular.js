@@ -46,22 +46,25 @@ function stats(course, g) {
   return { total, learned: nSeen, status, subtitle };
 }
 
-// 3.12 (вариант «Лента», 25.12.2026, Figma 3.12e): тест, ряд светло-серых карточек групп листается вбок, ниже — «Стоит повторить».
+// 3.12 (вариант «Лента», 25.12.2026, Figma 3.12e): тест, ряд светло-голубых карточек групп листается вбок, ниже — «Стоит повторить».
 // В карточке группы — глагол-пример: одинаковые формы стоят в одном белом блоке, разные — в отдельных.
 // Нажатие на карточку — 3.13 (картки дієслова этой группы). С 2.2 сюда же, с выбранной «Кількість слів» (route.size).
 // «Стоит повторить» — глаголы с ошибками в тесте (уходят после двух верных ответов), просто список, строки не нажимаются.
+// Линия внизу карточки — глаголы группы, на которые в тесте отвечено верно (25.12.2026; раньше — просмотренные карточки).
+// Ошибка убирает глагол из линии, пока он в «Стоит повторить».
 const SAMPLE = { same: 'put', two: 'have', diff: 'go' };
 const blocksOf = (v) => [v.v1, v.v2, v.v3].reduce((l, w, k) => { const b = l[l.length - 1]; if (b && b[0].w === w) b.push({ w, k }); else l.push([{ w, k }]); return l; }, []);
 function Home({ course, group, route, go, back }) {
-  const cs = cards(course), lang = ttsLang(course), done = (list) => list.filter((v) => seen(cs[v.id])).length, ref = useRef(null);
+  const { tested, mistakes } = progress(course.id), key = (v) => `${group.id}/${v.id}`, right = (list) => list.filter((v) => tested[key(v)] && !(key(v) in mistakes)).length;
+  const lang = ttsLang(course), ref = useRef(null);
   const again = mistakesOf(course).filter((m) => m.g === group).map((m) => m.it).reverse();   // последние ошибки — сверху
   useEffect(() => { if (route.x) ref.current.scrollLeft = route.x; }, []);   // вернулись «Назад» — ряд там же
   return html`<${Screen} cls="screen--grey screen--verbs" tone="sky">
     <${TopBar} onBack=${back} />
-    <div class="verbs-head"><${Title} main=${L(group.title)} /><p class="t-label-16-regular muted">${`${pn(group.items.length, 'verbs')} · ${t('verbs.passed', { n: done(group.items) })}`}</p></div>
+    <div class="verbs-head"><${Title} main=${L(group.title)} /><p class="t-label-16-regular muted">${`${pn(group.items.length, 'verbs')} · ${t('verbs.right', { n: right(group.items) })}`}</p></div>
     <${TestButton} course=${course} x=${{ group }} go=${go} />
     <div class="rail" ref=${ref} onScroll=${(e) => { route.x = e.currentTarget.scrollLeft; }}>${KINDS.map((kind) => {
-      const list = group.items.filter((v) => v.kind === kind), ex = list.find((v) => v.id === SAMPLE[kind]) || list[0], n = done(list);
+      const list = group.items.filter((v) => v.kind === kind), ex = list.find((v) => v.id === SAMPLE[kind]) || list[0], n = right(list);
       if (!ex) return null;
       return html`<button key=${kind} class="verb-tile" onClick=${() => go('verbs', { group: group.id, kind, size: route.size })}>
         <span class="verb-tile__top"><span class="t-title-l">${t('verbs.' + kind)}</span><${Icon} name="arrow-right" size=${20} /></span>
