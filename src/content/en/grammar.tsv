@@ -434,6 +434,7 @@ key	gram
 0c6b3633	MOD:should:take:;ART:an:umbrella
 0c6bf86c	R:State or Action;PC:We:having:::We're having
 0c6f7d7d	PS3:Exercise:builds:::Exercise builds
+0c7706ae	PAST:He:made:make:i:He made;ART:the:cake
 0c7d1fb0	IMP:Log:
 0c8cae28	R:Have something done;PAST:We:had:have:i:We had;ART:the:garage;ART:a:room
 0c8fcf45	MODPERF:might;ART:the:treatment
@@ -2790,6 +2791,7 @@ key	gram
 4efb8795	BE:station:is:::station is;SUP:nearest;ART:the:station
 4efd9b06	FRAG;ART:the:feedback
 4f008482	PASTPC:The surgical team:operating:::The surgical team had been operating;ART:the:team
+4f075b4a	PAST:The door:closed:close::The door closed;ART:the:door
 4f07c13d	R:Non-defining;BE:whose name:is:::whose name is;PS3:beneficiary:gets:::beneficiary, whose name is secret, gets;ART:the:beneficiary
 4f09562d	R:Have something done;PAST:We:had:have:i:We had;ART:the:machine
 4f11e3e5	C3
@@ -6019,6 +6021,7 @@ aa0669aa	BE:The station:is:1::The station isn't;ART:the:station
 aa09fd03	PS3:She:has:::She has;ART:a:job
 aa0c783d	R:Needn’t have / Didn’t need to;THERE:was::::there was
 aa0f844b	FP:they:elected:::they will have elected;ART:a:president
+aa122f26	PAST:She:looked:look::She looked;ART:the:mirror
 aa126d1e	R:As if / As though;PAST:He:shouted:shout:r:He shouted;ART:a:rage
 aa24c9bd	PS:Most people:agree:::Most people agree;STAT:agree;PLIRR:people:person
 aa29f479	R:Non-defining;BE:which:is:::which is;PS3:ambition:keeps:::keeps;GER:keeps:going;REL:which;ART:a:doctor
@@ -7108,6 +7111,7 @@ c880e500	MODPERF:should
 c889323b	MOD:can:take:;ART:a:shower
 c88bec93	C3;ART:the:evaluation;ART:a:raise
 c88bf068	MOD:may:need:;ART:a:visa
+c88eaaf7	PAST:They:painted:paint::They painted;ART:the:house
 c89671d6	R:No Article;BE:Reading:is:::Reading is;ART:a:way
 c8969bf5	R:Past Participle Clauses;PS3:the castle:stands:::the castle still stands;ART:the:castle
 c89f155e	FUT:We:remember:::We will remember

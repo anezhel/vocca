@@ -55,7 +55,7 @@ export const fakesOf = (s) => (s || '').split(',').map((x) => x.trim()).filter(B
 // Тест по грамматике: название правила → предложения с пропуском
 function testsBy(rows) {
   const by = new Map();
-  for (const r of rows) { if (!by.has(r.rule)) by.set(r.rule, []); by.get(r.rule).push({ ...tri(r, 'ex'), fakes: fakesOf(r.fakes) }); }
+  for (const r of rows) { if (!by.has(r.rule)) by.set(r.rule, []); by.get(r.rule).push({ ...tri(r, 'ex'), fakes: fakesOf(r.fakes), lvl: r.lvl || '' }); }
   return by;
 }
 

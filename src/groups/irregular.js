@@ -1,6 +1,5 @@
 // Тип группы «irregular»: неправильные глаголы. Глаголы учатся только здесь, в ежедневное занятие не попадают.
-// 12  — три карточки сложности («Усі форми однакові», «2 форми однакові», «3 форми різні»); кнопки «Тренажер» с 25.11.2026 нет.
-//       Вид экрана — как до 16.11.2026, только карточки лаймовые (bg/accent).
+// 12  — тест на 150 заданий и три группы («Усі форми однакові», «2 форми однакові», «3 форми різні»), вид — 25.12.2026.
 // 12b — карточки глаголов одной сложности (вид — 3.13 из Figma v2, см. VerbCard): «Далі», по CONFIG.verbSessionSize за заход, в конце итог (done.js).
 // Тест по формам — общий: src/screens/drill.js, предложения с пропуском собирает src/core/quiz.js (24.12.2026).
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
@@ -10,8 +9,9 @@ import { t, L, pn } from '../i18n/index.js';
 import { update, progress, getState } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, Pill, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang } from '../ui/kit.js';
 import { GroupDone } from './done.js';
+import { TestButton } from '../ui/test-button.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { addIrregular } from '../core/forms.js';
@@ -46,28 +46,26 @@ function stats(course, g) {
   return { total, learned: nSeen, status, subtitle };
 }
 
-// 3.12 · Групи (макет обновлён 20.11.2026): заголовок «3 форми дієслів», три белые карточки сложности через 8 —
-// точки и «Легко / Середньо / Складно», чёрная стрелка, название группы, формы-пример в лаймовых пилюлях, прогресс.
-// Нажатие на карточку — 3.13 (картки дієслова этой группы). Кнопку «Тренажер» (3.14) убрали 25.11.2026 (решение дизайнера).
-// С 2.2 («Слова з добірок» → «3 форми дієслів») сюда же, с выбранной «Кількість слів» (route.size).
+// 3.12 (25.12.2026): под заголовком — сколько глаголов и сколько пройдено, чёрная карточка теста, ниже «Учить по группам».
+// В карточке группы три равные ячейки V1 · V2 · V3 с глаголом-примером: одинаковые формы — одного цвета, сразу видно, что в группе совпадает.
+// Нажатие на карточку — 3.13 (картки дієслова этой группы). С 2.2 сюда же, с выбранной «Кількість слів» (route.size).
+const SAMPLE = { same: 'put', two: 'have', diff: 'go' };
 function Home({ course, group, route, go, back }) {
-  const cs = cards(course);
+  const cs = cards(course), done = (list) => list.filter((v) => seen(cs[v.id])).length;
   return html`<${Screen} cls="screen--grey screen--verbs" tone="sky">
     <${TopBar} onBack=${back} />
-    <${Title} main=${L(group.title)} />
+    <div class="verbs-head"><${Title} main=${L(group.title)} /><p class="t-label-16-regular muted">${`${pn(group.items.length, 'verbs')} · ${t('verbs.passed', { n: done(group.items) })}`}</p></div>
+    <${TestButton} course=${course} x=${{ group }} go=${go} />
+    <${Overline}>${t('verbs.byGroup')}</${Overline}>
     <div class="diff-cards">${KINDS.map(([kind, diff, dots]) => {
-      const list = group.items.filter((v) => v.kind === kind);
-      const done = list.filter((v) => seen(cs[v.id])).length;
-      const ex = list[0];
+      const list = group.items.filter((v) => v.kind === kind), ex = list.find((v) => v.id === SAMPLE[kind]) || list[0], n = done(list);
       if (!ex) return null;
+      const forms = [ex.v1, ex.v2, ex.v3], tone = (f) => new Set(forms.slice(0, forms.indexOf(f))).size;
       return html`<button key=${kind} class="card diff-card" onClick=${() => go('verbs', { group: group.id, kind, size: route.size })}>
-        <div class="diff-card__top"><span class="dots">${[1, 2, 3].map((d) => html`<i class=${d <= dots ? 'on' : ''}></i>`)}</span>
-          <span class="t-label-13">${t('verbs.' + diff)}</span><span class="ib ib--dark diff-card__go" style="--ib:36px"><${Icon} name="arrow-up-right" size=${16} /></span></div>
-        <div class="t-title-l">${t('verbs.' + kind)}</div>
-        <div class="diff-card__forms">${kind === 'same' ? html`<${Pill}>${ex.v1} — ${ex.v2} — ${ex.v3}</${Pill}>`
-          : kind === 'two' ? html`<${Pill}>${ex.v1}</${Pill}><${Pill}>${ex.v2} — ${ex.v3}</${Pill}>`
-          : html`<${Pill}>${ex.v1}</${Pill}><${Pill}>${ex.v2}</${Pill}><${Pill}>${ex.v3}</${Pill}>`}</div>
-        <div class="meter-row diff-card__meter"><div class="meter"><i style=${`width:${(done / list.length) * 100}%`}></i></div><span class="t-label-12 muted">${done} / ${list.length}</span></div>
+        <span class="diff-card__top"><span class="t-title-l">${t('verbs.' + kind)}</span><${Icon} name="chevron-right" size=${18} /></span>
+        <span class="diff-card__forms" aria-hidden="true">${forms.map((f, k) => html`<span class="diff-form" data-tone=${tone(f)}><span class="t-label-11">${`V${k + 1}`}</span><span class="t-label-17" lang=${ttsLang(course)}>${f}</span></span>`)}</span>
+        <span class="diff-card__foot"><span class="dots" aria-hidden="true">${[1, 2, 3].map((d) => html`<i class=${d <= dots ? 'on' : ''}></i>`)}</span><span class="t-label-14 muted">${t('verbs.' + diff)}</span>
+          <span class="meter"><i style=${`width:${(n / list.length) * 100}%`}></i></span><span class="t-label-14 muted">${`${n} / ${list.length}`}</span></span>
       </button>`;
     })}</div>
   </${Screen}>`;

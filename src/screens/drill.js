@@ -1,6 +1,7 @@
 // Тест (решение дизайнера, 30.11.2026; вид — 25.12.2026, Figma 3.28–3.32). С 24.12.2026 задание одно: предложение, в которое нужно
 // вставить пропущенное слово; заголовка над ним нет, только уровень. Задания собирает core/quiz.js.
-// 3.28 старт: «Выученные слова» и «Мои ошибки», ниже подборки по темам (для грамматики — 3.24, темы по уровням) → раунд из 10 предложений.
+// 3.28 старт: «Выученные слова» и «Мои ошибки», ниже подборки по темам (для грамматики — 3.24, темы по уровням) → раунд из 10 предложений;
+// по теме грамматики — 50 предложений от простых к сложным, у «3 форм глаголов» — 150 заданий (25.12.2026). Длинный тест можно закрыть и продолжить.
 // Ответ проверяется сразу: слово встаёт в пропуск, снизу выезжает лист — верно или нет, «Чем отличаются», «Далее».
 // Ошибка попадает в «Мои ошибки». Лучший и прошлый результат — progress().best и .last.
 import { html, useState, useRef, useEffect, useLayoutEffect } from '../../lib/preact-htm.js';
@@ -12,7 +13,7 @@ import { tts } from '../core/tts.js';
 import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSheet, LevelTag, Overline, Icon, cx, asText, asHead, focusStart, useEscape } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 import { ROUND, GAP, shuffle, low, plain } from '../core/gap.js';
-import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain } from '../core/quiz.js';
+import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain, testId, lastTest, topicTest, startedTest, saveTest, resumeTest } from '../core/quiz.js';
 import { explainVerb } from '../core/verbs.js';
 import { Ring } from '../groups/done.js';
 
@@ -34,6 +35,12 @@ const T = {
   review: { uk: 'ВАРТО ПОВТОРИТИ', ru: 'СТОИТ ПОВТОРИТЬ', en: 'WORTH REVIEWING' },
   leave: { uk: 'Вийти з тесту?', ru: 'Выйти из теста?', en: 'Leave the test?' },
   leaveText: { uk: 'Помилки збережено, а результат цього раунду — ні.', ru: 'Ошибки сохранены, а результат этого раунда — нет.', en: 'Your mistakes are saved, but the result of this round is not.' },
+  keepText: { uk: 'Відповіді збережено. Тест можна продовжити з цього місця.', ru: 'Ответы сохранены. Тест можно продолжить с этого места.', en: 'Your answers are saved. You can continue the test from here.' },
+  resume: { uk: 'Продовжити тест?', ru: 'Продолжить тест?', en: 'Continue the test?' },
+  resumeText: { uk: 'Пройдено {n} з {t}.', ru: 'Пройдено {n} из {t}.', en: '{n} of {t} done.' },
+  goOn: { uk: 'Продовжити', ru: 'Продолжить', en: 'Continue' },
+  anew: { uk: 'Спочатку', ru: 'Сначала', en: 'Start over' },
+  rightOf: { uk: '{n}/{t} правильно', ru: '{n}/{t} правильно', en: '{n}/{t} correct' },
   best: { uk: 'Найкраще: {n} / {t}', ru: 'Лучшее: {n} / {t}', en: 'Best: {n} / {t}' },
   never: { uk: 'Ще не тренувалися', ru: 'Ещё не тренировались', en: 'Not tried yet' },
   grammar: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' },
@@ -59,28 +66,23 @@ const lvlOf = (course, tp) => {
 
 // 3.24 · Выбор темы граматики: блоки «Рівень A1» … C1, строка — тема, лучший результат, шеврон
 export function GrammarPick({ course, route = {}, go, back }) {
-  const best = progress(course.id).best;
   const sec = route.section === 'tenses' ? 'tenses' : 'grammar';   // из «Часів» — только Present / Past / Future Tense, без уровней
   const tps = grammarTopics(course, sec);
-  const open = (tp) => {
-    const rel = course.groupList.find((g) => g.topic === tp.id && g.type !== 'rule' && drillable(g));   // «Pronouns» — тренажёр добірки
-    return rel ? go('drill', { group: rel.id }) : go('drill', { topic: tp.id });
-  };
-  const key = (tp) => { const rel = course.groupList.find((g) => g.topic === tp.id && g.type !== 'rule' && drillable(g)); return rel ? rel.id : 'g:' + tp.id; };
+  const open = (x) => go('drill', x.group ? { group: x.group.id } : { topic: x.topic.id });
   const blocks = sec === 'tenses' ? [{ l: null, items: tps }] : LEVELS.map((l) => ({ l, items: tps.filter((tp) => lvlOf(course, tp) === l) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${L(T.title)}</h1>
     ${blocks.map(({ l, items }) => html`${l && html`<${Overline}>${t('today.level', { l })}</${Overline}>`}
-      <div class="card settings-card">${items.map((tp) => html`<${SettingsRow} key=${tp.id} title=${L(tp.title)} light
-        sub=${best[key(tp)] != null ? tx('best', { n: best[key(tp)], t: ROUND }) : L(T.never)} onClick=${() => open(tp)} />`)}</div>`)}
+      <div class="card settings-card">${items.map((tp) => { const x = topicTest(course, tp), r = lastTest(course, x); return html`<${SettingsRow} key=${tp.id} title=${L(tp.title)} light
+        sub=${r ? tx('rightOf', r) : L(T.never)} onClick=${() => open(x)} />`; })}</div>`)}
   </${Screen}>`;
 }
 
 // 3.18 · Выбор добірки (как страница «Показувати до слова»: блоки по темам, строка — название, лучший результат, шеврон)
 export function DrillPick({ course, go, back, toast }) {
   const known = learnedWords(course).length, bad = mistakesOf(course).length;
-  const best = progress(course.id).best;
+  const { best, last } = progress(course.id);
   const groups = course.groupList.filter(drillable);
   const blocks = (course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
@@ -94,12 +96,21 @@ export function DrillPick({ course, go, back, toast }) {
       <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}</span></span></button>`)}</div>
     ${blocks.map(({ tp, items }) => html`<${Overline}>${tp.section === 'grammar' ? L(T.grammar) : L(tp.title)}</${Overline}>
       <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} light
-        sub=${best[g.id] != null ? tx('best', { n: best[g.id], t: ROUND }) : L(T.never)} onClick=${() => go('drill', { group: g.id })} />`)}</div>`)}
+        sub=${g.type === 'irregular' && last[g.id] ? tx('rightOf', last[g.id]) : best[g.id] != null ? tx('best', { n: best[g.id], t: ROUND }) : L(T.never)} onClick=${() => go('drill', { group: g.id })} />`)}</div>`)}
   </${Screen}>`;
 }
 
-// Деления вместо линии: верно — чёрное, ошибка — коралловое, впереди — пустое
-const Marks = ({ marks, n, at }) => html`<div class="quiz-marks" ...${asText(tx('at', { n: at, t: n }))}>${Array.from({ length: n }, (_, i) => html`<i key=${i} class=${marks[i] == null ? '' : marks[i] ? 'ok' : 'err'}></i>`)}</div>`;
+// Деления вместо линии: верно — чёрное, ошибка — коралловое, впереди — пустое. В длинном тесте деления не разобрать:
+// одна полоса из отрезков и рядом «12 / 50» (25.12.2026)
+function Marks({ marks, n, at }) {
+  if (n <= 20) return html`<div class="quiz-marks" ...${asText(tx('at', { n: at, t: n }))}>${Array.from({ length: n }, (_, i) => html`<i key=${i} class=${marks[i] == null ? '' : marks[i] ? 'ok' : 'err'}></i>`)}</div>`;
+  const runs = []; for (const m of marks) { const l = runs[runs.length - 1]; if (l && l.m === m) l.k++; else runs.push({ m, k: 1 }); }
+  return html`<div class="quiz-line" ...${asText(tx('at', { n: at, t: n }))}><div class="quiz-line__bar">${runs.map((r, i) => html`<i key=${i} class=${r.m ? 'ok' : 'err'} style=${`flex:${r.k}`}></i>`)}${marks.length < n && html`<i style=${`flex:${n - marks.length}`}></i>`}</div>
+    <span class="t-label-13">${`${at} / ${n}`}</span></div>`;
+}
+// Ряд «go — ___ — gone»: три строки V1, V2, V3; после ответа форма встаёт на своё место (Figma 3.35b)
+const Row = ({ q, lang, answered }) => html`<div class="quiz-row" data-start ...${asText(q.row.map((w, k) => `V${k + 1} ${w === GAP ? (answered ? q.right : T.gap.en) : w}`).join(', '), lang)}>${q.row.map((w, k) => html`<div key=${k} class=${cx('quiz-row__line', w === GAP && 'is-gap')}>
+  <span class="verb-form__tag t-label-11">${`V${k + 1}`}</span><span class="t-word-m">${w !== GAP ? w : answered ? html`<span class="quiz-fill">${q.right}</span>` : GAP}</span></div>`)}</div>`;
 // Предложение: до ответа — пропуск, после — верное слово зелёным
 const Sentence = ({ text, word }) => { const [a, b] = text.split(GAP); return html`${a}${word ? html`<span class="quiz-fill">${word}</span>` : GAP}${b}`; };
 
@@ -120,18 +131,19 @@ function Answer({ ok, title, sub, rows, head, say, lang, onNext }) {
 // 3.29–3.32 · Раунд: подборка (route.group), тема грамматики (route.topic), «Выученные слова» и «Мои ошибки» (route.set)
 export function Drill({ course, route, back, toast }) {
   const topic = route.topic && grammarTopics(course, null).find((x) => x.id === route.topic), group = course.groupList.find((x) => x.id === route.group);
-  const id = topic ? 'g:' + topic.id : route.set || (group && group.id), lang = ttsLang(course);
+  const x = { set: route.set, topic, group }, id = testId(x), lang = ttsLang(course);
   const R = useRef(null);
-  const start = (only) => { R.current = { qs: only ? shuffle(only).map((q) => ({ ...q, opts: shuffle(q.opts) })) : makeRound(course, { set: route.set, topic, group }), marks: [], miss: [], prev: progress(course.id).last[id] }; };
+  const start = (only) => { R.current = { only: !!only, qs: only ? shuffle(only).map((q) => ({ ...q, opts: shuffle(q.opts) })) : makeRound(course, x), marks: [], miss: [], prev: lastTest(course, x) }; };
+  const [again, setAgain] = useState(() => { const s = !route.set && id && resumeTest(course, x); if (s) R.current = { ...s, miss: s.qs.filter((_, k) => s.marks[k] === false), prev: lastTest(course, x) }; return s ? startedTest(course, x) : null; });   // «Продолжить тест?»
   if (!R.current && id) start();
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(() => (R.current ? R.current.marks.length : 0));
   const [pick, setPick] = useState(null);           // выбранный вариант
   const [done, setDone] = useState(false);
   const [leave, setLeave] = useState(false);
   const { qs = [], marks = [], miss = [] } = R.current || {};
-  const q = qs[i], n = qs.length, answered = pick != null;
+  const q = qs[i], n = qs.length, answered = pick != null, long = n > ROUND && !route.set && !(R.current || {}).only;   // длинный тест запоминается после каждого ответа
   useEffect(() => { if (n < (route.set ? 1 : 3)) { toast && toast(L(T.nothing)); back(); } }, []);
-  const leaving = () => (!done && marks.length ? setLeave(true) : back());
+  const leaving = () => (!done && marks.length && !again ? setLeave(true) : back());
   useEscape(leaving);
   // следующее предложение или итог — тот же экран: курсор VoiceOver переводим сами
   const first = useRef(true);
@@ -143,20 +155,22 @@ export function Drill({ course, route, back, toast }) {
     const ok = low(o) === low(q.right);
     marks.push(ok); if (!ok) miss.push(q);
     noteAnswer(course, q.key, ok); setPick(o);
+    if (long && marks.length < n) saveTest(course, x, qs, marks);
     if (getState().autoplay) tts.speak(q.say, lang);
   };
   const clear = () => { setPick(null); scrollTo(0, 0); };
   const next = () => {
     if (i + 1 < n) { setI(i + 1); clear(); return; }
     const r = marks.filter(Boolean).length;
-    if (n >= ROUND / 2) update(() => { const p = progress(course.id); p.best[id] = Math.max(p.best[id] || 0, r); p.last[id] = { n: r, t: n }; });
+    if (long) saveTest(course, x, null);
+    if (n >= ROUND / 2 && !R.current.only) update(() => { const p = progress(course.id); p.best[id] = Math.max(p.best[id] || 0, r); p.last[id] = { n: r, t: n }; });
     setDone(true); clear();
   };
   const restart = (only) => { start(only); setI(0); setDone(false); clear(); };
 
   if (done) {   // 3.32 · Итог
     const r = marks.filter(Boolean).length, pct = r / n, prev = R.current.prev;
-    const list = [...new Map(miss.map((x) => x.hit || { w: x.answer, tr: x.why, lvl: x.lvl }).map((x) => [x.w, x])).values()];
+    const list = [...new Map(miss.map((x) => x.hit || { w: x.answer, tr: x.why, lvl: x.ruleLvl }).map((x) => [x.w, x])).values()];
     return html`<${Screen} cls=${cx('screen--done', !list.length && 'screen--center')} tone="none" bottom=${html`<div class="done-actions">
         <${Button} label=${L(miss.length ? T.mistakes : T.again)} onClick=${() => restart(miss.length ? miss : null)} />
         <button class="link-btn t-title-m" onClick=${back}>${L(T.finish)}</button></div>`}>
@@ -175,15 +189,16 @@ export function Drill({ course, route, back, toast }) {
   const why = answered && !ok && q.v ? explainVerb(course, q, pick) : null, rows = why ? why.rows : answered && !ok ? explain(course, q, pick) : [];
   const tr = q.hit && L(q.hit.tr || {});
   return html`<${Screen} cls=${cx('screen--drill screen--quiz screen--grey', answered && 'is-answered')} tone="sky">
-    <div class="top-bar"><${IconButton} icon="close" onClick=${leaving} label=${t('common.close')} /><div class="top-bar__mid top-bar__mid--line"><${Marks} marks=${marks} n=${n} at=${i + 1} /></div></div>
+    <div class="top-bar"><${IconButton} icon="close" onClick=${leaving} label=${t('common.close')} /><div class=${cx('top-bar__mid', n <= 20 && 'top-bar__mid--line')}><${Marks} marks=${marks} n=${n} at=${i + 1} /></div></div>
     <div class="card quiz-card">
       <div class="quiz-card__top"><${LevelTag} lvl=${q.lvl} size="m" />${q.flag && html`<${Flag} course=${course} variant=${q.flag} size=${24} label=${L((course.variants.find((v) => v.id === q.flag) || {}).name)} />`}</div>
-      <div class=${cx('quiz-sentence', q.sentence.length > 60 ? 't-word-m' : 't-word-l')} data-start ...${asText(q.sentence.replace(GAP, answered ? q.right : course.id === 'en' ? T.gap.en : L(T.gap)), lang)}><${Sentence} text=${q.sentence} word=${answered && q.right} /></div>
+      ${q.row ? html`<${Row} q=${q} lang=${lang} answered=${answered} />` : html`<div class=${cx('quiz-sentence', q.sentence.length > 60 ? 't-word-m' : 't-word-l')} data-start ...${asText(q.sentence.replace(GAP, answered ? q.right : course.id === 'en' ? T.gap.en : L(T.gap)), lang)}><${Sentence} text=${q.sentence} word=${answered && q.right} /></div>`}
       ${q.sub && html`<div class="t-translation-m muted">${q.sub}</div>`}
     </div>
     <div class=${cx('drill-opts', q.opts.some((o) => o.length > 16) && 'drill-opts--list')} lang=${lang}>${q.opts.map((o) => html`<button key=${o} class=${cx('dopt', st(o) && 'dopt--' + st(o))} ...${o === '—' ? { 'aria-label': L(T.none), lang: uiLang() } : {}} aria-disabled=${answered ? 'true' : undefined} onClick=${() => choose(o)}>${o}</button>`)}</div>
     ${answered && html`<${Answer} key=${i} ok=${ok} title=${L(ok ? T.right : T.almost)} rows=${rows} head=${L(why ? (why.tip ? T.remember : T.when) : q.grammar ? T.when : rows.length > 1 ? T.differ : T.means)} say=${q.say} lang=${lang} onNext=${next}
       sub=${!ok ? tx('rightIs', { w: q.right }) : q.grammar ? q.answer : q.v || !tr ? q.hit.w : `${q.hit.w} — ${tr}`} />`}
-    ${leave && html`<${ConfirmSheet} title=${L(T.leave)} text=${L(T.leaveText)} yes=${t('lesson.exit')} no=${t('lesson.stay')} onYes=${back} onNo=${() => setLeave(false)} />`}
+    ${leave && html`<${ConfirmSheet} title=${L(T.leave)} text=${L(long ? T.keepText : T.leaveText)} yes=${t('lesson.exit')} no=${t('lesson.stay')} onYes=${back} onNo=${() => setLeave(false)} />`}
+    ${again && !leave && html`<${ConfirmSheet} title=${L(T.resume)} text=${tx('resumeText', again)} yes=${L(T.goOn)} no=${L(T.anew)} onYes=${() => setAgain(null)} onClose=${() => setAgain(null)} onNo=${() => { saveTest(course, x, null); setAgain(null); restart(); }} />`}
   </${Screen}>`;
 }

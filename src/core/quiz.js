@@ -5,8 +5,10 @@ import { L } from '../i18n/index.js';
 import { progress, update } from './store.js';
 import { isLearned } from './srs.js';
 import { kindOf, inflect } from './forms.js';
-import { ROUND, shuffle, low, uniq, plain, marks, cut, whole, near, alike, byLevel, posOf, asKind, verbal, spare, options } from './gap.js';
-import { askVerb, verbRound } from './verbs.js';
+import { memo } from './memo.js';
+import { LEVELS } from '../content/index.js';
+import { ROUND, TEST, shuffle, low, uniq, plain, marks, cut, whole, near, alike, byLevel, posOf, asKind, verbal, spare, options } from './gap.js';
+import { askVerb, verbTest, verbById, VERB_TEST } from './verbs.js';
 
 const FIXED = 2;   // столько верных ответов подряд — и слово уходит из «Моих ошибок»
 const forms = (list) => list.map((form) => ({ form }));
@@ -106,25 +108,54 @@ function asks(course, g, it) {
     const x = slot == null || (part && slot < 0) ? null : at(it, slot), r = x && x.w && PART[part || 'all'](course, g, it, x, e);
     if (!r || r.opts.length < 3) return null;
     const lvl = x.lvl || it.lvl, { c, ...rest } = r;
-    return { g, it, key: `${g.id}/${it.id}`, hit: { w: x.w, tr: x.tr || it.tr, lvl }, lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), ...rest };
+    return { g, it, id: `${it.id}|${e.en}`, key: `${g.id}/${it.id}`, hit: { w: x.w, tr: x.tr || it.tr, lvl }, lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), ...rest };
   }).filter(Boolean);
 }
 // Раунд из списков предложений: по одному с каждого экрана или правила, потом второй круг
-function round(lists) {
+function round(lists, n = ROUND) {
   const qs = [];
-  for (let k = 0; qs.length < ROUND && lists.some((l) => l[k]); k++) for (const l of lists) if (l[k] && qs.length < ROUND) qs.push(l[k]);
+  for (let k = 0; qs.length < n && lists.some((l) => l[k]); k++) for (const l of lists) if (l[k] && qs.length < n) qs.push(l[k]);
   return shuffle(qs);
 }
-const groupRound = (course, g) => (g.type === 'irregular' ? verbRound(course, g) : round(shuffle(byLevel(course, g.items.filter((x) => x.ex.length))).map((it) => asks(course, g, it))));
+const groupRound = (course, g) => (g.type === 'irregular' ? verbTest(course, g)
+  : inGrammar(course, g) ? rising(round(shuffle(g.items).map((it) => asks(course, g, it)), TEST))
+  : round(shuffle(byLevel(course, g.items.filter((x) => x.ex.length))).map((it) => asks(course, g, it))));
 
 // ── Грамматика: предложения и неверные варианты написаны заранее — rule-test.tsv ──
 export const grammarTopics = (course, sec = 'grammar') => (course.topics || []).filter((tp) => (sec ? tp.section === sec : tp.section === 'grammar' || tp.section === 'tenses'));   // «Часи» — своя карточка (02.12.2026)
 function askRule(r, e) {
   const c = whole(e);
-  return { grammar: true, answer: r.name, why: (r.more && r.more.lead) || r.use, lvl: r.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), opts: shuffle([c.right, ...e.fakes]) };
+  return { grammar: true, id: `${r.name}|${e.en}`, answer: r.name, why: (r.more && r.more.lead) || r.use, lvl: e.lvl || r.lvl, ruleLvl: r.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), opts: shuffle([c.right, ...e.fakes]) };
 }
 const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id && g.type === 'rule').flatMap((g) => g.items || []);
-const grammarRound = (course, tp) => round(shuffle(rulesOf(course, tp)).map((r) => shuffle(course.tests.get(r.name) || []).map((e) => askRule(r, e))));
+const testsOf = (course, tp) => rulesOf(course, tp).map((r) => (course.tests.get(r.name) || []).map((e) => ({ r, e })));
+// правил поровну, от простых предложений к сложным
+const grammarRound = (course, tp) => rising(round(shuffle(testsOf(course, tp)).map((l) => shuffle(l).map(({ r, e }) => askRule(r, e))), TEST));
+const rising = (qs) => qs.sort((a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl));
+const inGrammar = (course, g) => (course.topics || []).some((tp) => tp.id === g.topic && tp.section === 'grammar');   // «Местоимения» — подборка в «Грамматике»
+
+// ── Сколько заданий в тесте, последний результат и начатый тест (25.12.2026). x — { topic } или { group } ──
+export const testId = ({ set, topic, group }) => (topic ? 'g:' + topic.id : set || (group && group.id));
+export function testSize(course, { topic, group }) {
+  if (topic) return Math.min(TEST, testsOf(course, topic).reduce((a, l) => a + l.length, 0));
+  if (group.type === 'irregular') return VERB_TEST;
+  return inGrammar(course, group) ? memo(course, 'size:' + group.id, () => Math.min(TEST, group.items.reduce((a, it) => a + asks(course, group, it).length, 0))) : ROUND;
+}
+// последний пройденный тест: { n, t }; не проходили — null
+export const lastTest = (course, x) => progress(course.id).last[testId(x)] || null;
+// тест темы: у темы с правилами — свой, у темы-подборки («Местоимения») — тест подборки
+export const topicTest = (course, tp) => { const group = course.groupList.find((g) => g.topic === tp.id && g.type !== 'rule' && drillable(g)); return group ? { group } : { topic: tp }; };
+export const startedTest = (course, x) => { const s = progress(course.id).test[testId(x)]; return s && s.marks.length ? { n: s.marks.length, t: s.ids.length } : null; };
+export function saveTest(course, x, qs, marks) { update(() => { const p = progress(course.id), id = testId(x); if (qs) p.test[id] = { ids: qs.map((q) => q.id), marks: [...marks] }; else delete p.test[id]; }); }
+// Продолжить: те же задания. Если какого-то предложения больше нет (обновились таблицы, сменили вариант английского) — null, тест начнётся заново
+export function resumeTest(course, x) {
+  const s = progress(course.id).test[testId(x)]; if (!s || !s.marks.length) return null;
+  const { topic, group } = x, by = new Map();
+  if (topic) testsOf(course, topic).flat().forEach(({ r, e }) => by.set(`${r.name}|${e.en}`, () => askRule(r, e)));
+  else if (group.type !== 'irregular') group.items.flatMap((it) => asks(course, group, it)).forEach((q) => by.set(q.id, () => q));
+  const qs = s.ids.map((id) => (by.size ? by.has(id) && by.get(id)() : verbById(group, id)));
+  return qs.every(Boolean) ? { qs, marks: [...s.marks] } : null;
+}
 
 // ── Раунд: «Выученные слова», «Мои ошибки», тема грамматики или подборка ──
 export const makeRound = (course, { set, topic, group }) => (set === 'learned' ? wordRound(course) : set ? mistakeRound(course) : topic ? grammarRound(course, topic) : groupRound(course, group));

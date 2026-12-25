@@ -14,6 +14,8 @@ import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, reveal
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { GroupDone } from '../groups/done.js';
+import { TestButton } from '../ui/test-button.js';
+import { topicTest } from '../core/quiz.js';
 
 const T = (g) => GROUP_TYPES[g.type];
 
@@ -91,6 +93,8 @@ export function Collection({ course, route, go, back, toast }) {
     if (pos + 1 < list.length) { step(pos + 1, dir); setFar(Math.max(far, pos + 1)); } else { setFar(Math.max(far, pos)); setEnter(dir); setDone(true); }
   }
   const Item = T(cur.g).Item;
+  // «Пройти тест» по теме (25.12.2026): у правила — под его карточкой, у «Местоимений» — под словами; у времён — по выбранному времени
+  const topic = (course.topics || []).find((x) => x.id === cur.g.topic && x.section !== 'words'), test = topic && html`<${TestButton} course=${course} x=${topicTest(course, topic)} go=${go} />`;
   // Заголовка добірки над карточками нет (решение дизайнера, 26.11.2026; было «Синоніми», «Антоніми»…)
   return html`<${Screen} key=${tabs ? 'tabs' : start + ':' + pos} cls=${cx('screen--grey', !rules && hideTrCls(), enterCls(enter))} tone="sky" onClick=${rules ? null : revealTr} bottom=${rules ? null : html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
@@ -100,8 +104,7 @@ export function Collection({ course, route, go, back, toast }) {
     : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" lang=${courseLang()} value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
         options=${queue.map((x, i) => ({ value: x.item.id, label: (tabLabels && tabLabels[i]) || x.item.name }))} />`}`
     : one ? html`<${TopBar} onClose=${back} />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye=${!rules} />`}
-    <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} />
-    ${/* «Пройти тест» внизу каждой страницы теории (24.12.2026): 10 заданий по теме; у времён — по выбранному времени */
-    rules && (course.topics || []).some((x) => x.id === cur.g.topic && x.section !== 'words') && html`<button class="trainer-btn t-label-16-strong" onClick=${() => go('drill', { topic: cur.g.topic })}>${t('today.trainer')}</button>`}
+    <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} test=${rules && test} />
+    ${!rules && test}
   </${Screen}>`;
 }
