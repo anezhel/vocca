@@ -23,6 +23,11 @@ export function testState(course, x) {
   const on = startedTest(course, x), last = lastTest(course, x);
   return on ? { ok: on.ok, k: on.n, t: on.t, on: true } : last ? { ok: last.n, t: last.t, last: true } : { ok: 0, t: testSize(course, x) };
 }
+// Подборки: сколько слов (экранов) отвечено в тестах верно (25.12.2026). Ошибка убирает слово из счёта, пока оно в «Моих ошибках»
+export function rightIn(course, g, items = g.items) {
+  const { tested, mistakes } = progress(course.id);
+  return items.filter((x) => tested[`${g.id}/${x.id}`] && !(`${g.id}/${x.id}` in mistakes)).length;
+}
 export function saveTest(course, x, qs, marks) { update(() => { const p = progress(course.id), id = testId(x); if (qs) p.test[id] = { ids: qs.map((q) => q.id), marks: [...marks] }; else delete p.test[id]; }); }
 // Разбор итога (25.12.2026): у грамматики — по правилам, у «3 форм глаголов» — по формам (form 0–2). Сначала то, где доля верных меньше.
 // Одно правило на весь тест — разбирать нечего: null

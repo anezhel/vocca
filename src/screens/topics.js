@@ -12,7 +12,8 @@ import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
 import { TEST } from '../core/gap.js';
 import { grammarTopics } from '../core/quiz.js';
-import { topicTest, testState } from '../core/test-state.js';
+import { drillable } from '../core/quiz-groups.js';
+import { topicTest, testState, rightIn } from '../core/test-state.js';
 import { ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
 
@@ -47,7 +48,7 @@ function ruleRows(list, tp) {
   }));
 }
 
-// Пройдено в теме: у подборок — выученные слова, у правил — открытые правила (правило отмечается, когда его открыли)
+// Пройдено в списке темы: у подборок — выученные слова, у правил — открытые правила (правило отмечается, когда его открыли)
 function doneOf(course, items) {
   const seen = progress(course.id).groups;
   return items.reduce((a, { g, s, rule }) => (rule
@@ -55,19 +56,26 @@ function doneOf(course, items) {
     : { a: a.a + s.learned, b: a.b + s.total }), { a: 0, b: 0 });
 }
 
+// Линии и кольца — верные ответы в тестах (25.12.2026; раньше — выученное и открытое). Предложения для тестов ещё скачиваются —
+// считаем, что в тесте 50 заданий
+const sum = (list, f) => list.reduce((a, x) => a + f(x), 0);
+function testShare(course, tps) {
+  const tests = tps.map((tp) => testState(course, topicTest(course, tp)));
+  return tests.length ? sum(tests, (s) => s.ok) / sum(tests, (s) => s.t || TEST) : 0;
+}
+
 // Плитки раздела: темы слов или уровни грамматики
 export function tilesOf(course, section) {
   const blocks = topicsOf(course, section);
   if (section === 'words') {
     return blocks.map((b) => {
-      const d = doneOf(course, b.items), [tone, icon] = LOOK[b.id] || ['lavender', 'grid'];
-      return { id: b.id, title: b.title, sub: pn(b.items.length, 'collections'), words: pn(d.b, 'words'), tone, icon, share: d.b ? d.a / d.b : 0 };
+      const n = sum(b.items, ({ s }) => s.total), [tone, icon] = LOOK[b.id] || ['lavender', 'grid'];
+      return { id: b.id, title: b.title, sub: pn(b.items.length, 'collections'), words: pn(n, 'words'), tone, icon, share: n ? sum(b.items, ({ g }) => rightIn(course, g)) / n : 0 };
     });
   }
-  // у уровня — среднее по темам: иначе одна тема со словами (Pronouns) перевесила бы все правила
   return LEVELS.map((l) => ({ l, bs: blocks.filter((b) => b.lvl === l) })).filter((x) => x.bs.length).map(({ l, bs }) => ({
     id: l, lvl: l, title: t('levels.' + l), sub: pn(bs.length, 'topics'), kind: t('today.grammar'),   // kind — раздел перед числом тем, в «Ленте» заголовков рядов нет
-    share: bs.reduce((a, b) => { const d = doneOf(course, b.items); return a + (d.b ? d.a / d.b : 0); }, 0) / bs.length,
+    share: testShare(course, bs.map((b) => course.topics.find((tp) => tp.id === b.id))),
   }));
 }
 
@@ -93,12 +101,8 @@ function Tile({ x, big, onClick }) {
     ${!x.act && html`<${Bar} share=${x.share} />`}</${SpringButton}>`;
 }
 
-// «Таблица времён» — первая карточка ленты «Грамматика» (23.12.2026); полоска — верные ответы от всех заданий в тестах Past, Present
-// и Future (25.12.2026; раньше — сколько времён открыто). Предложения для тестов ещё скачиваются — считаем, что в тесте 50 заданий.
-export function tensesTile(course, sub) {
-  const tests = grammarTopics(course, 'tenses').map((tp) => testState(course, topicTest(course, tp))), sum = (f) => tests.reduce((a, s) => a + f(s), 0);
-  return { id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: tests.length ? sum((s) => s.ok) / sum((s) => s.t || TEST) : 0 };
-}
+// «Таблица времён» — первая карточка ленты «Грамматика» (23.12.2026); полоска — от всех заданий в тестах Past, Present и Future
+export const tensesTile = (course, sub) => ({ id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: testShare(course, grammarTopics(course, 'tenses')) });
 const trainerTile = (section) => ({ act: true, icon: 'check', title: t('today.trainer'), sub: t(section === 'words' ? 'today.trainerSub' : 'today.trainerTopics') });
 export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
 
@@ -149,13 +153,15 @@ export function TopicList({ course, route, go: go0, back }) {
   const openTopic = (b) => (b.tabs ? openTabs(go, b)
     : b.direct || b.items.length === 1 ? item(b.items[0]) : go('topic', { section: route.section, id: route.id, sub: b.id }));
   // подпись: у подборок — «Выучено: 40 / 113», у тем грамматики — перевод названия; перевода на язык интерфейса нет — «Просмотрено»
-  // у темы грамматики кольцо и третья строка — тест: «Правильно 3, пройдено 5, всего 50» (25.12.2026); у подборок кольцо — сколько выучено
+  // кольцо и третья строка — тест: у темы грамматики «Правильно 3, пройдено 5, всего 50», у подборки «Правильно 3, всего 113» (25.12.2026)
   const row = (id, title, items, run, tr, b) => {
     const d = doneOf(course, items);
     const sub = !items[0].rule && !tr ? t('groups.learnedOf', d) : tr && tr[uiLang()] ? tr[uiLang()]
       : !d.a ? t('today.ruleNew') : d.a >= d.b ? t('today.ruleSeen') : t('today.ruleSeenOf', d);
     const tp = b && route.section === 'grammar' && course.topics.find((y) => y.id === b.id), x = tp && topicTest(course, tp), s = x && testState(course, x);
-    return { id, title, sub, run, d: s ? { a: s.ok, b: s.t, cls: 'prog--test' } : d, test: x && testLine(course, x) };
+    if (s) return { id, title, sub, run, d: { a: s.ok, b: s.t, cls: 'prog--test' }, test: testLine(course, x) };
+    const { g, rule } = items[0], n = !rule && drillable(g) && rightIn(course, g);
+    return n === false ? { id, title, sub, run, d } : { id, title, sub, run, d: { a: n, b: d.b, cls: 'prog--test' }, test: t('test.last', { ok: n, t: d.b }) };
   };
   const rows = one ? one.items.map((x) => row(x.rule ? x.rule.id : x.g.id, x.rule ? x.rule.short : L(x.g.title), [x], () => item(x)))
     : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr, b));

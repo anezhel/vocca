@@ -53,10 +53,10 @@ function round(items, list, n = ROUND) {
 const groupRound = (course, g) => (g.type === 'irregular' ? verbTest(course, g)
   : inGrammar(course, g) ? rising(round(missedFirst(course, g, shuffle(g.items)), (it) => asks(course, g, it), TEST))
   : round(missedFirst(course, g, shuffle(byLevel(course, g.items.filter((x) => x.ex.length)))), (it) => asks(course, g, it)));
-// Экраны, где были ошибки, — в начало (25.12.2026), но не больше половины короткого теста: остальное — то, что ещё не спрашивали
+// Экраны, где были ошибки, — в начало (25.12.2026), но не больше половины короткого теста: дальше те, которые ещё не спрашивали, потом самые давние
 function missedFirst(course, g, items) {
-  const { mistakes } = progress(course.id), bad = items.filter((it) => `${g.id}/${it.id}` in mistakes).slice(0, ROUND / 2);
-  return [...bad, ...items.filter((it) => !bad.includes(it))];
+  const { mistakes, tested } = progress(course.id), at = (it) => tested[`${g.id}/${it.id}`] || 0, bad = items.filter((it) => `${g.id}/${it.id}` in mistakes).slice(0, ROUND / 2);
+  return [...bad, ...items.filter((it) => !bad.includes(it)).sort((a, b) => at(a) - at(b))];
 }
 
 // ── Грамматика: предложения и неверные варианты написаны заранее — rule-test.tsv ──
@@ -83,7 +83,7 @@ export function noteAnswer(course, key, ok) {
   if (!key) return;
   update(() => {
     const p = progress(course.id);
-    if (key.startsWith('w:') || key.startsWith('irregular/')) p.tested[key.replace(/^w:/, '')] = Date.now();
+    p.tested[key.replace(/^w:/, '')] = Date.now();
     if (!ok) p.mistakes[key] = 0;
     else if (key in p.mistakes && ++p.mistakes[key] >= FIXED) delete p.mistakes[key];
   });
