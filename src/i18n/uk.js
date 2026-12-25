@@ -78,7 +78,7 @@ export default {
     posShort: { noun: 'ім.', verb: 'дієсл.', adj: 'прикм.', adv: 'присл.', prep: 'прийм.', conj: 'спол.', pron: 'займ.', num: 'числ.', det: 'визн.', int: 'виг.', phr: 'фраза' },
     posFull: { noun: 'іменник', verb: 'дієслово', adj: 'прикметник', adv: 'прислівник', prep: 'прийменник', conj: 'сполучник', pron: 'займенник', num: 'числівник', det: 'визначник', int: 'вигук', phr: 'фраза' },   // для VoiceOver
     title: 'Слова', all: 'Усі', learning: 'Вчу', learned: 'Вивчено', fresh: 'Нові',
-    empty: 'Тут поки порожньо', search: 'Слово, фраза або правило', part: { words: 'Слова', grammar: 'Граматика', collections: 'Добірки' }, clearSearch: 'Очистити пошук', notFound: 'Нічого не знайдено за «{q}»', returnToLearning: 'Повернути в нові', returned: '{w} — знову в нових', examples: 'Приклади',
+    empty: 'Тут поки порожньо', search: 'Пошук слова', clearSearch: 'Очистити пошук', notFound: 'Нічого не знайдено за «{q}»', returnToLearning: 'Повернути в нові', returned: '{w} — знову в нових', examples: 'Приклади',
     returnText: 'Слово у вивчених і більше не показується. Повернути його в нові? Воно знову з’явиться в заняттях.',
   },
   settings: {

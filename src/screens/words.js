@@ -1,25 +1,45 @@
 // Экран 18 «Слова»: все слова курса с поиском и фильтрами; выученные можно вернуть в изучение.
 // Отдельный экран 04a «Вивчені слова» убран 18.11.2026 — выученные показывает фильтр «Вивчено».
 // В строках нет меток статуса: звук и стрелка с примерами; у выученных — «Повернути у вивчення».
-import { html, useState, useEffect, useMemo, useRef } from '../../lib/preact-htm.js';
+import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { LEVELS, exShown } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { progress } from '../core/store.js';
 import { status } from '../core/srs.js';
 import { ttsLang, returnToLearning } from '../core/words.js';
-import { norm, rank, byForm, findRules, findCollections } from '../core/find.js';
-import { Screen, Title, Segmented, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines, BigWord, asHead, useDialog } from '../ui/kit.js';
+import { Screen, Title, SearchField, Icon, IconButton, Button, Sheet, LevelTag, SpeakButton, Example, cx, TrLines, BigWord, asHead, useDialog } from '../ui/kit.js';
 
 const PAGE = 60;
+
+// Поиск: по слову (британское находится и по-американски) и по переводу. Сначала точное совпадение — слово, потом перевод
+// (в английском интерфейсе «go» — сразу iet, а уже потом godīgs и govs; 24.12.2026), потом слова, которые начинаются с введённого,
+// потом — где введённое в начале второго слова, потом — где угодно; переводы, совпавшие частично, — в конце.
+// Внутри одной группы — порядок курса (от частых слов). Латышские слова находятся и без значков над буквами: maja → māja.
+const norm = (s) => (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[’ʼ`]/g, "'").trim();
+const bare = (s) => (/[^\x00-\x7f]/.test(s) ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : '');
+function rank(q, w, tr) {
+  const own = [norm(w.w), norm(w.us), bare(norm(w.w))].filter(Boolean);
+  if (own.includes(q)) return 0;
+  q = q.replace(/^to (?=.)/, '');   // «to go» — то же, что «go»: так переведены латышские глаголы на английский
+  if (own.includes(q)) return 0;
+  const parts = norm(tr).split(/[,;/()]\s*/).map((x) => x.trim().replace(/^to /, ''));
+  if (parts.includes(q)) return 1;
+  for (const s of own) {
+    if (s.startsWith(q)) return 2;
+    if (s.split(/[\s\-\/(]+/).some((part) => part.startsWith(q))) return 3;
+    if (s.includes(q)) return 4;
+  }
+  if (parts.some((x) => x.startsWith(q) || x.split(/\s+/).some((y) => y.startsWith(q)))) return 5;
+  if (norm(tr).includes(q)) return 6;
+  return -1;
+}
 
 function allWords(course) {
   const p = progress(course.id);
   return [...Object.values(p.custom), ...course.words];
 }
 
-// Поиск находит ещё правила и подборки (25.12.2026): под полем появляется переключатель «Слова · Грамматика · Подборки» — только разделы,
-// где что-то нашлось. Запрос и место на странице помнит route: открыли правило и вернулись «Назад» — всё на месте.
-export function Words({ course, route, go, toast }) {
+export function Words({ course, toast }) {
   const p = progress(course.id);
   // Фильтры: Усі · Вивчено · Нові («Вчу» убран — решение дизайнера, 01.12.2026)
   const [filter, setFilter] = useState('all');
@@ -54,9 +74,7 @@ export function Words({ course, route, go, toast }) {
     return () => removeEventListener('scroll', check);
   }, []);
   const [shownN, setShownN] = useState(PAGE);
-  const [query, setQuery] = useState(route.q || '');
-  const [part, setPart] = useState(route.part || '');
-  useEffect(() => { if (route.y) { const y = route.y; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
+  const [query, setQuery] = useState('');
   const words = allWords(course);
   const byStatus = words.filter((w) => {
     const s = status(p.cards[w.id]);
@@ -66,25 +84,15 @@ export function Words({ course, route, go, toast }) {
     return !levels.length || levels.includes(w.lvl);
   });
   const q = norm(query);
-  // с запросом — только подходящие слова, лучшие совпадения сверху (сначала само слово, потом — чья это форма); без запроса — весь список как раньше
-  const forms = useMemo(() => byForm(course, q), [q, course.words]);
-  const list = !q ? byStatus : byStatus.map((w, i) => { const r = rank(q, [w.w, w.us], L(w.tr)); return [w, r && forms.has(w) ? 0.5 : r, i]; }).filter((x) => x[1] >= 0)
+  // с запросом — только подходящие слова, лучшие совпадения сверху; без запроса — весь список как раньше
+  const list = !q ? byStatus : byStatus.map((w, i) => [w, rank(q, w, L(w.tr)), i]).filter((x) => x[1] >= 0)
     .sort((a, b) => a[1] - b[1] || a[2] - b[2]).map((x) => x[0]);
   // набираем при закреплённом поле — результаты сразу под ним: страница встаёт так, что начало списка — под полем
-  const search = (v) => { setQuery(v); route.q = v; setShownN(PAGE); setOpen(null); if (!v) { setPart(''); route.part = ''; }
+  const search = (v) => { setQuery(v); setShownN(PAGE); setOpen(null);
     const sl = slotRef.current; if (!sl) return;
     const y = Math.round(sl.getBoundingClientRect().top + scrollY - pinTop());
     if (scrollY > y) requestAnimationFrame(() => scrollTo(0, y)); };
   const lang = ttsLang(course);
-  // разделы результатов: фильтр по уровню действует и на них
-  const inLevel = (l) => !levels.length || !l || levels.includes(l);
-  const found = useMemo(() => ({ grammar: q ? findRules(course, q, inLevel) : [], collections: q ? findCollections(course, q, inLevel) : [] }), [q, levels.join(), course.words]);
-  const count = { words: list.length, grammar: found.grammar.length, collections: found.collections.length }, parts = ['words', 'grammar', 'collections'].filter((x) => count[x]);
-  const at = parts.includes(part) ? part : parts[0] || 'words', rows = at === 'words' ? list : found[at];
-  const pick = (v) => { setPart(v); route.part = v; setShownN(PAGE); };
-  const openFound = (x) => { route.y = scrollY; const { group: g, open: o } = x;
-    if (g ? g.type === 'irregular' : o.verbs) return go(...(g ? ['group', { group: g.id }] : ['verbs', { group: o.verbs, from: o.from }]));
-    return go('collection', g ? { groups: [g.id], size: 'all', review: true } : o); };
   const giveBack = (w) => {
     returnToLearning(course, w.id);
     setAsk(null); redraw((n) => n + 1);
@@ -104,25 +112,15 @@ export function Words({ course, route, go, toast }) {
       onFilter=${(v) => { setFilter(v); setShownN(PAGE); }} onLevel=${tog} onPos=${(v) => { setPos(v); setShownN(PAGE); }} />`}
     <div class="words-search-slot" ref=${slotRef}><div class=${'words-search' + (pinned ? ' words-search--small' : '')}>
       <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} closeLabel=${t('common.close')} keepScroll /></div></div>
-    <p class="sr-only" role="status">${q && (parts.map((x) => `${t('words.part.' + x)}: ${count[x]}`).join(', ') || t('words.notFound', { q: query.trim() }))}</p>
-    ${q && parts.length > 1 && html`<${Segmented} key=${parts.join()} cls="words-parts" value=${at} onChange=${pick} options=${parts.map((x) => ({ value: x, label: t('words.part.' + x) }))} />`}
-    <div class=${'word-list word-list--tight' + (q ? ' word-list--search' : '')}>${rows.length && at !== 'words' ? rows.slice(0, shownN).map((x) => html`<${FoundRow} key=${x.id} x=${x} lang=${lang} onClick=${() => openFound(x)} />`)
-      : list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
+    <p class="sr-only" role="status">${q && pn(list.length, 'words')}</p>
+    <div class=${'word-list word-list--tight' + (q ? ' word-list--search' : '')}>${list.length ? list.slice(0, shownN).map((w) => html`<${ExpandRow} key=${w.id} course=${course} w=${w} lang=${lang}
       open=${open === w.id} onToggle=${() => setOpen(open === w.id ? null : w.id)}
       onReturn=${status(p.cards[w.id]) === 'learned' ? () => setAsk(w) : null} />`)
       : html`<p class="t-body-15 muted center">${q ? t('words.notFound', { q: query.trim() }) : t('words.empty')}</p>`}</div>
-    ${rows.length > shownN && html`<button class="more t-label-15-medium" onClick=${() => setShownN(shownN + PAGE)}>${t('common.more')}</button>`}
+    ${list.length > shownN && html`<button class="more t-label-15-medium" onClick=${() => setShownN(shownN + PAGE)}>${t('common.more')}</button>`}
     ${ask && html`<${ReturnSheet} course=${course} w=${ask} onClose=${() => setAsk(null)} onYes=${() => giveBack(ask)} />`}
   </${Screen}>`;
 }
-
-// Найденное правило или экран подборки: уровень, название, перевод или связанные слова, название подборки
-const FoundRow = ({ x, lang, onClick }) => html`<button class="learned-row card found-row" onClick=${onClick}><span class="learned-row__top">
-  <span class="word-row__text word-row__text--cols">${x.lvl ? html`<${LevelTag} lvl=${x.lvl} />` : html`<span class="found-row__icon"><${Icon} name="grid" size=${16} /></span>`}
-    <span class="word-row__body"><span class="t-label-17 word-row__word" lang=${x.group ? undefined : lang}>${x.title}</span>
-      ${x.sub && html`<span class="t-label-14 muted" lang=${x.own ? lang : undefined}>${x.sub}</span>`}
-      ${(x.more || x.group) && html`<span class="t-label-13 muted found-row__more">${x.group ? pn(x.group.items.length, x.group.type === 'irregular' ? 'verbs' : 'words') : x.more}</span>`}</span></span>
-  <span class="ib ib--grey found-row__go" style="--ib:40px"><${Icon} name="chevron-right" size=${18} /></span></span></button>`;
 
 // Строка слова с примерами (компонент Aura/Word row expand: Collapsed / Expanded) — экран 18.
 // onReturn — только у выученных слов: кнопка «Повернути у вивчення».
