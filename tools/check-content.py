@@ -187,6 +187,14 @@ for lang in sorted(os.listdir(CONTENT)):
                     warn(path, n, f'«{r.get("name")}»: vs и note_uk / note_ru заполняются вместе')
                 if r.get('vs') and r.get('vs').lower() not in (r.get('note_uk', '') + r.get('note_ru', '')).lower():
                     warn(path, n, f'«{r.get("name")}»: в пояснении не названо {r.get("vs")}')
+            elif 'more2' in head:   # латышские «3 формы» (25.12.2026): начальная форма, настоящее, прошедшее; сами формы сверяет tools/check-lv-forms.mjs
+                need = ['v1', 'v2', 'v3', 'more2', 'more3', 'uk', 'ru', 'en', 'level', 'hint'] + [f'ex{i}{x}' for i in (1, 2, 3) for x in ('', '_uk', '_ru', '_en')]
+                empty = [c for c in need if not r.get(c)]
+                if empty: warn(path, n, f'«{r.get("v1")}»: пустые колонки {", ".join(empty)}')
+                if (r.get('hint') == 'same') != (r.get('v2') == r.get('v3')): warn(path, n, f'«{r.get("v1")}»: подсказка «{r.get("hint")}» не подходит к формам')
+                if len([x for x in r.get('fakes', '').split(',') if x.strip()]) < 2: warn(path, n, f'«{r.get("v1")}»: в fakes нужно две выдуманные формы')
+                if any(len(re.findall(r'\[[^\]]+\]', r.get(f'ex{i}') or '')) != 1 for i in (1, 2, 3)): warn(path, n, f'«{r.get("v1")}»: в каждом примере выдели одну форму')
+                if not re.search(r'(^|\s)(vakar|agrāk|bērnībā|pirms|pagājuš\S*)(?=\s)', r.get('ex3') or '', re.I): warn(path, n, f'«{r.get("v1")}»: в примере с прошедшим нужно слово-подсказка — vakar, agrāk, pirms gada')
             elif 'v1' in head:
                 if not (r.get('v1') and r.get('v2') and r.get('v3')):
                     warn(path, n, 'нужны все три формы: v1, v2, v3')

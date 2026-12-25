@@ -6,6 +6,7 @@ import { ttsLang } from '../core/words.js';
 import { plain } from '../core/gap.js';
 import { learnedWords, mistakesOf } from '../core/quiz.js';
 import { breakdown, rightIn } from '../core/test-state.js';
+import { verbForms } from '../core/verbs.js';
 import { Screen, TopBar, Button, SpeakButton, LevelTag, Stat, Icon, cx, nb, asHead, asText } from '../ui/kit.js';
 import { Bar, tilesOf, tensesTile, topicsOf, openItem, useKeepScroll } from './topics.js';
 
@@ -34,7 +35,6 @@ const T = {
   left: { uk: 'залишилось', ru: 'осталось', en: 'left' },
   known: { uk: 'вивчено', ru: 'выучено', en: 'known words' },
 };
-const FORMS = [{ uk: 'Перша форма', ru: 'Первая форма', en: 'First form' }, { uk: 'Друга форма', ru: 'Вторая форма', en: 'Second form' }, { uk: 'Третя форма', ru: 'Третья форма', en: 'Third form' }];
 const FEW = 5;   // слов в списке сразу; остальные — «Показать ещё»
 
 // Кольцо 126 на фиолетовом: доля верных — мятная дуга
@@ -49,10 +49,10 @@ function Result({ r, n, title }) {
 
 // Плитка правила или формы: чем меньше верных, тем теплее цвет; без ошибок — мятная с галочкой
 const toneOf = (x) => (x.ok === x.t ? 'mint' : x.ok / x.t >= 0.8 ? 'lime' : x.ok / x.t >= 0.6 ? 'peach' : 'coral');
-function Part({ x, lang, onClick }) {
-  const bad = x.t - x.ok, body = html`<span class="tile__top">${x.w ? html`<${LevelTag} lvl=${x.lvl} size="white" />` : html`<span class="level-tag level-tag--white">${`V${x.form + 1}`}</span>`}
+function Part({ x, group, lang, onClick }) {
+  const bad = x.t - x.ok, form = !x.w && verbForms(group)[x.form], body = html`<span class="tile__top">${x.w ? html`<${LevelTag} lvl=${x.lvl} size="white" />` : html`<span class="level-tag level-tag--white">${form.tag}</span>`}
       ${(onClick || !bad) && html`<${Icon} name=${bad ? 'chevron-right' : 'check'} size=${18} />`}</span>
-    <span class="tile__text"><span class="tile__title" lang=${x.w ? lang : undefined}>${x.w ? nb(x.w) : L(FORMS[x.form])}</span><span class="t-label-13">${bad ? pn(bad, 'mistakes').replace('\u00a0', ' ') : L(T.clean)}</span><${Bar} share=${x.ok / x.t} /></span>`;
+    <span class="tile__text"><span class="tile__title" lang=${x.w ? lang : undefined}>${x.w ? nb(x.w) : L(form.name)}</span><span class="t-label-13">${bad ? pn(bad, 'mistakes').replace('\u00a0', ' ') : L(T.clean)}</span><${Bar} share=${x.ok / x.t} /></span>`;
   const cls = cx('tile part-tile', 'tile--' + toneOf(x));
   return onClick ? html`<button class=${cls} onClick=${onClick}>${body}</button>` : html`<div class=${cls}>${body}</div>`;
 }
@@ -89,7 +89,7 @@ export function DrillDone({ course, x, title, round, route, go: go0, onRestart, 
       <${Result} r=${r} n=${n} title=${L(pct >= 0.8 ? T.great : pct >= 0.5 ? T.good : T.tryMore)} />
       <div class="stats" style=${`grid-template-columns:repeat(${stats.length},1fr)`}>${stats.map((s) => html`<${Stat} key=${s.l} value=${s.v} label=${s.l} />`)}</div>
       ${parts && html`<div class="t-overline muted quiz-done__head" ...${asHead(2)}>${L(rules ? (parts.length > 1 ? T.byRule : T.oneRule) : T.byForm)}</div>
-        <div class=${cx('tiles part-tiles', !rules && 'part-tiles--3')}>${parts.map((p) => html`<${Part} key=${p.w || p.form} x=${p} lang=${lang} onClick=${rules && (() => open(p.w))} />`)}</div>`}
+        <div class=${cx('tiles part-tiles', !rules && 'part-tiles--3')}>${parts.map((p) => html`<${Part} key=${p.w || p.form} x=${p} group=${x.group} lang=${lang} onClick=${rules && (() => open(p.w))} />`)}</div>`}
       ${!parts && !miss.length && html`<div class="tile tile--mint part-tile part-tile--note"><span class="tile__top"><span class="tile__title">${L(T.clean)}</span><${Icon} name="check" size=${18} /></span><span class="t-label-13">${L(x.set === 'mistakes' ? T.twice : T.others)}</span></div>`}
       ${list.length > 0 && html`<div class="t-overline muted quiz-done__head" ...${asHead(2)}>${L(T.review)}</div>
         <div class="card quiz-review">${list.map((w) => html`<div key=${w.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17" lang=${lang}>${w.w}</span><${LevelTag} lvl=${w.lvl} /></div>

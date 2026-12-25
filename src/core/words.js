@@ -48,6 +48,20 @@ export function moveRenamed(course) {
   });
 }
 
+// Подборка сменила название (was в pack.js: «irregular-verbs» → «irregular», 25.12.2026) — просмотренные глаголы, ответы и ошибки переходят
+export function moveGroups(course) {
+  const p = progress(course.id);
+  for (const g of course.groupList.filter((x) => x.was)) {
+    const old = p.groups[g.was], from = g.was + '/', keys = [p.tested, p.mistakes].map((o) => Object.keys(o).filter((k) => k.startsWith(from)));
+    if (!old && !keys.flat().length) continue;
+    update(() => {
+      for (const [id, at] of Object.entries((old && old.seen) || {})) if (!p.verbs[id]) p.verbs[id] = { seen: at };
+      [p.tested, p.mistakes].forEach((o, i) => keys[i].forEach((k) => { const to = `${g.id}/${k.slice(from.length)}`; if (!(to in o)) o[to] = o[k]; delete o[k]; }));
+      delete p.groups[g.was]; delete p.best[g.was]; delete p.last[g.was]; delete p.test[g.was];
+    });
+  }
+}
+
 // «Повернути у вивчення»: выученное слово снова в «Важкі» и попадёт в занятие, если выбрать «Важкі»
 export function returnToLearning(course, id, now = Date.now()) {
   update(() => {

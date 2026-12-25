@@ -599,6 +599,8 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
 // pre — метка перед предложением: серая V1 / V2 / V3 с чёрным текстом, размер как у меток форм (решение дизайнера, 29.11.2026;
 // было «V1 · » тем же шрифтом, 25.11.2026)
 // gram — показывать ссылку «Граматика» (только в занятии: новое слово и повторение — решение дизайнера, 04.12.2026)
+// Метка формы глагола: V1–V3, у латышского — inf., tag., pag. (25.12.2026): у слов ширина одна, чтобы текст рядом стоял ровно
+export const FormTag = ({ tag, cls = 'verb-form__tag' }) => html`<span class=${cx(cls, 't-label-11', !/\d/.test(tag) && 'is-word')}>${tag}</span>`;
 export function Example({ ex, hl, pre, gram, alt }) {
   const w = useWordTip(L(ex));
   // предложение — 18 / 24 Medium (было 16 / 22). Кнопки озвучки предложения нет (с 06.12.2026; была с 04.12.2026):
@@ -610,7 +612,7 @@ export function Example({ ex, hl, pre, gram, alt }) {
   const sentAlt = alt ? html`${sent}<div class="example__line example__alt"><div ...${line(alt)}><${Mark} text=${alt} hl=${hl} tap active=${w.active} onTap=${w.onTap} /></div></div>` : sent;
   return pre
   // с меткой: метка слева, предложение и перевод — одной колонкой, выровнены по левому краю текста (решение дизайнера, 29.11.2026)
-  ? html`<div class="example example--tagged" ref=${w.box}><span class="example__tag t-label-11">${pre}</span><div class="example__body">
+  ? html`<div class="example example--tagged" ref=${w.box}><${FormTag} tag=${pre} cls="example__tag" /><div class="example__body">
       ${sentAlt}${tr}${gram && html`<${GramLink} ex=${ex} />`}</div>${w.view}</div>`
   : html`<div class="example" ref=${w.box}>${sentAlt}
   ${tr}${gram && html`<${GramLink} ex=${ex} />`}${w.view}</div>`;

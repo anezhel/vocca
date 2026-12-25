@@ -6,7 +6,7 @@ import { GROUP_TYPES } from './groups/index.js';
 import { getState, subscribe, update, progress } from './core/store.js';
 import { setBusy } from './core/refresh.js';
 import { dayKey } from './core/dates.js';
-import { moveRenamed } from './core/words.js';
+import { moveRenamed, moveGroups } from './core/words.js';
 import { tts } from './core/tts.js';
 import { initHaptics } from './core/haptics.js';
 import { setUiLang, t } from './i18n/index.js';
@@ -105,7 +105,7 @@ export function App() {
     });
   };
   useEffect(fetchCourse, [course.id, variant]);
-  useEffect(() => { if (course.loaded) moveRenamed(course); }, [course.id, loading, s.restored]);
+  useEffect(() => { if (course.loaded) { moveRenamed(course); moveGroups(course); } }, [course.id, loading, s.restored]);
 
   const [stack, setStack] = useState(() => [{ name: s.onboarded && s.course ? 'today' : 'welcome', n: 0 }]);
   const [msg, setMsg] = useState(null);

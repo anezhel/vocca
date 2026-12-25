@@ -1,4 +1,5 @@
 // Тип группы «irregular»: неправильные глаголы. Глаголы учатся только здесь, в ежедневное занятие не попадают.
+// У латышского (25.12.2026) те же экраны: метки, названия групп и спряжение — в pack.js (forms, kinds, conj), лица и времена — content/lv/forms.js.
 // 12  — тест на 150 заданий, лента групп («Усі форми однакові», «2 форми однакові», «3 форми різні») и глаголы с ошибками (25.12.2026).
 // 12b — карточки глаголов одной сложности (вид — 3.13 из Figma v2, см. VerbCard): «Далі», по CONFIG.verbSessionSize за заход, в конце итог (done.js).
 // Тест по формам — общий: src/screens/drill.js, предложения с пропуском собирает src/core/quiz.js (24.12.2026).
@@ -9,7 +10,7 @@ import { t, L, pn } from '../i18n/index.js';
 import { update, progress, getState } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, FormTag, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang } from '../ui/kit.js';
 import { GroupDone } from './done.js';
 import { TestButton } from '../ui/test-button.js';
 import { mistakesOf } from '../core/quiz.js';
@@ -17,19 +18,26 @@ import { rightIn } from '../core/test-state.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { addIrregular } from '../core/forms.js';
+import { verbForms } from '../core/verbs.js';
 
 const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 const kindOf = (v) => (norm(v.v1) === norm(v.v2) && norm(v.v2) === norm(v.v3) ? 'same'
   : norm(v.v2) === norm(v.v3) || norm(v.v1) === norm(v.v3) || norm(v.v1) === norm(v.v2) ? 'two' : 'diff');
 const KINDS = ['same', 'two', 'diff'];
 
-function load(rows) {
+const HINTED = { same: 'same', long: 'two' };   // латышские: одинаковые формы, глаголы на -ēt, -īt, -āt, остальные
+function load(rows, g, course) {
   return rows.filter((r) => r.v1 && r.v2 && r.v3).map((r) => {
     const v = { id: r.v1, v1: r.v1, v2: r.v2, v3: r.v3, ipa: [r.ipa1 || '', r.ipa2 || '', r.ipa3 || ''], lvl: r.level || 'A2', hint: r.hint || '',
       tr: tr3(r), fakes: fakesOf(r.fakes),
       note: tr3(r, 'note'),
       ex: [1, 2, 3].map((i) => tri(r, 'ex' + i)).filter((x) => x && x.en) };
-    v.kind = kindOf(v);
+    v.tags = verbForms(g).map((f) => f.tag);
+    if (g.forms) {   // solo — только в третьем лице: vajag, līst; show — «es eju», под ней more — «tu ej, viņš iet»
+      const solo = !/^tu /.test(r.more2);
+      return Object.assign(v, { kind: HINTED[r.hint] || 'diff', F: course.forms.formsOf(r.v1, 'verb'), solo, show: [r.v1, ...[r.v2, r.v3].map((x) => (solo ? x : 'es ' + x))], more: ['', r.more2, r.more3], conj: r.conj });
+    }
+    v.kind = kindOf(v); v.show = [r.v1, r.v2, r.v3];
     addIrregular(r.v1, ...[r.v2, r.v3].map((f) => f.split('/').map((x) => x.trim()).filter(Boolean)));   // go → went, gone — для выделения в примерах и для теста
     return v;
   });
@@ -54,6 +62,7 @@ function stats(course, g) {
 // Линия внизу карточки — глаголы группы, на которые в тесте отвечено верно (25.12.2026; раньше — просмотренные карточки).
 // Ошибка убирает глагол из линии, пока он в «Стоит повторить».
 const SAMPLE = { same: 'put', two: 'have', diff: 'go' };
+const kindName = (g, kind) => (g.kinds ? L(g.kinds[kind].title) : t('verbs.' + kind)), sampleOf = (g, kind) => (g.kinds ? g.kinds[kind].sample : SAMPLE[kind]);
 const blocksOf = (v) => [v.v1, v.v2, v.v3].reduce((l, w, k) => { const b = l[l.length - 1]; if (b && b[0].w === w) b.push({ w, k }); else l.push([{ w, k }]); return l; }, []);
 function Home({ course, group, route, go, back }) {
   const right = (list) => rightIn(course, group, list);
@@ -65,11 +74,11 @@ function Home({ course, group, route, go, back }) {
     <div class="verbs-head"><${Title} main=${L(group.title)} /><p class="t-label-16-regular muted">${`${pn(group.items.length, 'verbs')} · ${t('verbs.right', { n: right(group.items) })}`}</p></div>
     <${TestButton} course=${course} x=${{ group }} go=${go} />
     <div class="rail" ref=${ref} onScroll=${(e) => { route.x = e.currentTarget.scrollLeft; }}>${KINDS.map((kind) => {
-      const list = group.items.filter((v) => v.kind === kind), ex = list.find((v) => v.id === SAMPLE[kind]) || list[0], n = right(list);
+      const list = group.items.filter((v) => v.kind === kind), ex = list.find((v) => v.id === sampleOf(group, kind)) || list[0], n = right(list);
       if (!ex) return null;
       return html`<button key=${kind} class="verb-tile" onClick=${() => go('verbs', { group: group.id, kind, size: route.size })}>
-        <span class="verb-tile__top"><span class="t-title-l">${t('verbs.' + kind)}</span><${Icon} name="arrow-right" size=${20} /></span>
-        <span class="verb-tile__forms" aria-hidden="true">${blocksOf(ex).map((b) => html`<span class="verb-tile__block" style=${`flex-grow:${b.length}`}>${b.map(({ w, k }) => html`<span class="verb-tile__form"><span class="verb-form__tag t-label-11">${`V${k + 1}`}</span><span class="t-word-m" lang=${lang}>${w}</span></span>`)}</span>`)}</span>
+        <span class="verb-tile__top"><span class="t-title-l">${kindName(group, kind)}</span><${Icon} name="arrow-right" size=${20} /></span>
+        <span class="verb-tile__forms" aria-hidden="true">${blocksOf(ex).map((b) => html`<span class="verb-tile__block" style=${`flex-grow:${b.length}`}>${b.map(({ w, k }) => html`<span class="verb-tile__form"><${FormTag} tag=${ex.tags[k]} /><span class="t-word-m" lang=${lang}>${w}</span></span>`)}</span>`)}</span>
         <span class="verb-tile__foot"><span class="meter"><i style=${`width:${(n / list.length) * 100}%`}></i></span><span class="t-label-14">${`${n} / ${list.length}`}</span></span>
       </button>`;
     })}</div>
@@ -88,21 +97,22 @@ function Home({ course, group, route, go, back }) {
 // В компактной карточке форм (compact) примеров нет; на 3.13 они по-прежнему под каждой формой.
 // С 06.12.2026 (просьба дизайнера) «Приклади» — подпись над карточкой, в карточке — «3 форми дієслова».
 export const VerbExamplesCard = ({ v, gram }) => html`<div class="card card--lesson"><${Overline} h=${3}>${t('lesson.formsLink')}</${Overline}>
-  <div class="examples">${v.ex.map((ex, i) => html`<${Example} ex=${ex} pre=${'V' + (i + 1)} hl=${(v['v' + (i + 1)] || '').split(' / ')} gram=${gram} />`)}</div></div>`;
+  <div class="examples">${v.ex.map((ex, i) => html`<${Example} ex=${ex} pre=${v.tags[i]} hl=${(v['v' + (i + 1)] || '').split(' / ')} gram=${gram} />`)}</div></div>`;
 export const VerbExamples = ({ v, gram }) => html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><${VerbExamplesCard} v=${v} gram=${gram} /></div>`;
 
 export function VerbCard({ v, lang, compact, tr }) {
-  const form = (n) => v['v' + n];
+  const form = (n) => v.show[n - 1], more = (n) => (v.more && v.more[n - 1]) || '';
   // compact (занятие, 2.3b): одна белая карточка, формы через линию — как синонимы (25.11.2026); на 3.13 — три карточки
   return html`<div class=${cx('verb-forms', compact && 'card verb-forms--compact')}>${[1, 2, 3].map((n) => {
     const ex = v.ex[n - 1];
     return html`<div key=${n} class=${cx('verb-form', !compact && 'card')}>
       <div class="verb-form__head">
-        <span class="verb-form__tag t-label-11">${'V' + n}</span>
+        <${FormTag} tag=${v.tags[n - 1]} />
         <div class="verb-form__text"><div class="t-word-m" lang=${lang}>${form(n)}</div>
           ${v.ipa[n - 1] && html`<div class="t-label-14 muted" aria-hidden="true">/${v.ipa[n - 1]}/</div>`}
+          ${more(n) && html`<div class="t-label-14 muted" lang=${lang}>${more(n)}</div>`}
           ${n === 1 && (!compact || tr) && v.tr && html`<div class="t-label-14 muted tr">${L(v.tr)}</div>`}</div>
-        <${SpeakButton} text=${form(n).replace(' / ', ', ')} lang=${lang} />
+        <${SpeakButton} text=${[form(n).replace(' / ', ', '), more(n)].filter(Boolean).join(', ')} lang=${lang} />
       </div>
       ${ex && !compact && html`<div class="verb-ex__box"><div class="t-body-16-medium"><${Mark} text=${ex.en} hl=${form(n).split(' / ')} /></div>
         <div class="t-label-14 muted tr">${L(ex)}</div></div>`}
@@ -115,13 +125,13 @@ export function VerbCard({ v, lang, compact, tr }) {
 // С 25.11.2026 (макет 3.13 дизайнера) сверху — карточка самого слова, как в занятии: уровень, на котором слово учится
 // (из words.tsv), «НЕПРАВИЛЬНЕ ДІЄСЛОВО», слово Word/XL, транскрипция, озвучка, перевод Translation/M; поэтому у V1 перевода нет.
 const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
-function VerbForms({ course, v, lang }) {
+function VerbForms({ course, group, v, lang }) {
   const word = v.v1.split(' / ')[0];
   // уровень — как у слова в words.tsv (там его и учат); нет в words.tsv (be, burst, arise… — 15 глаголов) — уровень из таблицы глаголов
   const lvl = (course.byText && course.byText.get(word.toLowerCase()) || {}).lvl || v.lvl;
   return html`<div class="verb-stack verb-stack--12">
     <div class="card word-main">
-      <div class="word-main__top"><${LevelTag} lvl=${lvl} size="m" /><${Overline} h=${0}>${t('verbs.irregular')}</${Overline}></div>
+      <div class="word-main__top"><${LevelTag} lvl=${lvl} size="m" /><${Overline} h=${0}>${group.conj ? L(group.conj[v.conj]) : t('verbs.irregular')}</${Overline}></div>
       <div class="new-head"><div class="new-head__text">
         <${BigWord} text=${cap(word)} h=${1} lang=${lang} />
         ${v.ipa[0] && html`<div class="t-label-16-regular muted" aria-hidden="true">/${v.ipa[0]}/</div>`}</div>
@@ -147,7 +157,7 @@ function VerbCards({ course, group, route, back, toast }) {
   const list = queue.slice(start, start + N);
   const left = Math.max(0, queue.length - start - list.length);
   const v = list[pos];
-  const kindTitle = t('verbs.' + kind);
+  const kindTitle = kindName(group, kind);
   const [far, setFar] = useState(0);
   const [enter, setEnter] = useState(null);
   const step = (p, dir) => { setPos(p); setEnter(dir); scrollTo(0, 0); };
@@ -171,7 +181,7 @@ function VerbCards({ course, group, route, back, toast }) {
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, [v.v1.split(' / ')[0]])); }}   /* остаёмся на глаголе (21.12.2026) */ />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
     <${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound eye />
-    <${VerbForms} course=${course} v=${v} lang=${lang} />
+    <${VerbForms} course=${course} group=${group} v=${v} lang=${lang} />
   </${Screen}>`;
 }
 
@@ -186,8 +196,8 @@ function queue(course, g, review) {
 }
 function markSeen(course, g, v) { update(() => { const cs = cards(course); cs[v.id] = { ...(cs[v.id] || {}), seen: Date.now() }; }); }
 function progressOf(course, g) { const cs = cards(course); return { seen: g.items.filter((v) => seen(cs[v.id])).length, total: g.items.length }; }
-function Item({ course, item }) {
-  return html`<${VerbForms} course=${course} v=${item} lang=${ttsLang(course)} />`;
+function Item({ course, group, item }) {
+  return html`<${VerbForms} course=${course} group=${group} v=${item} lang=${ttsLang(course)} />`;
 }
 
 function GroupScreen(props) {
