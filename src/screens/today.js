@@ -1,6 +1,6 @@
 // Экран 2.1 «Практика» (вкладка; до 18.11.2026 — «Сьогодні»): сколько слов пройдено сегодня и минут, цель на день,
 // три плитки (дні поспіль · вивчено слів · % курсу), «Вчити слова» → 2.2 «Що тренуємо», «Добірки слів» / «Граматика» — плитки или ленты (topics.js),
-// карточка «Статистика» — доля выученных слов по уровням (stats.js; в «Ленте» — отдельная вкладка).
+// карточка «Прогресс» — доля выученных слов по уровням, открывает страницу «Прогресс» (stats.js; в «Ленте» это отдельная вкладка).
 import { html, useState, useEffect } from '../../lib/preact-htm.js';
 import { feature } from '../config.js';
 import { t, plural, pn, num } from '../i18n/index.js';
@@ -59,7 +59,7 @@ export function Today({ course, go, route = {} }) {
         .map((r) => (kind === 'list' ? html`<${PracticeList} key=${r.section} ...${r} course=${course} go=${open} mem=${view.list} onChange=${() => force((x) => x + 1)} />`
           : html`<${Row} key=${r.section} ...${r} onClick=${() => open('topics', { section: r.section })} />`))}
       ${hasTenses && html`<${Row} icon="clock" tone="pink" title=${t('today.tenses')} sub=${tensesSub} onClick=${() => openTenses(course, open)} />`}</div>`}
-    ${/* в «Ленте» статистика — на своей вкладке (24.12.2026) */ kind !== 'lenta' && html`<${LevelStats} course=${course} title=${t('today.stats')} />`}
+    ${/* в «Ленте» статистика — на своей вкладке (24.12.2026) */ kind !== 'lenta' && html`<${LevelStats} course=${course} title=${t('today.stats')} onOpen=${() => open('stats')} />`}
   </${Screen}>`;
 }
 

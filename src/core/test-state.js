@@ -6,6 +6,7 @@ import { ROUND, TEST } from './gap.js';
 import { drillable, asks } from './quiz-groups.js';
 import { testsOf, askRule, inGrammar } from './quiz.js';
 import { verbById, VERB_TEST } from './verbs.js';
+import { LEVELS } from '../content/index.js';
 
 export const testId = ({ set, topic, group }) => (topic ? 'g:' + topic.id : set || (group && group.id));
 export function testSize(course, { topic, group }) {
@@ -55,4 +56,31 @@ export function noteRule(course, topic, q, ok, only) {
   const id = 'g:' + topic.id, old = progress(course.id).wrong[id] || [], has = old.includes(q.id);
   if (ok ? !has || only : has) return;
   update(() => { const { wrong } = progress(course.id); if (!ok) wrong[id] = [...old, q.id]; else if (old.length > 1) wrong[id] = old.filter((x) => x !== q.id); else delete wrong[id]; });
+}
+
+// ── Для «Прогресса» (25.12.2026) ──
+// Все тесты вместе: сколько отвечено и сколько из этого верно. У начатого — пройденная часть, иначе последний результат. «Выученные» и «Мои ошибки» не в счёт: там те же слова
+export function allTests(course) {
+  const { last, test } = progress(course.id), out = { ok: 0, t: 0 };
+  for (const id of new Set([...Object.keys(last), ...Object.keys(test)])) {
+    if (id === 'learned' || id === 'mistakes') continue;
+    const on = test[id] && test[id].marks, l = last[id];
+    if (on && on.length) { out.ok += on.filter(Boolean).length; out.t += on.length; } else if (l) { out.ok += l.n; out.t += l.t; }
+  }
+  return out;
+}
+// Слабые места: правила и подборки, где больше всего неисправленных ошибок. Слова курса («w:…») сюда не входят, они в «Моих ошибках».
+// Ошибка по грамматике хранится как «правило|предложение», по подборке — «подборка/экран»
+export function weakSpots(course, limit = 3) {
+  const { wrong, mistakes } = progress(course.id), by = new Map();
+  const add = (key, x, lvl) => { const y = by.get(key) || { ...x, n: 0, lvl }; y.n++; if (LEVELS.indexOf(lvl) < LEVELS.indexOf(y.lvl)) y.lvl = lvl; by.set(key, y); };
+  for (const id of Object.values(wrong).flat()) {
+    const name = id.split('|')[0], g = course.groupList.find((y) => y.type === 'rule' && y.items.some((i) => i.name === name));
+    if (g) { const rule = g.items.find((i) => i.name === name); add('r:' + name, { g, rule }, rule.lvl); }
+  }
+  for (const id of Object.keys(mistakes)) {
+    const at = id.indexOf('/'), g = !id.startsWith('w:') && at > 0 && course.groupList.find((y) => y.id === id.slice(0, at));
+    if (g) add('g:' + g.id, { g }, (g.items.find((i) => i.id === id.slice(at + 1)) || {}).lvl);
+  }
+  return [...by.values()].sort((a, b) => b.n - a.n).slice(0, limit);
 }
