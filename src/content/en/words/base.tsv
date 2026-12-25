@@ -1,4 +1,4 @@
-# ffc035588d
+# 4f59c1d715
 word	ipa	pos	level	topic	example	example2	example3	def	example4
 hello	həˈloʊ	int	A1	communication	[Hello], my name is Anna.				
 thanks	θæŋks	int	A1	communication	[Thanks] for your help.				
@@ -605,7 +605,7 @@ south	saʊθ	noun	A2	city	The [south] of the country is warmer than the north.
 become	bɪˈkʌm	verb	A2	actions	She's going to [become] a doctor.				
 during	ˈdʊrɪŋ	prep	A2	time	You mustn't use your phone [during] the exam.				
 true	truː	adj	A2	qualities	We know the story is [true].				
-lost	lɔːst	adj	A2	city	He has [lost] his wallet.	If we feel [lost], we will ask someone for help.			
+lost	lɔːst	adj	A2	city	We have found your [lost] keys.	If we feel [lost], we will ask someone for help.			
 university	ˌjuːnəˈvɜːrsəti	noun	A2	study	My sister is going to study at [university].				
 history	ˈhɪstəri	noun	A2	study	[History] is my favorite subject at school.				
 each	iːtʃ	det	A2	basics	[Each] student has to bring a book.				
@@ -806,7 +806,7 @@ grow	ɡroʊ	verb	A2	actions	Kids [grow] so quickly!	We're going to [grow] tomato
 plant	plænt	noun	A2	nature	You should water the [plants] every day.	We'll [plant] some trees in spring.			
 carry	ˈkæri	verb	A2	actions	Don't worry, I'll [carry] your bag.				
 block	blɑːk	noun	A2	city	If you walk two [blocks], you'll see the station.				
-broken	ˈbroʊkən	adj	A2	health	Someone has [broken] the chair.				
+broken	ˈbroʊkən	adj	A2	health	We have bought a [broken] lamp.				
 meaning	ˈmiːnɪŋ	noun	A2	study	Have you found the [meaning] of this word?				
 catch	kætʃ	verb	A2	actions	He [catches] the ball easily.	If we run, we'll [catch] the train.			
 queen	kwiːn	noun	A2	people	She was the most famous [queen] in history.				
@@ -3490,7 +3490,7 @@ continuous	kənˈtɪnjuəs	adj	B1	time	The rain has been [continuous], and the r
 contrast	ˈkɑːntræst	noun	B1	qualities	There is a big [contrast] between the north and the south, which surprises tourists.				
 cottage	ˈkɑːtɪdʒ	noun	B1	home	If we had a [cottage] by the lake, we would go there every weekend.				
 countryside	ˈkʌntrisaɪd	noun	B1	nature	They used to spend summers in the [countryside].				
-covered	ˈkʌvərd	adj	B1	qualities	By morning, snow had [covered] the whole town.				
+covered	ˈkʌvərd	adj	B1	qualities	We had never seen mountains [covered] in snow.				
 cultural	ˈkʌltʃərəl	adj	B1	leisure	It's a city that has a rich [cultural] life.				
 curtain	ˈkɜːrtən	noun	B1	home	You'd better close the [curtains] — the sun is strong.				
 decade	ˈdekeɪd	noun	B1	time	They've been living here for a [decade].				
@@ -4314,7 +4314,7 @@ transmit	trænzˈmɪt	verb	B2	tech	The virus must have been [transmitted] throug
 transportation	ˌtrænspərˈteɪʃən	noun	B2	travel	We wish public [transportation] were cheaper.				
 treasure	ˈtreʒər	noun	B2	leisure	If only we could find the [treasure]!				
 tribe	traɪb	noun	B2	people	The [tribe], whose members live by the river, fish every day.				
-trillion	ˈtrɪljən	number	B2	basics	The more the country borrows, the closer the debt gets to a [trillion].				
+trillion	ˈtrɪljən	num	B2	basics	The more the country borrows, the closer the debt gets to a [trillion].				
 troop	truːp	noun	B2	people	The [troops] had been marching for two days.				
 tropical	ˈtrɑːpɪkəl	adj	B2	nature	We'd rather spend the winter on a [tropical] island.				
 truly	ˈtruːli	adv	B2	feelings	We [truly] wish we had come.				
@@ -4356,19 +4356,19 @@ wire	ˈwaɪər	noun	B2	tech	We got the [wires] hidden behind the wall.
 workforce	ˈwɜːrkfɔːrs	noun	B2	work	By 2030, the [workforce] will have doubled.				
 worm	wɜːrm	noun	B2	nature	The kids are used to finding [worms] in the garden.				
 zone	zoʊn	noun	B2	basics	They wish they hadn't parked in the no-parking [zone].				
-thirteen	ˌθɜːrˈtiːn	number	A1	basics	Our son is [thirteen].				
-fourteen	ˌfɔːrˈtiːn	number	A1	basics	There are [fourteen] people in the group.				
-fifteen	ˌfɪfˈtiːn	number	A1	basics	The bus comes every [fifteen] minutes.				
-sixteen	ˌsɪksˈtiːn	number	A1	basics	She is [sixteen] years old.				
-seventeen	ˌsevənˈtiːn	number	A1	basics	There are [seventeen] students in the class.				
-eighteen	ˌeɪˈtiːn	number	A1	basics	You can drive at [eighteen].				
-nineteen	ˌnaɪnˈtiːn	number	A1	basics	The ticket costs [nineteen] dollars.				
-sixty	ˈsɪksti	number	A1	basics	An hour has [sixty] minutes.				
-seventy	ˈsevənti	number	A1	basics	Grandpa is [seventy].				
-eighty	ˈeɪti	number	A1	basics	The book has [eighty] pages.				
-ninety	ˈnaɪnti	number	A1	basics	The flight takes [ninety] minutes.				
-fourth	fɔːrθ	number	A1	basics	They live on the [fourth] floor.				
-fifth	fɪfθ	number	A1	basics	It's our [fifth] visit to Paris.				
+thirteen	ˌθɜːrˈtiːn	num	A1	basics	Our son is [thirteen].				
+fourteen	ˌfɔːrˈtiːn	num	A1	basics	There are [fourteen] people in the group.				
+fifteen	ˌfɪfˈtiːn	num	A1	basics	The bus comes every [fifteen] minutes.				
+sixteen	ˌsɪksˈtiːn	num	A1	basics	She is [sixteen] years old.				
+seventeen	ˌsevənˈtiːn	num	A1	basics	There are [seventeen] students in the class.				
+eighteen	ˌeɪˈtiːn	num	A1	basics	You can drive at [eighteen].				
+nineteen	ˌnaɪnˈtiːn	num	A1	basics	The ticket costs [nineteen] dollars.				
+sixty	ˈsɪksti	num	A1	basics	An hour has [sixty] minutes.				
+seventy	ˈsevənti	num	A1	basics	Grandpa is [seventy].				
+eighty	ˈeɪti	num	A1	basics	The book has [eighty] pages.				
+ninety	ˈnaɪnti	num	A1	basics	The flight takes [ninety] minutes.				
+fourth	fɔːrθ	num	A1	basics	They live on the [fourth] floor.				
+fifth	fɪfθ	num	A1	basics	It's our [fifth] visit to Paris.				
 action	ˈækʃən	noun	A1	actions	It's time for [action].				
 activity	ækˈtɪvəti	noun	A1	leisure	The hotel has [activities] for kids.				
 air	er	noun	A1	nature	Let's get some fresh [air].				

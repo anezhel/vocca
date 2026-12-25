@@ -20,14 +20,19 @@ export const marks = (en) => [...(en || '').matchAll(/\[([^\]]+)\]/g)];
 // Вырезать из предложения кусок from…to. Пропуск в начале предложения — варианты тоже с большой буквы (up)
 export function cut(en, from, to, right) {
   const before = plain(en.slice(0, from)), start = /(^|[.!?…]\s+|—\s+|“)$/.test(before) && right !== low(right);
-  return { sentence: before + GAP + plain(en.slice(to)), right, up: start ? (s) => s.charAt(0).toUpperCase() + s.slice(1) : (s) => s };
+  return { sentence: before + GAP + plain(en.slice(to)), right, an: (/(?:^|\s)(an?) $/i.exec(before) || [])[1], up: start ? (s) => s.charAt(0).toUpperCase() + s.slice(1) : (s) => s };
 }
+// «an ___» — варианты тоже с гласной, иначе ответ видно по артиклю (25.12.2026): an hour, но a union, a one-way ticket
+const vowel = (s) => /^([aeiou]|hour|hono|honest|heir|x-)/i.test(s) && !/^(uni[^dmn]|unan|us[aeu]|ut[eio]|ura|uri|ubi|eu|on(c?e)\b)/i.test(s);
 export const whole = (e) => { const ms = marks(e.en); return ms.length === 1 ? cut(e.en, ms[0].index, ms[0].index + ms[0][0].length, ms[0][1]) : null; };
 
 // ── Похожие значения: такой вариант тоже был бы верным ──
 const bits = (s) => low((s || '').replace(/\([^)]*\)/g, '')).split(/[;,/]/).map((x) => x.trim()).filter(Boolean);
 // в английском интерфейсе сравниваем и английские переводы (латышский курс)
 export const near = (a, b) => !!a && !!b && (uiLang() === 'en' ? ['uk', 'ru', 'en'] : ['uk', 'ru']).some((l) => { const x = bits(a[l]); return bits(b[l]).some((y) => x.includes(y)); });
+// Перевод варианта уже есть в переводе предложения: «Я так рад!» — кроме happy подошло бы и glad
+const line = (s) => ` ${low(s).replace(/[^\p{L}\d]+/gu, ' ')} `;
+export const said = (o, e) => !!o.tr && ['uk', 'ru'].some((l) => { const s = e[l] && line(e[l]); return s && bits(o.tr[l]).some((b) => s.includes(b.length > 4 ? line(b).slice(0, -3) : line(b))); });
 // слово → слова, с которыми оно стоит на одном экране подборки (синонимы, похожие…)
 const links = (course) => memo(course, 'links', () => {
   const m = new Map();
@@ -55,22 +60,32 @@ export function byLevel(course, items, need = ROUND) {
 
 // ── Варианты ──
 const listed = (course, w) => (course.byText.get(low(w)) || {}).pos;
-// Часть речи в этом значении — по переводу: check — и «чек», и «проверять», flat — и «плоский», и «квартира»
-const first = (s) => (s || '').replace(/\([^)]*\)/g, '').split(/[;,/]/)[0].trim().split(' ')[0];
-export function posOf(course, x) {
-  const pos = listed(course, x.w) || x.pos, tr = x.tr || {}, ru = first(tr.ru), uk = first(tr.uk);
-  if (pos && !/^(noun|verb|adj)$/.test(pos) || !ru) return pos;
-  if (/(ть|ти|чь)(ся|сь)?$/.test(ru) && /ти(ся|сь)?$/.test(uk) && ru !== 'дети') return 'verb';
-  if (!pos) return /(ый|ий|ой|ые|ие)$/.test(ru) ? 'adj' : undefined;
-  return pos === 'verb' || (pos === 'adj' && !/(ый|ий|ой|ая|яя|ое|ее|ые|ие|ен|на|но|ны)$/.test(ru)) ? 'noun' : pos;
+export const mainly = (course, w, pos) => !listed(course, w) || listed(course, w) === pos;   // home — прежде всего «дом», а не «отечественный»: такой вариант сбивает
+// Часть речи, которую не подскажет перевод: also.js → pos
+const told = (course) => memo(course, 'told', () => new Map(Object.entries((course.also || {}).pos || {}).flatMap(([p, ws]) => ws.split(' ').map((w) => [w, p]))));
+// Часть речи в этом значении: у слова курса — своя, у слова подборки — по переводу. light — и «свет», и «светлый», check — и «чек», и «проверять»,
+// flat — и «плоский», и «квартира». base — часть речи первого слова экрана: у синонимов и антонимов она общая (cross «сердитый» — как angry)
+const head = (s) => (s || '').replace(/\([^)]*\)/g, '').split(/[;,/]/)[0].trim().replace(/^не /, '').split(' ');
+export function posOf(course, x, base) {
+  const ready = x.pos || told(course).get(low(x.w)); if (ready) return ready;
+  const d = course.byText.get(low(x.w)), was = d && d.pos, tr = x.tr || {}, ru = head(tr.ru), uk = head(tr.uk), end = ru.at(-1), endUk = uk.at(-1);
+  if (d && (!ru[0] || head(d.tr.ru).join(' ') === ru.join(' ') || head(d.tr.uk).join(' ') === uk.join(' ') || !/^(noun|verb|adj|adv|prep)$/.test(was))) return was;
+  if (base) return base;
+  if (!/^(adv|prep)$/.test(was) && /(ть|ти|чь)(ся|сь)?$/.test(ru[0]) && /ти(ся|сь)?$/.test(uk[0]) && !/^(дети|мать)$/.test(ru[0])) return 'verb';
+  if (/(ый|ий|ой)(ся)?$/.test(end) && (/(ий|ій)$/.test(endUk) || uk[0] === 'що')) return 'adj';
+  if (was === 'adj') return ru.length > 1 || /([иі]й|о|ен|на|ны|ая|ое|ее|ые|ие)$/.test(end) || /[иі]й$/.test(endUk) ? 'adj' : 'noun';
+  if (was) return was === 'verb' ? 'noun' : was;   // win — «выигрыш»
+  return !ru[0] || x.w.includes(' ') ? undefined : /ly$/.test(x.w) ? 'adv' : /(able|ible|ful|less|ous|ive|ish)$/.test(x.w) ? 'adj' : 'noun';
 }
+// Тема слова (колонка topic): варианты из той же темы похожи на ответ — вход, лестница, окно. В другом значении слова тема не та
+export const topicOf = (course, w, pos) => { const d = course.byText.get(low(w)); return d && d.pos === pos ? d.topic : ''; };
 const size = (s) => s.split(' ').length;
-const close = (a, b) => Math.abs(LEVELS.indexOf(a || 'B1') - LEVELS.indexOf(b || 'B1')) <= 1;
+export const close = (a, b) => Math.abs(LEVELS.indexOf(a || 'B1') - LEVELS.indexOf(b || 'B1')) <= 1;
 
 // Формы слов из их примеров: company → [companies], galds → [galdā]
 const seen = (course) => memo(course, 'forms', () => course.words.flatMap((w) => w.ex.map(whole).filter(Boolean).map((c) => {
   const form = w.w === low(w.w) ? c.right.charAt(0).toLowerCase() + c.right.slice(1) : c.right;
-  return { w: w.w, tr: w.tr, lvl: w.lvl, pos: w.pos, form, base: low(form) === low(w.w), kind: course.inflected ? null : kindOf(w.w, form) };
+  return { w: w.w, tr: w.tr, lvl: w.lvl, pos: w.pos, topic: w.topic, form, base: low(form) === low(w.w), kind: course.inflected ? null : kindOf(w.w, form) };
 })));
 const VERB = new Set(['ing', 'past', 'pp', 'done']);
 const seenAs = (course) => memo(course, 'formOf', () => new Map(seen(course).filter((z) => z.kind).reverse().map((z) => [z.kind + ' ' + low(z.w), z.form])));   // 'plural company' → companies
@@ -89,25 +104,29 @@ export const verbal = (course, w) => { const v = low(w).split(' ')[0]; return w.
 // list — слова, fit(o) — точно не подойдёт к предложению, form(o) — форма, tests — от самых похожих слов к любым
 export function* take(list, fit, form, tests = [() => true]) { const all = shuffle(list); for (const f of tests) for (const o of all) if (f(o) && fit(o)) yield { w: o.w, tr: o.tr, lvl: o.lvl, form: form(o) }; }
 export function* chain(...lists) { for (const l of lists) yield* l; }
-// Слова курса той же части речи в той же форме, что ответ: сначала самые похожие — близкий уровень, столько же слов
+// Слова курса той же части речи в той же форме, что ответ: сначала самые похожие — та же тема, близкий уровень, столько же слов
 const VERBAL = /^(would|excuse|bless|see|never)\b/;   // would like, excuse me — по лицам и временам не изменяем
 export function* spare(course, x, right, fit) {
   const kind = course.inflected ? null : kindOf(x.w, right), pos = VERB.has(kind) && listed(course, x.w) !== 'phr' ? 'verb' : posOf(course, x), level = (o) => close(o.lvl, x.lvl);
+  // та же тема — только если слов в ней хватает на разные варианты; basics — смесь наречий и служебных слов
+  const topic = x.topic || topicOf(course, x.w, pos), near = (o) => o.topic === topic && level(o), theme = topic && topic !== 'basics' && course.words.filter((o) => o.pos === pos && near(o)).length > 11 ? near : () => false;
   if (course.inflected) {   // латышский: то же окончание — māju → grāmatu, pilsētu
     const base = low(right) === low(x.w), form = (o) => (base ? o.w : o.form), same = (n) => (o) => size(form(o)) === size(right) && form(o).slice(-n) === right.slice(-n);
-    yield* take(seen(course).filter((o) => (!pos || o.pos === pos) && (base || !o.base)), fit, form, [(o) => same(2)(o) && level(o), same(2), (o) => same(1)(o) && level(o), same(1), () => true]);
+    yield* take(seen(course).filter((o) => (!pos || o.pos === pos) && (base || !o.base)), fit, form, [(o) => same(2)(o) && theme(o), (o) => same(2)(o) && level(o), same(2), (o) => same(1)(o) && level(o), same(1), () => true]);
     return;
   }
   const suf = kind === null && /(ly|ness)$/.exec(right);   // quiet → [quietly], deft → [deftness]
   if (suf) { yield* take(course.words.filter((o) => o.w.endsWith(suf[0])), fit, (o) => o.w, [level, () => true]); return; }
   const phrase = (o) => pos !== 'phr' || !kind || (listed(course, o.w.split(' ')[0]) === 'verb' && !VERBAL.test(o.w));
-  yield* take(course.words.filter((o) => (!pos || o.pos === pos) && phrase(o)), fit, (o) => (pos === 'phr' && kind ? inflect(o.w, kind) : asKind(course, o, kind)), [(o) => level(o) && size(o.w) === size(x.w), level, () => true]);
+  yield* take(course.words.filter((o) => (!pos || o.pos === pos) && phrase(o)), fit, (o) => (pos === 'phr' && kind ? inflect(o.w, kind) : asKind(course, o, kind)), [(o) => theme(o) && size(o.w) === size(x.w), (o) => level(o) && size(o.w) === size(x.w), level, () => true]);
   // clean — прилагательное, а в примере «She’s [cleaning]»: такие формы — у глаголов
   yield* take(seen(course).filter((s) => s.kind === kind), fit, (o) => o.form);
 }
 // Ответ, свои варианты и запасные (extra — список или генератор) — всего четыре. owner: вариант → чьё это слово, для объяснения
 export function options(c, own, extra = []) {
-  const list = new Map();
-  for (const from of [shuffle(own), extra]) if (list.size < 3) for (const o of from) { if (o.form && low(o.form) !== low(c.right) && !list.has(low(o.form))) list.set(low(o.form), o); if (list.size === 3) break; }
+  const list = new Map(), late = [], add = (o) => { if (list.size < 3 && o.form && low(o.form) !== low(c.right) && !list.has(low(o.form))) list.set(low(o.form), o); };
+  shuffle(own).forEach(add);
+  if (list.size < 3) for (const o of extra) { if (c.an && o.form && vowel(o.form) !== (low(c.an) === 'an')) late.push(o); else add(o); if (list.size === 3) break; }
+  late.forEach(add);   // с тем же артиклем слов не хватило
   return { opts: shuffle([c.right, ...[...list.values()].map((o) => c.up(o.form))]), owner: Object.fromEntries([...list].filter(([, o]) => o.w)) };
 }

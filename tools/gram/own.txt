@@ -117,3 +117,6 @@ The door closed by itself. | PAST:The door:closed:close::The door closed;ART:the
 He made the cake himself. | PAST:He:made:make:i:He made;ART:the:cake
 She looked at herself in the mirror. | PAST:She:looked:look::She looked;ART:the:mirror
 They painted the house themselves. | PAST:They:painted:paint::They painted;ART:the:house
+We have bought a broken lamp. | PP:We:bought:::We have bought;ART:a:lamp
+We have found your lost keys. | PP:We:found:::We have found
+We had never seen mountains covered in snow. | PASTP:We:seen:::We had never seen;MK:habit:never
