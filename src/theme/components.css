@@ -1102,7 +1102,8 @@ button.card { width: 100%; text-align: left; }
 .start-row { flex: none; width: 100%; min-height: 64px; display: flex; align-items: center; gap: var(--space-14); padding: 8px 18px 8px 24px; border-radius: 32px; background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-default); transition: box-shadow .15s; }
 .start-row--flag { padding-left: 12px; }
 .start-row.is-on { box-shadow: inset 0 0 0 2px var(--border-strong); }
-.start-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.start-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.start-row__text > * { line-height: 18px; } .start-row__text > * + * { line-height: 15px; }   /* между строками в 1,3 раза меньше (25.12.2026) */
 .start-row .radio { width: 26px; height: 26px; }
 .screen--start .bottom-bar { position: relative; padding: 20px 0 calc(max(14px, env(safe-area-inset-bottom)) + 14px); background: none; }
 @media (max-height: 640px) { .start-big > * { font-size: 66px; } .start-row { min-height: 54px; } .screen--start .title { margin-bottom: 14px; } .screen--start .bottom-bar { padding-top: 12px; } }
