@@ -6,7 +6,7 @@ import { ttsLang } from '../core/words.js';
 import { plain } from '../core/gap.js';
 import { learnedWords, mistakesOf } from '../core/quiz.js';
 import { breakdown, rightIn } from '../core/test-state.js';
-import { Screen, TopBar, Button, SpeakButton, LevelTag, Stat, Icon, cx, asHead, asText } from '../ui/kit.js';
+import { Screen, TopBar, Button, SpeakButton, LevelTag, Stat, Icon, cx, nb, asHead, asText } from '../ui/kit.js';
 import { Bar, tilesOf, tensesTile, topicsOf, openItem, useKeepScroll } from './topics.js';
 
 const T = {
@@ -52,7 +52,7 @@ const toneOf = (x) => (x.ok === x.t ? 'mint' : x.ok / x.t >= 0.8 ? 'lime' : x.ok
 function Part({ x, lang, onClick }) {
   const bad = x.t - x.ok, body = html`<span class="tile__top">${x.w ? html`<${LevelTag} lvl=${x.lvl} size="white" />` : html`<span class="level-tag level-tag--white">${`V${x.form + 1}`}</span>`}
       ${(onClick || !bad) && html`<${Icon} name=${bad ? 'chevron-right' : 'check'} size=${18} />`}</span>
-    <span class="tile__text"><span class="tile__title" lang=${x.w ? lang : undefined}>${x.w ? x.w.replace(/(^|\s)-/g, '$1\u2011') : L(FORMS[x.form])}</span><span class="t-label-13">${bad ? pn(bad, 'mistakes').replace('\u00a0', ' ') : L(T.clean)}</span><${Bar} share=${x.ok / x.t} /></span>`;
+    <span class="tile__text"><span class="tile__title" lang=${x.w ? lang : undefined}>${x.w ? nb(x.w) : L(FORMS[x.form])}</span><span class="t-label-13">${bad ? pn(bad, 'mistakes').replace('\u00a0', ' ') : L(T.clean)}</span><${Bar} share=${x.ok / x.t} /></span>`;
   const cls = cx('tile part-tile', 'tile--' + toneOf(x));
   return onClick ? html`<button class=${cls} onClick=${onClick}>${body}</button>` : html`<div class=${cls}>${body}</div>`;
 }

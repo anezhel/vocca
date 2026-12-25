@@ -391,7 +391,8 @@ button.card { width: 100%; text-align: left; }
 .tense-kind .tense-sign { margin-bottom: var(--space-10); }
 .tense-kind:not(.is-on) :is(.tense-sign, .t-label-14) { color: var(--text-secondary); }
 .tense-kind.is-on { background: var(--tint-lavender); }
-.seg--tabs .seg__item { padding: 0 2px; white-space: nowrap; }   /* до 5 табов (Conditionals) — подписи в одну строку */   /* табы правил вверху экрана (Articles, 3.16a) */
+.seg--tabs .seg__item { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }   /* ширина — по подписи: «Pakāpes» уже, чем «Saskaņošana» (25.12.2026) */
+@media (max-width: 350px) { .seg--tabs .seg__item { padding: 0 4px; font-size: 13px; } }   /* до 5 табов (Conditionals) — подписи в одну строку */   /* табы правил вверху экрана (Articles, 3.16a) */
 /* 09 · Слова: фильтр статуса ниже — пункты 36 px (вся капсула 44) */
 .screen--words .seg__item { height: 36px; }
 
