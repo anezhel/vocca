@@ -983,10 +983,11 @@ button.card { width: 100%; text-align: left; }
 .start-steps i { width: 28px; height: 4px; border-radius: 2px; background: var(--text-primary); opacity: .18; }
 .start-steps .on { opacity: 1; }
 /* высота одна на всех шагах: остаток экрана после трёх строк списка, заголовка и кнопки с мелким текстом */
-.start-big { flex: none; height: clamp(84px, calc(100dvh - env(safe-area-inset-top) - max(14px, env(safe-area-inset-bottom)) - 525px), 300px); display: grid; grid-template-columns: 100%; align-content: center; text-align: center; white-space: nowrap; animation: start-big .25s ease-out; }
-.start-big > * { min-width: 0; line-height: 1.12; padding-right: .05em; }   /* тугой межбуквенный сдвигает слово вправо — возвращаем в центр */
+.start-big { flex: none; height: clamp(84px, calc(100dvh - env(safe-area-inset-top) - max(14px, env(safe-area-inset-bottom)) - 521px), 300px); display: grid; grid-template-columns: 100%; align-content: center; text-align: center; white-space: nowrap; animation: start-big .25s ease-out; }
+.start-big > * { min-width: 0; font-size: 118px; line-height: 1.12; padding-right: .05em; }   /* тугой межбуквенный сдвигает слово вправо — возвращаем в центр */
 @keyframes start-big { from { opacity: 0; } }
 .screen--start .title { margin: 0 0 22px; }
+.screen--start .title, .screen--start .title span { font-size: 32px; line-height: 32px; }   /* крупное слово 118 и заголовок 32: на 2 меньше, чем в остальных экранах (25.12.2026) */
 .start-list { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-8); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .start-list::-webkit-scrollbar { display: none; }
 .start-list--more { -webkit-mask-image: linear-gradient(to top, transparent, #000 56px); mask-image: linear-gradient(to top, transparent, #000 56px); }
@@ -996,11 +997,11 @@ button.card { width: 100%; text-align: left; }
 .start-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .start-row .radio { width: 26px; height: 26px; }
 .screen--start .bottom-bar { position: relative; padding: 20px 0 calc(max(14px, env(safe-area-inset-bottom)) + 14px); background: none; }
-@media (max-height: 640px) { .start-big > * { font-size: 68px; } .start-row { min-height: 54px; } .screen--start .title { margin-bottom: 14px; } .screen--start .bottom-bar { padding-top: 12px; } }
+@media (max-height: 640px) { .start-big > * { font-size: 66px; } .start-row { min-height: 54px; } .screen--start .title { margin-bottom: 14px; } .screen--start .bottom-bar { padding-top: 12px; } }
 /* телефон на боку: список не помещается — без крупного слова, страница прокручивается целиком (24.12.2026) */
 @media (max-height: 480px) { .screen--start { height: auto; min-height: 100dvh; } .start-big { display: none; } .screen--start .title { margin-top: 10px; } .start-list { flex: none; overflow: visible; -webkit-mask-image: none; mask-image: none; } }
 @media (prefers-reduced-motion: reduce) { .start-big { animation: none; } }
-@media (max-width: 340px) { .screen--start .title, .screen--start .title span { font-size: 29px; } }
+@media (max-width: 340px) { .screen--start .title, .screen--start .title span { font-size: 27px; } }
 
 /* ── Планшет (24.12.2026): от 700. Колонка 600 — в base.css; здесь то, что на широком экране выглядит иначе ── */
 @media (min-width: 700px) {
