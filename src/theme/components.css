@@ -608,6 +608,7 @@ button.card { width: 100%; text-align: left; }
 .learned-levels__open { width: 100%; align-items: center; text-align: left; margin: -11px 0; padding: 11px 0; }   /* «Практика»: заголовок открывает «Прогресс» */
 /* «Прогресс» (25.12.2026, вариант A; Figma 2.6L): карточки через 12, от заголовка 20 */
 .screen--stats .screen__content { gap: var(--space-12); }
+.screen--stats .top-space { margin-bottom: 2px; }   /* между блоками тут 12, а не 14: заголовок — на одном уровне со «Словами» и «Профилем» (25.12.2026) */
 .screen--stats .title { margin-bottom: var(--space-8); }
 .screen--stats .overline { margin: var(--space-4) var(--space-4) var(--space-10); }
 .screen--stats .settings-card { padding-left: var(--space-20); }
