@@ -10,13 +10,11 @@ import { t, L, pn } from '../i18n/index.js';
 import { update, progress, getState } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, FormTag, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang } from '../ui/kit.js';
+import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, FormTag, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang, useKeepScroll } from '../ui/kit.js';
 import { GroupDone } from './done.js';
 import { TestButton } from '../ui/test-button.js';
 import { mistakesOf } from '../core/quiz.js';
 import { rightIn } from '../core/test-state.js';
-import { knowWords } from '../core/session.js';
-import { knownToast } from '../ui/known.js';
 import { addIrregular } from '../core/forms.js';
 import { verbForms } from '../core/verbs.js';
 
@@ -141,25 +139,26 @@ function VerbForms({ course, group, v, lang }) {
     <${VerbCard} v=${v} lang=${lang} compact /><${VerbExamples} v=${v} /></div>`;
 }
 
-// Экран 12b (3.13): карточка глагола, внизу ‹ · «Уже знаю» · ›, как в занятии (макет 3.8, 25.11.2026; раньше «Далі»);
-// «Уже знаю» — сам глагол в «Вивчено» (если есть в словаре) и дальше. После порции — итог 19c. Свайп вправо — предыдущий глагол, влево — вперёд до уже просмотренного.
-function VerbCards({ course, group, route, back, toast }) {
+// Экран 12b (3.13): карточка глагола, внизу ‹ · «Пройти тест» · ›, как в подборках (25.12.2026; раньше «Уже знаю»);
+// из теста возвращаемся на тот же глагол, а глаголы, которые уже смотрели, тест спрашивает раньше. После порции — итог 19c. Свайп вправо — предыдущий глагол, влево — вперёд до уже просмотренного.
+function VerbCards({ course, group, route, go: go0, back }) {
+  const go = useKeepScroll(route, go0), kept = route.kept || {};
   const lang = ttsLang(course);
   const N = route.size === 'all' ? Infinity : route.size || CONFIG.verbSessionSize;   // «Кількість слів» с 2.2
   const kind = route.kind || (group.items.find((v) => v.id === route.from) || { kind: 'two' }).kind;
   const of = group.items.filter((v) => v.kind === kind);
   // сначала непросмотренные; если просмотрены все — вся подгруппа заново, начиная с давно виденных
   // из поиска (route.from) — сначала этот глагол
-  const [{ queue, again }] = useState(() => { const cs = cards(course), one = of.find((v) => v.id === route.from); if (one) return { queue: [one, ...of.filter((v) => v !== one)] }; const unseen = of.filter((v) => !seen(cs[v.id]));
+  const [{ queue, again }] = useState(() => { if (kept.queue) return kept; const cs = cards(course), one = of.find((v) => v.id === route.from); if (one) return { queue: [one, ...of.filter((v) => v !== one)] }; const unseen = of.filter((v) => !seen(cs[v.id]));
     return unseen.length ? { queue: unseen } : { again: true, queue: [...of].sort((a, b) => (cs[a.id].seen || 0) - (cs[b.id].seen || 0)) }; });
-  const [start, setStart] = useState(0);
-  const [pos, setPos] = useState(0);
+  const [start, setStart] = useState(kept.start || 0);
+  const [pos, setPos] = useState(kept.pos || 0);
   const [done, setDone] = useState(false);
   const list = queue.slice(start, start + N);
   const left = Math.max(0, queue.length - start - list.length);
   const v = list[pos];
   const kindTitle = kindName(group, kind);
-  const [far, setFar] = useState(0);
+  const [far, setFar] = useState(kept.far || 0);
   const [enter, setEnter] = useState(null);
   const step = (p, dir) => { setPos(p); setEnter(dir); scrollTo(0, 0); };
   useSwipe(done ? () => { setDone(false); setEnter('left'); scrollTo(0, 0); } : pos > 0 ? () => step(pos - 1, 'left') : null,
@@ -174,12 +173,15 @@ function VerbCards({ course, group, route, back, toast }) {
       left=${left} next=${Math.min(N, left)} unit="verbs" onFinish=${back} onMore=${() => restart(start + N)} onRepeat=${() => restart(start)} />`;
   }
   function next(dir = null) {
-    update(() => { const cs = cards(course); cs[v.id] = { ...(cs[v.id] || {}), seen: Date.now() }; });
+    markSeen(course, group, v);
     if (pos + 1 < list.length) { step(pos + 1, dir); setFar(Math.max(far, pos + 1)); } else { setFar(Math.max(far, pos)); setEnter(dir); setDone(true); }
+  }
+  function toTest() {
+    markSeen(course, group, v); route.kept = { queue, again, start, pos, far }; go('drill', { group: group.id });
   }
   return html`<${Screen} key=${start + ':' + pos} cls=${cx('screen--lesson', hideTrCls(), enterCls(enter))} tone="sky" onClick=${revealTr} bottom=${html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
-      <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, [v.v1.split(' / ')[0]])); }}   /* остаёмся на глаголе (21.12.2026) */ />
+      <${Button} variant="secondary" label=${t('today.trainer')} onClick=${toTest} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
     <${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound eye />
     <${VerbForms} course=${course} group=${group} v=${v} lang=${lang} />

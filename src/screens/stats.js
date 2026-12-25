@@ -6,8 +6,8 @@ import { t, L, plural, pn, num, uiLang } from '../i18n/index.js';
 import { ttsLang } from '../core/words.js';
 import { learnedStats, streak, weekStats } from '../core/stats.js';
 import { allTests, weakSpots } from '../core/test-state.js';
-import { Screen, TopBar, Title, SettingsRow, Overline, Icon, cx, nb, asText, asHead } from '../ui/kit.js';
-import { practiceView, openItem, useKeepScroll } from './topics.js';
+import { Screen, TopBar, Title, SettingsRow, Overline, Icon, cx, nb, asText, asHead, useKeepScroll } from '../ui/kit.js';
+import { practiceView, openItem } from './topics.js';
 
 // доля в процентах: 245 из 3 447 → «7%»; меньше половины процента, но не ноль → «<1%»
 export const share = (a, b) => (!a || !b ? 0 : (a / b) * 100);

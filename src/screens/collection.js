@@ -10,12 +10,11 @@ import { ttsLang } from '../core/words.js';
 import { CONFIG } from '../config.js';
 import { GROUP_TYPES } from '../groups/index.js';
 import { t, L } from '../i18n/index.js';
-import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented, courseLang, toTop } from '../ui/kit.js';
+import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented, courseLang, toTop, useKeepScroll } from '../ui/kit.js';
 import { GroupDone } from '../groups/done.js';
 import { TestButton } from '../ui/test-button.js';
 import { TenseBar } from '../ui/tense-switch.js';
 import { topicTest } from '../core/test-state.js';
-import { useKeepScroll } from './topics.js';
 
 const T = (g) => GROUP_TYPES[g.type];
 

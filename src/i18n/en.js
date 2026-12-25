@@ -49,7 +49,7 @@ export default {
   },
   lesson: {
     grammar: 'Grammar',
-    cardReview: 'Review', meaning: 'Word explanation', difference: 'How they differ', formsLink: '3 verb forms', backToNew: 'Back to new', alreadyKnow: 'I know it', knownToast: 'Added to known words', knownToastMany: 'Added to known words', undo: 'Undo', knownUndone: '{w} — back in new', basicUse: 'Common use', prevWord: 'Previous word', nextWord: 'Next word',
+    cardReview: 'Review', meaning: 'Word explanation', difference: 'How they differ', formsLink: '3 verb forms', backToNew: 'Back to new', alreadyKnow: 'I know it', knownToast: 'Added to known words', undo: 'Undo', knownUndone: '{w} — back in new', basicUse: 'Common use', prevWord: 'Previous word', nextWord: 'Next word',
     examples: 'Examples',
     exitTitle: 'Leave the lesson?', exitText: 'Progress is saved.\nWe’ll review the remaining words later.', exit: 'Leave', stay: 'Stay',
   },

@@ -15,7 +15,7 @@ import { grammarTopics } from '../core/quiz.js';
 import { drillable } from '../core/quiz-groups.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
 import { ShareRing, testLine } from '../ui/test-button.js';
-import { Screen, TopBar, Segmented, SpringButton, Icon, cx } from '../ui/kit.js';
+import { Screen, TopBar, Segmented, SpringButton, Icon, cx, useKeepScroll } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
 export const practiceView = () => (PRACTICE_VIEWS.includes(getState().practice) ? getState().practice : 'lenta');
@@ -121,11 +121,6 @@ export function Rail({ course, section, title, go, rail, first }) {
       <div key="act" class="rail__cell"><${Tile} x=${trainerTile(section)} big onClick=${() => openTrainer(go, section)} /></div></div></section>`;
 }
 
-// Прокрутка экрана помнится в самом route: он остаётся в стеке, пока открыт следующий экран
-export function useKeepScroll(route, go) {
-  useEffect(() => { if (route.y) { const y = route.y; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
-  return (...a) => { route.y = scrollY; route.seen = true; go(...a); };
-}
 const enter = (route) => cx('screen--tab', !route.seen && 'screen--from-right');   // вернулись «Назад» — без выезда справа
 
 // 2.1d / 2.1e — «Мозаика»: переключатель «Подборки | Грамматика» и плитки

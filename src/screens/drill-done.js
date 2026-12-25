@@ -7,8 +7,8 @@ import { plain } from '../core/gap.js';
 import { learnedWords, mistakesOf, findRule } from '../core/quiz.js';
 import { breakdown, rightIn } from '../core/test-state.js';
 import { verbForms } from '../core/verbs.js';
-import { Screen, TopBar, Button, SpeakButton, LevelTag, Stat, Icon, cx, nb, asHead, asText } from '../ui/kit.js';
-import { Bar, tilesOf, tensesTile, topicsOf, openItem, useKeepScroll } from './topics.js';
+import { Screen, TopBar, Button, SpeakButton, LevelTag, Stat, Icon, cx, nb, asHead, asText, useKeepScroll } from '../ui/kit.js';
+import { Bar, tilesOf, tensesTile, topicsOf, openItem } from './topics.js';
 
 const T = {
   review: { uk: 'ВАРТО ПОВТОРИТИ', ru: 'СТОИТ ПОВТОРИТЬ', en: 'WORTH REVIEWING' },

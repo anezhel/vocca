@@ -47,9 +47,11 @@ function others(v, c, form) {
 const SENTENCES = 100, ROWS = 50;
 export const VERB_TEST = SENTENCES + ROWS;
 export function verbTest(course, g) {
-  const { tested, mistakes } = progress(course.id), key = (v) => `${g.id}/${v.id}`, at = (v) => (key(v) in mistakes ? -1 : tested[key(v)] || 0), easy = (a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl);
-  const vs = shuffle(g.items).sort((a, b) => at(a) - at(b)), said = vs.slice(0, SENTENCES).sort(easy);
-  const rows = [...vs.slice(SENTENCES), ...shuffle(said)].slice(0, ROWS).sort(easy);
+  const { tested, mistakes, verbs = {} } = progress(course.id), key = (v) => `${g.id}/${v.id}`, at = (v) => (key(v) in mistakes ? -1 : tested[key(v)] || 0), easy = (a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl);
+  // не проверяли, но карточку уже смотрели — такие глаголы спрашиваем в начале теста
+  const looked = (a, b) => [a, b].map((v) => (!tested[key(v)] && verbs[v.id] ? 0 : 1)).reduce((x, y) => x - y), order = (a, b) => looked(a, b) || easy(a, b);
+  const vs = shuffle(g.items).sort((a, b) => at(a) - at(b) || looked(a, b)), said = vs.slice(0, SENTENCES).sort(order);
+  const rows = [...vs.slice(SENTENCES), ...shuffle(said)].sort(looked).slice(0, ROWS).sort(order);
   return rows.flatMap((v, i) => [...said.slice(i * 2, i * 2 + 2).map((x) => askVerb(g, x)), askForm(g, v)]);
 }
 // Задание по его id — для продолжения начатого теста

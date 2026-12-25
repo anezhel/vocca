@@ -48,7 +48,7 @@ export default {
   },
   lesson: {
     grammar: 'Граматика',
-    cardReview: 'Повторення', meaning: 'Пояснення слова', difference: 'Чим відрізняються', formsLink: '3 форми дієслова', backToNew: 'Повернути в нові', alreadyKnow: 'Уже знаю', knownToast: 'Додано до вивчених', knownToastMany: 'Додано до вивчених', undo: 'Скасувати', knownUndone: '{w} — знову в нових', basicUse: 'Зазвичай вживаємо', prevWord: 'Попереднє слово', nextWord: 'Наступне слово',
+    cardReview: 'Повторення', meaning: 'Пояснення слова', difference: 'Чим відрізняються', formsLink: '3 форми дієслова', backToNew: 'Повернути в нові', alreadyKnow: 'Уже знаю', knownToast: 'Додано до вивчених', undo: 'Скасувати', knownUndone: '{w} — знову в нових', basicUse: 'Зазвичай вживаємо', prevWord: 'Попереднє слово', nextWord: 'Наступне слово',
     examples: 'Приклади',
     exitTitle: 'Вийти із заняття?', exitText: 'Прогрес збережено.\nРешту слів повторимо пізніше.', exit: 'Вийти', stay: 'Залишитися',
   },
