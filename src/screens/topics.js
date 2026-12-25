@@ -139,10 +139,10 @@ export function Topics({ course, route, go: go0, back }) {
   </${Screen}>`;
 }
 
-// Экран уровня грамматики (25.12.2026; были строки с кольцом в одной карточке): сверху та же карточка уровня, что на «Практике»,
+// Экран уровня грамматики (25.12.2026; были строки с кольцом в одной карточке): без градиента; сверху та же карточка уровня, что на «Практике», но без полоски,
 // ниже темы — каждая на своей карточке: серое кольцо (верные ответы в тесте — чёрным), название, перевод; «32 из 50» — когда тест начат или пройден
 const LevelHead = ({ x }) => html`<div class="tile tile--big tile--head" data-level=${x.lvl}><span class="tile__lvl" aria-hidden="true">${x.lvl}</span>
-  <span class="tile__text"><h1 class="tile__title" aria-label=${`${x.lvl}, ${x.title}`}>${x.title}</h1><span class="t-label-13">${x.kind} · ${x.sub}</span></span><${Bar} share=${x.share} /></div>`;
+  <span class="tile__text"><h1 class="tile__title" aria-label=${`${x.lvl}, ${x.title}`}>${x.title}</h1><span class="t-label-13">${x.kind} · ${x.sub}</span></span></div>`;
 const LevelTopic = ({ lvl, title, sub, test, tried, d, run }) => html`<${SpringButton} cls="tile tile--topic" spring=${true} data-level=${lvl} aria-label=${[title, sub, test].filter(Boolean).join('. ')} onClick=${run}>
   <${ShareRing} a=${d.a} b=${d.b} cls="prog--level" />
   <span class="srow__text"><span class="t-label-16">${title}</span>${sub && html`<span class="t-label-13 muted">${sub}</span>`}</span>
@@ -169,7 +169,7 @@ export function TopicList({ course, route, go: go0, back }) {
   };
   const rows = one ? one.items.map((x) => row(x.rule ? x.rule.id : x.g.id, x.rule ? x.rule.short : L(x.g.title), [x], () => item(x)))
     : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr, b));
-  return html`<${Screen} cls=${enter(route)}>
+  return html`<${Screen} cls=${enter(route)} tone=${one ? undefined : 'none'}>
     <${TopBar} onBack=${back} title=${one && one.title} />   ${'' /* в строке с «Назад», счётчика тем нет (25.12.2026) */}
     ${one ? html`<div class="card topic-list">${rows.map((r) => html`<${TopicRow} key=${r.id} ...${r} onClick=${r.run} />`)}</div>`
     : html`<${LevelHead} x=${tilesOf(course, 'grammar').find((x) => x.id === route.id)} />
