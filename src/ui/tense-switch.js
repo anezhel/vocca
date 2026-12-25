@@ -42,7 +42,7 @@ export function TenseBar({ m, id, name, title, onPick, onClose }) {
   const pick = (next) => { if (next && next !== id) { moved.current = true; onPick(next); } };
   const head = () => html`<${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} />
     <button class="tense-btn" aria-haspopup="dialog" aria-expanded=${String(open)} aria-label=${`${title}: ${name}`} onClick=${() => setOpen(true)}>
-      ${name.length <= 18 && html`<${Sign} kind=${kind.sign} w=${36} />`}<${BigWord} text=${name} cls="tense-btn__text t-title-l" /><${Icon} name="chevron-down" size=${20} /></button>`;   // длинное (Future Perfect Continuous) — без знака, на всю кнопку
+      <${Sign} kind=${kind.sign} w=${36} /><${BigWord} text=${name.replace('Perfect Continuous', 'Perfect Cont.')} cls="tense-btn__text t-title-l" /><${Icon} name="chevron-down" size=${20} /></button>`;   // длинное — «Future Perfect Cont.»
   return html`<div ref=${bar} class="top-bar top-bar--titled">${head()}</div>
     <div ref=${top} class=${cx('nav-small nav-small--tense', pin && 'nav-small--on')} aria-hidden=${String(!pin)}>${pin && head()}</div>
     ${open && html`<${TenseSheet} m=${m} time=${time} kind=${kind} onClose=${() => setOpen(false)}
