@@ -34,8 +34,7 @@ export function GrammarPick({ course, route = {}, go, back }) {
   const open = (x) => go('drill', x.group ? { group: x.group.id } : { topic: x.topic.id });
   const blocks = sec === 'tenses' ? [{ l: null, items: tps }] : LEVELS.map((l) => ({ l, items: tps.filter((tp) => lvlOf(course, tp) === l) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${back} />
-    <h1 class="title t-heading-h2">${L(T.title)}</h1>
+    <${TopBar} onBack=${back} title=${L(T.title)} />
     ${blocks.map(({ l, items }) => html`${l && html`<${Overline}>${t('today.level', { l })}</${Overline}>`}
       <div class="card settings-card">${items.map((tp) => { const x = topicTest(course, tp), s = testState(course, x); return html`<${SettingsRow} key=${tp.id} title=${L(tp.title)} light
         sub=${s.on || s.last ? testLine(course, x) : L(T.never)} onClick=${() => open(x)} />`; })}</div>`)}
@@ -49,8 +48,7 @@ export function DrillPick({ course, go, back, toast }) {
   const groups = course.groupList.filter(drillable);
   const blocks = (course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${back} />
-    <h1 class="title t-heading-h2">${L(T.title)}</h1>
+    <${TopBar} onBack=${back} title=${L(T.title)} />
     <div class="tiles quiz-tiles">${[
       { id: 'learned', icon: 'check', tone: 'lavender', title: L(SETS.learned), sub: known < 4 ? L(T.learnedFew) : L(T.learnedSub, { n: Math.min(ROUND, known), t: known }), off: known < 4 && L(T.learnedNone) },
       { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(SETS.mistakes), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
