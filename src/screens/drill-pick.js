@@ -13,7 +13,6 @@ import { topicTest, testState, rightIn } from '../core/test-state.js';
 // Тесты не по теме: их названия — и на плитках, и в итоге теста
 export const SETS = { learned: { uk: 'Вивчені слова', ru: 'Выученные слова', en: 'Known words' }, mistakes: { uk: 'Мої помилки', ru: 'Мои ошибки', en: 'My mistakes' } };
 const T = {
-  title: { uk: 'Тест', ru: 'Тест', en: 'Test' },   // раньше «Тренажер», «Перевір себе»; кнопка — «Пройти тест» (24.12.2026)
   learnedSub: { uk: '{n} із {t}', ru: '{n} из {t}', en: '{n} of {t}' },
   learnedFew: { uk: 'Від 4 слів', ru: 'От 4 слов', en: 'From 4 words' },
   learnedNone: { uk: 'Познач «Уже знаю» хоча б 4 слова — тоді їх можна буде перевірити', ru: 'Отметь «Уже знаю» хотя бы 4 слова — тогда их можно будет проверить', en: 'Mark at least 4 words “I know it” to test them' },
@@ -33,7 +32,7 @@ export function GrammarPick({ course, route = {}, go, back }) {
   const open = (x) => go('drill', x.group ? { group: x.group.id } : { topic: x.topic.id });
   const blocks = sec === 'tenses' ? [{ l: null, items: tps }] : LEVELS.map((l) => ({ l, items: tps.filter((tp) => lvlOf(course, tp) === l) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${back} title=${L(T.title)} />
+    <${TopBar} onBack=${back} title=${t('today.trainer')} />
     ${blocks.map(({ l, items }) => html`${l && html`<${Overline}>${t('today.level', { l })}</${Overline}>`}
       <div class="card topic-list">${items.map((tp) => { const x = topicTest(course, tp), s = testState(course, x); return html`<${TopicRow} key=${tp.id} title=${L(tp.title)} d=${{ a: s.ok, b: s.t, cls: 'prog--test' }}
         test=${s.on || s.last ? testLine(course, x) : L(T.never)} onClick=${() => open(x)} />`; })}</div>`)}
@@ -48,7 +47,7 @@ export function DrillPick({ course, go, back, toast }) {
   const groups = course.groupList.filter(drillable);
   const blocks = (course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${back} title=${L(T.title)} />
+    <${TopBar} onBack=${back} title=${t('today.trainer')} />
     <div class="tiles quiz-tiles">${[
       { id: 'learned', icon: 'check', tone: 'lavender', title: L(SETS.learned), sub: known < 4 ? L(T.learnedFew) : L(T.learnedSub, { n: Math.min(ROUND, known), t: known }), off: known < 4 && L(T.learnedNone) },
       { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(SETS.mistakes), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
