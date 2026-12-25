@@ -13,8 +13,8 @@ code = '\n'.join(s for f, s in js.items() if '/i18n/' not in f) + open('index.ht
 allcode = '\n'.join(js.values())
 problems = 0
 
-# Задел под скрытые функции («Мої слова», «Повідомити про помилку») — пока не подключены, но нужны
-RESERVED = {'addToLearning', 'isAdded', 'ReportSheet'}
+# Задел под скрытую функцию «Мої слова» — пока не подключена, но нужна
+RESERVED = {'addToLearning', 'isAdded'}
 print('— Экспорты без использования:')
 for f, s in js.items():
     for m in re.finditer(r'export (?:function|const|let|class) ([A-Za-z_]\w*)', s):
