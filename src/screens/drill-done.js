@@ -81,7 +81,7 @@ export function DrillDone({ course, x, title, round, route, go: go0, onRestart, 
   const list = all || words.length <= FEW + 2 ? words : words.slice(0, FEW);
   const open = (name) => openItem(course, go, findRule(course, name));
   const stats = numbers(course, x, round);
-  return html`<${Screen} cls="screen--grey" tone="sky" bottom=${html`<div class="done-actions">
+  return html`<${Screen} tone="sky" bottom=${html`<div class="done-actions">
       <${Button} label=${L(miss.length ? T.mistakes : T.again)} onClick=${() => onRestart(miss.length ? miss : null)} />
       <button class="link-btn t-title-m" onClick=${onFinish}>${L(T.finish)}</button></div>`}>
     <${TopBar} onClose=${onFinish} title=${title} />

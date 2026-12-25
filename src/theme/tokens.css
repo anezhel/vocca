@@ -1,7 +1,7 @@
 /* Цвета, отступы и стили текста. Правится вручную. Светлая тема — здесь, тёмная — [data-theme="aura-dark"], «Лента» — [data-theme="aura-lenta"]. */
 
 :root, [data-theme="aura"] {
-  --bg-page: #ffffff;   /* страница и переход под кнопками внизу */
+  --bg-page: #f7f6f9;   /* страница и переход под кнопками внизу; у всех экранов один фон (25.12.2026) */
   --bg-surface: #ffffff;
   --bg-pop: #ffffff;   /* окна поверх страницы: фильтр «Слов», время, «Уже знаю» */
   --bg-fill: #f1f0f3;   /* серое на карточке: круги звука и шеврона, флаг, время, дорожки уровней */
@@ -61,12 +61,9 @@
   --level-c1: #d3e5f6;
   --level-c2: #e6f0a0;
   --rating-good: #dcd6fa;
-  --effect-shadow-card: rgba(27,21,48,0.07);
   --effect-shadow-cta: rgba(0,0,0,0);
   --effect-glow-3: #cfc5ff;
   --effect-glow-strong-2: #ff80cc;
-  --effect-card-shadow-radius: 24px;
-  --effect-card-shadow-y: 8px;
   --space-2: 2px;
   --space-4: 4px;
   --space-6: 6px;
@@ -101,7 +98,7 @@
    цветные плашки — 20 % цвета поверх карточки; главная кнопка — тёмная, с лаймовым кругом */
 [data-theme="aura-dark"] {
   color-scheme: dark;
-  --bg-page: #000000;
+  --bg-page: #0b0b0c;
   --bg-surface: #1c1c1e;
   --bg-pop: #28282a;
   --bg-fill: #2c2c2e;
@@ -163,7 +160,6 @@
   --level-c1: #2a374a;
   --level-c2: #424837;
   --rating-good: #38324a;
-  --effect-shadow-card: transparent;   /* на чёрном тени не видно — край держит --edge */
   --effect-glow-3: #251f37;
   --effect-glow-strong-2: #552840;
   --glow-pink: #361928;

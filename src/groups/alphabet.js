@@ -24,7 +24,7 @@ function Page({ course, group, route, go, back }) {
   // самое длинное пояснение держит высоту карточки: иначе плитки прыгали бы под пальцем
   const long = group.items.reduce((a, b) => (L(b.sound).length > L(a.sound).length ? b : a));
   const pick = (i) => { route.letter = i.id; setAt(i.id); tts.speak(i.word, lang); };
-  return html`<${Screen} cls="screen--grey screen--alphabet" tone="sky">
+  return html`<${Screen} cls="screen--alphabet" tone="sky">
     <${TopBar} onBack=${back} />
     <div class="verbs-head"><${Title} main=${L(group.title)} /><p class="t-label-13 muted">${`${pn(group.items.length, 'letters')} · ${t('alphabet.tap')}`}</p></div>
     <${TestButton} course=${course} x=${topicTest(course, course.topics.find((y) => y.id === group.topic))} go=${go} />

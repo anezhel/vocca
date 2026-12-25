@@ -112,7 +112,7 @@ export function Drill({ course, route, go, back, toast }) {
   const ok = answered && low(pick) === low(q.right), st = (o) => (!answered ? '' : low(o) === low(q.right) ? 'correct' : o === pick ? 'wrong' : 'dim');
   const why = answered && !ok && q.v ? explainVerb(course, q, pick) : null, rows = why ? why.rows : answered && !ok ? explain(course, q, pick) : [];
   const tr = q.hit && L(q.hit.tr || {});
-  return html`<${Screen} cls=${cx('screen--drill screen--quiz screen--grey', answered && 'is-answered')} tone="sky">
+  return html`<${Screen} cls=${cx('screen--drill screen--quiz', answered && 'is-answered')} tone="sky">
     <div class="top-bar"><${IconButton} icon="close" onClick=${leaving} label=${t('common.close')} /><div class=${cx('top-bar__mid', n <= 20 && 'top-bar__mid--line')}><${Marks} marks=${marks} n=${n} at=${i + 1} /></div></div>
     <div class="card quiz-card">
       <div class="quiz-card__top"><${LevelTag} lvl=${q.lvl} size="m" />${q.flag && html`<${Flag} course=${course} variant=${q.flag} size=${24} label=${L((course.variants.find((v) => v.id === q.flag) || {}).name)} />`}</div>

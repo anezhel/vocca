@@ -1,7 +1,7 @@
 /* Компоненты Aura. Один блок = один компонент Figma. Цвета, отступы и скругления — только переменные из tokens.css. */
 
 /* ── Карточка (Aura/Shadow/Card) ── */
-.card { background: var(--bg-surface); border-radius: var(--radius-24); box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
+.card { background: var(--bg-surface); border-radius: var(--radius-24); }
 .card--pad { padding: 18px var(--space-20); }
 button.card { width: 100%; text-align: left; }
 .overline { color: var(--text-secondary); margin-bottom: var(--space-10); }
@@ -90,7 +90,7 @@ button.card { width: 100%; text-align: left; }
 @media (max-width: 350px) { .stat { padding-left: var(--space-12); padding-right: var(--space-10); } .stat .t-stat-m { font-size: 25px; } }   /* 320: «5 818» и «100%» помещаются */   /* «выучено / слов» — строки ближе (24.12.2026) */
 
 /* ── Переключатель-сегменты ── */
-.seg { position: relative; display: flex; padding: var(--space-4); border-radius: var(--radius-full); background: var(--bg-surface); box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
+.seg { position: relative; display: flex; padding: var(--space-4); border-radius: var(--radius-full); background: var(--bg-surface); }
 .seg__item { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: var(--radius-full); font-size: 15px; font-weight: 500; color: var(--text-primary); }
 /* чёрная таблетка выбранного пункта (едет с пружинкой, см. Segmented в kit.js); в ней подписи белым */
 .seg__pill { position: absolute; left: 0; top: 0; border-radius: var(--radius-full); overflow: hidden; pointer-events: none;
@@ -99,7 +99,7 @@ button.card { width: 100%; text-align: left; }
 .seg__lens .seg__item { color: var(--text-on-chip-selected); }
 /* Aura/Search field — поле поиска на «Слова»: белая капсула 44 px, как переключатель под ним */
 .search { display: flex; align-items: center; gap: var(--space-10); height: 44px; padding: 0 6px 0 var(--space-16); border-radius: var(--radius-full);
-  background: var(--bg-surface); color: var(--text-secondary); box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); cursor: text; }
+  background: var(--bg-surface); color: var(--text-secondary); cursor: text; }
 .search svg { flex: none; }
 /* 16 px — иначе Safari на iPhone увеличивает страницу при вводе */
 .search__input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; font-weight: 400; color: var(--text-primary); -webkit-appearance: none; appearance: none; }
@@ -340,7 +340,7 @@ button.card { width: 100%; text-align: left; }
 .screen--quiz .dopt { border-color: var(--border-default); }
 .screen--quiz .dopt--correct, .screen--quiz .dopt--wrong { border-color: transparent; }
 .quiz-sheet { position: fixed; z-index: 20; bottom: 0; left: 50%; width: 100%; max-width: var(--col); translate: -50% 0; box-sizing: border-box; padding: var(--space-20) var(--layout-screen-x) calc(env(safe-area-inset-bottom) + 28px);
-  display: flex; flex-direction: column; gap: var(--space-20); background: var(--bg-surface); border-radius: var(--radius-28) var(--radius-28) 0 0; box-shadow: 0 -6px 30px var(--effect-shadow-card); animation: quiz-up .32s cubic-bezier(.2, .9, .3, 1); max-height: 72dvh; overflow-y: auto; }
+  display: flex; flex-direction: column; gap: var(--space-20); background: var(--bg-surface); border-radius: var(--radius-28) var(--radius-28) 0 0; box-shadow: 0 -6px 30px rgba(27, 21, 48, .07); animation: quiz-up .32s cubic-bezier(.2, .9, .3, 1); max-height: 72dvh; overflow-y: auto; }
 @keyframes quiz-up { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .quiz-sheet { animation: none; } }
 .quiz-sheet__head { display: flex; align-items: center; gap: var(--space-12); }
@@ -852,8 +852,7 @@ button.card { width: 100%; text-align: left; }
 /* свёрнуто — под карточкой край второй, как колода */
 .lang-cards--stack { position: relative; isolation: isolate; padding-bottom: 10px; }
 .lang-cards--stack > .lang-card { position: relative; z-index: 1; }
-.lang-cards--stack::after { content: ''; position: absolute; z-index: 0; left: 16px; right: 16px; bottom: 0; height: 40px; border-radius: var(--radius-20); background: var(--bg-surface); opacity: .7;
-  box-shadow: 0 var(--effect-card-shadow-y) var(--effect-card-shadow-radius) var(--effect-shadow-card); }
+.lang-cards--stack::after { content: ''; position: absolute; z-index: 0; left: 16px; right: 16px; bottom: 0; height: 40px; border-radius: var(--radius-20); background: var(--bg-surface); opacity: .7; }
 
 /* текст под «Скинути прогрес» (10.12.2026) */
 .reset-note { margin: calc(var(--space-12) * -1 + var(--space-8)) var(--space-4) 0; line-height: 18px; text-align: center; }

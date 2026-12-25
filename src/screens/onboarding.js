@@ -53,7 +53,7 @@ export function Start({ n, tone = n, big, main, accent, bottom, children, ...hea
     document.body.style.backgroundColor = color; if (meta) meta.content = color;
     return () => { document.body.style.backgroundColor = ''; if (meta) meta.content = was; };
   }, []);
-  return html`<${Screen} cls=${'screen--start screen--grey start--' + tone} tone="none" bottom=${bottom}>
+  return html`<${Screen} cls=${'screen--start start--' + tone} tone="none" bottom=${bottom}>
     <div class="start-bg" aria-hidden="true"></div>
     <${Head} n=${n} ...${head} />
     <div class="start-big" aria-hidden="true" key=${big}><${BigWord} text=${big} cls="t-number-xl" /></div>
