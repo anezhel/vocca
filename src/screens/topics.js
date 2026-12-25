@@ -10,7 +10,7 @@ import { t, L, pn, uiLang } from '../i18n/index.js';
 import { getState, progress } from '../core/store.js';
 import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
-import { topicTest, testState } from '../core/quiz.js';
+import { topicTest, testState } from '../core/test-state.js';
 import { ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
 

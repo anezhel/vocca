@@ -15,7 +15,7 @@ import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { GroupDone } from '../groups/done.js';
 import { TestButton } from '../ui/test-button.js';
-import { topicTest } from '../core/quiz.js';
+import { topicTest } from '../core/test-state.js';
 
 const T = (g) => GROUP_TYPES[g.type];
 
