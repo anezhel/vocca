@@ -721,13 +721,14 @@ button.card { width: 100%; text-align: left; }
 /* «Повідомити про помилку» — страница (09.12.2026; макет 4.2h): комментарий белой карточкой, под ним «Надіслати» */
 .report-text.report-text--page { display: block; width: 100%; margin: var(--space-16) 0; padding: 14px 16px; border: 0; resize: none; background: var(--bg-surface); }
 /* «Слова» (10.12.2026; макеты 4.1, 4.1b): кнопка фильтра справа вверху и меню под ней; часть речи в строке слова */
-.words-top { position: relative; display: flex; justify-content: flex-end; min-height: 44px; padding-top: 6px; margin-bottom: -26px; }   /* сверху 6 — тень фильтра не обрезается; заголовок — на одном уровне с «Налаштування» (56 от верха), слева от кнопки фильтра (11.12.2026, Figma 4.1) */
+.words-top { position: relative; display: flex; justify-content: flex-end; align-items: center; height: 50px; padding-top: 6px; margin-bottom: -26px; }   /* сверху 6 — тень фильтра не обрезается; заголовок — на одном уровне с «Налаштування» (56 от верха), слева от кнопки фильтра (11.12.2026, Figma 4.1) */
 .screen--words .title { margin-bottom: 2px; }   /* от заголовка до поиска 16 (было 20; 11.12.2026) */
-.filter-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 14px; border: 0; border-radius: 22px;
+/* Кнопка фильтра — в 1,2 раза меньше (просьба дизайнера, 25.12.2026; было 44 / 16 / иконка 20), нажимается по-прежнему 44 */
+.filter-btn { display: inline-flex; align-items: center; gap: 7px; height: 37px; padding: 0 13px 0 12px; border: 0; border-radius: var(--radius-full);
   background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
-.filter-btn__n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-inverse); color: var(--text-on-inverse); }
+.filter-btn__n { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; display: grid; place-items: center; background: var(--bg-inverse); color: var(--text-on-inverse); }
 .fmenu__dim { position: fixed; inset: 0; z-index: 30; }
-.fmenu { position: fixed; z-index: 31; top: calc(env(safe-area-inset-top) + 72px); right: var(--side); width: 240px; max-height: calc(100dvh - 200px); overflow-y: auto; padding: 10px 0;
+.fmenu { position: fixed; z-index: 31; top: calc(env(safe-area-inset-top) + 68px); right: var(--side); width: 240px; max-height: calc(100dvh - 200px); overflow-y: auto; padding: 10px 0;
   background: var(--bg-pop); border-radius: 24px; box-shadow: 0 8px 32px rgba(0, 0, 0, .14); display: flex; flex-direction: column; }
 .fmenu__head { padding: 8px 18px 4px; }
 .fmenu__item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 0; background: none; color: var(--text-primary); text-align: left; }
@@ -735,11 +736,11 @@ button.card { width: 100%; text-align: left; }
 .fmenu__sep { height: 1px; margin: 6px 18px; background: var(--border-muted); }
 .word-row__pos { align-self: center; }
 .word-row__word { min-width: 0; max-width: 100%; }   /* длинное слово (mājsaimniecības preces) на узком экране чуть мельче, а не под кнопкой — BigWord */
-.fmenu--top { top: calc(env(safe-area-inset-top) + 58px); }
+.fmenu--top { top: calc(env(safe-area-inset-top) + 54px); }
 /* «Слова» при прокрутке (10.12.2026; макет 4.1c): белая полоса с линией снизу, как в настройках, «Слова» по центру, фильтр справа (на 6 ниже — тень не режется), поиск закреплён ниже */
 .nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 116px); padding-top: env(safe-area-inset-top); }
 .nav-small--words > span { line-height: 56px; }
-.nav-small__right { position: absolute; right: var(--side); top: calc(env(safe-area-inset-top) + 6px); }
+.nav-small__right { position: absolute; right: var(--side); top: env(safe-area-inset-top); height: 56px; display: flex; align-items: center; }
 /* «Таблица времён» при прокрутке: та же полоса, крестик и кнопка времени — серые */
 .nav-small--tense { justify-content: flex-start; gap: var(--space-12); height: calc(env(safe-area-inset-top) + 59px); padding: calc(env(safe-area-inset-top) + 6px) var(--side) 8px; }
 .nav-small--tense :is(.ib, .tense-btn) { background: var(--bg-fill); }
@@ -989,10 +990,10 @@ button.card { width: 100%; text-align: left; }
 .prog--done { display: grid; place-items: center; border-radius: 50%; background: var(--tint-mint); color: var(--text-primary); }
 
 /* Доступность (25.12.2026): нажимается не меньше 44 × 44, хотя на вид кнопка прежняя */
-:where(.ib, .toggle, .time-pill, .stats-head, .rule-kind__head, .gram-link) { position: relative; }
-.ib::after, .toggle::after, .time-pill::after, .stats-head::after, .rule-kind__head::after, .gram-link::after { content: ""; position: absolute; inset: -2px; }
+:where(.ib, .toggle, .time-pill, .filter-btn, .stats-head, .rule-kind__head, .gram-link) { position: relative; }
+.ib::after, .toggle::after, .time-pill::after, .filter-btn::after, .stats-head::after, .rule-kind__head::after, .gram-link::after { content: ""; position: absolute; inset: -2px; }
 .toggle::after { inset: -8px 0; }
-.time-pill::after { inset: -4px 0; }
+:is(.time-pill, .filter-btn)::after { inset: -4px 0; }
 .stats-head::after { inset: -11px 0; }
 .rule-kind__head::after { inset: -6px 0; }
 .gram-link::after { inset: -14px -8px; }
