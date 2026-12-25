@@ -14,7 +14,7 @@ import { TEST } from '../core/gap.js';
 import { grammarTopics } from '../core/quiz.js';
 import { drillable } from '../core/quiz-groups.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
-import { TopicRow, testLine } from '../ui/test-button.js';
+import { TopicRow, ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, cx, useKeepScroll } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
@@ -139,11 +139,14 @@ export function Topics({ course, route, go: go0, back }) {
   </${Screen}>`;
 }
 
-// Тема уровня грамматики — плитка цвета уровня: номер, название, перевод, полоска — верные ответы в тесте (25.12.2026; были строки с кольцом)
-const TopicTile = ({ n, lvl, title, sub, test, d, run }) => html`<${SpringButton} cls="tile tile--topic" spring=${true} data-level=${lvl} aria-label=${[title, sub, test].filter(Boolean).join('. ')} onClick=${run}>
-  <span class="t-number-s">${n}</span>
-  <span class="tile__text"><span class="tile__title">${title}</span>${sub && html`<span class="tile__sub">${sub}</span>`}</span>
-  <${Bar} share=${d.b ? d.a / d.b : 0} /></${SpringButton}>`;
+// Экран уровня грамматики (25.12.2026; были строки с кольцом в одной карточке): сверху та же карточка уровня, что на «Практике»,
+// ниже темы — каждая на своей карточке: кольцо цвета уровня (верные ответы в тесте), название, перевод; «32 из 50» — когда тест начат или пройден
+const LevelHead = ({ x }) => html`<div class="tile tile--big tile--head" data-level=${x.lvl}><span class="tile__lvl" aria-hidden="true">${x.lvl}</span>
+  <span class="tile__text"><h1 class="tile__title" aria-label=${`${x.lvl}, ${x.title}`}>${x.title}</h1><span class="t-label-13">${x.kind} · ${x.sub}</span></span><${Bar} share=${x.share} /></div>`;
+const LevelTopic = ({ lvl, title, sub, test, tried, d, run }) => html`<${SpringButton} cls="tile tile--topic" spring=${true} data-level=${lvl} aria-label=${[title, sub, test].filter(Boolean).join('. ')} onClick=${run}>
+  <${ShareRing} a=${d.a} b=${d.b} cls="prog--level" />
+  <span class="srow__text"><span class="t-label-16">${title}</span>${sub && html`<span class="t-label-13 muted">${sub}</span>`}</span>
+  ${tried ? html`<span class="tile__score t-label-13">${t('test.of', { ok: d.a, t: d.b })}</span>` : html`<span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span>`}</${SpringButton}>`;
 
 // 2.1f / 2.1g — подборки темы или темы уровня; route.sub — тема без табов, где правил несколько: её правила
 export function TopicList({ course, route, go: go0, back }) {
@@ -160,16 +163,16 @@ export function TopicList({ course, route, go: go0, back }) {
     const sub = !items[0].rule && !tr ? t('groups.learnedOf', d) : tr && tr[uiLang()] ? tr[uiLang()]
       : !d.a ? t('today.ruleNew') : d.a >= d.b ? t('today.ruleSeen') : t('today.ruleSeenOf', d);
     const tp = b && route.section === 'grammar' && course.topics.find((y) => y.id === b.id), x = tp && topicTest(course, tp), s = x && testState(course, x);
-    if (s) return { id, title, sub, run, d: { a: s.ok, b: s.t, cls: 'prog--test' }, test: testLine(course, x) };
+    if (s) return { id, title, sub, run, d: { a: s.ok, b: s.t, cls: 'prog--test' }, test: testLine(course, x), tried: s.on || s.last };
     const { g, rule } = items[0], n = !rule && drillable(g) && rightIn(course, g);
     return n === false ? { id, title, sub, run, d } : { id, title, sub, run, d: { a: n, b: d.b, cls: 'prog--test' }, test: t('test.last', { ok: n, t: d.b }) };
   };
   const rows = one ? one.items.map((x) => row(x.rule ? x.rule.id : x.g.id, x.rule ? x.rule.short : L(x.g.title), [x], () => item(x)))
     : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr, b));
-  const title = one ? one.title : `${route.id} · ${t('levels.' + route.id)}`;
   return html`<${Screen} cls=${enter(route)}>
-    <${TopBar} onBack=${back} title=${title} />   ${'' /* в строке с «Назад», счётчика тем нет (25.12.2026) */}
+    <${TopBar} onBack=${back} title=${one && one.title} />   ${'' /* в строке с «Назад», счётчика тем нет (25.12.2026) */}
     ${one ? html`<div class="card topic-list">${rows.map((r) => html`<${TopicRow} key=${r.id} ...${r} onClick=${r.run} />`)}</div>`
-    : html`<div class="tiles">${rows.map((r, i) => html`<${TopicTile} key=${r.id} ...${r} n=${i + 1} lvl=${route.id} />`)}</div>`}
+    : html`<${LevelHead} x=${tilesOf(course, 'grammar').find((x) => x.id === route.id)} />
+      <div class="level-topics">${rows.map((r) => html`<${LevelTopic} key=${r.id} ...${r} lvl=${route.id} />`)}</div>`}
   </${Screen}>`;
 }

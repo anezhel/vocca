@@ -66,7 +66,7 @@ export default {
     allPassedRules: 'All rules of “{title}” completed.', repeatRules: 'Repeat these rules', portionLeft: '{x} left in “{title}”. Shall we continue?',
   },
   progress: { week: '{w} this week', more: '+{n} vs last week', was: 'last week {n}', learned: '{w} learned', tests: 'Tests', none: 'Not tried yet', weak: 'Worth reviewing' },
-  test: { last: '{ok} correct, {t} total', size: '{n} questions', on: '{ok} correct, {k} done, {t} total', go: 'Continue the test' },
+  test: { of: '{ok} of {t}', last: '{ok} correct, {t} total', size: '{n} questions', on: '{ok} correct, {k} done, {t} total', go: 'Continue the test' },
   verbs: {
     right: '{n} correct', again: 'Worth reviewing',
     irregular: 'Irregular verb',
