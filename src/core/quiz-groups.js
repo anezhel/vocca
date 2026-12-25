@@ -63,7 +63,7 @@ const PART = {
     // у антонимов — только пара: у «big» два противоположных, small и little
     const own = !cfg.own ? [] : sibs.filter((o) => (g.id === 'british-american' || !near(o.tr, me.tr)) && !(g.id === 'antonyms' && low(x.w) !== low(it.w) && low(o.w) !== low(it.w)));
     if (course.inflected) {
-      const form = (i, slot) => { const z = i.ex.find((y) => y.slot === slot && whole(y)); return z && low(whole(z).right); }, slotOf = (i, o) => i.targets.findIndex((y) => y.w === o.w);
+      const form = (i, slot) => { const z = i.ex.find((y) => y.slot === slot && whole(y)); const f = z && whole(z).right; return f && f[0].toLowerCase() + f.slice(1); }, slotOf = (i, o) => i.targets.findIndex((y) => y.w === o.w);
       // прилагательное из пары — в том же роде и числе: liela — maza
       const stem = (w) => low(w).replace(/[sš]$/, ''), end = low(c.right).slice(stem(x.w).length), adj = (o) => posOf(course, o) === 'adj' && posOf(course, me) === 'adj' && low(c.right).startsWith(stem(x.w)) && (/^[sš]$/.test(end) ? o.w : stem(o.w) + end);
       const F = course.forms, slots = F ? F.slotsOf(x.w, mePos, c.right, '') : [], exact = (o) => slots.length && posOf(course, o) === mePos && F.genderOf(o.w, mePos) === F.genderOf(x.w, mePos) && F.formAs(o.w, mePos, slots);   // та же форма по таблицам (25.12.2026)
