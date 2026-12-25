@@ -13,6 +13,7 @@ import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Examp
 import { GroupDone } from './done.js';
 import { TestButton } from '../ui/test-button.js';
 import { mistakesOf } from '../core/quiz.js';
+import { rightIn } from '../core/test-state.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { addIrregular } from '../core/forms.js';
@@ -55,7 +56,7 @@ function stats(course, g) {
 const SAMPLE = { same: 'put', two: 'have', diff: 'go' };
 const blocksOf = (v) => [v.v1, v.v2, v.v3].reduce((l, w, k) => { const b = l[l.length - 1]; if (b && b[0].w === w) b.push({ w, k }); else l.push([{ w, k }]); return l; }, []);
 function Home({ course, group, route, go, back }) {
-  const { tested, mistakes } = progress(course.id), key = (v) => `${group.id}/${v.id}`, right = (list) => list.filter((v) => tested[key(v)] && !(key(v) in mistakes)).length;
+  const right = (list) => rightIn(course, group, list);
   const lang = ttsLang(course), ref = useRef(null);
   const again = mistakesOf(course).filter((m) => m.g === group).map((m) => m.it).reverse();   // последние ошибки — сверху
   useEffect(() => { if (route.x) ref.current.scrollLeft = route.x; }, []);   // вернулись «Назад» — ряд там же
