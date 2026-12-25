@@ -573,7 +573,7 @@ button.card { width: 100%; text-align: left; }
 /* 2.1 · сверху только чип уровня справа (с 19.11.2026 без заголовка); если уровни не выбраны — заголовок слева, чип по его первой строке */
 .today-head { display: flex; align-items: flex-start; justify-content: flex-end; height: 30px; }
 /* Язык, который учат: белая капсула 24 с круглым флагом 16 и кодом; верх — на линии с верхом числа (24.12.2026: в 1,5 раза меньше, было 36 / 24) */
-.course-chip { flex: none; position: relative; top: -9px;   /* низ — на линии верха «Слов сегодня» (25.12.2026) */ height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 11px 0 5.5px; border-radius: var(--radius-full);
+.course-chip { flex: none; position: relative; top: -16px;   /* центр — на одной линии с кнопкой фильтра в «Словах» (25.12.2026) */ height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 11px 0 5.5px; border-radius: var(--radius-full);
   background: var(--bg-nav); color: var(--text-primary); font-size: 14px; font-weight: 600; }
 .flag { display: block; flex: none; border-radius: 50%; background: var(--bg-surface-3); }
 .screen--today .cta-wrap { margin-top: 0; }
