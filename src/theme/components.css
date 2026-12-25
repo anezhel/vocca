@@ -994,7 +994,7 @@ button.card { width: 100%; text-align: left; }
 
 /* ── «Подборки» и «Грамматика» (23.12.2026): плитки «Мозаики» (Aura/Topic tile) и карточки «Ленты» (Aura/Swipe card) ── */
 .tiles { margin-top: var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
-.tile { --tile: var(--tint-lavender); min-width: 0; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); padding: var(--space-16);
+.tile { --tile: var(--tint-lavender); min-width: 0; min-height: 128px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); padding: var(--space-16);
   border-radius: var(--radius-24); background: var(--tile); color: var(--text-primary); text-align: left; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 7%, transparent); }
 .tile--sky { --tile: var(--tint-sky); } .tile--mint { --tile: var(--tint-mint); } .tile--peach { --tile: var(--tint-peach); } .tile--pink { --tile: var(--tint-pink); } .tile--coral { --tile: var(--tint-coral); } .tile--lime { --tile: var(--tint-lime); }
 .tile[data-level="A1"] { --tile: var(--level-a1); } .tile[data-level="A2"] { --tile: var(--level-a2); } .tile[data-level="B1"] { --tile: var(--level-b1); }
@@ -1006,8 +1006,8 @@ button.card { width: 100%; text-align: left; }
 .tile__text { min-width: 0; display: flex; flex-direction: column; }
 .tile__title { font-size: 14px; line-height: 20px; font-weight: 600; }
 @media (max-width: 340px) { .tile:not(.tile--big) .tile__title { font-size: 13px; } }
-.tile__bar { height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--text-primary) 12%, transparent); }
-.tile__bar i { display: block; height: 100%; border-radius: 3px; background: var(--text-primary); }
+.tile__bar { height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text-primary) 12%, transparent); }
+.tile__bar i { display: block; height: 100%; border-radius: 2px; background: var(--text-primary); }
 .tile--act .tile__text { margin-top: auto; }
 /* «Лента»: карточка 286 × 184, зазор 10, следующая выглядывает справа; ряд — до краёв экрана */
 .rail-wrap { display: flex; flex-direction: column; gap: var(--space-12); }
@@ -1016,11 +1016,11 @@ button.card { width: 100%; text-align: left; }
   scroll-snap-type: x mandatory; scroll-padding: 0 var(--side-vw); scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
 .rail__cell { flex: none; display: flex; scroll-snap-align: start; }   /* прилипание ряда — у обёртки: сама карточка сжимается, и ряд бы дёргался (25.12.2026) */
-.tile--big { flex: none; width: min(286px, calc(100vw - 104px)); min-height: 164px; gap: 18px; padding: var(--space-20); border-radius: var(--radius-28); box-shadow: none; }
+.tile--big { flex: none; width: min(286px, calc(100vw - 104px)); min-height: 159px; gap: 15px; padding: var(--space-20); border-radius: var(--radius-28); box-shadow: none; }
 .tile--big .tile__icon { width: 48px; height: 48px; }
 .tile--big .tile__lvl { font-size: 40px; line-height: 48px; }
 .tile--big .tile__title { font-size: 18px; line-height: 22px; font-weight: 500; }
-.tile--big .tile__top { margin-bottom: -4px; }   /* иконка → название 14, уточнение → линия 18 (24.12.2026) */
+.tile--big .tile__top { margin-bottom: -1px; }   /* иконка → название 14, уточнение → линия 15 (25.12.2026, было 18) */
 .tile__go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; }
 
 /* ── Вид «Список»: разделы раскрываются на «Практике» (practice-list.js) ── */
