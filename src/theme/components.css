@@ -318,7 +318,7 @@ button.card { width: 100%; text-align: left; }
 .drill-opts--list { grid-template-columns: 1fr; }   /* длинные варианты (значения, фразы) — в столбик */
 
 /* ── Тест (25.12.2026, Figma 3.28–3.32) ── */
-.quiz-tiles { margin-top: 0; }
+.tiles.quiz-tiles { margin-top: 0; }
 .tile--off { opacity: .75; }
 .quiz-marks { display: flex; gap: 4px; width: 100%; }
 .quiz-marks i { flex: 1; height: 4px; border-radius: 2px; background: var(--quiz-track); transition: background .2s; }
