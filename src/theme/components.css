@@ -754,6 +754,12 @@ button.card { width: 100%; text-align: left; }
   width: calc(min(var(--col), 100%) - 2 * var(--layout-screen-x)); transform: translateX(-50%); }
 /* пока ищем — список не короче экрана, чтобы страница не прыгала и поле оставалось на месте */
 .word-list--search { min-height: 100svh; }
+/* Поиск по правилам и подборкам (25.12.2026): переключатель разделов и строки — как у слов, справа стрелка */
+.words-parts { margin-bottom: calc(-1 * var(--space-4)); }
+.found-row { width: 100%; text-align: left; }
+.found-row .word-row__body { display: flex; flex-direction: column; gap: 2px; }
+.found-row__more { margin-top: 2px; }
+.found-row__icon { flex: none; width: 28px; height: 24px; border-radius: var(--radius-full); display: inline-flex; align-items: center; justify-content: center; background: var(--bg-fill); }
 /* После прокрутки (свёрнутый вид, 10.12.2026; макет 4.1c): поиск и фильтр серые (bg/canvas), без тени */
 .words-search--small .search, .nav-small--words .filter-btn { background: var(--bg-fill); box-shadow: none; }
 /* «Про застосунок» и «Політика конфіденційності» (10.12.2026) */
@@ -815,6 +821,7 @@ button.card { width: 100%; text-align: left; }
 
 /* варианты перевода — каждый с новой строки (11.12.2026) */
 .tr-line { display: block; }
+.word-row__body .tr-line { hyphens: auto; overflow-wrap: anywhere; }   /* длинный перевод на узком экране переносим: «времяпрепровождение» (25.12.2026) */
 
 /* 4.2i «Нагадування» (11.12.2026): плашка времени и спливне вікно с колесом под строкой «Час» */
 .time-card { position: relative; overflow: visible; }
