@@ -27,7 +27,7 @@ export function Today({ course, go, route = {} }) {
   // и всё содержимое поднимается выше. Состояния «Обери рівні» больше нет (06.12.2026): по умолчанию выбраны все уровни, выбор — в настройках.
   // Главная кнопка ведёт на 2.2 «Що тренуємо». Цель на день выполнена — «Вчити ще», иначе «Вчити слова».
   // кнопка всегда «Вчити слова» (просьба дизайнера, 10.12.2026; раньше после цели дня — «Вчити ще»)
-  // под названием — уровни из «Профиля», с которых придут слова (25.12.2026)
+  // слева в кнопке — уровни из «Профиля», с которых придут слова (25.12.2026)
   const main = html`<${Button} spring="soft" cls="btn--center" label=${html`<span>${t('today.learnWords')}</span><span class="btn__sub t-label-13">${levelsText(learnPrefs(course).levels)}</span>`} onClick=${() => go('lesson', { prefs: learnPrefs(course), n: Date.now() })} />`;
   const totalWords = course.words.length;
   const kind = practiceView();
