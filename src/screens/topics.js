@@ -15,7 +15,7 @@ import { grammarTopics } from '../core/quiz.js';
 import { drillable } from '../core/quiz-groups.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
 import { ShareRing, testLine } from '../ui/test-button.js';
-import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
+import { Screen, TopBar, Segmented, SpringButton, Icon, cx } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
 export const practiceView = () => (PRACTICE_VIEWS.includes(getState().practice) ? getState().practice : 'lenta');
@@ -167,9 +167,7 @@ export function TopicList({ course, route, go: go0, back }) {
     : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr, b));
   const title = one ? one.title : `${route.id} · ${t('levels.' + route.id)}`;
   return html`<${Screen} cls=${cx('screen--grey', enter(route))}>
-    <${TopBar} onBack=${back} />
-    <h1 class="title t-heading-h2">${title}</h1>
-    <${Overline} h=${0}>${pn(rows.length, one ? (one.items[0].rule ? 'rules' : 'collections') : 'topics')}</${Overline}>
+    <${TopBar} onBack=${back} title=${title} />   ${'' /* в строке с «Назад», счётчика тем нет (25.12.2026) */}
     <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${ShareRing} ...${r.d} />
       <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span>${r.test && html`<span class="t-label-14 muted test-line">${r.test}</span>`}</span>
       <span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span></button>`)}</div>
