@@ -10,7 +10,7 @@ import { t, L, pn, uiLang } from '../i18n/index.js';
 import { getState, progress } from '../core/store.js';
 import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
-import { topicTest, lastTest, testSize } from '../core/quiz.js';
+import { topicTest, testState } from '../core/quiz.js';
 import { ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
 
@@ -146,13 +146,13 @@ export function TopicList({ course, route, go: go0, back }) {
   const openTopic = (b) => (b.tabs ? openTabs(go, b)
     : b.direct || b.items.length === 1 ? item(b.items[0]) : go('topic', { section: route.section, id: route.id, sub: b.id }));
   // подпись: у подборок — «Выучено: 40 / 113», у тем грамматики — перевод названия; перевода на язык интерфейса нет — «Просмотрено»
-  // у темы грамматики кольцо и третья строка — последний тест: «Тест: 30/50 правильно» (25.12.2026); у подборок кольцо — сколько выучено
+  // у темы грамматики кольцо и третья строка — тест: «Правильно 3, пройдено 5, всего 50» (25.12.2026); у подборок кольцо — сколько выучено
   const row = (id, title, items, run, tr, b) => {
     const d = doneOf(course, items);
     const sub = !items[0].rule && !tr ? t('groups.learnedOf', d) : tr && tr[uiLang()] ? tr[uiLang()]
       : !d.a ? t('today.ruleNew') : d.a >= d.b ? t('today.ruleSeen') : t('today.ruleSeenOf', d);
-    const tp = b && route.section === 'grammar' && course.topics.find((y) => y.id === b.id), x = tp && topicTest(course, tp), last = x && lastTest(course, x);
-    return { id, title, sub, run, d: last ? { a: last.n, b: last.t } : x ? { a: 0, b: testSize(course, x) } : d, test: x && testLine(course, x) };
+    const tp = b && route.section === 'grammar' && course.topics.find((y) => y.id === b.id), x = tp && topicTest(course, tp), s = x && testState(course, x);
+    return { id, title, sub, run, d: s ? { a: s.ok, b: s.t, cls: 'prog--test' } : d, test: x && testLine(course, x) };
   };
   const rows = one ? one.items.map((x) => row(x.rule ? x.rule.id : x.g.id, x.rule ? x.rule.short : L(x.g.title), [x], () => item(x)))
     : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr, b));
@@ -162,7 +162,7 @@ export function TopicList({ course, route, go: go0, back }) {
     <h1 class="title t-heading-h2">${title}</h1>
     <${Overline} h=${0}>${pn(rows.length, one ? (one.items[0].rule ? 'rules' : 'collections') : 'topics')}</${Overline}>
     <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${ShareRing} ...${r.d} />
-      <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span>${r.test && html`<span class="t-label-14 muted">${r.test}</span>`}</span>
+      <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span>${r.test && html`<span class="t-label-14 muted test-line">${r.test}</span>`}</span>
       <span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span></button>`)}</div>
   </${Screen}>`;
 }

@@ -145,7 +145,12 @@ export function testSize(course, { topic, group }) {
 export const lastTest = (course, x) => progress(course.id).last[testId(x)] || null;
 // тест темы: у темы с правилами — свой, у темы-подборки («Местоимения») — тест подборки
 export const topicTest = (course, tp) => { const group = course.groupList.find((g) => g.topic === tp.id && g.type !== 'rule' && drillable(g)); return group ? { group } : { topic: tp }; };
-export const startedTest = (course, x) => { const s = progress(course.id).test[testId(x)]; return s && s.marks.length ? { n: s.marks.length, t: s.ids.length } : null; };
+export const startedTest = (course, x) => { const s = progress(course.id).test[testId(x)]; return s && s.marks.length ? { n: s.marks.length, t: s.ids.length, ok: s.marks.filter(Boolean).length } : null; };
+// Что показывать в списках и на кнопке (25.12.2026): начатый тест важнее последнего пройденного. ok — верно, k — пройдено, t — всего
+export function testState(course, x) {
+  const on = startedTest(course, x), last = lastTest(course, x);
+  return on ? { ok: on.ok, k: on.n, t: on.t, on: true } : last ? { ok: last.n, t: last.t, last: true } : { ok: 0, t: testSize(course, x) };
+}
 export function saveTest(course, x, qs, marks) { update(() => { const p = progress(course.id), id = testId(x); if (qs) p.test[id] = { ids: qs.map((q) => q.id), marks: [...marks] }; else delete p.test[id]; }); }
 // Продолжить: те же задания. Если какого-то предложения больше нет (обновились таблицы, сменили вариант английского) — null, тест начнётся заново
 export function resumeTest(course, x) {
