@@ -195,10 +195,12 @@ export function ReminderPage({ back }) {
     <${Overline}>${t('settings.reminderTime')}</${Overline}>
     <div class=${cx('card settings-card time-card', !r.on && 'is-dim')}>
       <div class="srow"><span class="ib ib--grey srow__icon" style="--ib:40px"><${Icon} name="clock" size=${20} /></span>
-        <span class="srow__text"><span class="t-label-16-regular">${t('reminder.time')}</span></span>
-        <button class=${cx('time-pill t-label-17', open && 'is-open')} disabled=${!r.on} aria-expanded=${open} onClick=${() => setOpen(!open)}>${r.time}</button></div>
+        <span class="srow__text" aria-hidden="true"><span class="t-label-16-regular">${t('reminder.time')}</span></span>
+        ${/* VoiceOver и клавиатура — обычное поле времени (откроется колесо самого телефона), рисованное колесо им не прочитать (25.12.2026) */ ''}
+        <input class="sr-only time-native" type="time" aria-label=${t('settings.reminderTime')} value=${r.time} disabled=${!r.on} onInput=${(e) => e.target.value && setTime(...e.target.value.split(':'))} />
+        <button class=${cx('time-pill t-label-17', open && 'is-open')} disabled=${!r.on} tabindex="-1" aria-hidden="true" onClick=${() => setOpen(!open)}>${r.time}</button></div>
       ${open && html`<div class="time-pop__backdrop" onClick=${() => setOpen(false)}></div>
-        <div class="time-pop card"><div class="wheel wheel--pop"><div class="wheel__band"></div>
+        <div class="time-pop card" aria-hidden="true"><div class="wheel wheel--pop"><div class="wheel__band"></div>
           <${Wheel} values=${Array.from({ length: 24 }, (_, i) => pad2(i))} value=${hh} onChange=${(h) => setTime(h, mm)} />
           <span class="wheel__colon t-title-l">:</span>
           <${Wheel} values=${Array.from({ length: 60 }, (_, i) => pad2(i))} value=${mm} onChange=${(m) => setTime(hh, m)} /></div></div>`}

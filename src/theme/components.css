@@ -824,6 +824,8 @@ button.card { width: 100%; text-align: left; }
 .time-pill { flex: none; padding: var(--space-8) var(--space-14); border-radius: var(--radius-full); background: var(--bg-fill); color: var(--text-primary); font-variant-numeric: tabular-nums; transition: background .15s; }
 .time-pill.is-open { background: var(--bg-surface-3); }
 .time-pill:disabled { color: var(--text-secondary); }
+.time-native { font-size: 16px; }   /* поле времени для VoiceOver и клавиатуры: меньше 16 — iPhone приблизит экран */
+[data-keys] .time-native:focus-visible + .time-pill { outline: 2px solid var(--border-strong); outline-offset: 2px; }
 .time-pop__backdrop { position: fixed; inset: 0; z-index: 30; }
 .time-pop { position: absolute; right: 0; top: calc(100% + var(--space-8)); z-index: 31; width: 240px; padding: var(--space-16); border-radius: var(--radius-24);
   box-shadow: 0 12px 32px rgba(0, 0, 0, .12); animation: time-pop-in .18s ease-out; transform-origin: top right; }
