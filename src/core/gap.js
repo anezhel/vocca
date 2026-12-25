@@ -73,6 +73,7 @@ const seen = (course) => memo(course, 'forms', () => course.words.flatMap((w) =>
   return { w: w.w, tr: w.tr, lvl: w.lvl, pos: w.pos, form, base: low(form) === low(w.w), kind: course.inflected ? null : kindOf(w.w, form) };
 })));
 const VERB = new Set(['ing', 'past', 'pp', 'done']);
+const seenAs = (course) => memo(course, 'formOf', () => new Map(seen(course).filter((z) => z.kind).reverse().map((z) => [z.kind + ' ' + low(z.w), z.form])));   // 'plural company' → companies
 // Английское слово в нужной форме. Глаголы изменяем сами; у остальных — только форма, которая встретилась в примере: informations не бывает.
 // sure — слово с того же экрана подборки: форма точно есть, а если это другая часть речи — берём как есть (invented — invention)
 export function asKind(course, o, kind, sure) {
@@ -80,33 +81,33 @@ export function asKind(course, o, kind, sure) {
   const pos = posOf(course, o) || (verbal(course, o.w) ? 'verb' : '');
   if (VERB.has(kind)) return pos === 'verb' ? inflect(o.w, kind) : sure ? o.w : null;
   if (pos === 'verb' || sure) return inflect(o.w, kind, pos !== 'verb');
-  const s = seen(course).find((z) => z.kind === kind && low(z.w) === low(o.w)); return s && s.form;
+  return seenAs(course).get(kind + ' ' + low(o.w));
 }
 // Фраза начинается с глагола: break the ice — да, on cloud nine — нет
 export const verbal = (course, w) => { const v = low(w).split(' ')[0]; return w.includes(' ') && (isVerb(v) || listed(course, v) === 'verb'); };
-// Слова курса той же части речи в той же форме, что ответ: сначала самые похожие — близкий уровень, столько же слов. fit(o) — точно не подойдёт
+// Варианты отдаём по одному: нужны только три, и проверять ради них все слова курса незачем (25.12.2026).
+// list — слова, fit(o) — точно не подойдёт к предложению, form(o) — форма, tests — от самых похожих слов к любым
+export function* take(list, fit, form, tests = [() => true]) { const all = shuffle(list); for (const f of tests) for (const o of all) if (f(o) && fit(o)) yield { w: o.w, tr: o.tr, lvl: o.lvl, form: form(o) }; }
+export function* chain(...lists) { for (const l of lists) yield* l; }
+// Слова курса той же части речи в той же форме, что ответ: сначала самые похожие — близкий уровень, столько же слов
 const VERBAL = /^(would|excuse|bless|see|never)\b/;   // would like, excuse me — по лицам и временам не изменяем
-export function spare(course, x, right, fit) {
-  const kind = course.inflected ? null : kindOf(x.w, right), pos = VERB.has(kind) && listed(course, x.w) !== 'phr' ? 'verb' : posOf(course, x), out = new Map(), add = (o, form) => { if (form && low(form) !== low(right) && !out.has(low(form))) out.set(low(form), { ...o, form }); };
+export function* spare(course, x, right, fit) {
+  const kind = course.inflected ? null : kindOf(x.w, right), pos = VERB.has(kind) && listed(course, x.w) !== 'phr' ? 'verb' : posOf(course, x), level = (o) => close(o.lvl, x.lvl);
   if (course.inflected) {   // латышский: то же окончание — māju → grāmatu, pilsētu
-    const base = low(right) === low(x.w), all = shuffle(seen(course).filter((o) => (!pos || o.pos === pos) && (base || !o.base) && fit(o)).map((o) => ({ ...o, form: base ? o.w : o.form })));
-    const same = (n) => (o) => size(o.form) === size(right) && o.form.slice(-n) === right.slice(-n);
-    for (const f of [(o) => same(2)(o) && close(o.lvl, x.lvl), same(2), (o) => same(1)(o) && close(o.lvl, x.lvl), same(1), () => true]) { all.filter(f).forEach((o) => add(o, o.form)); if (out.size > 2) break; }
-    return [...out.values()];
+    const base = low(right) === low(x.w), form = (o) => (base ? o.w : o.form), same = (n) => (o) => size(form(o)) === size(right) && form(o).slice(-n) === right.slice(-n);
+    yield* take(seen(course).filter((o) => (!pos || o.pos === pos) && (base || !o.base)), fit, form, [(o) => same(2)(o) && level(o), same(2), (o) => same(1)(o) && level(o), same(1), () => true]);
+    return;
   }
   const suf = kind === null && /(ly|ness)$/.exec(right);   // quiet → [quietly], deft → [deftness]
-  if (suf) return shuffle(course.words.filter((o) => o.w.endsWith(suf[0]) && fit(o))).sort((a, b) => close(b.lvl, x.lvl) - close(a.lvl, x.lvl)).slice(0, 3).map((o) => ({ ...o, form: o.w }));
-  const all = shuffle(course.words.filter((o) => (!pos || o.pos === pos) && fit(o) && (pos !== 'phr' || !kind || (listed(course, o.w.split(' ')[0]) === 'verb' && !VERBAL.test(o.w)))));
-  for (const f of [(o) => close(o.lvl, x.lvl) && size(o.w) === size(x.w), (o) => close(o.lvl, x.lvl), () => true]) {
-    for (const o of all.filter(f)) { if (out.size > 2) break; add({ w: o.w, tr: o.tr, lvl: o.lvl }, pos === 'phr' && kind ? inflect(o.w, kind) : asKind(course, o, kind)); }
-  }
+  if (suf) { yield* take(course.words.filter((o) => o.w.endsWith(suf[0])), fit, (o) => o.w, [level, () => true]); return; }
+  const phrase = (o) => pos !== 'phr' || !kind || (listed(course, o.w.split(' ')[0]) === 'verb' && !VERBAL.test(o.w));
+  yield* take(course.words.filter((o) => (!pos || o.pos === pos) && phrase(o)), fit, (o) => (pos === 'phr' && kind ? inflect(o.w, kind) : asKind(course, o, kind)), [(o) => level(o) && size(o.w) === size(x.w), level, () => true]);
   // clean — прилагательное, а в примере «She’s [cleaning]»: такие формы — у глаголов
-  if (out.size < 3) for (const o of shuffle(seen(course).filter((s) => s.kind === kind && fit(s)))) { if (out.size > 2) break; add(o, o.form); }
-  return [...out.values()];
+  yield* take(seen(course).filter((s) => s.kind === kind), fit, (o) => o.form);
 }
-// Ответ, свои варианты и запасные — всего четыре. owner: вариант → чьё это слово, для объяснения
+// Ответ, свои варианты и запасные (extra — список или генератор) — всего четыре. owner: вариант → чьё это слово, для объяснения
 export function options(c, own, extra = []) {
   const list = new Map();
-  for (const o of [...shuffle(own), ...extra]) { if (list.size === 3) break; if (o.form && low(o.form) !== low(c.right) && !list.has(low(o.form))) list.set(low(o.form), o); }
+  for (const from of [shuffle(own), extra]) if (list.size < 3) for (const o of from) { if (o.form && low(o.form) !== low(c.right) && !list.has(low(o.form))) list.set(low(o.form), o); if (list.size === 3) break; }
   return { opts: shuffle([c.right, ...[...list.values()].map((o) => c.up(o.form))]), owner: Object.fromEntries([...list].filter(([, o]) => o.w)) };
 }
