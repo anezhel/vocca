@@ -16,6 +16,12 @@ export function ShareRing({ a, b, cls }) {
     ${a > 0 && html`<circle class="prog__arc" cx="16" cy="16" r="13" stroke-dasharray=${`${Math.max(0.03, a / b) * c} ${c}`} transform="rotate(-90 16 16)" />`}</svg>`;
 }
 
+// Строка темы или подборки: кольцо, название, подписи — одна и та же в списке темы и на страницах «Тест» (25.12.2026)
+// d — { a, b, cls } для кольца, sub — подпись, test — строка с результатом теста
+export const TopicRow = ({ title, sub, test, d, onClick }) => html`<button class="srow topic-row" onClick=${onClick}><${ShareRing} ...${d} />
+  <span class="srow__text"><span class="t-label-16">${title}</span>${sub && html`<span class="t-label-14 muted">${sub}</span>`}${test && html`<span class="t-label-14 muted test-line">${test}</span>`}</span>
+  <span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span></button>`;
+
 export function TestButton({ course, x, go }) {
   const s = testState(course, x);
   if (!s.t) return null;
