@@ -51,12 +51,13 @@ function round(items, list, n = ROUND) {
   return shuffle(qs);
 }
 const groupRound = (course, g) => (g.type === 'irregular' ? verbTest(course, g)
-  : inGrammar(course, g) ? rising(round(missedFirst(course, g, shuffle(g.items)), (it) => asks(course, g, it), TEST))
-  : round(missedFirst(course, g, shuffle(byLevel(course, g.items.filter((x) => x.ex.length)))), (it) => asks(course, g, it)));
-// Экраны, где были ошибки, — в начало (25.12.2026), но не больше половины короткого теста: дальше те, которые ещё не спрашивали, потом самые давние
-function missedFirst(course, g, items) {
-  const { mistakes, tested } = progress(course.id), at = (it) => tested[`${g.id}/${it.id}`] || 0, bad = items.filter((it) => `${g.id}/${it.id}` in mistakes).slice(0, ROUND / 2);
-  return [...bad, ...items.filter((it) => !bad.includes(it)).sort((a, b) => at(a) - at(b))];
+  : inGrammar(course, g) ? rising(round(inTurn(course, g), (it) => asks(course, g, it), TEST)) : round(inTurn(course, g), (it) => asks(course, g, it)));
+// Очередь экранов подборки (25.12.2026): сначала с ошибками, но не больше половины короткого теста, потом те, которые ещё не спрашивали, —
+// своих уровней, а когда они кончатся, следующих по сложности, — и в конце самые давние. Так линия подборки доходит до конца
+function inTurn(course, g) {
+  const { mistakes, tested } = progress(course.id), key = (it) => `${g.id}/${it.id}`, items = shuffle(g.items.filter((it) => it.ex.length));
+  const bad = items.filter((it) => key(it) in mistakes).slice(0, ROUND / 2), fresh = byLevel(course, items.filter((it) => !tested[key(it)] && !bad.includes(it)));
+  return [...bad, ...fresh, ...items.filter((it) => !bad.includes(it) && !fresh.includes(it)).sort((a, b) => (tested[key(a)] || 0) - (tested[key(b)] || 0))];
 }
 
 // ── Грамматика: предложения и неверные варианты написаны заранее — rule-test.tsv ──
