@@ -13,7 +13,7 @@
   --bg-cta: #111113;
   --bg-cta-circle: #e4f25c;
   --bg-nav: #ffffff;
-  --quiz-ok: #1a7f45; --quiz-err: #ee7058; --quiz-track: #ffffff; --test-arc: #b9a8ff;   /* тест: слово в пропуске и деления (25.12.2026) */
+  --quiz-ok: #1a7f45; --quiz-err: #ee7058; --quiz-track: #ffffff; --bg-test: #755eeb;   /* тест: слово в пропуске и деления (25.12.2026) */
   --bg-meter: #111113;
   --bg-meter-track: #a9a8b3;
   --bg-dim: rgba(17,17,19,0.5);   /* затемнение под окнами и листами (04.12.2026; было 0.35) */
@@ -112,7 +112,7 @@
   --bg-cta: #2c2c2e;
   --bg-cta-circle: #e4f25c;
   --bg-nav: #1c1c1e;
-  --quiz-ok: #6fd593; --quiz-err: #ff8f78; --quiz-track: #3a3a3d; --test-arc: #6f5fd6;
+  --quiz-ok: #6fd593; --quiz-err: #ff8f78; --quiz-track: #3a3a3d; --bg-test: #6a54dd;
   --bg-meter: #f5f5f7;
   --bg-meter-track: #2c2c2e;
   --bg-dim: rgba(0,0,0,0.6);

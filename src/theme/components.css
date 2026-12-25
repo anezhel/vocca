@@ -586,14 +586,14 @@ button.card { width: 100%; text-align: left; }
 /* 2.1: «Добірки слів» раскрываются на месте */
 .choice-row .ib--outline svg { display: block; }
 /* 2.1a: «Добірки слів» → раскрытые блоки — 2 px; блоки «В процесі / Нові / Пройдені» друг от друга — 4 px */
-.trainer-btn { height: 52px; display: grid; place-items: center; width: 100%; margin-top: var(--space-8); border-radius: var(--radius-full); background: var(--bg-inverse); color: var(--text-on-inverse); transition: transform .12s; }   /* «Тренажер» под темами (2.1c, 25.11.2026): чёрная, 52 — как «Уже знаю» (04.12.2026; было 48), через 12 от карточек */
+.trainer-btn { height: 52px; display: grid; place-items: center; width: 100%; margin-top: var(--space-8); border-radius: var(--radius-full); background: var(--bg-test); color: #fff; transition: transform .12s; }   /* «Тренажер» под темами (2.1c, 25.11.2026): чёрная, 52 — как «Уже знаю» (04.12.2026; было 48), через 12 от карточек */
 .trainer-btn:active { transform: scale(.97); }
 /* «Пройти тест» на странице правила и у «3 форм глаголов» (25.12.2026): кольцо последнего результата, два ряда текста, стрелка */
-.test-btn { width: 100%; min-height: 72px; box-sizing: border-box; display: flex; align-items: center; gap: var(--space-14); padding: var(--space-12) var(--space-20) var(--space-12) var(--space-16); border-radius: var(--radius-28); background: var(--bg-inverse); color: var(--text-on-inverse); text-align: left; }
+.test-btn { width: 100%; min-height: 72px; box-sizing: border-box; display: flex; align-items: center; gap: var(--space-14); padding: var(--space-12) var(--space-20) var(--space-12) var(--space-16); border-radius: var(--radius-28); background: var(--bg-test); color: #fff; text-align: left; }
 .test-btn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.test-btn__text .t-label-14 { opacity: .7; }
-.test-btn .prog circle { stroke: color-mix(in srgb, currentColor 22%, transparent); }
-.test-btn .prog .prog__arc { stroke: var(--test-arc); }
+.test-btn__text .t-label-14 { opacity: .95; }   /* фиолетовая с 25.12.2026 (была чёрная): белый мелкий текст бледнее нельзя */
+.test-btn .prog circle { stroke: color-mix(in srgb, currentColor 32%, transparent); }
+.test-btn .prog .prog__arc { stroke: #fff; }
 /* Контур на тон темнее фона (22.12.2026; 23.12.2026 — мягче: 7% чёрного вместо 14%): «Подборки слов» — лавандовый, «Грамматика» — голубой, «Времена» — розовый. Внутренней линией, размер не меняется;
    раскрытая строка и её список — одна фигура: у строки нет линии снизу, у списка — сверху. В тёмной теме контур — --edge */
 .choice-row, .colls { --rim: color-mix(in srgb, var(--tint-lavender) 93%, #000); box-shadow: inset 0 0 0 1px var(--rim); }
