@@ -113,13 +113,16 @@ export function RelShow({ course, back }) {
   const s = getState(), hide = s.relHide || [];
   const flip = (id, on) => update((st) => { const h = (st.relHide || []).filter((x) => x !== id); st.relHide = on ? h : [...h, id]; });
   const groups = relGroups(course);
-  const blocks = (course.topics || []).map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
+  // Латышский (25.12.2026): формы есть почти у каждого слова, поэтому «Формы слова» — отдельной карточкой сверху, а не «3 формы глаголов» в глаголах
+  const forms = course.formLabels ? groups.find((g) => g.id === 'irregular') : null;
+  const blocks = (course.topics || []).map((tp) => ({ tp, items: groups.filter((g) => g !== forms && g.topic === tp.id) })).filter((b) => b.items.length);
+  if (forms) blocks.unshift({ tp: null, items: [forms] });
   const rest = groups.filter((g) => !blocks.some((b) => b.items.includes(g)));
   if (rest.length) blocks.push({ tp: null, items: rest });
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${t('settings.relShow')} />   ${'' /* H2 24 (29.11.2026), в строке с «Назад» (09.12.2026) */}
     ${blocks.map(({ tp, items }) => html`${tp && html`<${Overline}>${tp.section === 'grammar' ? t('today.grammar') : L(tp.title)}</${Overline}>`}
-      <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} trailing="check" light
+      <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g === forms ? course.formLabels.title : g.title)} trailing="check" light
         on=${!hide.includes(g.id)} onClick=${() => flip(g.id, hide.includes(g.id))} />`)}</div>`)}
   </${Screen}>`;
 }

@@ -17,6 +17,7 @@ import { VerbCard, VerbExamplesCard } from '../groups/irregular.js';
 import { LEVELS, exShown, getCourse } from '../content/index.js';
 import { phraseForms } from '../core/forms.js';
 import { knownToast } from '../ui/known.js';
+import { formsFor, FormChips, FormTiles } from '../ui/word-forms.js';
 import { LevelDone, learnMore, range } from './level-done.js';
 
 export function Lesson({ course, route, go, back , toast }) {
@@ -103,6 +104,8 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
   const hide = getState().relHide || [];
   const rel = relatedOf(course, w).filter((r) => !hide.includes(r.g.id));
   const verb = hide.includes('irregular') ? null : irregularOf(course, w);
+  // Латышский (25.12.2026): род и формы — прямо на карточке слова; отдельной карточки «3 формы глагола» под ней тогда нет, примеры к ней остаются
+  const F = formsFor(course, w, hide);
   // Есть и свои примеры слова, и примеры добірок — отдельного «Приклади» нет: свои примеры идут первыми в «Приклади · Порівняй» (20.11.2026)
   const ownEx = !verb && w.ex.length > 0;
   // «Пояснення слова» — после всех примеров, перед «У чому різниця» (решение дизайнера, 25.11.2026; раньше — сразу после карточек слова)
@@ -125,14 +128,15 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
     <div class="word-pair">
       <div class="card word-main">
         ${/* у нового слова рядом с уровнем подписи нет — только тег (решение дизайнера, 03.12.2026); у повторения «ПОВТОРЕННЯ» осталось */ ''}
-        <div class="word-main__top"><${LevelTag} lvl=${w.lvl} size="m" />${!isNew && html`<${Overline} h=${0}>${t('lesson.cardReview')}</${Overline}>`}</div>
+        <div class="word-main__top"><span class="word-main__tags"><${LevelTag} lvl=${w.lvl} size="m" />${F && html`<${FormChips} F=${F} labels=${course.formLabels} />`}</span>${!isNew && html`<${Overline} h=${0}>${t('lesson.cardReview')}</${Overline}>`}</div>
         <div class="new-head"><div class="new-head__text">
           <${BigWord} text=${word.charAt(0).toUpperCase() + word.slice(1)} h=${1} lang=${lang} />
           ${w.ipa && html`<div class="t-label-16-regular muted" aria-hidden="true">/${w.ipa}/</div>`}</div>
           <${SpeakButton} text=${word} lang=${lang} /></div>
         <div class="t-translation-m tr"><${TrLines} text=${L(w.tr)} cap /></div>
+        ${F && F.tiles.length > 0 && html`<${FormTiles} F=${F} labels=${course.formLabels} lang=${lang} />`}
       </div>
-      ${verb && html`<span class="word-pair__link t-label-12-medium" ...${asHead(2)}>${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
+      ${verb && !F && html`<span class="word-pair__link t-label-12-medium" ...${asHead(2)}>${t('lesson.formsLink')}</span><${VerbCard} v=${verb} lang=${lang} compact />`}
       ${rel.map((r) => html`<${RelCard} r=${r} lang=${lang} w=${w.w} />`)}
     </div>
     <${Examples} w=${w} rel=${rel} verb=${verb && verb.ex.length > 0 ? verb : null} own=${ownEx ? exShown(w) : null} ownCard=${ownEx && !relEx} def=${def} />
