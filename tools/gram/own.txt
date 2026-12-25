@@ -113,3 +113,7 @@ He hasn't been eating much — he's lost his appetite. | PPC:He:eating:::He hasn
 “We're tired.” → They said they were tired. | PAST:They:said:say:i:They said;BE:they:were:::they were
 They got married last year. | PAST:They:got:get:i:They got;MK:past:last year
 Be careful, don't break the glass. | IMP:Be:;ART:the:glass
+The door closed by itself. | PAST:The door:closed:close::The door closed;ART:the:door
+He made the cake himself. | PAST:He:made:make:i:He made;ART:the:cake
+She looked at herself in the mirror. | PAST:She:looked:look::She looked;ART:the:mirror
+They painted the house themselves. | PAST:They:painted:paint::They painted;ART:the:house

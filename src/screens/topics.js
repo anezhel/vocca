@@ -10,6 +10,8 @@ import { t, L, pn, uiLang } from '../i18n/index.js';
 import { getState, progress } from '../core/store.js';
 import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
+import { topicTest, lastTest, testSize } from '../core/quiz.js';
+import { ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
@@ -94,7 +96,7 @@ export function tensesTile(course, sub) {
   const d = doneOf(course, topicsOf(course, 'tenses').flatMap((b) => b.items));
   return { id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: d.b ? d.a / d.b : 0 };
 }
-const trainerTile = () => ({ act: true, icon: 'check', title: t('today.trainer'), sub: t('today.trainerSub') });
+const trainerTile = (section) => ({ act: true, icon: 'check', title: t('today.trainer'), sub: t(section === 'words' ? 'today.trainerSub' : 'today.trainerTopics') });
 export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
 
 // «Лента»: ряд карточек, листается вбок. Место в ряду помним — вернулись из списка на ту же карточку (rail — объект экрана «Практика»).
@@ -109,7 +111,7 @@ export function Rail({ course, section, title, go, rail, first }) {
     <div class="rail" ref=${ref} onScroll=${(e) => { rail[section] = e.currentTarget.scrollLeft; }}>
       ${first && html`<${Tile} key="first" x=${first.x} big onClick=${first.run} />`}
       ${tiles.map((x) => html`<${Tile} key=${x.id} x=${x} big onClick=${() => go('topic', { section, id: x.id })} />`)}
-      <${Tile} key="act" x=${trainerTile()} big onClick=${() => openTrainer(go, section)} /></div></section>`;
+      <${Tile} key="act" x=${trainerTile(section)} big onClick=${() => openTrainer(go, section)} /></div></section>`;
 }
 
 // Прокрутка экрана помнится в самом route: он остаётся в стеке, пока открыт следующий экран
@@ -130,17 +132,9 @@ export function Topics({ course, route, go: go0, back }) {
     ${has.words.length > 0 && has.grammar.length > 0 && html`<${Segmented} value=${section} onChange=${pick}
       options=${[{ value: 'words', label: t('today.collectionsShort') }, { value: 'grammar', label: t('today.grammar') }]} />`}
     <div class="tiles">${has[section].map((x) => html`<${Tile} key=${x.id} x=${x} onClick=${() => go('topic', { section, id: x.id })} />`)}
-      ${section === 'words' && html`<${Tile} key="act" x=${trainerTile()} onClick=${() => openTrainer(go, section)} />`}</div>
+      ${section === 'words' && html`<${Tile} key="act" x=${trainerTile(section)} onClick=${() => openTrainer(go, section)} />`}</div>
     ${section === 'grammar' && html`<button class="trainer-btn t-label-16-strong" onClick=${() => openTrainer(go, section)}>${t('today.trainer')}</button>`}
   </${Screen}>`;
-}
-
-// Прогресс строки: пусто — серое кольцо, начато — фиолетовая дуга, пройдено — мятный круг с галочкой
-function Progress({ d }) {
-  if (d.b && d.a >= d.b) return html`<span class="prog prog--done"><${Icon} name="check" size=${18} /></span>`;
-  const c = 2 * Math.PI * 13;
-  return html`<svg class="prog" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="13" />
-    ${d.a > 0 && html`<circle class="prog__arc" cx="16" cy="16" r="13" stroke-dasharray=${`${Math.max(0.06, d.a / d.b) * c} ${c}`} transform="rotate(-90 16 16)" />`}</svg>`;
 }
 
 // 2.1f / 2.1g — подборки темы или темы уровня; route.sub — тема без табов, где правил несколько: её правила
@@ -152,21 +146,23 @@ export function TopicList({ course, route, go: go0, back }) {
   const openTopic = (b) => (b.tabs ? openTabs(go, b)
     : b.direct || b.items.length === 1 ? item(b.items[0]) : go('topic', { section: route.section, id: route.id, sub: b.id }));
   // подпись: у подборок — «Выучено: 40 / 113», у тем грамматики — перевод названия; перевода на язык интерфейса нет — «Просмотрено»
-  const row = (id, title, items, run, tr) => {
+  // у темы грамматики кольцо и третья строка — последний тест: «Тест: 30/50 правильно» (25.12.2026); у подборок кольцо — сколько выучено
+  const row = (id, title, items, run, tr, b) => {
     const d = doneOf(course, items);
     const sub = !items[0].rule && !tr ? t('groups.learnedOf', d) : tr && tr[uiLang()] ? tr[uiLang()]
       : !d.a ? t('today.ruleNew') : d.a >= d.b ? t('today.ruleSeen') : t('today.ruleSeenOf', d);
-    return { id, title, sub, run, d };
+    const tp = b && route.section === 'grammar' && course.topics.find((y) => y.id === b.id), x = tp && topicTest(course, tp), last = x && lastTest(course, x);
+    return { id, title, sub, run, d: last ? { a: last.n, b: last.t } : x ? { a: 0, b: testSize(course, x) } : d, test: x && testLine(course, x) };
   };
   const rows = one ? one.items.map((x) => row(x.rule ? x.rule.id : x.g.id, x.rule ? x.rule.short : L(x.g.title), [x], () => item(x)))
-    : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr));
+    : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr, b));
   const title = one ? one.title : `${route.id} · ${t('levels.' + route.id)}`;
   return html`<${Screen} cls=${cx('screen--grey', enter(route))}>
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${title}</h1>
     <${Overline} h=${0}>${pn(rows.length, one ? (one.items[0].rule ? 'rules' : 'collections') : 'topics')}</${Overline}>
-    <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${Progress} d=${r.d} />
-      <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span></span>
+    <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${ShareRing} ...${r.d} />
+      <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span>${r.test && html`<span class="t-label-14 muted">${r.test}</span>`}</span>
       <span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span></button>`)}</div>
   </${Screen}>`;
 }

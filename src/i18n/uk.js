@@ -37,7 +37,7 @@ export default {
     groupsSub: 'Слова та вправи',
     about: '≈ {n} {u}',
     learnWords: 'Вчити слова', groupsOther: 'Інші добірки',
-    collectionsShort: 'Добірки', trainerSub: '10 завдань', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
+    collectionsShort: 'Добірки', trainerSub: '10 завдань', trainerTopics: 'За темами', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
     statsLevels: 'Вивчено за рівнями',
     grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Таблиця часів', tensesSub: 'Present, Past, Future', level: 'Рівень {l}', trainer: 'Пройти тест', collections: 'Добірки слів', stats: 'Прогрес',
   },
@@ -64,7 +64,9 @@ export default {
     allPassed: 'Усі слова групи «{title}» пройдено.',
     allPassedRules: 'Усі правила «{title}» пройдено.', repeatRules: 'Повторити ці правила', portionLeft: 'У групі «{title}» залишилося {x}. Продовжимо?',
   },
+  test: { last: 'Тест: {n}/{t} правильно', none: 'Тест: 0/{t}', size: 'Завдань: {n}', on: 'Пройдено {n} з {t}', go: 'Продовжити тест' },
   verbs: {
+    passed: 'пройдено {n}', byGroup: 'Вчити за групами',
     irregular: 'Неправильне дієслово', easy: 'Легко', medium: 'Середньо', hard: 'Складно',
     same: 'Усі форми однакові', sameSub: 'Вчиш одне слово замість трьох',
     two: '2 форми однакові', twoSub: 'Дві з трьох форм збігаються',

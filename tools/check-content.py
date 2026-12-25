@@ -144,13 +144,18 @@ for lang in sorted(os.listdir(CONTENT)):
     gdir = os.path.join(folder, 'groups')
     # тест по грамматике: правило → предложения с пропуском
     path = os.path.join(folder, 'rule-test.tsv')
-    tests = {}
+    tests, seen_ex = {}, set()
+    plain_ex = lambda x: re.sub(r'[\[\]]', '', x or '')
     for n, r in table(path)[1]:
         brackets(path, n, r)
         marks, wrong = gaps(path, n, r.get('rule'), r, 'ex', 'fakes')
         if len(marks) != 1 or not wrong or not (r.get('ex_uk') and r.get('ex_ru')):
             warn(path, n, f'«{r.get("rule")}»: нужны предложение с одним [ответом], неверные варианты и перевод')
         if has_en: english(path, n, r.get('rule'), r)
+        elif r.get('lvl') not in LEVELS: warn(path, n, f'«{r.get("rule")}»: уровень предложения «{r.get("lvl")}» — нужен A1–C2')
+        key = r.get('rule', '') + ' · ' + plain_ex(r.get('ex'))
+        if key in seen_ex and not has_en: warn(path, n, f'предложение повторяется: {key}')
+        seen_ex.add(key)
         tests[r.get('rule')] = tests.get(r.get('rule'), 0) + 1
     print(f'  rule-test.tsv: {sum(tests.values())} предложений')
     for f in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
@@ -158,10 +163,11 @@ for lang in sorted(os.listdir(CONTENT)):
             continue
         path = os.path.join(gdir, f)
         head, rows = table(path)
-        if 'name' in head:   # в раунде теста 10 заданий
+        if 'name' in head:   # в тесте 50 заданий на тему; у латышского предложений пока меньше
             some = [tests.pop(r['name'], 0) for _, r in rows]
-            if sum(some) < 10 or min(some) < 3:
-                warn(path, 0, f'в rule-test.tsv мало предложений по этой теме: {some} — нужно 10 на тему и 3 на правило')
+            need = 10 if has_en else 50
+            if sum(some) < need or min(some) < 3:
+                warn(path, 0, f'в rule-test.tsv мало предложений по этой теме: {some} — нужно {need} на тему и 3 на правило')
         note_cols = ('note_uk', 'note_ru') + (('note_en',) if has_en else ())
         for n, r in rows:
             brackets(path, n, r)

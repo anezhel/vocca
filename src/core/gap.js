@@ -8,6 +8,7 @@ import { isLearned } from './srs.js';
 import { kindOf, inflect, isVerb } from './forms.js';
 
 export const ROUND = 10;
+export const TEST = 50;   // тест темы грамматики (25.12.2026); у подборок, «Выученных слов» и «Моих ошибок» — ROUND
 export const GAP = '___';
 
 export const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };

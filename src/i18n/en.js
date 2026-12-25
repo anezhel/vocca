@@ -38,7 +38,7 @@ export default {
     groupsSub: 'Words and exercises',
     about: '≈ {n} {u}',
     learnWords: 'Learn words', groupsOther: 'Other collections',
-    collectionsShort: 'Collections', trainerSub: '10 tasks', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
+    collectionsShort: 'Collections', trainerSub: '10 tasks', trainerTopics: 'By topic', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
     statsLevels: 'Learned by level',
     grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tense table', tensesSub: 'Present, Past, Future', level: 'Level {l}', trainer: 'Take a test', collections: 'Word collections', stats: 'Progress',
   },
@@ -65,7 +65,9 @@ export default {
     allPassed: 'All words of “{title}” completed.',
     allPassedRules: 'All rules of “{title}” completed.', repeatRules: 'Repeat these rules', portionLeft: '{x} left in “{title}”. Shall we continue?',
   },
+  test: { last: 'Test: {n}/{t} correct', none: 'Test: 0/{t}', size: '{n} questions', on: '{n} of {t} done', go: 'Continue the test' },
   verbs: {
+    passed: '{n} done', byGroup: 'Learn by group',
     irregular: 'Irregular verb', easy: 'Easy', medium: 'Medium', hard: 'Hard',
     same: 'All forms are the same', sameSub: 'Learn one word instead of three',
     two: '2 forms are the same', twoSub: 'Two of the three forms match',

@@ -37,7 +37,7 @@ export default {
     groupsSub: 'Слова и упражнения',
     about: '≈ {n} {u}',
     learnWords: 'Учить слова', groupsOther: 'Другие подборки',
-    collectionsShort: 'Подборки', trainerSub: '10 заданий', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',
+    collectionsShort: 'Подборки', trainerSub: '10 заданий', trainerTopics: 'По темам', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',
     statsLevels: 'Выучено по уровням',
     grammar: 'Грамматика', grammarSub: 'Правила и упражнения', tenses: 'Таблица времён', tensesSub: 'Present, Past, Future', level: 'Уровень {l}', trainer: 'Пройти тест', collections: 'Подборки слов', stats: 'Прогресс',
   },
@@ -64,7 +64,9 @@ export default {
     allPassed: 'Все слова группы «{title}» пройдены.',
     allPassedRules: 'Все правила «{title}» пройдены.', repeatRules: 'Повторить эти правила', portionLeft: 'В группе «{title}» осталось {x}. Продолжим?',
   },
+  test: { last: 'Тест: {n}/{t} правильно', none: 'Тест: 0/{t}', size: 'Заданий: {n}', on: 'Пройдено {n} из {t}', go: 'Продолжить тест' },
   verbs: {
+    passed: 'пройдено {n}', byGroup: 'Учить по группам',
     irregular: 'Неправильный глагол', easy: 'Легко', medium: 'Средне', hard: 'Сложно',
     same: 'Все формы одинаковые', sameSub: 'Учишь одно слово вместо трёх',
     two: '2 формы одинаковые', twoSub: 'Две из трёх форм совпадают',

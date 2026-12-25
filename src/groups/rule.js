@@ -126,7 +126,7 @@ const Mistakes = ({ m }) => html`<div class="card card--pad rule-more rule-mist"
   <div class="t-body-16"><span class="sr-only">${`${t('grammar.wrong')}: `}</span><span class="rule-mist__bad" lang=${wordLang(L(bad))}>${Lnb(bad)}</span></div><div class="t-body-16"><span class="sr-only">${`${t('grammar.right')}: `}</span><span aria-hidden="true">→ </span><span class="rule-mist__good" lang=${courseLang()}>${good}</span></div><div class="t-label-14 muted" lang=${textLang(L(why))}>${Lnb(why)}</div></div>`)}</div>`;
 // Подача по шагам (22.12.2026, вся грамматика): карточка правила с сутью → разделы по порядку, номера — по тем, что есть:
 // схема / «Хто — яка форма» (who) → «Як утворюється» (+ / − / ?) → «Коли вживаємо» → слова-подсказки → «Часта помилка» (или «Не плутай з …»)
-function Steps({ item, group, m }) {
+function Steps({ item, group, m, test }) {
   const secs = [
     m.who && [m.whoTitle ? L(m.whoTitle) : t(m.whoKey === 'who' ? 'grammar.who' : 'grammar.scheme'), html`<${Who} m=${m} />`],
     m.forms && m.forms.length ? [null, html`<${Forms} m=${m} />`]   // «Как образуется» — без заголовка и номера (22.12.2026)
@@ -147,6 +147,7 @@ function Steps({ item, group, m }) {
       ${m.lead && html`<div class="rule-lead"><div class="t-body-16" lang=${textLang(L(m.lead))}>${Lnb(m.lead)}</div>${m.leadEx ? html`<${Example} ex=${ex1(m.leadEx[0], m.leadEx[1])} hl=${[]} />`
         : item.ex[0] && html`<${Example} ex=${item.ex[0]} hl=${[]} />`}</div>`}
     </div>
+    ${test /* «Пройти тест» — между карточкой правила и первым разделом (25.12.2026; было внизу страницы) */}
     ${(() => { let n = 0; return secs.map(([title, body]) => html`<section class="card-section">${title && html`<${Step} n=${String(++n)} title=${title} />`}${body}</section>`); })()}   
   </div>`;
 }
@@ -169,9 +170,9 @@ function More({ group, item, m }) {
 }
 
 // времена: в карточке «Present Simple Tense» (11.12.2026); Be going to — конструкция, без Tense
-function Item({ group, item }) {
+function Item({ group, item, test }) {
   const m = item.more;
-  if (m && m.lead) return html`<${Steps} item=${item} group=${group} m=${m} />`;
+  if (m && m.lead) return html`<${Steps} item=${item} group=${group} m=${m} test=${test} />`;
   // карточка правила и «Як утворюється» — парой через 8 с чёрной плашкой посередине, как «≈ синоніми» в добірках
   // (09.12.2026 — с «Коли вживаємо»; 11.12.2026 — блоки поменяли местами, «Коли вживаємо» ниже с обычным заголовком)
   if (m) return html`<div class="verb-stack rule">

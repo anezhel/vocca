@@ -230,11 +230,6 @@ export function Chip({ text }) {
 export const LevelTag = ({ lvl, size, quiet }) => lvl ? html`<span class=${cx('level-tag', size && 'level-tag--' + size)} data-level=${lvl} aria-hidden=${quiet ? 'true' : undefined}>${lvl}</span>` : null;
 
 
-// Простая «таблетка» (часть речи, теги)
-export const Pill = ({ children, cls, onClick }) => onClick
-  ? html`<button class=${cx('pill', cls)} onClick=${onClick}>${children}</button>`
-  : html`<span class=${cx('pill', cls)}>${children}</span>`;
-
 // Подпись над карточкой — заголовок раздела; h=${0} — просто подпись («Повторение» рядом с уровнем)
 export const Overline = ({ children, cls, h = 2, lang }) => html`<div class=${cx('t-overline overline', cls)} ...${asHead(h)} lang=${lang || (typeof children === 'string' ? textLang(children) : undefined)}>${children}</div>`;
 
@@ -498,7 +493,7 @@ export const SheetHead = ({ title, sub, onClose }) => html`<div class="sheet__he
 
 // Подтверждение (выйти из занятия, сбросить прогресс)
 // Текст — с переносами строк из перевода (\n); от текста до кнопок 28 (11.12.2026, было 14)
-export const ConfirmSheet = ({ title, text, yes, no, danger, onYes, onNo }) => html`<${Sheet} onClose=${onNo}>
+export const ConfirmSheet = ({ title, text, yes, no, danger, onYes, onNo, onClose = onNo }) => html`<${Sheet} onClose=${onClose}>
   <div class="sheet__head confirm-head"><div class="t-heading-h2" ...${asHead(2)}>${title}</div>${text && html`<p class="t-body-15 muted confirm-text">${text}</p>`}</div>
   <div class="row-2 confirm-row"><${Button} variant="secondary" label=${no} onClick=${onNo} /><${Button} variant=${danger ? 'danger' : 'dark'} label=${yes} onClick=${onYes} /></div>
 </${Sheet}>`;
