@@ -3,7 +3,7 @@
 // 3.28 старт: «Выученные слова» и «Мои ошибки», ниже подборки по темам (для грамматики — 3.24, темы по уровням) → раунд из 10 предложений;
 // по теме грамматики — 50 предложений от простых к сложным, у «3 форм глаголов» — 150 заданий (25.12.2026). Длинный тест можно закрыть и продолжить.
 // Ответ проверяется сразу: слово встаёт в пропуск, снизу выезжает лист — верно или нет, «Чем отличаются», «Далее».
-// Ошибка попадает в «Мои ошибки». Лучший и прошлый результат — progress().best и .last.
+// Ошибка попадает в «Мои ошибки» — и слова, и предложения грамматики. Лучший и прошлый результат — progress().best и .last.
 import { html, useState, useRef, useEffect, useLayoutEffect } from '../../lib/preact-htm.js';
 import { L, t, uiLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
@@ -91,7 +91,7 @@ export function Drill({ course, route, back, toast }) {
     if (answered) return;
     const ok = low(o) === low(q.right);
     marks.push(ok); if (!ok) miss.push(q);
-    if (topic) noteRule(course, topic, q, ok, R.current.only); else noteAnswer(course, q.key, ok);
+    if (q.grammar) noteRule(course, topic || q.topic, q, ok, R.current.only); else noteAnswer(course, q.key, ok);
     setPick(o);
     if (long && marks.length < n) saveTest(course, x, qs, marks);
     if (getState().autoplay) tts.speak(q.say, lang);
@@ -106,7 +106,7 @@ export function Drill({ course, route, back, toast }) {
   };
   const restart = (only) => { start(only); setI(0); setDone(false); clear(); };
 
-  if (done) return html`<${DrillDone} course=${course} topic=${topic} round=${R.current} onRestart=${restart} onFinish=${back} />`;
+  if (done) return html`<${DrillDone} course=${course} set=${route.set} round=${R.current} onRestart=${restart} onFinish=${back} />`;
 
   const ok = answered && low(pick) === low(q.right), st = (o) => (!answered ? '' : low(o) === low(q.right) ? 'correct' : o === pick ? 'wrong' : 'dim');
   const why = answered && !ok && q.v ? explainVerb(course, q, pick) : null, rows = why ? why.rows : answered && !ok ? explain(course, q, pick) : [];

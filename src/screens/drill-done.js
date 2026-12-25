@@ -29,12 +29,12 @@ const Parts = ({ rows, lang }) => html`<div class="quiz-review"><div class="t-ov
     <span class="t-label-17" ...${x.w ? { lang } : {}}>${x.w || L(FORMS[x.form])}</span>${x.lvl && html`<${LevelTag} lvl=${x.lvl} />`}</div><div class="t-label-14 muted">${t('test.last', x)}</div></div>
     <${ShareRing} a=${x.ok} b=${x.t} cls="prog--test" /></div>`)}</div></div>`;
 
-// round — { qs, marks, miss, prev, only }; onRestart(список) — повторить только ошибки, onRestart(null) — новый тест
-export function DrillDone({ course, topic, round, onRestart, onFinish }) {
+// round — { qs, marks, miss, prev, only }; set — «Мои ошибки» или «Выученные слова»: там всё вперемешку, разбора по правилам нет. onRestart(список) — повторить только ошибки, onRestart(null) — новый тест
+export function DrillDone({ course, set, round, onRestart, onFinish }) {
   const { qs, marks, miss, prev, only } = round, lang = ttsLang(course);
   const r = marks.filter(Boolean).length, n = qs.length, pct = r / n;
-  const parts = only ? null : breakdown(qs, marks);
-  const list = parts && parts[0].w ? [] : [...new Map(miss.map((x) => x.hit || { w: x.answer, tr: x.why, lvl: x.ruleLvl }).map((x) => [x.w, x])).values()];
+  const parts = only || set ? null : breakdown(qs, marks);
+  const list = parts && parts[0].w ? [] : [...new Map(miss.map((x) => x.hit || { w: x.answer, tr: x.why, lvl: x.ruleLvl, rule: true }).map((x) => [x.w, x])).values()];
   return html`<${Screen} cls=${cx('screen--done', !list.length && !parts && 'screen--center')} tone="none" bottom=${html`<div class="done-actions">
       <${Button} label=${L(miss.length ? T.mistakes : T.again)} onClick=${() => onRestart(miss.length ? miss : null)} />
       <button class="link-btn t-title-m" onClick=${onFinish}>${L(T.finish)}</button></div>`}>
@@ -45,7 +45,7 @@ export function DrillDone({ course, topic, round, onRestart, onFinish }) {
       ${parts && html`<${Parts} rows=${parts} lang=${lang} />`}
       ${list.length > 0 && html`<div class="quiz-review"><div class="t-overline muted" ...${asHead(2)}>${L(T.review)}</div>
         <div class="card quiz-review__card">${list.map((x) => html`<div key=${x.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17" lang=${lang}>${x.w}</span><${LevelTag} lvl=${x.lvl} /></div>
-          ${x.tr && html`<div class="t-label-14 muted">${plain(L(x.tr)).split('\n')[0]}</div>`}</div>${!topic && html`<${SpeakButton} text=${x.say || x.w} lang=${lang} />`}</div>`)}</div></div>`}
+          ${x.tr && html`<div class="t-label-14 muted">${plain(L(x.tr)).split('\n')[0]}</div>`}</div>${!x.rule && html`<${SpeakButton} text=${x.say || x.w} lang=${lang} />`}</div>`)}</div></div>`}
     </div>
   </${Screen}>`;
 }

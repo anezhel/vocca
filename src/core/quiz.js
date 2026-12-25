@@ -88,15 +88,18 @@ export function noteAnswer(course, key, ok) {
     else if (key in p.mistakes && ++p.mistakes[key] >= FIXED) delete p.mistakes[key];
   });
 }
-// Ошибки, которые ещё можно спросить: слово или экран могли убрать из курса
+// Ошибки, которые ещё можно спросить: слово, экран или предложение могли убрать из курса.
+// Предложения грамматики (25.12.2026) — из progress().wrong: уходят после одного верного ответа (noteRule в test-state.js)
 export function mistakesOf(course) {
-  return Object.keys(progress(course.id).mistakes).map((key) => {
+  const { mistakes, wrong } = progress(course.id);
+  const rules = grammarTopics(course, null).flatMap((tp) => { const ids = wrong['g:' + tp.id]; return ids ? testsOf(course, tp).flat().filter(({ r, e }) => ids.includes(`${r.name}|${e.en}`)).map((x) => ({ ...x, tp })) : []; });
+  return [...rules, ...Object.keys(mistakes).map((key) => {
     if (key.startsWith('w:')) { const w = course.byId.get(key.slice(2)); return w && { key, w }; }
     const i = key.indexOf('/'), g = course.groupList.find((x) => x.id === key.slice(0, i)), it = g && drillable(g) && g.items.find((x) => x.id === key.slice(i + 1));
     return it && { key, g, it };
-  }).filter(Boolean);
+  }).filter(Boolean)];
 }
-const mistakeRound = (course) => round(shuffle(mistakesOf(course)), (m) => [m.w ? askWord(course, m.w) : m.g.type === 'irregular' ? askVerb(m.g, m.it) : asks(course, m.g, m.it)[0]]);
+const mistakeRound = (course) => round(shuffle(mistakesOf(course)), (m) => [m.tp ? { ...askRule(m.r, m.e), topic: m.tp } : m.w ? askWord(course, m.w) : m.g.type === 'irregular' ? askVerb(m.g, m.it) : asks(course, m.g, m.it)[0]]);
 
 // ── Объяснение: что значит слово и когда его говорят ──
 // В пояснениях подборок каждое слово — блок «expect — ожидать.», «Используем, когда…», «Например, …»: берём вторую строку
