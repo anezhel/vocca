@@ -40,7 +40,7 @@ export default {
     learnWords: 'Learn words', groupsOther: 'Other collections',
     collectionsShort: 'Collections', trainerSub: '10 tasks', trainerTopics: 'By topic', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
     statsLevels: 'Learned by level',
-    grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tense table', tensesSub: 'Present, Past, Future', level: 'Level {l}', trainer: 'Take a test', collections: 'Word collections', stats: 'Progress',
+    grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tense table', level: 'Level {l}', trainer: 'Take a test', collections: 'Word collections', stats: 'Progress',
   },
   menu: {
     hideTr: 'Hide translation', showTr: 'Show translation',
@@ -98,7 +98,7 @@ export default {
   },
   nav: { label: 'Menu', today: 'Practice', stats: 'Progress', words: 'Words', groups: 'Groups', settings: 'Profile' },
   error: 'Couldn’t load the words. Check your internet connection and try again.', retry: 'Try again', loadingNote: 'Loading the words. It takes this long only the first time.',
-  grammar: { wrong: 'Wrong', right: 'Right', scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
+  grammar: { pickTense: 'Choose a tense', wrong: 'Wrong', right: 'Right', scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
   pl: {
     collections: ['collection', 'collections', 'collections'], topics: ['topic', 'topics', 'topics'],
     rules: ['rule', 'rules', 'rules'],

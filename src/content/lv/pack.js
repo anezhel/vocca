@@ -49,8 +49,14 @@ export default {
     { id: 'tense-past', section: 'tenses', title: { uk: 'Pagātne', ru: 'Pagātne' }, list: 'items', labels: ['Vienkāršā', 'Saliktā'] },
     { id: 'tense-future', section: 'tenses', title: { uk: 'Nākotne', ru: 'Nākotne' }, list: 'items', labels: ['Vienkāršā', 'Saliktā'] },
   ],
-  // Экран «Часи» (21.12.2026): переключатель времени и вида; подробные правила — src/content/lv/rule-details.js
-  tenseMatrix: { times: [['tense-past', 'Pagātne'], ['tense-present', 'Tagadne'], ['tense-future', 'Nākotne']], aspects: ['Vienkāršā', 'Saliktā'], first: 'Tagadne' },
+  // «Таблица времён» (21.12.2026): время и вид, как в en/pack.js; подробные правила — src/content/lv/rule-details.js
+  tenseMatrix: {
+    times: [['tense-past', 'Pagātne'], ['tense-present', 'Tagadne'], ['tense-future', 'Nākotne']], first: 'Tagadne',
+    kinds: [
+      { name: 'Vienkāršā', sign: 'dot', forms: ['lasīja', 'lasa', 'lasīs'] },
+      { name: 'Saliktā', sign: 'dot-tick', forms: ['bija lasījis', 'ir lasījis', 'būs lasījis'] },
+    ],
+  },
   groups: [
     { id: 'prefixes', topic: 'verbs', type: 'relation', file: 'groups/prefixes.tsv',
       title: { uk: 'Дієслова з префіксами', ru: 'Глаголы с приставками', en: 'Verbs with prefixes' }, chip: { uk: '+ префікс', ru: '+ приставка', en: '+ prefix' },

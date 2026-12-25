@@ -34,8 +34,8 @@ export function Today({ course, go, route = {} }) {
   const words = feature('groups') && topicsOf(course, 'words').length > 0;
   const grammar = topicsOf(course, 'grammar').length > 0;
   const TM = course.tenseMatrix;
-  const hasTenses = topicsOf(course, 'tenses').length > 0;
-  const tensesSub = TM ? [1, 0, 2].map((i) => TM.times[i][1]).join(', ') : t('today.tensesSub');
+  const hasTenses = !!TM && topicsOf(course, 'tenses').length > 0;
+  const tensesSub = TM && [1, 0, 2].map((i) => TM.times[i][1]).join(', ');
   return html`<${Screen} cls="screen--tab screen--today" tone="today">
     ${/* справа вверху — флаг и код языка, который сейчас учат (24.12.2026; раньше чип «🔥 A2» с окном про уровень) */ ''}
     <div class="today-head"><span class="course-chip" role="img" aria-label=${course.name}><${Flag} course=${course} size=${21} />${course.code}</span></div>
@@ -63,20 +63,15 @@ export function Today({ course, go, route = {} }) {
   </${Screen}>`;
 }
 
-// «Часи» (Figma 3.15b): строка со стрелкой → сразу экран времён с двумя переключателями — Past · Present · Future и
-// Simple · Continuous · Perfect · Perfect Continuous (по умолчанию Present Simple). У латышского сетка своя (pack.js tenseMatrix).
-const TENSE_MATRIX = { times: [['tense-past', 'Past'], ['tense-present', 'Present'], ['tense-future', 'Future']], aspects: ['Simple', 'Continuous', 'Perfect', 'Perfect Continuous'], first: 'Present Simple' };
+// «Таблица времён» (Figma 3.15b): сразу правило, по умолчанию Present Simple; время и вид выбирают в листе из шапки — ui/tense-switch.js.
+// Сетка — tenseMatrix в pack.js: в каждой клетке правило темы с таким коротким названием
 function openTenses(course, go) {
-  const TM = course.tenseMatrix || TENSE_MATRIX;
-  const topics = topicsOf(course, 'tenses');
-  const rule = (id, asp) => ((topics.find((b) => b.id === id) || { items: [] }).items.find((x) => x.rule && x.rule.short === asp));
-  const aspects = TM.aspects.filter((asp) => TM.times.some(([id]) => rule(id, asp)));
-  const all = aspects.flatMap((asp) => TM.times.map(([id]) => rule(id, asp)).filter(Boolean));
+  const { times, kinds, first } = course.tenseMatrix, topics = topicsOf(course, 'tenses');
+  const rule = (id, name) => ((topics.find((b) => b.id === id) || { items: [] }).items.find((x) => x.rule && x.rule.short === name));
+  const rows = kinds.map((k) => ({ k, cells: times.map(([id]) => rule(id, k.name)) })), all = rows.flatMap((r) => r.cells).filter(Boolean);
   if (!all.length) return;
-  const first = all.find((x) => x.rule.name === TM.first) || all[0];
-  const ids = Object.fromEntries(TM.times.map(([id, l]) => [l, Object.fromEntries(aspects.map((asp) => [asp, rule(id, asp)?.rule.id]).filter(([, v]) => v))]));
-  go('collection', { groups: [...new Set(all.map((x) => x.g.id))], from: first.rule.id, review: true, tabs: true, only: all.map((x) => x.rule.id),
-    matrix: { times: TM.times.map(([, l]) => l), aspects, ids }, title: t('today.tenses') });
+  go('collection', { groups: [...new Set(all.map((x) => x.g.id))], from: (all.find((x) => x.rule.name === first) || all[0]).rule.id, review: true, tabs: true, only: all.map((x) => x.rule.id),
+    title: t('today.tenses'), matrix: { times: times.map(([, l]) => l), kinds: rows.map(({ k, cells }) => ({ ...k, ids: cells.map((x) => x && x.rule.id) })) } });
 }
 
 // Aura/Choice row: иконка, название, подпись, стрелка; пружинит стрелка

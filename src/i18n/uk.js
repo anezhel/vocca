@@ -39,7 +39,7 @@ export default {
     learnWords: 'Вчити слова', groupsOther: 'Інші добірки',
     collectionsShort: 'Добірки', trainerSub: '10 завдань', trainerTopics: 'За темами', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
     statsLevels: 'Вивчено за рівнями',
-    grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Таблиця часів', tensesSub: 'Present, Past, Future', level: 'Рівень {l}', trainer: 'Пройти тест', collections: 'Добірки слів', stats: 'Прогрес',
+    grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Таблиця часів', level: 'Рівень {l}', trainer: 'Пройти тест', collections: 'Добірки слів', stats: 'Прогрес',
   },
   menu: {
     hideTr: 'Сховати переклад', showTr: 'Показати переклад',
@@ -97,7 +97,7 @@ export default {
   },
   nav: { label: 'Меню', today: 'Практика', stats: 'Прогрес', words: 'Слова', groups: 'Групи', settings: 'Профіль' },
   error: 'Не вдалося завантажити слова. Перевір інтернет і спробуй ще раз.', retry: 'Повторити', loadingNote: 'Завантажуємо слова. Так довго — лише першого разу.',
-  grammar: { wrong: 'Неправильно', right: 'Правильно', scheme: 'Схема', who: 'Хто — яка форма', mistakes: 'Часта помилка', how: 'Як будується', use: 'Коли вживаємо', forms: 'Як утворюється', markers: 'Слова-підказки', examples: 'Приклади', vs: 'Не плутай з {x}' },   // экран правила 3.15 / 3.16 (25.11.2026)
+  grammar: { pickTense: 'Обери час', wrong: 'Неправильно', right: 'Правильно', scheme: 'Схема', who: 'Хто — яка форма', mistakes: 'Часта помилка', how: 'Як будується', use: 'Коли вживаємо', forms: 'Як утворюється', markers: 'Слова-підказки', examples: 'Приклади', vs: 'Не плутай з {x}' },   // экран правила 3.15 / 3.16 (25.11.2026)
   pl: {
     collections: ['добірка', 'добірки', 'добірок'], topics: ['тема', 'теми', 'тем'],
     rules: ['правило', 'правила', 'правил'],
