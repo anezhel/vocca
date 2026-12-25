@@ -19,7 +19,8 @@ import { Collection, GroupRoute } from './screens/collection.js';
 import { Stats } from './screens/stats.js';
 import { Words } from './screens/words.js';
 import { Settings, RelShow, LevelsPage, PickPage, ReminderPage, ReportPage, AboutPage, PrivacyPage } from './screens/settings.js';
-import { DrillPick, Drill, GrammarPick } from './screens/drill.js';
+import { DrillPick, GrammarPick } from './screens/drill-pick.js';
+import { Drill } from './screens/drill.js';
 
 export const ROUTES = {
   welcome: Welcome, course: Course,                   // 1.1–1.2 первый запуск (дизайн v2, 18.11.2026)
@@ -34,7 +35,7 @@ export const ROUTES = {
   words: Words,                                                       // 18
   settings: Settings,                                                 // 10
   'settings-rel': RelShow,                                            // 4.2c «Показувати до слова»
-  'drill-pick': DrillPick, drill: Drill, 'grammar-pick': GrammarPick,                              // 3.18 выбор добірки, 3.19–3.23 тренажёр
+  'drill-pick': DrillPick, drill: Drill, 'grammar-pick': GrammarPick,                              // тест: 3.28 выбор, 3.29–3.39 задания и итог
   'settings-levels': LevelsPage,                                      // 4.2d «Рівні» — галочками, можно несколько
   'settings-pick': PickPage, 'settings-reminder': ReminderPage, 'settings-report': ReportPage,   // 4.2f–4.2h (09.12.2026)
   'settings-about': AboutPage, 'settings-privacy': PrivacyPage,       // блок «Lalis» (10.12.2026)
