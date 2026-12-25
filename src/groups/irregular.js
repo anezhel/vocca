@@ -146,10 +146,11 @@ function VerbForms({ course, group, v, lang }) {
 function VerbCards({ course, group, route, back, toast }) {
   const lang = ttsLang(course);
   const N = route.size === 'all' ? Infinity : route.size || CONFIG.verbSessionSize;   // «Кількість слів» с 2.2
-  const kind = route.kind || 'two';
+  const kind = route.kind || (group.items.find((v) => v.id === route.from) || { kind: 'two' }).kind;
   const of = group.items.filter((v) => v.kind === kind);
   // сначала непросмотренные; если просмотрены все — вся подгруппа заново, начиная с давно виденных
-  const [{ queue, again }] = useState(() => { const cs = cards(course), unseen = of.filter((v) => !seen(cs[v.id]));
+  // из поиска (route.from) — сначала этот глагол
+  const [{ queue, again }] = useState(() => { const cs = cards(course), one = of.find((v) => v.id === route.from); if (one) return { queue: [one, ...of.filter((v) => v !== one)] }; const unseen = of.filter((v) => !seen(cs[v.id]));
     return unseen.length ? { queue: unseen } : { again: true, queue: [...of].sort((a, b) => (cs[a.id].seen || 0) - (cs[b.id].seen || 0)) }; });
   const [start, setStart] = useState(0);
   const [pos, setPos] = useState(0);
