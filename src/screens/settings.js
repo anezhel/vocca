@@ -162,7 +162,7 @@ function CollapsingTitle({ text }) {
 export const SubPage = ({ title, back, children }) => html`<${Screen} cls="screen--tab screen--from-right">
   <${TopBar} onBack=${() => { fromSub = true; back(); }} title=${title} />${children}</${Screen}>`;
 
-// 4.2f «Мова інтерфейсу», «Вивчаю», «Англійська» (09.12.2026; раньше листы снизу): варианты списком, у выбранного — галочка; меняется сразу.
+// 4.2f «Мова інтерфейсу», «Вчу мову», «Англійська» (09.12.2026; раньше листы снизу): варианты списком, у выбранного — галочка; меняется сразу.
 export function PickPage({ course, route, back }) {
   const s = getState(), p = progress(course.id);
   const r = SECTIONS.flatMap(([, rows]) => rows).find((x) => x.id === route.id && x.pick);
