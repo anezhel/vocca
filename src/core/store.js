@@ -131,6 +131,7 @@ export function progress(id = state.course) {
   c.last = c.last || {};       // прошлый результат теста — для «В прошлый раз — 6 из 10»
   c.test = c.test || {};       // начатый длинный тест → { ids: задания, marks: ответы }: можно закрыть и продолжить (core/quiz.js)
   c.mistakes = c.mistakes || {};   // «Мои ошибки» (core/quiz.js)
+  c.wrong = c.wrong || {};     // «g:тема» → предложения грамматики с ошибкой: они будут в следующем тесте
   c.tested = c.tested || {};   // слово → когда его проверяли в тесте «Выученные слова»
   return c;
 }

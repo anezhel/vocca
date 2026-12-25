@@ -14,7 +14,7 @@ import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSh
 import { Flag } from '../ui/flags.js';
 import { ROUND, GAP, shuffle, low, plain } from '../core/gap.js';
 import { testLine, ShareRing } from '../ui/test-button.js';
-import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain, testId, lastTest, topicTest, startedTest, testState, saveTest, resumeTest, breakdown } from '../core/quiz.js';
+import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, noteRule, mistakesOf, explain, testId, lastTest, topicTest, startedTest, testState, saveTest, resumeTest, breakdown } from '../core/quiz.js';
 import { explainVerb } from '../core/verbs.js';
 import { Ring } from '../groups/done.js';
 
@@ -162,7 +162,8 @@ export function Drill({ course, route, back, toast }) {
     if (answered) return;
     const ok = low(o) === low(q.right);
     marks.push(ok); if (!ok) miss.push(q);
-    noteAnswer(course, q.key, ok); setPick(o);
+    if (topic) noteRule(course, topic, q, ok, R.current.only); else noteAnswer(course, q.key, ok);
+    setPick(o);
     if (long && marks.length < n) saveTest(course, x, qs, marks);
     if (getState().autoplay) tts.speak(q.say, lang);
   };

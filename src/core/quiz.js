@@ -118,8 +118,13 @@ function round(lists, n = ROUND) {
   return shuffle(qs);
 }
 const groupRound = (course, g) => (g.type === 'irregular' ? verbTest(course, g)
-  : inGrammar(course, g) ? rising(round(shuffle(g.items).map((it) => asks(course, g, it)), TEST))
-  : round(shuffle(byLevel(course, g.items.filter((x) => x.ex.length))).map((it) => asks(course, g, it))));
+  : inGrammar(course, g) ? rising(round(missedFirst(course, g, shuffle(g.items)).map((it) => asks(course, g, it)), TEST))
+  : round(missedFirst(course, g, shuffle(byLevel(course, g.items.filter((x) => x.ex.length)))).map((it) => asks(course, g, it))));
+// Экраны, где были ошибки, — в начало (25.12.2026), но не больше половины короткого теста: остальное — то, что ещё не спрашивали
+function missedFirst(course, g, items) {
+  const { mistakes } = progress(course.id), bad = items.filter((it) => `${g.id}/${it.id}` in mistakes).slice(0, ROUND / 2);
+  return [...bad, ...items.filter((it) => !bad.includes(it))];
+}
 
 // ── Грамматика: предложения и неверные варианты написаны заранее — rule-test.tsv ──
 export const grammarTopics = (course, sec = 'grammar') => (course.topics || []).filter((tp) => (sec ? tp.section === sec : tp.section === 'grammar' || tp.section === 'tenses'));   // «Часи» — своя карточка (02.12.2026)
@@ -129,8 +134,11 @@ function askRule(r, e) {
 }
 const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id && g.type === 'rule').flatMap((g) => g.items || []);
 const testsOf = (course, tp) => rulesOf(course, tp).map((r) => (course.tests.get(r.name) || []).map((e) => ({ r, e })));
-// правил поровну, от простых предложений к сложным
-const grammarRound = (course, tp) => rising(round(shuffle(testsOf(course, tp)).map((l) => shuffle(l).map(({ r, e }) => askRule(r, e))), TEST));
+// правил поровну, от простых предложений к сложным; предложения, где в прошлый раз была ошибка, попадают в тест первыми (25.12.2026)
+function grammarRound(course, tp) {
+  const wrong = progress(course.id).wrong['g:' + tp.id] || [], had = (x) => wrong.includes(`${x.r.name}|${x.e.en}`);
+  return rising(round(shuffle(testsOf(course, tp)).map((l) => shuffle(l).sort((a, b) => had(b) - had(a)).map(({ r, e }) => askRule(r, e))), TEST));
+}
 const rising = (qs) => qs.sort((a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl));
 const inGrammar = (course, g) => (course.topics || []).some((tp) => tp.id === g.topic && tp.section === 'grammar');   // «Местоимения» — подборка в «Грамматике»
 
@@ -176,6 +184,12 @@ export function resumeTest(course, x) {
 // ── Раунд: «Выученные слова», «Мои ошибки», тема грамматики или подборка ──
 export const makeRound = (course, { set, topic, group }) => (set === 'learned' ? wordRound(course) : set ? mistakeRound(course) : topic ? grammarRound(course, topic) : groupRound(course, group));
 
+// Предложение грамматики с ошибкой запоминаем до верного ответа в следующем тесте. «Повторить ошибки» (only) не в счёт: ответ только что видели
+export function noteRule(course, topic, q, ok, only) {
+  const id = 'g:' + topic.id, old = progress(course.id).wrong[id] || [], has = old.includes(q.id);
+  if (ok ? !has || only : has) return;
+  update(() => { const { wrong } = progress(course.id); if (!ok) wrong[id] = [...old, q.id]; else if (old.length > 1) wrong[id] = old.filter((x) => x !== q.id); else delete wrong[id]; });
+}
 // ── «Мои ошибки»: ключ 'w:<слово>' или '<подборка>/<экран>' → сколько раз подряд уже отвечено верно ──
 export function noteAnswer(course, key, ok) {
   if (!key) return;
