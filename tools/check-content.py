@@ -80,7 +80,8 @@ def gaps(path, n, name, r, ex, fakes):
     marks = [m.lower() for m in re.findall(r'\[([^\]]+)\]', r.get(ex) or '')]
     if r.get(ex) and not marks:
         warn(path, n, f'«{name}»: в {ex} выдели [слово] — без этого не будет задания в тесте')
-    wrong = [x.strip() for x in (r.get(fakes) or '').split(',') if x.strip()]
+    fk = r.get(fakes) or ''
+    wrong = [x.strip() for x in fk.split('|' if '|' in fk else ',') if x.strip()]   # запятая внутри варианта — тогда через «|»
     if wrong and (not 2 <= len(wrong) <= 3 or len({x.lower() for x in wrong}) < len(wrong) or any(x.lower() in marks for x in wrong)):
         warn(path, n, f'«{name}»: в {fakes} нужно 2–3 разных неверных варианта, без самого ответа')
     return marks, wrong

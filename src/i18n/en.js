@@ -76,8 +76,8 @@ export default {
   words: {
     filter: 'Filter', statusHead: 'Status', levelHead: 'Level', posHead: 'Part of speech', allLevels: 'All levels', allPos: 'All parts of speech',
     posGroup: { noun: 'Nouns', verb: 'Verbs', adj: 'Adjectives', adv: 'Adverbs', other: 'Other' },
-    posShort: { noun: 'n.', verb: 'v.', adj: 'adj.', adv: 'adv.', prep: 'prep.', conj: 'conj.', pron: 'pron.', num: 'num.', number: 'num.', det: 'det.', int: 'interj.', phr: 'phrase' },
-    posFull: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', conj: 'conjunction', pron: 'pronoun', num: 'number', number: 'number', det: 'determiner', int: 'interjection', phr: 'phrase' },   // для VoiceOver
+    posShort: { noun: 'n.', verb: 'v.', adj: 'adj.', adv: 'adv.', prep: 'prep.', conj: 'conj.', pron: 'pron.', num: 'num.', det: 'det.', int: 'interj.', phr: 'phrase' },
+    posFull: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', conj: 'conjunction', pron: 'pronoun', num: 'number', det: 'determiner', int: 'interjection', phr: 'phrase' },   // для VoiceOver
     title: 'Words', all: 'All', learning: 'Learning', learned: 'Learned', fresh: 'New',
     empty: 'Nothing here yet', search: 'Search for a word', clearSearch: 'Clear search', notFound: 'Nothing found for “{q}”', returnToLearning: 'Back to new', returned: '{w} — back in new', examples: 'Examples',
     returnText: 'The word is learned and no longer shown. Move it back to new? It will appear in lessons again.',

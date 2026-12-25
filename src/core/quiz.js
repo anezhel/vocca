@@ -6,17 +6,27 @@ import { L } from '../i18n/index.js';
 import { progress, update } from './store.js';
 import { isLearned } from './srs.js';
 import { LEVELS } from '../content/index.js';
-import { ROUND, TEST, shuffle, low, plain, whole, alike, byLevel, spare, options } from './gap.js';
+import { ROUND, TEST, GAP, shuffle, low, plain, whole, alike, said, posOf, byLevel, spare, options } from './gap.js';
 import { drillable, asks, self } from './quiz-groups.js';
 import { askVerb, verbTest } from './verbs.js';
 
 const FIXED = 2;   // столько верных ответов подряд — и слово уходит из «Моих ошибок»
 
 // ── Слова курса ──
-function askWord(course, w) {
-  const e = shuffle(w.ex.filter(whole))[0]; if (!e) return null;
-  const c = whole(e);
-  return { key: 'w:' + w.id, hit: { w: w.w, tr: w.tr, lvl: w.lvl }, lvl: w.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), ...options(c, [], spare(course, w, c.right, (o) => !alike(course, o, w))) };
+// Слово с несколькими значениями: «ломать; перерыв», take a [break]. Пример k — обычно на значение k, часть речи — по его переводу.
+// Если соседние слова говорят другое, верим им: to [contact] us — глагол, had no [doubts] — существительное
+const TO_VERB = /(^|\s)(to|will|can|could|may|might|must|should|would|don't|didn't|won't|can't|couldn't|let's|(?<!(are|were|do|did|have) )(i|we|you|they))\s$/i;
+const TO_NOUN = /(^|\s)(an?|the|my|your|his|her|our|their|its|this|some|no|any|such)\s$/i, NOUN_THEN = /^([.,!?]|$|\s(of|in|on|at|for|that|was|were|is|had|has|will|would|which|to|and|about)\b)/i;
+function sense(course, w, e, c) {
+  const parts = (w.tr.ru || '').split(';'), uk = (w.tr.uk || '').split(';'); if (parts.length < 2 || course.inflected) return w;
+  const all = parts.map((ru, i) => { const tr = { ru, uk: uk[i] }; return { ...w, tr, pos: posOf(course, { w: w.w, tr }) || w.pos }; }), x = all[w.ex.indexOf(e)] || all[0];
+  const [before, after] = c.sentence.split(GAP), near = TO_VERB.test(before) ? 'verb' : TO_NOUN.test(before) && NOUN_THEN.test(after) ? 'noun' : '';
+  return { ...x, pos: near && all.some((y) => y.pos === near) ? near : x.pos === 'verb' && w.pos === 'adj' && before ? w.pos : x.pos };   // Are you [afraid]: «бояться», но прилагательное
+}
+export function askWord(course, w, e = shuffle(w.ex.filter(whole))[0]) {
+  if (!e) return null;
+  const c = whole(e), x = sense(course, w, e, c);
+  return { key: 'w:' + w.id, hit: { w: w.w, tr: w.tr, lvl: w.lvl }, lvl: w.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), ...options(c, [], spare(course, x, c.right, (o) => !alike(course, o, w) && !said(o, e))) };
 }
 export const learnedWords = (course) => { const p = progress(course.id); return course.words.filter((w) => isLearned(p.cards[w.id])); };
 // Раунд по выученным: сначала те, что давно не проверяли

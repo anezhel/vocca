@@ -81,7 +81,7 @@ export const tr3 = (r, base = '', f = (s) => s) => {
 };
 
 // Неверные варианты для теста: «am, are, be» (rule-test.tsv и колонки fakes1–fakes4 в подборках)
-export const fakesOf = (s) => (s || '').split(',').map((x) => x.trim()).filter(Boolean);
+export const fakesOf = (s) => (s || '').split((s || '').includes('|') ? '|' : ',').map((x) => x.trim()).filter(Boolean);   // запятая внутри варианта — тогда через «|»
 // Тест по грамматике: название правила → предложения с пропуском
 function testsBy(rows) {
   const by = new Map();

@@ -1319,6 +1319,7 @@ key	gram
 252cf462	R:Be used to;BE:We:'re:::We're;MOD:can:tolerate:1;ART:the:noise
 25366f22	MOD:would:like:;ART:a:biscuit
 253a6ce9	IMP:Toss:;ART:the:keys
+254175c1	PASTP:We:seen:::We had never seen;MK:habit:never
 25552f6b	C3;ART:the:software
 2559e33f	PASTC:People:praying:::People were praying;PLIRR:People:person
 255a6085	MOD:may:involve:;ART:the:job
@@ -2778,6 +2779,7 @@ key	gram
 4e6c088d	R:So / Such;BE:It:was:::It was;ART:a:pleasant evening
 4e815094	THERE:were::::There weren't;ART:the:sky
 4e826289	IMP:Help:;MOD:can:get:1
+4ea1f8dc	PP:We:bought:::We have bought;ART:a:lamp
 4eaf5576	R:A Few / A Little;THERE:are::::There are;ART:the:sink
 4eb25cc3	PS:They:live:::They live;ART:a:house
 4eb6cc39	FP:the app:reached:::the app will have reached;ART:the:app
@@ -8206,6 +8208,7 @@ e5b26d2d	PC:She:talking:::She is talking;ART:the:phone
 e5ba098e	PS::Thank:::Thank;ART:a:day
 e5c55b09	R:Adverbs of Manner;PAST:The librarian:answered:answer:r:The librarian answered;ART:the:librarian
 e5d4ad37	FUT:I:send:::I'll send;ART:the:photos
+e5d60768	PP:We:found:::We have found
 e5df4d93	BE:you:are:::are
 e5ebebd1	PAST:The teacher:caught:catch:i:The teacher caught;GER:caught:cheating;ART:the:teacher
 e5ed2e31	R:Ellipsis;BE:She:was:::She was
