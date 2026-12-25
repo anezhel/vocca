@@ -67,14 +67,11 @@ export default {
   },
   test: { last: '{ok} correct, {t} total', size: '{n} questions', on: '{ok} correct, {k} done, {t} total', go: 'Continue the test' },
   verbs: {
-    passed: '{n} done', again: 'Worth reviewing',
+    right: '{n} correct', again: 'Worth reviewing',
     irregular: 'Irregular verb',
-    same: 'All forms are the same', sameSub: 'Learn one word instead of three',
-    two: '2 forms are the same', twoSub: 'Two of the three forms match',
-    diff: '3 forms are different', diffSub: 'Remember all three',
-    past: 'past', participle: 'participle',
-    pick: 'Choose form {n}', right: 'correct',
-    examples: 'Examples',
+    same: 'All forms are the same',
+    two: '2 forms are the same',
+    diff: '3 forms are different',
   },
   words: {
     filter: 'Filter', statusHead: 'Status', levelHead: 'Level', posHead: 'Part of speech', allLevels: 'All levels', allPos: 'All parts of speech',
