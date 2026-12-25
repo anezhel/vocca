@@ -16,6 +16,7 @@ import { grammarTopics, makeRound, noteAnswer, explain } from '../core/quiz.js';
 import { testId, lastTest, startedTest, saveTest, resumeTest, noteRule } from '../core/test-state.js';
 import { explainVerb } from '../core/verbs.js';
 import { DrillDone } from './drill-done.js';
+import { SETS } from './drill-pick.js';
 
 const T = {
   almost: { uk: 'Майже', ru: 'Почти', en: 'Not quite' },
@@ -66,16 +67,16 @@ function Answer({ ok, title, sub, rows, head, lang, onNext }) {
 }
 
 // 3.29–3.32 · Раунд: подборка (route.group), тема грамматики (route.topic), «Выученные слова» и «Мои ошибки» (route.set)
-export function Drill({ course, route, back, toast }) {
+export function Drill({ course, route, go, back, toast }) {
   const topic = route.topic && grammarTopics(course, null).find((x) => x.id === route.topic), group = course.groupList.find((x) => x.id === route.group);
   const x = { set: route.set, topic, group }, id = testId(x), lang = ttsLang(course);
   const R = useRef(null);
   const start = (only) => { R.current = { only: !!only, qs: only ? shuffle(only).map((q) => ({ ...q, opts: shuffle(q.opts) })) : makeRound(course, x), marks: [], miss: [], prev: lastTest(course, x) }; };
-  const [again, setAgain] = useState(() => { const s = !route.set && id && resumeTest(course, x); if (s) R.current = { ...s, miss: s.qs.filter((_, k) => s.marks[k] === false), prev: lastTest(course, x) }; return s ? startedTest(course, x) : null; });   // «Продолжить тест?»
+  const [again, setAgain] = useState(() => { if (route.over) { R.current = route.over; return null; } const s = !route.set && id && resumeTest(course, x); if (s) R.current = { ...s, miss: s.qs.filter((_, k) => s.marks[k] === false), prev: lastTest(course, x) }; return s ? startedTest(course, x) : null; });   // «Продолжить тест?»
   if (!R.current && id) start();
   const [i, setI] = useState(() => (R.current ? R.current.marks.length : 0));
   const [pick, setPick] = useState(null);           // выбранный вариант
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(!!route.over);   // route.over — итог: открыли из него правило и вернулись «Назад»
   const [leave, setLeave] = useState(false);
   const { qs = [], marks = [], miss = [] } = R.current || {};
   const q = qs[i], n = qs.length, answered = pick != null, long = n > ROUND && !route.set && !(R.current || {}).only;   // длинный тест запоминается после каждого ответа
@@ -102,11 +103,11 @@ export function Drill({ course, route, back, toast }) {
     const r = marks.filter(Boolean).length;
     if (long) saveTest(course, x, null);
     if (n >= ROUND / 2 && !R.current.only) update(() => { const p = progress(course.id); p.best[id] = Math.max(p.best[id] || 0, r); p.last[id] = { n: r, t: n }; });
-    setDone(true); clear();
+    route.over = R.current; setDone(true); clear();
   };
-  const restart = (only) => { start(only); setI(0); setDone(false); clear(); };
+  const restart = (only) => { delete route.over; delete route.y; start(only); setI(0); setDone(false); clear(); };
 
-  if (done) return html`<${DrillDone} course=${course} set=${route.set} round=${R.current} onRestart=${restart} onFinish=${back} />`;
+  if (done) return html`<${DrillDone} course=${course} x=${x} title=${route.set ? L(SETS[route.set]) : L((topic || group).title)} round=${R.current} route=${route} go=${go} onRestart=${restart} onFinish=${back} />`;
 
   const ok = answered && low(pick) === low(q.right), st = (o) => (!answered ? '' : low(o) === low(q.right) ? 'correct' : o === pick ? 'wrong' : 'dim');
   const why = answered && !ok && q.v ? explainVerb(course, q, pick) : null, rows = why ? why.rows : answered && !ok ? explain(course, q, pick) : [];

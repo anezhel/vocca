@@ -90,7 +90,7 @@ export function openItem(course, go, { g, s, rule }) {
 export const openTabs = (go, b) => go('collection', { groups: [b.items[0].g.id], from: b.items[0].rule.id, review: true, tabs: true });
 
 // ── Плитка («Мозаика») и карточка («Лента») ──
-const Bar = ({ share }) => html`<span class="tile__bar"><i style=${`width:${share > 0 ? Math.max(share * 100, 4) : 0}%`}></i></span>`;
+export const Bar = ({ share }) => html`<span class="tile__bar"><i style=${`width:${share > 0 ? Math.max(share * 100, 4) : 0}%`}></i></span>`;
 
 // В ленте пружинит только стрелка: если сжимать всю карточку, при свайпе она «прыгает» вверх-вниз и обрезается (23.12.2026)
 function Tile({ x, big, onClick }) {
@@ -122,7 +122,7 @@ export function Rail({ course, section, title, go, rail, first }) {
 }
 
 // Прокрутка экрана помнится в самом route: он остаётся в стеке, пока открыт следующий экран
-function useKeepScroll(route, go) {
+export function useKeepScroll(route, go) {
   useEffect(() => { if (route.y) { const y = route.y; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
   return (...a) => { route.y = scrollY; route.seen = true; go(...a); };
 }
