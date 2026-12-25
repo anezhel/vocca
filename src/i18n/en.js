@@ -67,8 +67,8 @@ export default {
   },
   test: { last: 'Test: {n}/{t} correct', none: 'Test: 0/{t}', size: '{n} questions', on: '{n} of {t} done', go: 'Continue the test' },
   verbs: {
-    passed: '{n} done', byGroup: 'Learn by group',
-    irregular: 'Irregular verb', easy: 'Easy', medium: 'Medium', hard: 'Hard',
+    passed: '{n} done', again: 'Worth reviewing',
+    irregular: 'Irregular verb',
     same: 'All forms are the same', sameSub: 'Learn one word instead of three',
     two: '2 forms are the same', twoSub: 'Two of the three forms match',
     diff: '3 forms are different', diffSub: 'Remember all three',

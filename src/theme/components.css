@@ -269,22 +269,20 @@ button.card { width: 100%; text-align: left; }
 /* ── Неправильные глаголы: экран 12 (как до 16.11.2026, карточки сложности — лаймовые) ── */
 /* 3.12 · групи (20.11.2026): белые карточки без тени через 8, лаймовые пилюли с формами, прогресс 6 px */
 .screen--verbs .screen__content { gap: var(--space-16); }
-.diff-cards { display: flex; flex-direction: column; gap: var(--space-8); }
-/* 3.12 (25.12.2026): V1 · V2 · V3 тремя равными ячейками, совпадающие формы — одного цвета */
+/* 3.12 (25.12.2026): лента групп — светло-серые карточки, в них белые блоки; одинаковые формы в одном блоке. Высота карточек одна */
 .verbs-head { display: flex; flex-direction: column; gap: var(--space-4); }
-.diff-card { border-radius: var(--radius-28); box-shadow: none; padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-14); text-align: left; }
-.diff-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
-.diff-card__top svg { flex: none; color: var(--text-tertiary); }
-.diff-card__forms { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
-.diff-form { min-width: 0; min-height: 60px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: var(--space-8) var(--space-12); border-radius: var(--radius-16); background: var(--tint-mint); color: var(--text-primary); }
-.diff-form[data-tone="1"] { background: var(--tint-lavender); }
-.diff-form[data-tone="2"] { background: var(--tint-peach); }
-.diff-card__foot { display: flex; align-items: center; gap: var(--space-8); }
-.diff-card__foot .meter { height: 6px; margin: 0 var(--space-4); border-radius: var(--radius-full); background: var(--bg-surface-3); }
-.diff-card__foot .meter i { border-radius: var(--radius-full); background: var(--bg-inverse); }
-.dots { display: inline-flex; gap: 3px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--bg-inverse); }
-.dots i.on { background: var(--bg-inverse); }
+.verb-tile { flex: none; width: min(286px, calc(100vw - 104px)); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-20); border-radius: var(--radius-28); background: var(--bg-surface-3); color: var(--text-primary); text-align: left; scroll-snap-align: start; scroll-margin-left: var(--side-vw); }
+.verb-tile__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.verb-tile__top svg { flex: none; }
+.verb-tile__forms { height: 168px; display: flex; flex-direction: column; gap: var(--space-6); }
+.verb-tile__block { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; border-radius: var(--radius-20); background: var(--bg-surface); }
+.verb-tile__form { flex: 1 1 0; display: flex; align-items: center; gap: var(--space-12); padding: 0 var(--space-14); }
+.verb-tile__foot { display: flex; align-items: center; gap: var(--space-12); }
+.verb-tile__foot .meter { margin-top: 0; height: 6px; border-radius: var(--radius-full); background: var(--bg-surface); }
+.verb-tile__foot .meter i { border-radius: var(--radius-full); background: var(--bg-inverse); }
+.verbs-again { padding: var(--space-4) var(--space-20); }
+.verbs-again__row { display: flex; flex-direction: column; gap: 2px; padding: var(--space-12) 0; overflow-wrap: anywhere; }
+.verbs-again__row + .verbs-again__row { border-top: 1px solid var(--border-muted); }
 
 /* Для VoiceOver: текст есть, но его не видно */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
