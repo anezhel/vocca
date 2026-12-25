@@ -269,9 +269,10 @@ button.card { width: 100%; text-align: left; }
 /* ── Неправильные глаголы: экран 12 (как до 16.11.2026, карточки сложности — лаймовые) ── */
 /* 3.12 · групи (20.11.2026): белые карточки без тени через 8, лаймовые пилюли с формами, прогресс 6 px */
 .screen--verbs .screen__content { gap: var(--space-16); }
-/* 3.12 (25.12.2026): лента групп — светло-серые карточки, в них белые блоки; одинаковые формы в одном блоке. Высота карточек одна */
+/* 3.12 (25.12.2026): лента групп — светло-голубые карточки, в них белые блоки; одинаковые формы в одном блоке. Высота карточек одна */
 .verbs-head { display: flex; flex-direction: column; gap: var(--space-4); }
-.verb-tile { flex: none; width: min(286px, calc(100vw - 104px)); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-20); border-radius: var(--radius-28); background: var(--bg-surface-3); color: var(--text-primary); text-align: left; scroll-snap-align: start; scroll-margin-left: var(--side-vw); }
+.verb-tile { flex: none; width: min(286px, calc(100vw - 104px)); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-20); border-radius: var(--radius-28); background: var(--tint-sky); color: var(--text-primary); text-align: left; scroll-snap-align: start; scroll-margin-left: var(--side-vw); }
+[data-theme="aura-lenta"] .verb-tile { background: color-mix(in srgb, var(--tint-sky) 60%, #fff); }   /* в «Ленте» tint/sky ярче, а карточки нужны светлые */
 .verb-tile__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
 .verb-tile__top svg { flex: none; }
 .verb-tile__forms { height: 168px; display: flex; flex-direction: column; gap: var(--space-6); }
