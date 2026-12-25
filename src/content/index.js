@@ -123,6 +123,8 @@ async function load(course, groupTypes, variant) {
   extra.catch(() => {});
   const forms = course.inflected ? import(`./${course.id}/forms.js`) : Promise.resolve(null);   // падежи и времена — для теста и карточки слова (25.12.2026)
   forms.catch(() => {});
+  // перевод слова из примера по нажатию: у английского — core/lookup.js, у языка с падежами — свой; не ждём
+  if (course.inflected && !course.lookup) import(`./${course.id}/lookup.js`).then((m) => { course.lookup = (...a) => m.lookup(course, ...a); setTimeout(() => m.warm(course), 1500); }).catch(() => {});
   // Скачиваем таблицы одновременно, а разбираем по порядку, неправильные глаголы — первыми: по ним узнаются формы в примерах
   // (broke down). Раньше порядок зависел от сети, и часть примеров иногда пропадала (24.12.2026).
   const tables = (course.groups || []).filter((g) => groupTypes[g.type] && g.file)

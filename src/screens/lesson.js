@@ -276,7 +276,7 @@ export function orderDef(texts, word, targets, trs, eng) {
   // make в «make the bed» — часть слова карточки, остаётся.
   const tw = targets.map((t) => (t || '').toLowerCase()).filter(Boolean);
   const shown = (b) => { const h = headOf(b); if (!h || h === key) return true;
-    const words = ' ' + (h.match(/[a-z’']+/g) || []).join(' ') + ' ';   // «quiet /ˈkwaɪ.ət/, quite /kwaɪt/» → quiet quite
+    const words = ' ' + (h.match(/[\p{L}’']+/gu) || []).join(' ') + ' ';   // «quiet /ˈkwaɪ.ət/, quite /kwaɪt/» → quiet quite
     return words.includes(' ' + key + ' ') || tw.some((t) => words.includes(' ' + t + ' ') || t.split(' ').includes(h)); };
   const seen = new Set();
   const rest = all.map((bls) => { const here = new Set(); const out = bls.filter((b) => { const h = headOf(b); if (isOwn(b) || !shown(b) || (h && seen.has(h))) return false; if (h) here.add(h); return true; }); here.forEach((h) => seen.add(h)); return out; })
@@ -357,12 +357,13 @@ function Examples({ w, rel, verb, own, ownCard, def }) {
     // lessonTitle — своя подпись карточки в занятии вместо названия добірки («Сочетания с do» вместо «Make, do, take, have»); слово — жирным
     ...groups.map(({ r, ex: gex }) => card(r.g.lessonTitle ? titleBold(L(r.g.lessonTitle, { word: w.w }), w.w) : L(r.g.title), gex, hl)),
   ].filter(Boolean);
+  const texts = notes.length ? orderDef(oneDef(notes.map((n) => L(n)), w.w, eng), w.w, rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.targets.map((t) => t.w)), shownTr(w, rel), eng) : [];
   return html`
     ${cards.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('lesson.examples')}</${Overline}><div class="ex-cards">${cards}</div></div>`}
     ${def}
     ${/* «У чому різниця» (или своя подпись добірки) — над карточкой, как «Приклади»; в карточке заголовка нет (просьба дизайнера, 06.12.2026) */ ''}
-    ${notes.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${titleBold(noteTitle, one && one.link)}</${Overline}><div class="card card--lesson card--def">
-      ${orderDef(oneDef(notes.map((n) => L(n)), w.w, eng), w.w, rel.filter((r) => r.g.lessonNote !== false).flatMap((r) => r.targets.map((t) => t.w)), shownTr(w, rel), eng).map((n) => html`<${Note} text=${n} noEx=${!eng} />`)}</div></div>`}`;
+    ${texts.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${titleBold(noteTitle, one && one.link)}</${Overline}><div class="card card--lesson card--def">
+      ${texts.map((n) => html`<${Note} text=${n} noEx=${!eng} />`)}</div></div>`}`;
 }
 
 // 2.3b · Новое слово — неправильный глагол (макет 20.11.2026): под карточкой слова чип «3 форми дієслова» и три карточки V1–V3,
