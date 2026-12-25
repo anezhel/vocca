@@ -346,12 +346,24 @@ button.card { width: 100%; text-align: left; }
 .terms__link { position: relative; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .terms__link::after { content: ""; position: absolute; inset: -14px -8px; }
 .seg--tabs { margin-bottom: var(--space-16); }
-.seg--time { margin-top: -13px; margin-bottom: -1px; }   /* от кнопки «закрыть» до переключателя 13 (было 26, 21.12.2026) */   /* «Часи»: время, под ним вид (12.12.2026) */
-/* «Часи»: вид — контурные кнопки 40 с полями 16, полные названия; ряд листается вбок до краёв экрана (12.12.2026, Figma 3.15b) */
-.aspect-row { display: flex; gap: 3px; overflow-x: auto; margin: 0 calc(-1 * var(--space-20)) 6px;   /* до карточки 20 (12.12.2026; было 30) */ padding: 0 var(--space-20); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.aspect-row::-webkit-scrollbar { display: none; }
-.aspect-chip { flex: none; height: 34px; font-size: 13px; padding: 0 var(--space-12); border-radius: var(--radius-full); border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary); white-space: nowrap; transition: background .2s, color .2s; }
-.aspect-chip.is-on { background: var(--bg-chip-selected); color: var(--text-on-chip-selected); border-color: var(--bg-chip-selected); }
+/* «Таблица времён» (25.12.2026, Figma 3.15b, 3.15h, 3.15i): кнопка в шапке, закреплённая шапка, лист — шкала времени и виды со знаками */
+.tense-btn { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: var(--space-12); padding: 0 var(--space-14) 0 var(--space-16); border-radius: var(--radius-full); background: var(--bg-surface); color: var(--text-primary); text-align: left; }
+.tense-btn__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tense-btn > svg { flex: none; }
+.tense-sign { display: block; fill: currentColor; }
+.tense-sign__axis { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .35; }
+.tense-axis { --axis: color-mix(in srgb, var(--text-primary) 28%, var(--bg-surface)); display: flex; align-items: center; }
+.tense-axis::before { content: ""; flex: none; width: 14px; margin-right: -4px; height: 2px; border-radius: 1px; background: var(--axis); }
+.tense-axis__end { flex: none; margin-left: -4px; fill: none; stroke: var(--axis); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tense-axis .seg.seg--axis { flex: 1; min-width: 0; background: none; box-shadow: none; }
+.seg--axis .seg__item { gap: var(--space-8); }
+.seg--axis .seg__item::before, .seg--axis .seg__item::after { content: ""; flex: 1; height: 2px; background: var(--axis); }
+.seg--axis .seg__lens .seg__item::before, .seg--axis .seg__lens .seg__item::after { background: none; }
+.tense-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.tense-kind { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 18px var(--space-8) var(--space-14); border-radius: var(--radius-20); background: var(--bg-fill); color: var(--text-primary); text-align: center; }
+.tense-kind .tense-sign { margin-bottom: var(--space-10); }
+.tense-kind:not(.is-on) :is(.tense-sign, .t-label-14) { color: var(--text-secondary); }
+.tense-kind.is-on { background: var(--tint-lavender); }
 .seg--tabs .seg__item { padding: 0 2px; white-space: nowrap; }   /* до 5 табов (Conditionals) — подписи в одну строку */   /* табы правил вверху экрана (Articles, 3.16a) */
 /* 09 · Слова: фильтр статуса ниже — пункты 36 px (вся капсула 44) */
 .screen--words .seg__item { height: 36px; }
@@ -703,6 +715,9 @@ button.card { width: 100%; text-align: left; }
 .nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 116px); padding-top: env(safe-area-inset-top); }
 .nav-small--words > span { line-height: 56px; }
 .nav-small__right { position: absolute; right: var(--side); top: calc(env(safe-area-inset-top) + 6px); }
+/* «Таблица времён» при прокрутке: та же полоса, крестик и кнопка времени — серые */
+.nav-small--tense { justify-content: flex-start; gap: var(--space-12); height: calc(env(safe-area-inset-top) + 59px); padding: calc(env(safe-area-inset-top) + 6px) var(--side) 8px; }
+.nav-small--tense :is(.ib, .tense-btn) { background: var(--bg-fill); }
 /* место поиска в списке (высота поля), само поле после прокрутки — fixed под полосой (10.12.2026) */
 .words-search-slot { height: 44px; }
 .words-search { position: relative; z-index: 26; }
@@ -839,7 +854,7 @@ button.card { width: 100%; text-align: left; }
   background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 55%), var(--bg-surface); box-shadow: inset 0 0 0 1px var(--edge); }
 [data-mode="dark"] :is(.choice-row, .colls) { --rim: var(--edge); }
 [data-mode="dark"] .colls { background: var(--bg-surface); }
-[data-mode="dark"] :is(.seg, .search, .filter-btn, .course-chip, .ib--glass) { box-shadow: inset 0 0 0 1px var(--edge); }
+[data-mode="dark"] :is(.seg, .search, .filter-btn, .course-chip, .ib--glass, .tense-btn) { box-shadow: inset 0 0 0 1px var(--edge); }
 /* окна поверх страницы */
 [data-mode="dark"] :is(.fmenu, .time-pop, .toast--top) { --bg-surface-3: #3e3e41; --border-muted: #3e3e41; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 16px 48px rgba(0, 0, 0, .6); }
 [data-mode="dark"] .time-pop { background: var(--bg-pop); }
@@ -854,7 +869,7 @@ button.card { width: 100%; text-align: left; }
 [data-mode="dark"] .btn--cta .btn__circle { background: #111113; color: var(--bg-accent); }
 /* контур невыбранного — приглушённый */
 [data-mode="dark"] .choice-row .ib--outline { border-color: rgba(255, 255, 255, .16); }
-[data-mode="dark"] :is(.aspect-chip:not(.is-on), .tile__go) { border-color: rgba(255, 255, 255, .28); }
+[data-mode="dark"] .tile__go { border-color: rgba(255, 255, 255, .28); }
 /* цветные квадраты иконок: «Практика» — цвет раздела, «Профиль» — розовый */
 [data-mode="dark"] .choice-row .ib--white { --tone: #c4b5fd; background: color-mix(in srgb, var(--tone) 16%, transparent); color: var(--tone); border-radius: 14px; }
 [data-mode="dark"] .choice-row--sky .ib--white { --tone: #93c5fd; }
@@ -870,12 +885,12 @@ button.card { width: 100%; text-align: left; }
 /* Пружинка сильнее (22.12.2026, просьба дизайнера): обычные кнопки без useSpringPress сжимаются заметнее (до 0,92–0,9)
    и отпускаются с перелётом — переход по transform с «отскоком» (cubic-bezier с перелётом), нажатие — быстро. */
 /* вторая правка (22.12.2026): мягче — почти как было (.98 / .94), отскок небольшой */
-.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .srow { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
-.btn:active:not(:disabled), .trainer-btn:active, .test-btn:active, .dopt:active { transform: scale(.97); transition: transform .08s ease-out; }
+.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .srow, .tense-btn, .tense-kind { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
+.btn:active:not(:disabled), .trainer-btn:active, .test-btn:active, .dopt:active, .tense-btn:active, .tense-kind:active { transform: scale(.97); transition: transform .08s ease-out; }
 .ib:active:not(:disabled), .nav-arrow:active:not(:disabled) { transform: scale(.93); transition: transform .08s ease-out; }
 .srow:active:not(:disabled) { transform: scale(.99); transition: transform .08s ease-out; }
 .btn--spring, .btn--spring:active:not(:disabled) { transition: opacity .2s; transform: none; }
-@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .srow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .srow, .tense-btn, .tense-kind { transition: none; } }
 
 /* ── «Подборки» и «Грамматика» (23.12.2026): плитки «Мозаики» (Aura/Topic tile) и карточки «Ленты» (Aura/Swipe card) ── */
 .tiles { margin-top: var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }

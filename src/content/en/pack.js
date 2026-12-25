@@ -28,6 +28,17 @@ export default {
     { id: 'uk', name: { uk: 'Британія', ru: 'Британия', en: 'UK' }, tts: 'en-GB' },
   ],
 
+  // «Таблица времён» (3.15b, лист 3.15h): время и вид. sign — знак вида на шкале (ui/tense-switch.js), forms — один глагол во всех временах, в порядке times
+  tenseMatrix: {
+    times: [['tense-past', 'Past'], ['tense-present', 'Present'], ['tense-future', 'Future']], first: 'Present Simple',
+    kinds: [
+      { name: 'Simple', sign: 'dot', forms: ['worked', 'works', 'will work'] },
+      { name: 'Continuous', sign: 'bar', forms: ['was working', 'is working', 'will be working'] },
+      { name: 'Perfect', sign: 'dot-tick', forms: ['had worked', 'has worked', 'will have worked'] },
+      { name: 'Perfect Continuous', sign: 'bar-tick', forms: ['had been working', 'has been working', 'will have been working'] },
+    ],
+  },
+
   // Темы добірок (19.11.2026): на «Практика» добірки сгруппированы по темам, а не по «В процесі / Нові / Пройдені».
   // section: 'words' — в «Добірки слів», 'grammar' — в «Граматика». Порядок тем — порядок блоков на экране.
   // У каждой группы ниже — topic: id темы. Группа без темы попадёт в блок «Інші добірки».

@@ -435,6 +435,8 @@ function lockScroll() {
   if (locks++ === 0) { savedY = scrollY; Object.assign(document.body.style, { position: 'fixed', top: `-${savedY}px`, left: '0', right: '0', overflow: 'hidden' }); }
   return () => { if (--locks === 0) { Object.assign(document.body.style, { position: '', top: '', left: '', right: '', overflow: '' }); scrollTo(0, savedY); } };
 }
+// Страницу — в начало. Под открытым окном тоже: закроется — останемся в начале, а не там, где были
+export function toTop() { if (locks) { savedY = 0; document.body.style.top = '0px'; } else scrollTo(0, 0); }
 
 // Escape, он же жест «назад» в VoiceOver (зигзаг двумя пальцами): закрывает окно, а если окна нет — экран
 export function useEscape(run, dialog) {

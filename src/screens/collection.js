@@ -10,11 +10,12 @@ import { ttsLang } from '../core/words.js';
 import { CONFIG } from '../config.js';
 import { GROUP_TYPES } from '../groups/index.js';
 import { t, L } from '../i18n/index.js';
-import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented, courseLang } from '../ui/kit.js';
+import { Screen, TopBar, Button, useSwipe, enterCls, cx, Icon, hideTrCls, revealTr, Segmented, courseLang, toTop } from '../ui/kit.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { GroupDone } from '../groups/done.js';
 import { TestButton } from '../ui/test-button.js';
+import { TenseBar } from '../ui/tense-switch.js';
 import { topicTest } from '../core/test-state.js';
 
 const T = (g) => GROUP_TYPES[g.type];
@@ -26,16 +27,6 @@ export function GroupRoute(props) {
   const g = props.course.groupList.find((x) => x.id === id);
   const Own = g && T(g).Screen;
   return Own ? html`<${Own} ...${props} group=${g} />` : html`<${Collection} ...${props} />`;
-}
-
-// «Часи» (12.12.2026, Figma 3.15b): два переключателя — время (Past · Present · Future) и вид (Simple · Continuous · Perfect · Perfect Continuous).
-// m.ids[time][aspect] — id правила. Вид — контурные кнопки с полными названиями в ряд, не влезают — ряд листается вбок (12.12.2026). Смена одного переключателя оставляет другой как был; если такого сочетания нет — первое доступное.
-function matrixTabs(m, curId, pick) {
-  let time = m.times[0], asp = m.aspects[0];
-  for (const tm of m.times) for (const a of m.aspects) if (m.ids[tm] && m.ids[tm][a] === curId) { time = tm; asp = a; }
-  const to = (tm, a) => { const row = m.ids[tm] || {}; pick(row[a] || Object.values(row)[0]); };
-  return html`<${Segmented} cls="seg--tabs seg--time" lang=${courseLang()} value=${time} onChange=${(tm) => to(tm, asp)} options=${m.times.map((x) => ({ value: x, label: x }))} />
-    <div class="aspect-row" ref=${(el) => { const on = el && el.querySelector('.is-on'); if (on) el.scrollTo({ left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' }); }}>${m.aspects.filter((a) => m.ids[time] && m.ids[time][a]).map((a) => html`<button key=${a} class=${cx('aspect-chip t-label-13-medium', a === asp && 'is-on')} aria-pressed=${String(a === asp)} aria-label=${a} lang=${courseLang()} onClick=${() => to(time, a)}>${a === 'Perfect Continuous' ? 'Perfect Cont.' : a}</button>`)}</div>`;
 }
 
 export function Collection({ course, route, go, back, toast }) {
@@ -92,6 +83,8 @@ export function Collection({ course, route, go, back, toast }) {
     T(cur.g).markSeen(course, cur.g, cur.item);
     if (pos + 1 < list.length) { step(pos + 1, dir); setFar(Math.max(far, pos + 1)); } else { setFar(Math.max(far, pos)); setEnter(dir); setDone(true); }
   }
+  // другое правило этого же экрана: табы вверху или «Таблица времён»
+  const show = (id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); toTop(); } };
   const Item = T(cur.g).Item;
   // «Пройти тест» по теме (25.12.2026): у правила — под его карточкой, у «Местоимений» — под словами; у времён — по выбранному времени
   const topic = (course.topics || []).find((x) => x.id === cur.g.topic && x.section !== 'words'), test = topic && html`<${TestButton} course=${course} x=${topicTest(course, topic)} go=${go} />`;
@@ -100,8 +93,8 @@ export function Collection({ course, route, go, back, toast }) {
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, (T(cur.g).knownWords || (() => []))(cur.item))); }}   /* остаёмся на слове (21.12.2026), дальше — по «›» */ />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
-    ${tabs && route.matrix ? html`<${TopBar} onClose=${back} title=${route.title || ''} />${matrixTabs(route.matrix, cur.item.id, (id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } })}`
-    : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" lang=${courseLang()} value=${cur.item.id} onChange=${(id) => { const i = queue.findIndex((x) => x.item.id === id); if (i >= 0) { setPos(i); setEnter(null); setFar(Math.max(far, i)); scrollTo(0, 0); } }}
+    ${tabs && route.matrix ? html`<${TenseBar} m=${route.matrix} id=${cur.item.id} name=${cur.item.name} title=${route.title} onPick=${show} onClose=${back} />`
+    : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" lang=${courseLang()} value=${cur.item.id} onChange=${show}
         options=${queue.map((x, i) => ({ value: x.item.id, label: (tabLabels && tabLabels[i]) || x.item.name }))} />`}`
     : one ? html`<${TopBar} onClose=${back} />` : html`<${TopBar} onClose=${back} total=${list.length} done=${pos + 1} count=${`${pos + 1} / ${list.length}`} sound=${!!speakOf(cur)} eye=${!rules} />`}
     <${Item} key=${cur.g.id + ':' + cur.item.id} course=${course} group=${cur.g} item=${cur.item} test=${rules && test} />
