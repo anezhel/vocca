@@ -785,7 +785,7 @@ button.card { width: 100%; text-align: left; }
 .report-text.report-text--page { display: block; width: 100%; margin: var(--space-16) 0; padding: 14px 16px; border: 0; resize: none; background: var(--bg-surface); }
 /* «Слова» (10.12.2026; макеты 4.1, 4.1b): кнопка фильтра справа вверху и меню под ней; часть речи в строке слова */
 .words-top { position: relative; display: flex; justify-content: flex-end; align-items: center; height: 50px; padding-top: 6px; margin-bottom: -26px; }   /* сверху 6 — тень фильтра не обрезается; заголовок — на одном уровне с «Налаштування» (56 от верха), слева от кнопки фильтра (11.12.2026, Figma 4.1) */
-.screen--words .title { margin-bottom: 2px; }   /* от заголовка до поиска 16 (было 20; 11.12.2026) */
+.screen--words .title { margin-bottom: var(--space-6); }   /* от заголовка до поиска 20 — как в «Прогрессе» до недели (25.12.2026; было 16) */
 /* Кнопка фильтра — в 1,2 раза меньше (просьба дизайнера, 25.12.2026; было 44 / 16 / иконка 20), нажимается по-прежнему 44 */
 .filter-btn { display: inline-flex; align-items: center; gap: 7px; height: 37px; padding: 0 13px 0 12px; border: 0; border-radius: var(--radius-full);
   background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
