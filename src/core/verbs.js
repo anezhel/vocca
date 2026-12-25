@@ -26,11 +26,11 @@ export function askForm(g, v, form = shuffle([1, 1, 2, 2, 0])[0]) {
   return { ...card(g, v), id: `${v.id}|f${form}`, row, sentence: row.join(' — '), sub: L(v.tr), right, form, say: aloud(v), opts: shuffle([right, ...wrong]) };
 }
 
-// Весь тест: сначала глаголы, которые ещё не проверяли, потом самые давние; внутри — от простых к сложным, каждое третье задание — ряд
+// Весь тест: сначала глаголы с ошибками (25.12.2026), потом те, которые ещё не проверяли, потом самые давние; внутри — от простых к сложным, каждое третье задание — ряд
 const SENTENCES = 100, ROWS = 50;
 export const VERB_TEST = SENTENCES + ROWS;
 export function verbTest(course, g) {
-  const { tested } = progress(course.id), at = (v) => tested[`${g.id}/${v.id}`] || 0, easy = (a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl);
+  const { tested, mistakes } = progress(course.id), key = (v) => `${g.id}/${v.id}`, at = (v) => (key(v) in mistakes ? -1 : tested[key(v)] || 0), easy = (a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl);
   const vs = shuffle(g.items).sort((a, b) => at(a) - at(b)), said = vs.slice(0, SENTENCES).sort(easy);
   const rows = [...vs.slice(SENTENCES), ...shuffle(said)].slice(0, ROWS).sort(easy);
   return rows.flatMap((v, i) => [...said.slice(i * 2, i * 2 + 2).map((x) => askVerb(g, x)), askForm(g, v)]);
