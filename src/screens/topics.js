@@ -139,6 +139,12 @@ export function Topics({ course, route, go: go0, back }) {
   </${Screen}>`;
 }
 
+// Тема уровня грамматики — плитка цвета уровня: номер, название, перевод, полоска — верные ответы в тесте (25.12.2026; были строки с кольцом)
+const TopicTile = ({ n, lvl, title, sub, test, d, run }) => html`<${SpringButton} cls="tile tile--topic" spring=${true} data-level=${lvl} aria-label=${[title, sub, test].filter(Boolean).join('. ')} onClick=${run}>
+  <span class="t-number-s">${n}</span>
+  <span class="tile__text"><span class="tile__title">${title}</span>${sub && html`<span class="tile__sub">${sub}</span>`}</span>
+  <${Bar} share=${d.b ? d.a / d.b : 0} /></${SpringButton}>`;
+
 // 2.1f / 2.1g — подборки темы или темы уровня; route.sub — тема без табов, где правил несколько: её правила
 export function TopicList({ course, route, go: go0, back }) {
   const go = useKeepScroll(route, go0);
@@ -163,6 +169,7 @@ export function TopicList({ course, route, go: go0, back }) {
   const title = one ? one.title : `${route.id} · ${t('levels.' + route.id)}`;
   return html`<${Screen} cls=${enter(route)}>
     <${TopBar} onBack=${back} title=${title} />   ${'' /* в строке с «Назад», счётчика тем нет (25.12.2026) */}
-    <div class="card topic-list">${rows.map((r) => html`<${TopicRow} key=${r.id} ...${r} onClick=${r.run} />`)}</div>
+    ${one ? html`<div class="card topic-list">${rows.map((r) => html`<${TopicRow} key=${r.id} ...${r} onClick=${r.run} />`)}</div>`
+    : html`<div class="tiles">${rows.map((r, i) => html`<${TopicTile} key=${r.id} ...${r} n=${i + 1} lvl=${route.id} />`)}</div>`}
   </${Screen}>`;
 }

@@ -1008,6 +1008,10 @@ button.card { width: 100%; text-align: left; }
 .tile__bar { height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text-primary) 12%, transparent); }
 .tile__bar i { display: block; height: 100%; border-radius: 2px; background: var(--text-primary); }
 .tile--act .tile__text { margin-top: auto; }
+.tile--topic { gap: 0; box-shadow: none; }   /* тема уровня грамматики (25.12.2026) */
+.tile--topic .tile__text { margin: var(--space-8) 0 14px; flex: 1; }
+.tile--topic .tile__title { font-size: 15px; line-height: 19px; font-weight: 500; overflow-wrap: anywhere; hyphens: auto; }
+.tile__sub { margin-top: 3px; font-size: 13px; line-height: 17px; color: color-mix(in srgb, var(--text-primary) 78%, transparent); }
 /* «Лента»: карточка 286 × 184, зазор 10, следующая выглядывает справа; ряд — до краёв экрана */
 .rail-wrap { display: flex; flex-direction: column; gap: var(--space-12); }
 .rail-title { margin: 0; font-size: 18px; font-weight: 500; line-height: 22px; }
