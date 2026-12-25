@@ -586,6 +586,34 @@ button.card { width: 100%; text-align: left; }
 /* 18.11.2026: без тени и обводки — белая карточка на сером фоне; сверху «Вивчено» и «245 слів» справа */
 .learned-levels { display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-20); border-radius: 32px; box-shadow: none; border: 0; }
 .learned-levels__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.learned-levels__open { width: 100%; align-items: center; text-align: left; margin: -11px 0; padding: 11px 0; }   /* «Практика»: заголовок открывает «Прогресс» */
+/* «Прогресс» (25.12.2026, вариант A; Figma 2.6L): карточки через 12, от заголовка 20 */
+.screen--stats .screen__content { gap: var(--space-12); }
+.screen--stats .title { margin-bottom: var(--space-8); }
+.screen--stats .overline { margin: var(--space-4) var(--space-4) var(--space-10); }
+.screen--stats .settings-card { padding-left: var(--space-20); }
+.week { padding: 20px 20px 18px; border-radius: var(--radius-28); display: flex; flex-direction: column; gap: 18px; }
+.week__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.week__sum { min-width: 0; }
+.week__sum .t-stat-l { margin-top: -5px; }
+.week__chip { flex: none; padding: 6px 10px; border-radius: var(--radius-full); background: var(--bg-fill); }
+.week__chip--up { background: var(--tint-mint); color: var(--text-on-pastel); }
+.week__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; }
+.week__day { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-secondary); }
+.week__day i { width: 28px; height: 4px; border-radius: 2px; background: var(--bg-fill); }
+.week__day i[style] { border-radius: 8px; background: var(--week-bar); }
+.week__day.is-today { color: var(--text-primary); }
+.week__day.is-today :is(.week__n, .week__name) { font-weight: 600; }
+.week__day.is-today i[style] { background: var(--bg-test); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.fact { min-width: 0; padding: 14px 16px 16px 18px; border-radius: var(--radius-24); display: flex; flex-direction: column; gap: 2px; color: var(--text-on-pastel); }
+.fact--peach { background: var(--tint-peach); } .fact--mint { background: var(--tint-mint); }
+.tests-card { width: 100%; display: flex; align-items: center; gap: var(--space-16); padding: 16px 20px 16px 16px; border-radius: var(--radius-28); background: var(--bg-test); color: #fff; text-align: left; }
+.tests-card__ring { position: relative; flex: none; width: 76px; height: 76px; display: grid; place-items: center; }
+.tests-card__ring svg { position: absolute; inset: 0; }
+.tests-card__ring circle { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 5; }
+.tests-card__ring .tests-card__arc { stroke: var(--ring-ok); }
+.tests-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .level-bars { display: flex; flex-direction: column; gap: var(--space-10); }
 .level-bars__row { display: flex; align-items: center; gap: var(--space-10); }
 .level-bars__lvl { width: 26px; flex: none; }
@@ -935,12 +963,12 @@ button.card { width: 100%; text-align: left; }
 /* Пружинка сильнее (22.12.2026, просьба дизайнера): обычные кнопки без useSpringPress сжимаются заметнее (до 0,92–0,9)
    и отпускаются с перелётом — переход по transform с «отскоком» (cubic-bezier с перелётом), нажатие — быстро. */
 /* вторая правка (22.12.2026): мягче — почти как было (.98 / .94), отскок небольшой */
-.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .srow, .tense-btn, .tense-kind { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
-.btn:active:not(:disabled), .trainer-btn:active, .test-btn:active, .dopt:active, .tense-btn:active, .tense-kind:active { transform: scale(.97); transition: transform .08s ease-out; }
+.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
+.btn:active:not(:disabled), .trainer-btn:active, .test-btn:active, .tests-card:active, .dopt:active, .tense-btn:active, .tense-kind:active { transform: scale(.97); transition: transform .08s ease-out; }
 .ib:active:not(:disabled), .nav-arrow:active:not(:disabled) { transform: scale(.93); transition: transform .08s ease-out; }
 .srow:active:not(:disabled) { transform: scale(.99); transition: transform .08s ease-out; }
 .btn--spring, .btn--spring:active:not(:disabled) { transition: opacity .2s; transform: none; }
-@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .srow, .tense-btn, .tense-kind { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind { transition: none; } }
 
 /* ── «Подборки» и «Грамматика» (23.12.2026): плитки «Мозаики» (Aura/Topic tile) и карточки «Ленты» (Aura/Swipe card) ── */
 .tiles { margin-top: var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }

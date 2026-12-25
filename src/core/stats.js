@@ -1,7 +1,7 @@
 // Цифры для главной и итогов: выучено, прогноз, серия дней, неделя.
 import { LEVELS } from '../content/index.js';
 import { progress } from './store.js';
-import { dayKey, addDays, startOfWeek } from './dates.js';
+import { dayKey, addDays, startOfWeek, weekday } from './dates.js';
 import { isLearned } from './srs.js';
 import { wordById } from './words.js';
 import { memo } from './memo.js';
@@ -50,4 +50,12 @@ export function streak(now = Date.now()) {
     if (week === forgiven || !studied(dayKey(addDays(day, -1)))) return n;
     forgiven = week;
   }
+}
+
+// Неделя для «Прогресса» (25.12.2026): слова по дням с понедельника, какой день сегодня, сумма и сколько было за прошлую неделю
+export function weekStats(now = Date.now()) {
+  const { log } = progress(), start = startOfWeek(now), sum = (a) => a.reduce((x, y) => x + y, 0);
+  const week = (shift) => Array.from({ length: 7 }, (_, i) => dayWords(log[dayKey(addDays(start, i + shift))] || {}));
+  const days = week(0);
+  return { days, today: weekday(now), total: sum(days), prev: sum(week(-7)) };
 }
