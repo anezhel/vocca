@@ -78,7 +78,7 @@ export default {
     posShort: { noun: 'сущ.', verb: 'гл.', adj: 'прил.', adv: 'нар.', prep: 'предл.', conj: 'союз', pron: 'мест.', num: 'числ.', det: 'опр.', int: 'межд.', phr: 'фраза' },
     posFull: { noun: 'существительное', verb: 'глагол', adj: 'прилагательное', adv: 'наречие', prep: 'предлог', conj: 'союз', pron: 'местоимение', num: 'числительное', det: 'определитель', int: 'междометие', phr: 'фраза' },   // для VoiceOver
     title: 'Слова', all: 'Все', learning: 'Учу', learned: 'Выучено', fresh: 'Новые',
-    empty: 'Здесь пока пусто', search: 'Слово, фраза или правило', part: { words: 'Слова', grammar: 'Грамматика', collections: 'Подборки' }, clearSearch: 'Очистить поиск', notFound: 'Ничего не найдено по запросу «{q}»', returnToLearning: 'Вернуть в новые', returned: '{w} — снова в новых', examples: 'Примеры',
+    empty: 'Здесь пока пусто', search: 'Поиск слова', clearSearch: 'Очистить поиск', notFound: 'Ничего не найдено по запросу «{q}»', returnToLearning: 'Вернуть в новые', returned: '{w} — снова в новых', examples: 'Примеры',
     returnText: 'Слово в выученных и больше не показывается. Вернуть его в новые? Оно снова появится в занятиях.',
   },
   settings: {

@@ -79,7 +79,7 @@ export default {
     posShort: { noun: 'n.', verb: 'v.', adj: 'adj.', adv: 'adv.', prep: 'prep.', conj: 'conj.', pron: 'pron.', num: 'num.', det: 'det.', int: 'interj.', phr: 'phrase' },
     posFull: { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', conj: 'conjunction', pron: 'pronoun', num: 'number', det: 'determiner', int: 'interjection', phr: 'phrase' },   // для VoiceOver
     title: 'Words', all: 'All', learning: 'Learning', learned: 'Learned', fresh: 'New',
-    empty: 'Nothing here yet', search: 'Word, phrase or rule', part: { words: 'Words', grammar: 'Grammar', collections: 'Collections' }, clearSearch: 'Clear search', notFound: 'Nothing found for “{q}”', returnToLearning: 'Back to new', returned: '{w} — back in new', examples: 'Examples',
+    empty: 'Nothing here yet', search: 'Search for a word', clearSearch: 'Clear search', notFound: 'Nothing found for “{q}”', returnToLearning: 'Back to new', returned: '{w} — back in new', examples: 'Examples',
     returnText: 'The word is learned and no longer shown. Move it back to new? It will appear in lessons again.',
   },
   settings: {
