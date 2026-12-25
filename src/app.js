@@ -1,7 +1,7 @@
 // Оболочка приложения: какой экран открыт, нижнее меню, тосты. Экраны перечислены в ROUTES — новый экран = одна строка.
 import { html, useState, useEffect, useReducer, useRef } from '../lib/preact-htm.js';
 import { CONFIG, feature } from './config.js';
-import { COURSES, getCourse, loadCourse, isLoaded } from './content/index.js';
+import { COURSES, getCourse, loadCourse, loadTests, isLoaded } from './content/index.js';
 import { GROUP_TYPES } from './groups/index.js';
 import { getState, subscribe, update, progress } from './core/store.js';
 import { setBusy } from './core/refresh.js';
@@ -130,9 +130,16 @@ export function App() {
     return () => document.removeEventListener('pointerdown', off, true);
   }, [msg]);
   useEffect(() => { setBusy(!isTab || !s.onboarded); }, [route.name, s.onboarded]);
-  // Первый запуск словам не мешает: шаги 1.1–1.3 открываются сразу, слова в это время скачиваются
   const ready = !loading && isLoaded(course, variant);
+  // Предложения для тестов скачиваются последними: пришли — обновляем экран. Тест темы открыли раньше — ждём их
+  const testsOk = !!course.tests, noTests = ready && route.name === 'drill' && !!route.topic && !testsOk;
+  useEffect(() => {
+    if (!ready || testsOk) return;
+    loadTests(course).then(force, () => { if (noTests) { toast(t('error')); back(); } });
+  }, [ready, testsOk, noTests, variant]);
+  // Первый запуск словам не мешает: шаги 1.1–1.3 открываются сразу, слова в это время скачиваются
   if (!ready && !(START.includes(route.name) && !s.onboarded)) return html`<${Loading} failed=${failed} retry=${fetchCourse} />`;
+  if (noTests) return html`<${Loading} />`;
   const Screen = ROUTES[route.name] || Today;
   // Тост — ПЕРВЫМ и в постоянной обёртке: иначе при смене экрана Preact переставляет его узел в DOM, и CSS-анимация
   // проигрывается заново («Уже знаю» открывался снова на следующем слове, 21.12.2026)

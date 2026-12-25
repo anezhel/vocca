@@ -98,7 +98,6 @@ async function load(course, groupTypes, variant) {
     .sort((a, b) => (b.g.type === 'irregular') - (a.g.type === 'irregular'));
   // Собираем отдельно и подставляем курсу целиком в конце: пока грузится новый вариант, старый не портится
   const next = Object.create(course), seen = new Set(), items = new Map();
-  const tests = table(course.files.tests).catch((e) => { console.warn('lalis: tests', e); return []; });
   next.words = (await table(course.files.words)).filter((r) => r.word && LEVELS.includes(r.level)).map((r) => wordFromRow(r, seen));
   next.byId = new Map(next.words.map((w) => [w.id, w]));
   next.byText = new Map();
@@ -113,6 +112,19 @@ async function load(course, groupTypes, variant) {
   if (course.wait && course.wait.variant !== variant) return course;   // пока грузили, выбрали другой вариант
   items.forEach((list, g) => { g.items = list; });
   const groupList = course.groups ? course.groups.filter((g) => items.has(g) && items.get(g).length) : [];
-  Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, tests: testsBy(await tests), groupList, loaded: true, variant });
+  Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, tests: null, groupList, loaded: true, variant });
+  loadTests(course).catch((e) => console.warn('lalis: tests', e));   // уже не ждём: главная открывается раньше
   return course;
+}
+// Предложения для тестов по грамматике (170 КБ) нужны только в тесте — скачиваем после слов и подборок (25.12.2026).
+// Не скачались — следующий вызов попробует снова. Пока их нет, course.tests — null
+export function loadTests(course) {
+  if (course.tests) return Promise.resolve();
+  const { variant } = course;
+  if (course.testsWait && course.testsWait.variant === variant) return course.testsWait;
+  const wait = course.testsWait = Object.assign(fetchTable(course, course.files.tests, variant === 'uk' ? britishRow : undefined)
+    .then((rows) => { if (course.variant === variant) course.tests = testsBy(rows); }), { variant });
+  const done = () => { if (course.testsWait === wait) course.testsWait = null; };
+  wait.then(done, done);
+  return wait;
 }

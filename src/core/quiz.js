@@ -133,7 +133,7 @@ function askRule(r, e) {
   return { grammar: true, id: `${r.name}|${e.en}`, answer: r.name, why: (r.more && r.more.lead) || r.use, lvl: e.lvl || r.lvl, ruleLvl: r.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), opts: shuffle([c.right, ...e.fakes]) };
 }
 const rulesOf = (course, tp) => course.groupList.filter((g) => g.topic === tp.id && g.type === 'rule').flatMap((g) => g.items || []);
-const testsOf = (course, tp) => rulesOf(course, tp).map((r) => (course.tests.get(r.name) || []).map((e) => ({ r, e })));
+const testsOf = (course, tp) => rulesOf(course, tp).map((r) => ((course.tests && course.tests.get(r.name)) || []).map((e) => ({ r, e })));
 // правил поровну, от простых предложений к сложным; предложения, где в прошлый раз была ошибка, попадают в тест первыми (25.12.2026)
 function grammarRound(course, tp) {
   const wrong = progress(course.id).wrong['g:' + tp.id] || [], had = (x) => wrong.includes(`${x.r.name}|${x.e.en}`);
