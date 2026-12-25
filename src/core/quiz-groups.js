@@ -15,7 +15,7 @@ const forms = (list) => list.map((form) => ({ form }));
 const GAPS = {
   synonyms: {}, 'strong-adjectives': {}, formal: { mix: true }, linkers: { any: true }, hedging: { any: true }, situations: { any: true }, idioms: { any: true }, binomials: { any: true },
   antonyms: { own: true }, confusing: { own: true, mix: true }, similar: { own: true, mix: true }, 'false-friends': { own: true, mix: true }, 'word-family': { own: true, mix: true, kin: true }, affixes: { own: true, mix: true, kin: true }, diminutives: { own: true },
-  comparatives: { own: true, kin: true }, pronouns: { own: true, mix: true, kin: true }, numbers: { own: true, mix: true, kin: true }, 'phrasal-nouns': { own: true, mix: true, kin: true }, 'british-american': { own: true, any: true }, plurals: { own: true }, 'irregular-verbs': { own: true },
+  comparatives: { own: true, kin: true }, pronouns: { own: true, mix: true, kin: true }, numbers: { own: true, mix: true, kin: true }, 'phrasal-nouns': { own: true, mix: true, kin: true }, 'british-american': { own: true, any: true }, plurals: { own: true },
   phrasal: { part: 'tail' }, prepositions: { part: 'tail' }, 'adj-prepositions': { part: 'tail' }, 'noun-prepositions': { part: 'tail' }, 'verb-case': { part: 'tail' },
   collocations: { part: 'head' }, 'make-do': { part: 'head' }, intensifiers: { part: 'head' }, prefixes: { part: 'prefix' },
 };
@@ -60,7 +60,6 @@ const PART = {
       const p = it.targets[0].w, wrong = [it.w + 's', it.w + 'es', p + 's', p.replace(/en$/, 'ens')].filter((o) => (!/ss$/.test(o) || /ss$/.test(it.w)) && !/^(persons|peoples)$/.test(o));
       return { c, ...options(c, sibs.map((o) => ({ ...o, form: o.w })), forms(shuffle(wrong))) };
     }
-    if (g.id === 'irregular-verbs') return { c, ...options(c, forms(it.targets.flatMap((o) => o.w.split(', ').map((s) => s.replace(/^\S+\s/, ''))).concat(it.w))) };   // «es esmu, tu esi, viņš ir» → esmu, esi, ir
     // у антонимов — только пара: у «big» два противоположных, small и little
     const own = !cfg.own ? [] : sibs.filter((o) => (g.id === 'british-american' || !near(o.tr, me.tr)) && !(g.id === 'antonyms' && low(x.w) !== low(it.w) && low(o.w) !== low(it.w)));
     if (course.inflected) {

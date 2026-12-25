@@ -1,4 +1,4 @@
-# 548b6bbb08
+# 8cd06096aa
 word	pos	level	topic	example
 sveiki	int	A1	communication	[Sveiki]! Kā jums iet?
 paldies	int	A1	communication	[Paldies] par palīdzību!
@@ -1066,6 +1066,7 @@ mikroautobuss	noun	A2	city	[Mikroautobuss] brauc ātrāk.
 kontrolieris	noun	A2	city	[Kontrolieris] pārbauda biļetes.
 saaukstēties	verb	A2	health	Uzvelc cepuri, citādi [saaukstēsies].
 e-talons	noun	A2	city	Mēs nopirkām [e-talonu] uz mēnesi.
+kāpt	verb	A2	actions	Viņš [kāpj] pa kāpnēm.
 iekāpt	verb	A2	city	[Iekāpiet] pa priekšējām durvīm.
 izkāpt	verb	A2	city	Mēs [izkāpjam] nākamajā pieturā.
 nodarboties	verb	A2	leisure	Vai tu [nodarbojies] ar sportu?
@@ -2186,6 +2187,8 @@ pacelt	verb	B1	actions	[Paceliet] roku.
 nolaist	verb	B1	actions	[Nolaidiet] žalūzijas.
 piekārt	verb	B1	actions	[Piekar] bildi pie sienas.
 noslēpt	verb	B1	actions	Bērns [noslēpa] konfekti.
+bēgt	verb	B1	actions	Zaķis [bēg] no lapsas.
+vākt	verb	B1	actions	Mēs [vācam] informāciju par šo tēmu.
 slēpt	verb	B1	actions	Viņš neko [neslēpj].
 atrasties	verb	B1	actions	Muzejs [atrodas] centrā.
 pastāvēt	verb	B1	actions	Šī firma [pastāv] simts gadus.

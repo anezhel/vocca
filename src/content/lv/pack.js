@@ -8,7 +8,7 @@ export default {
   name: 'Latviešu',
   inflected: true,                                      // слова меняют окончания: примеры добірок узнают слово по основе ([liela] → liels)
   english: true,                                        // переводы есть и на английском (колонки en, example_en, …_en): язык переводов не спрашиваем (24.12.2026)
-  count: 4892,
+  count: 4895,
   // Старое слово → слово, на которое переходит отметка «Вивчено». Дополнять при каждом переименовании или удалении повтора.
   renamed: {
     'saprašana': 'sapratne', 'otrreizēja pārstrāde': 'otrreizējā pārstrāde', 'putekļu sūcējs': 'putekļsūcējs', 'veļasmašīna': 'veļas mašīna',
@@ -58,6 +58,25 @@ export default {
     ],
   },
   groups: [
+    // «3 форми дієслів» (25.12.2026): 110 глаголов вместо подборки «Неправильные глаголы» из 12; вид и тест — как у английских (groups/irregular.js, core/verbs.js).
+    // forms — метка и название каждой формы, kinds — карточки групп (по колонке hint: same, long, остальные), conj — подпись над глаголом
+    { id: 'irregular', topic: 'verbs', type: 'irregular', file: 'groups/irregular.tsv', was: 'irregular-verbs',
+      title: { uk: '3 форми дієслів', ru: '3 формы глаголов', en: '3 verb forms' },
+      forms: [
+        { tag: 'inf.', name: { uk: 'Початкова форма', ru: 'Начальная форма', en: 'Infinitive' } },
+        { tag: 'tag.', name: { uk: 'Теперішній час', ru: 'Настоящее время', en: 'Present' } },
+        { tag: 'pag.', name: { uk: 'Минулий час', ru: 'Прошедшее время', en: 'Past' } },
+      ],
+      kinds: {
+        same: { title: { uk: '2 форми однакові', ru: '2 формы одинаковые', en: 'Two forms the same' }, sample: 'braukt' },
+        two: { title: { uk: 'Дієслова на -ēt, -īt, -āt', ru: 'Глаголы на -ēt, -īt, -āt', en: 'Verbs in -ēt, -īt, -āt' }, sample: 'lasīt' },
+        diff: { title: { uk: '3 форми різні', ru: '3 формы разные', en: 'All three different' }, sample: 'iet' },
+      },
+      conj: {
+        '': { uk: 'Неправильне дієслово', ru: 'Неправильный глагол', en: 'Irregular verb' },
+        1: { uk: '1-ша дієвідміна', ru: '1-е спряжение', en: '1st conjugation' },
+        3: { uk: '3-тя дієвідміна', ru: '3-е спряжение', en: '3rd conjugation' },
+      } },
     { id: 'prefixes', topic: 'verbs', type: 'relation', file: 'groups/prefixes.tsv',
       title: { uk: 'Дієслова з префіксами', ru: 'Глаголы с приставками', en: 'Verbs with prefixes' }, chip: { uk: '+ префікс', ru: '+ приставка', en: '+ prefix' },
       examples: { uk: 'Приклади', ru: 'Примеры', en: 'Examples' }, note: { uk: 'Чим відрізняються', ru: 'Чем отличаются', en: 'How they differ' } },
@@ -78,9 +97,6 @@ export default {
       title: { uk: 'Слова, які плутають', ru: 'Часто путают', en: 'Confusing words' }, chip: { uk: '⇄ не плутай', ru: '⇄ не путай', en: '⇄ don’t confuse' },
       examples: { uk: 'Порівняй', ru: 'Сравни', en: 'Compare' }, note: { uk: 'Як запам’ятати', ru: 'Как запомнить', en: 'How to remember' } },
     // Новые добірки (22.12.2026) — как в английском: «Форми слів» и «Вирази»
-    { id: 'irregular-verbs', topic: 'forms', type: 'relation', file: 'groups/irregular-verbs.tsv', ownExamples: false,
-      title: { uk: 'Неправильні дієслова', ru: 'Неправильные глаголы', en: 'Irregular verbs' }, chip: { uk: '→ форми', ru: '→ формы', en: '→ forms' },
-      examples: { uk: 'Приклади', ru: 'Примеры', en: 'Examples' }, note: { uk: 'Як змінюється', ru: 'Как меняется', en: 'How it changes' } },
     { id: 'diminutives', topic: 'forms', type: 'relation', file: 'groups/diminutives.tsv',
       title: { uk: 'Зменшувальні слова', ru: 'Уменьшительные слова', en: 'Diminutives' }, chip: { uk: '→ зменшувальне', ru: '→ уменьшительное', en: '→ diminutive' },
       examples: { uk: 'Порівняй', ru: 'Сравни', en: 'Compare' }, note: { uk: 'Як утворюється', ru: 'Как образуется', en: 'How it is formed' } },
@@ -138,4 +154,20 @@ export default {
     { id: 'tenses-future', topic: 'tense-future', type: 'rule', file: 'groups/tenses-future.tsv',
       title: { uk: 'Майбутній час', ru: 'Будущее время', en: 'Future tense' }, tense: true },
   ],
+  // «Как запомнить» в тесте «3 формы глаголов» (колонка hint в groups/irregular.tsv)
+  verbHints: {
+    same: { uk: 'У теперішньому й минулому форма одна, як braukt — braucu — braucu.', ru: 'В настоящем и прошедшем форма одна, как braukt — braucu — braucu.', en: 'The present and the past are the same, like braukt — braucu — braucu.' },
+    long: { uk: 'У теперішньому основа коротка, у минулому повна, як lasīt — lasu — lasīju і redzēt — redzu — redzēju.', ru: 'В настоящем основа короткая, в прошедшем полная, как lasīt — lasu — lasīju и redzēt — redzu — redzēju.', en: 'The stem is short in the present and full in the past, like lasīt — lasu — lasīju and redzēt — redzu — redzēju.' },
+    'long-e': { uk: 'У минулому з’являється довге ē, як dzert — dzeru — dzēru і ņemt — ņemu — ņēmu.', ru: 'В прошедшем появляется долгое ē, как dzert — dzeru — dzēru и ņemt — ņemu — ņēmu.', en: 'The past has a long ē, like dzert — dzeru — dzēru and ņemt — ņemu — ņēmu.' },
+    'o-a': { uk: 'У теперішньому o, у минулому a, як atrast — atrodu — atradu і zagt — zogu — zagu.', ru: 'В настоящем o, в прошедшем a, как atrast — atrodu — atradu и zagt — zogu — zagu.', en: 'The present has o and the past has a, like atrast — atrodu — atradu and zagt — zogu — zagu.' },
+    'i-short': { uk: 'У теперішньому голосний довгий, у минулому короткий, як krist — krītu — kritu і pazust — pazūdu — pazudu.', ru: 'В настоящем гласный долгий, в прошедшем краткий, как krist — krītu — kritu и pazust — pazūdu — pazudu.', en: 'The vowel is long in the present and short in the past, like krist — krītu — kritu and pazust — pazūdu — pazudu.' },
+    'ie-i': { uk: 'У теперішньому ie, у минулому i, як likt — lieku — liku і satikt — satieku — satiku.', ru: 'В настоящем ie, в прошедшем i, как likt — lieku — liku и satikt — satieku — satiku.', en: 'The present has ie and the past has i, like likt — lieku — liku and satikt — satieku — satiku.' },
+    'e-i': { uk: 'У теперішньому e або ē, у минулому i, як pirkt — pērku — pirku і uzvilkt — uzvelku — uzvilku.', ru: 'В настоящем e или ē, в прошедшем i, как pirkt — pērku — pirku и uzvilkt — uzvelku — uzvilku.', en: 'The present has e or ē and the past has i, like pirkt — pērku — pirku and uzvilkt — uzvelku — uzvilku.' },
+    j: { uk: 'У теперішньому є -j-, у минулому його немає, як kāpt — kāpju — kāpu і glābt — glābju — glābu.', ru: 'В настоящем есть -j-, в прошедшем его нет, как kāpt — kāpju — kāpu и glābt — glābju — glābu.', en: 'The present has -j- and the past does not, like kāpt — kāpju — kāpu and glābt — glābju — glābu.' },
+    soft: { uk: 'У теперішньому є š або ž, у минулому їх немає, як griezt — griežu — griezu і pūst — pūšu — pūtu.', ru: 'В настоящем есть š или ž, в прошедшем их нет, как griezt — griežu — griezu и pūst — pūšu — pūtu.', en: 'The present has š or ž and the past does not, like griezt — griežu — griezu and pūst — pūšu — pūtu.' },
+    st: { uk: 'У теперішньому є -st-, у минулому його немає, як aizmirst — aizmirstu — aizmirsu і salt — salstu — salu.', ru: 'В настоящем есть -st-, в прошедшем его нет, как aizmirst — aizmirstu — aizmirsu и salt — salstu — salu.', en: 'The present has -st- and the past does not, like aizmirst — aizmirstu — aizmirsu and salt — salstu — salu.' },
+    v: { uk: 'У минулому з’являється -v-, як atļaut — atļauju — atļāvu і šūt — šuju — šuvu.', ru: 'В прошедшем появляется -v-, как atļaut — atļauju — atļāvu и šūt — šuju — šuvu.', en: 'The past has -v-, like atļaut — atļauju — atļāvu and šūt — šuju — šuvu.' },
+    kc: { uk: 'У минулому k змінюється на c, як nākt — nāku — nācu.', ru: 'В прошедшем k меняется на c, как nākt — nāku — nācu.', en: 'In the past k changes to c, like nākt — nāku — nācu.' },
+    own: { uk: 'Ці форми запам’ятовуємо окремо.', ru: 'Эти формы запоминаем отдельно.', en: 'Learn these forms one by one.' },
+  },
 };

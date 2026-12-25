@@ -9,12 +9,12 @@ import { L, t, uiLang } from '../i18n/index.js';
 import { getState, update, progress } from '../core/store.js';
 import { ttsLang } from '../core/words.js';
 import { tts } from '../core/tts.js';
-import { Screen, Button, IconButton, ConfirmSheet, LevelTag, Icon, cx, asText, asHead, focusStart, useEscape } from '../ui/kit.js';
+import { Screen, Button, IconButton, ConfirmSheet, LevelTag, FormTag, Icon, cx, asText, asHead, focusStart, useEscape } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 import { ROUND, GAP, shuffle, low } from '../core/gap.js';
 import { grammarTopics, makeRound, noteAnswer, explain } from '../core/quiz.js';
 import { testId, lastTest, startedTest, saveTest, resumeTest, noteRule } from '../core/test-state.js';
-import { explainVerb } from '../core/verbs.js';
+import { explainVerb, verbForms } from '../core/verbs.js';
 import { DrillDone } from './drill-done.js';
 import { SETS } from './drill-pick.js';
 
@@ -48,8 +48,8 @@ function Marks({ marks, n, at }) {
     <span class="t-label-13">${`${at} / ${n}`}</span></div>`;
 }
 // Ряд «go — ___ — gone»: три строки V1, V2, V3; после ответа форма встаёт на своё место (Figma 3.35b)
-const Row = ({ q, lang, answered }) => html`<div class="quiz-row" data-start ...${asText(q.row.map((w, k) => `V${k + 1} ${w === GAP ? (answered ? q.right : T.gap.en) : w}`).join(', '), lang)}>${q.row.map((w, k) => html`<div key=${k} class=${cx('quiz-row__line', w === GAP && 'is-gap')}>
-  <span class="verb-form__tag t-label-11">${`V${k + 1}`}</span><span class="t-word-m">${w !== GAP ? w : answered ? html`<span class="quiz-fill">${q.right}</span>` : GAP}</span></div>`)}</div>`;
+const Row = ({ q, lang, answered }) => html`<div class="quiz-row" data-start ...${asText(q.row.map((w, k) => `${verbForms(q.g)[k].tag} ${w === GAP ? (answered ? q.right : T.gap.en) : w}`).join(', '), lang)}>${q.row.map((w, k) => html`<div key=${k} class=${cx('quiz-row__line', w === GAP && 'is-gap')}>
+  <${FormTag} tag=${verbForms(q.g)[k].tag} /><span class="t-word-m">${w !== GAP ? w : answered ? html`<span class="quiz-fill">${q.right}</span>` : GAP}</span></div>`)}</div>`;
 // Предложение: до ответа — пропуск, после — верное слово зелёным
 const Sentence = ({ text, word }) => { const [a, b] = text.split(GAP); return html`${a}${word ? html`<span class="quiz-fill">${word}</span>` : GAP}${b}`; };
 

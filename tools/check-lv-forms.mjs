@@ -17,4 +17,13 @@ for (const r of words) {
 }
 for (const p in n) console.log(`  ${p}: ${n[p] - (miss[p] || []).length} из ${n[p]}`);
 if (process.argv[2]) for (const p in miss) console.log('\n' + p, miss[p].length, miss[p].join('; '));
+// 3) «3 формы глаголов» (groups/irregular.tsv): формы таблицы и примеров — из тех же правил, выдуманные формы не совпадают с настоящими
+const [vh, ...verbs] = readFileSync(new URL('../src/content/lv/groups/irregular.tsv', import.meta.url), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
+for (const r of verbs) {
+  const v = Object.fromEntries(vh.map((h, i) => [h, r[i]])), f = formsOf(v.v1, 'verb'), err = (x) => { bad++; console.log(`  ${v.v1}: ${x}`); }, is = (x, re) => Object.entries(f).some(([k, y]) => re.test(k) && y === x);
+  if (/^tu /.test(v.more2) && (v.v2 !== f.t1 || v.v3 !== f.p1 || v.more2 !== `tu ${f.t2}, viņš ${f.t3}` || v.more3 !== `viņš ${f.p3}`)) err('формы не те, что в forms.js');
+  [/^inf$/, /^t\d$/, /^p\d$/].forEach((re, i) => { const x = (/\[([^\]]+)\]/.exec(v['ex' + (i + 1)]) || ['', ''])[1].toLowerCase(); if (!is(x, re)) err(`в ex${i + 1} форма ${x}`); });
+  v.fakes.split(',').map((x) => x.trim()).filter((x) => is(x, /./)).forEach((x) => err(`${x} — настоящая форма`));
+}
+console.log(`  3 формы глаголов: ${verbs.length}`);
 console.log(bad ? 'Есть ошибки' : 'Всё в порядке'); process.exit(bad ? 1 : 0);
