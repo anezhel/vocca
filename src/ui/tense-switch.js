@@ -1,6 +1,6 @@
 // «Таблица времён»: как выбирают время (25.12.2026, Figma 3.15b, 3.15h, 3.15i; раньше — два ряда кнопок над правилом).
-// В шапке — крестик и кнопка, она открывает лист: шкала Past · Present · Future и виды со знаками. Время меняет страницу сразу,
-// лист остаётся открытым; вид меняет страницу и закрывает лист. Прокрутили — шапка закреплена, в кнопке вместо «Таблица времён» название времени.
+// В шапке — крестик и кнопка, она открывает лист: шкала Past · Present · Future и виды со знаками. Время и вид меняют страницу
+// сразу, лист остаётся открытым: закрывают его крестиком или нажатием мимо. В кнопке — выбранное время; прокрутили — шапка закреплена.
 // m — { times: ['Past', …], kinds: [{ name, sign, forms, ids }] }: forms и ids — в порядке times, ids — правила (сетка — tenseMatrix в pack.js).
 import { html, useState, useRef, useEffect } from '../../lib/preact-htm.js';
 import { t } from '../i18n/index.js';
@@ -27,15 +27,14 @@ function TenseSheet({ m, time, kind, onTime, onKind, onClose }) {
 
 // id и name — открытое правило, title — название экрана; onPick(id) — показать другое правило с начала страницы
 export function TenseBar({ m, id, name, title, onPick, onClose }) {
-  const [open, setOpen] = useState(false), [pin, setPin] = useState(false), [small, setSmall] = useState(false);
+  const [open, setOpen] = useState(false), [pin, setPin] = useState(false);
   const bar = useRef(null), top = useRef(null), moved = useRef(false);
   useEscape(onClose);
   const kind = m.kinds.find((k) => k.ids.includes(id)) || m.kinds[0], time = Math.max(0, kind.ids.indexOf(id));
   // Закреплённая шапка появляется, когда кнопки обычной доехали до её места, — подмены не видно
   const check = () => {
-    const a = bar.current, b = top.current, h = document.querySelector('main [aria-level="1"]'); if (!a || !b) return;
+    const a = bar.current, b = top.current; if (!a || !b) return;
     setPin(a.getBoundingClientRect().top + (a.offsetHeight - 44) / 2 <= parseFloat(getComputedStyle(b).paddingTop));
-    setSmall(!!h && h.getBoundingClientRect().bottom < b.offsetHeight);
   };
   useEffect(() => { addEventListener('scroll', check, { passive: true }); return () => removeEventListener('scroll', check); }, []);
   // лист закрыли, а правило уже другое — курсор VoiceOver на его название
@@ -43,9 +42,9 @@ export function TenseBar({ m, id, name, title, onPick, onClose }) {
   const pick = (next) => { if (next && next !== id) { moved.current = true; onPick(next); } };
   const head = () => html`<${IconButton} icon="close" onClick=${onClose} label=${t('common.close')} />
     <button class="tense-btn" aria-haspopup="dialog" aria-expanded=${String(open)} aria-label=${`${title}: ${name}`} onClick=${() => setOpen(true)}>
-      ${!small && html`<${Sign} kind=${kind.sign} w=${36} />`}<${BigWord} text=${small ? name : title} cls="tense-btn__text t-title-l" /><${Icon} name="chevron-down" size=${20} /></button>`;   // длинное (Future Perfect Continuous) — на всю кнопку и, если нужно, мельче
+      ${name.length <= 18 && html`<${Sign} kind=${kind.sign} w=${36} />`}<${BigWord} text=${name} cls="tense-btn__text t-title-l" /><${Icon} name="chevron-down" size=${20} /></button>`;   // длинное (Future Perfect Continuous) — без знака, на всю кнопку
   return html`<div ref=${bar} class="top-bar top-bar--titled">${head()}</div>
     <div ref=${top} class=${cx('nav-small nav-small--tense', pin && 'nav-small--on')} aria-hidden=${String(!pin)}>${pin && head()}</div>
     ${open && html`<${TenseSheet} m=${m} time=${time} kind=${kind} onClose=${() => setOpen(false)}
-      onTime=${(i) => pick(kind.ids[i] || (m.kinds.find((k) => k.ids[i]) || kind).ids[i])} onKind=${(k) => { pick(k.ids[time]); setOpen(false); }} />`}`;
+      onTime=${(i) => pick(kind.ids[i] || (m.kinds.find((k) => k.ids[i]) || kind).ids[i])} onKind=${(k) => pick(k.ids[time])} />`}`;
 }
