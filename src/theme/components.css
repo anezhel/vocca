@@ -1069,7 +1069,7 @@ button.card { width: 100%; text-align: left; }
 @media (max-width: 340px) { .choice-row { height: auto; padding-top: var(--space-14); padding-bottom: var(--space-14); } }   /* в две строки — не впритык к краям */
 
 /* ── Первый запуск (24.12.2026, Figma 1.1 A – 1.3 A) ── */
-.screen--start { display: flex; flex-direction: column; height: 100dvh; padding-bottom: 0; }
+.screen--start { display: flex; flex-direction: column; height: 100dvh; padding-bottom: 0; background: var(--bg-page); }   /* свой фон: у body здесь цвет градиента для полоски со временем (25.12.2026) */
 .screen--start .screen__content { flex: 1; min-height: 0; gap: 0; isolation: isolate; }
 .start-bg { position: absolute; z-index: -1; top: calc(-14px - env(safe-area-inset-top)); left: calc(-1 * var(--side-vw)); right: calc(-1 * var(--side-vw)); height: min(58dvh, 500px); pointer-events: none; transform: translateZ(0);
   background: linear-gradient(to bottom, var(--g1), transparent 34%), radial-gradient(90% 62% at 0% 12%, var(--g1) 30%, transparent), radial-gradient(85% 62% at 100% 22%, var(--g2) 25%, transparent),
