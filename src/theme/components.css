@@ -998,7 +998,7 @@ button.card { width: 100%; text-align: left; }
 .tile--sky { --tile: var(--tint-sky); } .tile--mint { --tile: var(--tint-mint); } .tile--peach { --tile: var(--tint-peach); } .tile--pink { --tile: var(--tint-pink); } .tile--coral { --tile: var(--tint-coral); } .tile--lime { --tile: var(--tint-lime); }
 .tile[data-level="A1"] { --tile: var(--level-a1); } .tile[data-level="A2"] { --tile: var(--level-a2); } .tile[data-level="B1"] { --tile: var(--level-b1); }
 .tile[data-level="B2"] { --tile: var(--level-b2); } .tile[data-level="C1"] { --tile: var(--level-c1); } .tile[data-level="C2"] { --tile: var(--level-c2); }
-.tile--act { --tile: var(--bg-inverse); color: var(--text-on-inverse); box-shadow: none; }
+.tile--act { --tile: var(--tint-test); box-shadow: none; }   /* «Пройти тест»: светло-фиолетовая (25.12.2026, была чёрная) */
 .tile__top { display: flex; align-items: center; justify-content: space-between; }
 .tile__icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-surface); color: var(--text-primary); }
 .tile__lvl { font-size: 34px; line-height: 34px; letter-spacing: -0.02em; }

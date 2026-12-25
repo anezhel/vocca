@@ -47,6 +47,7 @@
   --border-icon-button: #dcdbe1;
   --border-radio: #c9c8cf;
   --tint-lavender: #dcd6fa;
+  --tint-test: #cfc4ff;   /* карточки «Пройти тест» (25.12.2026) */
   --tint-peach: #ffdcc2;
   --tint-pink: #f8cfea;
   --tint-coral: #ffc9bc;
@@ -146,6 +147,7 @@
   --border-icon-button: #38383a;
   --border-radio: #636366;
   --tint-lavender: #38324a;
+  --tint-test: #4a4268;
   --tint-peach: #493424;
   --tint-pink: #472d3c;
   --tint-coral: #482d2f;

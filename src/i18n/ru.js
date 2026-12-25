@@ -37,7 +37,7 @@ export default {
     groupsSub: 'Слова и упражнения',
     about: '≈ {n} {u}',
     learnWords: 'Учить слова', groupsOther: 'Другие подборки',
-    collectionsShort: 'Подборки', trainerSub: 'Подборки слов', trainerTopics: 'Грамматика', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',
+    collectionsShort: 'Подборки', trainerSub: 'Слова', trainerTopics: 'Грамматика', ruleNew: 'Ещё не открыто', ruleSeen: 'Просмотрено', ruleSeenOf: 'Просмотрено: {a} / {b}',
     statsLevels: 'Выучено по уровням',
     grammar: 'Грамматика', grammarSub: 'Правила и упражнения', tenses: 'Таблица времён', level: 'Уровень {l}', trainer: 'Пройти тест', collections: 'Подборки слов', stats: 'Прогресс',
   },
