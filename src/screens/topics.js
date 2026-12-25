@@ -14,7 +14,7 @@ import { TEST } from '../core/gap.js';
 import { grammarTopics } from '../core/quiz.js';
 import { drillable } from '../core/quiz-groups.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
-import { ShareRing, testLine } from '../ui/test-button.js';
+import { TopicRow, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, cx, useKeepScroll } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
@@ -163,8 +163,6 @@ export function TopicList({ course, route, go: go0, back }) {
   const title = one ? one.title : `${route.id} · ${t('levels.' + route.id)}`;
   return html`<${Screen} cls=${enter(route)}>
     <${TopBar} onBack=${back} title=${title} />   ${'' /* в строке с «Назад», счётчика тем нет (25.12.2026) */}
-    <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${ShareRing} ...${r.d} />
-      <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span>${r.test && html`<span class="t-label-14 muted test-line">${r.test}</span>`}</span>
-      <span class="srow__chev"><${Icon} name="chevron-right" size=${18} /></span></button>`)}</div>
+    <div class="card topic-list">${rows.map((r) => html`<${TopicRow} key=${r.id} ...${r} onClick=${r.run} />`)}</div>
   </${Screen}>`;
 }
