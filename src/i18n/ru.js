@@ -48,7 +48,7 @@ export default {
   },
   lesson: {
     grammar: 'Грамматика',
-    cardReview: 'Повторение', meaning: 'Объяснение слова', difference: 'Чем отличаются', formsLink: '3 формы глагола', backToNew: 'Вернуть в новые', alreadyKnow: 'Уже знаю', knownToast: 'Добавлено в выученные', knownToastMany: 'Добавлены в выученные', undo: 'Отменить', knownUndone: '{w} — снова в новых', basicUse: 'Обычно употребляем', prevWord: 'Предыдущее слово', nextWord: 'Следующее слово',
+    cardReview: 'Повторение', meaning: 'Объяснение слова', difference: 'Чем отличаются', formsLink: '3 формы глагола', backToNew: 'Вернуть в новые', alreadyKnow: 'Уже знаю', knownToast: 'Добавлено в выученные', undo: 'Отменить', knownUndone: '{w} — снова в новых', basicUse: 'Обычно употребляем', prevWord: 'Предыдущее слово', nextWord: 'Следующее слово',
     examples: 'Примеры',
     exitTitle: 'Выйти из занятия?', exitText: 'Прогресс сохранён.\nОстальные слова повторим позже.', exit: 'Выйти', stay: 'Остаться',
   },

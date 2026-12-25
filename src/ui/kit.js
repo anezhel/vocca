@@ -59,6 +59,11 @@ const START = '[data-start], h1, [role="heading"]';
 export const focusStart = (root) => focusOn(root && (root.querySelector(START) || root));
 
 // Экран: прокручиваемая часть + закреплённая внизу панель с кнопкой (Bottom bar)
+// Прокрутка экрана помнится в самом route: он остаётся в стеке, пока открыт следующий экран
+export function useKeepScroll(route, go) {
+  useEffect(() => { if (route.y) { const y = route.y; requestAnimationFrame(() => scrollTo(0, y)); } }, []);
+  return (...a) => { route.y = scrollY; route.seen = true; go(...a); };
+}
 export function Screen({ children, bottom, cls, tone, onClick }) {
   const ref = useRef(null);
   useEffect(() => {
