@@ -13,7 +13,8 @@ import { tts } from '../core/tts.js';
 import { Screen, TopBar, Button, IconButton, SpeakButton, SettingsRow, ConfirmSheet, LevelTag, Overline, Icon, cx, asText, asHead, focusStart, useEscape } from '../ui/kit.js';
 import { Flag } from '../ui/flags.js';
 import { ROUND, GAP, shuffle, low, plain } from '../core/gap.js';
-import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain, testId, lastTest, topicTest, startedTest, saveTest, resumeTest } from '../core/quiz.js';
+import { testLine } from '../ui/test-button.js';
+import { drillable, grammarTopics, learnedWords, makeRound, noteAnswer, mistakesOf, explain, testId, lastTest, topicTest, startedTest, testState, saveTest, resumeTest } from '../core/quiz.js';
 import { explainVerb } from '../core/verbs.js';
 import { Ring } from '../groups/done.js';
 
@@ -40,7 +41,6 @@ const T = {
   resumeText: { uk: 'Пройдено {n} з {t}.', ru: 'Пройдено {n} из {t}.', en: '{n} of {t} done.' },
   goOn: { uk: 'Продовжити', ru: 'Продолжить', en: 'Continue' },
   anew: { uk: 'Спочатку', ru: 'Сначала', en: 'Start over' },
-  rightOf: { uk: '{n}/{t} правильно', ru: '{n}/{t} правильно', en: '{n}/{t} correct' },
   best: { uk: 'Найкраще: {n} / {t}', ru: 'Лучшее: {n} / {t}', en: 'Best: {n} / {t}' },
   never: { uk: 'Ще не тренувалися', ru: 'Ещё не тренировались', en: 'Not tried yet' },
   grammar: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' },
@@ -74,15 +74,15 @@ export function GrammarPick({ course, route = {}, go, back }) {
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${L(T.title)}</h1>
     ${blocks.map(({ l, items }) => html`${l && html`<${Overline}>${t('today.level', { l })}</${Overline}>`}
-      <div class="card settings-card">${items.map((tp) => { const x = topicTest(course, tp), r = lastTest(course, x); return html`<${SettingsRow} key=${tp.id} title=${L(tp.title)} light
-        sub=${r ? tx('rightOf', r) : L(T.never)} onClick=${() => open(x)} />`; })}</div>`)}
+      <div class="card settings-card">${items.map((tp) => { const x = topicTest(course, tp), s = testState(course, x); return html`<${SettingsRow} key=${tp.id} title=${L(tp.title)} light
+        sub=${s.on || s.last ? testLine(course, x) : L(T.never)} onClick=${() => open(x)} />`; })}</div>`)}
   </${Screen}>`;
 }
 
 // 3.18 · Выбор добірки (как страница «Показувати до слова»: блоки по темам, строка — название, лучший результат, шеврон)
 export function DrillPick({ course, go, back, toast }) {
   const known = learnedWords(course).length, bad = mistakesOf(course).length;
-  const { best, last } = progress(course.id);
+  const { best } = progress(course.id), verbs = (g) => { const s = g.type === 'irregular' && testState(course, { group: g }); return s && (s.on || s.last) && testLine(course, { group: g }); };
   const groups = course.groupList.filter(drillable);
   const blocks = (course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
@@ -96,7 +96,7 @@ export function DrillPick({ course, go, back, toast }) {
       <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}</span></span></button>`)}</div>
     ${blocks.map(({ tp, items }) => html`<${Overline}>${tp.section === 'grammar' ? L(T.grammar) : L(tp.title)}</${Overline}>
       <div class="card settings-card">${items.map((g) => html`<${SettingsRow} key=${g.id} title=${L(g.title)} light
-        sub=${g.type === 'irregular' && last[g.id] ? tx('rightOf', last[g.id]) : best[g.id] != null ? tx('best', { n: best[g.id], t: ROUND }) : L(T.never)} onClick=${() => go('drill', { group: g.id })} />`)}</div>`)}
+        sub=${verbs(g) ? verbs(g) : best[g.id] != null ? tx('best', { n: best[g.id], t: ROUND }) : L(T.never)} onClick=${() => go('drill', { group: g.id })} />`)}</div>`)}
   </${Screen}>`;
 }
 

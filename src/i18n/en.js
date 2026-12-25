@@ -65,7 +65,7 @@ export default {
     allPassed: 'All words of “{title}” completed.',
     allPassedRules: 'All rules of “{title}” completed.', repeatRules: 'Repeat these rules', portionLeft: '{x} left in “{title}”. Shall we continue?',
   },
-  test: { last: 'Test: {n}/{t} correct', none: 'Test: 0/{t}', size: '{n} questions', on: '{n} of {t} done', go: 'Continue the test' },
+  test: { last: '{ok} correct, {t} total', size: '{n} questions', on: '{ok} correct, {k} done, {t} total', go: 'Continue the test' },
   verbs: {
     passed: '{n} done', again: 'Worth reviewing',
     irregular: 'Irregular verb',
