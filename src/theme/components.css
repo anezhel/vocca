@@ -449,6 +449,12 @@ button.card { width: 100%; text-align: left; }
 .confirm-row .btn { height: 52px; }   /* «Залишитися / Вийти» и другие подтверждения — как кнопки занятия (04.12.2026) */
 .row-arrows--compact .btn--secondary { background: var(--rating-good); color: var(--text-primary); border-color: transparent; }   /* «Уже знаю» / «Вивчати знов» лавандовая rating/good, чёрный текст, без обводки (макет 3.8) */
 .row-arrows .btn { padding: 0 var(--space-4); white-space: nowrap; min-width: 0; }
+/* Экран 320 (маленький iPhone или «Увеличенный» вид): «Вернуть в новые» заходило под чёрную стрелку (25.12.2026) */
+@media (max-width: 350px) {
+  .row-arrows--compact { grid-template-columns: 60px minmax(0, 1fr) 60px; }
+  .row-arrows--compact .nav-arrow { width: 60px; }
+  .row-arrows--compact .btn { font-size: 15px; }
+}
 .nav-arrow { width: 72px; height: 56px; display: grid; place-items: center; color: var(--text-on-inverse); border-radius: var(--radius-full); background: var(--bg-inverse); transition: transform .12s; }   /* чёрная пилюля 72 × 56, белая стрелка (25.11.2026; было серая bg/surface-3, ещё раньше круг 56) */
 .nav-arrow:active:not(:disabled) { transform: scale(.94); }
 .nav-arrow:disabled { opacity: .3; }
@@ -474,7 +480,8 @@ button.card { width: 100%; text-align: left; }
 .screen--lesson .top-bar { margin-bottom: var(--space-4); }   /* от верхней строки до карточки — 20, между карточками — 16 */
 .word-pair { display: flex; flex-direction: column; gap: var(--space-8); }
 .word-main { padding: 24px var(--space-20) 26px; border-radius: var(--radius-28); display: flex; flex-direction: column; gap: var(--space-16); }   /* сверху 24, снизу 26 (просьба дизайнера, 06.12.2026; было 20 / 32, потом 32, 28, 26) */
-.word-main__top { display: flex; align-items: center; gap: var(--space-14); margin-bottom: -6px; }   /* уровень → слово 10 (06.12.2026: было 16 → 12 → 10) */
+.word-main__top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--space-14); margin-bottom: -6px; }   /* уровень → слово 10 (06.12.2026: было 16 → 12 → 10) */
+.word-main__tags { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }   /* уровень и род (25.12.2026) */
 .word-main__top .overline { margin: 0; letter-spacing: 0.02em; }   /* «НОВЕ СЛОВО» / «ПОВТОРЕННЯ» — интервал 2 % (у Overline 4 %; 25.11.2026) */
 .word-main .new-head__text { gap: 2px; }
 .word-main .new-head { margin-top: 0; align-items: flex-start; }
@@ -483,6 +490,14 @@ button.card { width: 100%; text-align: left; }
 .new-head__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .new-head__text .overline { margin: 0; }
 .word-main__top .level-tag { height: 24px; padding: 0 10px; font-size: 14px; font-weight: 600; }   /* в карточке слова поля метки на 2 меньше со всех сторон (06.12.2026; было 28 / 12) */
+/* Формы слова (25.12.2026, Figma 2.3в): род — плашка у уровня, плитки с формами под переводом. data-fit ставит FormTiles: 3 · 3s (буквы 16) · 2 · 2s · 1 в ряд */
+.word-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-full); background: var(--bg-fill); color: var(--text-on-pastel); white-space: nowrap; }
+.word-forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); margin-top: 2px; }
+.word-forms[data-fit^="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.word-forms[data-fit^="2"] > :nth-child(3) { grid-column: 1 / -1; }
+.word-forms[data-fit="1"] { grid-template-columns: minmax(0, 1fr); }
+.word-form { display: flex; flex-direction: column; gap: var(--space-4); padding: 11px 10px 12px 14px; border-radius: 18px; color: var(--text-on-pastel); white-space: nowrap; }
+.word-forms[data-fit$="s"] .t-word-s { font-size: 16px; }
 .word-pair__link { position: relative; z-index: 2; align-self: center; margin: -18px 0; height: 28px; padding: 0 12px; display: inline-flex; align-items: center;
   border-radius: var(--radius-full); background: var(--bg-inverse); color: var(--text-on-inverse); }
 .syn-card { padding: 22px var(--space-20); border-radius: var(--radius-28); }

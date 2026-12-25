@@ -49,6 +49,14 @@ export default {
     { id: 'tense-past', section: 'tenses', title: { uk: 'Pagātne', ru: 'Pagātne' }, list: 'items', labels: ['Vienkāršā', 'Saliktā'] },
     { id: 'tense-future', section: 'tenses', title: { uk: 'Nākotne', ru: 'Nākotne' }, list: 'items', labels: ['Vienkāršā', 'Saliktā'] },
   ],
+  // Формы слова на карточке в занятии (25.12.2026, вариант 2C): подписи плиток, рода и пометок; сами формы — cardForms в forms.js
+  formLabels: {
+    title: { uk: 'Форми слова', ru: 'Формы слова', en: 'Word forms' },
+    m: { uk: 'чоловічий рід', ru: 'мужской род', en: 'masculine' }, f: { uk: 'жіночий рід', ru: 'женский род', en: 'feminine' }, c: { uk: 'спільний рід', ru: 'общий род', en: 'common gender' },
+    many: { uk: 'лише множина', ru: 'только мн. число', en: 'plural only' }, fixed: { uk: 'не змінюється', ru: 'не изменяется', en: 'doesn’t change' },
+    pn: { uk: 'множина', ru: 'мн. число', en: 'plural' }, sn: { uk: 'однина', ru: 'ед. число', en: 'singular' }, no: { uk: 'немає', ru: 'нет', en: 'there’s no' }, see: { uk: 'бачу', ru: 'вижу', en: 'I see' },
+    t1: { uk: 'я', ru: 'я', en: 'I' }, t3: { uk: 'він, вона', ru: 'он, она', en: 'he, she' }, p1: { uk: 'учора я', ru: 'вчера я', en: 'yesterday I' }, now: { uk: 'зараз', ru: 'сейчас', en: 'now' }, past: { uk: 'учора', ru: 'вчера', en: 'yesterday' },
+  },
   // «Таблица времён» (21.12.2026): время и вид, как в en/pack.js; подробные правила — src/content/lv/rule-details.js
   tenseMatrix: {
     times: [['tense-past', 'Pagātne'], ['tense-present', 'Tagadne'], ['tense-future', 'Nākotne']], first: 'Tagadne',

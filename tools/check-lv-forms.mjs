@@ -1,7 +1,8 @@
 // Проверка форм латышских слов (25.12.2026): node tools/check-lv-forms.mjs [все]
 // 1) известные формы; 2) форма в [скобках] каждого примера должна найтись среди форм слова — что не нашлось, печатаем
 import { readFileSync } from 'node:fs';
-import { formsOf, slotsOf } from '../src/content/lv/forms.js';
+import { formsOf, slotsOf, cardForms, SINGLE } from '../src/content/lv/forms.js';
+import * as pack from '../src/content/lv/pack.js';
 const rows = readFileSync(new URL('../src/content/lv/words.tsv', import.meta.url), 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t')), [head, ...words] = rows, at = Object.fromEntries(head.map((h, i) => [h, i]));
 let bad = 0;
 const KNOWN = `noun galds sg galda|noun brālis sg brāļa|noun brālis pn brāļi|noun skapis pg skapju|noun suns sg suņa|noun ūdens sa ūdeni|noun akmens pn akmeņi|noun tirgus sl tirgū|noun upe pg upju|noun mute pg mutu|noun nakts pg nakšu
@@ -26,4 +27,17 @@ for (const r of verbs) {
   v.fakes.split(',').map((x) => x.trim()).filter((x) => is(x, /./)).forEach((x) => err(`${x} — настоящая форма`));
 }
 console.log(`  3 формы глаголов: ${verbs.length}`);
+// 4) Карточка слова (cardForms): известные плитки; у каждой плитки и плашки есть подпись (formLabels в pack.js); единственное из SINGLE — от слова из таблицы
+const LB = (pack.default || Object.values(pack)[0]).formLabels, show = (w, pos) => { const c = cardForms(w, pos); return c ? [c.g, c.note, ...c.tiles.map((x) => x.join(' '))].filter(Boolean).join(', ') : '—'; };
+for (const l of `brālis noun: m, pn brāļi, no brāļa, see brāli|māja noun: f, pn mājas, no mājas, see māju|suns noun: m, pn suņi, no suņa, see suni|durvis noun: f, many, no durvju, see durvis|kurpes noun: f, sn kurpe, no kurpju, see kurpes
+dārzeņi noun: m, sn dārzenis, no dārzeņu, see dārzeņus|ūdens noun: m, no ūdens, see ūdeni|radio noun: m, fixed|paziņa noun: c, pn paziņas, no paziņas, see paziņu|latviešu valoda noun: f|iet verb: t1 eju, t3 iet, p1 gāju|patikt verb: now patīk, past patika
+līt verb: now līst, past lija|liels adj: m liels, f liela|galvenais adj: m galvenais, f galvenā|bezmaksas adj: fixed|pieņemt lēmumu verb: —|un conj: —`.split(/[|\n]/)) {
+  const [, w, pos, want] = /^(.+) (\w+): (.+)$/.exec(l), got = show(w, pos); if (got !== want) { bad++; console.log('  карточка:', w, '→', got, '≠', want); }
+}
+let cards = 0; const known = new Set(words.map((r) => r[at.word]));
+for (const r of words) { const c = cardForms(r[at.word], r[at.pos]); if (!c) continue; cards++;
+  for (const k of [c.g, c.note, ...c.tiles.map((x) => x[0])].filter(Boolean)) if (!LB[k] || !['uk', 'ru', 'en'].every((u) => LB[k][u])) { bad++; console.log('  нет подписи:', k); }
+  for (const [k, f] of c.tiles) if (!f || /undefined|null/.test(f)) { bad++; console.log('  пустая форма:', r[at.word], k); } }
+for (const [pl, one] of SINGLE) if (!known.has(pl)) { bad++; console.log('  в таблице нет слова:', pl, '←', one); }
+console.log(`  карточек с формами: ${cards}`);
 console.log(bad ? 'Есть ошибки' : 'Всё в порядке'); process.exit(bad ? 1 : 0);
