@@ -17,33 +17,33 @@ PRIVACY = {
 'ru': dict(big='Privacy', h='Политика', a='конфиденциальности', upd='Обновлено', facts=[
   ('Без аккаунта', 'Имя, почта и телефон не нужны'), ('Всё на телефоне', 'Прогресс не уходит на сервер'), ('Без рекламы', 'И без слежки за действиями')], secs=[
   ('Кто отвечает за Lalis', ['Приложением управляет {owner}. По вопросам о данных пиши на {mail}.']),
-  ('Что хранится на телефоне', ['Чтобы помнить твой прогресс, Lalis сохраняет в памяти приложения или браузера:', ['выученные слова, результаты тестов и ошибки', 'дни занятий и время за день', 'настройки: языки, уровни, тему, звук', 'сообщения, написанные в «Сообщить об ошибке»'], 'Эти записи остаются на твоём устройстве. У нас нет к ним доступа.']),
+  ('Что хранится на телефоне', ['Чтобы помнить твой прогресс, Lalis сохраняет в памяти приложения или браузера:', ['выученные слова, результаты тестов и ошибки', 'дни занятий и время за день', 'настройки: языки, уровни, тему, звук', 'сообщения, написанные в «Сообщить об ошибке»'], 'Эти записи остаются на твоём устройстве. У нас нет к ним доступа. Файл с копией прогресса сохраняется туда, куда укажешь, мы его не получаем.']),
   ('Что видит хостинг', ['Lalis открывается с серверов GitHub. При загрузке GitHub, как любой хостинг, получает IP-адрес и сведения о браузере: они нужны, чтобы доставить страницу и защитить сервис. Мы эти данные не собираем и не используем. Подробнее — в [политике GitHub](' + GITHUB + ').']),
   ('Озвучка слов', ['Слова читает голос телефона или браузера. Некоторые браузеры обрабатывают речь на серверах своего разработчика: тогда туда уходит только текст слова или фразы.']),
   ('Если написать нам', ['Мы увидим твой адрес и то, что есть в письме. Используем это только для ответа, никому не передаём и удаляем по твоей просьбе.']),
-  ('Как удалить данные', ['«Сбросить прогресс» в профиле удаляет прогресс выбранного курса. Чтобы стереть всё, удали приложение или данные сайта в настройках браузера. Восстановить их мы не сможем: копии у нас нет.']),
+  ('Как удалить данные', ['«Сбросить прогресс» в профиле удаляет прогресс выбранного курса. Чтобы стереть всё, удали приложение или данные сайта в настройках браузера. Восстановить их мы не сможем. Копия прогресса есть только у тебя, если её сохранить в «Профиле».']),
   ('Твои права', ['Можно спросить, какие данные о тебе у нас есть, попросить исправить или удалить их, возразить против их использования. Можно и пожаловаться в орган по защите данных своей страны. Чтобы воспользоваться правами, напиши на {mail}.']),
   ('Дети', ['Lalis не спрашивает возраст и не собирает данные о детях.']),
   ('Если что-то изменится', ['Когда появятся аккаунты, подписка или уведомления, мы обновим эту страницу до их включения и поменяем дату вверху.'])]),
 'uk': dict(big='Privacy', h='Політика', a='конфіденційності', upd='Оновлено', facts=[
   ('Без акаунта', 'Ім’я, пошта й телефон не потрібні'), ('Усе на телефоні', 'Прогрес не йде на сервер'), ('Без реклами', 'І без стеження за діями')], secs=[
   ('Хто відповідає за Lalis', ['Застосунком керує {owner}. З питаннями про дані пиши на {mail}.']),
-  ('Що зберігається на телефоні', ['Щоб пам’ятати твій прогрес, Lalis зберігає в пам’яті застосунку або браузера:', ['вивчені слова, результати тестів і помилки', 'дні занять і час за день', 'налаштування: мови, рівні, тему, звук', 'повідомлення, написані в «Повідомити про помилку»'], 'Ці записи залишаються на твоєму пристрої. Ми не маємо до них доступу.']),
+  ('Що зберігається на телефоні', ['Щоб пам’ятати твій прогрес, Lalis зберігає в пам’яті застосунку або браузера:', ['вивчені слова, результати тестів і помилки', 'дні занять і час за день', 'налаштування: мови, рівні, тему, звук', 'повідомлення, написані в «Повідомити про помилку»'], 'Ці записи залишаються на твоєму пристрої. Ми не маємо до них доступу. Файл із копією прогресу зберігається туди, куди вкажеш, ми його не отримуємо.']),
   ('Що бачить хостинг', ['Lalis відкривається із серверів GitHub. Під час завантаження GitHub, як будь-який хостинг, отримує IP-адресу й відомості про браузер: вони потрібні, щоб доставити сторінку й захистити сервіс. Ми ці дані не збираємо й не використовуємо. Докладніше — у [політиці GitHub](' + GITHUB + ').']),
   ('Озвучення слів', ['Слова читає голос телефона або браузера. Деякі браузери обробляють мовлення на серверах свого розробника: тоді туди йде лише текст слова або фрази.']),
   ('Якщо написати нам', ['Ми побачимо твою адресу й те, що є в листі. Використовуємо це лише для відповіді, нікому не передаємо й видаляємо на твоє прохання.']),
-  ('Як видалити дані', ['«Скинути прогрес» у профілі видаляє прогрес вибраного курсу. Щоб стерти все, видали застосунок або дані сайту в налаштуваннях браузера. Відновити їх ми не зможемо: копії в нас немає.']),
+  ('Як видалити дані', ['«Скинути прогрес» у профілі видаляє прогрес вибраного курсу. Щоб стерти все, видали застосунок або дані сайту в налаштуваннях браузера. Відновити їх ми не зможемо. Копія прогресу є лише в тебе, якщо її зберегти в «Профілі».']),
   ('Твої права', ['Можна запитати, які дані про тебе ми маємо, попросити виправити або видалити їх, заперечити проти їх використання. Можна й поскаржитися до органу із захисту даних своєї країни. Щоб скористатися правами, напиши на {mail}.']),
   ('Діти', ['Lalis не запитує вік і не збирає дані про дітей.']),
   ('Якщо щось зміниться', ['Коли з’являться акаунти, підписка або сповіщення, ми оновимо цю сторінку до їх увімкнення й змінимо дату вгорі.'])]),
 'en': dict(big='Privacy', h='Privacy', a='policy', upd='Updated', facts=[
   ('No account', 'No name, email or phone needed'), ('On your phone', 'Progress is not sent to a server'), ('No ads', 'And no tracking')], secs=[
   ('Who runs Lalis', ['Lalis is run by {owner}. For questions about data, write to {mail}.']),
-  ('What is kept on your phone', ['To remember your progress, Lalis saves in the app or browser storage:', ['learned words, test results and mistakes', 'study days and time per day', 'settings: languages, levels, theme, sound', 'messages written in “Report a mistake”'], 'These records stay on your device. We have no access to them.']),
+  ('What is kept on your phone', ['To remember your progress, Lalis saves in the app or browser storage:', ['learned words, test results and mistakes', 'study days and time per day', 'settings: languages, levels, theme, sound', 'messages written in “Report a mistake”'], 'These records stay on your device. We have no access to them. A progress backup file is saved where you choose, and we do not receive it.']),
   ('What the hosting sees', ['Lalis loads from GitHub’s servers. Like any hosting, GitHub receives your IP address and browser details, which it needs to deliver the page and keep the service safe. We do not collect or use this data. More in the [GitHub privacy statement](' + GITHUB + ').']),
   ('Reading words aloud', ['Words are read by the voice of your phone or browser. Some browsers process speech on their maker’s servers: in that case only the text of the word or phrase is sent.']),
   ('If you write to us', ['We will see your address and whatever is in your email. We use it only to reply, share it with no one, and delete it if you ask.']),
-  ('How to delete your data', ['“Reset progress” in Profile deletes the progress of the current course. To erase everything, delete the app or the site data in your browser settings. We cannot restore it: we have no copy.']),
+  ('How to delete your data', ['“Reset progress” in Profile deletes the progress of the current course. To erase everything, delete the app or the site data in your browser settings. We cannot restore it. Only you have a copy, if you saved one in Profile.']),
   ('Your rights', ['You can ask what data we have about you, have it corrected or deleted, and object to its use. You can also complain to the data protection authority in your country. To use these rights, write to {mail}.']),
   ('Children', ['Lalis does not ask for age and does not collect data about children.']),
   ('If something changes', ['When accounts, subscriptions or notifications appear, we will update this page before turning them on and change the date at the top.'])]),
@@ -51,8 +51,8 @@ PRIVACY = {
 SUPPORT = {
 'ru': dict(big='Help', h='Нужна', a='помощь?', lead='Напиши на {mail}. Если нашлась ошибка в слове или правиле, пришли само слово и скриншот.', secs=[
   ('Нет звука', ['Прибавь громкость и выключи беззвучный режим. Проверь, что в профиле включено «Озвучивать слова». Если на телефоне нет голоса для языка, слова останутся без звука.']),
-  ('Пропал прогресс', ['Прогресс хранится только на телефоне. Он исчезает, если удалить приложение, очистить данные браузера или заниматься в приватной вкладке. Вернуть его, к сожалению, нельзя.']),
-  ('Можно ли перенести прогресс на другой телефон', ['Пока нет: для этого нужны аккаунты, они появятся позже.']),
+  ('Пропал прогресс', ['Прогресс хранится только на телефоне. Он исчезает, если удалить приложение, очистить данные браузера или заниматься в приватной вкладке. Вернуть его можно только из копии. «Профиль» → «Копия прогресса» → «Восстановить из файла».']),
+  ('Как перенести прогресс на другой телефон', ['Открой «Профиль» → «Копия прогресса» и нажми «Сохранить копию». Отправь файл на новый телефон, открой там ту же страницу и выбери «Восстановить из файла».']),
   ('Работает ли Lalis без интернета', ['Да, после первой полной загрузки. Интернет нужен только для обновлений.']),
   ('Как поставить Lalis на экран телефона', ['На iPhone открой Lalis в Safari, нажми «Поделиться» и выбери «На экран „Домой“».']),
   ('Слова слишком лёгкие или сложные', ['Открой «Профиль» → «Уровни» и отметь нужные. Можно выбрать несколько.']),
@@ -60,8 +60,8 @@ SUPPORT = {
   ('Сколько это стоит', ['Сейчас Lalis бесплатный.'])]),
 'uk': dict(big='Help', h='Потрібна', a='допомога?', lead='Напиши на {mail}. Якщо знайшлася помилка в слові або правилі, надішли саме слово й скриншот.', secs=[
   ('Немає звуку', ['Збільш гучність і вимкни беззвучний режим. Перевір, що в профілі ввімкнено «Озвучувати слова». Якщо на телефоні немає голосу для мови, слова залишаться без звуку.']),
-  ('Зник прогрес', ['Прогрес зберігається лише на телефоні. Він зникає, якщо видалити застосунок, очистити дані браузера або займатися в приватній вкладці. Повернути його, на жаль, не можна.']),
-  ('Чи можна перенести прогрес на інший телефон', ['Поки ні: для цього потрібні акаунти, вони з’являться пізніше.']),
+  ('Зник прогрес', ['Прогрес зберігається лише на телефоні. Він зникає, якщо видалити застосунок, очистити дані браузера або займатися в приватній вкладці. Повернути його можна лише з копії. «Профіль» → «Копія прогресу» → «Відновити з файлу».']),
+  ('Як перенести прогрес на інший телефон', ['Відкрий «Профіль» → «Копія прогресу» й натисни «Зберегти копію». Надішли файл на новий телефон, відкрий там ту саму сторінку й вибери «Відновити з файлу».']),
   ('Чи працює Lalis без інтернету', ['Так, після першого повного завантаження. Інтернет потрібен лише для оновлень.']),
   ('Як поставити Lalis на екран телефона', ['На iPhone відкрий Lalis у Safari, натисни «Поширити» й вибери «На початковий екран».']),
   ('Слова надто легкі або складні', ['Відкрий «Профіль» → «Рівні» й познач потрібні. Можна вибрати кілька.']),
@@ -69,8 +69,8 @@ SUPPORT = {
   ('Скільки це коштує', ['Зараз Lalis безкоштовний.'])]),
 'en': dict(big='Help', h='Need', a='help?', lead='Write to {mail}. If you found a mistake in a word or rule, send the word and a screenshot.', secs=[
   ('No sound', ['Turn up the volume and switch off silent mode. Check that “Read words aloud” is on in Profile. If your phone has no voice for the language, words will have no sound.']),
-  ('My progress is gone', ['Progress is kept only on your phone. It disappears if you delete the app, clear browser data or study in a private tab. Unfortunately, it cannot be restored.']),
-  ('Can I move progress to another phone', ['Not yet: this needs accounts, which will come later.']),
+  ('My progress is gone', ['Progress is kept only on your phone. It disappears if you delete the app, clear browser data or study in a private tab. It can only be brought back from a copy. Profile → Progress backup → Restore from a file.']),
+  ('How to move progress to another phone', ['Open Profile → Progress backup and tap “Save a copy”. Send the file to the new phone, open the same page there and choose “Restore from a file”.']),
   ('Does Lalis work offline', ['Yes, after the first full load. The internet is needed only for updates.']),
   ('How to put Lalis on the Home Screen', ['On iPhone, open Lalis in Safari, tap Share and choose “Add to Home Screen”.']),
   ('Words are too easy or too hard', ['Open Profile → Levels and tick the ones you need. You can choose several.']),

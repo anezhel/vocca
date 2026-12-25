@@ -19,6 +19,7 @@ import { Collection, GroupRoute } from './screens/collection.js';
 import { Stats } from './screens/stats.js';
 import { Words } from './screens/words.js';
 import { Settings, RelShow, LevelsPage, PickPage, ReminderPage, ReportPage, AboutPage, PrivacyPage } from './screens/settings.js';
+import { ProgressCopy } from './screens/progress-copy.js';
 import { DrillPick, GrammarPick } from './screens/drill-pick.js';
 import { Drill } from './screens/drill.js';
 
@@ -39,6 +40,7 @@ export const ROUTES = {
   'settings-levels': LevelsPage,                                      // 4.2d «Рівні» — галочками, можно несколько
   'settings-pick': PickPage, 'settings-reminder': ReminderPage, 'settings-report': ReportPage,   // 4.2f–4.2h (09.12.2026)
   'settings-about': AboutPage, 'settings-privacy': PrivacyPage,       // блок «Lalis» (10.12.2026)
+  'settings-copy': ProgressCopy,   // 4.2l (25.12.2026)
 };
 
 const START = ['welcome', 'course', 'start-tr', 'level', 'settings-privacy'];
@@ -103,7 +105,7 @@ export function App() {
     });
   };
   useEffect(fetchCourse, [course.id, variant]);
-  useEffect(() => { if (course.loaded) moveRenamed(course); }, [course.id, loading]);
+  useEffect(() => { if (course.loaded) moveRenamed(course); }, [course.id, loading, s.restored]);
 
   const [stack, setStack] = useState(() => [{ name: s.onboarded && s.course ? 'today' : 'welcome', n: 0 }]);
   const [msg, setMsg] = useState(null);
