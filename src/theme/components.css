@@ -650,7 +650,7 @@ button.card { width: 100%; text-align: left; }
 .rule-kind__chev { flex: none; color: var(--text-primary); }   /* шеврон «развернуть примеры» (12.12.2026) */
 /* метки + ? − be — 28, 15 px, поля 8, не уже 28 (09.12.2026: в PR #313 было 40 / 22 — дизайнер попросила в 1,5 раза меньше; макет 3.15) */
 .rule-kind__head .verb-form__tag { margin-top: 0; height: 28px; min-width: 28px; padding: 0 8px; justify-content: center; font-size: 15px; line-height: 1; border-radius: 14px; }
-.rule-kind__title { white-space: nowrap; font-size: 16px; line-height: 20px; }   /* «Ствердження», «Питання»… — 16 / 20 (20.12.2026; было 18 / 22) */
+.rule-kind__title { min-width: 0; font-size: 16px; line-height: 20px; }   /* «Ствердження», «Питання»… — 16 / 20 (20.12.2026; было 18 / 22); на самых узких экранах длинное — в две строки (25.12.2026) */
 .rule-tag-ico { display: block; }
 .rule-kind__note { white-space: pre-line; }
 .rule-marks { display: flex; flex-direction: column; gap: 3px; line-height: 22px; }   /* между строками маркеров 3 (21.12.2026; было 5, 7, 10) */
