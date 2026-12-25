@@ -25,7 +25,7 @@ def marker(text, lst):
         if mm0:
             i = mm0.start()
             if m in ('last ', 'in 19', 'in 20'):
-                mm = re.match(r"(last \w+|in \d{4})", t[i:]); return mm.group(1) if mm else None
+                mm = re.match(r"(last (?:week|month|year|night|summer|winter|spring|fall|autumn|time|weekend|season|century|\w+day|january|february|march|april|may|june|july|august|september|october|november|december)|in \d{4})", t[i:]); return mm.group(1) if mm else None   # last question — не о времени
             if m == 'ago':
                 mm = re.search(r"(\w+ \w+ ago)", t); return mm.group(1) if mm else 'ago'
             if m.startswith('twice a') or m.startswith('once a'):
@@ -132,8 +132,9 @@ def analyze_clause0(v, doc):
     if tag in ('VBP', 'VB', 'VBN') and low(v.text) in IRR and low(v.text) not in V1 and not aux:
         return ['PAST', sw, v.text, IRR[low(v.text)], 'i']
     if tag == 'VBD':
-        reg = low(v.text).endswith('ed')
-        return ['PAST', sw, v.text, v.lemma_, 'r' if reg else 'i']
+        reg = low(v.text).endswith('ed') and low(v.text) not in IRR   # led, fed, bred — неправильные (25.12.2026)
+        base = {'hop': 'hope', 'scar': 'scare'}.get(v.lemma_, v.lemma_) if not re.search(r'pped$|rred$', low(v.text)) else v.lemma_   # hoped — от hope, а не от hop
+        return ['PAST', sw, v.text, base, 'r' if reg else 'i']
     if tag == 'VBZ': return ['PS3', sw, v.text]
     if tag == 'VBP': return ['PS', sw, v.text]
     if low(v.text) == 'let' and v.i + 1 < len(doc) and low(doc[v.i + 1].text) in ("'s", 'us'): return ['LETS']

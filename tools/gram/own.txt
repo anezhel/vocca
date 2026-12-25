@@ -120,3 +120,20 @@ They painted the house themselves. | PAST:They:painted:paint::They painted;ART:t
 We have bought a broken lamp. | PP:We:bought:::We have bought;ART:a:lamp
 We have found your lost keys. | PP:We:found:::We have found
 We had never seen mountains covered in snow. | PASTP:We:seen:::We had never seen;MK:habit:never
+I think the café is closed. | PS:I:think:::I think;BE:the café:is:::the café is;ART:the:café
+If you ask me, it's too expensive. | BE:it:'s:::it's
+In general, people like the new park. | PS:people:like:::people like;STAT:like;ART:the:park;PLIRR:people:person
+The last question was extremely difficult. | BE:The last question:was:::The last question was;ART:the:question
+The last scene is particularly good. | BE:The last scene:is:::The last scene is;ART:the:scene
+Sleep and health are closely connected. | BE:Sleep and health:are:::Sleep and health are
+Walking greatly reduces stress. | PS3:Walking:reduces:::Walking greatly reduces
+Above all, stay calm. | IMP:stay:
+Unlike cats, most dogs love water. | PS:most dogs:love:::most dogs love;STAT:love
+Thank you! — You're welcome. | BE:You:'re:::You're
+Thanks for the ride! — Don't mention it. | IMP:mention:1;ART:the:ride
+Thank you for your help! — My pleasure. | FRAG
+Here's ten dollars. Keep the change. | IMP:Keep:;ART:the:change
+Excuse me, I'm lost. | BE:I:'m:::I'm
+Get dressed, it's time to go. | IMP:Get:;BE:it:'s:::it's
+Keep calm and call for help. | IMP:Keep:
+What do you recommend? — The soup is very good. | PS_DO:you:do:recommend:q:do you recommend;BE:The soup:is:::The soup is;ART:the:soup
