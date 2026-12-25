@@ -1013,9 +1013,8 @@ button.card { width: 100%; text-align: left; }
 .tile--head .tile__title { margin: 0; }
 .level-topics { display: flex; flex-direction: column; gap: var(--space-8); }
 .tile--topic { width: 100%; min-height: 68px; flex-direction: row; align-items: center; gap: var(--space-14); padding: var(--space-12) var(--space-16); background: var(--bg-surface); box-shadow: none; }
-.tile--topic .prog--level circle { stroke: var(--tile); }
 .tile--topic .prog--level .prog__arc { stroke: var(--text-primary); }
-.prog--done.prog--level { background: var(--tile); }
+.prog--done.prog--level { background: var(--bg-inverse); color: var(--text-on-inverse); }   /* кольцо серое, верные ответы — чёрным, всё верно — чёрный круг с галочкой (25.12.2026) */
 .tile__score { flex: none; padding: 3px 10px; border-radius: var(--radius-full); background: var(--tile); font-weight: 500; white-space: nowrap; }
 /* «Лента»: карточка 286 × 184, зазор 10, следующая выглядывает справа; ряд — до краёв экрана */
 .rail-wrap { display: flex; flex-direction: column; gap: var(--space-12); }
