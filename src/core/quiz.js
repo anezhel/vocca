@@ -152,6 +152,17 @@ export function testState(course, x) {
   return on ? { ok: on.ok, k: on.n, t: on.t, on: true } : last ? { ok: last.n, t: last.t, last: true } : { ok: 0, t: testSize(course, x) };
 }
 export function saveTest(course, x, qs, marks) { update(() => { const p = progress(course.id), id = testId(x); if (qs) p.test[id] = { ids: qs.map((q) => q.id), marks: [...marks] }; else delete p.test[id]; }); }
+// Разбор итога (25.12.2026): у грамматики — по правилам, у «3 форм глаголов» — по формам (form 0–2). Сначала то, где доля верных меньше.
+// Одно правило на весь тест — разбирать нечего: null
+export function breakdown(qs, marks) {
+  const by = new Map();
+  qs.forEach((q, i) => {
+    const key = q.grammar ? q.answer : q.v ? q.form : null; if (key == null) return;
+    const x = by.get(key) || { w: q.answer, form: q.form, lvl: q.ruleLvl, ok: 0, t: 0 };
+    x.t++; if (marks[i]) x.ok++; by.set(key, x);
+  });
+  return by.size > 1 ? [...by.values()].sort((a, b) => a.ok / a.t - b.ok / b.t) : null;
+}
 // Продолжить: те же задания. Если какого-то предложения больше нет (обновились таблицы, сменили вариант английского) — null, тест начнётся заново
 export function resumeTest(course, x) {
   const s = progress(course.id).test[testId(x)]; if (!s || !s.marks.length) return null;
