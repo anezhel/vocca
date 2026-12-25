@@ -53,10 +53,12 @@ function round(items, list, n = ROUND) {
 const groupRound = (course, g) => (g.type === 'irregular' ? verbTest(course, g)
   : inGrammar(course, g) ? rising(round(inTurn(course, g), (it) => asks(course, g, it), TEST)) : round(inTurn(course, g), (it) => asks(course, g, it)));
 // Очередь экранов подборки (25.12.2026): сначала с ошибками, но не больше половины короткого теста, потом те, которые ещё не спрашивали, —
-// своих уровней, а когда они кончатся, следующих по сложности, — и в конце самые давние. Так линия подборки доходит до конца
+// карточки, которые уже посмотрели, за ними своих уровней, а когда они кончатся, следующих по сложности, — и в конце самые давние.
+// Так линия подборки доходит до конца
 function inTurn(course, g) {
-  const { mistakes, tested } = progress(course.id), key = (it) => `${g.id}/${it.id}`, items = shuffle(g.items.filter((it) => it.ex.length));
-  const bad = items.filter((it) => key(it) in mistakes).slice(0, ROUND / 2), fresh = byLevel(course, items.filter((it) => !tested[key(it)] && !bad.includes(it)));
+  const { mistakes, tested, groups } = progress(course.id), key = (it) => `${g.id}/${it.id}`, items = shuffle(g.items.filter((it) => it.ex.length));
+  const { seen } = groups[g.id] || { seen: {} }, bad = items.filter((it) => key(it) in mistakes).slice(0, ROUND / 2), rest = items.filter((it) => !tested[key(it)] && !bad.includes(it));
+  const fresh = [...rest.filter((it) => seen[it.id]), ...byLevel(course, rest.filter((it) => !seen[it.id]))];
   return [...bad, ...fresh, ...items.filter((it) => !bad.includes(it) && !fresh.includes(it)).sort((a, b) => (tested[key(a)] || 0) - (tested[key(b)] || 0))];
 }
 
