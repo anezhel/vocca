@@ -18,7 +18,7 @@ import { ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, Overline, cx } from '../ui/kit.js';
 
 export const PRACTICE_VIEWS = ['list', 'mosaic', 'lenta'];
-export const practiceView = () => (PRACTICE_VIEWS.includes(getState().practice) ? getState().practice : 'list');
+export const practiceView = () => (PRACTICE_VIEWS.includes(getState().practice) ? getState().practice : 'lenta');
 
 // Вид темы слов: цвет и иконка. Новая тема без строки здесь — лавандовая с сеткой.
 const LOOK = { verbs: ['lavender', 'bolt'], links: ['sky', 'layers'], forms: ['mint', 'edit'], phrases: ['peach', 'chat'], confusing: ['pink', 'refresh'] };

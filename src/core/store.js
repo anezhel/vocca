@@ -7,11 +7,11 @@ import { dayKey } from './dates.js';
 const KEY = 'vocca:aura:v1';   // ключ прогресса не меняем при переименовании в Lalis (08.12.2026) — иначе прогресс пропадёт
 
 const fresh = () => ({
-  app: 'vocca', v: 2,
+  app: 'vocca', v: 3,
   ui: 'system',
   tr: '',                 // английский интерфейс: на какой язык переводить слова и правила — uk или ru
   appearance: 'system',   // «Тема» (21.12.2026): light · dark · system — как на телефоне
-  practice: 'list',       // вид «Практики» (23.12.2026): list «Список» · mosaic «Мозаика» · lenta «Лента»
+  practice: 'lenta',      // вид «Практики» (23.12.2026): list «Список» · mosaic «Мозаика» · lenta «Лента» — по умолчанию с 25.12.2026
   course: null,        // какой язык учим (id пакета)
   onboarded: false,
   autoplay: true,      // «Озвучувати слова»
@@ -38,6 +38,7 @@ function parse(raw) {
 
 // Лучшие результаты теста раньше были общими для всех языков — теперь у каждого языка свои (progress().best)
 function upgrade(s) {
+  if (s.v < 3) { if (s.practice === 'list') s.practice = 'lenta'; s.v = 3; }   // «Список» стоял сам собой, пока «Лента» не стала основным видом; выбрали его позже — остаётся
   if (s.drillBest) {
     const c = s.courses[s.course || CONFIG.defaultCourse] = s.courses[s.course || CONFIG.defaultCourse] || {};
     c.best = { ...s.drillBest, ...(c.best || {}) };
