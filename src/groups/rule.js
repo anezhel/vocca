@@ -207,4 +207,4 @@ function Item({ group, item, test }) {
   </div>`;
 }
 
-export default { ...relation, load, prepare, stats, Item, unit: 'rules', knownWords: () => [] };   // у правила слов нет — «Уже знаю» просто дальше
+export default { ...relation, load, prepare, stats, Item, unit: 'rules' };
