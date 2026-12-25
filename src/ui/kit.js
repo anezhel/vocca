@@ -611,7 +611,7 @@ function useWordTip(ctx = '') {   // ctx — перевод предложени
     // одиночную заглавную (I) iPhone читает как «capital I» — произносим строчной (06.12.2026)
     const say = word.replace(/[^A-Za-zÀ-ɏ’' -]/g, '').trim(), course = getCourse(getState().course);
     tts.speak(/^[A-Z]$/.test(say) ? say.toLowerCase() : say, ttsLang(course));   // голосом того языка, который учим (латышское слово читал английский голос, 24.12.2026)
-    setTip({ k, el, info: course.id === 'en' ? lookup(word, trLang(), k === 0, ctx) : null });   // k === 0: первое слово с заглавной — ещё не имя   // словарь форм есть только у английского
+    setTip({ k, el, info: course.lookup ? course.lookup(word, uiLang() === 'en' ? 'en' : trLang(), k === 0, ctx) : course.id === 'en' ? lookup(word, trLang(), k === 0, ctx) : null });   // k === 0: первое слово с заглавной — ещё не имя
   };
   const view = tip && tip.info && html`<div class="word-tip t-label-14" ref=${tipRef} style="visibility:hidden">
     ${tip.info.word}${tip.info.base ? html` <span class="word-tip__base">(${tip.info.base})</span>` : ''}${tip.info.tr ? (tip.info.tr[0] === '=' ? ' ' : ' — ') + tip.info.tr : ''}</div>`;
