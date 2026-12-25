@@ -95,7 +95,7 @@ export function Collection({ course, route, go: go0, back }) {
   // Заголовка добірки над карточками нет (решение дизайнера, 26.11.2026; было «Синоніми», «Антоніми»…)
   return html`<${Screen} key=${tabs ? 'tabs' : start + ':' + pos} cls=${cx('screen--grey', !rules && hideTrCls(), enterCls(enter))} tone="sky" onClick=${rules ? null : revealTr} bottom=${rules ? null : html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
-      <${Button} variant="test" label=${t('today.trainer')} onClick=${toTest} />
+      <${Button} variant="secondary" label=${t('today.trainer')} onClick=${toTest} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>
     ${tabs && route.matrix ? html`<${TenseBar} m=${route.matrix} id=${cur.item.id} name=${cur.item.name} title=${route.title} onPick=${show} onClose=${back} />`
     : tabs ? html`<${TopBar} onClose=${back} title=${route.title || (tp && L(tp.title)) || ''} />${queue.length > 1 && html`<${Segmented} cls="seg--tabs" lang=${courseLang()} value=${cur.item.id} onChange=${show}
