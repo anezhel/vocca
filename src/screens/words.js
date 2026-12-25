@@ -1,7 +1,7 @@
 // Экран 18 «Слова»: все слова курса с поиском и фильтрами; выученные можно вернуть в изучение.
 // Отдельный экран 04a «Вивчені слова» убран 18.11.2026 — выученные показывает фильтр «Вивчено».
 // В строках нет меток статуса: звук и стрелка с примерами; у выученных — «Повернути у вивчення».
-import { html, useState, useEffect, useMemo, useRef } from '../../lib/preact-htm.js';
+import { html, useState, useEffect, useLayoutEffect, useMemo, useRef } from '../../lib/preact-htm.js';
 import { LEVELS, exShown } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
 import { progress } from '../core/store.js';
@@ -100,7 +100,7 @@ export function Words({ course, route, go, toast }) {
     <div ref=${titleRef}><${Title} main=${t('words.title')} /></div>
     <div ref=${barRef} class=${'nav-small nav-small--words' + (small ? ' nav-small--on' : '')} aria-hidden=${small ? 'false' : 'true'}>
       <span class="t-title-m">${t('words.title')}</span><div class="nav-small__right">${small && filterBtn}</div></div>
-    ${menu && html`<${FilterMenu} top=${small} filter=${filter} levels=${levels} pos=${pos} onClose=${() => setMenu(false)}
+    ${menu && html`<${FilterMenu} filter=${filter} levels=${levels} pos=${pos} onClose=${() => setMenu(false)}
       onFilter=${(v) => { setFilter(v); setShownN(PAGE); }} onLevel=${tog} onPos=${(v) => { setPos(v); setShownN(PAGE); }} />`}
     <div class="words-search-slot" ref=${slotRef}><div class=${'words-search' + (pinned ? ' words-search--small' : '')}>
       <${SearchField} value=${query} onInput=${search} placeholder=${t('words.search')} clearLabel=${t('words.clearSearch')} closeLabel=${t('common.close')} keepScroll /></div></div>
@@ -162,12 +162,16 @@ const posFull = (p) => t('words.posFull')[p] || posShort(p);   // VoiceOver: «�
 
 // Меню фильтров (макет 4.1b): под кнопкой справа, белое, скругление 24, тень. Статус — один; рівні — несколько («Усі рівні» сбрасывает);
 // частина мови — одна. Закрывается нажатием мимо меню.
-function FilterMenu({ top, filter, levels, pos, onFilter, onLevel, onPos, onClose }) {
+function FilterMenu({ filter, levels, pos, onFilter, onLevel, onPos, onClose }) {
   const item = (on, label, onClick) => html`<button class="fmenu__item t-label-16-regular" aria-pressed=${on} onClick=${onClick}>
     <span class="fmenu__check">${on && html`<${Icon} name="check" size=${18} />`}</span>${label}</button>`;
   const ref = useDialog(onClose, false);
+  // Меню — сразу под кнопкой, где бы она ни стояла: наверху, чуть прокручена или в закреплённой полосе (25.12.2026)
+  const place = () => { const b = [...document.querySelectorAll('.filter-btn')].pop(); if (b && ref.current) ref.current.style.top = `${Math.max(0, b.getBoundingClientRect().bottom) + 2.5}px`; };
+  useLayoutEffect(place);
+  useEffect(() => { addEventListener('scroll', place, { passive: true }); addEventListener('resize', place); return () => { removeEventListener('scroll', place); removeEventListener('resize', place); }; }, []);
   return html`<div class="fmenu__dim" onClick=${onClose}></div>
-    <div ref=${ref} class=${'fmenu' + (top ? ' fmenu--top' : '')} role="dialog" aria-modal="true">
+    <div ref=${ref} class="fmenu" role="dialog" aria-modal="true">
       <div class="fmenu__head t-label-13 muted" ...${asHead(2)}>${t('words.statusHead')}</div>
       ${['all', 'learned', 'fresh'].map((v) => item(filter === v, t('words.' + v), () => onFilter(v)))}
       <div class="fmenu__sep"></div><div class="fmenu__head t-label-13 muted" ...${asHead(2)}>${t('words.levelHead')}</div>
