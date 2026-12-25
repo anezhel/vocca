@@ -1,4 +1,4 @@
-# 2b07a08c5e
+# c060139cdc
 word	pos	level	topic	example
 sveiki	int	A1	communication	[Sveiki]! Kā jums iet?
 paldies	int	A1	communication	[Paldies] par palīdzību!
@@ -38,6 +38,7 @@ dzert	verb	A1	food	[Dzer] vairāk ūdens!
 pilsēta	noun	A1	city	Rīga ir liela [pilsēta].
 iela	noun	A1	city	Mūsu [iela] ir klusa.
 veikals	noun	A1	city	[Veikals] ir atvērts līdz deviņiem.
+latviešu valoda	noun	A1	communication	Mēs mācāmies [latviešu valodu].
 autobuss	noun	A1	city	Es braucu uz darbu ar [autobusu].
 mašīna	noun	A1	city	Viņas [mašīna] ir sarkana.
 tirgus	noun	A1	shopping	Sestdienās mēs ejam uz [tirgu].
@@ -46,6 +47,7 @@ grāmata	noun	A1	study	Šī [grāmata] ir interesanta.
 skolotājs	noun	A1	study	Mūsu [skolotājs] ir no Liepājas.
 darbs	noun	A1	work	Man patīk mans [darbs].
 strādāt	verb	A1	work	Es [strādāju] no mājām.
+tase	noun	A1	food	Vienu [tasi] tējas, lūdzu.
 nauda	noun	A1	shopping	Man nav [naudas].
 pirkt	verb	A1	shopping	Es gribu [pirkt] jaunu telefonu.
 diena	noun	A1	time	Jauku [dienu]!
@@ -53,6 +55,7 @@ nedēļa	noun	A1	time	Es eju uz sporta zāli trīs reizes [nedēļā].
 gads	noun	A1	time	Laimīgu Jauno [gadu]!
 šodien	adv	A1	time	[Šodien] ir auksts.
 rīt	adv	A1	time	Tiksimies [rīt]!
+angļu valoda	noun	A1	communication	[Angļu valoda] nav grūta.
 rīts	noun	A1	time	[Rīts] bija saulains.
 nakts	noun	A1	time	Ar labu [nakti]!
 laiks	noun	A1	time	Man nav [laika].
@@ -61,6 +64,7 @@ labs	adj	A1	qualities	Tā ir [laba] ideja.
 slikts	adj	A1	qualities	Šodien ir [slikts] laiks.
 liels	adj	A1	qualities	Viņiem ir [liels] suns.
 mazs	adj	A1	qualities	Es dzīvoju [mazā] pilsētā.
+ukraiņu valoda	noun	A1	communication	Viņa māca [ukraiņu valodu].
 jauns	adj	A1	qualities	Vai tā ir [jauna] soma?
 vecs	adj	A1	qualities	Mana mašīna ir ļoti [veca].
 silts	adj	A1	nature	Šodien ir [silts].
@@ -69,6 +73,7 @@ laimīgs	adj	A1	feelings	Viņa izskatās [laimīga].
 noguris	adj	A1	feelings	Viņš ir [noguris] pēc darba.
 iet	verb	A1	actions	[Ejam] mājās!
 braukt	verb	A1	actions	Rīt mēs [braucam] uz Jūrmalu.
+oranžs	adj	A1	basics	Viņam ir [oranža] cepure.
 redzēt	verb	A1	actions	Es [redzu] jūru.
 zināt	verb	A1	actions	Es [nezinu] atbildi.
 gribēt	verb	A1	actions	Es [gribu] gulēt.
@@ -76,6 +81,7 @@ patikt	verb	A1	feelings	Man [patīk] šī dziesma.
 mīlēt	verb	A1	feelings	Es [mīlu] savu pilsētu.
 lasīt	verb	A1	study	Es [lasu] pirms gulētiešanas.
 rakstīt	verb	A1	study	Bērns [raksta] vēstuli vecmāmiņai.
+T-krekls	noun	A1	clothes	Šis [T-krekls] ir par lielu.
 runāt	verb	A1	communication	Vai jūs [runājat] latviski?
 gulēt	verb	A1	health	Es [guļu] astoņas stundas.
 telefons	noun	A1	tech	Mans [telefons] ir izlādējies.
@@ -84,6 +90,7 @@ roka	noun	A1	health	Nomazgā [rokas]!
 galva	noun	A1	health	Man sāp [galva].
 suns	noun	A1	nature	Mūsu [suns] mīl sniegu.
 kaķis	noun	A1	nature	[Kaķis] guļ uz dīvāna.
+kungs	noun	A1	people	Labdien, Bērziņa [kungs]!
 saule	noun	A1	nature	Spīd [saule].
 lietus	noun	A1	nature	Ārā līst [lietus].
 jūra	noun	A1	nature	Vasarā mēs braucam uz [jūru].
@@ -91,6 +98,7 @@ krāsa	noun	A1	basics	Kāda ir tava mīļākā [krāsa]?
 viens	num	A1	basics	Man ir [viens] brālis.
 divi	num	A1	basics	[Divas] kafijas, lūdzu.
 biļete	noun	A1	travel	Man vajag [biļeti] uz Liepāju.
+Latvija	noun	A1	travel	Mēs dzīvojam [Latvijā].
 dzīvot	verb	A2	home	Es [dzīvoju] Rīgā.
 pārvākties	verb	A2	home	Mēs [pārvācamies] uz Jelgavu.
 īre	noun	A2	home	[Īre] jāmaksā līdz pirmajam datumam.
@@ -137,23 +145,30 @@ mācīties	verb	A2	study	Es [mācos] latviešu valodu.
 saprast	verb	A2	study	Es [nesaprotu] šo vārdu.
 atcerēties	verb	A2	study	Es [atceros] viņa seju.
 aizmirst	verb	A2	study	[Neaizmirsti] man piezvanīt!
+sēne	noun	A2	nature	Rudenī mēs lasām [sēnes].
 eksāmens	noun	A2	study	[Eksāmens] ir nākamajā pirmdienā.
 viegls	adj	A2	qualities	Šis tests ir [viegls].
 grūts	adj	A2	qualities	Latviešu gramatika ir [grūta].
+miljons	num	A2	basics	Pilsētā dzīvo [miljons] cilvēku.
 kluss	adj	A2	qualities	Šis ir [kluss] rajons.
 dažāds	adj	A2	qualities	Mums ir [dažādi] viedokļi.
+medus	noun	A2	food	Es dzeru tēju ar [medu].
 bīstams	adj	A2	qualities	Šis ceļš ir [bīstams].
 dusmīgs	adj	A2	feelings	Kāpēc tu esi [dusmīgs]?
 garlaicīgi	adv	A2	feelings	Bērniem ir [garlaicīgi].
+zīme	noun	A2	city	Šī [zīme] nozīmē, ka te nedrīkst smēķēt.
 mīļākais	adj	A2	feelings	Pica ir mans [mīļākais] ēdiens.
 hobijs	noun	A2	leisure	Mans [hobijs] ir fotografēšana.
 peldēt	verb	A2	leisure	Vai tu proti [peldēt]?
+pusotrs	num	A2	time	Mēs gaidījām [pusotru] stundu.
 koncerts	noun	A2	leisure	Mums ir biļetes uz [koncertu].
 gatavot	verb	A2	food	Svētdienās ēst [gatavo] mans vīrs.
 dārzeņi	noun	A2	food	Ēd vairāk [dārzeņu]!
+zobu birste	noun	A2	health	Paņem līdzi [zobu birsti].
 gaļa	noun	A2	food	Vai jūs ēdat [gaļu]?
 zivs	noun	A2	food	Piektdienās mēs ēdam [zivi].
 varbūt	adv	A2	basics	[Varbūt] rīt.
+multfilma	noun	A2	leisure	Bērni skatās [multfilmu].
 pietiekami	adv	A2	basics	Vai tev ir [pietiekami] laika?
 uzticams	adj	B1	qualities	Autobuss nav īpaši [uzticams].
 pieraksts	noun	B1	health	Man ir [pieraksts] pie ārsta četros.
@@ -164,7 +179,7 @@ uzlabot	verb	B1	study	Es gribu [uzlabot] savu latviešu valodu.
 izlemt	verb	B1	actions	Mēs [izlēmām] palikt mājās.
 paskaidrot	verb	B1	communication	Vai vari [paskaidrot] šo noteikumu?
 ieteikt	verb	B1	communication	Vai vari [ieteikt] labu restorānu?
-piekrist	verb	B1	communication	Mēs [piekrītam].
+piekrist	verb	A2	communication	Mēs [piekrītam].
 viedoklis	noun	B1	communication	Kāds ir tavs [viedoklis]?
 padoms	noun	B1	communication	Paldies par [padomu]!
 sūdzēties	verb	B1	communication	Viņš vienmēr [sūdzas] par laiku.
@@ -175,14 +190,14 @@ pamanīt	verb	B1	actions	Neviens [nepamanīja] kļūdu.
 vide	noun	B1	nature	Mums jāsargā [vide].
 apdrošināšana	noun	B1	health	Vai tev ir veselības [apdrošināšana]?
 sāpes	noun	B1	health	Man ir muguras [sāpes].
-atpūsties	verb	B1	leisure	Vakarā es [atpūšos].
+atpūsties	verb	A2	leisure	Vakarā es [atpūšos].
 klients	noun	B1	shopping	[Klientam] vienmēr ir taisnība.
-čeks	noun	B1	shopping	Saglabājiet [čeku].
-atlaide	noun	B1	shopping	Studentiem ir desmit procentu [atlaide].
-ērts	adj	B1	qualities	Šīs kurpes ir ļoti [ērtas].
-godīgs	adj	B1	feelings	Viņa ir [godīgs] cilvēks.
+čeks	noun	A2	shopping	Saglabājiet [čeku].
+atlaide	noun	A2	shopping	Studentiem ir desmit procentu [atlaide].
+ērts	adj	A2	qualities	Šīs kurpes ir ļoti [ērtas].
+godīgs	adj	A2	feelings	Viņa ir [godīgs] cilvēks.
 pacietīgs	adj	B1	feelings	Skolotājiem jābūt [pacietīgiem].
-pieklājīgs	adj	B1	feelings	Personāls ir ļoti [pieklājīgs].
+pieklājīgs	adj	A2	feelings	Personāls ir ļoti [pieklājīgs].
 sastrēgums	noun	B1	city	Šodien ir briesmīgi [sastrēgumi].
 droši vien	adv	B1	basics	[Droši vien] līs lietus.
 tomēr	adv	B1	basics	Plāns ir labs, [tomēr] dārgs.
@@ -206,7 +221,7 @@ pateicīgs	adj	B1	feelings	Mēs esam [pateicīgi] par jūsu palīdzību.
 apņēmīgs	adj	B2	feelings	Viņa ir [apņēmīga] un nepadodas.
 ilgtspējīgs	adj	B2	nature	Mums vajag [ilgtspējīgu] enerģiju.
 budžets	noun	B2	shopping	Mums ir ierobežots [budžets].
-īrnieks	noun	B2	home	[Īrniekam] jāmaksā par komunālajiem pakalpojumiem.
+īrnieks	noun	B1	home	[Īrniekam] jāmaksā par komunālajiem pakalpojumiem.
 turpretī	conj	B2	basics	Man patīk pilsēta, [turpretī] vīrs dod priekšroku laukiem.
 es	pron	A1	basics	[Es] dzīvoju Rīgā.
 tu	pron	A1	basics	[Tu] runā latviski?
@@ -215,6 +230,7 @@ viņa	pron	A1	basics	[Viņa] ir skolotāja.
 mēs	pron	A1	basics	[Mēs] ejam mājās.
 jūs	pron	A1	basics	[Jūs] esat no Latvijas?
 viņi	pron	A1	basics	[Viņi] dzīvo laukos.
+makaroni	noun	A1	food	Bērniem garšo [makaroni] ar sieru.
 mans	pron	A1	basics	Šis ir [mans] telefons.
 tavs	pron	A1	basics	Kur ir [tavs] dzīvoklis?
 savs	pron	A1	basics	Mēs braucam ar [savu] mašīnu.
@@ -223,6 +239,7 @@ tas	pron	A1	basics	[Tas] ir mans brālis.
 kas	pron	A1	basics	[Kas] tas ir?
 kurš	pron	A1	basics	[Kurš] autobuss iet uz centru?
 kur	adv	A1	basics	[Kur] ir stacija?
+ukrainiski	adv	A1	communication	Mājās mēs runājam [ukrainiski].
 kad	adv	A1	basics	[Kad] sākas koncerts?
 kā	adv	A1	basics	[Kā] jums iet?
 kāpēc	adv	A1	basics	[Kāpēc] tu smejies?
@@ -230,6 +247,7 @@ cik	adv	A1	basics	[Cik] tas maksā?
 kāds	pron	A1	basics	[Kāds] šodien ir laiks?
 būt	verb	A1	basics	Rīt mēs [būsim] mājās.
 un	conj	A1	basics	Maize [un] piens.
+veiksmi	int	A1	communication	[Veiksmi] jaunajā darbā!
 bet	conj	A1	basics	Dzīvoklis ir mazs, [bet] silts.
 vai	conj	A1	basics	Kafiju [vai] tēju?
 jo	conj	A1	basics	Mēs paliekam mājās, [jo] līst.
@@ -238,6 +256,7 @@ ar	prep	A1	basics	Es eju [ar] draugu.
 bez	prep	A1	basics	Kafiju [bez] cukura, lūdzu.
 uz	prep	A1	basics	Mēs braucam [uz] Liepāju.
 no	prep	A1	basics	Viņš ir [no] Ukrainas.
+palikt	verb	A1	actions	Šodien mēs [paliekam] mājās.
 pie	prep	A1	basics	Mēs esam [pie] ārsta.
 par	prep	A1	basics	Paldies [par] palīdzību!
 pēc	prep	A1	time	[Pēc] darba es eju uz veikalu.
@@ -245,6 +264,7 @@ pirms	prep	A1	time	[Pirms] ēšanas nomazgā rokas.
 līdz	prep	A1	time	Veikals strādā [līdz] deviņiem.
 arī	adv	A1	basics	Es [arī] gribu kafiju.
 ļoti	adv	A1	basics	[Ļoti] garšīgi!
+zoodārzs	noun	A1	city	Svētdien mēs ejam uz [zoodārzu].
 ne	adv	A1	basics	[Ne] šodien, bet rīt.
 labi	adv	A1	basics	Viss ir [labi].
 slikti	adv	A1	basics	Šodien es jūtos [slikti].
@@ -253,6 +273,7 @@ maz	adv	A1	basics	Man ir [maz] laika.
 te	adv	A1	basics	[Te] ir mana māja.
 tur	adv	A1	basics	[Tur] ir parks.
 šeit	adv	A1	basics	Vai [šeit] var smēķēt?
+prieks iepazīties	int	A1	communication	Mani sauc Olga. [Prieks iepazīties]!
 vēl	adv	A1	basics	[Vēl] vienu kafiju, lūdzu.
 jau	adv	A1	basics	Mēs [jau] esam mājās.
 tikai	adv	A1	basics	Man ir [tikai] desmit eiro.
@@ -261,6 +282,7 @@ visi	pron	A1	basics	[Visi] ir šeit.
 viss	pron	A1	basics	[Viss] ir kārtībā.
 nekas	pron	A1	basics	[Nekas] nav noticis.
 labdien	int	A1	communication	[Labdien]! Kā es varu palīdzēt?
+pica	noun	A1	food	Mēs pasūtām [picu].
 labrīt	int	A1	communication	[Labrīt]! Kā gulējāt?
 labvakar	int	A1	communication	[Labvakar] visiem!
 ar labu nakti	int	A1	communication	[Ar labu nakti], bērni!
@@ -268,6 +290,7 @@ uz redzēšanos	int	A1	communication	[Uz redzēšanos], līdz rītam!
 čau	int	A1	communication	[Čau]! Kā iet?
 piedodiet	int	A1	communication	[Piedodiet], kur ir tualete?
 nulle	num	A1	basics	Ārā ir [nulle] grādu.
+kaste	noun	A1	home	Rotaļlietas ir [kastē].
 trīs	num	A1	basics	Mums ir [trīs] istabas.
 četri	num	A1	basics	[Četri] cilvēki gaida autobusu.
 pieci	num	A1	basics	[Pieci] eiro, lūdzu.
@@ -276,52 +299,82 @@ septiņi	num	A1	basics	Nedēļā ir [septiņas] dienas.
 astoņi	num	A1	basics	Es guļu [astoņas] stundas.
 deviņi	num	A1	basics	Veikals atveras [deviņos].
 desmit	num	A1	basics	Tas maksā [desmit] eiro.
+bumba	noun	A1	leisure	Kur ir mana [bumba]?
 divdesmit	num	A1	basics	Klasē ir [divdesmit] skolēnu.
+vienpadsmit	num	A1	basics	Manai māsai ir [vienpadsmit] gadu.
 simts	num	A1	basics	[Simts] metru līdz stacijai.
 tūkstotis	num	A1	basics	[Tūkstotis] eiro mēnesī.
 pirmais	num	A1	basics	Šī ir mana [pirmā] diena darbā.
+divpadsmit	num	A1	basics	Gadā ir [divpadsmit] mēneši.
 otrais	num	A1	basics	Mēs dzīvojam [otrajā] stāvā.
 trešais	num	A1	basics	[Trešās] durvis pa labi.
 cilvēks	noun	A1	people	Viņš ir labs [cilvēks].
+trīspadsmit	num	A1	basics	Klasē ir [trīspadsmit] bērni.
+ceturtais	num	A1	basics	Mēs dzīvojam [ceturtajā] stāvā.
+radio	noun	A1	tech	Mašīnā mēs klausāmies [radio].
 puisis	noun	A1	people	Tas [puisis] ir mans kaimiņš.
 meitene	noun	A1	people	[Meitene] lasa grāmatu.
 zēns	noun	A1	people	[Zēns] spēlē futbolu.
+četrpadsmit	num	A1	basics	Autobuss atiet pēc [četrpadsmit] minūtēm.
+piektais	num	A1	basics	Šodien ir [piektais] maijs.
 dēls	noun	A1	people	Mūsu [dēls] iet skolā.
 meita	noun	A1	people	Viņu [meita] dzīvo Londonā.
 vecāki	noun	A1	people	Mani [vecāki] dzīvo Kijivā.
+piecpadsmit	num	A1	basics	Stunda sākas pēc [piecpadsmit] minūtēm.
+sestais	num	A1	basics	Viņas dzimšanas diena ir [sestajā] jūnijā.
 vecmāmiņa	noun	A1	people	[Vecmāmiņa] cep pīrāgus.
 vectēvs	noun	A1	people	[Vectēvs] strādā dārzā.
+laipni lūdzam	int	A1	communication	[Laipni lūdzam] Rīgā!
 mamma	noun	A1	people	[Mamma] zvana katru vakaru.
+sešpadsmit	num	A1	basics	Šodien ir [sešpadsmit] grādi.
+septītais	num	A1	basics	Birojs ir [septītajā] stāvā.
 tētis	noun	A1	people	[Tētis] vada mašīnu.
 draudzene	noun	A1	people	Mana [draudzene] runā latviski.
 students	noun	A1	study	Viņš ir [students].
+septiņpadsmit	num	A1	basics	Biļete maksā [septiņpadsmit] eiro.
+astotais	num	A1	basics	Svētki ir [astotajā] martā.
 skolēns	noun	A1	study	[Skolēni] raksta testu.
 uzvārds	noun	A1	people	Lūdzu, uzrakstiet savu [uzvārdu].
 vecums	noun	A1	people	Kāds ir jūsu [vecums]?
+astoņpadsmit	num	A1	basics	Viņam jau ir [astoņpadsmit] gadu.
+devītais	num	A1	basics	Mūsu vietas ir [devītajā] rindā.
 adrese	noun	A1	people	Kāda ir jūsu [adrese]?
+labu apetīti	int	A1	communication	Zupa ir gatava. [Labu apetīti]!
 valsts	noun	A1	people	No kuras [valsts] jūs esat?
 valoda	noun	A1	communication	Latviešu [valoda] ir skaista.
+deviņpadsmit	num	A1	basics	Mūsu grupā ir [deviņpadsmit] studenti.
+desmitais	num	A1	basics	Šī ir [desmitā] stunda.
 latviski	adv	A1	communication	Es mazliet runāju [latviski].
 angliski	adv	A1	communication	Vai jūs runājat [angliski]?
 krieviski	adv	A1	communication	Viņš saprot [krieviski].
+trīsdesmit	num	A1	basics	Jūnijā ir [trīsdesmit] dienas.
 ķermenis	noun	A1	health	Sports ir labs [ķermenim].
 acs	noun	A1	health	Viņai ir zilas [acis].
+konfekte	noun	A1	food	Vai gribi [konfekti]?
 auss	noun	A1	health	Man sāp [auss].
+četrdesmit	num	A1	basics	Līdz Rīgai ir [četrdesmit] kilometri.
 deguns	noun	A1	health	Bērnam tek [deguns].
 mute	noun	A1	health	Atveriet [muti], lūdzu.
 zobs	noun	A1	health	Man sāp [zobs].
+piecdesmit	num	A1	basics	Šī soma maksā [piecdesmit] eiro.
 mati	noun	A1	health	Viņai ir gari [mati].
 seja	noun	A1	health	Nomazgā [seju]!
 kāja	noun	A1	health	Viņam sāp [kāja].
+sešdesmit	num	A1	basics	Stundā ir [sešdesmit] minūtes.
 vēders	noun	A1	health	Bērnam sāp [vēders].
+violets	adj	A1	basics	Šīs puķes ir [violetas].
 mugura	noun	A1	health	Pēc darba sāp [mugura].
 sirds	noun	A1	health	[Sirds] sitas ātri.
+septiņdesmit	num	A1	basics	Vectēvam ir [septiņdesmit] gadu.
 pirksts	noun	A1	health	Viņš sagrieza [pirkstu].
 slimnīca	noun	A1	health	[Slimnīca] ir netālu.
 temperatūra	noun	A1	health	Bērnam ir [temperatūra].
+astoņdesmit	num	A1	basics	Grāmatā ir [astoņdesmit] lappuses.
 sāpēt	verb	A1	health	Man [sāp] galva.
 vesels	adj	A1	health	Visi ir [veseli].
+drēbes	noun	A1	clothes	Netīrās [drēbes] ir grozā.
 apģērbs	noun	A1	clothes	[Apģērbs] ir skapī.
+deviņdesmit	num	A1	basics	Viesnīcā ir [deviņdesmit] istabas.
 kleita	noun	A1	clothes	Kāda skaista [kleita]!
 krekls	noun	A1	clothes	Baltais [krekls] ir tīrs.
 džemperis	noun	A1	clothes	Ārā ir auksti, uzvelc [džemperi].
@@ -329,6 +382,7 @@ mētelis	noun	A1	clothes	Ziemā mēs valkājam [mēteli].
 cepure	noun	A1	clothes	Neaizmirsti [cepuri]!
 zābaki	noun	A1	clothes	Jaunie [zābaki] ir silti.
 zeķes	noun	A1	clothes	Kur ir manas [zeķes]?
+kundze	noun	A1	people	Kalniņas [kundze] ir mūsu skolotāja.
 svārki	noun	A1	clothes	[Svārki] ir pārāk īsi.
 džinsi	noun	A1	clothes	Šie [džinsi] ir ērti.
 soma	noun	A1	clothes	Mana [soma] ir smaga.
@@ -337,6 +391,7 @@ valkāt	verb	A1	clothes	Viņš [valkā] brilles.
 ēdiens	noun	A1	food	[Ēdiens] ir garšīgs.
 sula	noun	A1	food	Apelsīnu [sulu], lūdzu.
 alus	noun	A1	food	Vienu [alu], lūdzu.
+Ukraina	noun	A1	travel	Viņi ir no [Ukrainas].
 vīns	noun	A1	food	Glāzi [vīna], lūdzu.
 cukurs	noun	A1	food	Tēju bez [cukura].
 sāls	noun	A1	food	Padod, lūdzu, [sāli].
@@ -344,6 +399,7 @@ sviests	noun	A1	food	Maize ar [sviestu].
 siers	noun	A1	food	Latvijā ir garšīgs [siers].
 desa	noun	A1	food	Bērni ēd maizi ar [desu].
 vista	noun	A1	food	Vakariņās ir [vista].
+nav par ko	int	A1	communication	— Paldies! — [Nav par ko]!
 kartupelis	noun	A1	food	Latvieši bieži ēd [kartupeļus].
 rīsi	noun	A1	food	Vistu ar [rīsiem], lūdzu.
 zupa	noun	A1	food	[Zupa] ir karsta.
@@ -352,6 +408,7 @@ augļi	noun	A1	food	[Augļi] ir veselīgi.
 banāns	noun	A1	food	Bērns ēd [banānu].
 tomāts	noun	A1	food	[Tomāti] ir sarkani.
 gurķis	noun	A1	food	Salāti ar [gurķiem].
+visu labu	int	A1	communication	[Visu labu]! Tiksimies rīt.
 kūka	noun	A1	food	Dzimšanas dienas [kūka].
 saldējums	noun	A1	food	Bērni grib [saldējumu].
 garšīgs	adj	A1	food	Zupa ir ļoti [garšīga].
@@ -359,6 +416,7 @@ izsalcis	adj	A1	food	Bērni ir [izsalkuši].
 restorāns	noun	A1	food	Mēs vakariņojam [restorānā].
 kafejnīca	noun	A1	food	Tiekamies [kafejnīcā].
 ēdienkarte	noun	A1	food	Lūdzu, [ēdienkarti]!
+sviestmaize	noun	A1	food	Paņem [sviestmaizi] uz skolu.
 rēķins	noun	A1	food	[Rēķinu], lūdzu.
 glāze	noun	A1	food	[Glāzi] ūdens, lūdzu.
 krūze	noun	A1	food	[Krūze] kafijas no rīta.
@@ -367,6 +425,7 @@ nazis	noun	A1	food	[Nazis] ir ass.
 dakša	noun	A1	food	Man vajag [dakšu].
 karote	noun	A1	food	Zupu ēd ar [karoti].
 vannasistaba	noun	A1	home	[Vannasistaba] ir maza.
+atā	int	A1	communication	[Atā]! Līdz rītam!
 guļamistaba	noun	A1	home	[Guļamistabā] ir liela gulta.
 tualete	noun	A1	home	Kur ir [tualete]?
 stāvs	noun	A1	home	Mēs dzīvojam trešajā [stāvā].
@@ -413,6 +472,7 @@ minūte	noun	A1	time	Pagaidiet [minūti], lūdzu.
 mēnesis	noun	A1	time	Kurss ilgst trīs [mēnešus].
 pulkstenis	noun	A1	time	Cik ir [pulkstenis]?
 pirmdiena	noun	A1	time	[Pirmdienā] sākas darbs.
+krievu valoda	noun	A1	communication	Šī grāmata ir [krievu valodā].
 otrdiena	noun	A1	time	[Otrdienā] mums ir latviešu valoda.
 trešdiena	noun	A1	time	Tiekamies [trešdien].
 ceturtdiena	noun	A1	time	[Ceturtdien] ir koncerts.
@@ -498,6 +558,7 @@ patīkams	adj	A1	feelings	Viņam ir [patīkama] balss.
 smieties	verb	A1	feelings	Bērni [smejas].
 raudāt	verb	A1	feelings	Bērns [raud].
 priecāties	verb	A1	feelings	Mēs [priecājamies] jūs redzēt.
+fotogrāfija	noun	A1	leisure	Šajā [fotogrāfijā] ir mana ģimene.
 darīt	verb	A1	actions	Ko tu [dari]?
 taisīt	verb	A1	actions	Mamma [taisa] vakariņas.
 nākt	verb	A1	actions	[Nāc] šurp!
@@ -682,630 +743,952 @@ pagājušais	adj	A1	time	[Pagājušajā] gadā mēs bijām Itālijā.
 pēdējais	adj	A1	time	Šis ir [pēdējais] autobuss.
 vienīgais	adj	A1	basics	Tas ir [vienīgais] veikals ciemā.
 radinieki	noun	A2	people	Svētkos atbrauc visi [radinieki].
+kreisais	adj	A2	qualities	Man sāp [kreisā] roka.
 tante	noun	A2	people	Mana [tante] dzīvo Cēsīs.
 onkulis	noun	A2	people	[Onkulis] strādā par šoferi.
 brālēns	noun	A2	people	Mans [brālēns] mācās Rīgā.
+turēt	verb	A2	actions	[Turi] manu somu, lūdzu.
 māsīca	noun	A2	people	[Māsīca] precas vasarā.
 mazbērns	noun	A2	people	Vecvecāki gaida [mazbērnus].
 vecvecāki	noun	A2	people	[Vecvecāki] dzīvo laukos.
+šorti	noun	A2	clothes	Vasarā es valkāju [šortus].
 kāzas	noun	A2	people	[Kāzas] būs augustā.
 precēties	verb	A2	people	Viņi [precējās] pagājušajā gadā.
 precējies	adj	A2	people	Mans brālis ir [precējies].
+griesti	noun	A2	home	Istabā ir augsti [griesti].
 šķirties	verb	A2	people	Viņi [šķīrās] pirms gada.
 piedzimt	verb	A2	people	Viņš [piedzima] Daugavpilī.
 nomirt	verb	A2	people	Vectēvs [nomira] pagājušajā ziemā.
+čūska	noun	A2	nature	Mežā mēs redzējām [čūsku].
 dzīve	noun	A2	people	[Dzīve] laukos ir mierīga.
 bērnība	noun	A2	people	[Bērnībā] mēs dzīvojām pie jūras.
+sākums	noun	A2	basics	Filmas [sākums] ir garlaicīgs.
 jaunietis	noun	A2	people	[Jaunieši] spēlē basketbolu.
 pieaugušais	noun	A2	people	Biļete [pieaugušajiem] maksā piecus eiro.
 mazulis	noun	A2	people	[Mazulis] guļ.
+ievārījums	noun	A2	food	Vecmāmiņa vāra zemeņu [ievārījumu].
 viesis	noun	A2	people	Šovakar mums būs [viesi].
 ciemos	adv	A2	people	Svētdien mēs ejam [ciemos] pie draugiem.
 apciemot	verb	A2	people	Mēs bieži [apciemojam] vecākus.
+rotaļlaukums	noun	A2	city	Pagalmā ir jauns [rotaļlaukums].
 satikt	verb	A2	people	Vakar mēs [satikām] skolotāju.
 tikties	verb	A2	people	[Tiekamies] pie stacijas.
 iepazīstināt	verb	A2	people	[Iepazīstini] mani ar savu draugu.
+zvans	noun	A2	communication	Man jāatbild uz [zvanu].
 raksturs	noun	A2	qualities	Viņam ir labs [raksturs].
 laipns	adj	A2	qualities	Pārdevēja bija ļoti [laipna].
 draudzīgs	adj	A2	qualities	Kaimiņi ir [draudzīgi].
+klasesbiedrs	noun	A2	study	Mans [klasesbiedrs] labi zina matemātiku.
 jautrs	adj	A2	qualities	Viņa ir [jautra] meitene.
 gudrs	adj	A2	qualities	Tas ir [gudrs] suns.
 stulbs	adj	A2	qualities	Tas bija [stulbs] jautājums.
+divreiz	adv	A2	time	Es tīru zobus [divreiz] dienā.
 kautrīgs	adj	A2	qualities	Bērns ir [kautrīgs].
 slinks	adj	A2	qualities	Kaķis ir [slinks].
+atpakaļ	adv	A2	travel	Mēs ejam [atpakaļ] uz mājām.
 čakls	adj	A2	qualities	Viņš ir [čakls] strādnieks.
 stiprs	adj	A2	qualities	Viņš ir ļoti [stiprs].
 vājš	adj	A2	qualities	Pēc slimības viņš ir [vājš].
+trusis	noun	A2	nature	Mums ir balts [trusis].
 resns	adj	A2	qualities	Kaķis ir [resns].
 tievs	adj	A2	qualities	Viņš ir garš un [tievs].
 skaļš	adj	A2	qualities	Mūzika ir pārāk [skaļa].
+zobu pasta	noun	A2	health	Kur ir [zobu pasta]?
 skaļi	adv	A2	qualities	Nerunā tik [skaļi]!
 klusi	adv	A2	qualities	Bērns guļ, runājiet [klusi].
 mīksts	adj	A2	qualities	Dīvāns ir [mīksts].
+deja	noun	A2	leisure	Šī [deja] ir ļoti ātra.
 ciets	adj	A2	qualities	Maize ir [cieta].
 slapjš	adj	A2	qualities	Mati ir [slapji].
 sauss	adj	A2	qualities	Veļa jau ir [sausa].
+labais	adj	A2	qualities	Viņš raksta ar [labo] roku.
 ass	adj	A2	qualities	Uzmanies, nazis ir [ass]!
 apaļš	adj	A2	qualities	Galds ir [apaļš].
+beigas	noun	A2	basics	Grāmatas [beigas] ir skumjas.
 dziļš	adj	A2	nature	Ezers ir [dziļš].
 vecāks	adj	A2	qualities	Mans brālis ir [vecāks] par mani.
 jaunāks	adj	A2	qualities	Māsa ir divus gadus [jaunāka].
+šķiņķis	noun	A2	food	Es gribu maizi ar [šķiņķi].
 labāks	adj	A2	qualities	Šis variants ir [labāks].
 sliktāks	adj	A2	qualities	Laiks kļūst [sliktāks].
 lielāks	adj	A2	qualities	Mums vajag [lielāku] dzīvokli.
+balss	noun	A2	people	Viņai ir skaista [balss].
 mazāks	adj	A2	qualities	Šis koferis ir [mazāks].
 vairāk	adv	A2	basics	Man vajag [vairāk] laika.
 mazāk	adv	A2	basics	Ēd [mazāk] saldumu!
+maks	noun	A2	shopping	Mans [maks] ir mājās.
 visvairāk	adv	A2	basics	Man [visvairāk] patīk vasara.
 darbinieks	noun	A2	work	Firmā strādā simts [darbinieku].
 darba devējs	noun	A2	work	[Darba devējs] maksā algu.
+baseins	noun	A2	city	Otrdienās mēs ejam uz [baseinu].
 uzņēmums	noun	A2	work	Viņa strādā lielā [uzņēmumā].
 vadītājs	noun	A2	work	Nodaļas [vadītājs] ir atvaļinājumā.
 nodaļa	noun	A2	work	Es strādāju pārdošanas [nodaļā].
+aizvakar	adv	A2	time	Mēs atgriezāmies [aizvakar].
 amats	noun	A2	work	Viņam ir jauns [amats].
 pienākums	noun	A2	work	Kādi ir jūsu [pienākumi]?
+pīle	noun	A2	nature	Ezerā peld [pīles].
 uzdevums	noun	A2	work	Šodien man ir grūts [uzdevums].
 projekts	noun	A2	work	[Projekts] beigsies maijā.
 līgums	noun	A2	work	Lūdzu, parakstiet [līgumu].
+lēkt	verb	A2	actions	Kaķis [lec] uz galda.
 pieteikums	noun	A2	work	Iesniedziet [pieteikumu] līdz piektdienai.
 vakance	noun	A2	work	Šajā firmā ir [vakance].
 CV	noun	A2	work	Nosūtiet savu [CV].
+saulesbrilles	noun	A2	clothes	Neaizmirsti [saulesbrilles]!
 darba intervija	noun	A2	work	Rīt man ir [darba intervija].
 pilna slodze	noun	A2	work	Viņš strādā uz [pilnu slodzi].
 nepilna slodze	noun	A2	work	Studenti bieži strādā uz [nepilnu slodzi].
+vidus	noun	A2	basics	Galds stāv istabas [vidū].
 bezdarbs	noun	A2	work	[Bezdarbs] samazinās.
 pensija	noun	A2	work	Vectēvs ir [pensijā].
 nopelnīt	verb	A2	work	Cik viņš [nopelna] mēnesī?
+vīnogas	noun	A2	food	Nopērc baltās [vīnogas].
 pelnīt	verb	A2	work	Mēs [pelnām] naudu ceļojumam.
 strādnieks	noun	A2	work	[Strādnieki] būvē māju.
+slimot	verb	A2	health	Viņa [slimo] un nav darbā.
 celtnieks	noun	A2	work	Viņš ir [celtnieks].
 jurists	noun	A2	work	Mums vajag [juristu].
 grāmatvedis	noun	A2	work	[Grāmatvedis] aprēķina algas.
+lelle	noun	A2	leisure	Meitenei ir jauna [lelle].
 programmētājs	noun	A2	work	Viņš ir [programmētājs].
 dizainers	noun	A2	work	[Dizainers] zīmē jaunu logo.
 frizieris	noun	A2	work	Rīt man jāiet pie [friziera].
+tuvs	adj	A2	qualities	Viņš ir mans [tuvs] draugs.
 zobārsts	noun	A2	health	[Zobārsts] ir ļoti labs.
 viesmīlis	noun	A2	work	[Viesmīlis] nes ēdienkarti.
 zemnieks	noun	A2	work	[Zemnieks] audzē kartupeļus.
+panna	noun	A2	home	Cep olas uz [pannas].
 pārtraukums	noun	A2	work	Pēc stundas būs [pārtraukums].
 plāns	noun	A2	work	Kāds ir [plāns] rītdienai?
 plānot	verb	A2	work	Mēs [plānojam] ceļojumu.
+bite	noun	A2	nature	[Bites] lido no zieda uz ziedu.
 organizēt	verb	A2	work	Kurš [organizē] ballīti?
 pabeigt	verb	A2	work	Mēs [pabeidzām] projektu laikā.
+sols	noun	A2	city	Mēs sēdējām parkā uz [sola].
 turpināt	verb	A2	work	[Turpināsim] rīt.
 kavēties	verb	A2	work	Atvainojiet, es [kavējos].
 dokuments	noun	A2	work	Kur ir mani [dokumenti]?
+agrs	adj	A2	time	Mums ir [agrs] lidojums.
 paraksts	noun	A2	work	Šeit vajag jūsu [parakstu].
 parakstīt	verb	A2	work	[Parakstiet] šeit, lūdzu.
 aizpildīt	verb	A2	work	[Aizpildiet] šo veidlapu.
+mala	noun	A2	basics	Ceļa [malā] aug puķes.
 veidlapa	noun	A2	work	[Veidlapa] ir mājaslapā.
 printeris	noun	A2	tech	[Printeris] nestrādā.
 izdrukāt	verb	A2	tech	Lūdzu, [izdrukājiet] biļeti.
+zirņi	noun	A2	food	Ziemassvētkos latvieši ēd pelēkos [zirņus].
 fails	noun	A2	tech	Nosūti man [failu].
 saglabāt	verb	A2	tech	Neaizmirsti [saglabāt] failu.
 lejupielādēt	verb	A2	tech	[Lejupielādējiet] lietotni.
+kaķēns	noun	A2	nature	Mūsu kaķenei ir četri [kaķēni].
 lietotne	noun	A2	tech	Šī [lietotne] palīdz mācīties.
 ekrāns	noun	A2	tech	Telefona [ekrāns] ir saplīsis.
 tastatūra	noun	A2	tech	[Tastatūrā] trūkst burta.
+krist	verb	A2	actions	Rudenī [krīt] lapas.
 pele	noun	A2	tech	Datora [pele] nestrādā.
 lādētājs	noun	A2	tech	Vai tev ir [lādētājs]?
+netālu	adv	A2	city	Veikals ir [netālu] no mājas.
 uzlādēt	verb	A2	tech	Man [jāuzlādē] telefons.
 ieslēgt	verb	A2	tech	[Ieslēdz] datoru.
 izslēgt	verb	A2	tech	[Izslēdziet] telefonus, lūdzu.
+kedas	noun	A2	clothes	Šīs [kedas] ir ļoti ērtas.
 tīkls	noun	A2	tech	Šeit nav [tīkla].
 slimība	noun	A2	health	Gripa ir bīstama [slimība].
 saslimt	verb	A2	health	Bērns [saslima] ar gripu.
+palīgā	int	A2	communication	[Palīgā]! Zaglis!
 klepus	noun	A2	health	Viņam ir stiprs [klepus].
 iesnas	noun	A2	health	Man ir [iesnas].
 gripa	noun	A2	health	Ziemā daudzi slimo ar [gripu].
+miegains	adj	A2	feelings	Bērns ir [miegains].
 saaukstēšanās	noun	A2	health	Tā ir tikai [saaukstēšanās].
 drudzis	noun	A2	health	Bērnam ir [drudzis].
 tablete	noun	A2	health	Iedzeriet vienu [tableti].
+slāpt	verb	A2	health	Man ļoti [slāpst].
 recepte	noun	A2	health	Šīm zālēm vajag [recepti].
 pacients	noun	A2	health	Ārsts pieņem [pacientus] no rīta.
+māksla	noun	A2	leisure	Mani interesē [māksla].
 ātrā palīdzība	noun	A2	health	Zvaniet [ātrajai palīdzībai]!
 poliklīnika	noun	A2	health	[Poliklīnika] ir atvērta līdz astoņiem.
 ievainot	verb	A2	health	Viņš [ievainoja] roku.
+tāls	adj	A2	qualities	Līdz mājām ir [tāls] ceļš.
 salauzt	verb	A2	health	Zēns [salauza] kāju.
 asinis	noun	A2	health	Jāpārbauda [asinis].
 kakls	noun	A2	health	Man sāp [kakls].
+izrunāt	verb	A2	study	Kā [izrunāt] šo vārdu?
 plecs	noun	A2	health	Viņam sāp [plecs].
 celis	noun	A2	health	Bērns nokrita un sasita [celi].
 pēda	noun	A2	health	[Pēdas] sāp pēc pastaigas.
+vēls	adj	A2	time	Ir jau [vēls] vakars.
 lūpa	noun	A2	health	Ziemā [lūpas] ir sausas.
 āda	noun	A2	health	Saulē jāsargā [āda].
 svars	noun	A2	health	Kāds ir jūsu [svars]?
+uz priekšu	adv	A2	travel	Ejiet [uz priekšu] un tad pa kreisi.
 miegs	noun	A2	health	[Miegs] ir svarīgs veselībai.
 veselība	noun	A2	health	Kā ar [veselību]?
+kucēns	noun	A2	nature	Mūsu [kucēnam] ir trīs mēneši.
 izskatīties	verb	A2	health	Jūs [izskatāties] labi.
 sportot	verb	A2	health	Mēs [sportojam] trīs reizes nedēļā.
 trenēties	verb	A2	health	Viņš [trenējas] sporta zālē.
+nekā	conj	A2	basics	Rīga ir lielāka [nekā] Liepāja.
 sporta zāle	noun	A2	health	[Sporta zāle] ir atvērta visu nakti.
 diēta	noun	A2	health	Viņa ievēro [diētu].
 mājoklis	noun	A2	home	[Mājoklis] Rīgā ir dārgs.
+pankūka	noun	A2	food	Svētdienās tētis cep [pankūkas].
 īrēt	verb	A2	home	Mēs [īrējam] dzīvokli centrā.
 izīrēt	verb	A2	home	Viņi [izīrē] istabu studentam.
 saimnieks	noun	A2	home	Dzīvokļa [saimnieks] ir laipns.
+pretī	prep	A2	city	Banka ir [pretī] stacijai.
 dzīvojamā istaba	noun	A2	home	[Dzīvojamā istabā] ir liels logs.
 gaitenis	noun	A2	home	Kurpes ir [gaitenī].
 kāpnes	noun	A2	home	Lifts nestrādā, ejiet pa [kāpnēm].
+Ziemassvētki	noun	A2	time	Priecīgus [Ziemassvētkus]!
 jumts	noun	A2	home	[Jumts] ir jālabo.
 pagalms	noun	A2	home	Bērni spēlējas [pagalmā].
 garāža	noun	A2	home	Mašīna ir [garāžā].
+tējkanna	noun	A2	home	Ieslēdz [tējkannu], lūdzu.
 apkure	noun	A2	home	[Apkure] sākas oktobrī.
 elektrība	noun	A2	home	Rēķins par [elektrību] ir liels.
+egle	noun	A2	nature	Ziemassvētkos mēs rotājam [egli].
 krāns	noun	A2	home	[Krāns] tek.
 duša	noun	A2	home	Es eju [dušā].
 vanna	noun	A2	home	Bērns sēž [vannā].
+galvassāpes	noun	A2	health	Man ir stipras [galvassāpes].
 spogulis	noun	A2	home	[Spogulis] ir vannasistabā.
 dvielis	noun	A2	home	Paņem tīru [dvieli].
 ziepes	noun	A2	home	Mazgā rokas ar [ziepēm].
+peldēties	verb	A2	leisure	Vasarā mēs [peldamies] jūrā.
 plīts	noun	A2	home	Zupa ir uz [plīts].
 cepeškrāsns	noun	A2	home	Kūka ir [cepeškrāsnī].
 veļas mašīna	noun	A2	home	[Veļas mašīna] ir vannasistabā.
+vienāds	adj	A2	qualities	Mums ir [vienādas] somas.
 trauki	noun	A2	home	Kurš mazgās [traukus]?
 veļa	noun	A2	home	[Veļa] žūst uz balkona.
 paklājs	noun	A2	home	Uz grīdas ir [paklājs].
+tāds	pron	A2	basics	Man arī ir [tāda] soma.
 plaukts	noun	A2	home	Grāmatas ir [plauktā].
 spilvens	noun	A2	home	[Spilvens] ir mīksts.
+torte	noun	A2	food	Mamma cep dzimšanas dienas [torti].
 sega	noun	A2	home	Ziemā mums vajag siltu [segu].
 mēbeles	noun	A2	home	Mēs pērkam jaunas [mēbeles].
 atkritumi	noun	A2	home	Iznes [atkritumus], lūdzu.
+celt	verb	A2	actions	Šeit [ceļ] jaunu māju.
 kārtība	noun	A2	home	Istabā ir [kārtība].
 sakārtot	verb	A2	home	[Sakārto] savu istabu!
 gludināt	verb	A2	home	Viņš [gludina] kreklu.
+mugursoma	noun	A2	clothes	Ieliec ūdeni [mugursomā].
 salabot	verb	A2	home	Vai vari [salabot] krānu?
 salūzt	verb	A2	home	Veļas mašīna [salūza].
 pircējs	noun	A2	shopping	Veikalā ir daudz [pircēju].
+grāds	noun	A2	nature	Ārā ir divdesmit [grādu].
 prece	noun	A2	shopping	Šī [prece] ir izpārdota.
 akcija	noun	A2	shopping	Šonedēļ ir [akcija] uz kafiju.
 izpārdošana	noun	A2	shopping	Janvārī ir [izpārdošanas].
+ieeja	noun	A2	city	Kur ir [ieeja] muzejā?
 apmainīt	verb	A2	shopping	Vai varu [apmainīt] šo kreklu?
 atgriezt	verb	A2	shopping	Preci var [atgriezt] četrpadsmit dienu laikā.
+Jaunais gads	noun	A2	time	Laimīgu [Jauno gadu]!
 uzlaikot	verb	A2	shopping	Vai drīkst [uzlaikot] šīs bikses?
 pielaikošanas kabīne	noun	A2	shopping	[Pielaikošanas kabīne] ir tur.
 pasūtīt	verb	A2	shopping	Mēs [pasūtījām] picu.
+otrs	pron	A2	basics	Kur ir [otra] zeķe?
 pasūtījums	noun	A2	shopping	Jūsu [pasūtījums] ir gatavs.
 piegāde	noun	A2	shopping	[Piegāde] ir bez maksas.
 pakomāts	noun	A2	shopping	Paka ir [pakomātā].
+sajaukt	verb	A2	food	[Sajauc] olas ar cukuru.
 paka	noun	A2	shopping	Es gaidu [paku] no Ukrainas.
 bez maksas	adv	A2	shopping	Ieeja muzejā ir [bez maksas].
 kvalitāte	noun	A2	shopping	Šai jakai ir laba [kvalitāte].
+pazīt	verb	A2	people	Vai tu [pazīsti] manu brāli?
 iepakojums	noun	A2	shopping	[Iepakojums] ir no papīra.
 pudele	noun	A2	food	[Pudeli] ūdens, lūdzu.
 bundža	noun	A2	food	[Bundža] zirņu.
+bezmaksas	adj	A2	shopping	Šī ir [bezmaksas] autostāvvieta.
 paciņa	noun	A2	food	[Paciņa] sviesta.
 milti	noun	A2	food	Kūkai vajag [miltus] un olas.
 eļļa	noun	A2	food	Pievieno nedaudz [eļļas].
+pierakstīties	verb	A2	health	Kā var [pierakstīties] pie ārsta?
 pipari	noun	A2	food	Sāls un [pipari].
 sīpols	noun	A2	food	Sagriez [sīpolu].
+interesēt	verb	A2	leisure	Viņu [interesē] vēsture.
 ķiploks	noun	A2	food	Zupā ir [ķiploks].
 burkāns	noun	A2	food	Zaķis ēd [burkānu].
 kāposti	noun	A2	food	Skābi [kāposti] ir garšīgi.
+viegli	adv	A2	qualities	Šo vārdu ir [viegli] izrunāt.
 bietes	noun	A2	food	Boršam vajag [bietes].
 sēnes	noun	A2	food	Rudenī mēs lasām [sēnes].
 ogas	noun	A2	food	Mežā ir daudz [ogu].
+spīdēt	verb	A2	nature	Šodien [spīd] saule.
 zemenes	noun	A2	food	Jūnijā ir [zemenes].
 citrons	noun	A2	food	Tēja ar [citronu].
 bumbieris	noun	A2	food	[Bumbieris] ir salds.
+izeja	noun	A2	city	[Izeja] ir pa kreisi.
 apelsīns	noun	A2	food	[Apelsīnu] sula.
 cūkgaļa	noun	A2	food	Latvieši bieži ēd [cūkgaļu].
 liellopu gaļa	noun	A2	food	[Liellopu gaļa] ir dārgāka.
+uzmanību	int	A2	communication	[Uzmanību], durvis aizveras!
 biezpiens	noun	A2	food	[Biezpiens] ar krējumu.
 krējums	noun	A2	food	Zupa ar [krējumu].
+mācību grāmata	noun	A2	study	Atveriet [mācību grāmatu].
 kefīrs	noun	A2	food	[Kefīrs] ir veselīgs.
 jogurts	noun	A2	food	Bērns ēd [jogurtu].
 putra	noun	A2	food	Brokastīs ir auzu [putra].
+laikā	prep	A2	time	Filmas [laikā] nedrīkst runāt.
 pankūkas	noun	A2	food	Svētdien mēs cepam [pankūkas].
 pīrāgs	noun	A2	food	Speķa [pīrāgi] ir latviešu ēdiens.
 saldumi	noun	A2	food	Bērni mīl [saldumus].
+prom	adv	A2	travel	Kaķis aizskrēja [prom].
 šokolāde	noun	A2	food	Latvijas [šokolāde] ir garšīga.
 cepums	noun	A2	food	Kafija ar [cepumu].
 uzkoda	noun	A2	food	Ko ņemsim [uzkodām]?
+daži	pron	A2	basics	Uz galda ir [daži] āboli.
 deserts	noun	A2	food	[Desertā] ir saldējums.
 skābs	adj	A2	food	Citrons ir [skābs].
 rūgts	adj	A2	food	Kafija ir [rūgta].
+griezt	verb	A2	food	[Griez] maizi plānās šķēlēs.
 sāļš	adj	A2	food	Zupa ir pārāk [sāļa].
 veģetārietis	noun	A2	food	Viņš ir [veģetārietis].
+koka	adj	A2	home	Istabā ir [koka] galds.
 dzēriens	noun	A2	food	Kādus [dzērienus] jūs vēlaties?
 dzeramnauda	noun	A2	food	Mēs atstājām [dzeramnaudu].
 rezervēt	verb	A2	travel	Mēs [rezervējām] galdiņu.
+dzīvs	adj	A2	nature	Zivs vēl ir [dzīva].
 galdiņš	noun	A2	food	[Galdiņu] diviem, lūdzu.
 nogaršot	verb	A2	food	[Nogaršo] šo zupu!
 sagriezt	verb	A2	food	[Sagriez] maizi.
+parādīt	verb	A2	actions	Lūdzu, [parādiet] pasi.
 pievienot	verb	A2	food	[Pievieno] sāli.
 satiksme	noun	A2	city	Rīgā ir intensīva [satiksme].
 sabiedriskais transports	noun	A2	city	Mēs braucam ar [sabiedrisko transportu].
+derēt	verb	A2	clothes	Šīs kurpes man [der].
 trolejbuss	noun	A2	city	[Trolejbuss] iet līdz centram.
 mikroautobuss	noun	A2	city	[Mikroautobuss] brauc ātrāk.
 kontrolieris	noun	A2	city	[Kontrolieris] pārbauda biļetes.
+saaukstēties	verb	A2	health	Uzvelc cepuri, citādi [saaukstēsies].
 e-talons	noun	A2	city	Mēs nopirkām [e-talonu] uz mēnesi.
 iekāpt	verb	A2	city	[Iekāpiet] pa priekšējām durvīm.
 izkāpt	verb	A2	city	Mēs [izkāpjam] nākamajā pieturā.
+nodarboties	verb	A2	leisure	Vai tu [nodarbojies] ar sportu?
 pārsēsties	verb	A2	city	Centrā [jāpārsēžas] tramvajā.
 nokavēt	verb	A2	travel	Mēs [nokavējām] vilcienu.
+grūti	adv	A2	qualities	Agri celties ir [grūti].
 paspēt	verb	A2	travel	Mēs [paspējām] uz pēdējo autobusu.
 autoosta	noun	A2	travel	[Autoosta] ir blakus tirgum.
 osta	noun	A2	travel	Prāmis atiet no [ostas].
+aizliegts	adj	A2	city	Šeit smēķēt ir [aizliegts].
 prāmis	noun	A2	travel	Ar [prāmi] uz Stokholmu.
 atiešana	noun	A2	travel	[Atiešana] pulksten desmitos.
 ierašanās	noun	A2	travel	[Ierašanās] Tallinā pulksten divos.
+kādreiz	adv	A2	time	[Kādreiz] šeit bija skola.
 saraksts	noun	A2	travel	Autobusu [saraksts] ir mainījies.
 perons	noun	A2	travel	Vilciens atiet no otrā [perona].
 vagons	noun	A2	travel	Mūsu vietas ir trešajā [vagonā].
+laikam	adv	A2	basics	Rīt [laikam] līs lietus.
 bagāža	noun	A2	travel	[Bagāža] sver divdesmit kilogramus.
 rokas bagāža	noun	A2	travel	[Rokas bagāža] ir bez maksas.
 reģistrēties	verb	A2	travel	[Reģistrējieties] lidojumam tiešsaistē.
+cepts	adj	A2	food	Man garšo [cepti] kartupeļi.
 lidojums	noun	A2	travel	[Lidojums] kavējas.
 nolaisties	verb	A2	travel	Lidmašīna [nolaidās] Rīgā.
+smaržot	verb	A2	nature	Svaiga maize labi [smaržo].
 robeža	noun	A2	travel	Uz [robežas] pārbauda pases.
 vīza	noun	A2	travel	Vai jums vajag [vīzu]?
 ekskursija	noun	A2	travel	Rīt mums ir [ekskursija] pa Vecrīgu.
+salvete	noun	A2	food	Iedod man [salveti], lūdzu.
 gids	noun	A2	travel	[Gids] runā krieviski.
+saulriets	noun	A2	nature	Mēs skatījāmies [saulrietu] pie jūras.
 apskatīt	verb	A2	travel	Mēs [apskatījām] pilsētu.
+pagrabs	noun	A2	home	Velosipēdi stāv [pagrabā].
 apskates objekts	noun	A2	travel	Brīvības piemineklis ir populārs [apskates objekts].
 piemineklis	noun	A2	city	[Piemineklis] ir parka centrā.
+uzvarētājs	noun	A2	leisure	[Uzvarētājs] saņems balvu.
 pils	noun	A2	travel	Rundāles [pils] ir ļoti skaista.
+nūdeles	noun	A2	food	Vistas zupā ir [nūdeles].
 kalns	noun	A2	nature	Latvijā nav augstu [kalnu].
 telts	noun	A2	leisure	Mēs guļam [teltī].
+kinoteātris	noun	A2	city	Jaunais [kinoteātris] ir centrā.
 suvenīrs	noun	A2	travel	Mēs nopirkām [suvenīrus].
+šampūns	noun	A2	health	Mājās nav [šampūna].
 rajons	noun	A2	city	Šis ir kluss [rajons].
+Lietuva	noun	A2	travel	Viļņa ir [Lietuvas] galvaspilsēta.
 apkaime	noun	A2	city	Mūsu [apkaimē] ir daudz parku.
 galvaspilsēta	noun	A2	city	Rīga ir Latvijas [galvaspilsēta].
+blūze	noun	A2	clothes	Viņai mugurā ir balta [blūze].
 ciems	noun	A2	city	Viņi dzīvo mazā [ciemā].
+lauva	noun	A2	nature	[Lauva] dzīvo Āfrikā.
 iedzīvotājs	noun	A2	city	Rīgā ir apmēram sešsimt tūkstoši [iedzīvotāju].
 ietve	noun	A2	city	Ejiet pa [ietvi].
+aplis	noun	A2	basics	Bērni sēž [aplī].
 gājēju pāreja	noun	A2	city	Pārejiet ielu pa [gājēju pāreju].
+mazdēls	noun	A2	people	Vecmāmiņa gaida [mazdēlu].
 luksofors	noun	A2	city	Pie [luksofora] pagriezieties pa kreisi.
+hamburgers	noun	A2	food	Viņš ēd [hamburgeru].
 stūris	noun	A2	city	Kafejnīca ir uz [stūra].
 stāvvieta	noun	A2	city	[Stāvvieta] ir pie veikala.
+žogs	noun	A2	home	Ap māju ir balts [žogs].
 degvielas uzpildes stacija	noun	A2	city	Mums vajag [degvielas uzpildes staciju].
+pusnakts	noun	A2	time	Vilciens atiet [pusnaktī].
 benzīns	noun	A2	city	[Benzīns] kļūst dārgāks.
 vadīt	verb	A2	city	Viņa [vada] mašīnu labi.
+aktrise	noun	A2	leisure	Šī [aktrise] spēlē teātrī.
 vadītāja apliecība	noun	A2	city	Vai jums ir [vadītāja apliecība]?
+frī kartupeļi	noun	A2	food	Vienu porciju [frī kartupeļu], lūdzu.
 pagriezties	verb	A2	city	[Pagriezieties] pa labi.
+izbaudīt	verb	A2	feelings	[Izbaudi] brīvdienas!
 šķērsot	verb	A2	city	[Šķērsojiet] tiltu.
 pazust	verb	A2	city	Mūsu kaķis [pazuda].
+tīģeris	noun	A2	nature	[Tīģeris] ir liels un ātrs.
 apmaldīties	verb	A2	city	Mēs [apmaldījāmies] vecpilsētā.
+kasieris	noun	A2	shopping	[Kasieris] iedeva mums čeku.
 sajūta	noun	A2	feelings	Tā ir patīkama [sajūta].
 jūtas	noun	A2	feelings	Viņš neslēpj savas [jūtas].
+attēls	noun	A2	study	Kas ir redzams [attēlā]?
 bailes	noun	A2	feelings	Bērnam ir [bailes] no tumsas.
+izdzēst	verb	A2	tech	Lūdzu, [izdzēs] šo failu.
 baidīties	verb	A2	feelings	[Nebaidies], suns nekož.
 uztraukties	verb	A2	feelings	[Neuztraucies], viss būs labi.
+kukurūza	noun	A2	food	Salātos ir [kukurūza].
 dusmoties	verb	A2	feelings	[Nedusmojies] uz mani.
+izlietne	noun	A2	home	Netīrie trauki ir [izlietnē].
 garlaikoties	verb	A2	feelings	Bērni [garlaikojas] mājās.
+tornis	noun	A2	city	No [torņa] var redzēt visu pilsētu.
 ilgoties	verb	A2	feelings	Mēs [ilgojamies] pēc mājām.
 cerēt	verb	A2	feelings	[Ceru], ka rīt būs saulains.
+uz veselību	int	A2	communication	— Apčī! — [Uz veselību]!
 cerība	noun	A2	feelings	Vienmēr ir [cerība].
+klepot	verb	A2	health	Bērns visu nakti [klepo].
 sapnis	noun	A2	feelings	Mans [sapnis] ir redzēt Japānu.
 sapņot	verb	A2	feelings	Mēs [sapņojam] par savu māju.
+zilonis	noun	A2	nature	[Ziloņi] dzer daudz ūdens.
 pārsteigums	noun	A2	feelings	Tas ir [pārsteigums]!
+Igaunija	noun	A2	travel	Tallina ir [Igaunijas] galvaspilsēta.
 kauns	noun	A2	feelings	Kāds [kauns]!
+ķirsis	noun	A2	food	[Ķirši] jau ir sarkani.
 lepns	adj	A2	feelings	Vecāki ir [lepni] par dēlu.
 nervozs	adj	A2	feelings	Pirms eksāmena visi ir [nervozi].
+mūziķis	noun	A2	leisure	Viņas brālis ir [mūziķis].
 vientuļš	adj	A2	feelings	Vecais kaimiņš ir [vientuļš].
+sandales	noun	A2	clothes	Paņem līdzi [sandales].
 apmierināts	adj	A2	feelings	Klients ir [apmierināts].
 pārsteigts	adj	A2	feelings	Visi bija [pārsteigti].
+katls	noun	A2	home	Zupa vārās lielā [katlā].
 izbijies	adj	A2	feelings	Bērns ir [izbijies].
+lasis	noun	A2	food	Vakariņās mēs cepam [lasi].
 noskaņojums	noun	A2	feelings	Šodien ir labs [noskaņojums].
+pērtiķis	noun	A2	nature	[Pērtiķis] ēd banānu.
 smaids	noun	A2	feelings	Viņai ir skaists [smaids].
 smaidīt	verb	A2	feelings	Bērns [smaida].
+caurums	noun	A2	basics	Zeķē ir [caurums].
 ienīst	verb	A2	feelings	Kaķis [ienīst] ūdeni.
+mazmeita	noun	A2	people	Viņiem ir maza [mazmeita].
 uzticēties	verb	A2	feelings	Mēs [uzticamies] saviem draugiem.
 strīdēties	verb	A2	feelings	Bērni [strīdas] par rotaļlietu.
+traks	adj	A2	qualities	Tā ir [traka] ideja!
 strīds	noun	A2	feelings	Tas bija mazs [strīds].
+sekretāre	noun	A2	work	[Sekretāre] atbild uz zvaniem.
 piedot	verb	A2	feelings	[Piedod] man!
+persiks	noun	A2	food	Šis [persiks] ir ļoti salds.
 apsolīt	verb	A2	communication	Viņš [apsolīja] atnākt.
 solījums	noun	A2	communication	Viņš turēja [solījumu].
+teniss	noun	A2	leisure	Vai tu spēlē [tenisu]?
 stāstīt	verb	A2	communication	Vecmāmiņa [stāsta] pasaku.
+zirneklis	noun	A2	nature	Viņa baidās no [zirnekļiem].
 stāsts	noun	A2	communication	Tas ir interesants [stāsts].
 aprakstīt	verb	A2	communication	[Aprakstiet] savu dzīvokli.
+stadions	noun	A2	city	Spēle notiek [stadionā].
 lūgt	verb	A2	communication	Viņš [lūdz] palīdzību.
+salt	verb	A2	health	Man [salst] rokas.
 lūgums	noun	A2	communication	Man ir [lūgums].
 atļaut	verb	A2	communication	Vecāki [atļāva] iet uz ballīti.
+bļoda	noun	A2	home	Salāti ir lielajā [bļodā].
 aizliegt	verb	A2	communication	Smēķēt ir [aizliegts].
+pārslas	noun	A2	food	Bērni ēd [pārslas] ar pienu.
 drīkstēt	verb	A2	communication	Vai [drīkst] ienākt?
+kalendārs	noun	A2	time	Ieraksti sapulci [kalendārā].
 piedāvāt	verb	A2	communication	Mēs [piedāvājam] palīdzību.
 piedāvājums	noun	A2	communication	Paldies par [piedāvājumu].
+Polija	noun	A2	travel	Vasarā mēs bijām [Polijā].
 uzaicināt	verb	A2	communication	Viņi mūs [uzaicināja] uz kāzām.
+tauriņš	noun	A2	nature	Uz zieda sēž [tauriņš].
 ielūgums	noun	A2	communication	Paldies par [ielūgumu]!
 atteikt	verb	A2	communication	Diemžēl man [jāatsaka].
+pupiņas	noun	A2	food	Zupā ir baltās [pupiņas].
 sarunāties	verb	A2	communication	Mēs ilgi [sarunājāmies].
+svece	noun	A2	home	Uz tortes ir desmit [sveces].
 čatot	verb	A2	communication	Jaunieši [čato] visu vakaru.
+skriešana	noun	A2	leisure	[Skriešana] ir labs sporta veids.
 īsziņa	noun	A2	communication	Mēs saņēmām [īsziņu].
 piezvanīt	verb	A2	communication	[Piezvani], kad atbrauksi.
+čības	noun	A2	clothes	Mājās es staigāju [čībās].
 skaidrs	adj	A2	communication	Viss ir [skaidrs].
+limonāde	noun	A2	food	Divas [limonādes], lūdzu.
 saprotams	adj	A2	communication	Paskaidrojums ir [saprotams].
 uzzināt	verb	A2	communication	Kā jūs to [uzzinājāt]?
+satraukts	adj	A2	feelings	Mamma ir ļoti [satraukta].
 mācības	noun	A2	study	[Mācības] sākas septembrī.
+vāvere	noun	A2	nature	Parkā dzīvo [vāveres].
 priekšmets	noun	A2	study	Mans mīļākais [priekšmets] ir vēsture.
+kredītkarte	noun	A2	shopping	Vai var maksāt ar [kredītkarti]?
 matemātika	noun	A2	study	[Matemātika] man padodas.
 vēsture	noun	A2	study	Latvijas [vēsture] ir interesanta.
+tāfele	noun	A2	study	Skolotāja raksta uz [tāfeles].
 ģeogrāfija	noun	A2	study	[Ģeogrāfijas] stundā mēs strādājam ar karti.
+baterija	noun	A2	tech	Pultij vajag jaunas [baterijas].
 bioloģija	noun	A2	study	[Bioloģija] ir par dzīvo dabu.
 fizika	noun	A2	study	[Fizika] ir grūta.
+maiznīca	noun	A2	city	[Maiznīcā] vienmēr ir svaiga maize.
 ķīmija	noun	A2	study	[Ķīmijas] stunda ir laboratorijā.
+zobu sāpes	noun	A2	health	Šīs tabletes palīdz pret [zobu sāpēm].
 literatūra	noun	A2	study	Latviešu [literatūra] ir bagāta.
+arbūzs	noun	A2	food	Nopērc lielu [arbūzu]!
 gramatika	noun	A2	study	Latviešu [gramatika] nav viegla.
 izruna	noun	A2	study	Jums ir laba [izruna].
+grozs	noun	A2	home	Āboli ir [grozā].
 kļūda	noun	A2	study	Tekstā ir divas [kļūdas].
+līnija	noun	A2	basics	Uzzīmē taisnu [līniju].
 kļūdīties	verb	A2	study	Visi [kļūdās].
 tests	noun	A2	study	Rīt mums būs [tests].
+dvīņi	noun	A2	people	Mūsu kaimiņiem ir [dvīņi].
 atzīme	noun	A2	study	Viņš saņēma labu [atzīmi].
+peldēšana	noun	A2	leisure	Viņai patīk [peldēšana].
 nokārtot	verb	A2	study	Mēs [nokārtojām] eksāmenu.
 skolotāja	noun	A2	study	[Skolotāja] ir ļoti laipna.
+ezis	noun	A2	nature	Dārzā mēs redzējām [ezi].
 pasniedzējs	noun	A2	study	[Pasniedzējs] runā lēni.
+rieksts	noun	A2	food	Vāverei garšo [rieksti].
 lekcija	noun	A2	study	[Lekcija] sākas desmitos.
+Vācija	noun	A2	travel	Viņa strādā [Vācijā].
 bērnudārzs	noun	A2	study	Bērns iet [bērnudārzā].
 diploms	noun	A2	study	Viņa saņēma [diplomu].
+paprika	noun	A2	food	Salātos ir sarkanā [paprika].
 iemācīties	verb	A2	study	Mēs [iemācījāmies] dziesmu.
+atkritumu spainis	noun	A2	home	Izmet to [atkritumu spainī].
 izskaidrot	verb	A2	study	Skolotājs [izskaidroja] uzdevumu.
 pārbaudīt	verb	A2	study	[Pārbaudiet] savas atbildes.
+kaza	noun	A2	nature	[Kaza] ēd zāli.
 uzrakstīt	verb	A2	study	[Uzrakstiet] savu vārdu.
+ķert	verb	A2	actions	Kaķis [ķer] peles.
 izlasīt	verb	A2	study	[Izlasiet] tekstu.
+karogs	noun	A2	city	Latvijas [karogs] ir sarkanbaltsarkans.
 teksts	noun	A2	study	[Teksts] ir garš.
 piemērs	noun	A2	study	Lūk, [piemērs].
+pidžama	noun	A2	clothes	Bērns jau ir [pidžamā].
 nozīme	noun	A2	study	Kāda ir šī vārda [nozīme]?
+priekā	int	A2	communication	[Priekā]! Par mūsu draugiem!
 gadsimts	noun	A2	time	Baznīca ir no trīspadsmitā [gadsimta].
 datums	noun	A2	time	Kāds šodien ir [datums]?
+dilles	noun	A2	food	Man garšo kartupeļi ar [dillēm].
 brīdis	noun	A2	time	Pagaidiet [brīdi].
+vēdersāpes	noun	A2	health	Bērnam ir [vēdersāpes].
 sekunde	noun	A2	time	Tikai vienu [sekundi].
+komēdija	noun	A2	leisure	Vakar mēs skatījāmies [komēdiju].
 ceturksnis	noun	A2	time	Ir [ceturksnis] pāri astoņiem.
 pusstunda	noun	A2	time	Brauciens ilgst [pusstundu].
+Lieldienas	noun	A2	time	[Lieldienās] mēs krāsojam olas.
 nedēļas nogale	noun	A2	time	Ko darīsi [nedēļas nogalē]?
+gailis	noun	A2	nature	[Gailis] dzied agri no rīta.
 šorīt	adv	A2	time	[Šorīt] lija.
 šovakar	adv	A2	time	[Šovakar] mēs ejam uz teātri.
+spuldze	noun	A2	home	Virtuvē vajag jaunu [spuldzi].
 šonakt	adv	A2	time	[Šonakt] būs sals.
+avene	noun	A2	food	Dārzā aug [avenes].
 šogad	adv	A2	time	[Šogad] mēs brauksim uz Itāliju.
+metro	noun	A2	travel	Rīgā nav [metro].
 pērn	adv	A2	time	[Pērn] bija silta ziema.
 nesen	adv	A2	time	Mēs [nesen] pārvācāmies.
+mellene	noun	A2	food	Mēs mežā lasījām [mellenes].
 sen	adv	A2	time	Mēs [sen] neesam tikušies.
+balodis	noun	A2	nature	Laukumā ir daudz [baložu].
 vienreiz	adv	A2	time	[Vienreiz] mēs redzējām lāci.
 reize	noun	A2	time	Pirmo [reizi] Latvijā?
+videospēle	noun	A2	leisure	Viņš visu dienu spēlē [videospēles].
 laicīgi	adv	A2	time	Vilciens atbrauca [laicīgi].
+solis	noun	A2	basics	Līdz mājai ir tikai daži [soļi].
 vispirms	adv	A2	time	[Vispirms] nomazgā rokas.
 beidzot	adv	A2	time	[Beidzot] ir pavasaris!
+karalis	noun	A2	people	Pasakā [karalis] dzīvo lielā pilī.
 pēkšņi	adv	A2	time	[Pēkšņi] sāka līt.
+pults	noun	A2	home	Kur ir televizora [pults]?
 uzreiz	adv	A2	time	Atbildi [uzreiz]!
+plūme	noun	A2	food	Šogad ir daudz [plūmju].
 joprojām	adv	A2	time	Viņš [joprojām] dzīvo laukos.
 vēlāk	adv	A2	time	Runāsim [vēlāk].
+frizētava	noun	A2	city	[Frizētava] svētdienās ir slēgta.
 agrāk	adv	A2	time	[Agrāk] šeit bija veikals.
+plāksteris	noun	A2	health	Uzlīmē uz pirksta [plāksteri].
 ilgi	adv	A2	time	Mēs [ilgi] gaidījām.
 ilgt	verb	A2	time	Filma [ilgst] divas stundas.
+nelaimīgs	adj	A2	feelings	Viņš izskatās [nelaimīgs].
 notikt	verb	A2	time	Kas [notika]?
+kaija	noun	A2	nature	Virs jūras lido [kaijas].
 notikums	noun	A2	time	Tas bija svarīgs [notikums].
+monēta	noun	A2	shopping	Automātam vajag [monētas].
 daba	noun	A2	nature	Latvijā ir skaista [daba].
 klimats	noun	A2	nature	Latvijā ir mērens [klimats].
+kontroldarbs	noun	A2	study	Rīt mums ir [kontroldarbs].
 laika prognoze	noun	A2	nature	[Laika prognoze] sola lietu.
+Wi-Fi	noun	A2	tech	Kāda ir [Wi-Fi] parole?
 saulains	adj	A2	nature	Šodien ir [saulaina] diena.
 mākoņains	adj	A2	nature	Rīt būs [mākoņains].
+mandarīns	noun	A2	food	Ziemā mēs ēdam [mandarīnus].
 lietains	adj	A2	nature	Rudens ir [lietains].
+peldkostīms	noun	A2	clothes	Man vajag jaunu [peldkostīmu].
 vējains	adj	A2	nature	Pie jūras ir [vējains].
+kārtis	noun	A2	leisure	Vakarā mēs spēlējam [kārtis].
 sals	noun	A2	nature	Naktī būs [sals].
 ledus	noun	A2	nature	Uz ceļa ir [ledus].
+barot	verb	A2	home	Vecmāmiņa [baro] vistas.
 migla	noun	A2	nature	No rīta bija [migla].
+minerālūdens	noun	A2	food	Vienu [minerālūdeni], lūdzu.
 negaiss	noun	A2	nature	Vakarā būs [negaiss].
 zibens	noun	A2	nature	[Zibens] iespēra kokā.
+muša	noun	A2	nature	Virtuvē ir [muša].
 pērkons	noun	A2	nature	Bērns baidās no [pērkona].
+skrejritenis	noun	A2	travel	Viņa brauc uz darbu ar [skrejriteni].
 varavīksne	noun	A2	nature	Pēc lietus parādījās [varavīksne].
+Jāņi	noun	A2	time	[Jāņos] latvieši ēd sieru un dzer alu.
 silti	adv	A2	nature	Šodien ir [silti].
 auksti	adv	A2	nature	Ārā ir [auksti].
+griķi	noun	A2	food	Pusdienās ir [griķi] ar gaļu.
 karsti	adv	A2	nature	Jūlijā ir [karsti].
+klauvēt	verb	A2	home	Kāds [klauvē] pie durvīm.
 vēss	adj	A2	nature	Vakars ir [vēss].
 krasts	noun	A2	nature	Mēs staigājām gar jūras [krastu].
+trokšņains	adj	A2	city	Mūsu iela ir [trokšņaina].
 smiltis	noun	A2	nature	Bērni spēlējas [smiltīs].
+mēle	noun	A2	health	Parādi [mēli]!
 vilnis	noun	A2	nature	Šodien ir lieli [viļņi].
 purvs	noun	A2	nature	Ķemeros ir skaists [purvs].
+skudra	noun	A2	nature	Uz galda ir [skudras].
 pļava	noun	A2	nature	Govis ganās [pļavā].
+uzvara	noun	A2	leisure	Tā bija mūsu pirmā [uzvara].
 lauks	noun	A2	nature	[Laukā] aug kvieši.
+omlete	noun	A2	food	Es gatavoju [omleti] ar sieru.
 augs	noun	A2	nature	Uz palodzes ir [augi].
 puķe	noun	A2	nature	Mēs stādām [puķes].
+jebkurš	pron	A2	basics	Zvani [jebkurā] laikā.
 priede	noun	A2	nature	Pie jūras aug [priedes].
+karaliene	noun	A2	people	[Karalienei] ir zelta kronis.
 bērzs	noun	A2	nature	[Bērzs] ir balts.
 ozols	noun	A2	nature	[Ozols] ir vecs un liels.
+neērts	adj	A2	qualities	Šis krēsls ir [neērts].
 lācis	noun	A2	nature	Latvijas mežos ir [lāči].
+direktors	noun	A2	work	[Direktors] runā ar skolēniem.
 vilks	noun	A2	nature	[Vilks] dzīvo mežā.
+varde	noun	A2	nature	Dīķī dzīvo [vardes].
 lapsa	noun	A2	nature	[Lapsa] ir gudra.
 zaķis	noun	A2	nature	[Zaķis] skrien ātri.
+kotlete	noun	A2	food	Bērniem garšo [kotletes].
 stārķis	noun	A2	nature	Pavasarī atlido [stārķi].
+degt	verb	A2	home	Istabā [deg] gaisma.
 cūka	noun	A2	nature	Laukos ir [cūkas].
 aita	noun	A2	nature	[Aitas] ēd zāli.
+auskari	noun	A2	clothes	Viņai ir sudraba [auskari].
 mājdzīvnieks	noun	A2	nature	Vai jums ir [mājdzīvnieks]?
+zīmējums	noun	A2	leisure	Uz sienas ir bērna [zīmējums].
 kukainis	noun	A2	nature	Vasarā ir daudz [kukaiņu].
+siļķe	noun	A2	food	[Siļķe] ar biezpienu ir latviešu ēdiens.
 ods	noun	A2	nature	Pie ezera ir daudz [odu].
 augt	verb	A2	nature	Dārzā [aug] ābeles.
+ritenis	noun	A2	travel	Mašīnai ir četri [riteņi].
 audzēt	verb	A2	nature	Mēs [audzējam] tomātus.
+roze	noun	A2	nature	Viņš uzdāvināja sievai [rozes].
 stādīt	verb	A2	nature	Pavasarī mēs [stādām] kartupeļus.
 laistīt	verb	A2	nature	[Laisti] puķes!
+atļauts	adj	A2	city	Šeit ir [atļauts] peldēties.
 ziedēt	verb	A2	nature	Maijā [zied] ābeles.
+nepiekrist	verb	A2	communication	Mēs [nepiekrītam] šim plānam.
 izstāde	noun	A2	leisure	Muzejā ir jauna [izstāde].
+ķemme	noun	A2	health	Kur ir mana [ķemme]?
 izrāde	noun	A2	leisure	[Izrāde] sākas septiņos.
 festivāls	noun	A2	leisure	Vasarā notiek mūzikas [festivāls].
+šķēres	noun	A2	home	Iedod man [šķēres], lūdzu.
 dziesmu svētki	noun	A2	leisure	[Dziesmu svētki] notiek reizi piecos gados.
+baltmaize	noun	A2	food	Es ēdu rupjmaizi, bet viņš ēd [baltmaizi].
 koris	noun	A2	leisure	Viņa dzied [korī].
 mākslinieks	noun	A2	leisure	[Mākslinieks] glezno jūru.
+pietrūkt	verb	A2	feelings	Man tevis [pietrūkst].
 gleznot	verb	A2	leisure	Viņa [glezno] katru dienu.
+pūst	verb	A2	nature	No jūras [pūš] auksts vējš.
 glezna	noun	A2	leisure	[Glezna] ir muzejā.
 fotografēt	verb	A2	leisure	Tūristi [fotografē] baznīcu.
+cents	noun	A2	shopping	Maisiņš maksā desmit [centu].
 romāns	noun	A2	leisure	Viņš lasa [romānu].
+starpbrīdis	noun	A2	study	[Starpbrīdis] ilgst desmit minūtes.
 dzejolis	noun	A2	leisure	Bērns mācās [dzejoli].
+elektrisks	adj	A2	tech	Mums ir [elektriskā] plīts.
 rakstnieks	noun	A2	leisure	Viņš ir slavens [rakstnieks].
 aktieris	noun	A2	leisure	[Aktieris] spēlē galveno lomu.
+saldēts	adj	A2	food	Nopērc [saldētas] ogas.
 dziedātājs	noun	A2	leisure	[Dziedātājs] uzstājas Arēnā Rīga.
+makšķerēšana	noun	A2	leisure	Tētim patīk [makšķerēšana].
 grupa	noun	A2	leisure	Man patīk šī [grupa].
 instruments	noun	A2	leisure	Uz kāda [instrumenta] tu spēlē?
+vārda diena	noun	A2	time	Šodien ir Ilzes [vārda diena].
 ģitāra	noun	A2	leisure	Viņš spēlē [ģitāru].
+krāsot	verb	A2	home	Tētis [krāso] žogu.
 klavieres	noun	A2	leisure	Meitene spēlē [klavieres].
+vārīts	adj	A2	food	Brokastīs ir [vārītas] olas.
 basketbols	noun	A2	leisure	Latvijā mīl [basketbolu].
 hokejs	noun	A2	leisure	Ziemā mēs skatāmies [hokeju].
+nekāds	pron	A2	basics	Mums nav [nekādu] problēmu.
 komanda	noun	A2	leisure	Mūsu [komanda] uzvarēja.
+ciemoties	verb	A2	people	Vasarā mēs [ciemojamies] pie vecmāmiņas.
 spēlētājs	noun	A2	leisure	Viņš ir labs [spēlētājs].
 uzvarēt	verb	A2	leisure	Kurš [uzvarēja]?
+dīķis	noun	A2	nature	Aiz mājas ir [dīķis].
 zaudēt	verb	A2	leisure	Komanda [zaudēja] spēli.
+somiņa	noun	A2	clothes	Telefons ir manā [somiņā].
 sacensības	noun	A2	leisure	[Sacensības] notiek svētdien.
+ārzemju	adj	A2	travel	Viņam ir [ārzemju] mašīna.
 slēpot	verb	A2	leisure	Ziemā mēs [slēpojam] Siguldā.
 slidot	verb	A2	leisure	Bērni [slido] uz ezera.
+novietot	verb	A2	city	Kur var [novietot] mašīnu?
 makšķerēt	verb	A2	leisure	Vectēvs [makšķerē] upē.
+krēms	noun	A2	health	Šis [krēms] ir rokām.
 pastaiga	noun	A2	leisure	Iesim [pastaigā]!
 pastaigāties	verb	A2	leisure	Mēs [pastaigājamies] gar upi.
+šķēle	noun	A2	food	Divas [šķēles] siera, lūdzu.
 rotaļlieta	noun	A2	leisure	Bērnam ir daudz [rotaļlietu].
+klasisks	adj	A2	leisure	Viņa klausās [klasisko] mūziku.
 rotaļāties	verb	A2	leisure	Bērni [rotaļājas] parkā.
+saimniece	noun	A2	home	Dzīvokļa [saimniece] ir ļoti laipna.
 interese	noun	A2	leisure	Man ir [interese] par vēsturi.
 interesēties	verb	A2	leisure	Viņš [interesējas] par sportu.
+taka	noun	A2	nature	Šī [taka] ved uz jūru.
 aizraušanās	noun	A2	leisure	Fotografēšana ir mana [aizraušanās].
+burka	noun	A2	food	Ievārījums ir [burkā].
 bankas konts	noun	A2	shopping	Atveriet [bankas kontu].
 bankomāts	noun	A2	shopping	Kur ir tuvākais [bankomāts]?
+dejotājs	noun	A2	leisure	Uz skatuves ir divdesmit [dejotāju].
 izņemt	verb	A2	shopping	Man [jāizņem] nauda.
 tērēt	verb	A2	shopping	Mēs [tērējam] daudz naudas ēdienam.
+saullēkts	noun	A2	nature	Vasarā [saullēkts] ir ļoti agri.
 krāt	verb	A2	shopping	Mēs [krājam] naudu mašīnai.
 aizņemties	verb	A2	shopping	Vai varu [aizņemties] desmit eiro?
+bekons	noun	A2	food	Brokastīs ir olas ar [bekonu].
 aizdot	verb	A2	shopping	Draugs man [aizdeva] naudu.
 parāds	noun	A2	shopping	Viņam ir [parāds] bankai.
+vāze	noun	A2	home	Rozes stāv [vāzē].
 nodoklis	noun	A2	shopping	[Nodokļi] Latvijā ir augsti.
 ienākt	verb	A2	actions	[Ienāciet], lūdzu!
+stjuarte	noun	A2	travel	[Stjuarte] atnesa mums ūdeni.
 iziet	verb	A2	actions	Viņš [izgāja] no mājas.
 ieiet	verb	A2	actions	Mēs [iegājām] veikalā.
+veterinārārsts	noun	A2	health	Vakar mēs bijām pie [veterinārārsta].
 pāriet	verb	A2	actions	Galvassāpes [pārgāja].
 atiet	verb	A2	actions	Vilciens [atiet] pēc piecām minūtēm.
+klubs	noun	A2	leisure	Viņa iet uz šaha [klubu].
 noiet	verb	A2	actions	Mēs [nogājām] desmit kilometrus.
 uziet	verb	A2	actions	Mēs [uzgājām] kalnā.
+valis	noun	A2	nature	[Valis] ir ļoti liels dzīvnieks.
 apsēsties	verb	A2	actions	[Apsēdieties], lūdzu.
 piecelties	verb	A2	actions	[Piecelies], ir jau vēls!
+olīva	noun	A2	food	Viņai negaršo [olīvas].
 apgulties	verb	A2	actions	[Apgulies] un atpūties.
 aizmigt	verb	A2	actions	Bērns ātri [aizmiga].
+strūklaka	noun	A2	city	Parkā ir liela [strūklaka].
 pamosties	verb	A2	actions	Mēs [pamodāmies] agri.
 nokrist	verb	A2	actions	Telefons [nokrita] uz grīdas.
+zeķubikses	noun	A2	clothes	Ziemā viņa valkā siltas [zeķubikses].
 mest	verb	A2	actions	[Nemet] atkritumus zemē!
 izmest	verb	A2	actions	[Izmet] veco avīzi.
+bibliotekārs	noun	A2	study	Pajautā [bibliotekāram], kur ir šī grāmata.
 noņemt	verb	A2	actions	[Noņemiet] cepuri, lūdzu.
 uzvilkt	verb	A2	clothes	[Uzvelc] jaku!
+pilots	noun	A2	work	[Pilots] runā ar pasažieriem.
 novilkt	verb	A2	clothes	[Novelciet] kurpes, lūdzu.
+pastkarte	noun	A2	communication	Atsūti man [pastkarti]!
 pārģērbties	verb	A2	clothes	Man [jāpārģērbjas].
 pazaudēt	verb	A2	actions	Mēs [pazaudējām] atslēgas.
+volejbols	noun	A2	leisure	Pludmalē jaunieši spēlē [volejbolu].
 aizvest	verb	A2	actions	[Aizved] mani uz staciju, lūdzu.
 atvest	verb	A2	actions	Kurjers [atveda] paku.
+zebra	noun	A2	nature	[Zebra] ir melnbalta.
 atnest	verb	A2	actions	[Atnes] man ūdeni, lūdzu.
 izvēlēties	verb	A2	actions	[Izvēlieties] vienu atbildi.
+tuncis	noun	A2	food	Vai jums ir salāti ar [tunci]?
 izvēle	noun	A2	actions	Tā ir laba [izvēle].
 izmēģināt	verb	A2	actions	[Izmēģini] šo restorānu!
+atvilktne	noun	A2	home	Dakšas ir [atvilktnē].
 izmantot	verb	A2	actions	[Izmantojiet] šīs durvis.
 lietot	verb	A2	actions	Kā [lietot] šo aparātu?
+kravas mašīna	noun	A2	travel	Uz ceļa ir daudz [kravas mašīnu].
 tāpēc	adv	A2	basics	Līst, [tāpēc] mēs paliekam mājās.
 tādēļ	adv	A2	basics	[Tādēļ] mēs kavējāmies.
+golfs	noun	A2	leisure	Mūsu direktors spēlē [golfu].
 ka	conj	A2	basics	Es zinu, [ka] viņš ir mājās.
 lai	conj	A2	basics	Mēs mācāmies, [lai] runātu latviski.
+žirafe	noun	A2	nature	[Žirafei] ir garš kakls.
 kamēr	conj	A2	basics	Pagaidi, [kamēr] es apģērbjos.
 kaut gan	conj	A2	basics	[Kaut gan] bija auksts, mēs gājām peldēties.
+spert	verb	A2	actions	Zēns [sper] bumbu.
 vai nu … vai	conj	A2	basics	[Vai nu] šodien, [vai] rīt.
 ne … ne	conj	A2	basics	[Ne] kafiju, [ne] tēju.
+steiks	noun	A2	food	Vienu [steiku] ar salātiem, lūdzu.
 piemēram	adv	A2	basics	[Piemēram], Cēsis vai Sigulda.
 tātad	adv	A2	basics	[Tātad] tiekamies rīt.
+plakans	adj	A2	qualities	Zeme nav [plakana].
 turklāt	adv	A2	basics	Dzīvoklis ir liels, [turklāt] lēts.
 gandrīz	adv	A2	basics	Mēs esam [gandrīz] mājās.
+kalkulators	noun	A2	tech	Vai drīkst lietot [kalkulatoru]?
 pilnīgi	adv	A2	basics	Tas ir [pilnīgi] jauns.
 diezgan	adv	A2	basics	Šodien ir [diezgan] auksts.
+īkšķis	noun	A2	health	Man sāp [īkšķis].
 īpaši	adv	A2	basics	Man [īpaši] patīk ziema.
 kopumā	adv	A2	basics	[Kopumā] viss ir labi.
+slēpošana	noun	A2	leisure	[Slēpošana] ir populāra ziemā.
 atkal	adv	A2	basics	[Atkal] līst.
 vēlreiz	adv	A2	basics	Atkārtojiet [vēlreiz], lūdzu.
+ķengurs	noun	A2	nature	[Ķenguri] dzīvo Austrālijā.
 kaut kas	pron	A2	basics	Vai vēlaties [kaut ko] dzert?
 kāds cits	pron	A2	basics	Pajautā [kādam citam].
+grauzdiņš	noun	A2	food	Brokastīs es ēdu [grauzdiņus].
 neviens	pron	A2	basics	[Neviens] nezina.
 nekur	adv	A2	basics	Šodien es [nekur] neeju.
+slota	noun	A2	home	Slauki grīdu ar [slotu].
 kaut kur	adv	A2	basics	Atslēgas ir [kaut kur] mājā.
 visur	adv	A2	basics	[Visur] ir sniegs.
+helikopters	noun	A2	travel	Virs pilsētas lido [helikopters].
 citur	adv	A2	basics	Meklēsim [citur].
 cits	pron	A2	basics	Man vajag [citu] izmēru.
+joga	noun	A2	leisure	Trešdienās man ir [joga].
 abi	pron	A2	basics	[Abi] brāļi strādā Rīgā.
 katrs	pron	A2	basics	[Katrs] bērns saņēma dāvanu.
+alnis	noun	A2	nature	Uz ceļa stāvēja [alnis].
 pats	pron	A2	basics	Bērns ģērbjas [pats].
 viens otru	pron	A2	basics	Viņi mīl [viens otru].
+cirks	noun	A2	city	Bērniem patīk [cirks].
 puse	noun	A2	basics	[Puse] kūkas jau ir apēsta.
 pāri	prep	A2	basics	[Pāri] upei ir tilts.
+lietusmētelis	noun	A2	clothes	Līst lietus, uzvelc [lietusmēteli].
 apkārt	adv	A2	basics	[Apkārt] ir mežs.
 gar	prep	A2	basics	Mēs braucām [gar] jūru.
+dzēšgumija	noun	A2	study	Vai tev ir [dzēšgumija]?
 caur	prep	A2	basics	Ejiet [caur] parku.
 pret	prep	A2	basics	Viņš ir [pret] šo ideju.
+maiznieks	noun	A2	work	[Maiznieks] sāk darbu četros no rīta.
 pa	prep	A2	basics	Mēs ejam [pa] ielu.
 bez tam	adv	A2	basics	[Bez tam] viņš runā vāciski.
+popkorns	noun	A2	food	Kinoteātrī mēs ēdām [popkornu].
 kopīgs	adj	A2	qualities	Mums ir [kopīgi] draugi.
 privāts	adj	A2	qualities	Tā ir [privāta] māja.
+bungas	noun	A2	leisure	Mans brālis spēlē [bungas].
 publisks	adj	A2	qualities	[Publiska] tualete ir parkā.
+briedis	noun	A2	nature	Mežā dzīvo [brieži].
 galvenais	adj	A2	qualities	[Galvenā] iela ir gara.
 parasts	adj	A2	qualities	Tā ir [parasta] diena.
+ananass	noun	A2	food	Uz picas ir [ananass].
 parasti	adv	A2	qualities	[Parasti] es ceļos septiņos.
 īsts	adj	A2	qualities	Tas ir [īsts] draugs.
+aploksne	noun	A2	communication	Uzraksti adresi uz [aploksnes].
 viltots	adj	A2	qualities	Šī nauda ir [viltota].
 moderns	adj	A2	qualities	Tā ir [moderna] ēka.
+Dievs	noun	A2	feelings	Viņi tic [Dievam].
 populārs	adj	A2	qualities	Šī dziesma ir [populāra].
 slavens	adj	A2	qualities	Viņš ir [slavens] aktieris.
+elkonis	noun	A2	health	Neliec [elkoņus] uz galda.
 bagāts	adj	A2	qualities	Viņi ir [bagāti].
 nabags	adj	A2	qualities	[Nabaga] kaķis!
+palags	noun	A2	home	Uz gultas ir tīrs [palags].
 nabadzīgs	adj	A2	qualities	Agrāk šis ciems bija [nabadzīgs].
 iespējams	adj	A2	qualities	[Iespējams], rīt līs.
+vijole	noun	A2	leisure	Viņa mācās spēlēt [vijoli].
 neiespējams	adj	A2	qualities	Tas nav [neiespējami].
 nepieciešams	adj	A2	qualities	Pase ir [nepieciešama].
+žurka	noun	A2	nature	Pagrabā ir [žurkas].
 derīgs	adj	A2	qualities	Biļete ir [derīga] vienu stundu.
 lietderīgs	adj	A2	qualities	Šis kurss ir ļoti [lietderīgs].
+cirtains	adj	A2	people	Viņam ir [cirtaini] mati.
 vienkāršs	adj	A2	qualities	Uzdevums ir [vienkāršs].
 sarežģīts	adj	A2	qualities	Situācija ir [sarežģīta].
+smaržas	noun	A2	shopping	Šīs [smaržas] ir pārāk stipras.
 līdzīgs	adj	A2	qualities	Brāļi ir ļoti [līdzīgi].
 sabiedrība	noun	A2	people	[Sabiedrība] mainās.
+motocikls	noun	A2	travel	Viņš brauc ar [motociklu].
 valdība	noun	A2	people	[Valdība] pieņēma lēmumu.
 likums	noun	A2	people	Tas ir pret [likumu].
+brokoļi	noun	A2	food	Pusdienās ir zivs ar [brokoļiem].
 pilsonis	noun	A2	people	Viņš ir Latvijas [pilsonis].
 tauta	noun	A2	people	Latviešu [tauta] mīl dziedāt.
+puzle	noun	A2	leisure	Mēs liekam [puzli].
 latvietis	noun	A2	people	Mans kolēģis ir [latvietis].
 ukrainis	noun	A2	people	Viņš ir [ukrainis].
+zoss	noun	A2	nature	Pagalmā ir trīs [zosis].
 ārzemnieks	noun	A2	people	Rīgā dzīvo daudz [ārzemnieku].
 kaimiņvalsts	noun	A2	people	Lietuva ir mūsu [kaimiņvalsts].
+kečups	noun	A2	food	Kur ir [kečups]?
 Eiropa	noun	A2	people	Latvija ir [Eiropā].
 pasaule	noun	A2	people	Mēs gribam redzēt [pasauli].
+policijas iecirknis	noun	A2	city	Kur ir tuvākais [policijas iecirknis]?
 miers	noun	A2	people	Mēs visi gribam [mieru].
 karš	noun	A2	people	[Karš] ir briesmīgs.
+kaklarota	noun	A2	clothes	Šī [kaklarota] ir no zelta.
 palīdzība	noun	A2	people	Paldies par [palīdzību]!
 drošība	noun	A2	people	[Drošība] ir svarīga.
+līme	noun	A2	study	Skolai vajag [līmi] un krāsas.
 drošs	adj	A2	qualities	Šis rajons ir [drošs].
 briesmīgs	adj	A2	qualities	Laiks ir [briesmīgs].
+mehāniķis	noun	A2	work	[Mehāniķis] labo mūsu mašīnu.
 lielisks	adj	A2	qualities	Tā ir [lieliska] ideja!
 brīnišķīgs	adj	A2	qualities	[Brīnišķīga] diena!
+plakāts	noun	A2	leisure	Virs gultas ir [plakāts].
 ideja	noun	A2	basics	Man ir [ideja].
 iemesls	noun	A2	basics	Kāds ir [iemesls]?
+pūce	noun	A2	nature	Naktī [pūce] neguļ.
 rezultāts	noun	A2	basics	[Rezultāts] ir labs.
 situācija	noun	A2	basics	[Situācija] ir mainījusies.
+karāties	verb	A2	home	Virs galda [karājas] lampa.
 iespēja	noun	A2	basics	Tā ir laba [iespēja].
 mērķis	noun	A2	basics	Mūsu [mērķis] ir runāt latviski.
+drošības josta	noun	A2	travel	Lūdzu, piesprādzējiet [drošības jostu].
 veids	noun	A2	basics	Tas ir labs [veids], kā mācīties.
 informācija	noun	A2	basics	Kur var atrast [informāciju]?
+kēkss	noun	A2	food	Šis [kēkss] ir ar šokolādi.
 noteikums	noun	A2	basics	Ievērojiet [noteikumus].
 ievērot	verb	A2	actions	[Ievērojiet] klusumu.
+krūtis	noun	A2	health	Viņam ir sāpes [krūtīs].
 klusums	noun	A2	basics	Bibliotēkā ir [klusums].
 troksnis	noun	A2	basics	Uz ielas ir liels [troksnis].
+balons	noun	A2	leisure	Bērnam rokā ir sarkans [balons].
 smarža	noun	A2	basics	Kafijas [smarža] no rīta.
+bruņurupucis	noun	A2	nature	[Bruņurupucis] iet ļoti lēni.
 garša	noun	A2	food	Zupai ir laba [garša].
 skaņa	noun	A2	basics	Kāda ir šī [skaņa]?
+zagt	verb	A2	actions	[Zagt] ir slikti.
 forma	noun	A2	basics	Galdam ir apaļa [forma].
 summa	noun	A2	shopping	Kopējā [summa] ir divdesmit eiro.
+virtulis	noun	A2	food	Es gribu [virtuli] ar ievārījumu.
 skaitlis	noun	A2	basics	Uzrakstiet [skaitli].
 procents	noun	A2	basics	Desmit [procentu] atlaide.
+dubults	adj	A2	qualities	Vienu [dubulto] espreso, lūdzu.
 metrs	noun	A2	basics	Istaba ir četrus [metrus] plata.
 kilometrs	noun	A2	basics	Līdz jūrai ir divi [kilometri].
+dizains	noun	A2	tech	Mājaslapai ir jauns [dizains].
 grams	noun	A2	shopping	Simts [gramu] siera.
 ducis	noun	A2	shopping	[Ducis] olu.
+džezs	noun	A2	leisure	Viņi klausās [džezu].
 pirkums	noun	A2	shopping	Paldies par [pirkumu]!
 mainīties	verb	A2	actions	Laiks ātri [mainās].
+haizivs	noun	A2	nature	[Haizivij] ir asi zobi.
 kļūt	verb	A2	actions	[Kļūst] tumšs.
 likties	verb	A2	actions	Man [liekas], ka līs.
+pastkastīte	noun	A2	home	[Pastkastītē] ir vēstule.
 šķist	verb	A2	actions	Viņš [šķiet] noguris.
 zināms	adj	A2	qualities	Tas ir [zināms] fakts.
+aviokompānija	noun	A2	travel	Šī [aviokompānija] lido uz Rīgu.
 atšķirt	verb	A2	actions	Es nevaru [atšķirt] dvīņus.
 salīdzināt	verb	A2	actions	[Salīdziniet] cenas.
+tītars	noun	A2	food	Svētkos mēs cepam [tītaru].
 pieņemt	verb	A2	actions	Mēs [pieņemam] kartes.
 saskaitīt	verb	A2	actions	[Saskaiti], cik ir ābolu.
+pastmarka	noun	A2	communication	Vēstulei vajag [pastmarku].
 skaitīt	verb	A2	actions	Bērns [skaita] līdz desmit.
 sist	verb	A2	actions	[Nesit] suni!
+slidas	noun	A2	leisure	Vai tev ir [slidas]?
 vilkt	verb	A2	actions	[Velciet] durvis uz sevi.
 spiest	verb	A2	actions	[Spiediet] pogu.
+papagailis	noun	A2	nature	Viņas [papagailis] runā.
 poga	noun	A2	tech	Nospiediet zaļo [pogu].
 karjera	noun	B1	work	Viņa domā par [karjeru].
 paaugstinājums	noun	B1	work	Viņš saņēma [paaugstinājumu].
@@ -1336,11 +1719,11 @@ ekonomika	noun	B1	work	Latvijas [ekonomika] aug.
 tirdzniecība	noun	B1	work	[Tirdzniecība] ar Ziemeļvalstīm ir svarīga.
 ražot	verb	B1	work	Šī rūpnīca [ražo] mēbeles.
 ražošana	noun	B1	work	[Ražošana] ir pārcelta uz Poliju.
-rūpnīca	noun	B1	work	Viņš strādā [rūpnīcā].
+rūpnīca	noun	A2	work	Viņš strādā [rūpnīcā].
 produkts	noun	B1	work	Jaunais [produkts] būs veikalos maijā.
 pakalpojums	noun	B1	work	Banka piedāvā dažādus [pakalpojumus].
 klientu apkalpošana	noun	B1	work	[Klientu apkalpošana] ir lieliska.
-reklāma	noun	B1	work	Televīzijā ir pārāk daudz [reklāmu].
+reklāma	noun	A2	work	Televīzijā ir pārāk daudz [reklāmu].
 mārketings	noun	B1	work	Viņa strādā [mārketingā].
 investīcijas	noun	B1	work	Uzņēmumam vajag [investīcijas].
 ieguldīt	verb	B1	work	Viņi [ieguldīja] naudu nekustamajā īpašumā.
@@ -1351,7 +1734,7 @@ procentu likme	noun	B1	shopping	[Procentu likme] ir zema.
 maksājums	noun	B1	shopping	[Maksājums] ir saņemts.
 pārskaitījums	noun	B1	shopping	Mēs veiksim [pārskaitījumu] uz jūsu kontu.
 pārskaitīt	verb	B1	shopping	[Pārskaitiet] naudu līdz piektdienai.
-konts	noun	B1	shopping	Naudu pārskaitīja uz [kontu].
+konts	noun	A2	shopping	Naudu pārskaitīja uz [kontu].
 ietaupīt	verb	B1	shopping	Tā mēs [ietaupām] laiku.
 uzkrājumi	noun	B1	shopping	Mums ir neliels [uzkrājums].
 valūta	noun	B1	shopping	Latvijas [valūta] ir eiro.
@@ -1404,7 +1787,7 @@ kultūra	noun	B1	leisure	Latviešu [kultūra] ir sena.
 tradīcija	noun	B1	leisure	Jāņi ir sena [tradīcija].
 paraža	noun	B1	leisure	Tā ir veca latviešu [paraža].
 reliģija	noun	B1	people	[Reliģija] ir personiska lieta.
-ticēt	verb	B1	feelings	Mēs [ticam], ka viss būs labi.
+ticēt	verb	A2	feelings	Mēs [ticam], ka viss būs labi.
 vērtība	noun	B1	people	Ģimene ir galvenā [vērtība].
 vienlīdzība	noun	B1	people	Vīriešu un sieviešu [vienlīdzība].
 diskriminācija	noun	B1	people	[Diskriminācija] ir aizliegta.
@@ -1415,8 +1798,8 @@ organizācija	noun	B1	people	Viņa strādā starptautiskā [organizācijā].
 starptautisks	adj	B1	people	Rīgā notiek [starptautisks] festivāls.
 valstisks	adj	B1	people	Tas ir [valstisks] jautājums.
 mediji	noun	B1	communication	[Mediji] raksta par vēlēšanām.
-žurnālists	noun	B1	communication	[Žurnālists] intervē ministru.
-intervija	noun	B1	communication	Mēs lasījām [interviju] ar rakstnieku.
+žurnālists	noun	A2	communication	[Žurnālists] intervē ministru.
+intervija	noun	A2	communication	Mēs lasījām [interviju] ar rakstnieku.
 raksts	noun	B1	communication	Avīzē ir interesants [raksts].
 virsraksts	noun	B1	communication	[Virsraksts] ir pārāk garš.
 raidījums	noun	B1	communication	Vakarā ir interesants [raidījums].
@@ -1447,51 +1830,52 @@ taupīt	verb	B1	nature	[Taupiet] ūdeni!
 klimata pārmaiņas	noun	B1	nature	[Klimata pārmaiņas] ir nopietna problēma.
 sausums	noun	B1	nature	Vasarā bija [sausums].
 plūdi	noun	B1	nature	Pavasarī bija [plūdi].
-vētra	noun	B1	nature	[Vētra] nolauza kokus.
-ugunsgrēks	noun	B1	nature	Mežā bija [ugunsgrēks].
+vētra	noun	A2	nature	[Vētra] nolauza kokus.
+ugunsgrēks	noun	A2	nature	Mežā bija [ugunsgrēks].
 dabas resursi	noun	B1	nature	Mežs ir svarīgs [dabas resurss].
 aizsargājams	adj	B1	nature	Šī ir [aizsargājama] teritorija.
 nacionālais parks	noun	B1	nature	Gaujas [nacionālais parks] ir ļoti skaists.
 dzīvotne	noun	B1	nature	Mežs ir lāču [dzīvotne].
 suga	noun	B1	nature	Šī [suga] ir reta.
 izzust	verb	B1	nature	Daudzas sugas var [izzust].
-glābt	verb	B1	nature	Glābēji [izglāba] suni.
+glābt	verb	A2	nature	Glābēji [izglāba] suni.
 glābējs	noun	B1	people	Pludmalē strādā [glābēji].
 ainava	noun	B1	nature	No kalna paveras skaista [ainava].
 apkārtne	noun	B1	nature	[Apkārtnē] ir daudz ezeru.
 teritorija	noun	B1	nature	Uzņēmuma [teritorija] ir apsargāta.
 reģions	noun	B1	nature	Latgale ir skaists [reģions].
-ziemeļi	noun	B1	nature	Somija ir uz [ziemeļiem] no Latvijas.
-dienvidi	noun	B1	nature	Lietuva ir uz [dienvidiem].
-austrumi	noun	B1	nature	Saule lec [austrumos].
-rietumi	noun	B1	nature	Kurzeme ir Latvijas [rietumos].
+ziemeļi	noun	A2	nature	Somija ir uz [ziemeļiem] no Latvijas.
+dienvidi	noun	A2	nature	Lietuva ir uz [dienvidiem].
+austrumi	noun	A2	nature	Saule lec [austrumos].
+rietumi	noun	A2	nature	Kurzeme ir Latvijas [rietumos].
 virziens	noun	B1	nature	Kurā [virzienā] ir jūra?
-attālums	noun	B1	nature	[Attālums] līdz Tallinai ir trīssimt kilometru.
+attālums	noun	A2	nature	[Attālums] līdz Tallinai ir trīssimt kilometru.
 dabisks	adj	B1	nature	Šis krēms ir no [dabiskām] sastāvdaļām.
 mākslīgs	adj	B1	nature	Šie ziedi ir [mākslīgi].
 materiāls	noun	B1	basics	No kāda [materiāla] tas ir?
 koksne	noun	B1	nature	Mēbeles ir no [koksnes].
-metāls	noun	B1	basics	Durvis ir no [metāla].
-stikls	noun	B1	basics	[Stikla] pudeles var nodot.
+metāls	noun	A2	basics	Durvis ir no [metāla].
+stikls	noun	A2	basics	[Stikla] pudeles var nodot.
 papīrs	noun	A2	basics	Uzraksti to uz [papīra].
+atrakciju parks	noun	A2	city	Bērni grib uz [atrakciju parku].
 audums	noun	B1	clothes	Krekls ir no kokvilnas [auduma].
-vilna	noun	B1	clothes	Džemperis ir no [vilnas].
-zelts	noun	B1	basics	Gredzens ir no [zelta].
-sudrabs	noun	B1	basics	[Sudraba] karotes.
-gredzens	noun	B1	clothes	Viņai ir skaists [gredzens].
-rotaslietas	noun	B1	clothes	Viņa mīl [rotaslietas].
-brilles	noun	B1	clothes	Kur ir manas [brilles]?
-lietussargs	noun	B1	clothes	Paņem [lietussargu], līs.
-cimdi	noun	B1	clothes	Ziemā vajag [cimdus].
-šalle	noun	B1	clothes	Apsien [šalli], ir vējš.
-josta	noun	B1	clothes	Bikses ar [jostu].
-kabata	noun	B1	clothes	Telefons ir [kabatā].
-uzvalks	noun	B1	clothes	Uz kāzām viņš uzvilka [uzvalku].
-kaklasaite	noun	B1	clothes	Viņš nēsā [kaklasaiti].
-mode	noun	B1	clothes	Šī krāsa ir [modē].
-stils	noun	B1	clothes	Viņai ir savs [stils].
-piestāvēt	verb	B1	clothes	Šī krāsa tev [piestāv].
-nēsāt	verb	B1	clothes	Viņa [nēsā] brilles.
+vilna	noun	A2	clothes	Džemperis ir no [vilnas].
+zelts	noun	A2	basics	Gredzens ir no [zelta].
+sudrabs	noun	A2	basics	[Sudraba] karotes.
+gredzens	noun	A2	clothes	Viņai ir skaists [gredzens].
+rotaslietas	noun	A2	clothes	Viņa mīl [rotaslietas].
+brilles	noun	A2	clothes	Kur ir manas [brilles]?
+lietussargs	noun	A2	clothes	Paņem [lietussargu], līs.
+cimdi	noun	A2	clothes	Ziemā vajag [cimdus].
+šalle	noun	A2	clothes	Apsien [šalli], ir vējš.
+josta	noun	A2	clothes	Bikses ar [jostu].
+kabata	noun	A2	clothes	Telefons ir [kabatā].
+uzvalks	noun	A2	clothes	Uz kāzām viņš uzvilka [uzvalku].
+kaklasaite	noun	A2	clothes	Viņš nēsā [kaklasaiti].
+mode	noun	A2	clothes	Šī krāsa ir [modē].
+stils	noun	A2	clothes	Viņai ir savs [stils].
+piestāvēt	verb	A2	clothes	Šī krāsa tev [piestāv].
+nēsāt	verb	A2	clothes	Viņa [nēsā] brilles.
 izskats	noun	B1	people	[Izskats] nav galvenais.
 simptoms	noun	B1	health	Kādi ir [simptomi]?
 diagnoze	noun	B1	health	Ārsts noteica [diagnozi].
@@ -1509,7 +1893,7 @@ trauma	noun	B1	health	Sportists guva [traumu].
 nelaimes gadījums	noun	B1	health	Uz ceļa notika [nelaimes gadījums].
 avārija	noun	B1	city	Uz šosejas bija [avārija].
 neatliekamā palīdzība	noun	B1	health	Viņu aizveda uz [neatliekamās palīdzības] nodaļu.
-ģimenes ārsts	noun	B1	health	Pierakstieties pie [ģimenes ārsta].
+ģimenes ārsts	noun	A2	health	Pierakstieties pie [ģimenes ārsta].
 speciālists	noun	B1	health	Ārsts nosūtīja pacientu pie [speciālista].
 nosūtījums	noun	B1	health	Jums vajag [nosūtījumu].
 veselības apdrošināšana	noun	B1	health	Vai jums ir [veselības apdrošināšana]?
@@ -1523,13 +1907,13 @@ vingrošana	noun	B1	health	Rīta [vingrošana] palīdz pamosties.
 uzturs	noun	B1	health	Veselīgs [uzturs] ir svarīgs.
 vitamīni	noun	B1	health	Ziemā vajag [vitamīnus].
 kalorijas	noun	B1	health	Šajā kūkā ir daudz [kaloriju].
-smēķēt	verb	B1	health	Viņš atmeta [smēķēt].
+smēķēt	verb	A2	health	Viņš atmeta [smēķēt].
 atmest	verb	B1	health	Mans tēvs [atmeta] smēķēšanu.
 ieradums	noun	B1	health	Tas ir slikts [ieradums].
 atkarība	noun	B1	health	[Atkarība] no telefona ir problēma.
 smadzenes	noun	B1	health	[Smadzenēm] vajag miegu.
 plaušas	noun	B1	health	Smēķēšana bojā [plaušas].
-kauls	noun	B1	health	Suns grauž [kaulu].
+kauls	noun	A2	health	Suns grauž [kaulu].
 muskulis	noun	B1	health	Pēc treniņa sāp [muskuļi].
 locītava	noun	B1	health	Vecmāmiņai sāp [locītavas].
 attiecības	noun	B1	feelings	Viņiem ir labas [attiecības].
@@ -1543,7 +1927,7 @@ cienīt	verb	B1	feelings	Bērni [ciena] vecākus.
 rūpēties	verb	B1	feelings	Viņa [rūpējas] par vecmāmiņu.
 rūpes	noun	B1	feelings	Paldies par [rūpēm]!
 apskaut	verb	B1	feelings	Mamma [apskāva] bērnu.
-skūpstīt	verb	B1	feelings	Viņš [skūpsta] sievu.
+skūpstīt	verb	A2	feelings	Viņš [skūpsta] sievu.
 konflikts	noun	B1	feelings	Starp kaimiņiem ir [konflikts].
 samierināties	verb	B1	feelings	Brāļi [samierinājās].
 apvainoties	verb	B1	feelings	Viņa [apvainojās] uz draugu.
@@ -1553,12 +1937,12 @@ vīlies	adj	B1	feelings	Viņš ir [vīlies].
 nožēlot	verb	B1	feelings	Viņš [nožēlo] savus vārdus.
 pateicība	noun	B1	feelings	Izsakām [pateicību] visiem.
 līdzjūtība	noun	B1	feelings	Izsakām [līdzjūtību].
-izglītība	noun	B1	study	[Izglītība] ir bez maksas.
+izglītība	noun	A2	study	[Izglītība] ir bez maksas.
 augstākā izglītība	noun	B1	study	Viņai ir [augstākā izglītība].
-vidusskola	noun	B1	study	Viņš mācās [vidusskolā].
+vidusskola	noun	A2	study	Viņš mācās [vidusskolā].
 pamatskola	noun	B1	study	[Pamatskola] ilgst deviņus gadus.
 fakultāte	noun	B1	study	Viņa studē Ekonomikas [fakultātē].
-studēt	verb	B1	study	Viņš [studē] medicīnu.
+studēt	verb	A2	study	Viņš [studē] medicīnu.
 studijas	noun	B1	study	[Studijas] ilgst četrus gadus.
 bakalaurs	noun	B1	study	Viņai ir [bakalaura] grāds.
 maģistrs	noun	B1	study	Viņš ieguva [maģistra] grādu.
@@ -1582,7 +1966,7 @@ koncentrēties	verb	B1	study	Troksnī ir grūti [koncentrēties].
 atmiņa	noun	B1	study	Viņam ir laba [atmiņa].
 iegaumēt	verb	B1	study	[Iegaumējiet] šos vārdus.
 progress	noun	B1	study	Jums ir labs [progress].
-līmenis	noun	B1	study	Kāds ir jūsu latviešu valodas [līmenis]?
+līmenis	noun	A2	study	Kāds ir jūsu latviešu valodas [līmenis]?
 valsts valoda	noun	B1	study	Latviešu valoda ir [valsts valoda].
 dzimtā valoda	noun	B1	study	Mana [dzimtā valoda] ir ukraiņu.
 svešvaloda	noun	B1	study	Viņš runā trīs [svešvalodās].
@@ -1597,7 +1981,7 @@ izpratne	noun	B1	study	Mums ir kopīga [izpratne].
 skaidrojums	noun	B1	study	[Skaidrojums] ir vārdnīcā.
 definīcija	noun	B1	study	Kāda ir šī vārda [definīcija]?
 sarakste	noun	B1	communication	Mēs uzturam [saraksti].
-tēma	noun	B1	study	Kāda ir šodienas [tēma]?
+tēma	noun	A2	study	Kāda ir šodienas [tēma]?
 saturs	noun	B1	study	Grāmatas [saturs] ir interesants.
 kopsavilkums	noun	B1	study	Uzrakstiet īsu [kopsavilkumu].
 eseja	noun	B1	study	Studenti raksta [eseju].
@@ -1605,34 +1989,35 @@ avots	noun	B1	study	Norādiet informācijas [avotu].
 fakts	noun	B1	study	Tas ir [fakts].
 statistika	noun	B1	study	[Statistika] rāda, ka cenas aug.
 aptauja	noun	B1	study	[Aptaujā] piedalījās tūkstoš cilvēku.
-piedalīties	verb	B1	actions	Mēs [piedalāmies] konkursā.
+piedalīties	verb	A2	actions	Mēs [piedalāmies] konkursā.
 dalībnieks	noun	B1	people	Konkursā ir divdesmit [dalībnieku].
 konkurss	noun	B1	leisure	Viņa uzvarēja [konkursā].
-balva	noun	B1	leisure	Viņš saņēma [balvu].
+balva	noun	A2	leisure	Viņš saņēma [balvu].
 sasniegums	noun	B1	work	Tas ir liels [sasniegums].
 tehnoloģija	noun	B1	tech	[Tehnoloģijas] attīstās ļoti ātri.
 ierīce	noun	B1	tech	Šī [ierīce] mēra temperatūru.
-programma	noun	B1	tech	Instalējiet jaunu [programmu].
+programma	noun	A2	tech	Instalējiet jaunu [programmu].
 instalēt	verb	B1	tech	Programmu var [instalēt] bez maksas.
 atjaunināt	verb	B1	tech	[Atjauniniet] lietotni.
 lietotājs	noun	B1	tech	Lietotnei ir miljons [lietotāju].
 pieslēgties	verb	B1	tech	[Pieslēdzieties] internetbankai.
 internetbanka	noun	B1	tech	Rēķinus apmaksājam [internetbankā].
-tiešsaistē	adv	B1	tech	Biļetes var nopirkt [tiešsaistē].
+tiešsaistē	adv	A2	tech	Biļetes var nopirkt [tiešsaistē].
 vietne	noun	B1	tech	[Vietne] nestrādā.
-saite	noun	B1	tech	Nosūti man [saiti].
+saite	noun	A2	tech	Nosūti man [saiti].
 meklētājs	noun	B1	tech	Ieraksti vārdu [meklētājā].
 dati	noun	B1	tech	Personas [dati] ir aizsargāti.
 vīruss	noun	B1	tech	Datorā ir [vīruss].
 kamera	noun	A2	tech	Telefonam ir laba [kamera].
 video	noun	A2	tech	Noskaties šo [video]!
+svītrains	adj	A2	clothes	Viņai ir [svītraina] kleita.
 ierakstīt	verb	B1	tech	Mēs [ierakstījām] koncertu.
 ieraksts	noun	B1	tech	Koncerta [ieraksts] ir internetā.
-austiņas	noun	B1	tech	Viņš klausās mūziku [austiņās].
+austiņas	noun	A2	tech	Viņš klausās mūziku [austiņās].
 akumulators	noun	B1	tech	Telefona [akumulators] ātri izlādējas.
 bojāts	adj	B1	tech	Ierīce ir [bojāta].
 remonts	noun	B1	home	Dzīvoklī ir [remonts].
-remontēt	verb	B1	home	Viņi [remontē] virtuvi.
+remontēt	verb	A2	home	Viņi [remontē] virtuvi.
 meistars	noun	B1	home	[Meistars] salaboja krānu.
 instrukcija	noun	B1	tech	Izlasiet [instrukciju].
 darboties	verb	B1	tech	Kā [darbojas] šī mašīna?
@@ -1640,11 +2025,11 @@ iestatījumi	noun	B1	tech	Mainiet [iestatījumus].
 ceļošana	noun	B1	travel	[Ceļošana] ir mans hobijs.
 galamērķis	noun	B1	travel	Kāds ir jūsu [galamērķis]?
 maršruts	noun	B1	travel	Mēs izplānojām [maršrutu].
-brauciens	noun	B1	travel	[Brauciens] uz Tallinu ilgst četras stundas.
+brauciens	noun	A2	travel	[Brauciens] uz Tallinu ilgst četras stundas.
 naktsmītne	noun	B1	travel	Mēs meklējam [naktsmītni].
 viesu nams	noun	B1	travel	Mēs palikām [viesu namā].
 rezervācija	noun	B1	travel	Mums ir [rezervācija] uz vārda Petrenko.
-atcelt	verb	B1	travel	Lidojums ir [atcelts].
+atcelt	verb	A2	travel	Lidojums ir [atcelts].
 kavēšanās	noun	B1	travel	Vilcienam ir [kavēšanās].
 muita	noun	B1	travel	Uz robežas ir [muita].
 deklarēt	verb	B1	travel	Vai jums ir kaut kas [jādeklarē]?
@@ -1670,7 +2055,7 @@ attīstība	noun	B1	actions	Bērna [attīstība] ir svarīga.
 attīstīties	verb	B1	actions	Pilsēta strauji [attīstās].
 izveidot	verb	B1	actions	Viņi [izveidoja] jaunu firmu.
 radīt	verb	B1	actions	Mākslinieks [rada] gleznas.
-būvēt	verb	B1	actions	Pilsētā [būvē] jaunu tiltu.
+būvēt	verb	A2	actions	Pilsētā [būvē] jaunu tiltu.
 uzbūvēt	verb	B1	actions	Viņi [uzbūvēja] māju paši.
 iznīcināt	verb	B1	actions	Ugunsgrēks [iznīcināja] mežu.
 sabojāt	verb	B1	actions	Lietus [sabojāja] svētkus.
@@ -1680,7 +2065,7 @@ uzlabojums	noun	B1	actions	Ir redzami [uzlabojumi].
 pasliktināties	verb	B1	actions	Laiks [pasliktinājās].
 uzlaboties	verb	B1	actions	Viņa veselība [uzlabojās].
 izdoties	verb	B1	actions	Viss [izdevās]!
-neizdoties	verb	B1	actions	Plāns [neizdevās].
+neizdoties	verb	A2	actions	Plāns [neizdevās].
 mēģinājums	noun	B1	actions	Tas bija pirmais [mēģinājums].
 centieni	noun	B1	actions	Paldies par [centieniem]!
 censties	verb	B1	actions	Mēs [cenšamies] runāt latviski.
@@ -1728,14 +2113,14 @@ egoistisks	adj	B1	qualities	Viņš ir [egoistisks].
 dāsns	adj	B1	qualities	Vecmāmiņa ir [dāsna].
 skops	adj	B1	qualities	Viņš ir pārāk [skops].
 ziņkārīgs	adj	B1	qualities	Bērni ir [ziņkārīgi].
-nopietns	adj	B1	qualities	Tā ir [nopietna] problēma.
+nopietns	adj	A2	qualities	Tā ir [nopietna] problēma.
 nopietni	adv	B1	qualities	Vai tu runā [nopietni]?
 kārtīgs	adj	B1	qualities	Viņš ir [kārtīgs] cilvēks.
 precīzs	adj	B1	qualities	Pulkstenis ir [precīzs].
 punktuāls	adj	B1	qualities	Viņš vienmēr ir [punktuāls].
 radošs	adj	B1	qualities	Šis darbs ir [radošs].
 talantīgs	adj	B1	qualities	Viņa ir [talantīga] māksliniece.
-drosmīgs	adj	B1	qualities	Ugunsdzēsēji ir [drosmīgi].
+drosmīgs	adj	A2	qualities	Ugunsdzēsēji ir [drosmīgi].
 gļēvs	adj	B1	qualities	Viņš nav [gļēvs].
 mierīgi	adv	B1	qualities	Runājiet [mierīgi].
 rupjš	adj	B1	qualities	Pārdevējs bija [rupjš].
@@ -1747,12 +2132,12 @@ taisnīgs	adj	B1	qualities	Tas nav [taisnīgi].
 negodīgs	adj	B1	qualities	Tā ir [negodīga] spēle.
 vainīgs	adj	B1	qualities	Kurš ir [vainīgs]?
 nevainīgs	adj	B1	qualities	Viņš ir [nevainīgs].
-īpašs	adj	B1	qualities	Šodien ir [īpaša] diena.
+īpašs	adj	A2	qualities	Šodien ir [īpaša] diena.
 unikāls	adj	B1	qualities	Šī vieta ir [unikāla].
 tipisks	adj	B1	qualities	Tā ir [tipiska] latviešu māja.
-dīvains	adj	B1	qualities	Tas ir [dīvains] troksnis.
+dīvains	adj	A2	qualities	Tas ir [dīvains] troksnis.
 pārsteidzošs	adj	B1	qualities	Rezultāts ir [pārsteidzošs].
-neparasts	adj	B1	qualities	Tas ir [neparasts] gadījums.
+neparasts	adj	A2	qualities	Tas ir [neparasts] gadījums.
 gadījums	noun	B1	basics	Katrā [gadījumā] zvaniet man.
 pozitīvs	adj	B1	qualities	Viņam ir [pozitīva] attieksme.
 negatīvs	adj	B1	qualities	Atbilde bija [negatīva].
@@ -1760,9 +2145,9 @@ attieksme	noun	B1	feelings	Man patīk viņa [attieksme] pret darbu.
 pietiekams	adj	B1	qualities	Laiks ir [pietiekams].
 nepietiekams	adj	B1	qualities	Gaisma ir [nepietiekama].
 pilnīgs	adj	B1	qualities	Tas ir [pilnīgs] haoss.
-milzīgs	adj	B1	qualities	Tā ir [milzīga] māja.
+milzīgs	adj	A2	qualities	Tā ir [milzīga] māja.
 sīks	adj	B1	qualities	Teksts ir pārāk [sīks].
-biezs	adj	B1	qualities	Grāmata ir [bieza].
+biezs	adj	A2	qualities	Grāmata ir [bieza].
 smalks	adj	B1	qualities	[Smalks] darbs.
 gluds	adj	B1	qualities	Ceļš ir [gluds].
 spilgts	adj	B1	qualities	[Spilgtas] krāsas.
@@ -1780,12 +2165,12 @@ strauji	adv	B1	qualities	Cenas [strauji] pieauga.
 aizņemt	verb	B1	actions	Ceļš [aizņem] stundu.
 atbrīvot	verb	B1	actions	Lūdzu, [atbrīvojiet] vietu.
 apturēt	verb	B1	actions	Policists [apturēja] mašīnu.
-apstāties	verb	B1	actions	Autobuss [apstājās].
+apstāties	verb	A2	actions	Autobuss [apstājās].
 turpināties	verb	B1	actions	Lietus [turpinās] visu dienu.
-beigties	verb	B1	actions	Filma [beidzās] vēlu.
-sākties	verb	B1	actions	Koncerts [sākās] laikā.
+beigties	verb	A2	actions	Filma [beidzās] vēlu.
+sākties	verb	A2	actions	Koncerts [sākās] laikā.
 atkārtoties	verb	B1	actions	Kļūda [atkārtojās].
-pievienoties	verb	B1	actions	[Pievienojies] mums!
+pievienoties	verb	A2	actions	[Pievienojies] mums!
 iesaistīties	verb	B1	actions	Daudzi [iesaistījās] talkā.
 talka	noun	B1	people	Pavasarī notiek [talka].
 nodot	verb	B1	actions	[Nodod] šo vēstuli skolotājam.
@@ -1809,28 +2194,28 @@ parādīties	verb	B1	actions	Debesīs [parādījās] saule.
 izskanēt	verb	B1	actions	[Izskanēja] zvans.
 pieskarties	verb	B1	actions	[Nepieskarieties] gleznām!
 satvert	verb	B1	actions	Bērns [satvēra] mammas roku.
-grūst	verb	B1	actions	[Negrūd] mani!
+grūst	verb	A2	actions	[Negrūd] mani!
 mēroties	verb	B1	actions	Zēni [mērojas] spēkiem.
-mērīt	verb	B1	actions	Medmāsa [mēra] spiedienu.
-svērt	verb	B1	actions	Koferis [sver] piecpadsmit kilogramus.
+mērīt	verb	A2	actions	Medmāsa [mēra] spiedienu.
+svērt	verb	A2	actions	Koferis [sver] piecpadsmit kilogramus.
 aprēķināt	verb	B1	actions	[Aprēķiniet] kopējo summu.
 paredzēt	verb	B1	actions	Neviens to nevarēja [paredzēt].
 sagaidīt	verb	B1	actions	Mēs [sagaidījām] viesus stacijā.
-pavadīt	verb	B1	actions	Mēs [pavadījām] nedēļu pie jūras.
+pavadīt	verb	A2	actions	Mēs [pavadījām] nedēļu pie jūras.
 ievest	verb	B1	actions	Firma [ieved] preces no Ķīnas.
 izvest	verb	B1	actions	[Izved] suni pastaigā.
 pārvest	verb	B1	actions	Mēs [pārvedām] mēbeles uz jauno dzīvokli.
-pārcelties	verb	B1	actions	Viņi [pārcēlās] uz Liepāju.
+pārcelties	verb	A2	actions	Viņi [pārcēlās] uz Liepāju.
 apmesties	verb	B1	travel	Mēs [apmetāmies] viesnīcā.
 izbraukt	verb	B1	travel	Mēs [izbraucam] agri no rīta.
 iebraukt	verb	B1	travel	[Iebrauksim] pie vecmāmiņas.
 pārbraukt	verb	B1	travel	Mēs [pārbraucām] robežu.
 aizkavēties	verb	B1	actions	Atvainojiet, mēs [aizkavējāmies].
-steigties	verb	B1	actions	[Nesteidzies]!
+steigties	verb	A2	actions	[Nesteidzies]!
 sabiedriskā kārtība	noun	B1	people	Policija uzrauga [sabiedrisko kārtību].
 iedzīvotāju skaits	noun	B1	people	[Iedzīvotāju skaits] samazinās.
 paaudze	noun	B1	people	Jaunā [paaudze] domā citādi.
-pusaudzis	noun	B1	people	[Pusaudži] bieži strīdas ar vecākiem.
+pusaudzis	noun	A2	people	[Pusaudži] bieži strīdas ar vecākiem.
 seniors	noun	B1	people	[Senioriem] ir atlaides.
 invalīds	noun	B1	people	Ēkā ir lifts cilvēkiem ar [invaliditāti].
 kopiena	noun	B1	people	Ukraiņu [kopiena] Rīgā ir liela.
@@ -1867,7 +2252,7 @@ renovēts	adj	B1	home	Māja ir [renovēta].
 kvadrātmetrs	noun	B1	home	Dzīvoklis ir sešdesmit [kvadrātmetru].
 platība	noun	B1	home	Kāda ir dzīvokļa [platība]?
 sētnieks	noun	B1	home	[Sētnieks] tīra sniegu.
-kaimiņiene	noun	B1	people	[Kaimiņiene] pieskata mūsu kaķi.
+kaimiņiene	noun	A2	people	[Kaimiņiene] pieskata mūsu kaķi.
 pieskatīt	verb	B1	people	Kas [pieskatīs] bērnus?
 aukle	noun	B1	people	Mums vajag [aukli].
 audzināt	verb	B1	people	Viņi [audzina] trīs bērnus.
@@ -1894,12 +2279,12 @@ tajā pašā laikā	adv	B1	time	[Tajā pašā laikā] tas ir dārgi.
 vienlaikus	adv	B1	time	Nevar darīt visu [vienlaikus].
 savlaicīgi	adv	B1	time	Samaksājiet rēķinu [savlaicīgi].
 nākotnē	adv	B1	time	[Nākotnē] mēs gribam savu māju.
-nākotne	noun	B1	time	Neviens nezina [nākotni].
-pagātne	noun	B1	time	Tas ir [pagātnē].
+nākotne	noun	A2	time	Neviens nezina [nākotni].
+pagātne	noun	A2	time	Tas ir [pagātnē].
 tagadne	noun	B1	time	Dzīvo [tagadnē]!
 periods	noun	B1	time	Tas bija grūts [periods].
 posms	noun	B1	time	Projekta pirmais [posms] ir pabeigts.
-sezona	noun	B1	time	Vasara ir tūrisma [sezona].
+sezona	noun	A2	time	Vasara ir tūrisma [sezona].
 desmitgade	noun	B1	time	Pēdējā [desmitgadē] pilsēta mainījās.
 gadadiena	noun	B1	time	Šodien ir mūsu kāzu [gadadiena].
 jubileja	noun	B1	time	Vectēvam ir [jubileja].
@@ -1933,13 +2318,13 @@ sasaldēt	verb	B1	food	Gaļu var [sasaldēt].
 atkausēt	verb	B1	food	[Atkausējiet] zivi.
 sautēt	verb	B1	food	Mēs [sautējam] dārzeņus.
 grilēt	verb	B1	food	Vasarā mēs [grilējam] gaļu.
-maizīte	noun	B1	food	[Maizīte] ar sieru.
-mērce	noun	B1	food	Makaroni ar tomātu [mērci].
+maizīte	noun	A2	food	[Maizīte] ar sieru.
+mērce	noun	A2	food	Makaroni ar tomātu [mērci].
 garšviela	noun	B1	food	Šajā ēdienā ir daudz [garšvielu].
-porcija	noun	B1	food	[Porcijas] ir lielas.
+porcija	noun	A2	food	[Porcijas] ir lielas.
 ēdināšana	noun	B1	food	Skolā ir bezmaksas [ēdināšana].
 ēdnīca	noun	B1	food	Pusdienas [ēdnīcā] ir lētas.
-bārs	noun	B1	food	Tiekamies [bārā].
+bārs	noun	A2	food	Tiekamies [bārā].
 krogs	noun	B1	food	Vecrīgā ir daudz [krogu].
 apkalpot	verb	B1	food	Mūs ātri [apkalpoja].
 apkalpošana	noun	B1	food	[Apkalpošana] bija lieliska.
@@ -1954,25 +2339,25 @@ zīmols	noun	B1	shopping	Šis [zīmols] ir populārs.
 kvīts	noun	B1	shopping	Saglabājiet [kvīti].
 infrastruktūra	noun	B1	city	Rajonā ir laba [infrastruktūra].
 satiksmes noteikumi	noun	B1	city	Ievērojiet [satiksmes noteikumus].
-ātrums	noun	B1	city	Pilsētā [ātrums] ir piecdesmit.
+ātrums	noun	A2	city	Pilsētā [ātrums] ir piecdesmit.
 šoseja	noun	B1	city	[Šoseja] uz Jūrmalu ir slēgta.
 apvedceļš	noun	B1	city	Ceļa remonta dēļ ir [apvedceļš].
 velosipēdu celiņš	noun	B1	city	Gar upi ir [velosipēdu celiņš].
 gājējs	noun	B1	city	[Gājējiem] jāiet pa ietvi.
 autovadītājs	noun	B1	city	[Autovadītājs] neapstājās.
-pasažieris	noun	B1	city	Autobusā ir daudz [pasažieru].
+pasažieris	noun	A2	city	Autobusā ir daudz [pasažieru].
 pārvietoties	verb	B1	city	Pa pilsētu mēs [pārvietojamies] ar velosipēdu.
 tirgus laukums	noun	B1	city	[Tirgus laukumā] ir gadatirgus.
 gadatirgus	noun	B1	leisure	Ziemassvētku [gadatirgus] ir Doma laukumā.
 koncertzāle	noun	B1	leisure	Jaunā [koncertzāle] ir pie jūras.
-opera	noun	B1	leisure	Latvijas Nacionālā [opera] ir skaista.
+opera	noun	A2	leisure	Latvijas Nacionālā [opera] ir skaista.
 balets	noun	B1	leisure	Mēs gājām uz [baletu].
 izstāžu zāle	noun	B1	leisure	[Izstāžu zālē] ir foto izstāde.
 sporta klubs	noun	B1	leisure	Viņš ir [sporta kluba] biedrs.
 biedrs	noun	B1	people	Kluba [biedriem] ir atlaide.
 abonements	noun	B1	leisure	Nopirkām [abonementu] uz sporta zāli.
-treneris	noun	B1	leisure	[Treneris] ir stingrs.
-treniņš	noun	B1	leisure	[Treniņš] ilgst stundu.
+treneris	noun	A2	leisure	[Treneris] ir stingrs.
+treniņš	noun	A2	leisure	[Treniņš] ilgst stundu.
 sacensties	verb	B1	leisure	Komandas [sacenšas] par kausu.
 čempions	noun	B1	leisure	Viņš ir pasaules [čempions].
 medaļa	noun	B1	leisure	Latvija ieguva zelta [medaļu].
@@ -1994,8 +2379,8 @@ riskēt	verb	B1	actions	[Neriskē]!
 briesmas	noun	B1	actions	Bērniem nedraud [briesmas].
 draudēt	verb	B1	actions	Pilsētai [draud] plūdi.
 uzmanīties	verb	B1	actions	[Uzmanieties], slidens!
-slidens	adj	B1	nature	Ceļš ir [slidens].
-uzmanīgs	adj	B1	qualities	Esiet [uzmanīgi] uz ceļa.
+slidens	adj	A2	nature	Ceļš ir [slidens].
+uzmanīgs	adj	A2	qualities	Esiet [uzmanīgi] uz ceļa.
 neuzmanīgs	adj	B1	qualities	Viņš ir [neuzmanīgs] vadītājs.
 izskaidrojums	noun	B1	study	Man vajag [izskaidrojumu].
 paskaidrojums	noun	B1	study	[Paskaidrojums] ir pievienots.
@@ -2003,20 +2388,21 @@ izteikt	verb	B1	communication	Viņš [izteica] savu viedokli.
 izteikties	verb	B1	communication	Ļaujiet man [izteikties].
 apsveikt	verb	B1	communication	Mēs [apsveicām] kolēģi dzimšanas dienā.
 apsveikums	noun	B1	communication	Paldies par [apsveikumu]!
-pateikties	verb	B1	communication	Mēs gribam [pateikties] visiem.
+pateikties	verb	A2	communication	Mēs gribam [pateikties] visiem.
 uzrunāt	verb	B1	communication	Kā [uzrunāt] skolotāju?
 jokot	verb	B1	communication	Viņam patīk [jokot].
 joks	noun	B1	communication	Tas bija tikai [joks].
 smieklīgs	adj	A2	qualities	Filma ir ļoti [smieklīga].
-kliegt	verb	B1	communication	[Nekliedz]!
+lineāls	noun	A2	study	Vai tev ir [lineāls]?
+kliegt	verb	A2	communication	[Nekliedz]!
 čukstēt	verb	B1	communication	Bērni [čukst].
 klusēt	verb	B1	communication	Kāpēc tu [klusē]?
-melot	verb	B1	communication	[Nemelo]!
-meli	noun	B1	communication	Tie ir [meli]!
-patiesība	noun	B1	communication	Saki [patiesību]!
+melot	verb	A2	communication	[Nemelo]!
+meli	noun	A2	communication	Tie ir [meli]!
+patiesība	noun	A2	communication	Saki [patiesību]!
 patiess	adj	B1	communication	Tas ir [patiess] stāsts.
 tenkas	noun	B1	communication	Neticiet [tenkām].
-noslēpums	noun	B1	communication	Tas ir [noslēpums].
+noslēpums	noun	A2	communication	Tas ir [noslēpums].
 uzticēt	verb	B1	communication	Viņš man [uzticēja] noslēpumu.
 pārrunāt	verb	B1	communication	[Pārrunāsim] to rīt.
 sarunas	noun	B1	communication	[Sarunas] turpinās.
@@ -2034,7 +2420,7 @@ mierināt	verb	B1	feelings	Mamma [mierina] bērnu.
 iedrošināt	verb	B1	feelings	Treneris [iedrošina] komandu.
 motivācija	noun	B1	feelings	Viņam trūkst [motivācijas].
 aizraujošs	adj	B1	qualities	Tā ir [aizraujoša] grāmata.
-garlaicīgs	adj	B1	qualities	Lekcija bija [garlaicīga].
+garlaicīgs	adj	A2	qualities	Lekcija bija [garlaicīga].
 nogurdinošs	adj	B1	qualities	Brauciens bija [nogurdinošs].
 patīkami	adv	B1	feelings	[Patīkami] dzirdēt.
 nepatīkams	adj	B1	feelings	Tā ir [nepatīkama] situācija.
@@ -2042,12 +2428,12 @@ apmierinātība	noun	B1	feelings	Klientu [apmierinātība] ir svarīga.
 labsajūta	noun	B1	feelings	Sports uzlabo [labsajūtu].
 pašsajūta	noun	B1	health	Kāda ir jūsu [pašsajūta]?
 garastāvoklis	noun	B1	feelings	Viņam ir slikts [garastāvoklis].
-vēlēties	verb	B1	feelings	Ko jūs [vēlaties]?
+vēlēties	verb	A2	feelings	Ko jūs [vēlaties]?
 vēlēšanās	noun	B1	feelings	Tā ir mana [vēlēšanās].
 novēlēt	verb	B1	feelings	[Novēlam] jums veiksmi!
-veiksme	noun	B1	feelings	[Veiksmi] eksāmenā!
+veiksme	noun	A2	feelings	[Veiksmi] eksāmenā!
 neveiksme	noun	B1	feelings	Tā bija tikai [neveiksme].
-veiksmīgs	adj	B1	feelings	Tas bija [veiksmīgs] gads.
+veiksmīgs	adj	A2	feelings	Tas bija [veiksmīgs] gads.
 panākumi	noun	B1	work	Novēlam [panākumus]!
 gūt	verb	B1	work	Viņš [guva] panākumus biznesā.
 zaudējums	noun	B1	feelings	Tas ir liels [zaudējums].
@@ -2073,19 +2459,19 @@ rutīna	noun	B1	people	Rīta [rutīna] palīdz.
 dienas režīms	noun	B1	people	Bērniem vajag [dienas režīmu].
 mājsaimniecība	noun	B1	home	[Mājsaimniecībā] ir daudz darba.
 mājas darbi	noun	B1	home	Mēs dalām [mājas darbus].
-putekļsūcējs	noun	B1	home	[Putekļsūcējs] ir skapī.
+putekļsūcējs	noun	A2	home	[Putekļsūcējs] ir skapī.
 putekļi	noun	B1	home	Uz plaukta ir [putekļi].
-slaucīt	verb	B1	home	[Slauki] grīdu!
+slaucīt	verb	A2	home	[Slauki] grīdu!
 izvēdināt	verb	B1	home	[Izvēdini] istabu.
-žāvēt	verb	B1	home	Veļu [žāvē] uz balkona.
+žāvēt	verb	A2	home	Veļu [žāvē] uz balkona.
 mazgāšanas līdzeklis	noun	B1	home	Nopērc [mazgāšanas līdzekli].
 iepirkumu saraksts	noun	B1	shopping	Uzraksti [iepirkumu sarakstu].
 dārza darbi	noun	B1	home	Pavasarī sākas [dārza darbi].
 vasarnīca	noun	B1	home	Vasarā mēs dzīvojam [vasarnīcā].
-pirts	noun	B1	leisure	Latvieši mīl [pirti].
-ugunskurs	noun	B1	leisure	Jāņos kurina [ugunskuru].
-pikniks	noun	B1	leisure	Svētdien mums ir [pikniks].
-pārgājiens	noun	B1	leisure	Mēs devāmies [pārgājienā].
+pirts	noun	A2	leisure	Latvieši mīl [pirti].
+ugunskurs	noun	A2	leisure	Jāņos kurina [ugunskuru].
+pikniks	noun	A2	leisure	Svētdien mums ir [pikniks].
+pārgājiens	noun	A2	leisure	Mēs devāmies [pārgājienā].
 doties	verb	B1	travel	Mēs [dodamies] ceļā.
 laivot	verb	B1	leisure	Vasarā mēs [laivojam] pa Gauju.
 laiva	noun	A2	leisure	[Laiva] ir pie krasta.
@@ -2093,25 +2479,26 @@ sēņot	verb	B1	leisure	Rudenī mēs ejam [sēņot].
 ogot	verb	B1	leisure	Jūlijā mēs [ogojam] mežā.
 mednieks	noun	B1	leisure	[Mednieks] dodas uz mežu.
 kolekcionēt	verb	B1	leisure	Viņš [kolekcionē] pastmarkas.
-adīt	verb	B1	leisure	Vecmāmiņa [ada] zeķes.
-šūt	verb	B1	leisure	Viņa [šuj] kleitu.
+adīt	verb	A2	leisure	Vecmāmiņa [ada] zeķes.
+šūt	verb	A2	leisure	Viņa [šuj] kleitu.
 amatniecība	noun	B1	leisure	Tirgū pārdod [amatniecības] izstrādājumus.
 rokdarbi	noun	B1	leisure	[Rokdarbi] ir viņas hobijs.
 galda spēle	noun	B1	leisure	Vakarā mēs spēlējam [galda spēles].
-šahs	noun	B1	leisure	Vectēvs spēlē [šahu].
+šahs	noun	A2	leisure	Vectēvs spēlē [šahu].
 datorspēle	noun	B1	leisure	Bērni spēlē [datorspēles].
 seriāls	noun	B1	leisure	Mēs skatāmies jaunu [seriālu].
 sērija	noun	B1	leisure	Šodien būs pēdējā [sērija].
 straumēt	verb	B1	tech	Filmas mēs [straumējam] internetā.
 podkāsts	noun	B1	tech	Es klausos [podkāstu] par vēsturi.
-grāmatnīca	noun	B1	leisure	[Grāmatnīca] ir blakus kafejnīcai.
+grāmatnīca	noun	A2	leisure	[Grāmatnīca] ir blakus kafejnīcai.
 autors	noun	B1	leisure	Kas ir šīs grāmatas [autors]?
-varonis	noun	B1	leisure	Galvenais [varonis] ir zēns.
+varonis	noun	A2	leisure	Galvenais [varonis] ir zēns.
 sižets	noun	B1	leisure	Filmas [sižets] ir interesants.
 noslēgums	noun	B1	leisure	Filmas [noslēgums] bija negaidīts.
 negaidīts	adj	B1	qualities	Tas bija [negaidīts] apmeklējums.
 apmeklējums	noun	B1	leisure	Muzeja [apmeklējums] ir bez maksas.
 apmeklēt	verb	A2	leisure	Mēs [apmeklējām] izstādi.
+ugunsdzēsējs	noun	A2	work	[Ugunsdzēsēji] atbrauca pēc piecām minūtēm.
 nodarbinātība	noun	B2	work	[Nodarbinātība] valstī pieaug.
 darba tirgus	noun	B2	work	[Darba tirgū] trūkst speciālistu.
 atalgojums	noun	B2	work	[Atalgojums] atbilst pieredzei.
@@ -2120,7 +2507,7 @@ darba samaksa	noun	B2	work	[Darba samaksa] tiek izmaksāta reizi mēnesī.
 izmaksāt	verb	B2	work	Algu [izmaksā] līdz piektajam datumam.
 darba līgums	noun	B2	work	[Darba līgums] ir noslēgts uz nenoteiktu laiku.
 noslēgt	verb	B2	work	Puses [noslēdza] vienošanos.
-lauzt	verb	B2	work	Viņš [lauza] solījumu.
+lauzt	verb	B1	work	Viņš [lauza] solījumu.
 uzteikt	verb	B2	work	Viņa [uzteica] darbu.
 pārbaudes laiks	noun	B2	work	[Pārbaudes laiks] ir trīs mēneši.
 darba apstākļi	noun	B2	work	[Darba apstākļi] ir uzlabojušies.
@@ -2220,7 +2607,7 @@ aizdomas	noun	B2	people	Viņš ir [aizdomās] turētais.
 apsūdzēt	verb	B2	people	Viņu [apsūdz] krāpšanā.
 krāpšana	noun	B2	people	Internetā ir daudz [krāpšanas].
 krāpnieks	noun	B2	people	[Krāpnieki] zvana pa telefonu.
-advokāts	noun	B2	people	Viņam vajag [advokātu].
+advokāts	noun	B1	people	Viņam vajag [advokātu].
 tiesnesis	noun	B2	people	[Tiesnesis] pieņēma spriedumu.
 spriedums	noun	B2	people	[Spriedums] ir galīgs.
 cietums	noun	B2	people	Viņš pavadīja gadu [cietumā].
@@ -2245,8 +2632,8 @@ atspēkot	verb	B2	study	Jauni dati [atspēkoja] teoriju.
 apstiprinājums	noun	B2	study	Mēs gaidām [apstiprinājumu].
 secība	noun	B2	study	Ievērojiet pareizo [secību].
 struktūra	noun	B2	study	Teksta [struktūra] ir loģiska.
-sistēma	noun	B2	study	Izglītības [sistēma] mainās.
-process	noun	B2	study	Tas ir ilgs [process].
+sistēma	noun	B1	study	Izglītības [sistēma] mainās.
+process	noun	B1	study	Tas ir ilgs [process].
 faktors	noun	B2	study	Laiks ir svarīgs [faktors].
 aspekts	noun	B2	study	Apskatīsim visus [aspektus].
 koncepcija	noun	B2	study	Projekta [koncepcija] ir skaidra.
@@ -2320,7 +2707,7 @@ patversme	noun	B2	people	Viņi paņēma suni no [patversmes].
 emigrēt	verb	B2	people	Daudzi jaunieši [emigrē].
 emigrācija	noun	B2	people	[Emigrācija] samazina iedzīvotāju skaitu.
 atgriezties dzimtenē	verb	B2	people	Viņi [atgriezās dzimtenē].
-dzimtene	noun	B2	people	Mana [dzimtene] ir Ukraina.
+dzimtene	noun	B1	people	Mana [dzimtene] ir Ukraina.
 identitāte	noun	B2	people	Valoda ir daļa no [identitātes].
 mazākumtautība	noun	B2	people	Latvijā dzīvo dažādas [mazākumtautības].
 daudzveidība	noun	B2	people	Kultūru [daudzveidība] bagātina sabiedrību.
@@ -2365,7 +2752,7 @@ piekraste	noun	B2	nature	Kurzemes [piekraste] ir skaista.
 līcis	noun	B2	nature	Rīgas [līcis].
 Baltijas jūra	noun	B2	nature	[Baltijas jūra] ir auksta.
 ledājs	noun	B2	nature	[Ledāji] kūst.
-kust	verb	B2	nature	Sniegs [kūst].
+kust	verb	B1	nature	Sniegs [kūst].
 sasalt	verb	B2	nature	Ezers [sasala].
 nokrišņi	noun	B2	nature	Šodien gaidāmi [nokrišņi].
 mitrums	noun	B2	nature	Gaisa [mitrums] ir augsts.
@@ -2374,9 +2761,9 @@ klimatisks	adj	B2	nature	[Klimatiskie] apstākļi mainās.
 dabas katastrofa	noun	B2	nature	Plūdi ir [dabas katastrofa].
 zemestrīce	noun	B2	nature	Japānā bieži notiek [zemestrīces].
 vulkāns	noun	B2	nature	Islandē ir [vulkāni].
-planēta	noun	B2	nature	Mums ir tikai viena [planēta].
+planēta	noun	B1	nature	Mums ir tikai viena [planēta].
 Visums	noun	B2	nature	[Visums] ir bezgalīgs.
-kosmoss	noun	B2	nature	Bērns sapņo lidot [kosmosā].
+kosmoss	noun	B1	nature	Bērns sapņo lidot [kosmosā].
 atmosfēra	noun	B2	nature	Kafejnīcā ir patīkama [atmosfēra].
 videi draudzīgs	adj	B2	nature	Šis iepakojums ir [videi draudzīgs].
 atkritumu šķirošana	noun	B2	nature	[Atkritumu šķirošana] ir obligāta.
@@ -2410,7 +2797,7 @@ kavēt	verb	B2	actions	Troksnis [kavē] darbu.
 šķērslis	noun	B2	actions	Valoda nav [šķērslis].
 izaicinājums	noun	B2	actions	Jauns darbs ir [izaicinājums].
 iespējot	verb	B2	actions	Tehnoloģijas [iespējo] attālināto darbu.
-ļaut	verb	B2	actions	[Ļaujiet] man palīdzēt.
+ļaut	verb	B1	actions	[Ļaujiet] man palīdzēt.
 piespiest	verb	B2	actions	Neviens tevi [nepiespiež].
 pamudināt	verb	B2	actions	Draugi [pamudināja] viņu mācīties.
 atturēt	verb	B2	actions	Draugi [atturēja] viņu no kļūdas.
@@ -2421,7 +2808,7 @@ atteikums	noun	B2	actions	Mēs saņēmām [atteikumu].
 piekrišana	noun	B2	actions	Vajag vecāku [piekrišanu].
 apņemties	verb	B2	actions	Valdība [apņēmās] samazināt nodokļus.
 saistības	noun	B2	actions	Mums ir finansiālas [saistības].
-pildīt	verb	B2	actions	Viņš [pilda] savus pienākumus.
+pildīt	verb	B1	actions	Viņš [pilda] savus pienākumus.
 izpildīt	verb	B2	actions	Uzdevums ir [izpildīts].
 rīkoties	verb	B2	actions	[Jārīkojas] ātri.
 rīcība	noun	B2	actions	Viņa [rīcība] bija pareiza.
@@ -2474,8 +2861,8 @@ vājums	noun	B2	qualities	Saldumi ir mans [vājums].
 stiprā puse	noun	B2	qualities	Kādas ir jūsu [stiprās puses]?
 trūkums	noun	B2	qualities	Katram ir savi [trūkumi].
 priekšrocība	noun	B2	qualities	Pieredze ir liela [priekšrocība].
-trūkt	verb	B2	qualities	Mums [trūkst] laika.
-pietikt	verb	B2	qualities	Ar to [pietiek].
+trūkt	verb	B1	qualities	Mums [trūkst] laika.
+pietikt	verb	B1	qualities	Ar to [pietiek].
 pārpilnība	noun	B2	qualities	Veikalos ir preču [pārpilnība].
 deficīts	noun	B2	qualities	Budžetā ir [deficīts].
 pārpalikums	noun	B2	qualities	[Pārpalikumu] var ziedot.
@@ -2502,11 +2889,11 @@ izteiksmīgs	adj	B2	leisure	Viņai ir [izteiksmīgas] acis.
 estētisks	adj	B2	leisure	Dizains ir [estētisks].
 gaume	noun	B2	leisure	Viņai ir laba [gaume].
 žanrs	noun	B2	leisure	Kāds ir tavs mīļākais filmu [žanrs]?
-režisors	noun	B2	leisure	[Režisors] uzņēma jaunu filmu.
+režisors	noun	B1	leisure	[Režisors] uzņēma jaunu filmu.
 uzņemt	verb	B2	leisure	Filmu [uzņēma] Latvijā.
 pirmizrāde	noun	B2	leisure	[Pirmizrāde] notiks piektdien.
 skatuve	noun	B2	leisure	Aktieri iznāca uz [skatuves].
-loma	noun	B2	leisure	Viņa spēlē galveno [lomu].
+loma	noun	B1	leisure	Viņa spēlē galveno [lomu].
 izpildītājs	noun	B2	leisure	Dziesmas [izpildītājs] ir latvietis.
 komponists	noun	B2	leisure	Raimonds Pauls ir slavens [komponists].
 orķestris	noun	B2	leisure	Spēlē simfoniskais [orķestris].
@@ -2518,11 +2905,11 @@ izdevniecība	noun	B2	leisure	Grāmatu izdeva liela [izdevniecība].
 izdot	verb	B2	leisure	Viņš [izdeva] pirmo grāmatu.
 tulkotājs	noun	B2	leisure	[Tulkotājs] strādā ar grāmatu.
 oriģināls	noun	B2	leisure	Lasiet grāmatu [oriģinālā].
-kopija	noun	B2	leisure	Šī ir dokumenta [kopija].
+kopija	noun	B1	leisure	Šī ir dokumenta [kopija].
 mantojums	noun	B2	leisure	Kultūras [mantojums] ir jāsaglabā.
 folklora	noun	B2	leisure	Latviešu [folklora] ir bagāta.
 dainas	noun	B2	leisure	[Dainas] ir latviešu tautasdziesmas.
-tautastērps	noun	B2	leisure	Dziesmu svētkos visi ir [tautastērpos].
+tautastērps	noun	B1	leisure	Dziesmu svētkos visi ir [tautastērpos].
 svinēt	verb	B2	leisure	Mēs [svinam] Jāņus laukos.
 svinības	noun	B2	leisure	[Svinības] ilga līdz rītam.
 ceremonija	noun	B2	leisure	[Ceremonija] notika baznīcā.
@@ -2559,9 +2946,9 @@ uzlauzt	verb	B2	tech	Konts ir [uzlauzts].
 privātums	noun	B2	tech	Jāsargā savs [privātums].
 autentifikācija	noun	B2	tech	Ieslēdziet divu faktoru [autentifikāciju].
 e-paraksts	noun	B2	tech	Dokumentu var parakstīt ar [e-parakstu].
-viedtālrunis	noun	B2	tech	Gandrīz visiem ir [viedtālrunis].
-planšetdators	noun	B2	tech	Bērns spēlējas ar [planšetdatoru].
-portatīvais dators	noun	B2	tech	Mēs strādājam ar [portatīvajiem datoriem].
+viedtālrunis	noun	A2	tech	Gandrīz visiem ir [viedtālrunis].
+planšetdators	noun	A2	tech	Bērns spēlējas ar [planšetdatoru].
+portatīvais dators	noun	A2	tech	Mēs strādājam ar [portatīvajiem datoriem].
 programmatūra	noun	B2	tech	[Programmatūra] ir novecojusi.
 aparatūra	noun	B2	tech	[Aparatūra] ir jāmaina.
 novecojis	adj	B2	tech	Šī informācija ir [novecojusi].
@@ -2578,7 +2965,7 @@ lietotāja saskarne	noun	B2	tech	[Lietotāja saskarne] ir vienkārša.
 funkcija	noun	B2	tech	Lietotnei ir jauna [funkcija].
 versija	noun	B2	tech	Ir pieejama jauna [versija].
 virtuāls	adj	B2	tech	[Virtuālā] tikšanās.
-videozvans	noun	B2	tech	Mēs runājām [videozvanā].
+videozvans	noun	B1	tech	Mēs runājām [videozvanā].
 ietekmētājs	noun	B2	tech	[Ietekmētāji] reklamē produktus.
 sekotājs	noun	B2	tech	Viņai ir daudz [sekotāju].
 komentārs	noun	B2	tech	Atstājiet [komentāru].
@@ -2614,7 +3001,7 @@ pamatot	verb	B2	actions	Lūdzu, [pamatojiet] savu atbildi.
 pamatojums	noun	B2	actions	Nav [pamatojuma].
 liecināt	verb	B2	actions	Dati [liecina] par izaugsmi.
 norādījums	noun	B2	actions	Sekojiet [norādījumiem].
-sekot	verb	B2	actions	[Sekojiet] man!
+sekot	verb	B1	actions	[Sekojiet] man!
 izsekot	verb	B2	actions	Paku var [izsekot] tiešsaistē.
 uzraudzīt	verb	B2	actions	Inspekcija [uzrauga] kvalitāti.
 pārraudzīt	verb	B2	actions	Viņa [pārrauga] projektu.
@@ -2635,13 +3022,13 @@ divdomīgs	adj	B2	qualities	Tas ir [divdomīgs] joks.
 acīmredzami	adv	B2	qualities	[Acīmredzami] viņš kavējas.
 šķietami	adv	B2	qualities	[Šķietami] vienkāršs uzdevums.
 neapšaubāmi	adv	B2	qualities	Tas [neapšaubāmi] ir labākais variants.
-noteikti	adv	B2	qualities	Mēs [noteikti] atbrauksim.
+noteikti	adv	A2	qualities	Mēs [noteikti] atbrauksim.
 diez vai	adv	B2	qualities	[Diez vai] viņš atnāks.
 it nemaz	adv	B2	qualities	Tas [it nemaz] nav grūti.
 nebūt	adv	B2	qualities	Tas [nebūt] nav vienkārši.
-pat	adv	B2	basics	[Pat] bērni to zina.
+pat	adv	A2	basics	[Pat] bērni to zina.
 vienīgi	adv	B1	basics	[Vienīgi] viņš zina atbildi.
-tieši	adv	B2	basics	[Tieši] tā!
+tieši	adv	B1	basics	[Tieši] tā!
 patiešām	adv	B1	basics	Tas [patiešām] ir skaisti.
 patiesībā	adv	B2	basics	[Patiesībā] viss ir citādi.
 faktiski	adv	B2	basics	[Faktiski] darbs ir pabeigts.
@@ -2671,7 +3058,7 @@ regulāri	adv	B2	time	Viņš [regulāri] sporto.
 laiku pa laikam	adv	B2	time	[Laiku pa laikam] mēs tiekamies.
 arvien	adv	B2	time	[Arvien] vairāk cilvēku strādā attālināti.
 aizvien	adv	B2	time	Viņš [aizvien] gaida.
-tūlīt	adv	B2	time	Nāc [tūlīt]!
+tūlīt	adv	A2	time	Nāc [tūlīt]!
 nekavējoties	adv	B2	time	[Nekavējoties] zvaniet ārstam.
 pakāpenisks	adj	B2	time	[Pakāpeniska] pāreja.
 straujš	adj	B2	time	[Straujš] cenu kāpums.
@@ -2684,8 +3071,8 @@ līzings	noun	B2	shopping	Mašīna ir [līzingā].
 iemaksa	noun	B2	shopping	Pirmā [iemaksa] ir desmit procenti.
 atmaksāt	verb	B2	shopping	Kredīts [jāatmaksā] piecos gados.
 parādnieks	noun	B2	shopping	Banka sazinājās ar [parādnieku].
-bankas karte	noun	B2	shopping	[Bankas karte] ir bloķēta.
-bloķēt	verb	B2	shopping	[Bloķējiet] karti nekavējoties.
+bankas karte	noun	A2	shopping	[Bankas karte] ir bloķēta.
+bloķēt	verb	B1	shopping	[Bloķējiet] karti nekavējoties.
 komisijas maksa	noun	B2	shopping	Par pārskaitījumu ir [komisijas maksa].
 valūtas kurss	noun	B2	shopping	Kāds šodien ir [valūtas kurss]?
 akcijas	noun	B2	shopping	Viņš iegulda [akcijās].
@@ -2710,7 +3097,7 @@ uzrādīt	verb	B2	people	Lūdzu, [uzrādiet] biļeti.
 pagarināt	verb	B2	people	Man [jāpagarina] vīza.
 anulēt	verb	B2	people	Atļauja tika [anulēta].
 procedūra	noun	B2	people	[Procedūra] ilgst mēnesi.
-rinda	noun	B2	people	Pie ārsta ir gara [rinda].
+rinda	noun	A2	people	Pie ārsta ir gara [rinda].
 pieņemšanas laiks	noun	B2	people	Ārsta [pieņemšanas laiks] ir no rīta.
 klientu centrs	noun	B2	people	Dokumentus var iesniegt [klientu centrā].
 valsts valodas eksāmens	noun	B2	study	Viņš nokārtoja [valsts valodas eksāmenu].
@@ -2729,9 +3116,9 @@ autodidakts	noun	B2	study	Viņš ir [autodidakts].
 akadēmisks	adj	B2	study	[Akadēmiskais] gads sākas septembrī.
 disertācija	noun	B2	study	Viņa aizstāvēja [disertāciju].
 doktora grāds	noun	B2	study	Viņam ir [doktora grāds].
-profesors	noun	B2	study	[Profesors] lasa lekciju.
+profesors	noun	B1	study	[Profesors] lasa lekciju.
 docents	noun	B2	study	Viņa ir [docente] universitātē.
-semestris	noun	B2	study	[Semestris] beidzas janvārī.
+semestris	noun	B1	study	[Semestris] beidzas janvārī.
 sesija	noun	B2	study	Studentiem ir [sesija].
 kredītpunkts	noun	B2	study	Kursā var iegūt trīs [kredītpunktus].
 apmaiņas programma	noun	B2	study	Viņa studēja Spānijā [apmaiņas programmā].
@@ -2757,13 +3144,13 @@ pārliecinošs	adj	B2	study	Arguments ir [pārliecinošs].
 nepārliecinošs	adj	B2	study	Viņa skaidrojums bija [nepārliecinošs].
 apgalvojums	noun	B2	study	Šis [apgalvojums] nav patiess.
 pieļaut	verb	B2	study	Mēs [pieļaujam], ka jums ir taisnība.
-taisnība	noun	B2	study	Jums ir [taisnība].
+taisnība	noun	A2	study	Jums ir [taisnība].
 kļūdains	adj	B2	study	Tas ir [kļūdains] secinājums.
 pārpratums	noun	B2	communication	Tas ir [pārpratums].
 pārprast	verb	B2	communication	Jūs mani [pārpratāt].
 precizēt	verb	B2	communication	Lūdzu, [precizējiet] adresi.
-tūrisms	noun	B2	travel	[Tūrisms] ir svarīga nozare.
-ceļvedis	noun	B2	travel	Mēs nopirkām [ceļvedi] par Latviju.
+tūrisms	noun	B1	travel	[Tūrisms] ir svarīga nozare.
+ceļvedis	noun	B1	travel	Mēs nopirkām [ceļvedi] par Latviju.
 apceļot	verb	B2	travel	Viņi [apceļoja] visu Eiropu.
 komandējums	noun	B2	travel	Viņš ir [komandējumā] Vācijā.
 pārlidojums	noun	B2	travel	[Pārlidojums] ilga trīs stundas.
@@ -2774,7 +3161,7 @@ drošības pārbaude	noun	B2	travel	[Drošības pārbaude] lidostā ilga ilgi.
 pazaudēta bagāža	noun	B2	travel	Mūsu [bagāža] ir [pazaudēta].
 ceļojumu apdrošināšana	noun	B2	travel	Neaizmirstiet [ceļojumu apdrošināšanu].
 naktsmājas	noun	B2	travel	Mēs atradām lētas [naktsmājas].
-reģistratūra	noun	B2	travel	Atslēgas var saņemt [reģistratūrā].
+reģistratūra	noun	B1	travel	Atslēgas var saņemt [reģistratūrā].
 izrakstīties	verb	B2	travel	Mums [jāizrakstās] līdz divpadsmitiem.
 viesmīlība	noun	B2	travel	Paldies par [viesmīlību]!
 viesmīlīgs	adj	B2	travel	Latvieši ir [viesmīlīgi].
@@ -2791,7 +3178,7 @@ līdzcilvēks	noun	B2	people	Jāpalīdz [līdzcilvēkiem].
 cilvēcīgs	adj	B2	people	Tā ir [cilvēcīga] rīcība.
 nežēlīgs	adj	B2	people	Tas ir [nežēlīgi].
 žēlsirdīgs	adj	B2	people	Viņa ir [žēlsirdīga].
-žēl	adv	B2	feelings	Man ir [žēl].
+žēl	adv	A2	feelings	Man ir [žēl].
 apžēloties	verb	B2	feelings	[Apžēlojieties]!
 kaunēties	verb	B2	feelings	Nav [jākaunas].
 lepoties	verb	B2	feelings	Mēs [lepojamies] ar jums.
@@ -2873,7 +3260,7 @@ patents	noun	C1	work	Viņi saņēma [patentu] izgudrojumam.
 intelektuālais īpašums	noun	C1	work	[Intelektuālais īpašums] ir aizsargāts.
 autortiesības	noun	C1	work	Tas pārkāpj [autortiesības].
 licence	noun	C1	work	Uzņēmumam atņēma [licenci].
-sertifikāts	noun	C1	work	Produktam ir kvalitātes [sertifikāts].
+sertifikāts	noun	B1	work	Produktam ir kvalitātes [sertifikāts].
 standarts	noun	C1	work	Tas atbilst Eiropas [standartiem].
 uzņēmējdarbības vide	noun	C2	work	[Uzņēmējdarbības vide] uzlabojas.
 jaunuzņēmums	noun	C1	work	Viņi nodibināja [jaunuzņēmumu].
@@ -2881,7 +3268,7 @@ dibināt	verb	C1	work	Uzņēmumu [dibināja] 1995. gadā.
 dibinātājs	noun	C1	work	[Dibinātājs] joprojām vada firmu.
 pašnodarbinātais	noun	C1	work	[Pašnodarbinātie] maksā nodokļus paši.
 ārštata	adj	C2	work	Viņš ir [ārštata] žurnālists.
-bezdarbnieks	noun	C1	work	[Bezdarbnieki] saņem pabalstu.
+bezdarbnieks	noun	B1	work	[Bezdarbnieki] saņem pabalstu.
 pārkvalificēties	verb	C1	work	Daudzi nolēma [pārkvalificēties].
 darbaspēks	noun	C1	work	Trūkst kvalificēta [darbaspēka].
 kvalificēts	adj	C1	work	Mums vajag [kvalificētus] speciālistus.
@@ -2891,7 +3278,7 @@ minimālā alga	noun	C1	work	[Minimālā alga] palielināsies.
 bruto	adv	C1	work	Alga ir divi tūkstoši [bruto].
 neto	adv	C1	work	[Neto] viņa saņem mazāk.
 ieturēt	verb	C2	work	No algas [ietur] nodokļus.
-pensionārs	noun	C1	people	[Pensionāri] saņem atlaides.
+pensionārs	noun	B1	people	[Pensionāri] saņem atlaides.
 izdienas pensija	noun	C2	work	Militārpersonām ir [izdienas pensija].
 darba stāžs	noun	C1	work	Viņam ir ilgs [darba stāžs].
 darba drošība	noun	C1	work	[Darba drošība] ir svarīga.
@@ -3019,7 +3406,7 @@ mainīgais	noun	C2	study	Modelī ir trīs [mainīgie].
 modelis	noun	B1	study	Zinātnieki izveidoja jaunu [modeli].
 simulācija	noun	C2	study	Dator[simulācija] parādīja riskus.
 respondents	noun	C1	study	Lielākā daļa [respondentu] piekrita.
-anketa	noun	C1	study	Lūdzu, aizpildiet [anketu].
+anketa	noun	B1	study	Lūdzu, aizpildiet [anketu].
 hipotētisks	adj	C2	study	Tas ir [hipotētisks] scenārijs.
 scenārijs	noun	C1	study	Ir iespējami vairāki [scenāriji].
 tendence	noun	C1	study	Vērojama pozitīva [tendence].
@@ -3060,8 +3447,9 @@ socioloģija	noun	C1	study	[Socioloģija] pēta sabiedrību.
 valodniecība	noun	C1	study	Viņa studē [valodniecību].
 literatūrzinātne	noun	C2	study	[Literatūrzinātne] pēta tekstus.
 tiesību zinātne	noun	C2	study	Viņš ieguva grādu [tiesību zinātnē].
-medicīna	noun	C1	health	[Medicīna] attīstās strauji.
+medicīna	noun	B1	health	[Medicīna] attīstās strauji.
 arhitekts	noun	A2	work	[Arhitekts] izstrādāja projektu.
+majonēze	noun	A2	food	Vai salātos ir [majonēze]?
 bakalaura grāds	noun	C1	study	Viņa ieguva [bakalaura grādu].
 maģistratūra	noun	C1	study	Viņa iestājās [maģistratūrā].
 doktorantūra	noun	C2	study	[Doktorantūra] ilgst četrus gadus.
@@ -3139,10 +3527,10 @@ smadzeņu satricinājums	noun	C2	health	Viņam ir [smadzeņu satricinājums].
 asiņošana	noun	C1	health	[Asiņošanu] izdevās apturēt.
 apziņa	noun	C1	health	Viņš zaudēja [apziņu].
 bezsamaņa	noun	C2	health	Viņu atrada [bezsamaņā].
-pirmā palīdzība	noun	C1	health	Visiem jāprot sniegt [pirmo palīdzību].
+pirmā palīdzība	noun	B1	health	Visiem jāprot sniegt [pirmo palīdzību].
 pārsējs	noun	C1	health	Medmāsa nomainīja [pārsēju].
 šuves	noun	C1	health	[Šuves] noņems pēc nedēļas.
-asins analīze	noun	C1	health	[Asins analīzi] nodod no rīta.
+asins analīze	noun	B1	health	[Asins analīzi] nodod no rīta.
 rentgens	noun	C1	health	Ārsts nosūtīja uz [rentgenu].
 ultrasonogrāfija	noun	C2	health	[Ultrasonogrāfija] neko neuzrādīja.
 pacientu iemaksa	noun	C2	health	[Pacientu iemaksa] ir neliela.
@@ -3150,7 +3538,7 @@ imūnsistēma	noun	C1	health	Sports stiprina [imūnsistēmu].
 vielmaiņa	noun	C1	health	[Vielmaiņa] ar gadiem palēninās.
 gremošana	noun	C1	health	Šķiedrvielas uzlabo [gremošanu].
 uztura bagātinātājs	noun	C2	health	[Uztura bagātinātāji] nav zāles.
-vegāns	noun	C1	food	Restorānā ir ēdieni [vegāniem].
+vegāns	noun	B1	food	Restorānā ir ēdieni [vegāniem].
 liekais svars	noun	C1	health	[Liekais svars] kaitē sirdij.
 aptaukošanās	noun	C2	health	[Aptaukošanās] kļūst par problēmu.
 mazkustīgs	adj	C1	health	Viņam ir [mazkustīgs] dzīvesveids.
@@ -3201,7 +3589,7 @@ vienreizlietojams	adj	C1	nature	[Vienreizlietojamie] trauki ir aizliegti.
 atkārtoti izmantojams	adj	C2	nature	Ņemiet līdzi [atkārtoti izmantojamu] maisiņu.
 derīgie izrakteņi	noun	C2	nature	Latvijā ir maz [derīgo izrakteņu].
 kūdra	noun	C2	nature	[Kūdru] iegūst purvos.
-nafta	noun	C1	nature	[Naftas] cena kritās.
+nafta	noun	B1	nature	[Naftas] cena kritās.
 dabasgāze	noun	C1	nature	Mājas apsilda ar [dabasgāzi].
 ogles	noun	C1	nature	[Ogļu] spēkstacijas slēdz.
 vēja enerģija	noun	C1	nature	[Vēja enerģija] kļūst lētāka.
@@ -3244,6 +3632,7 @@ saulgrieži	noun	C2	nature	Vasaras [saulgriežos] svin Jāņus.
 ekvators	noun	C2	nature	Pie [ekvatora] vienmēr ir silts.
 pols	noun	C2	nature	Ziemeļ[polā] ir ledus.
 kontinents	noun	A2	nature	Āfrika ir otrs lielākais [kontinents].
+cigarete	noun	A2	health	Šeit nepārdod [cigaretes].
 okeāns	noun	A2	nature	Klusais [okeāns] ir dziļākais.
 pussala	noun	C1	nature	Kurzeme atrodas uz [pussalas].
 arhipelāgs	noun	C2	nature	[Arhipelāgā] ir simtiem salu.
@@ -3346,6 +3735,7 @@ apbrīna	noun	C1	feelings	Tas izraisa [apbrīnu].
 izbrīns	noun	C2	feelings	Viņš skatījās ar [izbrīnu].
 šausmas	noun	C1	feelings	Viņi ar [šausmām] skatījās ziņas.
 šausmīgs	adj	A2	feelings	Notika [šausmīga] avārija.
+slēpes	noun	A2	leisure	Ziemā mēs braucam ar [slēpēm].
 fobija	noun	C2	feelings	Viņai ir augstuma [fobija].
 satraukums	noun	C1	feelings	Pirms eksāmena ir [satraukums].
 nemiers	noun	C1	feelings	Viņu māc [nemiers].
@@ -3417,7 +3807,7 @@ antonīms	noun	C1	communication	[Antonīms] vārdam “liels” ir “mazs”.
 metafora	noun	C2	communication	Dzejnieks lieto [metaforas].
 dialekts	noun	C1	communication	Latgalē runā savā [dialektā].
 izloksne	noun	C2	communication	Viņš runā vietējā [izloksnē].
-akcents	noun	C1	communication	Viņai ir neliels [akcents].
+akcents	noun	B1	communication	Viņai ir neliels [akcents].
 locījums	noun	C1	study	Latviešu valodā ir septiņi [locījumi].
 darbības vārds	noun	C1	study	[Darbības vārds] nosaka laiku.
 lietvārds	noun	C1	study	[Lietvārdi] ir vīriešu vai sieviešu dzimtē.
@@ -3644,7 +4034,7 @@ apmierinājums	noun	C1	feelings	Viņš jūt [apmierinājumu].
 apņemšanās	noun	C2	communication	Jaunā gada [apņemšanās] ir sportot.
 apslāpēt	verb	C2	actions	Viņa [apslāpēja] smieklus.
 apspiest	verb	C2	people	Režīms [apspieda] protestus.
-apstādināt	verb	C1	actions	Policija [apstādināja] mašīnu.
+apstādināt	verb	B1	actions	Policija [apstādināja] mašīnu.
 apsūdzība	noun	C1	people	Viņam izvirzīja [apsūdzību].
 apsveicams	adj	C2	qualities	Tā ir [apsveicama] iniciatīva.
 aptumšot	verb	C2	actions	Lietus [aptumšoja] svētkus.
@@ -3724,7 +4114,7 @@ izcelt	verb	C1	actions	[Izceliet] galvenās domas.
 izcelsme	noun	C1	people	Vārda [izcelsme] nav skaidra.
 izdzīvot	verb	C1	actions	Viņi [izdzīvoja] aukstumā.
 izdzīvošana	noun	C2	actions	Tā ir cīņa par [izdzīvošanu].
-izglābt	verb	C1	actions	Ugunsdzēsēji [izglāba] bērnu.
+izglābt	verb	B1	actions	Ugunsdzēsēji [izglāba] bērnu.
 izgaist	verb	C2	actions	Cerības [izgaisa].
 izjaukt	verb	C1	actions	Lietus [izjauca] mūsu plānus.
 izklāstīt	verb	C2	communication	[Izklāstiet] savu viedokli.
@@ -3760,14 +4150,14 @@ kopīgot	verb	C1	tech	[Kopīgojiet] ierakstu ar draugiem.
 kritiski	adv	C1	qualities	Domājiet [kritiski].
 kulminācija	noun	C2	leisure	Filmas [kulminācija] ir pārsteidzoša.
 ķerties	verb	C2	actions	[Ķersimies] pie darba!
-labot	verb	C1	actions	Skolotāja [labo] kļūdas.
+labot	verb	A2	actions	Skolotāja [labo] kļūdas.
 labojums	noun	C1	basics	Dokumentā veikti [labojumi].
 likvidācija	noun	C2	work	Uzņēmums ir [likvidācijas] procesā.
 manipulācija	noun	C2	communication	Tā ir tīra [manipulācija].
 mazināšana	noun	C2	basics	Riska [mazināšana] ir prioritāte.
 meklēšana	noun	C1	actions	[Meklēšana] ilga trīs dienas.
 mobilizēt	verb	C2	people	Valsts [mobilizēja] rezervistus.
-modināt	verb	C1	actions	[Nemodiniet] bērnu.
+modināt	verb	B1	actions	[Nemodiniet] bērnu.
 mudināt	verb	C1	communication	Ārsti [mudina] vakcinēties.
 nojaukt	verb	C1	city	Veco ēku [nojauks].
 nojaust	verb	C2	feelings	Viņa [nojauta], ka kaut kas nav labi.
@@ -3840,7 +4230,7 @@ spriedze	noun	C1	feelings	Starp valstīm pieaug [spriedze].
 stiprināšana	noun	C2	basics	Aizsardzības [stiprināšana] ir prioritāte.
 tiekties	verb	C1	actions	Viņa [tiecas] pēc pilnības.
 tiekšanās	noun	C2	feelings	[Tiekšanās] pēc brīvības.
-traucēt	verb	C1	actions	[Netraucējiet], lūdzu.
+traucēt	verb	B1	actions	[Netraucējiet], lūdzu.
 tīšām	adv	C1	actions	Viņš to izdarīja [tīšām].
 tīšuprāt	adv	C2	actions	Ugunsgrēks izraisīts [tīšuprāt].
 ticamība	noun	C2	communication	Ziņu [ticamība] ir apšaubāma.
@@ -3870,7 +4260,7 @@ aizdevējs	noun	C1	work	[Aizdevējs] pieprasīja atmaksu.
 refinansēt	verb	C2	work	Viņi [refinansēja] kredītu.
 kredītvēsture	noun	C1	work	Viņam ir laba [kredītvēsture].
 kredītspēja	noun	C2	work	Banka pārbauda [kredītspēju].
-īres maksa	noun	B1	home	[Īres maksa] pieauga.
+īres maksa	noun	A2	home	[Īres maksa] pieauga.
 dzīvokļu īpašnieku biedrība	noun	C1	home	[Dzīvokļu īpašnieku biedrība] lēma par remontu.
 kāpņu telpa	noun	C1	home	[Kāpņu telpā] nomainīja lampas.
 bēniņi	noun	C1	home	Vecās lietas glabājas [bēniņos].
@@ -3913,13 +4303,14 @@ dezinsekcija	noun	C2	home	Mājā veica [dezinsekciju].
 kumode	noun	C1	home	Drēbes ir [kumodē].
 gultasveļa	noun	C1	home	Nomainiet [gultasveļu].
 aizkari	noun	A2	home	Aizveriet [aizkarus].
+tuksnesis	noun	A2	nature	[Tuksnesī] ir ļoti karsts.
 žalūzijas	noun	C1	home	Birojā ir [žalūzijas].
 lustra	noun	C1	home	Viesistabā ir liela [lustra].
 stāvlampa	noun	C1	home	Pie dīvāna ir [stāvlampa].
 trauku mazgājamā mašīna	noun	A2	home	Ielieciet traukus [trauku mazgājamajā mašīnā].
-mikroviļņu krāsns	noun	C1	home	Uzsildiet zupu [mikroviļņu krāsnī].
+mikroviļņu krāsns	noun	A2	home	Uzsildiet zupu [mikroviļņu krāsnī].
 tvaika nosūcējs	noun	C2	home	Ieslēdziet [tvaika nosūcēju].
-saldētava	noun	C1	home	Saldējums ir [saldētavā].
+saldētava	noun	B1	home	Saldējums ir [saldētavā].
 kafijas automāts	noun	C1	home	Birojā ir [kafijas automāts].
 blenderis	noun	C1	home	Sagatavojiet kokteili [blenderī].
 mikseris	noun	C1	home	Sakuļiet olas ar [mikseri].
@@ -3955,6 +4346,7 @@ bulvāris	noun	C1	city	Gar [bulvāri] aug liepas.
 krastmala	noun	C1	city	Vakarā staigājam pa [krastmalu].
 promenāde	noun	C2	city	Jūrmalā ir gara [promenāde].
 iepirkšanās centrs	noun	A2	shopping	[Iepirkšanās centrā] ir kino.
+matracis	noun	A2	home	Šis [matracis] ir mīksts.
 mazumtirdzniecība	noun	C1	shopping	Viņa strādā [mazumtirdzniecībā].
 vairumtirdzniecība	noun	C2	shopping	Uzņēmums nodarbojas ar [vairumtirdzniecību].
 patērētāju tiesības	noun	C1	shopping	[Patērētāju tiesības] ir aizsargātas.
@@ -3978,7 +4370,7 @@ mākoņpakalpojums	noun	C1	tech	Faili glabājas [mākoņpakalpojumā].
 rezerves kopija	noun	C1	tech	Izveidojiet [rezerves kopiju].
 dublēt	verb	C2	tech	Dati tiek [dublēti] katru nakti.
 sinhronizēt	verb	C1	tech	[Sinhronizējiet] tālruni ar datoru.
-augšupielādēt	verb	C1	tech	[Augšupielādējiet] dokumentu.
+augšupielādēt	verb	B1	tech	[Augšupielādējiet] dokumentu.
 atinstalēt	verb	C1	tech	[Atinstalējiet] veco versiju.
 palaist	verb	C1	tech	[Palaidiet] programmu vēlreiz.
 restartēt	verb	C1	tech	[Restartējiet] datoru.
@@ -4006,7 +4398,7 @@ joslas platums	noun	C2	tech	[Joslas platums] ir nepietiekams.
 mobilie dati	noun	C1	tech	[Mobilie dati] ir beigušies.
 viesabonēšana	noun	C1	tech	ES valstīs [viesabonēšana] ir bez maksas.
 operators	noun	C1	tech	Mēs nomainījām mobilo [operatoru].
-tarifs	noun	C1	tech	Izvēlieties izdevīgāku [tarifu].
+tarifs	noun	B1	tech	Izvēlieties izdevīgāku [tarifu].
 abonēšana	noun	C1	tech	[Abonēšanu] var atcelt jebkurā laikā.
 straumēšana	noun	C1	tech	Mūziku klausāmies [straumēšanas] platformā.
 aplādes	noun	C1	leisure	Ceļā viņa klausās [aplādes].
@@ -4022,6 +4414,7 @@ saskarne	noun	C1	tech	[Saskarne] ir intuitīva.
 prototips	noun	C1	tech	Inženieri izveidoja [prototipu].
 robotika	noun	C1	tech	Skolā ir [robotikas] pulciņš.
 robots	noun	A2	tech	[Robots] putekļu sūcējs tīra grīdu.
+stūre	noun	A2	travel	Pie [stūres] sēž mamma.
 droni	noun	C1	tech	[Droni] filmēja no augšas.
 viedierīce	noun	C1	tech	Mājā ir daudz [viedierīču].
 sensors	noun	C1	tech	[Sensors] uztver kustību.
@@ -4038,11 +4431,12 @@ identitātes zādzība	noun	C2	tech	[Identitātes zādzība] kļūst biežāka.
 aparāts	noun	B1	tech	[Aparāts] ir jāuzlādē.
 iekārta	noun	C1	tech	Rūpnīca iegādājās jaunu [iekārtu].
 izlādēties	verb	C1	tech	Telefons [izlādējās].
-skaļrunis	noun	C1	tech	[Skaļrunis] skan labi.
+skaļrunis	noun	B1	tech	[Skaļrunis] skan labi.
 mikrofons	noun	A2	tech	Ieslēdziet [mikrofonu].
 projektors	noun	C1	tech	Zālē ir [projektors].
 skeneris	noun	C1	tech	Ieskenējiet dokumentu [skenerī].
 klaviatūra	noun	A2	tech	[Klaviatūrai] nedarbojas taustiņš.
+šampanietis	noun	A2	food	Jaunajā gadā mēs dzeram [šampanieti].
 monitors	noun	C1	tech	Viņam ir divi [monitori].
 cietais disks	noun	C1	tech	[Cietais disks] ir pilns.
 zibatmiņa	noun	C1	tech	Saglabājiet failu [zibatmiņā].
@@ -4074,8 +4468,8 @@ buljons	noun	C1	food	Zupu vāra uz vistas [buljona].
 raugs	noun	C1	food	Mīklai vajag [raugu].
 konditoreja	noun	C1	food	[Konditorejā] pārdod kūkas.
 smalkmaizīte	noun	C1	food	Viņa nopirka [smalkmaizītes] brokastīm.
-pīrādziņi	noun	C1	food	Svētkos cep [pīrādziņus].
-rupjmaize	noun	C1	food	Latvieši mīl [rupjmaizi].
+pīrādziņi	noun	A2	food	Svētkos cep [pīrādziņus].
+rupjmaize	noun	A2	food	Latvieši mīl [rupjmaizi].
 kliņģeris	noun	C1	food	Dzimšanas dienā cep [kliņģeri].
 karbonāde	noun	C1	food	Pusdienās bija cūkgaļas [karbonāde].
 jēra gaļa	noun	C1	food	[Jēra gaļu] cep ar rozmarīnu.
@@ -4140,7 +4534,7 @@ sintētisks	adj	C1	clothes	[Sintētisks] audums neelpo.
 ūdensnecaurlaidīgs	adj	C1	clothes	Viņam ir [ūdensnecaurlaidīga] jaka.
 elpojošs	adj	C1	clothes	Sporta krekls ir no [elpojoša] auduma.
 ķīmiskā tīrīšana	noun	C1	clothes	Mēteli nodeva [ķīmiskajā tīrīšanā].
-gludeklis	noun	C1	home	[Gludeklis] ir pārāk karsts.
+gludeklis	noun	B1	home	[Gludeklis] ir pārāk karsts.
 izbalēt	verb	C1	clothes	Krekls [izbalēja] saulē.
 modes nams	noun	C1	clothes	[Modes nams] prezentēja jaunu kolekciju.
 modelētājs	noun	C1	clothes	Slavens [modelētājs] veidoja tērpus.
@@ -4301,7 +4695,7 @@ privāti	adv	C1	basics	Par to runāsim [privāti].
 personīgi	adv	C1	basics	Ministrs [personīgi] ieradās.
 individuāli	adv	C1	basics	Katru gadījumu skata [individuāli].
 kolektīvi	adv	C1	work	Lēmumu pieņēma [kolektīvi].
-atsevišķi	adv	C1	basics	Maksājiet [atsevišķi].
+atsevišķi	adv	B1	basics	Maksājiet [atsevišķi].
 vienlaicīgi	adv	C1	time	Viņa [vienlaicīgi] strādā un mācās.
 negaidot	adv	C1	time	Viņi sāka, [negaidot] pārējos.
 sākotnēji	adv	C1	time	[Sākotnēji] plāns bija cits.
@@ -4324,11 +4718,12 @@ netieši	adv	C1	communication	Viņš to [netieši] apstiprināja.
 glezniecība	noun	C1	leisure	Viņa studē [glezniecību].
 gleznotājs	noun	C1	leisure	[Gleznotājs] gleznoja jūru.
 tēlniecība	noun	C1	leisure	[Tēlniecība] ir sens mākslas veids.
-skulptūra	noun	C1	leisure	Parkā ir moderna [skulptūra].
+skulptūra	noun	B1	leisure	Parkā ir moderna [skulptūra].
 tēlnieks	noun	C1	leisure	[Tēlnieks] veidoja pieminekli.
 grafika	noun	C1	leisure	Izstādē ir [grafikas] darbi.
 keramika	noun	C1	leisure	Tirgū pārdod Latgales [keramiku].
 fotogrāfs	noun	A2	work	Kāzās strādāja [fotogrāfs].
+kempings	noun	A2	leisure	Vasarā mēs dzīvojām [kempingā].
 instalācija	noun	C1	leisure	Muzejā ir interesanta [instalācija].
 performance	noun	C1	leisure	Mākslinieks rīkoja [performanci].
 ekspozīcija	noun	C1	leisure	Muzejā atvērta jauna [ekspozīcija].
@@ -4355,7 +4750,7 @@ interjers	noun	C1	home	Restorānam ir mājīgs [interjers].
 kompozīcija	noun	C1	leisure	Gleznas [kompozīcija] ir harmoniska.
 perspektīva	noun	C1	basics	Šim projektam ir [perspektīva].
 nokrāsa	noun	C1	leisure	Sienas ir zilā [nokrāsā].
-ota	noun	C1	leisure	Viņa glezno ar plānu [otu].
+ota	noun	B1	leisure	Viņa glezno ar plānu [otu].
 audekls	noun	C1	leisure	Glezna ir uz [audekla].
 molberts	noun	C1	leisure	[Molberts] stāv pie loga.
 akvarelis	noun	C1	leisure	Viņa glezno ar [akvareli].
@@ -4400,7 +4795,7 @@ bestsellers	noun	C1	leisure	Romāns kļuva par [bestselleru].
 literatūras balva	noun	C1	leisure	Viņa saņēma [literatūras balvu].
 aizrautīgs	adj	C1	qualities	Viņš ir [aizrautīgs] makšķernieks.
 apburošs	adj	C1	qualities	Viņai ir [apburošs] smaids.
-burvīgs	adj	C1	qualities	Tas bija [burvīgs] vakars.
+burvīgs	adj	B1	qualities	Tas bija [burvīgs] vakars.
 izcils	adj	C1	qualities	Viņš ir [izcils] zinātnieks.
 nevainojams	adj	C1	qualities	Viņai ir [nevainojama] gaume.
 perfekts	adj	B1	qualities	Nekas nav [perfekts].
@@ -4484,6 +4879,7 @@ piestātne	noun	C1	travel	Laiva pietauvojās [piestātnē].
 jūras slimība	noun	C1	health	Kuģī daudziem bija [jūras slimība].
 laika josla	noun	C1	time	Latvija ir citā [laika joslā].
 hostelis	noun	A2	travel	Studenti apmetās [hostelī].
+sniegavīrs	noun	A2	nature	Bērni veļ [sniegavīru].
 divvietīgs numurs	noun	C1	travel	Mēs rezervējām [divvietīgu numuru].
 vienvietīgs numurs	noun	C1	travel	[Vienvietīgs numurs] ir dārgāks.
 apkalpošana numurā	noun	C1	travel	Viesnīcā ir [apkalpošana numurā].
