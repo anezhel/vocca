@@ -12,7 +12,7 @@ export default {
   // Старое слово → слово, на которое переходит отметка «Вивчено». Дополнять при каждом переименовании или удалении повтора.
   renamed: {
     'saprašana': 'sapratne', 'otrreizēja pārstrāde': 'otrreizējā pārstrāde', 'putekļu sūcējs': 'putekļsūcējs', 'veļasmašīna': 'veļas mašīna',
-    'devas': 'deva', 'vitamīns': 'vitamīni', 'aizspriedums': 'aizspriedumi', 'pienākumi': 'pienākums', 'radinieks': 'radinieki',
+    'invalīds': 'cilvēks ar invaliditāti', 'devas': 'deva', 'vitamīns': 'vitamīni', 'aizspriedums': 'aizspriedumi', 'pienākumi': 'pienākums', 'radinieks': 'radinieki',
     'bērnu kopšanas atvaļinājums': 'bērna kopšanas atvaļinājums', 'apskates objekti': 'apskates objekts', 'ceļojuma apdrošināšana': 'ceļojumu apdrošināšana',
   },
   tts: 'lv-LV',                                         // голос телефона для озвучки

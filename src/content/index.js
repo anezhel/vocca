@@ -121,6 +121,8 @@ async function load(course, groupTypes, variant) {
   // подробные тексты правил и другое, что нужно типам групп этого курса
   const extra = Promise.all([...new Set((course.groups || []).map((g) => groupTypes[g.type]))].map((x) => x && x.prepare && x.prepare(course)));
   extra.catch(() => {});
+  const forms = course.inflected ? import(`./${course.id}/forms.js`) : Promise.resolve(null);   // падежи и времена — для теста и карточки слова (25.12.2026)
+  forms.catch(() => {});
   // Скачиваем таблицы одновременно, а разбираем по порядку, неправильные глаголы — первыми: по ним узнаются формы в примерах
   // (broke down). Раньше порядок зависел от сети, и часть примеров иногда пропадала (24.12.2026).
   const tables = (course.groups || []).filter((g) => groupTypes[g.type] && g.file)
@@ -133,7 +135,7 @@ async function load(course, groupTypes, variant) {
   next.byId = new Map(next.words.map((w) => [w.id, w]));
   next.byText = new Map();
   for (const w of next.words) if (!next.byText.has(w.w.toLowerCase())) next.byText.set(w.w.toLowerCase(), w);
-  await extra;
+  await extra; next.forms = await forms;
   for (const { g, rows: wait } of tables) {
     try {
       const rows = await wait;
@@ -143,7 +145,7 @@ async function load(course, groupTypes, variant) {
   if (course.wait && course.wait.variant !== variant) return course;   // пока грузили, выбрали другой вариант
   items.forEach((list, g) => { g.items = list; });
   const groupList = course.groups ? course.groups.filter((g) => items.has(g) && items.get(g).length) : [];
-  Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, tests: null, groupList, loaded: true, variant });
+  Object.assign(course, { words: next.words, byId: next.byId, byText: next.byText, forms: next.forms, tests: null, groupList, loaded: true, variant });
   course.parts = parts;
   loadRest(course).catch((e) => console.warn('lalis: rest', e));   // уже не ждём: главная открывается раньше
   return course;

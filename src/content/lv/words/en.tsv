@@ -1,4 +1,4 @@
-# c060139cdc
+# 548b6bbb08
 en	example_en
 hello, hi	Hello! How are you?
 thank you	Thank you for your help!
@@ -137,7 +137,7 @@ train	The train leaves at eight.
 hotel	The hotel is not far from the sea.
 trip, journey	How was your trip?
 map; card	Can you show me on the map?
-to ask	May I ask you something?
+to ask	What are you asking about?
 to answer, to reply	Please answer the question.
 message; news	I’ll send you a message.
 to call, to phone	Call me in the evening!
@@ -646,7 +646,7 @@ sentence	Read the sentence.
 letter (of the alphabet)	The Latvian alphabet has 33 letters.
 to draw	The children are drawing a house.
 to repeat	Please repeat that!
-to translate	Can you translate this word?
+to translate	She translates from English.
 conversation	That was a good conversation.
 letter	I’m writing a letter.
 to greet, to say hello	Say hello to your mom!
@@ -666,7 +666,7 @@ to carry	He is carrying a suitcase.
 to take, to drive	Dad drives the children to school.
 to receive, to get	We received a letter.
 to send	I’m sending a message to a friend.
-to show	Please show me the map.
+to show	The clock shows ten.
 to try	Try again!
 ready	Dinner is ready.
 free	Is this seat free?
@@ -1838,7 +1838,7 @@ national park	Gauja National Park is very beautiful.
 habitat	The forest is a habitat for bears.
 species	This species is rare.
 to disappear, to die out	Many species may die out.
-to save, to rescue	The rescuers saved the dog.
+to save, to rescue	Firefighters save people.
 rescuer, lifeguard	There are lifeguards at the beach.
 landscape, scenery	A beautiful landscape opens up from the hill.
 surrounding area	There are many lakes in the area.
@@ -3117,7 +3117,7 @@ academic	The academic year starts in September.
 dissertation, thesis	She defended her dissertation.
 doctorate, PhD	He has a doctorate.
 professor	The professor is giving a lecture.
-associate professor	She is an associate professor at the university.
+associate professor	He is an associate professor at the university.
 semester	The semester ends in January.
 exam period; session	The students are in their exam period.
 credit (academic)	You can get three credits for the course.

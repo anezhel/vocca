@@ -136,7 +136,7 @@ vilciens	noun	A2	travel	поезд	потяг	train	[Vilciens] atiet astoņos.	�
 viesnīca	noun	A2	travel	гостиница	готель	hotel	[Viesnīca] ir netālu no jūras.	Гостиница недалеко от моря.	Готель неподалік від моря.	The hotel is not far from the sea.
 ceļojums	noun	A2	travel	путешествие, поездка	подорож, поїздка	trip, journey	Kā pagāja [ceļojums]?	Как прошла поездка?	Як минула поїздка?	How was your trip?
 karte	noun	A2	travel	карта	мапа, картка	map; card	Vai varat parādīt [kartē]?	Можете показать на карте?	Можете показати на мапі?	Can you show me on the map?
-jautāt	verb	A2	communication	спрашивать	питати	to ask	Vai drīkstu jums ko [pajautāt]?	Можно вас кое о чём спросить?	Можна вас дещо запитати?	May I ask you something?
+jautāt	verb	A2	communication	спрашивать	питати	to ask	Par ko jūs [jautājat]?	О чём вы спрашиваете?	Про що ви питаєте?	What are you asking about?
 atbildēt	verb	A2	communication	отвечать	відповідати	to answer, to reply	Lūdzu, [atbildiet] uz jautājumu.	Пожалуйста, ответьте на вопрос.	Будь ласка, дайте відповідь на запитання.	Please answer the question.
 ziņa	noun	A2	communication	сообщение, новость	повідомлення, новина	message; news	Es tev aizsūtīšu [ziņu].	Я пришлю тебе сообщение.	Я надішлю тобі повідомлення.	I’ll send you a message.
 zvanīt	verb	A2	communication	звонить	телефонувати	to call, to phone	[Zvani] man vakarā!	Позвони мне вечером!	Зателефонуй мені ввечері!	Call me in the evening!
@@ -645,7 +645,7 @@ teikums	noun	A1	study	предложение	речення	sentence	Izlasiet [t
 burts	noun	A1	study	буква	літера	letter (of the alphabet)	Latviešu alfabētā ir 33 [burti].	В латышском алфавите 33 буквы.	У латиському алфавіті 33 літери.	The Latvian alphabet has 33 letters.
 zīmēt	verb	A1	study	рисовать	малювати	to draw	Bērni [zīmē] māju.	Дети рисуют дом.	Діти малюють будинок.	The children are drawing a house.
 atkārtot	verb	A1	study	повторять	повторювати	to repeat	Lūdzu, [atkārtojiet]!	Пожалуйста, повторите!	Будь ласка, повторіть!	Please repeat that!
-tulkot	verb	A1	study	переводить	перекладати	to translate	Vai varat [iztulkot] šo vārdu?	Можете перевести это слово?	Можете перекласти це слово?	Can you translate this word?
+tulkot	verb	A1	study	переводить	перекладати	to translate	Viņa [tulko] no angļu valodas.	Она переводит с английского.	Вона перекладає з англійської.	She translates from English.
 saruna	noun	A1	communication	разговор	розмова	conversation	Tā bija laba [saruna].	Это был хороший разговор.	Це була добра розмова.	That was a good conversation.
 vēstule	noun	A1	communication	письмо	лист	letter	Es rakstu [vēstuli].	Я пишу письмо.	Я пишу листа.	I’m writing a letter.
 sveicināt	verb	A1	communication	приветствовать	вітати	to greet, to say hello	[Sveicini] mammu!	Передай привет маме!	Передай привіт мамі!	Say hello to your mom!
@@ -665,7 +665,7 @@ nest	verb	A1	actions	нести	нести	to carry	Viņš [nes] koferi.	Он н
 vest	verb	A1	actions	везти, вести	везти, вести	to take, to drive	Tētis [ved] bērnus uz skolu.	Папа везёт детей в школу.	Тато везе дітей до школи.	Dad drives the children to school.
 saņemt	verb	A1	actions	получать	отримувати	to receive, to get	Mēs [saņēmām] vēstuli.	Мы получили письмо.	Ми отримали листа.	We received a letter.
 sūtīt	verb	A1	communication	посылать, отправлять	надсилати, відправляти	to send	Es [sūtu] ziņu draugam.	Я отправляю сообщение другу.	Я надсилаю повідомлення другові.	I’m sending a message to a friend.
-rādīt	verb	A1	actions	показывать	показувати	to show	[Parādiet], lūdzu, karti.	Покажите, пожалуйста, карту.	Покажіть, будь ласка, карту.	Please show me the map.
+rādīt	verb	A1	actions	показывать	показувати	to show	Pulkstenis [rāda] desmit.	Часы показывают десять.	Годинник показує десяту.	The clock shows ten.
 mēģināt	verb	A1	actions	пробовать, пытаться	пробувати, намагатися	to try	[Mēģini] vēlreiz!	Попробуй ещё раз!	Спробуй ще раз!	Try again!
 gatavs	adj	A1	qualities	готовый	готовий	ready	Vakariņas ir [gatavas].	Ужин готов.	Вечеря готова.	Dinner is ready.
 brīvs	adj	A1	qualities	свободный	вільний	free	Vai šī vieta ir [brīva]?	Это место свободно?	Це місце вільне?	Is this seat free?
@@ -1837,7 +1837,7 @@ nacionālais parks	noun	B1	nature	национальный парк	націон
 dzīvotne	noun	B1	nature	среда обитания	середовище існування	habitat	Mežs ir lāču [dzīvotne].	Лес — среда обитания медведей.	Ліс — середовище існування ведмедів.	The forest is a habitat for bears.
 suga	noun	B1	nature	вид (животных, растений)	вид (тварин, рослин)	species	Šī [suga] ir reta.	Этот вид редкий.	Цей вид рідкісний.	This species is rare.
 izzust	verb	B1	nature	исчезнуть	зникнути	to disappear, to die out	Daudzas sugas var [izzust].	Многие виды могут исчезнуть.	Багато видів можуть зникнути.	Many species may die out.
-glābt	verb	A2	nature	спасать	рятувати	to save, to rescue	Glābēji [izglāba] suni.	Спасатели спасли собаку.	Рятувальники врятували собаку.	The rescuers saved the dog.
+glābt	verb	A2	nature	спасать	рятувати	to save, to rescue	Ugunsdzēsēji [glābj] cilvēkus.	Пожарные спасают людей.	Пожежники рятують людей.	Firefighters save people.
 glābējs	noun	B1	people	спасатель	рятувальник	rescuer, lifeguard	Pludmalē strādā [glābēji].	На пляже работают спасатели.	На пляжі працюють рятувальники.	There are lifeguards at the beach.
 ainava	noun	B1	nature	пейзаж, ландшафт	краєвид, ландшафт	landscape, scenery	No kalna paveras skaista [ainava].	С горы открывается красивый пейзаж.	З гори відкривається гарний краєвид.	A beautiful landscape opens up from the hill.
 apkārtne	noun	B1	nature	окрестности	околиці	surrounding area	[Apkārtnē] ir daudz ezeru.	В окрестностях много озёр.	В околицях багато озер.	There are many lakes in the area.
@@ -2216,7 +2216,7 @@ iedzīvotāju skaits	noun	B1	people	население, численность �
 paaudze	noun	B1	people	поколение	покоління	generation	Jaunā [paaudze] domā citādi.	Молодое поколение думает иначе.	Молоде покоління думає інакше.	The young generation thinks differently.
 pusaudzis	noun	A2	people	подросток	підліток	teenager	[Pusaudži] bieži strīdas ar vecākiem.	Подростки часто спорят с родителями.	Підлітки часто сперечаються з батьками.	Teenagers often argue with their parents.
 seniors	noun	B1	people	пожилой человек, пенсионер	літня людина, пенсіонер	senior	[Senioriem] ir atlaides.	Для пожилых есть скидки.	Для літніх людей є знижки.	There are discounts for seniors.
-invalīds	noun	B1	people	человек с инвалидностью	людина з інвалідністю	person with a disability	Ēkā ir lifts cilvēkiem ar [invaliditāti].	В здании есть лифт для людей с инвалидностью.	У будівлі є ліфт для людей з інвалідністю.	There’s an elevator in the building for people with disabilities.
+cilvēks ar invaliditāti	noun	B1	people	человек с инвалидностью	людина з інвалідністю	person with a disability	Ēkā ir lifts [cilvēkiem ar invaliditāti].	В здании есть лифт для людей с инвалидностью.	У будівлі є ліфт для людей з інвалідністю.	There’s an elevator in the building for people with disabilities.
 kopiena	noun	B1	people	сообщество, община	спільнота, громада	community	Ukraiņu [kopiena] Rīgā ir liela.	Украинская община в Риге большая.	Українська громада в Ризі велика.	The Ukrainian community in Riga is large.
 kaimiņattiecības	noun	B1	people	отношения с соседями	стосунки із сусідами	relations with neighbors	Mums ir labas [kaimiņattiecības].	У нас хорошие отношения с соседями.	У нас добрі стосунки із сусідами.	We’re on good terms with our neighbors.
 pazīšanās	noun	B1	people	знакомство	знайомство	acquaintance, getting to know	Prieks par [pazīšanos]!	Рады знакомству!	Раді знайомству!	Nice to meet you!
@@ -3116,7 +3116,7 @@ akadēmisks	adj	B2	study	академический	академічний	acade
 disertācija	noun	B2	study	диссертация	дисертація	dissertation, thesis	Viņa aizstāvēja [disertāciju].	Она защитила диссертацию.	Вона захистила дисертацію.	She defended her dissertation.
 doktora grāds	noun	B2	study	докторская степень	докторський ступінь	doctorate, PhD	Viņam ir [doktora grāds].	У него докторская степень.	Він має докторський ступінь.	He has a doctorate.
 profesors	noun	B1	study	профессор	професор	professor	[Profesors] lasa lekciju.	Профессор читает лекцию.	Професор читає лекцію.	The professor is giving a lecture.
-docents	noun	B2	study	доцент	доцент	associate professor	Viņa ir [docente] universitātē.	Она доцент в университете.	Вона доцентка в університеті.	She is an associate professor at the university.
+docents	noun	B2	study	доцент	доцент	associate professor	Viņš ir [docents] universitātē.	Он доцент в университете.	Він доцент в університеті.	He is an associate professor at the university.
 semestris	noun	B1	study	семестр	семестр	semester	[Semestris] beidzas janvārī.	Семестр заканчивается в январе.	Семестр закінчується в січні.	The semester ends in January.
 sesija	noun	B2	study	сессия	сесія	exam period; session	Studentiem ir [sesija].	У студентов сессия.	У студентів сесія.	The students are in their exam period.
 kredītpunkts	noun	B2	study	кредитный балл	кредит (ECTS)	credit (academic)	Kursā var iegūt trīs [kredītpunktus].	За курс можно получить три кредита.	За курс можна отримати три кредити.	You can get three credits for the course.
