@@ -1,8 +1,8 @@
 // Тип группы «irregular»: неправильные глаголы. Глаголы учатся только здесь, в ежедневное занятие не попадают.
-// 12  — тест на 150 заданий и три группы («Усі форми однакові», «2 форми однакові», «3 форми різні»), вид — 25.12.2026.
+// 12  — тест на 150 заданий, лента групп («Усі форми однакові», «2 форми однакові», «3 форми різні») и глаголы с ошибками (25.12.2026).
 // 12b — карточки глаголов одной сложности (вид — 3.13 из Figma v2, см. VerbCard): «Далі», по CONFIG.verbSessionSize за заход, в конце итог (done.js).
 // Тест по формам — общий: src/screens/drill.js, предложения с пропуском собирает src/core/quiz.js (24.12.2026).
-import { html, useState, useEffect } from '../../lib/preact-htm.js';
+import { html, useState, useEffect, useRef } from '../../lib/preact-htm.js';
 import { CONFIG } from '../config.js';
 import { tri, tr3, fakesOf } from '../content/index.js';
 import { t, L, pn } from '../i18n/index.js';
@@ -12,6 +12,7 @@ import { tts } from '../core/tts.js';
 import { Screen, TopBar, Title, Button, Icon, SpeakButton, Overline, Mark, Example, LevelTag, cx, useSwipe, enterCls, hideTrCls, revealTr, BigWord, textLang } from '../ui/kit.js';
 import { GroupDone } from './done.js';
 import { TestButton } from '../ui/test-button.js';
+import { mistakesOf } from '../core/quiz.js';
 import { knowWords } from '../core/session.js';
 import { knownToast } from '../ui/known.js';
 import { addIrregular } from '../core/forms.js';
@@ -19,8 +20,7 @@ import { addIrregular } from '../core/forms.js';
 const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 const kindOf = (v) => (norm(v.v1) === norm(v.v2) && norm(v.v2) === norm(v.v3) ? 'same'
   : norm(v.v2) === norm(v.v3) || norm(v.v1) === norm(v.v3) || norm(v.v1) === norm(v.v2) ? 'two' : 'diff');
-// подгруппа · сложность · точек
-const KINDS = [['same', 'easy', 1], ['two', 'medium', 2], ['diff', 'hard', 3]];
+const KINDS = ['same', 'two', 'diff'];
 
 function load(rows) {
   return rows.filter((r) => r.v1 && r.v2 && r.v3).map((r) => {
@@ -46,28 +46,31 @@ function stats(course, g) {
   return { total, learned: nSeen, status, subtitle };
 }
 
-// 3.12 (25.12.2026): под заголовком — сколько глаголов и сколько пройдено, чёрная карточка теста, ниже «Учить по группам».
-// В карточке группы три равные ячейки V1 · V2 · V3 с глаголом-примером: одинаковые формы — одного цвета, сразу видно, что в группе совпадает.
+// 3.12 (вариант «Лента», 25.12.2026, Figma 3.12e): тест, ряд светло-серых карточек групп листается вбок, ниже — «Стоит повторить».
+// В карточке группы — глагол-пример: одинаковые формы стоят в одном белом блоке, разные — в отдельных.
 // Нажатие на карточку — 3.13 (картки дієслова этой группы). С 2.2 сюда же, с выбранной «Кількість слів» (route.size).
+// «Стоит повторить» — глаголы с ошибками в тесте (уходят после двух верных ответов), просто список, строки не нажимаются.
 const SAMPLE = { same: 'put', two: 'have', diff: 'go' };
+const blocksOf = (v) => [v.v1, v.v2, v.v3].reduce((l, w, k) => { const b = l[l.length - 1]; if (b && b[0].w === w) b.push({ w, k }); else l.push([{ w, k }]); return l; }, []);
 function Home({ course, group, route, go, back }) {
-  const cs = cards(course), done = (list) => list.filter((v) => seen(cs[v.id])).length;
+  const cs = cards(course), lang = ttsLang(course), done = (list) => list.filter((v) => seen(cs[v.id])).length, ref = useRef(null);
+  const again = mistakesOf(course).filter((m) => m.g === group).map((m) => m.it).reverse();   // последние ошибки — сверху
+  useEffect(() => { if (route.x) ref.current.scrollLeft = route.x; }, []);   // вернулись «Назад» — ряд там же
   return html`<${Screen} cls="screen--grey screen--verbs" tone="sky">
     <${TopBar} onBack=${back} />
     <div class="verbs-head"><${Title} main=${L(group.title)} /><p class="t-label-16-regular muted">${`${pn(group.items.length, 'verbs')} · ${t('verbs.passed', { n: done(group.items) })}`}</p></div>
     <${TestButton} course=${course} x=${{ group }} go=${go} />
-    <${Overline}>${t('verbs.byGroup')}</${Overline}>
-    <div class="diff-cards">${KINDS.map(([kind, diff, dots]) => {
+    <div class="rail" ref=${ref} onScroll=${(e) => { route.x = e.currentTarget.scrollLeft; }}>${KINDS.map((kind) => {
       const list = group.items.filter((v) => v.kind === kind), ex = list.find((v) => v.id === SAMPLE[kind]) || list[0], n = done(list);
       if (!ex) return null;
-      const forms = [ex.v1, ex.v2, ex.v3], tone = (f) => new Set(forms.slice(0, forms.indexOf(f))).size;
-      return html`<button key=${kind} class="card diff-card" onClick=${() => go('verbs', { group: group.id, kind, size: route.size })}>
-        <span class="diff-card__top"><span class="t-title-l">${t('verbs.' + kind)}</span><${Icon} name="chevron-right" size=${18} /></span>
-        <span class="diff-card__forms" aria-hidden="true">${forms.map((f, k) => html`<span class="diff-form" data-tone=${tone(f)}><span class="t-label-11">${`V${k + 1}`}</span><span class="t-label-17" lang=${ttsLang(course)}>${f}</span></span>`)}</span>
-        <span class="diff-card__foot"><span class="dots" aria-hidden="true">${[1, 2, 3].map((d) => html`<i class=${d <= dots ? 'on' : ''}></i>`)}</span><span class="t-label-14 muted">${t('verbs.' + diff)}</span>
-          <span class="meter"><i style=${`width:${(n / list.length) * 100}%`}></i></span><span class="t-label-14 muted">${`${n} / ${list.length}`}</span></span>
+      return html`<button key=${kind} class="verb-tile" onClick=${() => go('verbs', { group: group.id, kind, size: route.size })}>
+        <span class="verb-tile__top"><span class="t-title-l">${t('verbs.' + kind)}</span><${Icon} name="arrow-right" size=${20} /></span>
+        <span class="verb-tile__forms" aria-hidden="true">${blocksOf(ex).map((b) => html`<span class="verb-tile__block" style=${`flex-grow:${b.length}`}>${b.map(({ w, k }) => html`<span class="verb-tile__form"><span class="verb-form__tag t-label-11">${`V${k + 1}`}</span><span class="t-word-m" lang=${lang}>${w}</span></span>`)}</span>`)}</span>
+        <span class="verb-tile__foot"><span class="meter"><i style=${`width:${(n / list.length) * 100}%`}></i></span><span class="t-label-14">${`${n} / ${list.length}`}</span></span>
       </button>`;
     })}</div>
+    ${again.length > 0 && html`<div class="card-section"><${Overline} cls="card-section__title">${t('verbs.again')}</${Overline}>
+      <div class="card verbs-again">${again.map((v) => html`<div key=${v.id} class="verbs-again__row"><div class="t-word-m" lang=${lang}>${[v.v1, v.v2, v.v3].join(' — ')}</div><div class="t-label-14 muted" lang=${textLang(L(v.tr))}>${L(v.tr)}</div></div>`)}</div></div>`}
   </${Screen}>`;
 }
 
