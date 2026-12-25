@@ -165,9 +165,9 @@ for lang in sorted(os.listdir(CONTENT)):
             continue
         path = os.path.join(gdir, f)
         head, rows = table(path)
-        if 'name' in head:   # в тесте 50 заданий на тему; у латышского предложений пока меньше
+        if 'name' in head:   # в тесте 50 заданий на тему
             some = [tests.pop(r['name'], 0) for _, r in rows]
-            need = 10 if has_en else 50
+            need = 50
             if sum(some) < need or min(some) < 3:
                 warn(path, 0, f'в rule-test.tsv мало предложений по этой теме: {some} — нужно {need} на тему и 3 на правило')
         note_cols = ('note_uk', 'note_ru') + (('note_en',) if has_en else ())

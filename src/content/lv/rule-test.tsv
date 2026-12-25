@@ -1,238 +1,1094 @@
-rule	ex	fakes	ex_uk	ex_ru	ex_en
-# Тест по грамматике: предложения с пропуском. rule — название правила, ex — предложение, [верное] в скобках, fakes — неверные варианты через запятую.
-# Не меньше 3 предложений на правило и 10 на тему: в раунде 10 заданий. Неверные варианты не должны подходить: вместе с переводом верный только один.
-Vīriešu dzimte	[Mans] draugs ir students.	Mana, Manu, Manai	Мій друг — студент.	Мой друг — студент.	My friend is a student.
-Vīriešu dzimte	Vējš ir [stiprs].	stipra, stipru, stiprā	Вітер сильний.	Ветер сильный.	The wind is strong.
-Vīriešu dzimte	[Šis] skapis ir vecs.	Šī, Šo, Šajā	Ця шафа стара.	Этот шкаф старый.	This wardrobe is old.
-Vīriešu dzimte	Šis tirgus ir [liels].	liela, lielu, lielai	Цей ринок великий.	Этот рынок большой.	This market is big.
-Sieviešu dzimte	Grāmata ir [interesanta].	interesants, interesantu, interesantam	Книжка цікава.	Книга интересная.	The book is interesting.
-Sieviešu dzimte	Maize ir [svaiga].	svaigs, svaigu, svaigam	Хліб свіжий.	Хлеб свежий.	The bread is fresh.
-Sieviešu dzimte	[Šī] nakts bija gara.	Šis, Šo, Šim	Ця ніч була довга.	Эта ночь была длинной.	This night was long.
-Sieviešu dzimte	[Mana] māsa ir ārste.	Mans, Manu, Manam	Моя сестра — лікарка.	Моя сестра — врач.	My sister is a doctor.
-Daudzskaitlis	Mums ir divi [galdi].	galds, galda, galdu	У нас два столи.	У нас два стола.	We have two tables.
-Daudzskaitlis	Šīs [mājas] ir jaunas.	māja, māju, mājai	Ці будинки нові.	Эти дома новые.	These houses are new.
-Daudzskaitlis	Bērniem ir zilas [acis].	acs, aci, acij	У дітей блакитні очі.	У детей голубые глаза.	The children have blue eyes.
-Daudzskaitlis	Mums ir trīs [kaķi].	kaķis, kaķa, kaķim	У нас три коти.	У нас три кота.	We have three cats.
-Personu vietniekvārdi	[Es] esmu no Ukrainas.	Tu, Mēs, Man	Я з України.	Я из Украины.	I’m from Ukraine.
-Personu vietniekvārdi	[Viņi] strādā bankā.	Es, Tu, Mēs	Вони працюють у банку.	Они работают в банке.	They work at a bank.
-Personu vietniekvārdi	[Jūs] runājat ļoti labi.	Viņi, Mēs, Es	Ви говорите дуже добре.	Вы говорите очень хорошо.	You speak very well.
-Personu vietniekvārdi	[Mēs] dzīvojam Rīgā.	Viņi, Jūs, Es	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
-Piederības vietniekvārdi	Šī ir [mana] māja.	mans, manu, es	Це мій будинок.	Это мой дом.	This is my house.
-Piederības vietniekvārdi	[Mūsu] skolotāja ir jauna.	Mēs, Mums, Mūs	Наша вчителька молода.	Наша учительница молодая.	Our teacher is young.
-Piederības vietniekvārdi	Katrs mīl [savu] valodu.	savs, sava, savai	Кожен любить свою мову.	Каждый любит свой язык.	Everyone loves their own language.
-Piederības vietniekvārdi	Tā ir [viņas] grāmata.	viņai, viņš, viņam	Це її книга.	Это её книга.	This is her book.
-Nenoteiktie vietniekvārdi	[Kāds] atstāja somu.	Kaut kas, Kaut kur, Nekas	Хтось залишив сумку.	Кто-то оставил сумку.	Someone left a bag.
-Nenoteiktie vietniekvārdi	Ejam [kaut kur] paēst.	kaut kas, kāds, nekur	Ходімо десь поїсти.	Пойдём куда-нибудь поесть.	Let’s go somewhere to eat.
-Nenoteiktie vietniekvārdi	Jautājiet [jebkuram] darbiniekam.	jebkurš, jebkuru, jebkura	Запитайте будь-якого працівника.	Спросите любого сотрудника.	Ask any employee.
-Nenoteiktie vietniekvārdi	Man gribas [kaut ko] saldu.	kaut kas, kaut kur, kāds	Хочеться чогось солодкого.	Хочется чего-нибудь сладкого.	I want something sweet.
-Vai jautājumi	[Vai] jūs esat no Rīgas?	Kas, Ka, Ja	Ви з Риги?	Вы из Риги?	Are you from Riga?
-Vai jautājumi	Vai veikals [ir] atvērts?	esi, esat, būt	Крамниця відчинена?	Магазин открыт?	Is the store open?
-Vai jautājumi	[Vai] tev garšo kafija?	Ko, Ka, Kas	Тобі смакує кава?	Тебе нравится кофе?	Do you like coffee?
-Vai jautājumi	Vai viņi [runā] latviski?	runāt, runāju, runājam	Вони розмовляють латиською?	Они говорят по-латышски?	Do they speak Latvian?
-Vai jautājumi	[Vai] tu nāksi rīt?	Ka, Ja, Kas	Ти прийдеш завтра?	Ты придёшь завтра?	Will you come tomorrow?
-Jautājamie vārdi	[Kur] ir stacija?	Kad, Kāpēc, Cik	Де вокзал?	Где вокзал?	Where is the station?
-Jautājamie vārdi	[Kāpēc] tu smejies?	Cik, Kas, Kurš	Чому ти смієшся?	Почему ты смеёшься?	Why are you laughing?
-Jautājamie vārdi	[Kurš] autobuss iet uz centru?	Kura, Kuru, Kur	Який автобус їде до центру?	Какой автобус идёт в центр?	Which bus goes to the center?
-Jautājamie vārdi	[Cik] maksā šī soma?	Kas, Kad, Kurš	Скільки коштує ця сумка?	Сколько стоит эта сумка?	How much is this bag?
-Jautājamie vārdi	[Kad] atiet vilciens?	Kas, Kurš, Cik	Коли відходить потяг?	Когда отправляется поезд?	When does the train leave?
-Noliegums ar ne-	Es [nerunāju] vāciski.	nav runāju, ne runāt, runāju nē	Я не розмовляю німецькою.	Я не говорю по-немецки.	I don’t speak German.
-Noliegums ar ne-	Mājās [nav] neviena.	ne ir, neir, nē	Вдома нікого немає.	Дома никого нет.	There is no one at home.
-Noliegums ar ne-	Mums [nav] naudas.	neir, nē, ne būt	У нас немає грошей.	У нас нет денег.	We have no money.
-Noliegums ar ne-	Viņš [nestrādā] sestdienās.	nav strādā, ne strādāt, strādā nē	Він не працює по суботах.	Он не работает по субботам.	He doesn’t work on Saturdays.
-Noliegums ar ne-	Mēs [neesam] mājās.	nav, nav esam, neesmu	Ми не вдома.	Мы не дома.	We are not at home.
-Dubultais noliegums	Viņa neko [neteica].	teica, nav teica, ne teikt	Вона нічого не сказала.	Она ничего не сказала.	She didn’t say anything.
-Dubultais noliegums	Šeit neviens [nedzīvo].	dzīvo, nav dzīvo, ne dzīvot	Тут ніхто не живе.	Здесь никто не живёт.	No one lives here.
-Dubultais noliegums	Mēs [nekur] nebraucam.	kur, kaut kur, jebkur	Ми нікуди не їдемо.	Мы никуда не едем.	We aren’t going anywhere.
-Dubultais noliegums	Viņš [nekad] nekavējas.	kad, kādreiz, jebkad	Він ніколи не запізнюється.	Он никогда не опаздывает.	He is never late.
-Dubultais noliegums	[Neviens] to nezina.	Kāds, Kurš, Viens	Цього ніхто не знає.	Этого никто не знает.	Nobody knows that.
-Pamata skaitļa vārdi	Man ir [divi] bērni.	divas, divu, otrais	У мене двоє дітей.	У меня двое детей.	I have two children.
-Pamata skaitļa vārdi	Tas maksā [trīs] eiro.	trešais, trim, trešo	Це коштує три євро.	Это стоит три евро.	It costs three euros.
-Pamata skaitļa vārdi	Klasē ir divdesmit [viens] skolēns.	viena, vienu, pirmais	У класі двадцять один учень.	В классе двадцать один ученик.	There are twenty-one students in the class.
-Pamata skaitļa vārdi	Mums ir [divas] meitas.	divi, divu, otrā	У нас дві доньки.	У нас две дочери.	We have two daughters.
-Pamata skaitļa vārdi	Viņam ir [pieci] brāļi.	piecas, piektais, piecu	У нього п’ятеро братів.	У него пять братьев.	He has five brothers.
-Kārtas skaitļa vārdi	Mēs dzīvojam [trešajā] stāvā.	trīs, trešais, trešo	Ми живемо на третьому поверсі.	Мы живём на третьем этаже.	We live on the third floor.
-Kārtas skaitļa vārdi	Šī ir mana [pirmā] reize Rīgā.	viena, pirmais, pirmo	Це мій перший раз у Ризі.	Это мой первый раз в Риге.	This is my first time in Riga.
-Kārtas skaitļa vārdi	Dzimšanas diena ir [divdesmitajā] jūnijā.	divdesmit, divdesmitais, divdesmito	День народження — двадцятого червня.	День рождения — двадцатого июня.	The birthday is on the twentieth of June.
-Kārtas skaitļa vārdi	[Otrais] autobuss iet uz staciju.	Divi, Otrā, Otro	Другий автобус їде на вокзал.	Второй автобус идёт на вокзал.	The second bus goes to the station.
-Kārtas skaitļa vārdi	Šodien ir [piektais] marts.	pieci, piektā, piecas	Сьогодні п’яте березня.	Сегодня пятое марта.	Today is March 5.
-Nominatīvs	[Kaķis] guļ.	Kaķim, Kaķa, Kaķī	Кіт спить.	Кот спит.	The cat is sleeping.
-Nominatīvs	[Pilsēta] ir skaista.	Pilsētu, Pilsētai, Pilsētā	Місто гарне.	Город красивый.	The city is beautiful.
-Nominatīvs	Mani [vecāki] dzīvo laukos.	vecākus, vecākiem, vecāku	Мої батьки живуть у селі.	Мои родители живут в деревне.	My parents live in the countryside.
-Ģenitīvs	Tā ir [Annas] grāmata.	Anna, Annu, Annai	Це книжка Анни.	Это книга Анны.	It’s Anna’s book.
-Ģenitīvs	Lūdzu, glāzi [ūdens].	ūdeni, ūdenim, ūdenī	Склянку води, будь ласка.	Стакан воды, пожалуйста.	A glass of water, please.
-Ģenitīvs	Mēs dzīvojam [Rīgas] centrā.	Rīga, Rīgu, Rīgai	Ми живемо в центрі Риги.	Мы живём в центре Риги.	We live in the center of Riga.
-Datīvs	Viņš uzdāvināja [mammai] ziedus.	mamma, mammu, mammā	Він подарував мамі квіти.	Он подарил маме цветы.	He gave his mom flowers.
-Datīvs	[Man] patīk mūzika.	Es, Mani, Manis	Мені подобається музика.	Мне нравится музыка.	I like music.
-Datīvs	[Bērniem] ir brīvdienas.	Bērni, Bērnus, Bērnu	У дітей канікули.	У детей каникулы.	The children are on vacation.
-Akuzatīvs	Es dzeru [kafiju].	kafija, kafijai, kafijas	Я п’ю каву.	Я пью кофе.	I’m drinking coffee.
-Akuzatīvs	Mēs gaidām [autobusu].	autobuss, autobusam, autobusa	Ми чекаємо на автобус.	Мы ждём автобус.	We are waiting for the bus.
-Akuzatīvs	Paldies par [palīdzību]!	palīdzība, palīdzībai, palīdzības	Дякую за допомогу!	Спасибо за помощь!	Thank you for your help!
-Instrumentālis	Es runāju ar [kolēģi].	kolēģis, kolēģim, kolēģa	Я розмовляю з колегою.	Я говорю с коллегой.	I’m talking to a colleague.
-Instrumentālis	Viņi brauc ar [autobusu].	autobuss, autobusam, autobusā	Вони їдуть автобусом.	Они едут на автобусе.	They are going by bus.
-Instrumentālis	Ēdiet zupu ar [karoti].	karote, karotei, karotes	Їжте суп ложкою.	Ешьте суп ложкой.	Eat the soup with a spoon.
-Lokatīvs	Mēs dzīvojam [Rīgā].	Rīga, Rīgu, Rīgai	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
-Lokatīvs	Grāmata ir [somā].	soma, somu, somai	Книжка в сумці.	Книга в сумке.	The book is in the bag.
-Lokatīvs	[Ziemā] ir auksti.	Ziema, Ziemu, Ziemai	Узимку холодно.	Зимой холодно.	It’s cold in winter.
-Vokatīvs	Labrīt, [Jāni]!	Jānis, Jāņa, Jānim	Доброго ранку, Янісе!	Доброе утро, Янис!	Good morning, Jānis!
-Vokatīvs	[Pēter], nāc šurp!	Pēteris, Pēterim, Pētera	Петерісе, іди сюди!	Петерис, иди сюда!	Pēteris, come here!
-Vokatīvs	Dārgie [draugi]!	draugiem, draugus, draugu	Дорогі друзі!	Дорогие друзья!	Dear friends!
-Prievārdi ar ģenitīvu	Es esmu [no] Ukrainas.	uz, pa, par	Я з України.	Я из Украины.	I’m from Ukraine.
-Prievārdi ar ģenitīvu	Kaķis guļ zem [galda].	galdu, galdam, galds	Кіт спить під столом.	Кот спит под столом.	The cat is sleeping under the table.
-Prievārdi ar ģenitīvu	Kafiju, lūdzu, bez [cukura].	cukuru, cukurs, cukurā	Каву, будь ласка, без цукру.	Кофе, пожалуйста, без сахара.	Coffee, please, without sugar.
-Prievārdi ar ģenitīvu	Pēc [darba] mēs ejam mājās.	darbu, darbam, darbs	Після роботи ми йдемо додому.	После работы мы идём домой.	After work we go home.
-Prievārdi ar akuzatīvu	Paldies par [dāvanu]!	dāvana, dāvanai, dāvanas	Дякую за подарунок!	Спасибо за подарок!	Thank you for the gift!
-Prievārdi ar akuzatīvu	Mēs gājām [pa] krastmalu.	no, zem, bez	Ми йшли набережною.	Мы шли по набережной.	We walked along the waterfront.
-Prievārdi ar akuzatīvu	Rīt braucam uz [Liepāju].	Liepāja, Liepājā, Liepājas	Завтра їдемо до Лієпаї.	Завтра едем в Лиепаю.	Tomorrow we are going to Liepāja.
-Prievārdi ar akuzatīvu	Mēs runājam [par] darbu.	no, pie, bez	Ми говоримо про роботу.	Мы говорим о работе.	We are talking about work.
-Prievārdi daudzskaitlī	Viņa runā ar [kolēģiem].	kolēģus, kolēģi, kolēģu	Вона розмовляє з колегами.	Она говорит с коллегами.	She is talking to her colleagues.
-Prievārdi daudzskaitlī	Grāmatas ir uz [plauktiem].	plauktus, plaukti, plauktu	Книжки на полицях.	Книги на полках.	The books are on the shelves.
-Prievārdi daudzskaitlī	Viņi ceļo bez [bērniem].	bērnu, bērnus, bērni	Вони подорожують без дітей.	Они путешествуют без детей.	They travel without their children.
-Prievārdi daudzskaitlī	Mēs braucam pie [draugiem].	draugu, draugus, draugi	Ми їдемо до друзів.	Мы едем к друзьям.	We are going to see our friends.
-Īpašības vārdu saskaņošana	Tas ir [jauns] dators.	jauna, jaunu, jaunam	Це новий комп’ютер.	Это новый компьютер.	It’s a new computer.
-Īpašības vārdu saskaņošana	Mums ir [jauna] mašīna.	jauns, jaunu, jaunas	У нас нова машина.	У нас новая машина.	We have a new car.
-Īpašības vārdu saskaņošana	Bērni dzīvo [lielā] pilsētā.	liela, lielu, liels	Діти живуть у великому місті.	Дети живут в большом городе.	The children live in a big city.
-Noteiktā galotne	Man patīk [zilā] kleita.	zilais, zilo, zila	Мені подобається ця синя сукня.	Мне нравится то синее платье.	I like the blue dress.
-Noteiktā galotne	Kur ir [vecais] tilts?	vecā, veco, vecajam	Де старий міст?	Где старый мост?	Where is the old bridge?
-Noteiktā galotne	[Mīļie] draugi, paldies!	Mīļi, Mīļo, Mīļais	Любі друзі, дякую!	Дорогие друзья, спасибо!	Dear friends, thank you!
-Salīdzināmās pakāpes	Šī soma ir [lētāka].	lētāks, vairāk lēta, lētāku	Ця сумка дешевша.	Эта сумка дешевле.	This bag is cheaper.
-Salīdzināmās pakāpes	Rīga ir [lielāka] nekā Jūrmala.	liela, lielāks, vislielākā	Рига більша за Юрмалу.	Рига больше Юрмалы.	Riga is bigger than Jūrmala.
-Salīdzināmās pakāpes	Tā ir [visskaistākā] vieta.	vairāk skaista, visskaista, visskaistākais	Це найкрасивіше місце.	Это самое красивое место.	It’s the most beautiful place.
-Apstākļa vārdi	Viņš runā [lēni].	lēns, lēna, lēnu	Він говорить повільно.	Он говорит медленно.	He speaks slowly.
-Apstākļa vārdi	Lūdzu, runājiet [skaļāk].	skaļš, skaļāka, skaļākais	Будь ласка, говоріть голосніше.	Пожалуйста, говорите громче.	Please speak louder.
-Apstākļa vārdi	[Vislabāk] man patīk vasara.	Vislabākais, Vislabākā, Labais	Найбільше мені подобається літо.	Больше всего мне нравится лето.	I like summer best of all.
-1. konjugācija	Viņi [dzer] kafiju.	dzeru, dzeram, dzert	Вони п’ють каву.	Они пьют кофе.	They are drinking coffee.
-1. konjugācija	Mēs [ejam] mājās.	eju, iet, ejat	Ми йдемо додому.	Мы идём домой.	We are going home.
-1. konjugācija	Vakar viņš [ēda] zivi.	ēd, ēdu, ēdīs	Учора він їв рибу.	Вчера он ел рыбу.	Yesterday he ate fish.
-2. konjugācija	Mēs [dzīvojam] Rīgā.	dzīvoju, dzīvo, dzīvojat	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
-2. konjugācija	Viņa [strādāja] skolā.	strādāju, strādājam, strādāt	Вона працювала в школі.	Она работала в школе.	She worked at a school.
-2. konjugācija	Rīt mēs [runāsim] ar ārstu.	runājām, runāšu, runāsi	Завтра ми поговоримо з лікарем.	Завтра мы поговорим с врачом.	Tomorrow we will talk to the doctor.
-3. konjugācija	Ko tu [lasi]?	lasu, lasa, lasām	Що ти читаєш?	Что ты читаешь?	What are you reading?
-3. konjugācija	Es tevi [redzu].	redzi, redz, redzēt	Я тебе бачу.	Я тебя вижу.	I see you.
-3. konjugācija	Bērns [guļ].	guļu, guli, gulēt	Дитина спить.	Ребёнок спит.	The child is sleeping.
-Atgriezeniskie darbības vārdi	Mēs [priecājamies] jūs redzēt.	priecājam, priecājos, priecājas	Ми раді вас бачити.	Мы рады вас видеть.	We are glad to see you.
-Atgriezeniskie darbības vārdi	Bērni [smejas].	smejos, smejies, smejamies	Діти сміються.	Дети смеются.	The children are laughing.
-Atgriezeniskie darbības vārdi	Viņš [interesējas] par mākslu.	interesē, interesējos, interesēties	Він цікавиться мистецтвом.	Он интересуется искусством.	He is interested in art.
-Varēt	Vai jūs [varat] atkārtot?	var, varu, varam	Ви можете повторити?	Вы можете повторить?	Can you repeat that?
-Varēt	Es [nevaru] atrast atslēgas.	nevar, nevari, nav varu	Я не можу знайти ключі.	Я не могу найти ключи.	I can’t find my keys.
-Varēt	Viņa [var] palīdzēt.	varu, varam, varēt	Вона може допомогти.	Она может помочь.	She can help.
-Gribēt	Es [gribu] dzert.	gribi, grib, gribam	Я хочу пити.	Я хочу пить.	I want to drink.
-Gribēt	Mēs [gribētu] rezervēt galdiņu.	gribēt, gribu, grib	Ми хотіли б забронювати столик.	Мы хотели бы забронировать столик.	We would like to book a table.
-Gribēt	Bērni [negrib] gulēt.	negribu, negribam, nav grib	Діти не хочуть спати.	Дети не хотят спать.	The children don’t want to sleep.
-Vajadzēt	[Mums] vajag iet.	Mēs, Mūs, Mūsu	Нам треба йти.	Нам нужно идти.	We need to go.
-Vajadzēt	Tev [vajadzētu] izgulēties.	vajadzēt, vajagu, vajadzi	Тобі варто виспатися.	Тебе стоит выспаться.	You should get some sleep.
-Vajadzēt	[Nevajag] steigties.	Nevajagu, Nav vajag, Nevajadzi	Не треба поспішати.	Не нужно спешить.	There’s no need to hurry.
-Drīkstēt	Vai es [drīkstu] ienākt?	drīksti, drīkst, drīkstam	Можна увійти?	Можно войти?	May I come in?
-Drīkstēt	Šeit [nedrīkst] smēķēt.	nav drīkst, nedrīkstēt, drīkst	Тут не можна палити.	Здесь нельзя курить.	Smoking is not allowed here.
-Drīkstēt	Vai šeit [drīkst] fotografēt?	drīkstēt, nav drīkst, ir drīkst	Тут можна фотографувати?	Здесь можно фотографировать?	Is it allowed to take photos here?
-Divdabis -ošs	Mēs redzam [augošas] cenas.	augošs, augošu, augot	Ми бачимо зростання цін.	Мы видим растущие цены.	We see rising prices.
-Divdabis -ošs	Tas ir [satraucošs] signāls.	satraucoša, satraucot, satrauca	Це тривожний сигнал.	Это тревожный сигнал.	It’s a worrying signal.
-Divdabis -ošs	[Strādājošie] vecāki saņem atbalstu.	Strādājoša, Strādājošais, Strādājošo	Працюючі батьки отримують підтримку.	Работающие родители получают поддержку.	Working parents receive support.
-Divdabis -is, -usi	Uz zemes ir [kritušas] lapas.	kritis, kritusi, krītot	На землі опале листя.	На земле опавшие листья.	There are fallen leaves on the ground.
-Divdabis -is, -usi	[Nogurušie] tūristi atpūtās.	Nogurusi, Nogurušais, Nogurušās	Утомлені туристи відпочивали.	Уставшие туристы отдыхали.	The tired tourists were resting.
-Divdabis -is, -usi	Mēs jau esam [paēduši].	paēdis, paēdusi, paēst	Ми вже поїли.	Мы уже поели.	We have already eaten.
-Divdabis -ams, -āms	No torņa ir [redzama] jūra.	redzams, redzamu, redzot	З вежі видно море.	С башни видно море.	You can see the sea from the tower.
-Divdabis -ams, -āms	Tas ir [saprotams].	saprotama, saprotamu, saprotot	Це зрозуміло.	Это понятно.	It’s understandable.
-Divdabis -ams, -āms	Rokraksts nav [lasāms].	lasāma, lasīt, lasot	Почерк неможливо прочитати.	Почерк невозможно прочитать.	The handwriting is impossible to read.
-Divdabis -dams, -dama	Viņš gāja pa ielu, [dziedādams].	dziedādama, dziedādami, dziedāja	Він ішов вулицею, співаючи.	Он шёл по улице, напевая.	He was walking down the street, singing.
-Divdabis -dams, -dama	Viņa atbildēja, [smaidīdama].	smaidīdams, smaidīdami, smaida	Вона відповіла, усміхаючись.	Она ответила, улыбаясь.	She answered, smiling.
-Divdabis -dams, -dama	Bērni skrēja, [smiedamies].	smiedamās, smejas, smieties	Діти бігли, сміючись.	Дети бежали, смеясь.	The children ran, laughing.
-Divdabis -ot	Mēs redzējām viņus [spēlējot] futbolu.	spēlē, spēlēja, spēlējam	Ми бачили, як вони грають у футбол.	Мы видели, как они играют в футбол.	We saw them playing soccer.
-Divdabis -ot	[Izejot] aizveriet durvis.	Iziet, Izgāja, Izejam	Виходячи, зачиніть двері.	Выходя, закройте дверь.	Close the door when you leave.
-Divdabis -ot	[Ierodoties] viesnīcā, uzrādiet pasi.	Ierasties, Ieradās, Ierodas	Після прибуття до готелю пред’явіть паспорт.	По прибытии в отель предъявите паспорт.	On arrival at the hotel, show your passport.
-Ciešamā kārta ar tikt	Tilts [tiek] remontēts.	tieku, tiekam, tikt	Міст ремонтують.	Мост ремонтируется.	The bridge is being repaired.
-Ciešamā kārta ar tikt	Muzejs [tika] atvērts 1920. gadā.	tiek, tiks, tikt	Музей відкрили 1920 року.	Музей был открыт в 1920 году.	The museum was opened in 1920.
-Ciešamā kārta ar tikt	Rezultāti [tiks] paziņoti rīt.	tika, tikt, tikām	Результати оголосять завтра.	Результаты объявят завтра.	The results will be announced tomorrow.
-Ciešamā kārta ar tikt	Māja tika [uzcelta] 1990. gadā.	uzcelts, uzcelti, uzcelt	Будинок збудували 1990 року.	Дом построили в 1990 году.	The house was built in 1990.
-Ciešamā kārta ar tikt	Avīze [tiek] izdota katru dienu.	tiekat, tikt, tiekam	Газета виходить щодня.	Газета выходит каждый день.	The newspaper is published every day.
-Ciešamā kārta ar būt	Veikals [ir] slēgts.	esi, esat, būt	Крамниця зачинена.	Магазин закрыт.	The store is closed.
-Ciešamā kārta ar būt	Biļetes [bija] izpārdotas.	būs, būt, esam	Квитки були розпродані.	Билеты были распроданы.	The tickets were sold out.
-Ciešamā kārta ar būt	Darbs [būs] pabeigts rīt.	bija, būt, būšu	Робота буде закінчена завтра.	Работа будет закончена завтра.	The work will be finished tomorrow.
-Ciešamā kārta ar būt	Durvis ir [aizvērtas].	aizvērts, aizvērta, aizvērt	Двері зачинені.	Дверь закрыта.	The door is closed.
-Ciešamā kārta ar būt	Logs ir [atvērts].	atvērta, atvērti, atvērt	Вікно відчинене.	Окно открыто.	The window is open.
-Palīgteikumi ar ka, lai	Mēs zinām, [ka] tas ir grūti.	lai, kas, kurš	Ми знаємо, що це важко.	Мы знаем, что это трудно.	We know that it’s difficult.
-Palīgteikumi ar ka, lai	Viņš strādā, [lai] nopelnītu naudu.	ka, kas, jo	Він працює, щоб заробити гроші.	Он работает, чтобы заработать деньги.	He works to earn money.
-Palīgteikumi ar ka, lai	Pasaki, [lai] viņa piezvana.	kas, jo, kurš	Скажи, щоб вона зателефонувала.	Скажи, чтобы она позвонила.	Tell her to call.
-Palīgteikumi ar kas, kurš	Tā ir grāmata, [kuru] es lasu.	kura, kurš, kas	Це книжка, яку я читаю.	Это книга, которую я читаю.	It’s the book that I’m reading.
-Palīgteikumi ar kas, kurš	Pazīstu cilvēku, [kas] tur strādā.	ko, ka, kam	Я знаю людину, яка там працює.	Я знаю человека, который там работает.	I know a person who works there.
-Palīgteikumi ar kas, kurš	Pilsēta, [kurā] mēs dzīvojam, ir maza.	kura, kuru, kas	Місто, у якому ми живемо, маленьке.	Город, в котором мы живём, маленький.	The city that we live in is small.
-Palīgteikumi ar ja, kad	[Ja] būs silts, iesim peldēties.	Lai, Ka, Vai	Якщо буде тепло, підемо купатися.	Если будет тепло, пойдём купаться.	If it’s warm, we’ll go swimming.
-Palīgteikumi ar ja, kad	[Ja] mums būtu laiks, mēs palīdzētu.	Ka, Vai, Bet	Якби в нас був час, ми допомогли б.	Если бы у нас было время, мы бы помогли.	If we had time, we would help.
-Palīgteikumi ar ja, kad	[Kad] atbrauksi, piezvani.	Ka, Lai, Vai	Коли приїдеш, зателефонуй.	Когда приедешь, позвони.	When you arrive, call me.
-Vārdu kārtība	Es [dzeru] kafiju katru rītu.	dzert, dzer, dzeram	Я п’ю каву щоранку.	Я пью кофе каждое утро.	I drink coffee every morning.
-Vārdu kārtība	Šo māju uzcēla [mans vectēvs].	manu vectēvu, manam vectēvam, mana vectēva	Цей будинок збудував мій дідусь.	Этот дом построил мой дедушка.	This house was built by my grandfather.
-Vārdu kārtība	Rīt mēs [brauksim] uz jūru.	braucām, brauksiet, braukt	Завтра ми поїдемо на море.	Завтра мы поедем на море.	Tomorrow we will go to the sea.
-Priedēkļi: virziens	Lūdzu, [ie]nāciet!	aiz, no, sa	Будь ласка, заходьте!	Пожалуйста, заходите!	Please come in!
-Priedēkļi: virziens	Viņš [iz]gāja no mājas.	ie, uz, pār	Він вийшов із дому.	Он вышел из дома.	He left the house.
-Priedēkļi: virziens	Mēs [pār]gājām pāri ielai.	ie, uz, sa	Ми перейшли через вулицю.	Мы перешли через улицу.	We crossed the street.
-Priedēkļi: virziens	Vilciens [at]brauca laikā.	aiz, iz, pār	Потяг приїхав вчасно.	Поезд приехал вовремя.	The train arrived on time.
-Priedēkļi: virziens	Viņa [aiz]brauca uz Londonu.	at, ie, no	Вона поїхала в Лондон.	Она уехала в Лондон.	She left for London.
-Priedēkļi: pabeigtība	Viņa [iz]lasīja grāmatu vienā vakarā.	uz, aiz, at	Вона прочитала книжку за один вечір.	Она прочитала книгу за один вечер.	She read the book in one evening.
-Priedēkļi: pabeigtība	Vai jūs jau [pa]ēdāt?	aiz, no, pār	Ви вже поїли?	Вы уже поели?	Have you eaten yet?
-Priedēkļi: pabeigtība	Viņš [uz]rakstīja vēstuli.	ie, aiz, no	Він написав листа.	Он написал письмо.	He wrote a letter.
-Priedēkļi: pabeigtība	Mēs [no]pirkām jaunu dīvānu.	uz, aiz, pār	Ми купили новий диван.	Мы купили новый диван.	We bought a new couch.
-Priedēkļi: pabeigtība	Viņi [uz]cēla māju.	ie, aiz, no	Вони збудували дім.	Они построили дом.	They built a house.
-Lietvārdu darināšana	[Smēķēšana] ir aizliegta.	Smēķēt, Smēķētājs, Smēķē	Паління заборонено.	Курение запрещено.	Smoking is prohibited.
-Lietvārdu darināšana	Mums svarīga ir [vienlīdzība].	vienlīdzīgs, vienlīdzīgi, vienlīdzīga	Для нас важлива рівність.	Для нас важно равенство.	Equality is important to us.
-Lietvārdu darināšana	[Skolotāja] pārbaudīja darbus.	Skolot, Skološanu, Skolotāju	Учителька перевірила роботи.	Учительница проверила работы.	The teacher checked the papers.
-Lietvārdu darināšana	Viņš ir labs [strādnieks].	strādāt, strādāšana, strādā	Він хороший працівник.	Он хороший работник.	He is a good worker.
-Īpašības vārdu darināšana	Tā ir [vēsturiska] ēka.	vēsture, vēsturnieks, vēsturiski	Це історична будівля.	Это историческое здание.	It’s a historic building.
-Īpašības vārdu darināšana	Viņi ir [laimīgi].	laime, laimēt, laimīgs	Вони щасливі.	Они счастливы.	They are happy.
-Īpašības vārdu darināšana	Tas ir [neiespējami].	iespēja, neiespēja, iespējamība	Це неможливо.	Это невозможно.	It’s impossible.
-Īpašības vārdu darināšana	Šodien ir [saulaina] diena.	saule, saulīte, saulaini	Сьогодні сонячний день.	Сегодня солнечный день.	It’s a sunny day today.
-Salikteņi	[Lidosta] ir tuvu pilsētai.	Autoosta, Dzelzceļš, Lidmašīna	Аеропорт близько до міста.	Аэропорт близко к городу.	The airport is close to the city.
-Salikteņi	Piens ir [ledusskapī].	ledus skapī, ledusskapis, ledusskapju	Молоко в холодильнику.	Молоко в холодильнике.	The milk is in the fridge.
-Salikteņi	[Dzelzceļa] stacija ir centrā.	Dzelzs ceļa, Dzelzceļš, Dzelzceļu	Залізнична станція в центрі.	Железнодорожная станция в центре.	The railway station is in the center.
-Salikteņi	Nopērc [rupjmaizi]!	rupjmaize, rupja maizi, rupju maize	Купи чорний хліб!	Купи чёрный хлеб!	Buy some rye bread!
-Vēlējuma izteiksme	Mēs labprāt [iedzertu] kafiju.	iedzert, iedzēra, iedzer	Ми б із задоволенням випили кави.	Мы бы с удовольствием выпили кофе.	We would love some coffee.
-Vēlējuma izteiksme	Vai jūs [varētu] palīdzēt?	varēt, varu, var	Ви не могли б допомогти?	Вы не могли бы помочь?	Could you help?
-Vēlējuma izteiksme	Mēs [gribētu] ceļot.	gribēt, grib, gribu	Ми хотіли б подорожувати.	Мы хотели бы путешествовать.	We would like to travel.
-Vēlējuma izteiksme	Ja būtu nauda, mēs [nopirktu] māju.	nopirkt, nopirksim, nopirkām	Якби були гроші, ми б купили будинок.	Если бы были деньги, мы бы купили дом.	If we had money, we would buy a house.
-Vēlējuma izteiksme	Tev [vajadzētu] atpūsties.	vajadzēt, vajagu, vajadzi	Тобі варто було б відпочити.	Тебе стоило бы отдохнуть.	You should rest.
-Vajadzības izteiksme	Man [jāiet] uz darbu.	iet, eju, jāeju	Мені треба йти на роботу.	Мне нужно идти на работу.	I have to go to work.
-Vajadzības izteiksme	Tev [nav jāsteidzas].	jānesteidzas, nejāsteidzas, nav steidzas	Тобі не треба поспішати.	Тебе не нужно спешить.	You don’t have to hurry.
-Vajadzības izteiksme	[Man] jāstrādā līdz sešiem.	Es, Mani, Mans	Мені треба працювати до шостої.	Мне нужно работать до шести.	I have to work until six.
-Vajadzības izteiksme	Tev [jāiedzer] zāles.	iedzert, iedzer, jāiedzert	Тобі треба випити ліки.	Тебе нужно выпить лекарство.	You need to take your medicine.
-Vajadzības izteiksme	Šeit [jāmaksā] par stāvvietu.	jāmaksāt, maksāt, jāmaksāju	Тут треба платити за паркування.	Здесь нужно платить за парковку.	You have to pay for parking here.
-Pavēles izteiksme	[Nāciet] iekšā!	Nākat, Nāk, Nāksiet	Заходьте!	Заходите!	Come in!
-Pavēles izteiksme	[Neaizmirsti] atslēgas!	Neaizmirst, Nav aizmirsti, Neaizmirsu	Не забудь ключі!	Не забудь ключи!	Don’t forget the keys!
-Pavēles izteiksme	Lūdzu, [pagaidiet]!	pagaidīt, pagaida, pagaidāt	Будь ласка, зачекайте!	Пожалуйста, подождите!	Please wait!
-Pavēles izteiksme	[Nospied] sarkano pogu!	Nospiest, Nospiež, Nospiedīs	Натисни червону кнопку!	Нажми красную кнопку!	Press the red button!
-Pavēles izteiksme	[Iesim] pusdienās!	Iet, Gājām, Iešana	Ходімо обідати!	Пойдём обедать!	Let’s go to lunch!
-Atstāstījuma izteiksme	Viņš [esot] slims.	ir, būt, esat	Кажуть, він хворий.	Говорят, он болен.	They say he is ill.
-Atstāstījuma izteiksme	Rīt [līšot] lietus.	līs, līt, lija	Кажуть, завтра буде дощ.	Говорят, завтра будет дождь.	They say it will rain tomorrow.
-Atstāstījuma izteiksme	Viņa [esot] aizbraukusi uz Londonu.	ir, būt, esat	Кажуть, вона поїхала до Лондона.	Говорят, она уехала в Лондон.	They say she has gone to London.
-Atstāstījuma izteiksme	Viņi [dzīvojot] laukos.	dzīvo, dzīvot, dzīvoju	Кажуть, вони живуть у селі.	Говорят, они живут в деревне.	They are said to live in the country.
-Izteiksmju kombinācijas	Tev [būtu] jāatpūšas.	esi, būt, esmu	Тобі слід було б відпочити.	Тебе следовало бы отдохнуть.	You should rest.
-Izteiksmju kombinācijas	Viņam [esot] jāstrādā arī svētdien.	būt, esat, esam	Кажуть, йому доводиться працювати й у неділю.	Говорят, ему приходится работать и в воскресенье.	They say he has to work on Sunday too.
-Izteiksmju kombinācijas	Ja zinātu, mēs [būtu] atbraukuši agrāk.	esam, būt, būs	Якби знали, ми б приїхали раніше.	Если бы знали, мы бы приехали раньше.	If we had known, we would have come earlier.
-Izteiksmju kombinācijas	Man [būtu] jāpiezvana mammai.	esmu, būt, esi	Мені варто було б подзвонити мамі.	Мне стоило бы позвонить маме.	I should call my mom.
-Tagadne	Es [lasu] grāmatu.	lasi, lasa, lasīt	Я читаю книгу.	Я читаю книгу.	I’m reading a book.
-Tagadne	Mēs [dzīvojam] Rīgā.	dzīvoju, dzīvo, dzīvojat	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
-Tagadne	Viņi [runā] latviski.	runāju, runājam, runāt	Вони розмовляють латиською.	Они говорят по-латышски.	They speak Latvian.
-Tagadne	Mēs katru rītu [dzeram] kafiju.	dzer, dzeru, dzert	Ми щоранку п’ємо каву.	Мы каждое утро пьём кофе.	We drink coffee every morning.
-Tagadne	Ūdens [vārās] simt grādos.	vāros, vāramies, vārīties	Вода кипить при ста градусах.	Вода кипит при ста градусах.	Water boils at a hundred degrees.
-Saliktā tagadne	Mēs jau [esam] paēduši.	ir, esat, esmu	Ми вже поїли.	Мы уже поели.	We have already eaten.
-Saliktā tagadne	Vilciens ir [atbraucis].	atbraukusi, atbraukt, atbrauc	Потяг прибув.	Поезд прибыл.	The train has arrived.
-Saliktā tagadne	Viņi nekad [nav bijuši] Parīzē.	neir bijuši, nav bijis, nav būt	Вони ніколи не були в Парижі.	Они никогда не были в Париже.	They have never been to Paris.
-Saliktā tagadne	Viņa [ir] izlasījusi šo grāmatu.	esi, esam, būt	Вона прочитала цю книгу.	Она прочитала эту книгу.	She has read this book.
-Saliktā tagadne	Mēs esam [nopirkuši] biļetes.	nopirkt, nopirkusi, nopērkam	Ми купили квитки.	Мы купили билеты.	We have bought the tickets.
-Pagātne	Vakar mēs [skatījāmies] filmu.	skatāmies, skatīsimies, skatīties	Учора ми дивилися фільм.	Вчера мы смотрели фильм.	Yesterday we watched a film.
-Pagātne	Viņi [gāja] uz kino.	gāju, gājām, gājāt	Вони ходили в кіно.	Они ходили в кино.	They went to the movies.
-Pagātne	Viņa vakar [nestrādāja].	nestrādā, nestrādās, nestrādāju	Вона вчора не працювала.	Она вчера не работала.	She didn’t work yesterday.
-Pagātne	Bērnībā mēs bieži [braucām] uz jūru.	braucam, brauksim, braukt	У дитинстві ми часто їздили на море.	В детстве мы часто ездили на море.	As children we often went to the sea.
-Pagātne	Viņš [atnāca], apsēdās un sāka runāt.	atnāk, atnākt, atnācu	Він прийшов, сів і почав говорити.	Он пришёл, сел и начал говорить.	He came, sat down and began to speak.
-Saliktā pagātne	Filma jau [bija] sākusies.	būt, esi, biju	Фільм уже почався.	Фильм уже начался.	The film had already started.
-Saliktā pagātne	Līdz vakaram viņi bija visu [izdarījuši].	izdarīt, izdarījusi, izdarīja	До вечора вони все зробили.	К вечеру они всё сделали.	By evening they had done everything.
-Saliktā pagātne	Kad mēs atnācām, filma jau [bija sākusies].	bija sākties, būs sākusies, biju sākusies	Коли ми прийшли, фільм уже почався.	Когда мы пришли, фильм уже начался.	When we came, the film had already started.
-Saliktā pagātne	Kad mēs ieradāmies, vilciens jau bija [aizbraucis].	aizbraukt, aizbraukusi, aizbrauc	Коли ми приїхали, потяг уже поїхав.	Когда мы приехали, поезд уже ушёл.	When we arrived, the train had already left.
-Saliktā pagātne	Viņi [bija] dzīvojuši tur desmit gadus.	biju, būt, bijām	Вони прожили там десять років.	Они прожили там десять лет.	They had lived there for ten years.
-Nākotne	Rīt mēs [brauksim] uz jūru.	braucām, brauksiet, braukt	Завтра ми поїдемо на море.	Завтра мы поедем на море.	Tomorrow we will go to the sea.
-Nākotne	Rīt [būs] silts.	bija, būt, būšu	Завтра буде тепло.	Завтра будет тепло.	It will be warm tomorrow.
-Nākotne	Viņi [atnāks] vēlāk.	atnākt, atnākšu, atnāksim	Вони прийдуть пізніше.	Они придут позже.	They will come later.
-Nākotne	Es tev [piezvanīšu] vakarā.	piezvanīt, piezvanīsi, piezvanīs	Я подзвоню тобі ввечері.	Я позвоню тебе вечером.	I’ll call you in the evening.
-Nākotne	Viņi droši vien [kavēsies].	kavēšos, kavēties, kavēsimies	Вони, мабуть, запізняться.	Они, наверное, опоздают.	They will probably be late.
-Saliktā nākotne	Līdz piektdienai mēs [būsim] pabeiguši darbu.	būt, būšu, būsiet	До п’ятниці ми закінчимо роботу.	К пятнице мы закончим работу.	By Friday we will have finished the work.
-Saliktā nākotne	Viņi droši vien jau būs [aizbraukuši].	aizbraukt, aizbraucis, aizbrauks	Вони, мабуть, уже поїхали.	Они, наверное, уже уехали.	They have probably already left.
-Saliktā nākotne	Rīt šajā laikā mēs jau [būsim] atbraukuši.	būt, būsiet, būšu	Завтра в цей час ми вже приїдемо.	Завтра в это время мы уже приедем.	By this time tomorrow we will have arrived.
-Saliktā nākotne	Līdz vasarai viņa būs [iemācījusies] latviešu valodu.	iemācīties, iemācījās, iemācīsies	До літа вона вивчить латиську мову.	К лету она выучит латышский язык.	By summer she will have learned Latvian.
-Saliktā nākotne	Pēc stundas filma [būs] beigusies.	būšu, būt, būsi	За годину фільм закінчиться.	Через час фильм закончится.	In an hour the movie will be over.
+rule	ex	fakes	lvl	ex_uk	ex_ru	ex_en
+# Тест по грамматике: предложения с пропуском. rule — название правила, ex — предложение, [верное] в скобках, fakes — неверные варианты через запятую, lvl — уровень предложения.
+# Не меньше 50 предложений на тему: столько заданий в тесте (25.12.2026). Уровни — плюс-минус один от уровня правила. Неверные варианты не должны подходить: вместе с переводом верный только один.
+Vīriešu dzimte	[Mans] draugs ir students.	Mana, Manu, Manai	A1	Мій друг — студент.	Мой друг — студент.	My friend is a student.
+Vīriešu dzimte	Vējš ir [stiprs].	stipra, stipru, stiprā	A1	Вітер сильний.	Ветер сильный.	The wind is strong.
+Vīriešu dzimte	[Šis] skapis ir vecs.	Šī, Šo, Šajā	A1	Ця шафа стара.	Этот шкаф старый.	This wardrobe is old.
+Vīriešu dzimte	Šis tirgus ir [liels].	liela, lielu, lielai	A1	Цей ринок великий.	Этот рынок большой.	This market is big.
+Vīriešu dzimte	Vai šis krēsls ir [brīvs]?	brīva, brīvu, brīvam	A1	Цей стілець вільний?	Этот стул свободен?	Is this chair free?
+Vīriešu dzimte	[Mans] tēvs ir ārsts.	Mana, Manu, Manam	A1	Мій батько — лікар.	Мой отец — врач.	My father is a doctor.
+Vīriešu dzimte	Mūsu kaimiņš ir ļoti [laipns].	laipna, laipnu, laipnam	A2	Наш сусід дуже люб’язний.	Наш сосед очень любезный.	Our neighbor is very kind.
+Vīriešu dzimte	[Šis] tests ir viegls.	Šī, Šo, Šai	A2	Цей тест легкий.	Этот тест лёгкий.	This test is easy.
+Vīriešu dzimte	Šis ir [kluss] rajons.	klusa, klusu, klusam	A2	Це тихий район.	Это тихий район.	This is a quiet neighborhood.
+Vīriešu dzimte	Ēdiens ir [garšīgs].	garšīga, garšīgu, garšīgam	A1	Їжа смачна.	Еда вкусная.	The food is delicious.
+Vīriešu dzimte	Mums ir [mazs] dārzs.	maza, mazu, mazā	A1	У нас маленький сад.	У нас маленький сад.	We have a small garden.
+Vīriešu dzimte	Pie mājas aug [liels] koks.	liela, lielu, lielam	A1	Біля будинку росте велике дерево.	У дома растёт большое дерево.	A big tree grows by the house.
+Vīriešu dzimte	Man ir [melns] kaķis.	melna, melnu, melnam	A1	У мене чорний кіт.	У меня чёрный кот.	I have a black cat.
+Vīriešu dzimte	Ceļš ir [garš].	gara, garu, garam	A1	Дорога довга.	Дорога длинная.	The road is long.
+Vīriešu dzimte	[Tas] puisis ir mans kaimiņš.	Tā, To, Tai	A1	Той хлопець — мій сусід.	Этот парень — мой сосед.	That guy is my neighbor.
+Vīriešu dzimte	Ezers ir [dziļš].	dziļa, dziļu, dziļam	A2	Озеро глибоке.	Озеро глубокое.	The lake is deep.
+Vīriešu dzimte	Kur ir [tavs] dzīvoklis?	tava, tavu, tavam	A1	Де твоя квартира?	Где твоя квартира?	Where is your apartment?
+Vīriešu dzimte	[Kāds] šodien ir laiks?	Kāda, Kādu, Kādam	A1	Яка сьогодні погода?	Какая сегодня погода?	What’s the weather like today?
+Sieviešu dzimte	Grāmata ir [interesanta].	interesants, interesantu, interesantam	A1	Книжка цікава.	Книга интересная.	The book is interesting.
+Sieviešu dzimte	Maize ir [svaiga].	svaigs, svaigu, svaigam	A1	Хліб свіжий.	Хлеб свежий.	The bread is fresh.
+Sieviešu dzimte	[Šī] nakts bija gara.	Šis, Šo, Šim	A1	Ця ніч була довга.	Эта ночь была длинной.	This night was long.
+Sieviešu dzimte	[Mana] māsa ir ārste.	Mans, Manu, Manam	A1	Моя сестра — лікарка.	Моя сестра — врач.	My sister is a doctor.
+Sieviešu dzimte	Mana māja ir [liela].	liels, lielu, lielai	A1	Мій будинок великий.	Мой дом большой.	My house is big.
+Sieviešu dzimte	Virtuve ir [maza].	mazs, mazu, mazai	A1	Кухня маленька.	Кухня маленькая.	The kitchen is small.
+Sieviešu dzimte	[Šī] sieviete ir skolotāja.	Šis, Šo, Šai	A1	Ця жінка — вчителька.	Эта женщина — учительница.	This woman is a teacher.
+Sieviešu dzimte	Mūsu iela ir [klusa].	kluss, klusu, klusai	A1	Наша вулиця тиха.	Наша улица тихая.	Our street is quiet.
+Sieviešu dzimte	Viņas mašīna ir [sarkana].	sarkans, sarkanu, sarkanai	A1	Її машина червона.	Её машина красная.	Her car is red.
+Sieviešu dzimte	Tā ir [laba] ideja.	labs, labu, labai	A1	Це гарна ідея.	Это хорошая идея.	That’s a good idea.
+Sieviešu dzimte	Latviešu gramatika ir [grūta].	grūts, grūtu, grūtai	A2	Латиська граматика складна.	Латышская грамматика трудная.	Latvian grammar is difficult.
+Sieviešu dzimte	Zupa ir [karsta].	karsts, karstu, karstai	A1	Суп гарячий.	Суп горячий.	The soup is hot.
+Sieviešu dzimte	Jūra ir [zila].	zils, zilu, zilai	A1	Море синє.	Море синее.	The sea is blue.
+Sieviešu dzimte	Upe ir [plata].	plats, platu, platai	A1	Річка широка.	Река широкая.	The river is wide.
+Sieviešu dzimte	[Mana] draudzene runā latviski.	Mans, Manu, Manai	A1	Моя подруга розмовляє латиською.	Моя подруга говорит по-латышски.	My friend speaks Latvian.
+Sieviešu dzimte	[Kāda] ir jūsu adrese?	Kāds, Kādu, Kādai	A1	Яка у вас адреса?	Какой у вас адрес?	What is your address?
+Sieviešu dzimte	Viņam ir [vāja] sirds.	vājš, vāju, vājai	A2	У нього слабке серце.	У него слабое сердце.	He has a weak heart.
+Sieviešu dzimte	Šī ir [skaista] dziesma.	skaists, skaistu, skaistai	A1	Це гарна пісня.	Это красивая песня.	This is a beautiful song.
+Daudzskaitlis	Mums ir divi [galdi].	galds, galda, galdu	A1	У нас два столи.	У нас два стола.	We have two tables.
+Daudzskaitlis	Šīs [mājas] ir jaunas.	māja, māju, mājai	A1	Ці будинки нові.	Эти дома новые.	These houses are new.
+Daudzskaitlis	Bērniem ir zilas [acis].	acs, aci, acij	A1	У дітей блакитні очі.	У детей голубые глаза.	The children have blue eyes.
+Daudzskaitlis	Mums ir trīs [kaķi].	kaķis, kaķa, kaķim	A1	У нас три коти.	У нас три кота.	We have three cats.
+Daudzskaitlis	Manai māsai ir divi [bērni].	bērns, bērnu, bērnam	A1	У моєї сестри двоє дітей.	У моей сестры двое детей.	My sister has two children.
+Daudzskaitlis	Mani kolēģi ir [draudzīgi].	draudzīgs, draudzīga, draudzīgu	A2	Мої колеги привітні.	Мои коллеги дружелюбные.	My coworkers are friendly.
+Daudzskaitlis	[Augļi] ir veselīgi.	Auglis, Augli, Auglim	A2	Фрукти корисні.	Фрукты полезны.	Fruit is healthy.
+Daudzskaitlis	[Šīs] kurpes ir par mazu.	Šis, Šī, Šie	A2	Ці туфлі замалі.	Эти туфли слишком малы.	These shoes are too small.
+Daudzskaitlis	Mums ir trīs [istabas].	istaba, istabu, istabai	A1	У нас три кімнати.	У нас три комнаты.	We have three rooms.
+Daudzskaitlis	[Mani] vecāki dzīvo Kijivā.	Mans, Mana, Manas	A1	Мої батьки живуть у Києві.	Мои родители живут в Киеве.	My parents live in Kyiv.
+Daudzskaitlis	Viņai ir [gari] mati.	garš, gara, garas	A1	У неї довге волосся.	У неё длинные волосы.	She has long hair.
+Daudzskaitlis	[Šie] džinsi ir ērti.	Šis, Šīs, Šī	A1	Ці джинси зручні.	Эти джинсы удобные.	These jeans are comfortable.
+Daudzskaitlis	Šie salāti ir [svaigi].	svaigs, svaiga, svaigas	A1	Цей салат свіжий.	Этот салат свежий.	This salad is fresh.
+Daudzskaitlis	Kur ir manas [zeķes]?	zeķe, zeķi, zeķei	A1	Де мої шкарпетки?	Где мои носки?	Where are my socks?
+Daudzskaitlis	Vecrīgā [ielas] ir šauras.	iela, ielu, ielai	A1	У Старій Ризі вулиці вузькі.	В Старой Риге улицы узкие.	The streets in Old Riga are narrow.
+Daudzskaitlis	Rīgā pār Daugavu ir pieci [tilti].	tilts, tiltu, tiltus	A1	У Ризі через Даугаву п’ять мостів.	В Риге через Даугаву пять мостов.	There are five bridges over the Daugava in Riga.
+Daudzskaitlis	Abi [brāļi] strādā Rīgā.	brālis, brāli, brālim	A2	Обидва брати працюють у Ризі.	Оба брата работают в Риге.	Both brothers work in Riga.
+Daudzskaitlis	Šie [ziedi] ir tev.	zieds, ziedu, ziedam	A1	Ці квіти тобі.	Эти цветы тебе.	These flowers are for you.
+Personu vietniekvārdi	[Es] esmu no Ukrainas.	Tu, Mēs, Man	A2	Я з України.	Я из Украины.	I’m from Ukraine.
+Personu vietniekvārdi	[Viņi] strādā bankā.	Es, Tu, Mēs	A1	Вони працюють у банку.	Они работают в банке.	They work at a bank.
+Personu vietniekvārdi	[Jūs] runājat ļoti labi.	Viņi, Mēs, Es	A1	Ви говорите дуже добре.	Вы говорите очень хорошо.	You speak very well.
+Personu vietniekvārdi	[Mēs] dzīvojam Rīgā.	Viņi, Jūs, Es	A1	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
+Personu vietniekvārdi	[Es] dzeru ūdeni.	Tu, Mēs, Viņi	A1	Я п’ю воду.	Я пью воду.	I’m drinking water.
+Personu vietniekvārdi	Ko [tu] dari brīvdienās?	es, viņš, mēs	A2	Що ти робиш на вихідних?	Что ты делаешь в выходные?	What do you do on the weekend?
+Personu vietniekvārdi	Vai [jūs] ēdat gaļu?	tu, mēs, viņi	A2	Ви їсте м’ясо?	Вы едите мясо?	Do you eat meat?
+Personu vietniekvārdi	[Viņš] strādā bankā.	Es, Mēs, Jūs	A1	Він працює в банку.	Он работает в банке.	He works at a bank.
+Personu vietniekvārdi	[Viņa] ir skolotāja.	Viņš, Es, Viņi	A1	Вона вчителька.	Она учительница.	She is a teacher.
+Personu vietniekvārdi	[Viņi] dzīvo laukos.	Mēs, Jūs, Es	A1	Вони живуть у селі.	Они живут в деревне.	They live in the countryside.
+Personu vietniekvārdi	[Es] arī gribu kafiju.	Tu, Viņš, Mēs	A1	Я теж хочу каву.	Я тоже хочу кофе.	I want coffee too.
+Personu vietniekvārdi	Vai tu [mani] dzirdi?	es, man, mans	A1	Ти мене чуєш?	Ты меня слышишь?	Can you hear me?
+Personu vietniekvārdi	Kā [tevi] sauc?	tu, tev, tavs	A1	Як тебе звати?	Как тебя зовут?	What’s your name?
+Personu vietniekvārdi	Viņi [mūs] uzaicināja uz kāzām.	mēs, mums, mūsu	A2	Вони запросили нас на весілля.	Они пригласили нас на свадьбу.	They invited us to the wedding.
+Personu vietniekvārdi	[Tu] nāc ar mums?	Viņš, Mēs, Es	A1	Ти йдеш із нами?	Ты идёшь с нами?	Are you coming with us?
+Personu vietniekvārdi	Kā [jūs] jūtaties?	tu, viņi, mēs	A1	Як ви почуваєтеся?	Как вы себя чувствуете?	How are you feeling?
+Personu vietniekvārdi	Vai [tu] proti peldēt?	es, viņš, jūs	A2	Ти вмієш плавати?	Ты умеешь плавать?	Can you swim?
+Personu vietniekvārdi	Atvainojiet, [es] nesaprotu.	tu, mēs, viņš	A1	Вибачте, я не розумію.	Извините, я не понимаю.	Sorry, I don’t understand.
+Piederības vietniekvārdi	Šī ir [mana] māja.	mans, manu, es	A2	Це мій будинок.	Это мой дом.	This is my house.
+Piederības vietniekvārdi	[Mūsu] skolotāja ir jauna.	Mēs, Mums, Mūs	A2	Наша вчителька молода.	Наша учительница молодая.	Our teacher is young.
+Piederības vietniekvārdi	Katrs mīl [savu] valodu.	savs, sava, savai	A2	Кожен любить свою мову.	Каждый любит свой язык.	Everyone loves their own language.
+Piederības vietniekvārdi	Tā ir [viņas] grāmata.	viņai, viņš, viņam	A2	Це її книга.	Это её книга.	This is her book.
+Piederības vietniekvārdi	[Mūsu] dzīvoklis ir centrā.	Mēs, Mums, Mūs	A1	Наша квартира в центрі.	Наша квартира в центре.	Our apartment is in the center.
+Piederības vietniekvārdi	[Mana] māte strādā skolā.	Mans, Manu, Es	A1	Моя мама працює в школі.	Моя мама работает в школе.	My mother works at a school.
+Piederības vietniekvārdi	[Mans] dēls iet skolā.	Mana, Manu, Man	A1	Мій син ходить до школи.	Мой сын ходит в школу.	My son goes to school.
+Piederības vietniekvārdi	Es mīlu [savu] pilsētu.	sava, savs, savai	A1	Я люблю своє місто.	Я люблю свой город.	I love my city.
+Piederības vietniekvārdi	[Viņas] vīrs ir no Ventspils.	Viņa, Viņai, Viņš	A2	Її чоловік із Вентспілса.	Её муж из Вентспилса.	Her husband is from Ventspils.
+Piederības vietniekvārdi	[Viņa] sieva strādā slimnīcā.	Viņš, Viņam, Viņas	A2	Його дружина працює в лікарні.	Его жена работает в больнице.	His wife works at a hospital.
+Piederības vietniekvārdi	Es atceros [viņa] seju.	viņš, viņam, viņai	A2	Я пам’ятаю його обличчя.	Я помню его лицо.	I remember his face.
+Piederības vietniekvārdi	[Viņu] meita dzīvo Londonā.	Viņi, Viņiem, Viņš	A1	Їхня донька живе в Лондоні.	Их дочь живёт в Лондоне.	Their daughter lives in London.
+Piederības vietniekvārdi	Kāds ir [jūsu] vecums?	jūs, jums, tu	A1	Скільки вам років?	Какой у вас возраст?	What is your age?
+Piederības vietniekvārdi	Kāda ir [tava] mīļākā krāsa?	tavs, tavu, tu	A1	Який твій улюблений колір?	Какой твой любимый цвет?	What is your favorite color?
+Piederības vietniekvārdi	Kāds ir [tavs] telefona numurs?	tava, tavu, tev	A1	Який у тебе номер телефону?	Какой у тебя номер телефона?	What’s your phone number?
+Piederības vietniekvārdi	Viņš neslēpj [savas] jūtas.	savs, savu, saviem	A2	Він не приховує своїх почуттів.	Он не скрывает своих чувств.	He doesn’t hide his feelings.
+Piederības vietniekvārdi	Mēs uzticamies [saviem] draugiem.	savi, savus, savs	A2	Ми довіряємо своїм друзям.	Мы доверяем своим друзьям.	We trust our friends.
+Piederības vietniekvārdi	Kur ir [manas] lietas?	mans, manu, mani	A1	Де мої речі?	Где мои вещи?	Where are my things?
+Nenoteiktie vietniekvārdi	[Kāds] atstāja somu.	Kaut kas, Kaut kur, Nekas	B1	Хтось залишив сумку.	Кто-то оставил сумку.	Someone left a bag.
+Nenoteiktie vietniekvārdi	Ejam [kaut kur] paēst.	kaut kas, kāds, nekur	B1	Ходімо десь поїсти.	Пойдём куда-нибудь поесть.	Let’s go somewhere to eat.
+Nenoteiktie vietniekvārdi	Jautājiet [jebkuram] darbiniekam.	jebkurš, jebkuru, jebkura	B1	Запитайте будь-якого працівника.	Спросите любого сотрудника.	Ask any employee.
+Nenoteiktie vietniekvārdi	Man gribas [kaut ko] saldu.	kaut kas, kaut kur, kāds	B1	Хочеться чогось солодкого.	Хочется чего-нибудь сладкого.	I want something sweet.
+Nenoteiktie vietniekvārdi	Atslēgas ir [kaut kur] mājā.	kaut kas, kāds, nekur	A2	Ключі десь у домі.	Ключи где-то в доме.	The keys are somewhere in the house.
+Nenoteiktie vietniekvārdi	Vai vēlaties [kaut ko] dzert?	kaut kas, kaut kur, kāds	A2	Бажаєте щось випити?	Хотите что-нибудь выпить?	Would you like something to drink?
+Nenoteiktie vietniekvārdi	Pajautā [kādam] citam.	kāds, kādu, kāda	A2	Запитай когось іншого.	Спроси кого-нибудь другого.	Ask someone else.
+Nenoteiktie vietniekvārdi	Abonēšanu var atcelt [jebkurā] laikā.	jebkurš, jebkuru, jebkura	B2	Підписку можна скасувати будь-коли.	Подписку можно отменить в любое время.	You can cancel the subscription at any time.
+Nenoteiktie vietniekvārdi	[Jebkurā] gadījumā piezvaniet.	Jebkurš, Jebkuru, Jebkura	B2	У будь-якому разі зателефонуйте.	В любом случае позвоните.	In any case, give me a call.
+Nenoteiktie vietniekvārdi	[Kāds] klauvē pie durvīm.	Kādu, Kādam, Kaut kur	A2	Хтось стукає у двері.	Кто-то стучит в дверь.	Someone is knocking at the door.
+Nenoteiktie vietniekvārdi	Mēs dzirdējām [kaut ko] dīvainu.	kaut kas, kāds, kaut kur	B1	Ми почули щось дивне.	Мы услышали что-то странное.	We heard something strange.
+Nenoteiktie vietniekvārdi	Vai [kāds] runā angliski?	kādu, kādam, kaut kas	A2	Хтось розмовляє англійською?	Кто-нибудь говорит по-английски?	Does anyone speak English?
+Nenoteiktie vietniekvārdi	[Kaut kas] nav kārtībā.	Kaut ko, Kaut kur, Kaut kam	A2	Щось не гаразд.	Что-то не в порядке.	Something is wrong.
+Nenoteiktie vietniekvārdi	Mēs jau esam [kaut kur] tikušies.	kaut kas, kāds, jebko	B1	Ми вже десь зустрічалися.	Мы уже где-то встречались.	We’ve already met somewhere.
+Nenoteiktie vietniekvārdi	Tur var nopirkt [jebko].	jebkas, jebkur, jebkurš	A2	Там можна купити будь-що.	Там можно купить что угодно.	You can buy anything there.
+Nenoteiktie vietniekvārdi	To var izdarīt [jebkurš].	jebkuru, jebkuram, jebko	A2	Це може зробити будь-хто.	Это может сделать любой.	Anyone can do it.
+Nenoteiktie vietniekvārdi	Vai tev ir [kāda] ideja?	kāds, kādu, kādai	B1	У тебе є якась ідея?	У тебя есть какая-нибудь идея?	Do you have any ideas?
+Nenoteiktie vietniekvārdi	Viņa gaida [kādu] zvanu.	kāds, kāda, kādam	A2	Вона чекає на якийсь дзвінок.	Она ждёт какого-то звонка.	She is waiting for some call.
+Nenoteiktie vietniekvārdi	Parunāsim par to [kaut kad] vēlāk.	kaut kas, kāds, kaut ko	B1	Поговорімо про це колись пізніше.	Поговорим об этом когда-нибудь позже.	Let’s talk about it sometime later.
+Nenoteiktie vietniekvārdi	Paņem [jebkuru] grāmatu.	jebkura, jebkurš, jebkurai	A2	Візьми будь-яку книжку.	Возьми любую книгу.	Take any book.
+Vai jautājumi	[Vai] jūs esat no Rīgas?	Kas, Ka, Ja	A1	Ви з Риги?	Вы из Риги?	Are you from Riga?
+Vai jautājumi	Vai veikals [ir] atvērts?	esi, esat, būt	A1	Крамниця відчинена?	Магазин открыт?	Is the store open?
+Vai jautājumi	[Vai] tev garšo kafija?	Ko, Ka, Kas	A1	Тобі смакує кава?	Тебе нравится кофе?	Do you like coffee?
+Vai jautājumi	Vai viņi [runā] latviski?	runāt, runāju, runājam	A1	Вони розмовляють латиською?	Они говорят по-латышски?	Do they speak Latvian?
+Vai jautājumi	[Vai] tu nāksi rīt?	Ka, Ja, Kas	A1	Ти прийдеш завтра?	Ты придёшь завтра?	Will you come tomorrow?
+Vai jautājumi	[Vai] šis krēsls ir brīvs?	Ka, Ja, Lai	A1	Цей стілець вільний?	Этот стул свободен?	Is this chair free?
+Vai jautājumi	Vai jūs [runājat] latviski?	runāju, runā, runāt	A1	Ви розмовляєте латиською?	Вы говорите по-латышски?	Do you speak Latvian?
+Vai jautājumi	[Vai] šeit tuvumā ir aptieka?	Ka, Ja, Lai	A2	Тут поблизу є аптека?	Здесь поблизости есть аптека?	Is there a pharmacy near here?
+Vai jautājumi	[Vai] var maksāt ar karti?	Ka, Ja, Lai	A2	Можна заплатити карткою?	Можно заплатить картой?	Can I pay by card?
+Vai jautājumi	Vai tu [proti] peldēt?	protu, prot, protat	A2	Ти вмієш плавати?	Ты умеешь плавать?	Can you swim?
+Vai jautājumi	[Vai] šeit var smēķēt?	Ka, Ja, Lai	A1	Тут можна палити?	Здесь можно курить?	Can I smoke here?
+Vai jautājumi	Vai tu [vari] man palīdzēt?	varu, var, varat	A1	Ти можеш мені допомогти?	Ты можешь мне помочь?	Can you help me?
+Vai jautājumi	Vai jums [vajag] maisu?	vajagat, vajagi, vajadzēt	A1	Вам потрібен пакет?	Вам нужен пакет?	Do you need a bag?
+Vai jautājumi	Vai šeit [ir] internets?	esi, esat, būt	A1	Тут є інтернет?	Здесь есть интернет?	Is there internet here?
+Vai jautājumi	Vai jums [ir] pildspalva?	esat, esi, būt	A1	У вас є ручка?	У вас есть ручка?	Do you have a pen?
+Vai jautājumi	[Vai] šī vieta ir brīva?	Ka, Ja, Lai	A1	Це місце вільне?	Это место свободно?	Is this seat free?
+Vai jautājumi	Vai zupa [garšo]?	garšot, garšoju, garšojam	A1	Суп смакує?	Суп нравится?	Do you like the soup?
+Vai jautājumi	Vai jūs [nokārtojāt] eksāmenu?	nokārtojām, nokārtoju, nokārtot	A2	Ви склали іспит?	Вы сдали экзамен?	Did you pass the exam?
+Vai jautājumi	Vai jūs [redzat] jūru?	redzam, redzu, redzēt	A1	Ви бачите море?	Вы видите море?	Can you see the sea?
+Vai jautājumi	Vai jūs [saprotat]?	saprotam, saproti, saprast	A1	Ви розумієте?	Вы понимаете?	Do you understand?
+Vai jautājumi	Vai šis autobuss [iet] uz centru?	eju, ej, ejam	A2	Цей автобус іде до центру?	Этот автобус идёт в центр?	Does this bus go to the center?
+Vai jautājumi	[Vai] ir brīvs laiks rīt no rīta?	Ka, Ja, Lai	A2	Чи є вільний час завтра зранку?	Есть свободное время завтра утром?	Is there a free time slot tomorrow morning?
+Vai jautājumi	[Vai] vēlaties kaut ko dzert?	Ka, Ja, Lai	A2	Бажаєте щось випити?	Хотите что-нибудь выпить?	Would you like something to drink?
+Vai jautājumi	— Vai tu runā latviski? — Jā, [runāju].	runā, runājam, runāt	A1	— Ти розмовляєш латиською? — Так, розмовляю.	— Ты говоришь по-латышски? — Да, говорю.	— Do you speak Latvian? — Yes, I do.
+Vai jautājumi	— Vai tev ir laiks? — Nē, [nav].	neir, nē ir, neesmu	A1	— У тебе є час? — Ні, немає.	— У тебя есть время? — Нет.	— Do you have time? — No, I don’t.
+Vai jautājumi	— Vai jūs mani saprotat? — Jā, [saprotam].	saprotat, saprast, saprot	A1	— Ви мене розумієте? — Так, розуміємо.	— Вы меня понимаете? — Да, понимаем.	— Do you understand me? — Yes, we do.
+Vai jautājumi	— Vai veikals strādā? — Nē, [nestrādā].	nav strādā, nestrādāju, ne strādāt	A1	— Крамниця працює? — Ні, не працює.	— Магазин работает? — Нет, не работает.	— Is the store open? — No, it isn’t.
+Vai jautājumi	— Vai viņi ir mājās? — Jā, [ir].	esam, esat, būt	A1	— Вони вдома? — Так.	— Они дома? — Да.	— Are they at home? — Yes, they are.
+Jautājamie vārdi	[Kur] ir stacija?	Kad, Kāpēc, Cik	A1	Де вокзал?	Где вокзал?	Where is the station?
+Jautājamie vārdi	[Kāpēc] tu smejies?	Cik, Kas, Kurš	A1	Чому ти смієшся?	Почему ты смеёшься?	Why are you laughing?
+Jautājamie vārdi	[Kurš] autobuss iet uz centru?	Kura, Kuru, Kur	A1	Який автобус їде до центру?	Какой автобус идёт в центр?	Which bus goes to the center?
+Jautājamie vārdi	[Cik] maksā šī soma?	Kas, Kad, Kurš	A1	Скільки коштує ця сумка?	Сколько стоит эта сумка?	How much is this bag?
+Jautājamie vārdi	[Kad] atiet vilciens?	Kas, Kurš, Cik	A1	Коли відходить потяг?	Когда отправляется поезд?	When does the train leave?
+Jautājamie vārdi	Sveiki! [Kā] jums iet?	Kas, Ko, Kurš	A1	Добрий день! Як у вас справи?	Здравствуйте! Как у вас дела?	Hello! How are you?
+Jautājamie vārdi	[Ko] tu dari brīvdienās?	Kas, Kam, Kurš	A2	Що ти робиш на вихідних?	Что ты делаешь в выходные?	What do you do on the weekend?
+Jautājamie vārdi	[Kāpēc] tu esi dusmīgs?	Kas, Kurš, Kuru	A2	Чому ти сердишся?	Почему ты сердишься?	Why are you angry?
+Jautājamie vārdi	[Kas] tas ir?	Ko, Kam, Kuru	A1	Що це?	Что это?	What is that?
+Jautājamie vārdi	[Kad] sākas koncerts?	Kas, Ko, Kurš	A1	Коли починається концерт?	Когда начинается концерт?	When does the concert start?
+Jautājamie vārdi	[Kāds] šodien ir laiks?	Kāda, Kas, Ko	A1	Яка сьогодні погода?	Какая сегодня погода?	What’s the weather like today?
+Jautājamie vārdi	No [kuras] valsts jūs esat?	kura, kurš, kuru	A1	З якої ви країни?	Из какой вы страны?	What country are you from?
+Jautājamie vārdi	[Cik] ir pulkstenis?	Kas, Kurš, Kad	A1	Котра година?	Который час?	What time is it?
+Jautājamie vārdi	[Ko] viņš teica?	Kas, Kurš, Kura	A1	Що він сказав?	Что он сказал?	What did he say?
+Jautājamie vārdi	[Kā] tevi sauc?	Ko, Cik, Kas	A1	Як тебе звати?	Как тебя зовут?	What’s your name?
+Jautājamie vārdi	[Ko] tas nozīmē?	Kas, Kam, Kā	A1	Що це означає?	Что это значит?	What does it mean?
+Jautājamie vārdi	[Cik] viņš nopelna mēnesī?	Kas, Kurš, Kuru	A2	Скільки він заробляє на місяць?	Сколько он зарабатывает в месяц?	How much does he earn a month?
+Jautājamie vārdi	[Kurš] organizē ballīti?	Ko, Kam, Cik	A2	Хто організовує вечірку?	Кто организует вечеринку?	Who is organizing the party?
+Jautājamie vārdi	[Kā] jūs to uzzinājāt?	Kas, Ko, Kurš	A2	Як ви про це дізналися?	Как вы это узнали?	How did you find that out?
+Jautājamie vārdi	[Kas] notika?	Ko, Kam, Cik	A2	Що сталося?	Что случилось?	What happened?
+Jautājamie vārdi	Uz [kāda] instrumenta tu spēlē?	kāds, kādu, kādam	A2	На якому інструменті ти граєш?	На каком инструменте ты играешь?	What instrument do you play?
+Jautājamie vārdi	[Kur] ir tuvākais bankomāts?	Kad, Kāpēc, Kam	A2	Де найближчий банкомат?	Где ближайший банкомат?	Where is the nearest ATM?
+Jautājamie vārdi	[Kā] nokļūt līdz Vecrīgai?	Kas, Cik, Kurš	A1	Як дістатися до Старої Риги?	Как добраться до Старой Риги?	How do I get to Old Riga?
+Jautājamie vārdi	Labdien! Ar [ko] varu palīdzēt?	kas, kam, kā	A1	Добрий день! Чим можу допомогти?	Здравствуйте! Чем могу помочь?	Hello! How can I help you?
+Jautājamie vārdi	[Kādu] dzērienu vēlaties?	Kāds, Kāda, Kādam	A1	Який напій бажаєте?	Какой напиток желаете?	What drink would you like?
+Jautājamie vārdi	[Kādi] ir jūsu pienākumi?	Kāds, Kāda, Kādas	A2	Які у вас обов’язки?	Какие у вас обязанности?	What are your responsibilities?
+Jautājamie vārdi	[Cik] jūs maksājat par īri?	Kas, Kurš, Kuru	A2	Скільки ви платите за оренду?	Сколько вы платите за аренду?	How much do you pay for rent?
+Jautājamie vārdi	[Kāda] ir jūsu adrese?	Kāds, Cik, Kad	A1	Яка у вас адреса?	Какой у вас адрес?	What is your address?
+Noliegums ar ne-	Es [nerunāju] vāciski.	nav runāju, ne runāt, runāju nē	A1	Я не розмовляю німецькою.	Я не говорю по-немецки.	I don’t speak German.
+Noliegums ar ne-	Mājās [nav] neviena.	ne ir, neir, nē	A1	Вдома нікого немає.	Дома никого нет.	There is no one at home.
+Noliegums ar ne-	Mums [nav] naudas.	neir, nē, ne būt	A1	У нас немає грошей.	У нас нет денег.	We have no money.
+Noliegums ar ne-	Viņš [nestrādā] sestdienās.	nav strādā, ne strādāt, strādā nē	A1	Він не працює по суботах.	Он не работает по субботам.	He doesn’t work on Saturdays.
+Noliegums ar ne-	Mēs [neesam] mājās.	nav, nav esam, neesmu	A1	Ми не вдома.	Мы не дома.	We are not at home.
+Noliegums ar ne-	Atvainojiet, es [nesaprotu].	nav saprotu, ne saprast, nesaproti	A1	Вибачте, я не розумію.	Извините, я не понимаю.	Sorry, I don’t understand.
+Noliegums ar ne-	Es [neēdu] gaļu.	nav ēdu, ne ēst, neēd	A1	Я не їм м’яса.	Я не ем мясо.	I don’t eat meat.
+Noliegums ar ne-	Man nav [laika].	laiks, laiku, laikam	A1	У мене немає часу.	У меня нет времени.	I don’t have time.
+Noliegums ar ne-	Es tagad [nevaru] runāt.	nav varu, nevar, nevaram	A1	Я зараз не можу говорити.	Я сейчас не могу говорить.	I can’t talk now.
+Noliegums ar ne-	Es [nezinu] atbildi.	nav zinu, nezina, ne zināt	A1	Я не знаю відповіді.	Я не знаю ответа.	I don’t know the answer.
+Noliegums ar ne-	Lifts [nestrādā].	nav strādā, ne strādāt, nestrādāju	A1	Ліфт не працює.	Лифт не работает.	The elevator isn’t working.
+Noliegums ar ne-	Man [nav] skaidras naudas.	neir, nē, ne ir	A1	У мене немає готівки.	У меня нет наличных.	I don’t have any cash.
+Noliegums ar ne-	[Nerunā] tik skaļi!	Nav runā, Nerunāt, Nerunāju	A2	Не говори так голосно!	Не говори так громко!	Don’t talk so loudly!
+Noliegums ar ne-	Šeit nav [tīkla].	tīkls, tīklu, tīklam	A2	Тут немає мережі.	Здесь нет сети.	There’s no signal here.
+Noliegums ar ne-	Latvijā nav augstu [kalnu].	kalni, kalnus, kalns	A2	У Латвії немає високих гір.	В Латвии нет высоких гор.	There are no high mountains in Latvia.
+Noliegums ar ne-	Nebaidies, suns [nekož].	nav kož, nekost, nekožu	A2	Не бійся, собака не кусається.	Не бойся, собака не кусается.	Don’t be afraid, the dog doesn’t bite.
+Noliegums ar ne-	Latviešu gramatika [nav] viegla.	neir, nē, neesmu	A2	Латиська граматика непроста.	Латышская грамматика непростая.	Latvian grammar isn’t easy.
+Noliegums ar ne-	Mēs sen [neesam] tikušies.	nav, neesmu, neesat	A2	Ми давно не бачилися.	Мы давно не виделись.	We haven’t seen each other for a long time.
+Noliegums ar ne-	Viņa vakar [nestrādāja].	nav strādāja, nestrādāju, ne strādāt	A2	Вона вчора не працювала.	Она вчера не работала.	She didn’t work yesterday.
+Noliegums ar ne-	Vai varat palīdzēt? Mēs [neatrodam] ceļu.	nav atrodam, neatrast, neatrodu	A1	Можете допомогти? Ми не можемо знайти дорогу.	Можете помочь? Мы не можем найти дорогу.	Can you help? We can’t find the way.
+Noliegums ar ne-	[Ne] šodien, bet rīt.	Nav, Nē, Nekad	A1	Не сьогодні, а завтра.	Не сегодня, а завтра.	Not today, but tomorrow.
+Noliegums ar ne-	[Nē], paldies.	Ne, Nav, Nekas	A1	Ні, дякую.	Нет, спасибо.	No, thank you.
+Noliegums ar ne-	Es [neesmu] no Rīgas.	nav, neesi, neir	A1	Я не з Риги.	Я не из Риги.	I’m not from Riga.
+Noliegums ar ne-	Mums [nebija] laika.	nav bija, nebijām, nebūt	A1	У нас не було часу.	У нас не было времени.	We didn’t have time.
+Noliegums ar ne-	Rīt es [nebūšu] mājās.	nav būšu, nebūs, nebūt	A1	Завтра мене не буде вдома.	Завтра меня не будет дома.	I won’t be at home tomorrow.
+Noliegums ar ne-	Šis [nav] mans telefons.	neir, nē, ne ir	A1	Це не мій телефон.	Это не мой телефон.	This isn’t my phone.
+Dubultais noliegums	Viņa neko [neteica].	teica, nav teica, ne teikt	A2	Вона нічого не сказала.	Она ничего не сказала.	She didn’t say anything.
+Dubultais noliegums	Šeit neviens [nedzīvo].	dzīvo, nav dzīvo, ne dzīvot	A2	Тут ніхто не живе.	Здесь никто не живёт.	No one lives here.
+Dubultais noliegums	Mēs [nekur] nebraucam.	kur, kaut kur, jebkur	A2	Ми нікуди не їдемо.	Мы никуда не едем.	We aren’t going anywhere.
+Dubultais noliegums	Viņš [nekad] nekavējas.	kad, kādreiz, jebkad	A2	Він ніколи не запізнюється.	Он никогда не опаздывает.	He is never late.
+Dubultais noliegums	[Neviens] to nezina.	Kāds, Kurš, Viens	A2	Цього ніхто не знає.	Этого никто не знает.	Nobody knows that.
+Dubultais noliegums	Neviens [nepamanīja] kļūdu.	pamanīja, nav pamanīja, ne pamanīt	B1	Ніхто не помітив помилки.	Никто не заметил ошибку.	Nobody noticed the mistake.
+Dubultais noliegums	Es nekad [nedzeru] kafiju vakarā.	dzeru, nav dzeru, ne dzert	A1	Я ніколи не п’ю каву ввечері.	Я никогда не пью кофе вечером.	I never drink coffee in the evening.
+Dubultais noliegums	Šodien es nekur [neeju].	eju, nav eju, ne iet	A2	Сьогодні я нікуди не йду.	Сегодня я никуда не иду.	I’m not going anywhere today.
+Dubultais noliegums	Viņš [neko] neslēpj.	kaut ko, ko, nekas	B1	Він нічого не приховує.	Он ничего не скрывает.	He isn’t hiding anything.
+Dubultais noliegums	Neviens to [nevarēja] paredzēt.	varēja, nav varēja, nevarēt	B1	Ніхто не міг цього передбачити.	Никто не мог этого предвидеть.	Nobody could have foreseen it.
+Dubultais noliegums	[Neviens] nezina nākotni.	Kāds, Nekas, Kurš	B1	Ніхто не знає майбутнього.	Никто не знает будущего.	Nobody knows the future.
+Dubultais noliegums	Pieklājība neko [nemaksā].	maksā, nav maksā, ne maksāt	B1	Ввічливість нічого не коштує.	Вежливость ничего не стоит.	Politeness costs nothing.
+Dubultais noliegums	Neviens tevi [nepiespiež].	piespiež, nav piespiež, ne piespiest	B1	Ніхто тебе не змушує.	Никто тебя не заставляет.	Nobody is forcing you.
+Dubultais noliegums	Viņš nekad [nav] mūs pievīlis.	ir, neir, nē	B1	Він ніколи нас не підводив.	Он никогда нас не подводил.	He has never let us down.
+Dubultais noliegums	[Nekas] nav perfekts.	Kas, Neko, Nekam	B1	Ніщо не є ідеальним.	Ничто не идеально.	Nothing is perfect.
+Dubultais noliegums	Tam nav [nekādas] jēgas.	nekāda, nekādu, nekādai	B1	У цьому немає жодного сенсу.	В этом нет никакого смысла.	There’s no point in it.
+Dubultais noliegums	Neviens [nepievērsa] uzmanību troksnim.	pievērsa, nav pievērsa, ne pievērst	B1	Ніхто не звернув уваги на шум.	Никто не обратил внимания на шум.	No one paid attention to the noise.
+Dubultais noliegums	[Nekas] nav noticis.	Neko, Kas, Nekam	A1	Нічого не сталося.	Ничего не случилось.	Nothing has happened.
+Dubultais noliegums	Par laimi, neviens [necieta].	cieta, nav cieta, ne ciest	B1	На щастя, ніхто не постраждав.	К счастью, никто не пострадал.	Fortunately, no one was hurt.
+Dubultais noliegums	Ko? [Neko] nedzirdu!	Ko, Kaut ko, Nekas	A1	Що? Нічого не чую!	Что? Ничего не слышу!	What? I can’t hear anything!
+Dubultais noliegums	Mēs tur [nekad] neesam bijuši.	kad, kādreiz, jebkad	A2	Ми там ніколи не були.	Мы там никогда не были.	We’ve never been there.
+Dubultais noliegums	Viņi [nekur] nestrādā.	kur, kaut kur, jebkur	A2	Вони ніде не працюють.	Они нигде не работают.	They don’t work anywhere.
+Dubultais noliegums	Man [neko] nevajag.	ko, kaut ko, nekas	A2	Мені нічого не треба.	Мне ничего не нужно.	I don’t need anything.
+Dubultais noliegums	Mēs [nevienu] nepazīstam.	neviens, kādu, kuru	A2	Ми нікого не знаємо.	Мы никого не знаем.	We don’t know anyone.
+Dubultais noliegums	Viņa [nevienam] neteica.	neviens, kādam, kam	A2	Вона нікому не сказала.	Она никому не сказала.	She didn’t tell anyone.
+Dubultais noliegums	Rīt mēs neko [nedarīsim].	darīsim, nav darīsim, ne darīt	A2	Завтра ми нічого не робитимемо.	Завтра мы ничего не будем делать.	We won’t do anything tomorrow.
+Dubultais noliegums	Viņš nekad [neēd] gaļu.	ēd, nav ēd, ne ēst	A2	Він ніколи не їсть м’яса.	Он никогда не ест мясо.	He never eats meat.
+Pamata skaitļa vārdi	Man ir [divi] bērni.	divas, divu, otrais	A1	У мене двоє дітей.	У меня двое детей.	I have two children.
+Pamata skaitļa vārdi	Tas maksā [trīs] eiro.	trešais, trim, trešo	A1	Це коштує три євро.	Это стоит три евро.	It costs three euros.
+Pamata skaitļa vārdi	Klasē ir divdesmit [viens] skolēns.	viena, vienu, pirmais	A1	У класі двадцять один учень.	В классе двадцать один ученик.	There are twenty-one students in the class.
+Pamata skaitļa vārdi	Mums ir [divas] meitas.	divi, divu, otrā	A1	У нас дві доньки.	У нас две дочери.	We have two daughters.
+Pamata skaitļa vārdi	Viņam ir [pieci] brāļi.	piecas, piektais, piecu	A1	У нього п’ятеро братів.	У него пять братьев.	He has five brothers.
+Pamata skaitļa vārdi	Brokastīs es ēdu [divas] olas.	divi, divu, divām	A1	На сніданок я їм два яйця.	На завтрак я ем два яйца.	I eat two eggs for breakfast.
+Pamata skaitļa vārdi	Vakariņas ir [septiņos].	septiņi, septiņas, septītais	A1	Вечеря о сьомій.	Ужин в семь.	Dinner is at seven.
+Pamata skaitļa vārdi	Man ir [viens] brālis.	viena, vienu, pirmais	A1	У мене один брат.	У меня один брат.	I have one brother.
+Pamata skaitļa vārdi	[Divas] kafijas, lūdzu.	Divi, Divu, Otrā	A1	Дві кави, будь ласка.	Два кофе, пожалуйста.	Two coffees, please.
+Pamata skaitļa vārdi	Sapulce sākas [deviņos].	deviņi, deviņas, devītais	A2	Нарада починається о дев’ятій.	Совещание начинается в девять.	The meeting starts at nine.
+Pamata skaitļa vārdi	Es guļu [astoņas] stundas.	astoņi, astotā, astoņu	A1	Я сплю вісім годин.	Я сплю восемь часов.	I sleep eight hours.
+Pamata skaitļa vārdi	[Četri] cilvēki gaida autobusu.	Četras, Četru, Ceturtais	A1	Четверо людей чекають на автобус.	Четыре человека ждут автобус.	Four people are waiting for the bus.
+Pamata skaitļa vārdi	Nedēļā ir [septiņas] dienas.	septiņi, septītā, septiņu	A1	У тижні сім днів.	В неделе семь дней.	There are seven days in a week.
+Pamata skaitļa vārdi	Rīgā pār Daugavu ir [pieci] tilti.	piecas, piektais, piecu	A1	У Ризі через Даугаву п’ять мостів.	В Риге через Даугаву пять мостов.	There are five bridges over the Daugava in Riga.
+Pamata skaitļa vārdi	Mēs pusdienojam [divpadsmitos].	divpadsmit, divpadsmitais, divpadsmito	A1	Ми обідаємо о дванадцятій.	Мы обедаем в двенадцать.	We have lunch at twelve.
+Pamata skaitļa vārdi	Māsa ir [divus] gadus jaunāka.	divi, divas, divu	A2	Сестра на два роки молодша.	Сестра на два года младше.	My sister is two years younger.
+Pamata skaitļa vārdi	Preci var atgriezt [četrpadsmit] dienu laikā.	četrpadsmito, četrpadsmitā, četrpadsmitais	A2	Товар можна повернути протягом чотирнадцяти днів.	Товар можно вернуть в течение четырнадцати дней.	You can return the item within fourteen days.
+Pamata skaitļa vārdi	Galdiņu [diviem], lūdzu.	divi, divus, divas	A2	Столик на двох, будь ласка.	Столик на двоих, пожалуйста.	A table for two, please.
+Pamata skaitļa vārdi	Ierašanās Tallinā pulksten [divos].	divi, divus, otrais	A2	Прибуття до Таллінна о другій.	Прибытие в Таллин в два часа.	Arrival in Tallinn is at two o’clock.
+Pamata skaitļa vārdi	Tekstā ir [divas] kļūdas.	divi, divu, otrā	A2	У тексті дві помилки.	В тексте две ошибки.	There are two mistakes in the text.
+Pamata skaitļa vārdi	Tikai [vienu] sekundi.	viena, viens, pirmo	A2	Тільки одну секунду.	Только одну секунду.	Just one second.
+Pamata skaitļa vārdi	Filma ilgst [divas] stundas.	divi, divu, otro	A2	Фільм триває дві години.	Фильм длится два часа.	The movie lasts two hours.
+Pamata skaitļa vārdi	Vilciens atiet pēc [piecām] minūtēm.	pieci, piecas, piektās	A2	Потяг відправляється за п’ять хвилин.	Поезд отправляется через пять минут.	The train leaves in five minutes.
+Pamata skaitļa vārdi	Istaba ir [četrus] metrus plata.	četri, četras, ceturto	A2	Кімната завширшки чотири метри.	Комната шириной четыре метра.	The room is four meters wide.
+Pamata skaitļa vārdi	Līdz jūrai ir [divi] kilometri.	divas, divu, otrie	A2	До моря два кілометри.	До моря два километра.	It’s two kilometers to the sea.
+Pamata skaitļa vārdi	Biļete pieaugušajiem maksā [piecus] eiro.	pieci, piecas, piekto	A2	Квиток для дорослих коштує п’ять євро.	Билет для взрослых стоит пять евро.	A ticket for adults costs five euros.
+Kārtas skaitļa vārdi	Mēs dzīvojam [trešajā] stāvā.	trīs, trešais, trešo	A1	Ми живемо на третьому поверсі.	Мы живём на третьем этаже.	We live on the third floor.
+Kārtas skaitļa vārdi	Šī ir mana [pirmā] reize Rīgā.	viena, pirmais, pirmo	A2	Це мій перший раз у Ризі.	Это мой первый раз в Риге.	This is my first time in Riga.
+Kārtas skaitļa vārdi	Dzimšanas diena ir [divdesmitajā] jūnijā.	divdesmit, divdesmitais, divdesmito	A2	День народження — двадцятого червня.	День рождения — двадцатого июня.	The birthday is on the twentieth of June.
+Kārtas skaitļa vārdi	[Otrais] autobuss iet uz staciju.	Divi, Otrā, Otro	A2	Другий автобус їде на вокзал.	Второй автобус идёт на вокзал.	The second bus goes to the station.
+Kārtas skaitļa vārdi	Šodien ir [piektais] marts.	pieci, piektā, piecas	A2	Сьогодні п’яте березня.	Сегодня пятое марта.	Today is March 5.
+Kārtas skaitļa vārdi	Īre jāmaksā līdz [pirmajam] datumam.	pirmais, pirmo, viens	A2	Оренду треба сплатити до першого числа.	Аренду нужно заплатить до первого числа.	The rent has to be paid by the first.
+Kārtas skaitļa vārdi	Šī ir mana [pirmā] diena darbā.	pirmais, viena, pirmo	A1	Це мій перший день на роботі.	Это мой первый день на работе.	This is my first day at work.
+Kārtas skaitļa vārdi	[Trešās] durvis pa labi.	Trīs, Trešais, Trešā	A1	Треті двері праворуч.	Третья дверь справа.	The third door on the right.
+Kārtas skaitļa vārdi	[Pirmā] daļa ir viegla.	Viena, Pirmais, Pirmo	A1	Перша частина легка.	Первая часть лёгкая.	The first part is easy.
+Kārtas skaitļa vārdi	Vilciens atiet no [otrā] perona.	divi, otrais, otro	A2	Потяг відходить з другої платформи.	Поезд отходит со второй платформы.	The train leaves from platform two.
+Kārtas skaitļa vārdi	Mūsu vietas ir [trešajā] vagonā.	trīs, trešais, trešo	A2	Наші місця в третьому вагоні.	Наши места в третьем вагоне.	Our seats are in the third car.
+Kārtas skaitļa vārdi	Baznīca ir no [trīspadsmitā] gadsimta.	trīspadsmit, trīspadsmitais, trīspadsmito	A2	Церква тринадцятого століття.	Церковь тринадцатого века.	The church is from the thirteenth century.
+Kārtas skaitļa vārdi	[Pirmo] reizi Latvijā?	Pirmā, Pirmais, Pirmajam	A2	Уперше в Латвії?	Впервые в Латвии?	Is this your first time in Latvia?
+Kārtas skaitļa vārdi	Tas bija [pirmais] mēģinājums.	viens, pirmā, pirmo	B1	Це була перша спроба.	Это была первая попытка.	It was the first attempt.
+Kārtas skaitļa vārdi	Dzemdību nodaļa ir [otrajā] stāvā.	divi, otrais, otro	B1	Пологове відділення на другому поверсі.	Родильное отделение на втором этаже.	The maternity ward is on the second floor.
+Kārtas skaitļa vārdi	Projekta [pirmais] posms ir pabeigts.	viens, pirmā, pirmajam	B1	Перший етап проєкту завершено.	Первый этап проекта завершён.	The first stage of the project is finished.
+Kārtas skaitļa vārdi	Algu izmaksā līdz [piektajam] datumam.	pieci, piektais, piekto	B1	Зарплату виплачують до п’ятого числа.	Зарплату выплачивают до пятого числа.	The salary is paid out by the fifth.
+Kārtas skaitļa vārdi	[Pirmā] konsultācija ir bez maksas.	Pirmais, Pirmo, Pirmajai	B1	Перша консультація безкоштовна.	Первая консультация бесплатная.	The first consultation is free.
+Kārtas skaitļa vārdi	Viņš izdeva [pirmo] grāmatu.	pirmā, pirmais, pirmajai	B1	Він видав першу книжку.	Он издал первую книгу.	He published his first book.
+Kārtas skaitļa vārdi	Komanda ieņēma [otro] vietu.	divi, otrā, otrais	B1	Команда посіла друге місце.	Команда заняла второе место.	The team took second place.
+Kārtas skaitļa vārdi	Pēc [trešā] mēģinājuma mēs metām mieru.	trīs, trešais, trešo	B1	Після третьої спроби ми махнули рукою.	После третьей попытки мы махнули рукой.	After the third attempt we gave up.
+Kārtas skaitļa vārdi	Šodien ir [trešais] jūnijs.	trīs, trešā, trešo	A2	Сьогодні третє червня.	Сегодня третье июня.	Today is June 3.
+Kārtas skaitļa vārdi	Tikšanās ir [desmitajā] maijā.	desmit, desmitais, desmito	A2	Зустріч десятого травня.	Встреча десятого мая.	The meeting is on May 10.
+Kārtas skaitļa vārdi	Viņa mācās [ceturtajā] klasē.	četri, ceturtais, ceturto	A2	Вона навчається в четвертому класі.	Она учится в четвёртом классе.	She is in fourth grade.
+Kārtas skaitļa vārdi	[Ceturtais] stāvs ir pēdējais.	Četri, Ceturtā, Ceturto	A2	Четвертий поверх останній.	Четвёртый этаж последний.	The fourth floor is the last one.
+Kārtas skaitļa vārdi	Tā ir [septītā] māja pa kreisi.	septiņi, septītais, septīto	A2	Це сьомий будинок ліворуч.	Это седьмой дом слева.	It’s the seventh house on the left.
+Kārtas skaitļa vārdi	Vilciens atiet no [piektā] ceļa.	pieci, piektais, piekto	A2	Потяг відходить із п’ятої колії.	Поезд отходит с пятого пути.	The train leaves from track five.
+Kārtas skaitļa vārdi	Šī ir [otrā] kafija šodien.	divas, otrais, otro	A2	Це друга кава сьогодні.	Это второй кофе сегодня.	This is the second coffee today.
+Kārtas skaitļa vārdi	Sestdien ir [pirmais] septembris.	viens, pirmā, pirmo	A2	У суботу перше вересня.	В субботу первое сентября.	Saturday is September 1.
+Kārtas skaitļa vārdi	Mēs sēžam [astotajā] rindā.	astoņi, astotais, astoto	A2	Ми сидимо у восьмому ряду.	Мы сидим в восьмом ряду.	We are sitting in the eighth row.
+Nominatīvs	[Kaķis] guļ.	Kaķim, Kaķa, Kaķī	A1	Кіт спить.	Кот спит.	The cat is sleeping.
+Nominatīvs	[Pilsēta] ir skaista.	Pilsētu, Pilsētai, Pilsētā	A1	Місто гарне.	Город красивый.	The city is beautiful.
+Nominatīvs	Mani [vecāki] dzīvo laukos.	vecākus, vecākiem, vecāku	A1	Мої батьки живуть у селі.	Мои родители живут в деревне.	My parents live in the countryside.
+Nominatīvs	[Bērns] guļ.	Bērnu, Bērnam, Bērnā	A1	Дитина спить.	Ребёнок спит.	The child is sleeping.
+Nominatīvs	[Rīga] ir liela pilsēta.	Rīgu, Rīgai, Rīgas	A1	Рига — велике місто.	Рига — большой город.	Riga is a big city.
+Nominatīvs	Spīd [saule].	sauli, saulei, saulēm	A1	Світить сонце.	Светит солнце.	The sun is shining.
+Nominatīvs	[Sirds] sitas ātri.	Sirdi, Sirdij, Sirdī	A1	Серце б’ється швидко.	Сердце бьётся быстро.	My heart is beating fast.
+Nominatīvs	[Sniegs] ir balts.	Sniegu, Sniega, Sniegam	A1	Сніг білий.	Снег белый.	Snow is white.
+Nominatīvs	Rudenī [lapas] krīt.	lapu, lapām, lapās	A1	Восени листя падає.	Осенью листья падают.	Leaves fall in autumn.
+Ģenitīvs	Tā ir [Annas] grāmata.	Anna, Annu, Annai	A2	Це книжка Анни.	Это книга Анны.	It’s Anna’s book.
+Ģenitīvs	Lūdzu, glāzi [ūdens].	ūdeni, ūdenim, ūdenī	A2	Склянку води, будь ласка.	Стакан воды, пожалуйста.	A glass of water, please.
+Ģenitīvs	Mēs dzīvojam [Rīgas] centrā.	Rīga, Rīgu, Rīgai	A2	Ми живемо в центрі Риги.	Мы живём в центре Риги.	We live in the center of Riga.
+Ģenitīvs	Kalnos ir daudz [sniega].	sniegs, sniegam, sniegā	A2	У горах багато снігу.	В горах много снега.	There’s a lot of snow in the mountains.
+Ģenitīvs	Man ir maz [laika].	laiks, laikam, laikā	A1	У мене мало часу.	У меня мало времени.	I don’t have much time.
+Ģenitīvs	Parkā ir daudz [koku].	koki, kokiem, kokus	A1	У парку багато дерев.	В парке много деревьев.	There are many trees in the park.
+Ģenitīvs	[Autobusa] pietura ir pie mājas.	Autobuss, Autobusam, Autobusā	A1	Автобусна зупинка біля будинку.	Автобусная остановка у дома.	The bus stop is by the house.
+Ģenitīvs	Rīga ir [Latvijas] galvaspilsēta.	Latvija, Latviju, Latvijai	A2	Рига — столиця Латвії.	Рига — столица Латвии.	Riga is the capital of Latvia.
+Ģenitīvs	Debesīs ir daudz [zvaigžņu].	zvaigznes, zvaigzne, zvaigznēm	A1	На небі багато зірок.	На небе много звёзд.	There are many stars in the sky.
+Datīvs	Viņš uzdāvināja [mammai] ziedus.	mamma, mammu, mammā	A2	Він подарував мамі квіти.	Он подарил маме цветы.	He gave his mom flowers.
+Datīvs	[Man] patīk mūzika.	Es, Mani, Manis	A2	Мені подобається музика.	Мне нравится музыка.	I like music.
+Datīvs	[Bērniem] ir brīvdienas.	Bērni, Bērnus, Bērnu	A2	У дітей канікули.	У детей каникулы.	The children are on vacation.
+Datīvs	Bērns raksta vēstuli [vecmāmiņai].	vecmāmiņa, vecmāmiņu, vecmāmiņas	A1	Дитина пише листа бабусі.	Ребёнок пишет письмо бабушке.	The child is writing a letter to Grandma.
+Datīvs	Manai [māsai] ir divi bērni.	māsa, māsu, māsas	A1	У моєї сестри двоє дітей.	У моей сестры двое детей.	My sister has two children.
+Datīvs	Simts metru līdz [stacijai].	stacija, staciju, stacijas	A1	Сто метрів до вокзалу.	Сто метров до вокзала.	A hundred meters to the station.
+Datīvs	[Viņai] ir zilas acis.	Viņa, Viņas, Viņu	A1	У неї блакитні очі.	У неё голубые глаза.	She has blue eyes.
+Datīvs	Es sūtu ziņu [draugam].	draugs, draugu, drauga	A1	Я надсилаю повідомлення другові.	Я отправляю сообщение другу.	I’m sending a message to a friend.
+Datīvs	Policists palīdz [tūristiem].	tūristus, tūristi, tūristu	A1	Поліцейський допомагає туристам.	Полицейский помогает туристам.	The police officer is helping tourists.
+Datīvs	Trolejbuss iet līdz [centram].	centrs, centru, centra	A2	Тролейбус їде до центру.	Троллейбус идёт до центра.	The trolleybus goes to the center.
+Akuzatīvs	Es dzeru [kafiju].	kafija, kafijai, kafijas	A1	Я п’ю каву.	Я пью кофе.	I’m drinking coffee.
+Akuzatīvs	Mēs gaidām [autobusu].	autobuss, autobusam, autobusa	A1	Ми чекаємо на автобус.	Мы ждём автобус.	We are waiting for the bus.
+Akuzatīvs	Paldies par [palīdzību]!	palīdzība, palīdzībai, palīdzības	A1	Дякую за допомогу!	Спасибо за помощь!	Thank you for your help!
+Akuzatīvs	Es katru dienu ēdu [ābolu].	ābols, ābolam, ābola	A1	Я щодня їм яблуко.	Я каждый день ем яблоко.	I eat an apple every day.
+Akuzatīvs	Es redzu [jūru].	jūra, jūrai, jūrām	A1	Я бачу море.	Я вижу море.	I can see the sea.
+Akuzatīvs	Sestdienās mēs ejam uz [tirgu].	tirgus, tirgum, tirgū	A1	Щосуботи ми ходимо на ринок.	По субботам мы ходим на рынок.	On Saturdays we go to the market.
+Akuzatīvs	Zēns spēlē [futbolu].	futbols, futbolam, futbolā	A1	Хлопчик грає у футбол.	Мальчик играет в футбол.	The boy is playing soccer.
+Akuzatīvs	Vecmāmiņa cep [pīrāgus].	pīrāgi, pīrāgiem, pīrāgs	A1	Бабуся пече пиріжки.	Бабушка печёт пирожки.	Grandma is baking pies.
+Akuzatīvs	Mēs meklējam [dzīvokli].	dzīvoklis, dzīvoklim, dzīvokļa	A1	Ми шукаємо квартиру.	Мы ищем квартиру.	We’re looking for an apartment.
+Akuzatīvs	Tētis ved [bērnus] uz skolu.	bērni, bērniem, bērns	A1	Тато везе дітей до школи.	Папа везёт детей в школу.	Dad drives the children to school.
+Instrumentālis	Es runāju ar [kolēģi].	kolēģis, kolēģim, kolēģa	B1	Я розмовляю з колегою.	Я говорю с коллегой.	I’m talking to a colleague.
+Instrumentālis	Viņi brauc ar [autobusu].	autobuss, autobusam, autobusā	B1	Вони їдуть автобусом.	Они едут на автобусе.	They are going by bus.
+Instrumentālis	Ēdiet zupu ar [karoti].	karote, karotei, karotes	B1	Їжте суп ложкою.	Ешьте суп ложкой.	Eat the soup with a spoon.
+Instrumentālis	Es eju ar [draugu].	draugs, draugam, drauga	A2	Я йду з другом.	Я иду с другом.	I’m going with a friend.
+Instrumentālis	Maize ar [sviestu].	sviests, sviestam, sviesta	A2	Хліб з маслом.	Хлеб с маслом.	Bread and butter.
+Instrumentālis	Vistu ar [rīsiem], lūdzu.	rīsi, rīsus, rīsu	A2	Курку з рисом, будь ласка.	Курицу с рисом, пожалуйста.	Chicken with rice, please.
+Instrumentālis	Mēs braucam ar [velosipēdu].	velosipēds, velosipēdam, velosipēda	A2	Ми їдемо на велосипеді.	Мы едем на велосипеде.	We’re riding our bikes.
+Instrumentālis	Bērns zīmē ar [zīmuli].	zīmulis, zīmulim, zīmuļa	A2	Дитина малює олівцем.	Ребёнок рисует карандашом.	The child is drawing with a pencil.
+Instrumentālis	Mazgā rokas ar [ziepēm].	ziepes, ziepju, ziepe	A2	Мий руки з милом.	Мой руки с мылом.	Wash your hands with soap.
+Instrumentālis	Mēs braucam ar [kuģi] uz Stokholmu.	kuģis, kuģim, kuģa	A2	Ми пливемо поромом до Стокгольма.	Мы плывём на пароме в Стокгольм.	We’re going to Stockholm by ferry.
+Lokatīvs	Mēs dzīvojam [Rīgā].	Rīga, Rīgu, Rīgai	A1	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
+Lokatīvs	Grāmata ir [somā].	soma, somu, somai	A1	Книжка в сумці.	Книга в сумке.	The book is in the bag.
+Lokatīvs	[Ziemā] ir auksti.	Ziema, Ziemu, Ziemai	A1	Узимку холодно.	Зимой холодно.	It’s cold in winter.
+Lokatīvs	Mūsu dzīvoklis ir [centrā].	centrs, centru, centram	A1	Наша квартира в центрі.	Наша квартира в центре.	Our apartment is in the center.
+Lokatīvs	Mēs peldējāmies [ezerā].	ezers, ezeru, ezeram	A2	Ми купалися в озері.	Мы купались в озере.	We swam in the lake.
+Lokatīvs	Apģērbs ir [skapī].	skapis, skapi, skapim	A1	Одяг у шафі.	Одежда в шкафу.	The clothes are in the closet.
+Lokatīvs	Tiekamies [kafejnīcā].	kafejnīca, kafejnīcu, kafejnīcai	A1	Зустрічаємося в кафе.	Встречаемся в кафе.	Let’s meet at the café.
+Lokatīvs	[Janvārī] ir auksti.	Janvāris, Janvāri, Janvārim	A1	У січні холодно.	В январе холодно.	It’s cold in January.
+Lokatīvs	Bērni sēž [zālē].	zāle, zāli, zālei	A1	Діти сидять на траві.	Дети сидят на траве.	The children are sitting on the grass.
+Lokatīvs	[Laukos] ir zirgi.	Lauki, Laukus, Lauku	A1	У селі є коні.	В деревне есть лошади.	There are horses in the countryside.
+Vokatīvs	Labrīt, [Jāni]!	Jānis, Jāņa, Jānim	A2	Доброго ранку, Янісе!	Доброе утро, Янис!	Good morning, Jānis!
+Vokatīvs	[Pēter], nāc šurp!	Pēteris, Pēterim, Pētera	A2	Петерісе, іди сюди!	Петерис, иди сюда!	Pēteris, come here!
+Vokatīvs	Dārgie [draugi]!	draugiem, draugus, draugu	A2	Дорогі друзі!	Дорогие друзья!	Dear friends!
+Vokatīvs	Paldies, [mammīt]!	mammīti, mammītei, mammītē	A1	Дякую, матусю!	Спасибо, мамочка!	Thank you, Mommy!
+Vokatīvs	Labu nakti, [meitiņ]!	meitiņu, meitiņai, meitiņā	A1	На добраніч, донечко!	Спокойной ночи, доченька!	Good night, sweetie!
+Vokatīvs	Nāc šurp, [dēliņ]!	dēliņu, dēliņam, dēliņa	A1	Іди сюди, синочку!	Иди сюда, сыночек!	Come here, sonny!
+Vokatīvs	Ar labu nakti, [bērni]!	bērnus, bērniem, bērnu	A1	На добраніч, діти!	Спокойной ночи, дети!	Good night, children!
+Vokatīvs	[Andri], kur tu esi?	Andrim, Andra, Andrī	A2	Андрісе, де ти?	Андрис, где ты?	Andris, where are you?
+Vokatīvs	Cienījamie [viesi]!	viesus, viesiem, viesu	A2	Шановні гості!	Уважаемые гости!	Dear guests!
+Vokatīvs	Labrīt, [Anna]!	Annu, Annai, Annas	A2	Доброго ранку, Анно!	Доброе утро, Анна!	Good morning, Anna!
+Vokatīvs	[Skolotāj], man ir jautājums!	Skolotāju, Skolotājam, Skolotājā	A2	Учителю, у мене питання!	Учитель, у меня вопрос!	Teacher, I have a question!
+Prievārdi ar ģenitīvu	Es esmu [no] Ukrainas.	uz, pa, par	A2	Я з України.	Я из Украины.	I’m from Ukraine.
+Prievārdi ar ģenitīvu	Kaķis guļ zem [galda].	galdu, galdam, galds	A2	Кіт спить під столом.	Кот спит под столом.	The cat is sleeping under the table.
+Prievārdi ar ģenitīvu	Kafiju, lūdzu, bez [cukura].	cukuru, cukurs, cukurā	A2	Каву, будь ласка, без цукру.	Кофе, пожалуйста, без сахара.	Coffee, please, without sugar.
+Prievārdi ar ģenitīvu	Pēc [darba] mēs ejam mājās.	darbu, darbam, darbs	A2	Після роботи ми йдемо додому.	После работы мы идём домой.	After work we go home.
+Prievārdi ar ģenitīvu	Atslēgas ir uz [galda].	galdu, galdam, galds	A1	Ключі на столі.	Ключи на столе.	The keys are on the table.
+Prievārdi ar ģenitīvu	Viņš ir noguris [pēc] darba.	par, bez, zem	A1	Він утомився після роботи.	Он устал после работы.	He is tired after work.
+Prievārdi ar ģenitīvu	Man jāiet pie [ārsta].	ārstu, ārstam, ārsts	A1	Мені треба до лікаря.	Мне нужно к врачу.	I have to go to the doctor.
+Prievārdi ar ģenitīvu	Viesnīca ir netālu no [jūras].	jūru, jūrai, jūra	A2	Готель неподалік від моря.	Гостиница недалеко от моря.	The hotel is not far from the sea.
+Prievārdi ar ģenitīvu	Pirms [ēšanas] nomazgā rokas.	ēšanu, ēšanai, ēšana	A1	Перед їжею помий руки.	Перед едой помой руки.	Wash your hands before eating.
+Prievārdi ar ģenitīvu	Mēs dzeram kafiju uz [balkona].	balkonu, balkons, balkonā	A1	Ми п’ємо каву на балконі.	Мы пьём кофе на балконе.	We’re having coffee on the balcony.
+Prievārdi ar ģenitīvu	Parks ir aiz [skolas].	skolu, skolai, skola	A1	Парк за школою.	Парк за школой.	The park is behind the school.
+Prievārdi ar ģenitīvu	[Virs] galda ir lampa.	Par, Caur, Pa	A1	Над столом лампа.	Над столом лампа.	There’s a lamp above the table.
+Prievārdi ar ģenitīvu	Kaķis ir zem [gultas].	gultu, gultai, gulta	A1	Кіт під ліжком.	Кот под кроватью.	The cat is under the bed.
+Prievārdi ar ģenitīvu	Bērnībā mēs dzīvojām [pie] jūras.	par, caur, pa	A2	У дитинстві ми жили біля моря.	В детстве мы жили у моря.	In our childhood we lived by the sea.
+Prievārdi ar ģenitīvu	Piegāde ir bez [maksas].	maksu, maksai, maksa	A2	Доставка безкоштовна.	Доставка бесплатная.	Delivery is free.
+Prievārdi ar ģenitīvu	Uz [palodzes] ir augi.	palodzi, palodzei, palodze	A2	На підвіконні рослини.	На подоконнике растения.	There are plants on the windowsill.
+Prievārdi ar ģenitīvu	Iepakojums ir no [papīra].	papīru, papīram, papīrs	A2	Упаковка з паперу.	Упаковка из бумаги.	The packaging is made of paper.
+Prievārdi ar ģenitīvu	Vilciens atiet no [stacijas].	staciju, stacijai, stacija	A1	Потяг відходить від вокзалу.	Поезд отходит от вокзала.	The train leaves from the station.
+Prievārdi ar akuzatīvu	Paldies par [dāvanu]!	dāvana, dāvanai, dāvanas	A2	Дякую за подарунок!	Спасибо за подарок!	Thank you for the gift!
+Prievārdi ar akuzatīvu	Mēs gājām [pa] krastmalu.	no, zem, bez	A2	Ми йшли набережною.	Мы шли по набережной.	We walked along the waterfront.
+Prievārdi ar akuzatīvu	Rīt braucam uz [Liepāju].	Liepāja, Liepājā, Liepājas	A2	Завтра їдемо до Лієпаї.	Завтра едем в Лиепаю.	Tomorrow we are going to Liepāja.
+Prievārdi ar akuzatīvu	Mēs runājam [par] darbu.	no, pie, bez	A1	Ми говоримо про роботу.	Мы говорим о работе.	We are talking about work.
+Prievārdi ar akuzatīvu	Paldies par [atbildi].	atbilde, atbildei, atbildes	A1	Дякую за відповідь.	Спасибо за ответ.	Thank you for the answer.
+Prievārdi ar akuzatīvu	Mēs braucam uz [lidostu].	lidosta, lidostai, lidostas	A2	Ми їдемо в аеропорт.	Мы едем в аэропорт.	We’re going to the airport.
+Prievārdi ar akuzatīvu	Mēs staigājam pa [parku].	parks, parkam, parka	A1	Ми гуляємо парком.	Мы гуляем по парку.	We’re walking in the park.
+Prievārdi ar akuzatīvu	Rīgā pār [Daugavu] ir pieci tilti.	Daugava, Daugavai, Daugavas	A1	У Ризі через Даугаву п’ять мостів.	В Риге через Даугаву пять мостов.	There are five bridges over the Daugava in Riga.
+Prievārdi ar akuzatīvu	Bērns saslima ar [gripu].	gripa, gripai, gripas	A2	Дитина захворіла на грип.	Ребёнок заболел гриппом.	The child got the flu.
+Prievārdi ar akuzatīvu	Nedusmojies uz [mani].	es, man, manis	A2	Не сердься на мене.	Не сердись на меня.	Don’t be angry with me.
+Prievārdi ar akuzatīvu	Mēs sapņojam [par] savu māju.	no, pie, bez	A2	Ми мріємо про власний дім.	Мы мечтаем о своём доме.	We dream of having our own house.
+Prievārdi ar akuzatīvu	Vecāki ir lepni par [dēlu].	dēls, dēlam, dēla	A2	Батьки пишаються сином.	Родители гордятся сыном.	The parents are proud of their son.
+Prievārdi ar akuzatīvu	Mēs pastaigājamies gar [upi].	upe, upei, upes	A2	Ми прогулюємося вздовж річки.	Мы прогуливаемся вдоль реки.	We’re walking along the river.
+Prievārdi ar akuzatīvu	Ejiet [caur] parku.	no, pie, bez	A2	Ідіть через парк.	Идите через парк.	Walk through the park.
+Prievārdi ar akuzatīvu	Viņš ir pret [šo] ideju.	šī, šai, šīs	A2	Він проти цієї ідеї.	Он против этой идеи.	He is against this idea.
+Prievārdi ar akuzatīvu	Mēs ejam [pa] ielu.	no, pie, zem	A2	Ми йдемо вулицею.	Мы идём по улице.	We’re walking down the street.
+Prievārdi ar akuzatīvu	Tas ir pret [likumu].	likums, likumam, likuma	A2	Це проти закону.	Это против закона.	It’s against the law.
+Prievārdi daudzskaitlī	Viņa runā ar [kolēģiem].	kolēģus, kolēģi, kolēģu	A2	Вона розмовляє з колегами.	Она говорит с коллегами.	She is talking to her colleagues.
+Prievārdi daudzskaitlī	Grāmatas ir uz [plauktiem].	plauktus, plaukti, plauktu	A2	Книжки на полицях.	Книги на полках.	The books are on the shelves.
+Prievārdi daudzskaitlī	Viņi ceļo bez [bērniem].	bērnu, bērnus, bērni	A2	Вони подорожують без дітей.	Они путешествуют без детей.	They travel without their children.
+Prievārdi daudzskaitlī	Mēs braucam pie [draugiem].	draugu, draugus, draugi	A2	Ми їдемо до друзів.	Мы едем к друзьям.	We are going to see our friends.
+Prievārdi daudzskaitlī	Es strādāju no [mājām].	māju, mājās, māja	A1	Я працюю з дому.	Я работаю из дома.	I work from home.
+Prievārdi daudzskaitlī	Vasarā mēs braucam uz [laukiem].	lauki, laukus, laukos	A1	Улітку ми їздимо в село.	Летом мы ездим в деревню.	In summer we go to the countryside.
+Prievārdi daudzskaitlī	Lifts nestrādā, ejiet pa [kāpnēm].	kāpnes, kāpņu, kāpnēs	A2	Ліфт не працює, ідіть сходами.	Лифт не работает, идите по лестнице.	The elevator isn’t working, take the stairs.
+Prievārdi daudzskaitlī	Viņi mūs uzaicināja uz [kāzām].	kāzas, kāzu, kāzās	A2	Вони запросили нас на весілля.	Они пригласили нас на свадьбу.	They invited us to the wedding.
+Prievārdi daudzskaitlī	Vilciens atiet pēc piecām [minūtēm].	minūtes, minūšu, minūtē	A2	Потяг відправляється за п’ять хвилин.	Поезд отправляется через пять минут.	The train leaves in five minutes.
+Prievārdi daudzskaitlī	Bērns baidās no [suņiem].	suņi, suņus, suņu	A2	Дитина боїться собак.	Ребёнок боится собак.	The child is afraid of dogs.
+Prievārdi daudzskaitlī	Iekāpiet pa priekšējām [durvīm].	durvis, durvju, durvīs	A2	Заходьте передніми дверима.	Входите через передние двери.	Get on through the front door.
+Prievārdi daudzskaitlī	Sanāksme sāksies pēc [pusdienām].	pusdienas, pusdienu, pusdienās	B1	Збори почнуться після обіду.	Собрание начнётся после обеда.	The meeting will start after lunch.
+Prievārdi daudzskaitlī	Viņam ir alerģija pret [riekstiem].	rieksti, riekstus, riekstu	B1	У нього алергія на горіхи.	У него аллергия на орехи.	He is allergic to nuts.
+Prievārdi daudzskaitlī	Starp [kaimiņiem] ir konflikts.	kaimiņi, kaimiņus, kaimiņu	B1	Між сусідами конфлікт.	Между соседями конфликт.	There is a conflict between the neighbors.
+Prievārdi daudzskaitlī	Komanda sastāv no pieciem [cilvēkiem].	cilvēki, cilvēkus, cilvēku	B1	Команда складається з п’яти людей.	Команда состоит из пяти человек.	The team consists of five people.
+Prievārdi daudzskaitlī	Uzņēmuma pārstāvis atbildēja uz [jautājumiem].	jautājumi, jautājumus, jautājumu	B1	Представник компанії відповів на запитання.	Представитель компании ответил на вопросы.	A company representative answered the questions.
+Prievārdi daudzskaitlī	Pusaudži bieži strīdas ar [vecākiem].	vecāki, vecākus, vecāku	B1	Підлітки часто сперечаються з батьками.	Подростки часто спорят с родителями.	Teenagers often argue with their parents.
+Īpašības vārdu saskaņošana	Tas ir [jauns] dators.	jauna, jaunu, jaunam	A1	Це новий комп’ютер.	Это новый компьютер.	It’s a new computer.
+Īpašības vārdu saskaņošana	Mums ir [jauna] mašīna.	jauns, jaunu, jaunas	A1	У нас нова машина.	У нас новая машина.	We have a new car.
+Īpašības vārdu saskaņošana	Bērni dzīvo [lielā] pilsētā.	liela, lielu, liels	A1	Діти живуть у великому місті.	Дети живут в большом городе.	The children live in a big city.
+Īpašības vārdu saskaņošana	Es gribu pirkt [jaunu] telefonu.	jauns, jauna, jaunam	A1	Я хочу купити новий телефон.	Я хочу купить новый телефон.	I want to buy a new phone.
+Īpašības vārdu saskaņošana	Viņiem ir [liels] suns.	liela, lielu, lieli	A1	У них великий собака.	У них большая собака.	They have a big dog.
+Īpašības vārdu saskaņošana	Viņai ir [zilas] acis.	zils, zila, zili	A1	У неї блакитні очі.	У неё голубые глаза.	She has blue eyes.
+Īpašības vārdu saskaņošana	Viņš strādā [lielā] firmā.	liela, lielu, liels	A1	Він працює у великій фірмі.	Он работает в большой фирме.	He works at a big company.
+Īpašības vārdu saskaņošana	Man vajag [jaunas] bikses.	jaunu, jauns, jauni	A2	Мені потрібні нові штани.	Мне нужны новые брюки.	I need new pants.
+Īpašības vārdu saskaņošana	Paņem [tīru] dvieli.	tīrs, tīra, tīram	A2	Візьми чистий рушник.	Возьми чистое полотенце.	Take a clean towel.
+Īpašības vārdu saskaņošana	Ziemā mums vajag [siltu] segu.	silta, silts, siltai	A2	Узимку нам потрібна тепла ковдра.	Зимой нам нужно тёплое одеяло.	We need a warm blanket in winter.
+Īpašības vārdu saskaņošana	Jums ir [laba] izruna.	labs, labu, labā	A2	У вас добра вимова.	У вас хорошее произношение.	You have good pronunciation.
+Īpašības vārdu saskaņošana	Viņš saņēma [labu] atzīmi.	laba, labs, labai	A2	Він отримав добру оцінку.	Он получил хорошую оценку.	He got a good grade.
+Īpašības vārdu saskaņošana	Ielas ir [šauras].	šauri, šaurs, šauru	A1	Вулиці вузькі.	Улицы узкие.	The streets are narrow.
+Īpašības vārdu saskaņošana	Bērni ir [priecīgi].	priecīgs, priecīga, priecīgas	A1	Діти радісні.	Дети радостные.	The children are happy.
+Noteiktā galotne	Man patīk [zilā] kleita.	zilais, zilo, zila	B1	Мені подобається ця синя сукня.	Мне нравится то синее платье.	I like the blue dress.
+Noteiktā galotne	Kur ir [vecais] tilts?	vecā, veco, vecajam	B1	Де старий міст?	Где старый мост?	Where is the old bridge?
+Noteiktā galotne	[Mīļie] draugi, paldies!	Mīļi, Mīļo, Mīļais	B1	Любі друзі, дякую!	Дорогие друзья, спасибо!	Dear friends, thank you!
+Noteiktā galotne	Viņš ir mans [labākais] draugs.	labāks, labākā, labāku	A2	Він мій найкращий друг.	Он мой лучший друг.	He is my best friend.
+Noteiktā galotne	[Baltais] krekls ir tīrs.	Baltā, Balto, Baltajam	A2	Біла сорочка чиста.	Белая рубашка чистая.	The white shirt is clean.
+Noteiktā galotne	[Jaunie] zābaki ir silti.	Jaunais, Jaunās, Jaunajiem	A2	Нові чоботи теплі.	Новые сапоги тёплые.	The new boots are warm.
+Noteiktā galotne	[Vecā] baznīca ir skaista.	Vecais, Veco, Vecajai	A2	Стара церква гарна.	Старая церковь красивая.	The old church is beautiful.
+Noteiktā galotne	Izmet [veco] avīzi.	vecais, vecā, vecajai	A2	Викинь стару газету.	Выбрось старую газету.	Throw away the old newspaper.
+Noteiktā galotne	[Galvenā] iela ir gara.	Galvenais, Galveno, Galvenajai	A2	Головна вулиця довга.	Главная улица длинная.	The main street is long.
+Noteiktā galotne	Nospiediet [zaļo] pogu.	zaļā, zaļais, zaļajai	A2	Натисніть зелену кнопку.	Нажмите зелёную кнопку.	Press the green button.
+Noteiktā galotne	[Vecais] kaimiņš ir vientuļš.	Vecā, Veco, Vecajam	A2	Старий сусід самотній.	Старый сосед одинокий.	The old neighbor is lonely.
+Noteiktā galotne	Aktieris spēlē [galveno] lomu.	galvenais, galvenā, galvenajai	A2	Актор грає головну роль.	Актёр играет главную роль.	The actor plays the lead role.
+Noteiktā galotne	Ko tu dari [brīvajā] laikā?	brīvais, brīvo, brīvajam	A2	Що ти робиш у вільний час?	Что ты делаешь в свободное время?	What do you do in your free time?
+Noteiktā galotne	Apsveicu ar [jauno] darbu!	jaunais, jaunā, jaunajam	A2	Вітаю з новою роботою!	Поздравляю с новой работой!	Congratulations on your new job!
+Noteiktā galotne	[Klusais] okeāns ir dziļākais.	Klusā, Kluso, Klusajam	A2	Тихий океан найглибший.	Тихий океан самый глубокий.	The Pacific Ocean is the deepest.
+Salīdzināmās pakāpes	Šī soma ir [lētāka].	lētāks, vairāk lēta, lētāku	A2	Ця сумка дешевша.	Эта сумка дешевле.	This bag is cheaper.
+Salīdzināmās pakāpes	Rīga ir [lielāka] nekā Jūrmala.	liela, lielāks, vislielākā	A2	Рига більша за Юрмалу.	Рига больше Юрмалы.	Riga is bigger than Jūrmala.
+Salīdzināmās pakāpes	Tā ir [visskaistākā] vieta.	vairāk skaista, visskaista, visskaistākais	A2	Це найкрасивіше місце.	Это самое красивое место.	It’s the most beautiful place.
+Salīdzināmās pakāpes	Viņš grib [lielāku] algu.	lielāka, lielāks, vislielākā	A2	Він хоче більшу зарплату.	Он хочет зарплату побольше.	He wants a higher salary.
+Salīdzināmās pakāpes	Mans brālis ir [vecāks] par mani.	vecs, vecāka, vecākais	A2	Мій брат старший за мене.	Мой брат старше меня.	My brother is older than me.
+Salīdzināmās pakāpes	Māsa ir divus gadus [jaunāka].	jaunāks, jauna, jaunākā	A2	Сестра на два роки молодша.	Сестра на два года младше.	My sister is two years younger.
+Salīdzināmās pakāpes	Šis variants ir [labāks].	labāka, vairāk labs, labāku	A2	Цей варіант кращий.	Этот вариант лучше.	This option is better.
+Salīdzināmās pakāpes	Laiks kļūst [sliktāks].	sliktāka, sliktāku, vairāk slikts	A2	Погода стає гіршою.	Погода становится хуже.	The weather is getting worse.
+Salīdzināmās pakāpes	Šis koferis ir [mazāks].	mazāka, mazāku, vismazākā	A2	Ця валіза менша.	Этот чемодан меньше.	This suitcase is smaller.
+Salīdzināmās pakāpes	Tas ir [labākais] restorāns pilsētā.	labāks, labākā, labāku	A1	Це найкращий ресторан у місті.	Это лучший ресторан в городе.	It’s the best restaurant in the city.
+Salīdzināmās pakāpes	Liellopu gaļa ir [dārgāka].	dārgāks, dārgāku, vairāk dārga	A2	Яловичина дорожча.	Говядина дороже.	Beef is more expensive.
+Salīdzināmās pakāpes	Kur ir [tuvākais] bankomāts?	tuvākā, tuvs, tuvāku	A2	Де найближчий банкомат?	Где ближайший банкомат?	Where is the nearest ATM?
+Salīdzināmās pakāpes	Vilciens ir ātrāks [nekā] autobuss.	par, ka, kad	A2	Потяг швидший, ніж автобус.	Поезд быстрее, чем автобус.	The train is faster than the bus.
+Salīdzināmās pakāpes	Zelts ir dārgāks [par] sudrabu.	nekā, kā, no	A2	Золото дорожче за срібло.	Золото дороже серебра.	Gold is more expensive than silver.
+Salīdzināmās pakāpes	Šī ir [vislielākā] istaba mājā.	vislielāka, vislielākais, visliela	A2	Це найбільша кімната в будинку.	Это самая большая комната в доме.	This is the biggest room in the house.
+Apstākļa vārdi	Viņš runā [lēni].	lēns, lēna, lēnu	A2	Він говорить повільно.	Он говорит медленно.	He speaks slowly.
+Apstākļa vārdi	Lūdzu, runājiet [skaļāk].	skaļš, skaļāka, skaļākais	A2	Будь ласка, говоріть голосніше.	Пожалуйста, говорите громче.	Please speak louder.
+Apstākļa vārdi	[Vislabāk] man patīk vasara.	Vislabākais, Vislabākā, Labais	A2	Найбільше мені подобається літо.	Больше всего мне нравится лето.	I like summer best of all.
+Apstākļa vārdi	Es ceļos [agri].	agrs, agra, agru	A2	Я встаю рано.	Я встаю рано.	I get up early.
+Apstākļa vārdi	Sirds sitas [ātri].	ātrs, ātra, ātru	A1	Серце б’ється швидко.	Сердце бьётся быстро.	My heart is beating fast.
+Apstākļa vārdi	Nerunā tik [skaļi]!	skaļš, skaļa, skaļu	A2	Не говори так голосно!	Не говори так громко!	Don’t talk so loudly!
+Apstākļa vārdi	Bērns guļ, runājiet [klusi].	kluss, klusa, klusāks	A2	Дитина спить, говоріть тихо.	Ребёнок спит, говорите тихо.	The child is sleeping, speak quietly.
+Apstākļa vārdi	Jūs izskatāties [labi].	labs, laba, labāks	A2	Ви добре виглядаєте.	Вы хорошо выглядите.	You look good.
+Apstākļa vārdi	Mikroautobuss brauc [ātrāk].	ātrāks, ātrs, ātrākais	A2	Маршрутка їде швидше.	Маршрутка едет быстрее.	The minibus is faster.
+Apstākļa vārdi	Mēs [bieži] braucam uz jūru.	biežs, bieža, biežu	A1	Ми часто їздимо на море.	Мы часто ездим на море.	We often go to the sea.
+Apstākļa vārdi	Viņš [reti] zvana.	rets, reta, retu	A1	Він рідко дзвонить.	Он редко звонит.	He rarely calls.
+Apstākļa vārdi	Runājiet [lēnāk], lūdzu, es tikai mācos latviešu valodu.	lēnāks, lēns, lēnākais	A1	Говоріть повільніше, будь ласка, я тільки вчу латиську.	Говорите медленнее, пожалуйста, я только учу латышский.	Speak more slowly, please, I’m only learning Latvian.
+Apstākļa vārdi	Man [visvairāk] patīk vasara.	vislielākā, visdaudz, vairāki	A2	Мені найбільше подобається літо.	Мне больше всего нравится лето.	I like summer most of all.
+Apstākļa vārdi	Šodien es jūtos [slikti].	slikts, slikta, sliktu	A1	Сьогодні я погано почуваюся.	Сегодня я плохо себя чувствую.	I feel bad today.
+Apstākļa vārdi	Viņa ļoti [skaisti] dzied.	skaists, skaista, skaistu	A2	Вона дуже гарно співає.	Она очень красиво поёт.	She sings very beautifully.
+1. konjugācija	Viņi [dzer] kafiju.	dzeru, dzeram, dzert	B1	Вони п’ють каву.	Они пьют кофе.	They are drinking coffee.
+1. konjugācija	Mēs [ejam] mājās.	eju, iet, ejat	A2	Ми йдемо додому.	Мы идём домой.	We are going home.
+1. konjugācija	Vakar viņš [ēda] zivi.	ēd, ēdu, ēdīs	B1	Учора він їв рибу.	Вчера он ел рыбу.	Yesterday he ate fish.
+1. konjugācija	Es katru dienu [ēdu] ābolu.	ēd, ēdam, ēst	A2	Я щодня їм яблуко.	Я каждый день ем яблоко.	I eat an apple every day.
+1. konjugācija	Mans dēls [iet] skolā.	eju, ej, ejam	A2	Мій син ходить до школи.	Мой сын ходит в школу.	My son goes to school.
+1. konjugācija	Vecmāmiņa [cep] pīrāgus.	cepu, cept, cepam	A2	Бабуся пече пиріжки.	Бабушка печёт пирожки.	Grandma is baking pies.
+1. konjugācija	Mēs [dzeram] kafiju uz balkona.	dzeru, dzer, dzerat	A2	Ми п’ємо каву на балконі.	Мы пьём кофе на балконе.	We’re having coffee on the balcony.
+1. konjugācija	Viņš [skrien] katru rītu.	skrienu, skriet, skrienam	A2	Він бігає щоранку.	Он бегает каждое утро.	He runs every morning.
+1. konjugācija	Viņš [nes] koferi.	nesu, nest, nesam	A2	Він несе валізу.	Он несёт чемодан.	He is carrying a suitcase.
+1. konjugācija	Tētis [ved] bērnus uz skolu.	vedu, vest, vedam	A2	Тато везе дітей до школи.	Папа везёт детей в школу.	Dad drives the children to school.
+1. konjugācija	Mēs [pērkam] jaunas mēbeles.	pērku, pirkt, pērkat	A2	Ми купуємо нові меблі.	Мы покупаем новую мебель.	We’re buying new furniture.
+1. konjugācija	Vilciens jau [aizbrauca].	aizbraucu, aizbraukt, aizbraucām	A2	Потяг уже поїхав.	Поезд уже уехал.	The train has already left.
+1. konjugācija	Rīt [atnāks] meistars.	atnāca, atnākšu, atnākt	A2	Завтра прийде майстер.	Завтра придёт мастер.	The repairman is coming tomorrow.
+1. konjugācija	Viņš [nāca] vēlu.	nācu, nācām, nākt	A2	Він приходив пізно.	Он приходил поздно.	He came late.
+1. konjugācija	Viņš [dzēra] kafiju.	dzēru, dzērām, dzert	A2	Він пив каву.	Он пил кофе.	He drank coffee.
+2. konjugācija	Mēs [dzīvojam] Rīgā.	dzīvoju, dzīvo, dzīvojat	A2	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
+2. konjugācija	Viņa [strādāja] skolā.	strādāju, strādājam, strādāt	B1	Вона працювала в школі.	Она работала в школе.	She worked at a school.
+2. konjugācija	Rīt mēs [runāsim] ar ārstu.	runājām, runāšu, runāsi	B1	Завтра ми поговоримо з лікарем.	Завтра мы поговорим с врачом.	Tomorrow we will talk to the doctor.
+2. konjugācija	Es [strādāju] no mājām.	strādā, strādājam, strādāt	A2	Я працюю з дому.	Я работаю из дома.	I work from home.
+2. konjugācija	Mēs [strādājam] kopā.	strādāju, strādājat, strādāt	A2	Ми працюємо разом.	Мы работаем вместе.	We work together.
+2. konjugācija	Es mazliet [runāju] latviski.	runā, runājam, runāt	A2	Я трохи розмовляю латиською.	Я немного говорю по-латышски.	I speak a little Latvian.
+2. konjugācija	Mēs [meklējam] dzīvokli.	meklēju, meklējat, meklēt	A2	Ми шукаємо квартиру.	Мы ищем квартиру.	We’re looking for an apartment.
+2. konjugācija	Mēs [dejojam] ballē.	dejoju, dejo, dejot	A2	Ми танцюємо на балу.	Мы танцуем на балу.	We’re dancing at the party.
+2. konjugācija	Bērni [spēlē] futbolu.	spēlēju, spēlējam, spēlēt	A2	Діти грають у футбол.	Дети играют в футбол.	The children are playing soccer.
+2. konjugācija	Mēs [mazgājam] traukus.	mazgāju, mazgā, mazgājat	A2	Ми миємо посуд.	Мы моем посуду.	We’re washing the dishes.
+2. konjugācija	Bērns [zīmē] ar zīmuli.	zīmēju, zīmējam, zīmēt	A2	Дитина малює олівцем.	Ребёнок рисует карандашом.	The child is drawing with a pencil.
+2. konjugācija	Pavārs [gatavo] zupu.	gatavoju, gatavojam, gatavot	A2	Кухар готує суп.	Повар готовит суп.	The cook is making soup.
+2. konjugācija	[Runāsim] vēlāk.	Runājām, Runāju, Runāt	A2	Поговоримо пізніше.	Поговорим позже.	Let’s talk later.
+2. konjugācija	Mēs [audzējam] tomātus.	audzēju, audzē, audzēt	A2	Ми вирощуємо помідори.	Мы выращиваем помидоры.	We grow tomatoes.
+3. konjugācija	Ko tu [lasi]?	lasu, lasa, lasām	B1	Що ти читаєш?	Что ты читаешь?	What are you reading?
+3. konjugācija	Es tevi [redzu].	redzi, redz, redzēt	B1	Я тебе бачу.	Я тебя вижу.	I see you.
+3. konjugācija	Bērns [guļ].	guļu, guli, gulēt	A2	Дитина спить.	Ребёнок спит.	The child is sleeping.
+3. konjugācija	Jā, es [zinu].	zini, zina, zināt	A2	Так, я знаю.	Да, я знаю.	Yes, I know.
+3. konjugācija	Es [guļu] astoņas stundas.	guli, guļ, gulēt	A2	Я сплю вісім годин.	Я сплю восемь часов.	I sleep eight hours.
+3. konjugācija	Bērns [raksta] vēstuli vecmāmiņai.	rakstu, raksti, rakstīt	A2	Дитина пише листа бабусі.	Ребёнок пишет письмо бабушке.	The child is writing a letter to Grandma.
+3. konjugācija	Ko tu [dari] brīvdienās?	daru, dara, darām	A2	Що ти робиш на вихідних?	Что ты делаешь в выходные?	What do you do on the weekend?
+3. konjugācija	Meitene [lasa] grāmatu.	lasu, lasi, lasīt	A2	Дівчинка читає книжку.	Девочка читает книгу.	The girl is reading a book.
+3. konjugācija	Bērns [raud].	raudu, raudi, raudāt	A2	Дитина плаче.	Ребёнок плачет.	The child is crying.
+3. konjugācija	Mēs [sēžam] kafejnīcā.	sēžu, sēž, sēdēt	A2	Ми сидимо в кафе.	Мы сидим в кафе.	We’re sitting in a café.
+3. konjugācija	Putni [dzied] no rīta.	dziedu, dziedi, dziedāt	A2	Птахи співають зранку.	Птицы поют утром.	Birds sing in the morning.
+3. konjugācija	Sestdien mēs [tīrām] māju.	tīru, tīra, tīrīt	A2	У суботу ми прибираємо в домі.	В субботу мы убираем дом.	On Saturday we clean the house.
+3. konjugācija	Mēs ilgi [gaidījām].	gaidīju, gaidīja, gaidīt	A2	Ми довго чекали.	Мы долго ждали.	We waited for a long time.
+3. konjugācija	Viņš [gulēja] līdz pusdienlaikam.	gulēju, gulējām, gulēt	A2	Він спав до обіду.	Он спал до обеда.	He slept until noon.
+3. konjugācija	Viņa [māca] angļu valodu.	mācu, māci, mācīt	A2	Вона викладає англійську мову.	Она преподаёт английский язык.	She teaches English.
+Atgriezeniskie darbības vārdi	Mēs [priecājamies] jūs redzēt.	priecājam, priecājos, priecājas	A1	Ми раді вас бачити.	Мы рады вас видеть.	We are glad to see you.
+Atgriezeniskie darbības vārdi	Bērni [smejas].	smejos, smejies, smejamies	A1	Діти сміються.	Дети смеются.	The children are laughing.
+Atgriezeniskie darbības vārdi	Viņš [interesējas] par mākslu.	interesē, interesējos, interesēties	A2	Він цікавиться мистецтвом.	Он интересуется искусством.	He is interested in art.
+Atgriezeniskie darbības vārdi	Sapulce [sākas] deviņos.	sāk, sākos, sākies	A2	Нарада починається о дев’ятій.	Совещание начинается в девять.	The meeting starts at nine.
+Atgriezeniskie darbības vārdi	Es [mācos] latviešu valodu.	mācies, mācās, mācīties	A2	Я вчу латиську мову.	Я учу латышский язык.	I’m learning Latvian.
+Atgriezeniskie darbības vārdi	Veikals [atveras] deviņos.	atver, atveros, atveries	A1	Магазин відчиняється о дев’ятій.	Магазин открывается в девять.	The store opens at nine.
+Atgriezeniskie darbības vārdi	Bērni [ģērbjas] skolai.	ģērbj, ģērbjos, ģērbies	A1	Діти одягаються до школи.	Дети одеваются в школу.	The children are getting dressed for school.
+Atgriezeniskie darbības vārdi	Vakarā mēs [skatāmies] filmu.	skatām, skatos, skatās	A1	Увечері ми дивимося фільм.	Вечером мы смотрим фильм.	In the evening we watch a movie.
+Atgriezeniskie darbības vārdi	Bērni [mazgājas] vannā.	mazgā, mazgājos, mazgājies	A1	Діти миються у ванні.	Дети моются в ванне.	The children are taking a bath.
+Atgriezeniskie darbības vārdi	Mēs [iepazināmies] darbā.	iepazinām, iepazinos, iepazīties	A1	Ми познайомилися на роботі.	Мы познакомились на работе.	We met at work.
+Atgriezeniskie darbības vārdi	Mēs [atgriezīsimies] vakarā.	atgriezīsim, atgriezīšos, atgriezties	A1	Ми повернемося ввечері.	Мы вернёмся вечером.	We’ll come back in the evening.
+Atgriezeniskie darbības vārdi	Bērni [garlaikojas] mājās.	garlaiko, garlaikojos, garlaikojies	A2	Діти нудьгують удома.	Детям скучно дома.	The children are bored at home.
+Atgriezeniskie darbības vārdi	Mēs ilgi [sarunājāmies].	sarunājām, sarunājos, sarunāties	A2	Ми довго розмовляли.	Мы долго разговаривали.	We talked for a long time.
+Atgriezeniskie darbības vārdi	Sabiedrība [mainās].	maina, mainos, mainies	A2	Суспільство змінюється.	Общество меняется.	Society is changing.
+Atgriezeniskie darbības vārdi	Viņš [trenējas] sporta zālē.	trenē, trenējos, trenējies	A2	Він тренується в спортзалі.	Он тренируется в спортзале.	He works out at the gym.
+Varēt	Vai jūs [varat] atkārtot?	var, varu, varam	A1	Ви можете повторити?	Вы можете повторить?	Can you repeat that?
+Varēt	Es [nevaru] atrast atslēgas.	nevar, nevari, nav varu	A1	Я не можу знайти ключі.	Я не могу найти ключи.	I can’t find my keys.
+Varēt	Viņa [var] palīdzēt.	varu, varam, varēt	A1	Вона може допомогти.	Она может помочь.	She can help.
+Varēt	Es tagad [nevaru] runāt.	nevar, nevari, nevaram	A1	Я зараз не можу говорити.	Я сейчас не могу говорить.	I can’t talk now.
+Varēt	Viņš [nevarēja] savaldīt dusmas.	nevarēju, nevarējām, nevarēt	A2	Він не міг стримати злість.	Он не мог сдержать злость.	He couldn’t control his anger.
+Varēt	Mēs [varam] tikties rīt.	varu, varat, varēt	A1	Ми можемо зустрітися завтра.	Мы можем встретиться завтра.	We can meet tomorrow.
+Varēt	Tu [vari] palikt pie mums.	varu, var, varam	A1	Ти можеш залишитися в нас.	Ты можешь остаться у нас.	You can stay with us.
+Varēt	Viņi [nevar] atrast biļetes.	nevaru, nevaram, nevarat	A1	Вони не можуть знайти квитки.	Они не могут найти билеты.	They can’t find the tickets.
+Varēt	Vakar mēs [nevarējām] aizmigt.	nevaram, nevarēja, nevarēt	A1	Учора ми не могли заснути.	Вчера мы не могли уснуть.	We couldn’t fall asleep yesterday.
+Varēt	Rīt es [varēšu] palīdzēt.	varēs, varēju, varēt	A1	Завтра я зможу допомогти.	Завтра я смогу помочь.	I’ll be able to help tomorrow.
+Varēt	Jūs [varat] maksāt ar karti.	varu, vari, varēt	A1	Ви можете заплатити карткою.	Вы можете заплатить картой.	You can pay by card.
+Varēt	Vai jūs [varētu] atvērt logu?	varēt, varu, var	A1	Ви могли б відчинити вікно?	Вы могли бы открыть окно?	Could you open the window?
+Varēt	Bērni [var] spēlēties pagalmā.	varu, vari, varam	A1	Діти можуть гратися у дворі.	Дети могут играть во дворе.	The children can play in the yard.
+Varēt	Es [varu] tev piezvanīt vakarā.	vari, var, varam	A1	Я можу зателефонувати тобі ввечері.	Я могу позвонить тебе вечером.	I can call you in the evening.
+Varēt	Kur mēs [varam] novietot mašīnu?	varu, vari, var	A1	Де ми можемо припаркувати машину?	Где мы можем припарковать машину?	Where can we park the car?
+Gribēt	Es [gribu] dzert.	gribi, grib, gribam	A1	Я хочу пити.	Я хочу пить.	I want to drink.
+Gribēt	Mēs [gribētu] rezervēt galdiņu.	gribēt, gribu, grib	A1	Ми хотіли б забронювати столик.	Мы хотели бы забронировать столик.	We would like to book a table.
+Gribēt	Bērni [negrib] gulēt.	negribu, negribam, nav grib	A1	Діти не хочуть спати.	Дети не хотят спать.	The children don’t want to sleep.
+Gribēt	Es [gribu] pirkt jaunu telefonu.	gribi, grib, gribēt	A1	Я хочу купити новий телефон.	Я хочу купить новый телефон.	I want to buy a new phone.
+Gribēt	Viņš [grib] lielāku algu.	gribu, gribam, gribēt	A2	Він хоче більшу зарплату.	Он хочет зарплату побольше.	He wants a higher salary.
+Gribēt	Ja [gribi], nāc līdzi.	gribu, gribam, gribēt	A1	Якщо хочеш, ходімо з нами.	Если хочешь, пойдём с нами.	If you want, come along.
+Gribēt	Es arī [gribu] kafiju.	gribi, grib, gribam	A1	Я теж хочу каву.	Я тоже хочу кофе.	I want coffee too.
+Gribēt	Bērni [grib] saldējumu.	gribu, gribi, gribam	A1	Діти хочуть морозиво.	Дети хотят мороженое.	The children want ice cream.
+Gribēt	Mēs [gribam] redzēt pasauli.	gribu, grib, gribat	A2	Ми хочемо побачити світ.	Мы хотим увидеть мир.	We want to see the world.
+Gribēt	Viņš [negribēja] tevi aizvainot.	negribēju, negribējām, negribēt	A2	Він не хотів тебе образити.	Он не хотел тебя обидеть.	He didn’t mean to offend you.
+Gribēt	Vai tu [gribi] tēju vai kafiju?	gribu, grib, gribat	A1	Ти хочеш чаю чи кави?	Ты хочешь чай или кофе?	Do you want tea or coffee?
+Gribēt	Viņa [negrib] runāt par to.	negribu, negribi, nav grib	A1	Вона не хоче про це говорити.	Она не хочет об этом говорить.	She doesn’t want to talk about it.
+Gribēt	Ko jūs [gribat] ēst?	gribu, grib, gribam	A1	Що ви хочете їсти?	Что вы хотите есть?	What do you want to eat?
+Gribēt	Vakar mēs [gribējām] iet uz kino.	gribam, gribēja, gribēt	A1	Учора ми хотіли піти в кіно.	Вчера мы хотели пойти в кино.	Yesterday we wanted to go to the movies.
+Gribēt	Es [negribu] tevi traucēt.	negribi, negrib, nav gribu	A1	Я не хочу тобі заважати.	Я не хочу тебе мешать.	I don’t want to bother you.
+Gribēt	Viņi [gribētu] dzīvot pie jūras.	gribēt, gribu, gribam	A1	Вони хотіли б жити біля моря.	Они хотели бы жить у моря.	They would like to live by the sea.
+Vajadzēt	[Mums] vajag iet.	Mēs, Mūs, Mūsu	A2	Нам треба йти.	Нам нужно идти.	We need to go.
+Vajadzēt	Tev [vajadzētu] izgulēties.	vajadzēt, vajagu, vajadzi	A2	Тобі варто виспатися.	Тебе стоит выспаться.	You should get some sleep.
+Vajadzēt	[Nevajag] steigties.	Nevajagu, Nav vajag, Nevajadzi	A2	Не треба поспішати.	Не нужно спешить.	There’s no need to hurry.
+Vajadzēt	[Man] vajag maizi un pienu.	Es, Mani, Mans	A1	Мені потрібні хліб і молоко.	Мне нужны хлеб и молоко.	I need bread and milk.
+Vajadzēt	Man [vajag] biļeti uz Liepāju.	vajagu, vajagi, vajadzēt	A1	Мені потрібен квиток до Лієпаї.	Мне нужен билет до Лиепаи.	I need a ticket to Liepāja.
+Vajadzēt	Man vajag [vārdnīcu].	vārdnīca, vārdnīcai, vārdnīcā	A1	Мені потрібен словник.	Мне нужен словарь.	I need a dictionary.
+Vajadzēt	Man vajag [dakšu].	dakša, dakšai, dakšā	A1	Мені потрібна виделка.	Мне нужна вилка.	I need a fork.
+Vajadzēt	Tev [vajadzētu] atvainoties.	vajadzēt, vajagu, vajagi	B1	Тобі варто вибачитися.	Тебе стоит извиниться.	You should apologize.
+Vajadzēt	Vai [jums] vajag maisu?	jūs, jūsu, jūsos	A1	Вам потрібен пакет?	Вам нужен пакет?	Do you need a bag?
+Vajadzēt	Mums vajag [atpūtu].	atpūta, atpūtai, atpūtā	A1	Нам потрібен відпочинок.	Нам нужен отдых.	We need some rest.
+Vajadzēt	[Viņam] vajag advokātu.	Viņš, Viņu, Viņa	B1	Йому потрібен адвокат.	Ему нужен адвокат.	He needs a lawyer.
+Vajadzēt	[Viņai] nevajag steigties.	Viņa, Viņu, Viņas	A2	Їй не треба поспішати.	Ей не нужно спешить.	She doesn’t need to hurry.
+Vajadzēt	Vakar man [vajadzēja] strādāt.	vajag, vajadzēt, vajadzēju	A2	Учора мені треба було працювати.	Вчера мне нужно было работать.	I had to work yesterday.
+Vajadzēt	Rīt mums [vajadzēs] agri celties.	vajadzēja, vajadzēt, vajadzēsim	A2	Завтра нам треба буде рано вставати.	Завтра нам нужно будет рано вставать.	We’ll have to get up early tomorrow.
+Vajadzēt	[Bērniem] vajag vairāk gulēt.	Bērni, Bērnus, Bērnu	A2	Дітям треба більше спати.	Детям нужно больше спать.	Children need more sleep.
+Vajadzēt	Cik daudz naudas [tev] vajag?	tu, tevi, tavs	A2	Скільки грошей тобі треба?	Сколько денег тебе нужно?	How much money do you need?
+Drīkstēt	Vai es [drīkstu] ienākt?	drīksti, drīkst, drīkstam	A2	Можна увійти?	Можно войти?	May I come in?
+Drīkstēt	Šeit [nedrīkst] smēķēt.	nav drīkst, nedrīkstēt, drīkst	A2	Тут не можна палити.	Здесь нельзя курить.	Smoking is not allowed here.
+Drīkstēt	Vai šeit [drīkst] fotografēt?	drīkstēt, nav drīkst, ir drīkst	A2	Тут можна фотографувати?	Здесь можно фотографировать?	Is it allowed to take photos here?
+Drīkstēt	Vai [drīkstu] jums ko pajautāt?	drīkstēt, drīksti, drīkstat	A2	Можна вас дещо запитати?	Можно вас кое о чём спросить?	May I ask you something?
+Drīkstēt	Vai [drīkst] uzlaikot šīs bikses?	drīkstēt, ir drīkst, nav drīkst	A2	Можна приміряти ці штани?	Можно примерить эти брюки?	May I try on these pants?
+Drīkstēt	Vai mēs [drīkstam] šeit sēdēt?	drīkstu, drīkst, drīkstat	A2	Нам можна тут посидіти?	Нам можно здесь посидеть?	May we sit here?
+Drīkstēt	Tu [nedrīksti] kavēties.	nedrīkstu, nedrīkst, nedrīkstam	A2	Тобі не можна запізнюватися.	Тебе нельзя опаздывать.	You mustn’t be late.
+Drīkstēt	Bērni [nedrīkst] spēlēties uz ceļa.	nedrīkstu, nedrīkstam, nav drīkst	A2	Дітям не можна гратися на дорозі.	Детям нельзя играть на дороге.	Children mustn’t play on the road.
+Drīkstēt	Muzejā [nedrīkst] skriet.	nedrīkstēt, nav drīkst, drīkst	A2	У музеї не можна бігати.	В музее нельзя бегать.	You mustn’t run in the museum.
+Drīkstēt	Vai es [drīkstu] paņemt šo krēslu?	drīksti, drīkst, drīkstam	A2	Мені можна взяти цей стілець?	Мне можно взять этот стул?	May I take this chair?
+Drīkstēt	Slimnieks vēl [nedrīkst] celties.	nedrīkstu, nedrīksti, nav drīkst	A2	Хворому ще не можна вставати.	Больному ещё нельзя вставать.	The patient isn’t allowed to get up yet.
+Drīkstēt	Jūs [drīkstat] lietot vārdnīcu.	drīkstu, drīkst, drīkstam	A2	Вам можна користуватися словником.	Вам можно пользоваться словарём.	You may use a dictionary.
+Drīkstēt	Agrāk šeit [drīkstēja] smēķēt.	drīkst, drīkstēt, drīkstēju	A2	Раніше тут можна було курити.	Раньше здесь можно было курить.	Smoking used to be allowed here.
+Drīkstēt	Mēs to [nedrīkstam] aizmirst.	nedrīkstu, nedrīkst, nedrīkstat	A2	Нам не можна цього забувати.	Нам нельзя этого забывать.	We mustn’t forget this.
+Divdabis -ošs	Mēs redzam [augošas] cenas.	augošs, augošu, augoši	B1	Ми бачимо зростання цін.	Мы видим растущие цены.	We see rising prices.
+Divdabis -ošs	Tas ir [satraucošs] signāls.	satraucoša, satraucot, satrauca	B1	Це тривожний сигнал.	Это тревожный сигнал.	It’s a worrying signal.
+Divdabis -ošs	[Strādājošie] vecāki saņem atbalstu.	Strādājoša, Strādājošais, Strādājošo	B1	Працюючі батьки отримують підтримку.	Работающие родители получают поддержку.	Working parents receive support.
+Divdabis -ošs	Šis darbs ir [radošs].	radoša, radošu, radot	B1	Ця робота творча.	Эта работа творческая.	This job is creative.
+Divdabis -ošs	Rezultāts ir [pārsteidzošs].	pārsteidzoša, pārsteidzošu, pārsteidzot	B1	Результат дивовижний.	Результат удивительный.	The result is surprising.
+Divdabis -ošs	Tā ir [aizraujoša] grāmata.	aizraujošs, aizraujošu, aizraujot	B1	Це захоплива книжка.	Это увлекательная книга.	It’s a gripping book.
+Divdabis -ošs	Brauciens bija [nogurdinošs].	nogurdinoša, nogurdinošu, nogurdinot	B1	Поїздка була виснажливою.	Поездка была утомительной.	The trip was tiring.
+Divdabis -ošs	Tas bija [izšķirošs] brīdis.	izšķiroša, izšķirošu, izšķirot	B2	Це був вирішальний момент.	Это был решающий момент.	It was a decisive moment.
+Divdabis -ošs	Ziņas bija [šokējošas].	šokējoši, šokējošs, šokējošu	B2	Новини шокували.	Новости были шокирующими.	The news was shocking.
+Divdabis -ošs	Rezultāti ir [iepriecinoši].	iepriecinošs, iepriecinoša, iepriecinošas	B2	Результати втішні.	Результаты радуют.	The results are encouraging.
+Divdabis -ošs	Mūzika ir [nomierinoša].	nomierinošs, nomierinošu, nomierinot	B2	Музика заспокійлива.	Музыка успокаивающая.	The music is soothing.
+Divdabis -ošs	Tas ir [motivējošs] piemērs.	motivējoša, motivējošu, motivējot	B2	Це мотиваційний приклад.	Это мотивирующий пример.	It’s a motivating example.
+Divdabis -ošs	Viņai ir [apburošs] smaids.	apburoša, apburošu, apburot	B2	Вона має чарівну усмішку.	У неё очаровательная улыбка.	She has a charming smile.
+Divdabis -ošs	Viņa nomierināja [raudošo] bērnu.	raudošais, raudošajam, raudošā	A2	Вона заспокоїла дитину, яка плакала.	Она успокоила плачущего ребёнка.	She calmed the crying child.
+Divdabis -is, -usi	Uz zemes ir [kritušas] lapas.	kritis, kritusi, krītot	B1	На землі опале листя.	На земле опавшие листья.	There are fallen leaves on the ground.
+Divdabis -is, -usi	[Nogurušie] tūristi atpūtās.	Nogurusi, Nogurušais, Nogurušās	B1	Утомлені туристи відпочивали.	Уставшие туристы отдыхали.	The tired tourists were resting.
+Divdabis -is, -usi	Mēs jau esam [paēduši].	paēdis, paēdusi, paēst	B1	Ми вже поїли.	Мы уже поели.	We have already eaten.
+Divdabis -is, -usi	Situācija ir [mainījusies].	mainījies, mainīties, mainījušies	A2	Ситуація змінилася.	Ситуация изменилась.	The situation has changed.
+Divdabis -is, -usi	Bērni ir [izsalkuši].	izsalcis, izsalkusi, izsalkt	A2	Діти голодні.	Дети голодные.	The children are hungry.
+Divdabis -is, -usi	Vidējā alga ir [pieaugusi].	pieaudzis, pieaugt, pieauguši	B1	Середня зарплата зросла.	Средняя зарплата выросла.	The average salary has increased.
+Divdabis -is, -usi	Darba apstākļi ir [uzlabojušies].	uzlabojies, uzlabojusies, uzlaboties	B2	Умови праці покращилися.	Условия труда улучшились.	Working conditions have improved.
+Divdabis -is, -usi	Programmatūra ir [novecojusi].	novecojis, novecojuši, novecot	B2	Програмне забезпечення застаріло.	Программное обеспечение устарело.	The software is outdated.
+Divdabis -is, -usi	Ir [radusies] tehniska problēma.	radies, radušies, rasties	B2	Виникла технічна проблема.	Возникла техническая проблема.	A technical problem has come up.
+Divdabis -is, -usi	Mobilie dati ir [beigušies].	beidzies, beigusies, beigties	B2	Мобільний інтернет закінчився.	Мобильный интернет закончился.	I’ve run out of mobile data.
+Divdabis -is, -usi	Mēs sen neesam [tikušies].	ticies, tikusies, tikties	A2	Ми давно не бачилися.	Мы давно не виделись.	We haven’t seen each other for a long time.
+Divdabis -is, -usi	Uz grīdas bija [saplīsusi] krūze.	saplīsis, saplīsuši, saplīst	B1	На підлозі була розбита чашка.	На полу была разбитая кружка.	There was a broken mug on the floor.
+Divdabis -is, -usi	Viņš atnāca mājās [nosalis].	nosalusi, nosaluši, nosalt	A2	Він прийшов додому змерзлий.	Он пришёл домой замёрзшим.	He came home freezing.
+Divdabis -is, -usi	Viņa atgriezās [nogurusi].	noguris, noguruši, nogurt	A2	Вона повернулася втомлена.	Она вернулась уставшей.	She came back tired.
+Divdabis -ams, -āms	No torņa ir [redzama] jūra.	redzams, redzamu, redzot	B2	З вежі видно море.	С башни видно море.	You can see the sea from the tower.
+Divdabis -ams, -āms	Tas ir [saprotams].	saprotama, saprotamu, saprotot	B2	Це зрозуміло.	Это понятно.	It’s understandable.
+Divdabis -ams, -āms	Rokraksts nav [lasāms].	lasāma, lasīt, lasot	B2	Почерк неможливо прочитати.	Почерк невозможно прочитать.	The handwriting is impossible to read.
+Divdabis -ams, -āms	Autobuss nav īpaši [uzticams].	uzticama, uzticamu, uzticot	B1	Автобус не дуже надійний.	Автобус не очень надёжный.	The bus isn’t very reliable.
+Divdabis -ams, -āms	Atbilde ir [acīmredzama].	acīmredzams, acīmredzamu, acīmredzami	B2	Відповідь очевидна.	Ответ очевиден.	The answer is obvious.
+Divdabis -ams, -āms	Prece nav [pieejama].	pieejams, pieejamu, pieejami	B1	Товар недоступний.	Товар недоступен.	The item isn’t available.
+Divdabis -ams, -āms	Ir [redzami] uzlabojumi.	redzams, redzama, redzamas	B1	Видно поліпшення.	Видны улучшения.	There are visible improvements.
+Divdabis -ams, -āms	Viņš ir [pazīstams] sabiedrisks darbinieks.	pazīstama, pazīstamu, pazīstot	B2	Він відомий громадський діяч.	Он известный общественный деятель.	He is a well-known public figure.
+Divdabis -ams, -āms	Šodien [gaidāmi] nokrišņi.	gaidāms, gaidāma, gaidāmas	B2	Сьогодні очікуються опади.	Сегодня ожидаются осадки.	Precipitation is expected today.
+Divdabis -ams, -āms	Vardarbība nav [pieļaujama].	pieļaujams, pieļaujamu, pieļaujot	C1	Насильство неприпустиме.	Насилие недопустимо.	Violence is unacceptable.
+Divdabis -ams, -āms	Tas ir [neticams] stāsts.	neticama, neticamu, neticot	C1	Це неймовірна історія.	Это невероятная история.	It’s an incredible story.
+Divdabis -ams, -āms	Tas ir [steidzams] jautājums.	steidzama, steidzamu, steidzot	C1	Це термінове питання.	Это срочный вопрос.	It’s an urgent question.
+Divdabis -ams, -āms	Šis ūdens nav [dzerams].	dzerama, dzeramu, dzerot	B1	Цю воду не можна пити.	Эту воду нельзя пить.	This water isn’t safe to drink.
+Divdabis -ams, -āms	Vai šīs sēnes ir [ēdamas]?	ēdami, ēdama, ēdams	B1	Ці гриби їстівні?	Эти грибы съедобные?	Are these mushrooms edible?
+Divdabis -dams, -dama	Viņš gāja pa ielu, [dziedādams].	dziedādama, dziedādami, dziedāt	B2	Він ішов вулицею, співаючи.	Он шёл по улице, напевая.	He was walking down the street, singing.
+Divdabis -dams, -dama	Viņa atbildēja, [smaidīdama].	smaidīdams, smaidīdami, smaida	B2	Вона відповіла, усміхаючись.	Она ответила, улыбаясь.	She answered, smiling.
+Divdabis -dams, -dama	Bērni skrēja, [smiedamies].	smiedamās, smejas, smieties	B2	Діти бігли, сміючись.	Дети бежали, смеясь.	The children ran, laughing.
+Divdabis -dams, -dama	Viņš ēda, [skatīdamies] televizoru.	skatīdamās, skatās, skatīties	B1	Він їв, дивлячись телевізор.	Он ел, глядя в телевизор.	He ate while watching TV.
+Divdabis -dams, -dama	Viņa stāvēja, [gaidīdama] autobusu.	gaidīdams, gaidīdami, gaidīt	B1	Вона стояла, чекаючи на автобус.	Она стояла, ожидая автобус.	She stood waiting for the bus.
+Divdabis -dams, -dama	[Lasīdams] avīzi, viņš dzēra kafiju.	Lasīdama, Lasīdami, Lasīt	B1	Читаючи газету, він пив каву.	Читая газету, он пил кофе.	Reading the newspaper, he drank coffee.
+Divdabis -dams, -dama	[Strādādama] Rīgā, viņa iemācījās latviešu valodu.	Strādādams, Strādādami, Strādāt	B2	Працюючи в Ризі, вона вивчила латиську мову.	Работая в Риге, она выучила латышский язык.	While working in Riga, she learned Latvian.
+Divdabis -dams, -dama	Viņi sēdēja pie galda, [runādami] par darbu.	runādams, runādama, runāt	B2	Вони сиділи за столом, розмовляючи про роботу.	Они сидели за столом, разговаривая о работе.	They sat at the table talking about work.
+Divdabis -dams, -dama	Meitenes gāja mājās, [smiedamās].	smiedamies, smejas, smieties	B1	Дівчата йшли додому, сміючись.	Девочки шли домой, смеясь.	The girls walked home laughing.
+Divdabis -dams, -dama	Viņš klausījās, neko [neteikdams].	neteikdama, neteikdami, neteikt	B1	Він слухав, нічого не кажучи.	Он слушал, ничего не говоря.	He listened without saying anything.
+Divdabis -dams, -dama	Māte dziedāja, [šūpodama] bērnu.	šūpodams, šūpodami, šūpot	B1	Мати співала, гойдаючи дитину.	Мать пела, качая ребёнка.	The mother sang while rocking her baby.
+Divdabis -dams, -dama	[Zinādams] ceļu, viņš nesteidzās.	Zinādama, Zinādami, Zināt	B1	Знаючи дорогу, він не поспішав.	Зная дорогу, он не спешил.	Knowing the way, he didn’t hurry.
+Divdabis -dams, -dama	Viņa gāja, [turēdama] bērnu pie rokas.	turēdams, turēdami, turēt	B2	Вона йшла, тримаючи дитину за руку.	Она шла, держа ребёнка за руку.	She walked holding the child by the hand.
+Divdabis -ot	Mēs iemācījāmies valodu, [runājot] ar kaimiņiem.	runāt, runā, runājam	C1	Ми вивчили мову, розмовляючи із сусідами.	Мы выучили язык, разговаривая с соседями.	We learned the language by talking to our neighbors.
+Divdabis -ot	[Izejot] aizveriet durvis.	Iziet, Izgāja, Izejam	C1	Виходячи, зачиніть двері.	Выходя, закройте дверь.	Close the door when you leave.
+Divdabis -ot	[Ierodoties] viesnīcā, uzrādiet pasi.	Ierasties, Ieradās, Ierodas	C1	Після прибуття до готелю пред’явіть паспорт.	По прибытии в отель предъявите паспорт.	On arrival at the hotel, show your passport.
+Divdabis -ot	[Neskatoties] uz lietu, mēs devāmies ceļā.	Neskatīties, Neskatās, Neskatāmies	B2	Незважаючи на дощ, ми вирушили в дорогу.	Несмотря на дождь, мы отправились в путь.	Despite the rain, we set off.
+Divdabis -ot	[Pateicoties] jums, viss izdevās.	Pateikties, Pateicas, Pateicos	B2	Завдяки вам усе вдалося.	Благодаря вам всё удалось.	Thanks to you, everything worked out.
+Divdabis -ot	[Salīdzinot] ar pērno gadu, cenas pieauga.	Salīdzināt, Salīdzina, Salīdzinām	C1	Порівняно з минулим роком ціни зросли.	По сравнению с прошлым годом цены выросли.	Compared with last year, prices have gone up.
+Divdabis -ot	Viņi sāka, [negaidot] pārējos.	negaidīt, negaida, negaidām	C1	Вони почали, не чекаючи на інших.	Они начали, не дожидаясь остальных.	They started without waiting for the others.
+Divdabis -ot	[Nekavējoties] zvaniet ārstam.	Nekavēties, Nekavējas, Nekavējamies	B2	Негайно телефонуйте лікареві.	Немедленно звоните врачу.	Call a doctor immediately.
+Divdabis -ot	[Ejot] mājās, mēs satikām draugus.	Iet, Ejam, Ejiet	B2	Ідучи додому, ми зустріли друзів.	По дороге домой мы встретили друзей.	Walking home, we met some friends.
+Divdabis -ot	[Braucot] ar mašīnu, jāpiesprādzējas.	Braukt, Brauc, Braucam	B2	Їдучи машиною, треба пристібатися.	В машине нужно пристёгиваться.	When travelling by car, you must buckle up.
+Divdabis -ot	[Pērkot] divas biļetes, trešā ir bez maksas.	Pirkt, Pērk, Pērkam	C1	Купуючи два квитки, третій отримуєш безкоштовно.	При покупке двух билетов третий бесплатно.	When you buy two tickets, the third one is free.
+Divdabis -ot	Viņš aizmiga, [klausoties] mūziku.	klausīties, klausās, klausos	B2	Він заснув, слухаючи музику.	Он заснул, слушая музыку.	He fell asleep listening to music.
+Divdabis -ot	[Dzīvojot] laukos, var redzēt daudz zvaigžņu.	Dzīvot, Dzīvo, Dzīvojam	C1	Живучи в селі, можна бачити багато зірок.	Живя в деревне, можно видеть много звёзд.	Living in the country, you can see lots of stars.
+Divdabis -ot	[Lasot] grāmatas, uzzini daudz jauna.	Lasīt, Lasa, Lasām	B2	Читаючи книжки, дізнаєшся багато нового.	Читая книги, узнаёшь много нового.	By reading books, you learn a lot of new things.
+Ciešamā kārta ar tikt	Tilts [tiek] remontēts.	tieku, tiekam, tikt	B2	Міст ремонтують.	Мост ремонтируется.	The bridge is being repaired.
+Ciešamā kārta ar tikt	Muzejs [tika] atvērts 1920. gadā.	tiek, tiks, tikt	B2	Музей відкрили 1920 року.	Музей был открыт в 1920 году.	The museum was opened in 1920.
+Ciešamā kārta ar tikt	Rezultāti [tiks] paziņoti rīt.	tika, tikt, tikām	B2	Результати оголосять завтра.	Результаты объявят завтра.	The results will be announced tomorrow.
+Ciešamā kārta ar tikt	Māja tika [uzcelta] 1990. gadā.	uzcelts, uzcelti, uzcelt	B2	Будинок збудували 1990 року.	Дом построили в 1990 году.	The house was built in 1990.
+Ciešamā kārta ar tikt	Avīze [tiek] izdota katru dienu.	tiekat, tikt, tiekam	B2	Газета виходить щодня.	Газета выходит каждый день.	The newspaper is published every day.
+Ciešamā kārta ar tikt	Sapulce [tika] atlikta.	tikām, tikt, tiku	B2	Нараду перенесли.	Совещание перенесли.	The meeting was postponed.
+Ciešamā kārta ar tikt	Pieteikums tika [noraidīts].	noraidīta, noraidīt, noraidīti	B1	Заяву відхилили.	Заявление отклонили.	The application was rejected.
+Ciešamā kārta ar tikt	Darba samaksa tiek [izmaksāta] reizi mēnesī.	izmaksāts, izmaksāti, izmaksāt	B2	Оплата праці виплачується раз на місяць.	Оплата труда выплачивается раз в месяц.	Wages are paid once a month.
+Ciešamā kārta ar tikt	Projekts tika [īstenots] laikā.	īstenota, īstenoti, īstenot	B2	Проєкт було реалізовано вчасно.	Проект был реализован вовремя.	The project was carried out on time.
+Ciešamā kārta ar tikt	Lietus dēļ koncerts tika [atcelts].	atcelta, atcelti, atcelt	B2	Через дощ концерт скасували.	Из-за дождя концерт отменили.	The concert was canceled because of the rain.
+Ciešamā kārta ar tikt	Savienojums [tika] pārtraukts.	tikt, tiku, tikāt	B2	З’єднання перервалося.	Соединение прервалось.	The connection was cut off.
+Ciešamā kārta ar tikt	Atļauja tika [anulēta].	anulēts, anulēti, anulēt	B2	Дозвіл анулювали.	Разрешение аннулировали.	The permit was canceled.
+Ciešamā kārta ar tikt	Tika [izveidota] jauna štata vieta.	izveidots, izveidoti, izveidot	C1	Було створено нову штатну посаду.	Была создана новая штатная должность.	A new staff position was created.
+Ciešamā kārta ar tikt	Pēdējais eksemplārs tika [pārdots].	pārdota, pārdoti, pārdot	C1	Останній примірник продали.	Последний экземпляр был продан.	The last copy was sold.
+Ciešamā kārta ar tikt	Dokumenti tika [iesniegti] novēloti.	iesniegts, iesniegtas, iesniegt	C1	Документи подали із запізненням.	Документы были поданы с опозданием.	The documents were submitted late.
+Ciešamā kārta ar tikt	Šeit [tiek] būvēta jauna skola.	tieku, tiekam, tikt	B1	Тут будують нову школу.	Здесь строят новую школу.	A new school is being built here.
+Ciešamā kārta ar tikt	Vēstule tika [nosūtīta] vakar.	nosūtīts, nosūtīti, nosūtīt	B1	Лист надіслали вчора.	Письмо отправили вчера.	The letter was sent yesterday.
+Ciešamā kārta ar tikt	Biļetes [tiks] pārdotas pie ieejas.	tikšu, tikt, tiksim	B1	Квитки продаватимуть біля входу.	Билеты будут продавать у входа.	Tickets will be sold at the entrance.
+Ciešamā kārta ar tikt	Šī grāmata tika [uzrakstīta] pirms simt gadiem.	uzrakstīts, uzrakstīti, uzrakstīt	B2	Цю книжку написали сто років тому.	Эту книгу написали сто лет назад.	This book was written a hundred years ago.
+Ciešamā kārta ar tikt	Veikals tiks [atvērts] pirmdien.	atvērta, atvērti, atvērt	B1	Магазин відкриють у понеділок.	Магазин откроют в понедельник.	The store will be opened on Monday.
+Ciešamā kārta ar tikt	Ēdiens [tiek] gatavots uz vietas.	tiekat, tikt, tiekam	B1	Їжу готують на місці.	Еду готовят на месте.	The food is cooked on site.
+Ciešamā kārta ar tikt	Zaglis tika [aizturēts] tajā pašā dienā.	aizturēta, aizturēti, aizturēt	B2	Злодія затримали того самого дня.	Вора задержали в тот же день.	The thief was caught the same day.
+Ciešamā kārta ar tikt	Visi viesi tika [uzaicināti].	uzaicināts, uzaicinātas, uzaicināt	B1	Усіх гостей запросили.	Всех гостей пригласили.	All the guests were invited.
+Ciešamā kārta ar tikt	Ielas [tiek] tīrītas katru nakti.	tieku, tikt, tiekat	B1	Вулиці прибирають щоночі.	Улицы убирают каждую ночь.	The streets are cleaned every night.
+Ciešamā kārta ar tikt	Līgums tiks [parakstīts] nākamnedēļ.	parakstīta, parakstīti, parakstīt	B1	Договір підпишуть наступного тижня.	Договор подпишут на следующей неделе.	The contract will be signed next week.
+Ciešamā kārta ar tikt	Šajā rūpnīcā [tiek] ražotas mēbeles.	tiekam, tikt, tieku	B1	На цій фабриці виробляють меблі.	На этой фабрике производят мебель.	Furniture is made in this factory.
+Ciešamā kārta ar būt	Veikals [ir] slēgts.	esi, esat, būt	B2	Крамниця зачинена.	Магазин закрыт.	The store is closed.
+Ciešamā kārta ar būt	Biļetes [bija] izpārdotas.	būs, būt, esam	B2	Квитки були розпродані.	Билеты были распроданы.	The tickets were sold out.
+Ciešamā kārta ar būt	Darbs [būs] pabeigts rīt.	bija, būt, būšu	B2	Робота буде закінчена завтра.	Работа будет закончена завтра.	The work will be finished tomorrow.
+Ciešamā kārta ar būt	Durvis ir [aizvērtas].	aizvērts, aizvērta, aizvērt	B2	Двері зачинені.	Дверь закрыта.	The door is closed.
+Ciešamā kārta ar būt	Logs ir [atvērts].	atvērta, atvērti, atvērt	B2	Вікно відчинене.	Окно открыто.	The window is open.
+Ciešamā kārta ar būt	Veikals ir [atvērts] līdz deviņiem.	atvērta, atvērti, atvērt	B1	Магазин відчинений до дев’ятої.	Магазин открыт до девяти.	The store is open until nine.
+Ciešamā kārta ar būt	Birojs svētdien ir [slēgts].	slēgta, slēgti, slēgt	B1	У неділю офіс зачинений.	В воскресенье офис закрыт.	The office is closed on Sunday.
+Ciešamā kārta ar būt	Banka ir [slēgta].	slēgts, slēgti, slēgt	B1	Банк зачинений.	Банк закрыт.	The bank is closed.
+Ciešamā kārta ar būt	Muzejs [ir] slēgts pirmdienās.	esi, esat, būt	B1	Музей зачинений щопонеділка.	Музей закрыт по понедельникам.	The museum is closed on Mondays.
+Ciešamā kārta ar būt	Poliklīnika ir [atvērta] līdz astoņiem.	atvērts, atvērti, atvērt	B1	Поліклініка відчинена до восьмої.	Поликлиника открыта до восьми.	The clinic is open until eight.
+Ciešamā kārta ar būt	Sporta zāle [ir] atvērta visu nakti.	esam, esat, būt	B1	Спортзал відчинений усю ніч.	Спортзал открыт всю ночь.	The gym is open all night.
+Ciešamā kārta ar būt	Šī prece ir [izpārdota].	izpārdots, izpārdoti, izpārdot	B1	Цей товар розпроданий.	Этот товар распродан.	This item is sold out.
+Ciešamā kārta ar būt	Smēķēt ir [aizliegts].	aizliegta, aizliegti, aizliegt	B1	Палити заборонено.	Курить запрещено.	Smoking is forbidden.
+Ciešamā kārta ar būt	Puse kūkas jau ir [apēsta].	apēsts, apēsti, apēst	B1	Половину торта вже з’їдено.	Половина торта уже съедена.	Half of the cake has already been eaten.
+Ciešamā kārta ar būt	Šī nauda ir [viltota].	viltots, viltoti, viltot	B1	Ці гроші підроблені.	Эти деньги поддельные.	This money is fake.
+Ciešamā kārta ar būt	Maksājums ir [saņemts].	saņemta, saņemti, saņemt	B1	Платіж отримано.	Платёж получен.	The payment has been received.
+Ciešamā kārta ar būt	Diskriminācija ir [aizliegta].	aizliegts, aizliegti, aizliegt	B1	Дискримінація заборонена.	Дискриминация запрещена.	Discrimination is prohibited.
+Ciešamā kārta ar būt	Uzņēmuma teritorija ir [apsargāta].	apsargāts, apsargāti, apsargāt	B1	Територія підприємства охороняється.	Территория предприятия охраняется.	The company’s grounds are guarded.
+Ciešamā kārta ar būt	Klients ir [apmierināts].	apmierināta, apmierināti, apmierināt	B1	Клієнт задоволений.	Клиент доволен.	The customer is satisfied.
+Ciešamā kārta ar būt	Visi bija [pārsteigti].	pārsteigts, pārsteigta, pārsteigt	B1	Усі були здивовані.	Все были удивлены.	Everyone was surprised.
+Ciešamā kārta ar būt	Vakariņas jau [ir] pagatavotas.	esi, esam, būt	B1	Вечерю вже приготовано.	Ужин уже приготовлен.	Dinner has already been cooked.
+Ciešamā kārta ar būt	Līdz rītam viss [būs] izdarīts.	būšu, būt, būsim	B1	До ранку все буде зроблено.	К утру всё будет сделано.	Everything will be done by morning.
+Ciešamā kārta ar būt	Vakar ceļš [bija] slēgts.	biju, būt, bijām	B1	Учора дорога була закрита.	Вчера дорога была закрыта.	The road was closed yesterday.
+Ciešamā kārta ar būt	Galds jau ir [uzklāts].	uzklāta, uzklāti, uzklāt	B1	Стіл уже накрито.	Стол уже накрыт.	The table is already set.
+Ciešamā kārta ar būt	Visas vietas ir [aizņemtas].	aizņemti, aizņemta, aizņemt	B1	Усі місця зайняті.	Все места заняты.	All the seats are taken.
+Ciešamā kārta ar būt	Trauki jau ir [nomazgāti].	nomazgātas, nomazgāts, nomazgāt	B1	Посуд уже помито.	Посуда уже помыта.	The dishes are already washed.
+Palīgteikumi ar ka, lai	Mēs zinām, [ka] tas ir grūti.	lai, kas, kurš	B1	Ми знаємо, що це важко.	Мы знаем, что это трудно.	We know that it’s difficult.
+Palīgteikumi ar ka, lai	Viņš strādā, [lai] nopelnītu naudu.	ka, kas, jo	B1	Він працює, щоб заробити гроші.	Он работает, чтобы заработать деньги.	He works to earn money.
+Palīgteikumi ar ka, lai	Pasaki, [lai] viņa piezvana.	kas, jo, kurš	B1	Скажи, щоб вона зателефонувала.	Скажи, чтобы она позвонила.	Tell her to call.
+Palīgteikumi ar ka, lai	Ceru, [ka] rīt būs saulains.	lai, kas, kurš	A2	Сподіваюся, завтра буде сонячно.	Надеюсь, завтра будет солнечно.	I hope it will be sunny tomorrow.
+Palīgteikumi ar ka, lai	Es zinu, [ka] viņš ir mājās.	lai, kas, kurš	A2	Я знаю, що він удома.	Я знаю, что он дома.	I know that he is at home.
+Palīgteikumi ar ka, lai	Mēs ticam, [ka] viss būs labi.	lai, kas, kurš	B1	Ми віримо, що все буде добре.	Мы верим, что всё будет хорошо.	We believe that everything will be fine.
+Palīgteikumi ar ka, lai	Viņš apgalvo, [ka] ir nevainīgs.	lai, vai, kurš	B1	Він стверджує, що невинний.	Он утверждает, что невиновен.	He claims that he is innocent.
+Palīgteikumi ar ka, lai	Jauns pētījums rāda, [ka] miegs ir svarīgs.	lai, kas, vai	B1	Нове дослідження показує, що сон важливий.	Новое исследование показывает, что сон важен.	A new study shows that sleep is important.
+Palīgteikumi ar ka, lai	Statistika rāda, [ka] cenas aug.	lai, kas, jo	B1	Статистика показує, що ціни зростають.	Статистика показывает, что цены растут.	Statistics show that prices are rising.
+Palīgteikumi ar ka, lai	Iedomājies, [ka] tu esi jūras krastā.	lai, jo, bet	B1	Уяви, що ти на березі моря.	Представь, что ты на берегу моря.	Imagine that you are at the seaside.
+Palīgteikumi ar ka, lai	Man liekas, [ka] līs.	lai, kas, kad	A2	Мені здається, буде дощ.	Мне кажется, будет дождь.	It seems to me that it will rain.
+Palīgteikumi ar ka, lai	Mēs mācāmies, [lai] runātu latviski.	ka, kas, jo	A2	Ми вчимося, щоб говорити латиською.	Мы учимся, чтобы говорить по-латышски.	We’re studying so that we can speak Latvian.
+Palīgteikumi ar ka, lai	Mēs piecēlāmies agri, [lai] nenokavētu vilcienu.	ka, jo, kas	B1	Ми встали рано, щоб не спізнитися на потяг.	Мы встали рано, чтобы не опоздать на поезд.	We got up early so as not to miss the train.
+Palīgteikumi ar ka, lai	Runā skaļāk, [lai] visi dzird.	ka, kas, kurš	B1	Говори голосніше, щоб усі чули.	Говори громче, чтобы все слышали.	Speak up so everyone can hear.
+Palīgteikumi ar ka, lai	Viņa gribēja, [lai] mēs paliekam.	ka, kas, jo	B1	Вона хотіла, щоб ми залишилися.	Она хотела, чтобы мы остались.	She wanted us to stay.
+Palīgteikumi ar ka, lai	Atver logu, [lai] istabā būtu svaigs gaiss.	ka, kas, kurš	B1	Відчини вікно, щоб у кімнаті було свіже повітря.	Открой окно, чтобы в комнате был свежий воздух.	Open the window so that there is fresh air in the room.
+Palīgteikumi ar ka, lai	Paldies, [ka] atnācāt!	lai, kas, kurš	A2	Дякую, що прийшли!	Спасибо, что пришли!	Thank you for coming!
+Palīgteikumi ar ka, lai	Man žēl, [ka] tu aizbrauc.	lai, kas, kurš	B1	Мені шкода, що ти їдеш.	Мне жаль, что ты уезжаешь.	I’m sorry you’re leaving.
+Palīgteikumi ar kas, kurš	Tā ir grāmata, [kuru] es lasu.	kura, kurš, kas	B1	Це книжка, яку я читаю.	Это книга, которую я читаю.	It’s the book that I’m reading.
+Palīgteikumi ar kas, kurš	Pazīstu cilvēku, [kas] tur strādā.	ko, ka, kam	B1	Я знаю людину, яка там працює.	Я знаю человека, который там работает.	I know a person who works there.
+Palīgteikumi ar kas, kurš	Pilsēta, [kurā] mēs dzīvojam, ir maza.	kura, kuru, kas	B1	Місто, у якому ми живемо, маленьке.	Город, в котором мы живём, маленький.	The city that we live in is small.
+Palīgteikumi ar kas, kurš	Mini, [kas] tas ir!	ko, kam, ka	B1	Вгадай, що це!	Угадай, что это!	Guess what it is!
+Palīgteikumi ar kas, kurš	Algoritms izvēlas, [ko] mēs redzam.	kas, kam, kurš	B2	Алгоритм обирає, що ми бачимо.	Алгоритм выбирает, что мы видим.	The algorithm chooses what we see.
+Palīgteikumi ar kas, kurš	Cilvēks, [kurš] zvanīja, ir mans kolēģis.	kuru, kuram, kura	B1	Людина, яка телефонувала, — мій колега.	Человек, который звонил, — мой коллега.	The man who called is my colleague.
+Palīgteikumi ar kas, kurš	Sieviete, [kura] stāv pie loga, ir ārste.	kurš, kuru, kurai	B1	Жінка, яка стоїть біля вікна, — лікарка.	Женщина, которая стоит у окна, — врач.	The woman who is standing by the window is a doctor.
+Palīgteikumi ar kas, kurš	Tas ir draugs, [kuram] mēs palīdzējām.	kurš, kuru, kura	B1	Це друг, якому ми допомогли.	Это друг, которому мы помогли.	This is the friend we helped.
+Palīgteikumi ar kas, kurš	Viesnīca, [kurā] mēs dzīvojām, bija lēta.	kura, kuru, kurai	B1	Готель, у якому ми жили, був дешевий.	Гостиница, в которой мы жили, была дешёвой.	The hotel where we stayed was cheap.
+Palīgteikumi ar kas, kurš	Šī ir filma, par [kuru] visi runā.	kura, kurš, kurai	B1	Це фільм, про який усі говорять.	Это фильм, о котором все говорят.	This is the film everyone is talking about.
+Palīgteikumi ar kas, kurš	Bērni, [kuri] spēlējas pagalmā, ir mūsu kaimiņi.	kurš, kuras, kuru	B1	Діти, які граються у дворі, — наші сусіди.	Дети, которые играют во дворе, — наши соседи.	The children who are playing in the yard are our neighbors.
+Palīgteikumi ar kas, kurš	Grāmatas, [kuras] tu meklē, ir plauktā.	kuri, kura, kurai	B1	Книжки, які ти шукаєш, на полиці.	Книги, которые ты ищешь, на полке.	The books you are looking for are on the shelf.
+Palīgteikumi ar kas, kurš	Dari to, [kas] tev patīk.	ko, kam, kurš	B1	Роби те, що тобі подобається.	Делай то, что тебе нравится.	Do what you like.
+Palīgteikumi ar kas, kurš	Viss, [ko] viņš teica, ir patiesība.	kas, kam, ka	B1	Усе, що він сказав, — правда.	Всё, что он сказал, — правда.	Everything he said is true.
+Palīgteikumi ar kas, kurš	Pajautā, [kurš] ir pēdējais rindā.	kuru, kuram, kam	B1	Запитай, хто останній у черзі.	Спроси, кто последний в очереди.	Ask who is last in line.
+Palīgteikumi ar ja, kad	[Ja] būs silts, iesim peldēties.	Lai, Ka, Vai	B1	Якщо буде тепло, підемо купатися.	Если будет тепло, пойдём купаться.	If it’s warm, we’ll go swimming.
+Palīgteikumi ar ja, kad	[Ja] mums būtu laiks, mēs palīdzētu.	Ka, Vai, Bet	B1	Якби в нас був час, ми допомогли б.	Если бы у нас было время, мы бы помогли.	If we had time, we would help.
+Palīgteikumi ar ja, kad	[Kad] atbrauksi, piezvani.	Ka, Lai, Vai	B1	Коли приїдеш, зателефонуй.	Когда приедешь, позвони.	When you arrive, call me.
+Palīgteikumi ar ja, kad	[Ja] gribi, nāc līdzi.	Ka, Lai, Bet	A2	Якщо хочеш, ходімо з нами.	Если хочешь, пойдём с нами.	If you want, come along.
+Palīgteikumi ar ja, kad	Mēs atbrauksim, [ja] vien nelīs.	ka, lai, vai	B1	Ми приїдемо, якщо тільки не буде дощу.	Мы приедем, если только не будет дождя.	We’ll come unless it rains.
+Palīgteikumi ar ja, kad	[Kad] bērni guļ, mājās ir kluss.	Ka, Lai, Vai	B1	Коли діти сплять, удома тихо.	Когда дети спят, дома тихо.	When the children are asleep, the house is quiet.
+Palīgteikumi ar ja, kad	[Ja] tev ir laiks, palīdzi man.	Ka, Lai, Bet	B1	Якщо маєш час, допоможи мені.	Если у тебя есть время, помоги мне.	If you have time, help me.
+Palīgteikumi ar ja, kad	Es tev pateikšu, [kad] zināšu.	lai, kas, kurš	B1	Я скажу тобі, коли знатиму.	Я скажу тебе, когда буду знать.	I’ll tell you when I know.
+Palīgteikumi ar ja, kad	[Ja] rīt līs, paliksim mājās.	Ka, Vai, Bet	B1	Якщо завтра буде дощ, залишимося вдома.	Если завтра будет дождь, останемся дома.	If it rains tomorrow, we’ll stay home.
+Palīgteikumi ar ja, kad	[Ja] mēs dzīvotu Rīgā, mēs tiktos biežāk.	Ka, Vai, Bet	B1	Якби ми жили в Ризі, ми б частіше бачилися.	Если бы мы жили в Риге, мы бы чаще виделись.	If we lived in Riga, we would meet more often.
+Palīgteikumi ar ja, kad	[Kad] pabeigsi darbu, iesim pastaigāties.	Ka, Lai, Vai	B1	Коли закінчиш роботу, підемо гуляти.	Когда закончишь работу, пойдём гулять.	When you finish work, we’ll go for a walk.
+Palīgteikumi ar ja, kad	Zvani, [ja] kaut ko vajag.	ka, lai, kas	B1	Телефонуй, якщо щось потрібно.	Звони, если что-то нужно.	Call if you need anything.
+Palīgteikumi ar ja, kad	Mēs vakariņojām, [kad] pienāca ziņa.	ka, lai, vai	B1	Ми вечеряли, коли прийшло повідомлення.	Мы ужинали, когда пришло сообщение.	We were having dinner when the message came.
+Palīgteikumi ar ja, kad	[Kad] līst, mēs braucam ar autobusu.	Ka, Vai, Bet	B1	Коли йде дощ, ми їздимо автобусом.	Когда идёт дождь, мы ездим на автобусе.	When it rains, we take the bus.
+Palīgteikumi ar ja, kad	[Ja] neiesi ātrāk, mēs nokavēsim.	Ka, Vai, Bet	B1	Якщо не підеш швидше, ми спізнимося.	Если не пойдёшь быстрее, мы опоздаем.	If you don’t walk faster, we’ll be late.
+Vārdu kārtība	Es [dzeru] kafiju katru rītu.	dzert, dzer, dzeram	B1	Я п’ю каву щоранку.	Я пью кофе каждое утро.	I drink coffee every morning.
+Vārdu kārtība	Šo māju uzcēla [mans vectēvs].	manu vectēvu, manam vectēvam, mana vectēva	B1	Цей будинок збудував мій дідусь.	Этот дом построил мой дедушка.	This house was built by my grandfather.
+Vārdu kārtība	Rīt mēs [brauksim] uz jūru.	braucām, brauksiet, braukt	B1	Завтра ми поїдемо на море.	Завтра мы поедем на море.	Tomorrow we will go to the sea.
+Vārdu kārtība	[Grāmatu] lasa Anna.	Grāmata, Grāmatai, Grāmatā	A2	Книжку читає Анна.	Книгу читает Анна.	It is Anna who is reading the book.
+Vārdu kārtība	Šo dziesmu dzied [visi].	visus, visiem, visu	A2	Цю пісню співають усі.	Эту песню поют все.	Everyone sings this song.
+Vārdu kārtība	Vakar man piezvanīja [draugs].	draugu, draugam, drauga	A2	Учора мені зателефонував друг.	Вчера мне позвонил друг.	A friend called me yesterday.
+Vārdu kārtība	[Man] patīk šī pilsēta.	Es, Mani, Mans	A2	Мені подобається це місто.	Мне нравится этот город.	I like this city.
+Vārdu kārtība	Uz galda stāv [vāze].	vāzi, vāzei, vāzē	A2	На столі стоїть ваза.	На столе стоит ваза.	There is a vase on the table.
+Vārdu kārtība	Viņi nopirka [lielu māju].	māju lielu, liela māja, lielai mājai	A2	Вони купили великий будинок.	Они купили большой дом.	They bought a big house.
+Vārdu kārtība	Tā ir [brāļa mašīna].	mašīna brāļa, brālis mašīna, brālim mašīna	A2	Це машина брата.	Это машина брата.	This is my brother’s car.
+Vārdu kārtība	[Rīgas centrs] ir ļoti skaists.	Centrs Rīgas, Rīga centrs, Rīgai centrs	B1	Центр Риги дуже гарний.	Центр Риги очень красивый.	The center of Riga is very beautiful.
+Vārdu kārtība	Kur ir [mātes telefons]?	telefons mātes, māte telefons, mātei telefons	A2	Де мамин телефон?	Где мамин телефон?	Where is Mom’s phone?
+Vārdu kārtība	Mēs nezinām [viņa vārdu].	vārdu viņa, viņš vārdu, viņam vārdu	A2	Ми не знаємо його імені.	Мы не знаем его имени.	We don’t know his name.
+Vārdu kārtība	Mūsu [skolas direktors] ir jauns.	direktors skolas, skola direktors, skolai direktors	B1	Директор нашої школи молодий.	Директор нашей школы молодой.	The principal of our school is young.
+Priedēkļi: virziens	Lūdzu, [ie]nāciet!	aiz, no, sa	B2	Будь ласка, заходьте!	Пожалуйста, заходите!	Please come in!
+Priedēkļi: virziens	Viņš [iz]gāja no mājas.	ie, uz, pār	B1	Він вийшов із дому.	Он вышел из дома.	He left the house.
+Priedēkļi: virziens	Mēs [pār]gājām pāri ielai.	ie, uz, sa	B2	Ми перейшли через вулицю.	Мы перешли через улицу.	We crossed the street.
+Priedēkļi: virziens	Vilciens [at]brauca laikā.	aiz, iz, pār	B2	Потяг приїхав вчасно.	Поезд приехал вовремя.	The train arrived on time.
+Priedēkļi: virziens	Viņa [aiz]brauca uz Londonu.	at, ie, no	B2	Вона поїхала в Лондон.	Она уехала в Лондон.	She left for London.
+Priedēkļi: virziens	Mēs [ie]gājām veikalā.	iz, at, no	B1	Ми зайшли в магазин.	Мы зашли в магазин.	We went into the store.
+Priedēkļi: virziens	Mēs [iz]kāpjam nākamajā pieturā.	ie, uz, at	B1	Ми виходимо на наступній зупинці.	Мы выходим на следующей остановке.	We’re getting off at the next stop.
+Priedēkļi: virziens	[Ie]kāpiet pa priekšējām durvīm.	Iz, No, At	B1	Заходьте передніми дверима.	Входите через передние двери.	Get on through the front door.
+Priedēkļi: virziens	Mēs [no]gājām desmit kilometrus.	ie, at, uz	B1	Ми пройшли десять кілометрів.	Мы прошли десять километров.	We walked ten kilometers.
+Priedēkļi: virziens	Mēs [uz]gājām kalnā.	no, iz, sa	B1	Ми піднялися на гору.	Мы поднялись на гору.	We walked up the hill.
+Priedēkļi: virziens	Telefons [no]krita uz grīdas.	ie, pār, aiz	B1	Телефон упав на підлогу.	Телефон упал на пол.	The phone fell on the floor.
+Priedēkļi: virziens	[Aiz]ved mani uz staciju, lūdzu.	Ie, Iz, Sa	B1	Відвези мене на вокзал, будь ласка.	Отвези меня на вокзал, пожалуйста.	Take me to the station, please.
+Priedēkļi: virziens	Kurjers [at]veda paku.	aiz, ie, no	B1	Кур’єр привіз посилку.	Курьер привёз посылку.	The courier brought a package.
+Priedēkļi: virziens	[At]nes man ūdeni, lūdzu.	Aiz, Iz, No	B1	Принеси мені води, будь ласка.	Принеси мне воды, пожалуйста.	Bring me some water, please.
+Priedēkļi: virziens	[Iz]nes atkritumus, lūdzu.	Ie, At, Pie	B1	Винеси сміття, будь ласка.	Вынеси мусор, пожалуйста.	Take out the trash, please.
+Priedēkļi: virziens	Rīt [at]nāks meistars.	aiz, iz, sa	B1	Завтра прийде майстер.	Завтра придёт мастер.	The repairman is coming tomorrow.
+Priedēkļi: virziens	Pavasarī [at]lido stārķi.	aiz, iz, no	B1	Навесні прилітають лелеки.	Весной прилетают аисты.	Storks arrive in spring.
+Priedēkļi: virziens	Mēs [pār]braucām robežu.	ie, uz, no	B1	Ми перетнули кордон.	Мы пересекли границу.	We crossed the border.
+Priedēkļi: virziens	Mēs [pār]vedām mēbeles uz jauno dzīvokli.	ie, sa, ap	B1	Ми перевезли меблі в нову квартиру.	Мы перевезли мебель в новую квартиру.	We moved the furniture to the new apartment.
+Priedēkļi: virziens	[Iz]ved suni pastaigā.	Ie, At, No	B1	Виведи собаку на прогулянку.	Выведи собаку на прогулку.	Take the dog out for a walk.
+Priedēkļi: virziens	Viņa [aiz]gāja no darba pagājušajā mēnesī.	ie, uz, sa	B1	Вона пішла з роботи минулого місяця.	Она ушла с работы в прошлом месяце.	She quit her job last month.
+Priedēkļi: virziens	Kaķis [uz]lēca uz galda.	ie, iz, aiz	B1	Кіт стрибнув на стіл.	Кот запрыгнул на стол.	The cat jumped onto the table.
+Priedēkļi: virziens	Putns [iz]lidoja no būra.	ie, pie, sa	B1	Птах вилетів із клітки.	Птица вылетела из клетки.	The bird flew out of the cage.
+Priedēkļi: virziens	Autobuss [pie]brauca pie pieturas.	iz, no, uz	B1	Автобус під’їхав до зупинки.	Автобус подъехал к остановке.	The bus pulled up at the stop.
+Priedēkļi: virziens	Viņa [pie]gāja pie loga.	iz, no, ie	B1	Вона підійшла до вікна.	Она подошла к окну.	She went up to the window.
+Priedēkļi: virziens	Mēs [ap]gājām apkārt ezeram.	ie, no, sa	B1	Ми обійшли навколо озера.	Мы обошли вокруг озера.	We walked around the lake.
+Priedēkļi: virziens	Laukumā [sa]nāca daudz cilvēku.	pār, aiz, ap	B1	На площі зібралося багато людей.	На площади собралось много людей.	A lot of people gathered in the square.
+Priedēkļi: virziens	Viņš [no]kāpa no zirga.	uz, ie, pie	B1	Він зліз із коня.	Он слез с коня.	He got off the horse.
+Priedēkļi: virziens	Viņi [pār]brauca mājās vēlu vakarā.	uz, ap, pie	B1	Вони повернулися додому пізно ввечері.	Они вернулись домой поздно вечером.	They got back home late in the evening.
+Priedēkļi: virziens	Strādnieki [ie]nesa skapi istabā.	iz, pie, sa	B1	Робітники занесли шафу в кімнату.	Рабочие занесли шкаф в комнату.	The workers carried the wardrobe into the room.
+Priedēkļi: virziens	Bērns [iz]skrēja uz ielas.	ie, sa, pie	B1	Дитина вибігла на вулицю.	Ребёнок выбежал на улицу.	The child ran out into the street.
+Priedēkļi: pabeigtība	Viņa [iz]lasīja grāmatu vienā vakarā.	uz, aiz, at	B2	Вона прочитала книжку за один вечір.	Она прочитала книгу за один вечер.	She read the book in one evening.
+Priedēkļi: pabeigtība	Vai jūs jau [pa]ēdāt?	aiz, no, pār	B2	Ви вже поїли?	Вы уже поели?	Have you eaten yet?
+Priedēkļi: pabeigtība	Viņš [uz]rakstīja vēstuli.	ie, aiz, no	B2	Він написав листа.	Он написал письмо.	He wrote a letter.
+Priedēkļi: pabeigtība	Mēs [no]pirkām jaunu dīvānu.	uz, aiz, pār	B1	Ми купили новий диван.	Мы купили новый диван.	We bought a new couch.
+Priedēkļi: pabeigtība	Viņi [uz]cēla māju.	ie, aiz, no	B2	Вони збудували дім.	Они построили дом.	They built a house.
+Priedēkļi: pabeigtība	[No]mazgā rokas!	Uz, Ie, Pār	B1	Помий руки!	Помой руки!	Wash your hands!
+Priedēkļi: pabeigtība	Viņš [sa]grieza pirkstu.	aiz, uz, at	B1	Він порізав палець.	Он порезал палец.	He cut his finger.
+Priedēkļi: pabeigtība	[Iz]pildiet vingrinājumu.	No, Uz, Pār	B1	Виконайте вправу.	Выполните упражнение.	Do the exercise.
+Priedēkļi: pabeigtība	[Iz]lasiet teikumu.	Aiz, Uz, Pie	B1	Прочитайте речення.	Прочитайте предложение.	Read the sentence.
+Priedēkļi: pabeigtība	Vai varat [iz]tulkot šo vārdu?	aiz, uz, ie	B1	Можете перекласти це слово?	Можете перевести это слово?	Can you translate this word?
+Priedēkļi: pabeigtība	Vai vari [sa]labot krānu?	aiz, no, ie	B1	Можеш полагодити кран?	Можешь починить кран?	Can you fix the faucet?
+Priedēkļi: pabeigtība	[Sa]kārto savu istabu!	Aiz, Uz, At	B1	Прибери свою кімнату!	Убери свою комнату!	Tidy up your room!
+Priedēkļi: pabeigtība	Lūdzu, [pa]rakstiet līgumu.	uz, no, pār	B1	Будь ласка, підпишіть договір.	Пожалуйста, подпишите договор.	Please sign the contract.
+Priedēkļi: pabeigtība	Mēs [no]kārtojām eksāmenu.	sa, ie, uz	B1	Ми склали іспит.	Мы сдали экзамен.	We passed the exam.
+Priedēkļi: pabeigtība	Mēs [iz]plānojām maršrutu.	aiz, uz, at	B1	Ми спланували маршрут.	Мы спланировали маршрут.	We planned the route.
+Priedēkļi: pabeigtība	Viņi [uz]būvēja māju paši.	ie, at, aiz	B1	Вони побудували будинок самі.	Они построили дом сами.	They built the house themselves.
+Priedēkļi: pabeigtība	Viņš [sa]maksāja soda naudu.	uz, pie, pār	B1	Він заплатив штраф.	Он заплатил штраф.	He paid the fine.
+Priedēkļi: pabeigtība	Viņa [iz]dzēra glāzi ūdens.	aiz, uz, pār	B1	Вона випила склянку води.	Она выпила стакан воды.	She drank a glass of water.
+Priedēkļi: pabeigtība	Bērni [ap]ēda visu torti.	at, uz, pār	B1	Діти з’їли весь торт.	Дети съели весь торт.	The children ate the whole cake.
+Priedēkļi: pabeigtība	Mamma [iz]cepa kūku.	aiz, at, ie	B1	Мама спекла торт.	Мама испекла торт.	Mom baked a cake.
+Priedēkļi: pabeigtība	Mēs [ie]mācījāmies peldēt.	aiz, uz, pie	B1	Ми навчилися плавати.	Мы научились плавать.	We learned to swim.
+Priedēkļi: pabeigtība	Viņš [pa]teica patiesību.	ie, no, at	B1	Він сказав правду.	Он сказал правду.	He told the truth.
+Priedēkļi: pabeigtība	[Pa]beidz mājasdarbu!	Aiz, Uz, Ie	B1	Закінчи домашнє завдання!	Закончи домашнее задание!	Finish your homework!
+Priedēkļi: pabeigtība	Vai jūs [iz]darījāt visu?	aiz, uz, ie	B1	Ви все зробили?	Вы всё сделали?	Did you get everything done?
+Priedēkļi: pabeigtība	[Iz]tīri zobus!	Aiz, Uz, Ie	B1	Почисти зуби!	Почисти зубы!	Brush your teeth!
+Priedēkļi: pabeigtība	Viņa [sa]gatavoja vakariņas.	aiz, ie, no	B1	Вона приготувала вечерю.	Она приготовила ужин.	She made dinner.
+Priedēkļi: pabeigtība	Mēs [sa]skaitījām naudu.	ie, pār, at	B1	Ми порахували гроші.	Мы посчитали деньги.	We counted the money.
+Priedēkļi: pabeigtība	Meitene [uz]zīmēja māju.	ie, aiz, at	B1	Дівчинка намалювала будинок.	Девочка нарисовала дом.	The girl drew a house.
+Priedēkļi: pabeigtība	Vai jūs [at]radāt atslēgas?	aiz, no, pār	B1	Ви знайшли ключі?	Вы нашли ключи?	Did you find the keys?
+Priedēkļi: pabeigtība	Bērns [aiz]miga.	at, uz, no	B1	Дитина заснула.	Ребёнок уснул.	The child fell asleep.
+Lietvārdu darināšana	[Smēķēšana] ir aizliegta.	Smēķēt, Smēķētājs, Smēķē	C1	Паління заборонено.	Курение запрещено.	Smoking is prohibited.
+Lietvārdu darināšana	Mums svarīga ir [vienlīdzība].	vienlīdzīgs, vienlīdzīgi, vienlīdzīga	C1	Для нас важлива рівність.	Для нас важно равенство.	Equality is important to us.
+Lietvārdu darināšana	[Skolotāja] pārbaudīja darbus.	Skolot, Skološanu, Skolotāju	C1	Учителька перевірила роботи.	Учительница проверила работы.	The teacher checked the papers.
+Lietvārdu darināšana	Viņš ir labs [strādnieks].	strādāt, strādāšana, strādā	C1	Він хороший працівник.	Он хороший работник.	He is a good worker.
+Lietvārdu darināšana	[Lasīšana] paplašina vārdu krājumu.	Lasīt, Lasītājs, Lasa	B2	Читання розширює словниковий запас.	Чтение расширяет словарный запас.	Reading expands your vocabulary.
+Lietvārdu darināšana	[Audzināšana] ir vecāku pienākums.	Audzinātājs, Audzina, Audzinātāja	B2	Виховання — обов’язок батьків.	Воспитание — обязанность родителей.	Raising children is the parents’ duty.
+Lietvārdu darināšana	Klientu [apkalpošana] ir lieliska.	apkalpot, apkalpotājs, apkalpo	B2	Обслуговування клієнтів чудове.	Обслуживание клиентов отличное.	The customer service is excellent.
+Lietvārdu darināšana	Katram ir tiesības uz [izglītību].	izglītots, izglītot, izglīto	B2	Кожен має право на освіту.	У каждого есть право на образование.	Everyone has the right to education.
+Lietvārdu darināšana	[Brīvība] ir svarīga vērtība.	Brīvs, Brīvi, Brīva	B2	Свобода — важлива цінність.	Свобода — важная ценность.	Freedom is an important value.
+Lietvārdu darināšana	Mūsu [draudzība] ilgst divdesmit gadus.	draugs, draudzīgs, draudzējas	B2	Наша дружба триває двадцять років.	Наша дружба длится двадцать лет.	Our friendship has lasted for twenty years.
+Lietvārdu darināšana	Mēs sniedzam [palīdzību].	palīdzēt, palīgs, palīdz	B2	Ми надаємо допомогу.	Мы оказываем помощь.	We provide assistance.
+Lietvārdu darināšana	Paldies par [sadarbību]!	sadarboties, sadarbojas, sadarbojamies	B2	Дякую за співпрацю!	Спасибо за сотрудничество!	Thank you for your cooperation!
+Lietvārdu darināšana	Mēs lasījām interviju ar [rakstnieku].	rakstīt, rakstīšana, raksta	B2	Ми читали інтерв’ю з письменником.	Мы читали интервью с писателем.	We read an interview with a writer.
+Lietvārdu darināšana	Radio ir daudz [klausītāju].	klausīties, klausīšanās, klausās	B2	У радіо багато слухачів.	У радио много слушателей.	The radio station has many listeners.
+Lietvārdu darināšana	Pludmalē strādā [glābēji].	glābt, glābšana, glābj	B2	На пляжі працюють рятувальники.	На пляже работают спасатели.	There are lifeguards at the beach.
+Lietvārdu darināšana	Viņam ir labas [zināšanas].	zināt, zina, zinošs	B2	У нього добрі знання.	У него хорошие знания.	He has good knowledge.
+Lietvārdu darināšana	Viņa strādā par [pārdevēju].	pārdot, pārdošana, pārdod	B2	Вона працює продавчинею.	Она работает продавцом.	She works as a salesperson.
+Lietvārdu darināšana	Mūs pārsteidza jūras [skaistums].	skaists, skaisti, skaista	B2	Нас вразила краса моря.	Нас поразила красота моря.	We were struck by the beauty of the sea.
+Lietvārdu darināšana	Koka [augstums] ir desmit metri.	augsts, augsti, augt	B2	Висота дерева — десять метрів.	Высота дерева — десять метров.	The tree is ten meters tall.
+Īpašības vārdu darināšana	Tā ir [vēsturiska] ēka.	vēsture, vēsturnieks, vēsturiski	C1	Це історична будівля.	Это историческое здание.	It’s a historic building.
+Īpašības vārdu darināšana	Viņi ir [laimīgi].	laime, laimēt, laimīgs	C1	Вони щасливі.	Они счастливы.	They are happy.
+Īpašības vārdu darināšana	Tas ir [neiespējami].	iespēja, neiespēja, iespējamība	C1	Це неможливо.	Это невозможно.	It’s impossible.
+Īpašības vārdu darināšana	Šodien ir [saulaina] diena.	saule, saulīte, saulaini	B2	Сьогодні сонячний день.	Сегодня солнечный день.	It’s a sunny day today.
+Īpašības vārdu darināšana	[Veselīgs] uzturs ir svarīgs.	Veselība, Veselīgi, Veselīga	B2	Здорове харчування важливе.	Здоровое питание важно.	A healthy diet is important.
+Īpašības vārdu darināšana	Vietējie iedzīvotāji ir [draudzīgi].	draugs, draudzība, draudzīgs	B2	Місцеві мешканці дружні.	Местные жители дружелюбные.	The locals are friendly.
+Īpašības vārdu darināšana	Suns ir [uzticīgs] draugs.	uzticība, uzticēties, uzticīgi	B2	Собака — вірний друг.	Собака — верный друг.	A dog is a loyal friend.
+Īpašības vārdu darināšana	Viņa ir [talantīga] māksliniece.	talants, talantīgs, talantīgi	B2	Вона талановита художниця.	Она талантливая художница.	She is a talented artist.
+Īpašības vārdu darināšana	Rīgā notiek [starptautisks] festivāls.	starptautiski, starptautiska, tauta	B2	У Ризі відбувається міжнародний фестиваль.	В Риге проходит международный фестиваль.	There is an international festival in Riga.
+Īpašības vārdu darināšana	Tā ir [negodīga] spēle.	negods, negodīgs, negodīgi	B2	Це нечесна гра.	Это нечестная игра.	It’s an unfair game.
+Īpašības vārdu darināšana	Viņš ir [nevainīgs].	vaina, vainot, nevainīga	B2	Він невинний.	Он невиновен.	He is innocent.
+Īpašības vārdu darināšana	Ugunsdzēsēji ir [drosmīgi].	drosme, drosmīgs, drosmīga	B2	Пожежники сміливі.	Пожарные смелые.	Firefighters are brave.
+Īpašības vārdu darināšana	Viņš ir ļoti [enerģisks].	enerģija, enerģiski, enerģiska	B2	Він дуже енергійний.	Он очень энергичный.	He is very energetic.
+Īpašības vārdu darināšana	Tā ir [tipiska] latviešu māja.	tips, tipisks, tipiski	B2	Це типовий латиський будинок.	Это типичный латышский дом.	It’s a typical Latvian house.
+Īpašības vārdu darināšana	Viņš ir [neuzmanīgs] vadītājs.	uzmanība, neuzmanība, neuzmanīga	B2	Він неуважний водій.	Он невнимательный водитель.	He is a careless driver.
+Īpašības vārdu darināšana	Visums ir [bezgalīgs].	bezgalība, bezgalīgi, bezgalīga	B2	Всесвіт безмежний.	Вселенная бесконечна.	The Universe is infinite.
+Īpašības vārdu darināšana	Šis ir [garšīgs] ēdiens.	garša, garšot, garšīgi	B2	Це смачна страва.	Это вкусное блюдо.	This is a tasty dish.
+Īpašības vārdu darināšana	Krasts šeit ir [akmeņains].	akmens, akmeņi, akmeņaina	B2	Берег тут кам’янистий.	Берег здесь каменистый.	The shore here is rocky.
+Salikteņi	[Lidosta] ir tuvu pilsētai.	Autoosta, Dzelzceļš, Lidmašīna	C2	Аеропорт близько до міста.	Аэропорт близко к городу.	The airport is close to the city.
+Salikteņi	Piens ir [ledusskapī].	ledus skapī, ledusskapis, ledusskapju	C1	Молоко в холодильнику.	Молоко в холодильнике.	The milk is in the fridge.
+Salikteņi	[Dzelzceļa] stacija ir centrā.	Dzelzs ceļa, Dzelzceļš, Dzelzceļu	C2	Залізнична станція в центрі.	Железнодорожная станция в центре.	The railway station is in the center.
+Salikteņi	Nopērc [rupjmaizi]!	rupjmaize, rupja maizi, rupju maize	C2	Купи чорний хліб!	Купи чёрный хлеб!	Buy some rye bread!
+Salikteņi	[Galvassāpes] pārgāja.	Galva sāpes, Galvu sāpes, Galvasāpes	C1	Головний біль минув.	Головная боль прошла.	The headache passed.
+Salikteņi	Paņem [lietussargu].	lietu sargu, lietussargs, lietusargu	C1	Візьми парасольку.	Возьми зонт.	Take an umbrella.
+Salikteņi	[Putekļsūcējs] ir skapī.	Puteklis sūcējs, Putekļsūcēju, Putekļsūcēja	C1	Пилосос у шафі.	Пылесос в шкафу.	The vacuum cleaner is in the closet.
+Salikteņi	Jums jādeklarē [dzīvesvieta].	dzīve vieta, dzīvesvietu, dzīvevieta	C1	Вам треба задекларувати місце проживання.	Вам нужно задекларировать место жительства.	You have to register your address.
+Salikteņi	Viņš mācās [vidusskolā].	vidus skolā, vidusskola, vidusskolu	C1	Він навчається в середній школі.	Он учится в средней школе.	He goes to high school.
+Salikteņi	Bērns iet [bērnudārzā].	bērns dārzā, bērnudārzs, bērnudārzam	C1	Дитина ходить у дитячий садок.	Ребёнок ходит в детский сад.	The child goes to kindergarten.
+Salikteņi	Gandrīz visiem ir [viedtālrunis].	viedtālruni, viedtālrunim, viedā tālrunis	C1	Майже в усіх є смартфон.	Почти у всех есть смартфон.	Almost everyone has a smartphone.
+Salikteņi	[Lielveikals] ir atvērts.	Lielveikalu, Lielu veikalu, Lielāveikals	C1	Супермаркет відчинений.	Супермаркет открыт.	The supermarket is open.
+Salikteņi	[Pusdienlaikā] kafejnīcā ir daudz cilvēku.	Pusdiena laikā, Pusdienlaiks, Pusdienlaiku	C1	В обід у кафе багато людей.	В обед в кафе много людей.	There are a lot of people in the café at lunchtime.
+Salikteņi	[Ugunsdzēsēji] atbrauca ātri.	Uguns dzēst, Uguni dzēsēji, Ugunsdzēsējus	C1	Пожежники приїхали швидко.	Пожарные приехали быстро.	The firefighters arrived quickly.
+Salikteņi	[Sniegavīrs] stāv pagalmā.	Sniegs vīrs, Sniegavīru, Sniegvīrs	C1	У дворі стоїть сніговик.	Во дворе стоит снеговик.	There is a snowman in the yard.
+Salikteņi	Rīt mums ir [brīvdiena].	brīvs diena, brīvdienu, brīvdienai	C1	Завтра в нас вихідний.	Завтра у нас выходной.	We have a day off tomorrow.
+Salikteņi	Paņem [saulesbrilles]!	saulebrilles, saule brilles, saulesbriļļu	C1	Візьми сонцеві окуляри!	Возьми солнечные очки!	Take your sunglasses!
+Salikteņi	Kur ir [vannasistaba]?	vanna istaba, vannasistabu, vannistaba	C1	Де ванна кімната?	Где ванная?	Where is the bathroom?
+Vēlējuma izteiksme	Mēs labprāt [iedzertu] kafiju.	iedzert, iedzēra, iedzer	B1	Ми б із задоволенням випили кави.	Мы бы с удовольствием выпили кофе.	We would love some coffee.
+Vēlējuma izteiksme	Vai jūs [varētu] palīdzēt?	varēt, varu, var	B1	Ви не могли б допомогти?	Вы не могли бы помочь?	Could you help?
+Vēlējuma izteiksme	Mēs [gribētu] ceļot.	gribēt, grib, gribu	B1	Ми хотіли б подорожувати.	Мы хотели бы путешествовать.	We would like to travel.
+Vēlējuma izteiksme	Ja būtu nauda, mēs [nopirktu] māju.	nopirkt, nopirksim, nopirkām	B1	Якби були гроші, ми б купили будинок.	Если бы были деньги, мы бы купили дом.	If we had money, we would buy a house.
+Vēlējuma izteiksme	Tev [vajadzētu] atpūsties.	vajadzēt, vajagu, vajadzi	B1	Тобі варто було б відпочити.	Тебе стоило бы отдохнуть.	You should rest.
+Vēlējuma izteiksme	Ja būtu vairāk laika, mēs [lasītu] grāmatas.	lasīt, lasām, lasījām	B1	Якби було більше часу, ми читали б книжки.	Если бы было больше времени, мы бы читали книги.	If there were more time, we would read books.
+Vēlējuma izteiksme	Vai jūs man [palīdzētu]?	palīdzēt, palīdzu, palīdzam	A2	Ви б мені допомогли?	Вы бы мне помогли?	Would you help me?
+Vēlējuma izteiksme	Viņš [nāktu], ja varētu.	nākt, nāk, nāca	A2	Він прийшов би, якби міг.	Он бы пришёл, если бы мог.	He would come if he could.
+Vēlējuma izteiksme	Kaut rīt [spīdētu] saule!	spīdēt, spīd, spīdēja	A2	Хоч би завтра світило сонце!	Хоть бы завтра светило солнце!	If only the sun would shine tomorrow!
+Vēlējuma izteiksme	Viņa labprāt [dzīvotu] pie jūras.	dzīvot, dzīvoju, dzīvojam	B1	Вона залюбки жила б біля моря.	Она бы с удовольствием жила у моря.	She would gladly live by the sea.
+Vēlējuma izteiksme	Ja jūs atnāktu, mēs [priecātos].	priecāties, priecājas, priecājos	B1	Якби ви прийшли, ми були б раді.	Если бы вы пришли, мы были бы рады.	If you came, we would be glad.
+Vēlējuma izteiksme	Ja nelītu, bērni [spēlētos] ārā.	spēlēties, spēlējas, spēlējos	B1	Якби не дощ, діти гралися б надворі.	Если бы не дождь, дети играли бы на улице.	If it weren’t raining, the children would play outside.
+Vajadzības izteiksme	Man [jāiet] uz darbu.	iet, eju, jāeju	A2	Мені треба йти на роботу.	Мне нужно идти на работу.	I have to go to work.
+Vajadzības izteiksme	Tev [nav jāsteidzas].	jānesteidzas, nejāsteidzas, nav steidzas	A2	Тобі не треба поспішати.	Тебе не нужно спешить.	You don’t have to hurry.
+Vajadzības izteiksme	[Man] jāstrādā līdz sešiem.	Es, Mani, Mans	A2	Мені треба працювати до шостої.	Мне нужно работать до шести.	I have to work until six.
+Vajadzības izteiksme	Tev [jāiedzer] zāles.	iedzert, iedzer, jāiedzert	A2	Тобі треба випити ліки.	Тебе нужно выпить лекарство.	You need to take your medicine.
+Vajadzības izteiksme	Šeit [jāmaksā] par stāvvietu.	jāmaksāt, maksāt, jāmaksāju	A2	Тут треба платити за паркування.	Здесь нужно платить за парковку.	You have to pay for parking here.
+Vajadzības izteiksme	Īre [jāmaksā] līdz pirmajam datumam.	maksāt, jāmaksāt, jāmaksāju	A2	Оренду треба сплатити до першого числа.	Аренду нужно заплатить до первого числа.	The rent has to be paid by the first.
+Vajadzības izteiksme	Mums [jāsargā] vide.	sargāt, jāsargāt, sargā	B1	Нам треба берегти довкілля.	Нам нужно беречь окружающую среду.	We have to protect the environment.
+Vajadzības izteiksme	Skolotājiem [jābūt] pacietīgiem.	būt, jāir, jāesam	B1	Учителі мають бути терплячими.	Учителям нужно быть терпеливыми.	Teachers have to be patient.
+Vajadzības izteiksme	Jumts ir [jālabo].	labot, jālabot, labo	A2	Дах треба полагодити.	Крышу нужно чинить.	The roof needs to be repaired.
+Vajadzības izteiksme	Centrā [jāpārsēžas] tramvajā.	pārsēsties, jāpārsēsties, jāpārsēžos	A2	У центрі треба пересісти на трамвай.	В центре нужно пересесть на трамвай.	You have to change trams in the center.
+Vajadzības izteiksme	Diemžēl man [jāatsaka].	atteikt, jāatteikt, atsaku	A2	На жаль, мені доведеться відмовити.	К сожалению, мне придётся отказать.	Unfortunately, I have to decline.
+Vajadzības izteiksme	Mums [jāpieņem] lēmums šodien.	pieņemt, jāpieņemt, pieņemam	B1	Нам треба ухвалити рішення сьогодні.	Нам нужно принять решение сегодня.	We have to make a decision today.
+Vajadzības izteiksme	Vakar mums [bija] jāstrādā.	ir, būt, esam	A2	Учора нам треба було працювати.	Вчера нам нужно было работать.	We had to work yesterday.
+Vajadzības izteiksme	Rīt viņai [būs] jāceļas agri.	bija, būt, būšu	A2	Завтра їй треба буде рано вставати.	Завтра ей нужно будет рано вставать.	She will have to get up early tomorrow.
+Pavēles izteiksme	[Nāciet] iekšā!	Nākat, Nāk, Nāksiet	A1	Заходьте!	Заходите!	Come in!
+Pavēles izteiksme	[Neaizmirsti] atslēgas!	Neaizmirst, Nav aizmirsti, Neaizmirsu	A1	Не забудь ключі!	Не забудь ключи!	Don’t forget the keys!
+Pavēles izteiksme	Lūdzu, [pagaidiet]!	pagaidīt, pagaida, pagaidāt	A1	Будь ласка, зачекайте!	Пожалуйста, подождите!	Please wait!
+Pavēles izteiksme	[Nospied] sarkano pogu!	Nospiest, Nospiež, Nospiedīs	A1	Натисни червону кнопку!	Нажми красную кнопку!	Press the red button!
+Pavēles izteiksme	[Iesim] pusdienās!	Iet, Gājām, Iešana	A1	Ходімо обідати!	Пойдём обедать!	Let’s go to lunch!
+Pavēles izteiksme	[Paņem] lietussargu.	Paņemt, Paņēma, Paņemu	A1	Візьми парасольку.	Возьми зонт.	Take an umbrella.
+Pavēles izteiksme	[Runājiet] mierīgi.	Runāt, Runājat, Runāsiet	A2	Говоріть спокійно.	Говорите спокойно.	Speak calmly.
+Pavēles izteiksme	[Nesteidzies]!	Nesteigties, Nesteidzas, Nesteidzos	A2	Не поспішай!	Не спеши!	Don’t rush!
+Pavēles izteiksme	[Pievērsiet] uzmanību šim punktam.	Pievērst, Pievēršat, Pievērš	A2	Зверніть увагу на цей пункт.	Обратите внимание на этот пункт.	Pay attention to this point.
+Pavēles izteiksme	[Uzvedies] labi!	Uzvesties, Uzvedas, Uzvedos	A2	Поводься добре!	Веди себя хорошо!	Behave yourself!
+Pavēles izteiksme	[Pagriezieties] pa labi.	Pagriezties, Pagriežaties, Pagriežas	A2	Поверніть праворуч.	Поверните направо.	Turn right.
+Pavēles izteiksme	[Paceliet] roku.	Pacelt, Paceļat, Pacēla	A2	Підніміть руку.	Поднимите руку.	Raise your hand.
+Pavēles izteiksme	[Lai] viņš ienāk!	Ka, Ja, Jo	A1	Нехай він зайде!	Пусть он войдёт!	Let him come in!
+Atstāstījuma izteiksme	Viņš [esot] slims.	ir, būt, esat	B2	Кажуть, він хворий.	Говорят, он болен.	They say he is ill.
+Atstāstījuma izteiksme	Rīt [līšot] lietus.	līs, līt, lija	B2	Кажуть, завтра буде дощ.	Говорят, завтра будет дождь.	They say it will rain tomorrow.
+Atstāstījuma izteiksme	Viņa [esot] aizbraukusi uz Londonu.	ir, būt, esat	B2	Кажуть, вона поїхала до Лондона.	Говорят, она уехала в Лондон.	They say she has gone to London.
+Atstāstījuma izteiksme	Viņi [dzīvojot] laukos.	dzīvo, dzīvot, dzīvoju	B2	Кажуть, вони живуть у селі.	Говорят, они живут в деревне.	They are said to live in the country.
+Atstāstījuma izteiksme	Šis restorāns [esot] ļoti labs.	ir, būt, esi	B1	Кажуть, цей ресторан дуже добрий.	Говорят, этот ресторан очень хороший.	They say this restaurant is very good.
+Atstāstījuma izteiksme	Viņa [strādājot] slimnīcā.	strādā, strādāt, strādāju	B1	Кажуть, вона працює в лікарні.	Говорят, она работает в больнице.	They say she works at a hospital.
+Atstāstījuma izteiksme	Cenas [augšot].	aug, augs, augt	B1	Кажуть, ціни зростуть.	Говорят, цены вырастут.	They say prices will go up.
+Atstāstījuma izteiksme	Nākamgad šeit [būšot] jauns veikals.	būs, būt, bija	B1	Кажуть, наступного року тут буде новий магазин.	Говорят, в следующем году здесь будет новый магазин.	They say there will be a new store here next year.
+Atstāstījuma izteiksme	Viņš [runājot] piecās valodās.	runā, runāt, runāju	B1	Кажуть, він говорить п’ятьма мовами.	Говорят, он знает пять языков.	They say he speaks five languages.
+Atstāstījuma izteiksme	Vilciens [kavējoties].	kavējas, kavēties, kavējos	B1	Кажуть, потяг запізнюється.	Говорят, поезд опаздывает.	They say the train is running late.
+Atstāstījuma izteiksme	Viņi [esot] precējušies.	ir, būt, esam	B1	Кажуть, вони одружені.	Говорят, они женаты.	They say they are married.
+Izteiksmju kombinācijas	Tev [būtu] jāatpūšas.	esi, būt, esmu	C2	Тобі слід було б відпочити.	Тебе следовало бы отдохнуть.	You should rest.
+Izteiksmju kombinācijas	Viņam [esot] jāstrādā arī svētdien.	būt, esat, esam	C2	Кажуть, йому доводиться працювати й у неділю.	Говорят, ему приходится работать и в воскресенье.	They say he has to work on Sunday too.
+Izteiksmju kombinācijas	Ja zinātu, mēs [būtu] atbraukuši agrāk.	esam, būt, būs	C2	Якби знали, ми б приїхали раніше.	Если бы знали, мы бы приехали раньше.	If we had known, we would have come earlier.
+Izteiksmju kombinācijas	Man [būtu] jāpiezvana mammai.	esmu, būt, esi	C2	Мені варто було б подзвонити мамі.	Мне стоило бы позвонить маме.	I should call my mom.
+Izteiksmju kombinācijas	Viņiem [būtu] jāatvainojas.	esat, būt, esam	C1	Їм варто було б вибачитися.	Им следовало бы извиниться.	They ought to apologize.
+Izteiksmju kombinācijas	Mums [esot] jāgaida vēl stunda.	būt, esam, esat	C1	Кажуть, нам треба чекати ще годину.	Говорят, нам нужно ждать ещё час.	They say we have to wait another hour.
+Izteiksmju kombinācijas	Bez tevis mēs to [nebūtu] paspējuši.	neesam, nebūt, nebūsim	C2	Без тебе ми б цього не встигли.	Без тебя мы бы этого не успели.	We wouldn’t have made it without you.
+Izteiksmju kombinācijas	Tev [nebūtu] jāuztraucas.	neesi, nebūt, neesmu	C1	Тобі не варто було б хвилюватися.	Тебе не стоило бы волноваться.	You shouldn’t have to worry.
+Izteiksmju kombinācijas	Viņa [būtu] atnākusi, ja nebūtu slima.	ir, būt, būs	C2	Вона б прийшла, якби не хворіла.	Она бы пришла, если бы не болела.	She would have come if she hadn’t been ill.
+Izteiksmju kombinācijas	Rīt [būšot] jāceļas agri.	būt, būšu, būsim	C1	Кажуть, завтра треба буде рано вставати.	Говорят, завтра нужно будет рано вставать.	They say we’ll have to get up early tomorrow.
+Tagadne	Es [lasu] grāmatu.	lasi, lasa, lasīt	A1	Я читаю книгу.	Я читаю книгу.	I’m reading a book.
+Tagadne	Mēs [dzīvojam] Rīgā.	dzīvoju, dzīvo, dzīvojat	A1	Ми живемо в Ризі.	Мы живём в Риге.	We live in Riga.
+Tagadne	Viņi [runā] latviski.	runāju, runājam, runāt	A1	Вони розмовляють латиською.	Они говорят по-латышски.	They speak Latvian.
+Tagadne	Mēs katru rītu [dzeram] kafiju.	dzer, dzeru, dzert	A1	Ми щоранку п’ємо каву.	Мы каждое утро пьём кофе.	We drink coffee every morning.
+Tagadne	Ūdens [vārās] simt grādos.	vāros, vāramies, vārīties	A1	Вода кипить при ста градусах.	Вода кипит при ста градусах.	Water boils at a hundred degrees.
+Tagadne	Es [braucu] uz darbu ar autobusu.	brauc, braucam, braukt	A1	Я їжджу на роботу автобусом.	Я езжу на работу на автобусе.	I go to work by bus.
+Tagadne	Mēs [ejam] mājās.	eju, iet, ejat	A1	Ми йдемо додому.	Мы идём домой.	We’re going home.
+Tagadne	Mamma [zvana] katru vakaru.	zvanu, zvani, zvanīt	A1	Мама дзвонить щовечора.	Мама звонит каждый вечер.	Mom calls every evening.
+Tagadne	Tētis [vada] mašīnu.	vadu, vadām, vadīt	A1	Тато веде машину.	Папа ведёт машину.	Dad is driving the car.
+Tagadne	Bērni [smejas].	smejos, smejies, smieties	A1	Діти сміються.	Дети смеются.	The children are laughing.
+Tagadne	Mēs [priecājamies] jūs redzēt.	priecājas, priecājos, priecāties	A1	Ми раді вас бачити.	Мы рады вас видеть.	We’re glad to see you.
+Tagadne	Mamma [taisa] vakariņas.	taisu, taisām, taisīt	A1	Мама готує вечерю.	Мама готовит ужин.	Mom is making dinner.
+Tagadne	Mēs [gaidām] autobusu.	gaidu, gaida, gaidīt	A1	Ми чекаємо на автобус.	Мы ждём автобус.	We’re waiting for the bus.
+Tagadne	Mēs [sākam] darbu deviņos.	sāku, sāk, sākt	A1	Ми починаємо роботу о дев’ятій.	Мы начинаем работу в девять.	We start work at nine.
+Tagadne	Mēs [klausāmies] mūziku.	klausos, klausās, klausīties	A1	Ми слухаємо музику.	Мы слушаем музыку.	We’re listening to music.
+Tagadne	Es [ceļos] septiņos.	celies, ceļas, celties	A1	Я встаю о сьомій.	Я встаю в семь.	I get up at seven.
+Tagadne	Mēs [lidojam] uz Kijivu.	lidoju, lido, lidot	A1	Ми летимо до Києва.	Мы летим в Киев.	We’re flying to Kyiv.
+Tagadne	Mēs [mainām] plānus.	mainu, maina, mainīt	A1	Ми змінюємо плани.	Мы меняем планы.	We’re changing our plans.
+Tagadne	Mēs [mīlam] ceļot.	mīlu, mīl, mīlēt	A1	Ми любимо подорожувати.	Мы любим путешествовать.	We love to travel.
+Tagadne	Mēs [īrējam] dzīvokli centrā.	īrēju, īrē, īrēt	A2	Ми винаймаємо квартиру в центрі.	Мы снимаем квартиру в центре.	We rent an apartment in the center.
+Tagadne	Es [gaidu] paku no Ukrainas.	gaidi, gaida, gaidīt	A2	Я чекаю на посилку з України.	Я жду посылку из Украины.	I’m waiting for a package from Ukraine.
+Tagadne	Bērni [strīdas] par rotaļlietu.	strīdos, strīdies, strīdēties	A2	Діти сваряться через іграшку.	Дети ссорятся из-за игрушки.	The children are arguing over a toy.
+Tagadne	Viņa [glezno] katru dienu.	gleznoju, gleznojam, gleznot	A2	Вона малює щодня.	Она пишет картины каждый день.	She paints every day.
+Tagadne	Mēs [krājam] naudu mašīnai.	krāju, krāj, krāt	A2	Ми накопичуємо гроші на машину.	Мы копим деньги на машину.	We’re saving money for a car.
+Tagadne	Es [atceros] viņa vārdu.	atceries, atceras, atcerēties	A2	Я пам’ятаю його ім’я.	Я помню его имя.	I remember his name.
+Tagadne	Ko tu [lasi]?	lasu, lasa, lasīt	A2	Що ти читаєш?	Что ты читаешь?	What are you reading?
+Saliktā tagadne	Mēs jau [esam] paēduši.	ir, esat, esmu	B1	Ми вже поїли.	Мы уже поели.	We have already eaten.
+Saliktā tagadne	Vilciens ir [atbraucis].	atbraukusi, atbraukt, atbrauc	B1	Потяг прибув.	Поезд прибыл.	The train has arrived.
+Saliktā tagadne	Viņi nekad [nav bijuši] Parīzē.	neir bijuši, nav bijis, nav būt	B1	Вони ніколи не були в Парижі.	Они никогда не были в Париже.	They have never been to Paris.
+Saliktā tagadne	Viņa [ir] izlasījusi šo grāmatu.	esi, esam, būt	B1	Вона прочитала цю книгу.	Она прочитала эту книгу.	She has read this book.
+Saliktā tagadne	Mēs esam [nopirkuši] biļetes.	nopirkt, nopirkusi, nopērkam	B1	Ми купили квитки.	Мы купили билеты.	We have bought the tickets.
+Saliktā tagadne	Nekas nav [noticis].	notikusi, notikt, notika	A2	Нічого не сталося.	Ничего не случилось.	Nothing has happened.
+Saliktā tagadne	Viņš ir [noguris] pēc darba.	nogurusi, nogurt, noguruši	A2	Він утомився після роботи.	Он устал после работы.	He is tired after work.
+Saliktā tagadne	Mans telefons ir [izlādējies].	izlādējusies, izlādēties, izlādējās	A2	У мене розрядився телефон.	У меня сел телефон.	My phone is dead.
+Saliktā tagadne	Telefona ekrāns ir [saplīsis].	saplīsusi, saplīst, saplīsa	A2	Екран телефону розбитий.	Экран телефона разбит.	The phone screen is broken.
+Saliktā tagadne	Autobusu saraksts ir [mainījies].	mainījusies, mainīties, mainījās	A2	Розклад автобусів змінився.	Расписание автобусов изменилось.	The bus schedule has changed.
+Saliktā tagadne	Bērns ir [izbijies].	izbijusies, izbīties, izbijušies	A2	Дитина налякана.	Ребёнок испуган.	The child is scared.
+Saliktā tagadne	Mans brālis [ir] precējies.	esmu, esam, būt	A2	Мій брат одружений.	Мой брат женат.	My brother is married.
+Saliktā tagadne	Viņš ir [vīlies].	vīlusies, vilties, vīlušies	B1	Він розчарований.	Он разочарован.	He is disappointed.
+Saliktā tagadne	Suns ir [nobijies] no pērkona.	nobijusies, nobīties, nobijušies	B1	Собака злякався грому.	Собака испугалась грома.	The dog is scared of thunder.
+Saliktā tagadne	Dzīvē ir [notikušas] pārmaiņas.	noticis, notikuši, notikt	B1	У житті відбулися зміни.	В жизни произошли перемены.	There have been changes in my life.
+Saliktā tagadne	Kopš tā laika mēs [neesam] tikušies.	nav, neesat, neesmu	B2	Відтоді ми не бачилися.	С тех пор мы не виделись.	We haven’t met since then.
+Saliktā tagadne	Rāvējslēdzējs ir [salūzis].	salūzusi, salūzt, salūza	B1	Блискавка зламалася.	Молния сломалась.	The zipper is broken.
+Saliktā tagadne	Šī informācija ir [novecojusi].	novecojis, novecot, novecojuši	B2	Ця інформація застаріла.	Эта информация устарела.	This information is outdated.
+Saliktā tagadne	Viņš nekad nav mūs [pievīlis].	pievīlusi, pievilt, pievīluši	B2	Він ніколи нас не підводив.	Он никогда нас не подводил.	He has never let us down.
+Saliktā tagadne	Vai jūs [esat] redzējuši šo filmu?	esam, ir, būt	B1	Ви бачили цей фільм?	Вы видели этот фильм?	Have you seen this movie?
+Saliktā tagadne	Mēs vēl [neesam] izlēmuši.	neesat, nav, neesmu	A2	Ми ще не вирішили.	Мы ещё не решили.	We haven’t decided yet.
+Saliktā tagadne	Viņa [ir] pazaudējusi telefonu.	esi, esam, būt	A2	Вона загубила телефон.	Она потеряла телефон.	She has lost her phone.
+Saliktā tagadne	Vecāki jau ir [atbraukuši].	atbraucis, atbraukusi, atbraukt	A2	Батьки вже приїхали.	Родители уже приехали.	My parents have already arrived.
+Saliktā tagadne	Meitenes ir [aizgājušas] mājās.	aizgājuši, aizgājusi, aiziet	A2	Дівчата пішли додому.	Девочки ушли домой.	The girls have gone home.
+Saliktā tagadne	Kas te ir [noticis]?	notikusi, notikt, notikuši	A2	Що тут сталося?	Что здесь случилось?	What has happened here?
+Saliktā tagadne	Puķes ir [novītušas].	novītuši, novītusi, novīst	A2	Квіти зів’яли.	Цветы завяли.	The flowers have wilted.
+Saliktā tagadne	Lietus ir [beidzies].	beigusies, beigties, beidzās	A2	Дощ закінчився.	Дождь закончился.	The rain has stopped.
+Pagātne	Vakar mēs [skatījāmies] filmu.	skatāmies, skatīsimies, skatīties	A2	Учора ми дивилися фільм.	Вчера мы смотрели фильм.	Yesterday we watched a film.
+Pagātne	Viņi [gāja] uz kino.	gāju, gājām, gājāt	A2	Вони ходили в кіно.	Они ходили в кино.	They went to the movies.
+Pagātne	Viņa vakar [nestrādāja].	nestrādā, nestrādās, nestrādāju	A2	Вона вчора не працювала.	Она вчера не работала.	She didn’t work yesterday.
+Pagātne	Bērnībā mēs bieži [braucām] uz jūru.	braucam, brauksim, braukt	A2	У дитинстві ми часто їздили на море.	В детстве мы часто ездили на море.	As children we often went to the sea.
+Pagātne	Viņš [atnāca], apsēdās un sāka runāt.	atnāk, atnākt, atnācu	A2	Він прийшов, сів і почав говорити.	Он пришёл, сел и начал говорить.	He came, sat down and began to speak.
+Pagātne	Pagājušajā gadā mēs [bijām] Itālijā.	bija, esam, būt	A1	Минулого року ми були в Італії.	В прошлом году мы были в Италии.	Last year we were in Italy.
+Pagātne	Vakar mēs [satikām] skolotāju.	satiekam, satika, satikt	A2	Учора ми зустріли вчителя.	Вчера мы встретили учителя.	Yesterday we ran into our teacher.
+Pagātne	Viņi [precējās] pagājušajā gadā.	precējos, precējāmies, precēties	A2	Вони одружилися минулого року.	Они поженились в прошлом году.	They got married last year.
+Pagātne	Viņš [ievainoja] roku.	ievainoju, ievainojām, ievainot	A2	Він поранив руку.	Он поранил руку.	He injured his arm.
+Pagātne	Mēs [pasūtījām] picu.	pasūtīju, pasūtīja, pasūtīt	A2	Ми замовили піцу.	Мы заказали пиццу.	We ordered a pizza.
+Pagātne	Mēs [nokavējām] vilcienu.	nokavēju, nokavēja, nokavēt	A2	Ми запізнилися на потяг.	Мы опоздали на поезд.	We missed the train.
+Pagātne	Mēs [apskatījām] pilsētu.	apskatīju, apskatīja, apskatīt	A2	Ми оглянули місто.	Мы осмотрели город.	We looked around the city.
+Pagātne	Mūsu kaķis [pazuda].	pazudu, pazudām, pazust	A2	Наш кіт зник.	Наш кот пропал.	Our cat disappeared.
+Pagātne	Viņš [turēja] solījumu.	turēju, turējām, turēt	A2	Він дотримав обіцянки.	Он сдержал обещание.	He kept his promise.
+Pagātne	Viņa [saņēma] diplomu.	saņēmu, saņēmām, saņemt	A2	Вона отримала диплом.	Она получила диплом.	She got her degree.
+Pagātne	Skolotājs [izskaidroja] uzdevumu.	izskaidroju, izskaidrojām, izskaidrot	A2	Учитель пояснив завдання.	Учитель объяснил задание.	The teacher explained the task.
+Pagātne	Agrāk šeit [bija] veikals.	ir, būs, būt	A2	Раніше тут був магазин.	Раньше здесь был магазин.	There used to be a store here.
+Pagātne	Vienreiz mēs [redzējām] lāci.	redzam, redzēja, redzēt	A2	Одного разу ми бачили ведмедя.	Однажды мы видели медведя.	Once we saw a bear.
+Pagātne	Pēkšņi [sāka] līt.	sākt, sāku, sākām	A2	Раптом пішов дощ.	Вдруг пошёл дождь.	Suddenly it started to rain.
+Pagātne	Pēc lietus [parādījās] varavīksne.	parādīties, parādījos, parādījāmies	A2	Після дощу з’явилася веселка.	После дождя появилась радуга.	After the rain a rainbow appeared.
+Pagātne	Mēs [staigājām] gar jūras krastu.	staigāju, staigāja, staigāt	A2	Ми гуляли вздовж берега моря.	Мы гуляли вдоль берега моря.	We walked along the seashore.
+Pagātne	Komanda [zaudēja] spēli.	zaudēju, zaudējām, zaudēt	A2	Команда програла гру.	Команда проиграла игру.	The team lost the game.
+Pagātne	Mēs [pamodāmies] agri.	pamodos, pamodās, pamosties	A2	Ми прокинулися рано.	Мы проснулись рано.	We woke up early.
+Pagātne	Mēs [pazaudējām] atslēgas.	pazaudēju, pazaudēja, pazaudēt	A2	Ми загубили ключі.	Мы потеряли ключи.	We lost the keys.
+Pagātne	Laiks [pasliktinājās].	pasliktinājos, pasliktināties, pasliktinājāmies	B1	Погода погіршилася.	Погода ухудшилась.	The weather got worse.
+Pagātne	Viņš [uzdāvināja] mammai ziedus.	uzdāvināju, uzdāvinājām, uzdāvināt	A2	Він подарував мамі квіти.	Он подарил маме цветы.	He gave his mom flowers.
+Saliktā pagātne	Filma jau [bija] sākusies.	būt, esi, biju	B2	Фільм уже почався.	Фильм уже начался.	The film had already started.
+Saliktā pagātne	Līdz vakaram viņi bija visu [izdarījuši].	izdarīt, izdarījusi, izdarīja	B2	До вечора вони все зробили.	К вечеру они всё сделали.	By evening they had done everything.
+Saliktā pagātne	Kad mēs atnācām, filma jau [bija sākusies].	bija sākties, būs sākusies, biju sākusies	B2	Коли ми прийшли, фільм уже почався.	Когда мы пришли, фильм уже начался.	When we came, the film had already started.
+Saliktā pagātne	Kad mēs ieradāmies, vilciens jau bija [aizbraucis].	aizbraukt, aizbraukusi, aizbrauc	B2	Коли ми приїхали, потяг уже поїхав.	Когда мы приехали, поезд уже ушёл.	When we arrived, the train had already left.
+Saliktā pagātne	Viņi [bija] dzīvojuši tur desmit gadus.	biju, būt, bijām	B2	Вони прожили там десять років.	Они прожили там десять лет.	They had lived there for ten years.
+Saliktā pagātne	Kad mēs pamodāmies, saule jau bija [uzlēkusi].	uzlēcis, uzlēkt, uzlēca	B2	Коли ми прокинулися, сонце вже зійшло.	Когда мы проснулись, солнце уже взошло.	When we woke up, the sun had already risen.
+Saliktā pagātne	Vilciens bija [aizgājis] pirms piecām minūtēm.	aizgājusi, aiziet, aizgāja	B2	Потяг пішов п’ять хвилин тому.	Поезд ушёл пять минут назад.	The train had left five minutes earlier.
+Saliktā pagātne	Viņa [bija] aizmirsusi atslēgas mājās.	būt, biju, bijām	B1	Вона забула ключі вдома.	Она забыла ключи дома.	She had left her keys at home.
+Saliktā pagātne	Līdz pusdienām mēs [bijām] nogājuši desmit kilometrus.	bija, biju, būt	B2	До обіду ми пройшли десять кілометрів.	К обеду мы прошли десять километров.	By lunchtime we had walked ten kilometers.
+Saliktā pagātne	Viesi jau bija [aizgājuši].	aizgājis, aizgājusi, aiziet	B1	Гості вже пішли.	Гости уже ушли.	The guests had already left.
+Saliktā pagātne	Līdz tam viņš nekad nebija [lidojis].	lidojusi, lidot, lidoja	B2	До того він ніколи не літав.	До этого он никогда не летал.	He had never flown before.
+Saliktā pagātne	Mēs [bijām] rezervējuši galdiņu iepriekš.	bija, biju, būt	B1	Ми забронювали столик заздалегідь.	Мы забронировали столик заранее.	We had booked a table in advance.
+Saliktā pagātne	Kad policija atbrauca, zaglis jau bija [aizbēdzis].	aizbēgusi, aizbēgt, aizbēga	B2	Коли приїхала поліція, злодій уже втік.	Когда приехала полиция, вор уже сбежал.	When the police arrived, the thief had already escaped.
+Saliktā pagātne	Viņi [nebija] saņēmuši vēstuli.	nebijām, nebiju, nebūt	B1	Вони не отримали листа.	Они не получили письмо.	They hadn’t received the letter.
+Saliktā pagātne	Viņa bija [dzirdējusi] šo dziesmu agrāk.	dzirdējis, dzirdēt, dzirdēja	B2	Вона чула цю пісню раніше.	Она слышала эту песню раньше.	She had heard this song before.
+Saliktā pagātne	Naktī bija [uzsnidzis] sniegs.	uzsnigusi, uzsnigt, uzsniga	B1	Уночі випав сніг.	Ночью выпал снег.	Snow had fallen during the night.
+Saliktā pagātne	Veikals jau [bija] aizvēries.	biju, būt, bijām	B1	Магазин уже зачинився.	Магазин уже закрылся.	The store had already closed.
+Saliktā pagātne	Bērni bija [aizmiguši] mašīnā.	aizmidzis, aizmigusi, aizmigt	B1	Діти заснули в машині.	Дети уснули в машине.	The children had fallen asleep in the car.
+Saliktā pagātne	Mēs zinājām, ka viņš to [bija] izdarījis.	biju, būt, bijām	B2	Ми знали, що він це зробив.	Мы знали, что он это сделал.	We knew that he had done it.
+Saliktā pagātne	Kad mēs ienācām, koncerts vēl nebija [sācies].	sākusies, sākties, sākās	B2	Коли ми зайшли, концерт ще не почався.	Когда мы вошли, концерт ещё не начался.	When we came in, the concert hadn’t started yet.
+Saliktā pagātne	Māsa bija [izcepusi] kūku.	izcepis, izcept, izcepa	B1	Сестра спекла торт.	Сестра испекла торт.	My sister had baked a cake.
+Saliktā pagātne	Pirms tam viņi [bija] dzīvojuši Liepājā.	biju, bijām, būt	B2	До того вони жили в Лієпаї.	До этого они жили в Лиепае.	Before that, they had lived in Liepāja.
+Saliktā pagātne	Meitenes jau bija [pabeigušas] darbu.	pabeiguši, pabeigusi, pabeigt	B1	Дівчата вже закінчили роботу.	Девушки уже закончили работу.	The girls had already finished the work.
+Saliktā pagātne	Autobuss bija [apstājies] uz ceļa.	apstājusies, apstāties, apstājās	B1	Автобус зупинився на дорозі.	Автобус остановился на дороге.	The bus had stopped on the road.
+Saliktā pagātne	Tobrīd mēs vēl [nebijām] iepazinušies.	nebija, nebiju, nebūt	B1	Тоді ми ще не були знайомі.	Тогда мы ещё не были знакомы.	We hadn’t met yet at that time.
+Saliktā pagātne	Kad mēs piezvanījām, viņa jau bija [aizgājusi].	aizgājis, aiziet, aizgāja	B2	Коли ми подзвонили, вона вже пішла.	Когда мы позвонили, она уже ушла.	When we called, she had already left.
+Nākotne	Rīt mēs [brauksim] uz jūru.	braucām, brauksiet, braukt	B1	Завтра ми поїдемо на море.	Завтра мы поедем на море.	Tomorrow we will go to the sea.
+Nākotne	Rīt [būs] silts.	bija, būt, būšu	A2	Завтра буде тепло.	Завтра будет тепло.	It will be warm tomorrow.
+Nākotne	Viņi [atnāks] vēlāk.	atnākt, atnākšu, atnāksim	A2	Вони прийдуть пізніше.	Они придут позже.	They will come later.
+Nākotne	Es tev [piezvanīšu] vakarā.	piezvanīt, piezvanīsi, piezvanīs	A2	Я подзвоню тобі ввечері.	Я позвоню тебе вечером.	I’ll call you in the evening.
+Nākotne	Viņi droši vien [kavēsies].	kavēšos, kavēties, kavēsimies	A2	Вони, мабуть, запізняться.	Они, наверное, опоздают.	They will probably be late.
+Nākotne	Es tev [aizsūtīšu] ziņu.	aizsūtīt, aizsūtīs, aizsūtīsi	A2	Я надішлю тобі повідомлення.	Я пришлю тебе сообщение.	I’ll send you a message.
+Nākotne	Rīt mēs [būsim] mājās.	bijām, būt, būs	A1	Завтра ми будемо вдома.	Завтра мы будем дома.	Tomorrow we’ll be at home.
+Nākotne	Vecāki [atbrauks] rīt.	atbraukt, atbraukšu, atbrauksim	A1	Батьки приїдуть завтра.	Родители приедут завтра.	My parents will arrive tomorrow.
+Nākotne	Protams, es [palīdzēšu].	palīdzēt, palīdzēsi, palīdzēs	A1	Звісно, я допоможу.	Конечно, я помогу.	Of course I’ll help.
+Nākotne	Šovakar mums [būs] viesi.	būt, būšu, būsim	A2	Сьогодні ввечері в нас будуть гості.	Сегодня вечером у нас будут гости.	We’re having guests tonight.
+Nākotne	Projekts [beigsies] maijā.	beigties, beigšos, beigsimies	A2	Проєкт закінчиться в травні.	Проект закончится в мае.	The project will end in May.
+Nākotne	Iespējams, rīt [līs].	līt, lija, līšu	A2	Можливо, завтра буде дощ.	Возможно, завтра будет дождь.	It might rain tomorrow.
+Nākotne	Mēs [veiksim] pārskaitījumu uz jūsu kontu.	veikt, veiks, veikšu	B1	Ми зробимо переказ на ваш рахунок.	Мы сделаем перевод на ваш счёт.	We will make a transfer to your account.
+Nākotne	Ārstēšana [ilgs] mēnesi.	ilgt, ilgšu, ilgsim	B1	Лікування триватиме місяць.	Лечение продлится месяц.	The treatment will take a month.
+Nākotne	Mēs [apsvērsim] jūsu piedāvājumu.	apsvērt, apsvērs, apsvēršu	B1	Ми розглянемо вашу пропозицію.	Мы рассмотрим ваше предложение.	We will consider your offer.
+Nākotne	Viesi [nāks] sešos, saklāsim galdu.	nākt, nākšu, nāksim	A1	Гості прийдуть о шостій, накриймо на стіл.	Гости придут в шесть, накроем на стол.	The guests are coming at six, let’s set the table.
+Nākotne	Rīt mēs [runāsim] ar ārstu.	runājām, runāt, runās	B1	Завтра ми поговоримо з лікарем.	Завтра мы поговорим с врачом.	Tomorrow we will talk to the doctor.
+Nākotne	Vai tu rīt [strādāsi]?	strādāt, strādāšu, strādās	A2	Ти завтра працюватимеш?	Ты завтра будешь работать?	Will you be working tomorrow?
+Nākotne	Es drīz [atgriezīšos].	atgriezties, atgriezīsies, atgriezīsimies	A2	Я скоро повернуся.	Я скоро вернусь.	I’ll be back soon.
+Nākotne	Jūs to [neaizmirsīsiet].	neaizmirst, neaizmirsīsi, neaizmirsīsim	A2	Ви цього не забудете.	Вы этого не забудете.	You won’t forget it.
+Nākotne	Viņa [mācīsies] Rīgā.	mācīties, mācīšos, mācīsimies	A2	Вона навчатиметься в Ризі.	Она будет учиться в Риге.	She will study in Riga.
+Nākotne	Veikals drīz [atvērsies].	atvērties, atvēršos, atvērsimies	A2	Магазин скоро відчиниться.	Магазин скоро откроется.	The store will open soon.
+Nākotne	Mēs jūs [gaidīsim] stacijā.	gaidīt, gaidīs, gaidīšu	A2	Ми чекатимемо на вас на вокзалі.	Мы будем ждать вас на вокзале.	We’ll be waiting for you at the station.
+Nākotne	Ko tu [teiksi] mammai?	teikt, teikšu, teiksim	A2	Що ти скажеш мамі?	Что ты скажешь маме?	What will you tell Mom?
+Nākotne	Rīt es [celšos] agri.	celties, celsies, celsimies	A2	Завтра я встану рано.	Завтра я встану рано.	I’ll get up early tomorrow.
+Nākotne	Pēc nedēļas mēs [zināsim] rezultātus.	zināt, zinājām, zinās	A2	Через тиждень ми знатимемо результати.	Через неделю мы будем знать результаты.	We’ll know the results in a week.
+Nākotne	Bērni [priecāsies] par dāvanām.	priecāties, priecāšos, priecāsimies	A2	Діти зрадіють подарункам.	Дети обрадуются подаркам.	The children will be happy about the presents.
+Saliktā nākotne	Līdz piektdienai mēs [būsim] pabeiguši darbu.	būt, būšu, būsiet	B2	До п’ятниці ми закінчимо роботу.	К пятнице мы закончим работу.	By Friday we will have finished the work.
+Saliktā nākotne	Viņi droši vien jau būs [aizbraukuši].	aizbraukt, aizbraucis, aizbrauks	B2	Вони, мабуть, уже поїхали.	Они, наверное, уже уехали.	They have probably already left.
+Saliktā nākotne	Rīt šajā laikā mēs jau [būsim] atbraukuši.	būt, būsiet, būšu	B2	Завтра в цей час ми вже приїдемо.	Завтра в это время мы уже приедем.	By this time tomorrow we will have arrived.
+Saliktā nākotne	Līdz vasarai viņa būs [iemācījusies] latviešu valodu.	iemācīties, iemācījās, iemācīsies	B2	До літа вона вивчить латиську мову.	К лету она выучит латышский язык.	By summer she will have learned Latvian.
+Saliktā nākotne	Pēc stundas filma [būs] beigusies.	būšu, būt, būsi	B2	За годину фільм закінчиться.	Через час фильм закончится.	In an hour the movie will be over.
+Saliktā nākotne	Līdz pirmdienai viņa būs [uzrakstījusi] rakstu.	uzrakstījis, uzrakstīt, uzrakstīs	B2	До понеділка вона напише статтю.	К понедельнику она напишет статью.	By Monday she will have written the article.
+Saliktā nākotne	Kad jūs atbrauksiet, mēs jau [būsim] paēduši.	būt, būs, būsiet	B2	Коли ви приїдете, ми вже поїмо.	Когда вы приедете, мы уже поедим.	By the time you arrive, we will have eaten.
+Saliktā nākotne	Pēc gada viņi būs [uzcēluši] māju.	uzcēlis, uzcelt, uzcels	B2	Через рік вони збудують дім.	Через год они построят дом.	In a year they will have built a house.
+Saliktā nākotne	Līdz rītam sniegs [būs] nokusis.	būšu, būt, būsi	B1	До ранку сніг розтане.	К утру снег растает.	By morning the snow will have melted.
+Saliktā nākotne	Rīt šajā laikā viņš jau būs [aizlidojis].	aizlidojusi, aizlidot, aizlidos	B2	Завтра в цей час він уже полетить.	Завтра в это время он уже улетит.	By this time tomorrow he will have flown out.
+Saliktā nākotne	Līdz svētkiem mēs [būsim] visu sagatavojuši.	būs, būt, būšu	B2	До свят ми все підготуємо.	К празднику мы всё подготовим.	By the holiday we will have prepared everything.
+Saliktā nākotne	Viņa droši vien jau būs [aizmigusi].	aizmidzis, aizmigt, aizmigs	B2	Вона, мабуть, уже засне.	Она, наверное, уже уснёт.	She will probably have fallen asleep by then.
+Saliktā nākotne	Kad filma beigsies, veikali jau [būs] aizvērušies.	būt, būsim, būšu	B2	Коли фільм закінчиться, магазини вже зачиняться.	Когда фильм закончится, магазины уже закроются.	By the time the movie ends, the stores will have closed.
+Saliktā nākotne	Līdz maijam jūs [būsiet] nokārtojuši visus eksāmenus.	būs, būt, būsim	B2	До травня ви складете всі іспити.	К маю вы сдадите все экзамены.	By May you will have passed all your exams.
+Saliktā nākotne	Vai līdz rītdienai jūs [būsiet] izlēmuši?	būsim, būs, būt	B2	До завтра ви вирішите?	К завтрашнему дню вы решите?	Will you have decided by tomorrow?
+Saliktā nākotne	Līdz pusnaktij visi viesi būs [aizgājuši].	aizgājis, aizgājusi, aiziet	B2	До півночі всі гості підуть.	К полуночи все гости уйдут.	By midnight all the guests will have left.
+Saliktā nākotne	Līdz ziemai putni būs [aizlidojuši].	aizlidojis, aizlidojusi, aizlidot	B1	До зими птахи відлетять.	К зиме птицы улетят.	By winter the birds will have flown away.
+Saliktā nākotne	Kad tu pamodīsies, mēs jau [būsim] aizbraukuši.	būs, būt, būsiet	B2	Коли ти прокинешся, ми вже поїдемо.	Когда ты проснёшься, мы уже уедем.	By the time you wake up, we will have left.
+Saliktā nākotne	Līdz septiņiem mamma būs [pagatavojusi] vakariņas.	pagatavojis, pagatavot, pagatavos	B2	До сьомої мама приготує вечерю.	К семи мама приготовит ужин.	By seven Mom will have made dinner.
+Saliktā nākotne	Līdz nedēļas beigām meistars būs [salabojis] jumtu.	salabojusi, salabot, salabos	B2	До кінця тижня майстер полагодить дах.	К концу недели мастер починит крышу.	By the end of the week the repairman will have fixed the roof.
+Saliktā nākotne	Viņi droši vien jau [būs] saņēmuši vēstuli.	būšu, būt, būsim	B2	Вони, мабуть, уже отримали листа.	Они, наверное, уже получили письмо.	They will probably have received the letter by now.
+Saliktā nākotne	Nākamvasar mēs [būsim] nodzīvojuši šeit desmit gadus.	būs, būt, būšu	B2	Наступного літа мине десять років, як ми тут живемо.	Следующим летом будет десять лет, как мы здесь живём.	Next summer we will have lived here for ten years.
+Saliktā nākotne	Līdz trešdienai viņa būs [atbildējusi] uz visām vēstulēm.	atbildējis, atbildēt, atbildēs	B2	До середи вона відповість на всі листи.	К среде она ответит на все письма.	By Wednesday she will have answered all the letters.
+Saliktā nākotne	Pēc desmit minūtēm ūdens būs [uzvārījies].	uzvārījusies, uzvārīties, uzvārīsies	B2	Через десять хвилин вода закипить.	Через десять минут вода закипит.	In ten minutes the water will have boiled.
+Saliktā nākotne	Līdz jūnijam meitenes būs [beigušas] skolu.	beiguši, beigusi, beigt	B2	До червня дівчата закінчать школу.	К июню девочки закончат школу.	By June the girls will have finished school.
