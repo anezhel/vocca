@@ -140,7 +140,7 @@ export function Topics({ course, route, go: go0, back }) {
 }
 
 // Экран уровня грамматики (25.12.2026; были строки с кольцом в одной карточке): сверху та же карточка уровня, что на «Практике»,
-// ниже темы — каждая на своей карточке: кольцо цвета уровня (верные ответы в тесте), название, перевод; «32 из 50» — когда тест начат или пройден
+// ниже темы — каждая на своей карточке: серое кольцо (верные ответы в тесте — чёрным), название, перевод; «32 из 50» — когда тест начат или пройден
 const LevelHead = ({ x }) => html`<div class="tile tile--big tile--head" data-level=${x.lvl}><span class="tile__lvl" aria-hidden="true">${x.lvl}</span>
   <span class="tile__text"><h1 class="tile__title" aria-label=${`${x.lvl}, ${x.title}`}>${x.title}</h1><span class="t-label-13">${x.kind} · ${x.sub}</span></span><${Bar} share=${x.share} /></div>`;
 const LevelTopic = ({ lvl, title, sub, test, tried, d, run }) => html`<${SpringButton} cls="tile tile--topic" spring=${true} data-level=${lvl} aria-label=${[title, sub, test].filter(Boolean).join('. ')} onClick=${run}>
