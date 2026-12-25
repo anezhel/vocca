@@ -53,7 +53,7 @@ export function DrillPick({ course, go, back, toast }) {
     <h1 class="title t-heading-h2">${L(T.title)}</h1>
     <div class="tiles quiz-tiles">${[
       { id: 'learned', icon: 'check', tone: 'lavender', title: L(T.learned), sub: known < 4 ? L(T.learnedFew) : L(T.learnedSub, { n: Math.min(ROUND, known), t: known }), off: known < 4 && L(T.learnedNone) },
-      { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(T.errors), sub: bad ? pn(bad, 'words') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
+      { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(T.errors), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
     .map((x) => html`<button key=${x.id} class=${cx('tile', 'tile--' + x.tone, x.off && 'tile--off')} onClick=${() => (x.off ? toast(x.off) : go('drill', { set: x.id }))}>
       <span class="tile__icon"><${Icon} name=${x.icon} size=${20} /></span>
       <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}</span></span></button>`)}</div>
