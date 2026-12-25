@@ -10,13 +10,13 @@ import { drillable } from '../core/quiz-groups.js';
 import { grammarTopics, learnedWords, mistakesOf } from '../core/quiz.js';
 import { topicTest, testState } from '../core/test-state.js';
 
+// Тесты не по теме: их названия — и на плитках, и в итоге теста
+export const SETS = { learned: { uk: 'Вивчені слова', ru: 'Выученные слова', en: 'Known words' }, mistakes: { uk: 'Мої помилки', ru: 'Мои ошибки', en: 'My mistakes' } };
 const T = {
   title: { uk: 'Тест', ru: 'Тест', en: 'Test' },   // раньше «Тренажер», «Перевір себе»; кнопка — «Пройти тест» (24.12.2026)
-  learned: { uk: 'Вивчені слова', ru: 'Выученные слова', en: 'Known words' },
   learnedSub: { uk: '{n} із {t}', ru: '{n} из {t}', en: '{n} of {t}' },
   learnedFew: { uk: 'Від 4 слів', ru: 'От 4 слов', en: 'From 4 words' },
   learnedNone: { uk: 'Познач «Уже знаю» хоча б 4 слова — тоді їх можна буде перевірити', ru: 'Отметь «Уже знаю» хотя бы 4 слова — тогда их можно будет проверить', en: 'Mark at least 4 words “I know it” to test them' },
-  errors: { uk: 'Мої помилки', ru: 'Мои ошибки', en: 'My mistakes' },
   errorsNone: { uk: 'Помилок немає', ru: 'Ошибок нет', en: 'No mistakes' },
   best: { uk: 'Найкраще: {n} / {t}', ru: 'Лучшее: {n} / {t}', en: 'Best: {n} / {t}' },
   never: { uk: 'Ще не тренувалися', ru: 'Ещё не тренировались', en: 'Not tried yet' },
@@ -52,8 +52,8 @@ export function DrillPick({ course, go, back, toast }) {
     <${TopBar} onBack=${back} />
     <h1 class="title t-heading-h2">${L(T.title)}</h1>
     <div class="tiles quiz-tiles">${[
-      { id: 'learned', icon: 'check', tone: 'lavender', title: L(T.learned), sub: known < 4 ? L(T.learnedFew) : L(T.learnedSub, { n: Math.min(ROUND, known), t: known }), off: known < 4 && L(T.learnedNone) },
-      { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(T.errors), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
+      { id: 'learned', icon: 'check', tone: 'lavender', title: L(SETS.learned), sub: known < 4 ? L(T.learnedFew) : L(T.learnedSub, { n: Math.min(ROUND, known), t: known }), off: known < 4 && L(T.learnedNone) },
+      { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(SETS.mistakes), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
     .map((x) => html`<button key=${x.id} class=${cx('tile', 'tile--' + x.tone, x.off && 'tile--off')} onClick=${() => (x.off ? toast(x.off) : go('drill', { set: x.id }))}>
       <span class="tile__icon"><${Icon} name=${x.icon} size=${20} /></span>
       <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}</span></span></button>`)}</div>

@@ -29,8 +29,8 @@ export function rightIn(course, g, items = g.items) {
   return items.filter((x) => tested[`${g.id}/${x.id}`] && !(`${g.id}/${x.id}` in mistakes)).length;
 }
 export function saveTest(course, x, qs, marks) { update(() => { const p = progress(course.id), id = testId(x); if (qs) p.test[id] = { ids: qs.map((q) => q.id), marks: [...marks] }; else delete p.test[id]; }); }
-// Разбор итога (25.12.2026): у грамматики — по правилам, у «3 форм глаголов» — по формам (form 0–2). Сначала то, где доля верных меньше.
-// Одно правило на весь тест — разбирать нечего: null
+// Разбор итога (25.12.2026): у грамматики — по правилам, у «3 форм глаголов» — по формам (form 0–2). Сначала то, где доля верных меньше, а формы — по порядку.
+// У подборок разбирать нечего: null
 export function breakdown(qs, marks) {
   const by = new Map();
   qs.forEach((q, i) => {
@@ -38,7 +38,7 @@ export function breakdown(qs, marks) {
     const x = by.get(key) || { w: q.answer, form: q.form, lvl: q.ruleLvl, ok: 0, t: 0 };
     x.t++; if (marks[i]) x.ok++; by.set(key, x);
   });
-  return by.size > 1 ? [...by.values()].sort((a, b) => a.ok / a.t - b.ok / b.t) : null;
+  return by.size ? [...by.values()].sort((a, b) => (a.lvl ? a.ok / a.t - b.ok / b.t : a.form - b.form)) : null;
 }
 // Продолжить: те же задания. Если какого-то предложения больше нет (обновились таблицы, сменили вариант английского) — null, тест начнётся заново
 export function resumeTest(course, x) {
