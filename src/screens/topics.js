@@ -166,7 +166,7 @@ export function TopicList({ course, route, go: go0, back }) {
   const rows = one ? one.items.map((x) => row(x.rule ? x.rule.id : x.g.id, x.rule ? x.rule.short : L(x.g.title), [x], () => item(x)))
     : blocks.filter((b) => b.lvl === route.id).map((b) => row(b.id, b.title, b.items, () => openTopic(b), b.tr, b));
   const title = one ? one.title : `${route.id} · ${t('levels.' + route.id)}`;
-  return html`<${Screen} cls=${cx('screen--grey', enter(route))}>
+  return html`<${Screen} cls=${enter(route)}>
     <${TopBar} onBack=${back} title=${title} />   ${'' /* в строке с «Назад», счётчика тем нет (25.12.2026) */}
     <div class="card topic-list">${rows.map((r) => html`<button key=${r.id} class="srow topic-row" onClick=${r.run}><${ShareRing} ...${r.d} />
       <span class="srow__text"><span class="t-label-16">${r.title}</span><span class="t-label-14 muted">${r.sub}</span>${r.test && html`<span class="t-label-14 muted test-line">${r.test}</span>`}</span>

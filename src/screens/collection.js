@@ -93,7 +93,7 @@ export function Collection({ course, route, go: go0, back }) {
   // «Пройти тест» (25.12.2026): у правила — карточкой под ним, по теме или выбранному времени; у подборки — кнопкой внизу
   const topic = rules && (course.topics || []).find((x) => x.id === cur.g.topic), test = topic && html`<${TestButton} course=${course} x=${topicTest(course, topic)} go=${go} />`;
   // Заголовка добірки над карточками нет (решение дизайнера, 26.11.2026; было «Синоніми», «Антоніми»…)
-  return html`<${Screen} key=${tabs ? 'tabs' : start + ':' + pos} cls=${cx('screen--grey', !rules && hideTrCls(), enterCls(enter))} tone="sky" onClick=${rules ? null : revealTr} bottom=${rules ? null : html`<div class="row-arrows row-arrows--compact">
+  return html`<${Screen} key=${tabs ? 'tabs' : start + ':' + pos} cls=${cx(!rules && hideTrCls(), enterCls(enter))} tone="sky" onClick=${rules ? null : revealTr} bottom=${rules ? null : html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
       <${Button} variant="secondary" label=${t('today.trainer')} onClick=${toTest} />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>

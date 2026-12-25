@@ -66,7 +66,7 @@ function Weak({ course, go }) {
 
 export function Stats({ course, route = {}, go: go0, back }) {
   const go = useKeepScroll(route, go0), tab = practiceView() === 'lenta', days = streak(), { total } = learnedStats(course);
-  return html`<${Screen} cls=${cx('screen--tab screen--grey screen--stats', !tab && !route.seen && 'screen--from-right')}>
+  return html`<${Screen} cls=${cx('screen--tab screen--stats', !tab && !route.seen && 'screen--from-right')}>
     ${tab ? html`<div class="top-space"></div>` : html`<${TopBar} onBack=${back} />`}<${Title} main=${t('nav.stats')} />
     <${Week} />
     <div class="facts"><${Fact} n=${days} text=${t('today.statStreak', { d: plural(days, 'days') })} tone="peach" /><${Fact} n=${total} text=${t('progress.learned', { w: plural(total, 'words') })} tone="mint" /></div>

@@ -69,7 +69,7 @@ function Home({ course, group, route, go, back }) {
   const lang = ttsLang(course), ref = useRef(null);
   const again = mistakesOf(course).filter((m) => m.g === group).map((m) => m.it).reverse();   // последние ошибки — сверху
   useEffect(() => { if (route.x) ref.current.scrollLeft = route.x; }, []);   // вернулись «Назад» — ряд там же
-  return html`<${Screen} cls="screen--grey screen--verbs" tone="sky">
+  return html`<${Screen} cls="screen--verbs" tone="sky">
     <${TopBar} onBack=${back} />
     <div class="verbs-head"><${Title} main=${L(group.title)} /><p class="t-label-16-regular muted">${`${pn(group.items.length, 'verbs')} · ${t('verbs.right', { n: right(group.items) })}`}</p></div>
     <${TestButton} course=${course} x=${{ group }} go=${go} />
@@ -177,7 +177,7 @@ function VerbCards({ course, group, route, back, toast }) {
     update(() => { const cs = cards(course); cs[v.id] = { ...(cs[v.id] || {}), seen: Date.now() }; });
     if (pos + 1 < list.length) { step(pos + 1, dir); setFar(Math.max(far, pos + 1)); } else { setFar(Math.max(far, pos)); setEnter(dir); setDone(true); }
   }
-  return html`<${Screen} key=${start + ':' + pos} cls=${cx('screen--lesson screen--grey', hideTrCls(), enterCls(enter))} tone="sky" onClick=${revealTr} bottom=${html`<div class="row-arrows row-arrows--compact">
+  return html`<${Screen} key=${start + ':' + pos} cls=${cx('screen--lesson', hideTrCls(), enterCls(enter))} tone="sky" onClick=${revealTr} bottom=${html`<div class="row-arrows row-arrows--compact">
       <button class="nav-arrow" disabled=${pos === 0} onClick=${() => step(pos - 1, 'left')} aria-label=${t('lesson.prevWord')}><${Icon} name="chevron-left" size=${22} /></button>
       <${Button} variant="secondary" label=${t('lesson.alreadyKnow')} onClick=${() => { knownToast(course, toast, knowWords(course, [v.v1.split(' / ')[0]])); }}   /* остаёмся на глаголе (21.12.2026) */ />
       <button class="nav-arrow" onClick=${() => (pos < far ? step(pos + 1, 'right') : next('right'))} aria-label=${t('lesson.nextWord')}><${Icon} name="chevron-right" size=${22} /></button></div>`}>

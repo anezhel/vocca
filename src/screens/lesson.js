@@ -123,7 +123,7 @@ function WordCard({ course, w, lesson, bar, item, chosen, enter, onAnswer, onPre
   // «Сховати переклад» (меню «⋯», 04.12.2026): переводы размыты, нажатие на размытый — показать
   // «Сховати переклад» (05.12.2026): переводов не видно совсем; нажатие на пример — перевод этого примера,
   // на другую карточку (слово, связанные слова) — переводы этой карточки. Остальные остаются скрытыми.
-  return html`<${Screen} cls=${cx('screen--lesson screen--grey', hideTrCls(), enterCls(enter))} tone="today" bottom=${bottom} onClick=${revealTr}>
+  return html`<${Screen} cls=${cx('screen--lesson', hideTrCls(), enterCls(enter))} tone="today" bottom=${bottom} onClick=${revealTr}>
     <${TopBar} onClose=${bar.onClose} total=${bar.total} done=${bar.done + 1} count=${bar.count || counter(lesson)} sound eye=${bar.eye} />
     <div class="word-pair">
       <div class="card word-main">
