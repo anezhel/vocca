@@ -20,7 +20,7 @@ export default {
   grammar: true,                                        // есть «Граматика» и «Часи» (у латышского пока нет — блоки и ссылка «Граматика» скрыты)
   inLang: { uk: 'англійською', ru: 'по-английски', en: 'in English' },   // «Згадай англійською»
   ofLang: { uk: 'англійської', ru: 'английского', en: 'English' },    // «твій рівень англійської»
-  files: { words: 'words.tsv', tests: 'rule-test.tsv' }, also,
+  files: { words: 'words', tests: 'rule-test.tsv' }, also,
 
   // Вариант английского (Настройки → «Англійська · вимова й слова»). tts — голос телефона для озвучки.
   variants: [
