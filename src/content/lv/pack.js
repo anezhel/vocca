@@ -8,7 +8,7 @@ export default {
   name: 'Latviešu',
   inflected: true,                                      // слова меняют окончания: примеры добірок узнают слово по основе ([liela] → liels)
   english: true,                                        // переводы есть и на английском (колонки en, example_en, …_en): язык переводов не спрашиваем (24.12.2026)
-  count: 4496,
+  count: 4892,
   // Старое слово → слово, на которое переходит отметка «Вивчено». Дополнять при каждом переименовании или удалении повтора.
   renamed: {
     'saprašana': 'sapratne', 'otrreizēja pārstrāde': 'otrreizējā pārstrāde', 'putekļu sūcējs': 'putekļsūcējs', 'veļasmašīna': 'veļas mašīna',

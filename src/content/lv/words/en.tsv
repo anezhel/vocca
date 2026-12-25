@@ -1,4 +1,4 @@
-# 2b07a08c5e
+# c060139cdc
 en	example_en
 hello, hi	Hello! How are you?
 thank you	Thank you for your help!
@@ -38,6 +38,7 @@ to drink	Drink more water!
 city, town	Riga is a big city.
 street	Our street is quiet.
 store	The store is open until nine.
+Latvian (language)	We’re learning Latvian.
 bus	I go to work by bus.
 car	Her car is red.
 market	On Saturdays we go to the market.
@@ -46,6 +47,7 @@ book	This book is interesting.
 teacher	Our teacher is from Liepāja.
 work, job	I like my job.
 to work	I work from home.
+cup	A cup of tea, please.
 money	I don’t have any money.
 to buy	I want to buy a new phone.
 day	Have a nice day!
@@ -53,6 +55,7 @@ week	I go to the gym three times a week.
 year	Happy New Year!
 today	It’s cold today.
 tomorrow	See you tomorrow!
+English (language)	English isn’t difficult.
 morning	The morning was sunny.
 night	Good night!
 time; weather	I don’t have time.
@@ -61,6 +64,7 @@ good	That’s a good idea.
 bad	The weather is bad today.
 big	They have a big dog.
 small	I live in a small town.
+Ukrainian (language)	She teaches Ukrainian.
 new, young	Is that a new bag?
 old	My car is very old.
 warm	It’s warm today.
@@ -69,6 +73,7 @@ happy	She looks happy.
 tired	He is tired after work.
 to go, to walk	Let’s go home!
 to go, to drive	Tomorrow we’re going to Jūrmala.
+orange	He has an orange hat.
 to see	I can see the sea.
 to know	I don’t know the answer.
 to want	I want to sleep.
@@ -76,6 +81,7 @@ to like	I like this song.
 to love	I love my city.
 to read	I read before going to bed.
 to write	The child is writing a letter to Grandma.
+T-shirt	This T-shirt is too big.
 to speak, to talk	Do you speak Latvian?
 to sleep	I sleep eight hours.
 phone	My phone is dead.
@@ -84,6 +90,7 @@ hand, arm	Wash your hands!
 head	I have a headache.
 dog	Our dog loves snow.
 cat	The cat is sleeping on the couch.
+Mr., gentleman	Good afternoon, Mr. Bērziņš!
 sun	The sun is shining.
 rain	It’s raining outside.
 sea	In summer we go to the sea.
@@ -91,6 +98,7 @@ color, paint	What is your favorite color?
 one	I have one brother.
 two	Two coffees, please.
 ticket	I need a ticket to Liepāja.
+Latvia	We live in Latvia.
 to live	I live in Riga.
 to move (to a new home)	We’re moving to Jelgava.
 rent	The rent has to be paid by the first.
@@ -137,23 +145,30 @@ to study, to learn	I’m learning Latvian.
 to understand	I don’t understand this word.
 to remember	I remember his face.
 to forget	Don’t forget to call me!
+mushroom	We pick mushrooms in the fall.
 exam	The exam is next Monday.
 easy; light	This test is easy.
 difficult, hard	Latvian grammar is difficult.
+million	A million people live in the city.
 quiet	This is a quiet neighborhood.
 different, various	We have different opinions.
+honey	I drink tea with honey.
 dangerous	This road is dangerous.
 angry	Why are you angry?
 boring	The children are bored.
+sign	This sign means you can’t smoke here.
 favorite	Pizza is my favorite food.
 hobby	My hobby is photography.
 to swim	Can you swim?
+one and a half	We waited for an hour and a half.
 concert	We have tickets to the concert.
 to cook, to prepare	My husband cooks on Sundays.
 vegetables	Eat more vegetables!
+toothbrush	Take your toothbrush with you.
 meat	Do you eat meat?
 fish	On Fridays we eat fish.
 maybe, perhaps	Maybe tomorrow.
+cartoon	The kids are watching a cartoon.
 enough	Do you have enough time?
 reliable	The bus isn’t very reliable.
 appointment	I have a doctor’s appointment at four.
@@ -215,6 +230,7 @@ she	She is a teacher.
 we	We’re going home.
 you (formal or plural)	Are you from Latvia?
 they	They live in the countryside.
+pasta	The kids like pasta with cheese.
 my	This is my phone.
 your	Where is your apartment?
 one’s own	We’re going in our own car.
@@ -223,6 +239,7 @@ that, it	That’s my brother.
 what; who	What is that?
 which, who	Which bus goes to the center?
 where	Where is the station?
+in Ukrainian	We speak Ukrainian at home.
 when	When does the concert start?
 how	How are you?
 why	Why are you laughing?
@@ -230,6 +247,7 @@ how much, how many	How much does it cost?
 what kind of; someone	What’s the weather like today?
 to be	Tomorrow we’ll be at home.
 and	Bread and milk.
+good luck	Good luck with your new job!
 but	The apartment is small but warm.
 or; whether (in questions)	Coffee or tea?
 because	We’re staying home because it’s raining.
@@ -238,6 +256,7 @@ with	I’m going with a friend.
 without	Coffee without sugar, please.
 to; on	We’re going to Liepāja.
 from	He is from Ukraine.
+to stay	We’re staying home today.
 at, to	We’re at the doctor’s.
 about; for	Thank you for your help!
 after	After work I go to the store.
@@ -245,6 +264,7 @@ before	Wash your hands before eating.
 until, to	The store is open until nine.
 also, too	I want coffee too.
 very	Very tasty!
+zoo	We’re going to the zoo on Sunday.
 not	Not today, but tomorrow.
 well, fine	Everything is fine.
 badly	I feel bad today.
@@ -253,6 +273,7 @@ little, few	I don’t have much time.
 here	Here is my house.
 there	There’s a park over there.
 here	Can I smoke here?
+nice to meet you	My name is Olga. Nice to meet you!
 more, still	One more coffee, please.
 already	We’re already at home.
 only	I only have ten euros.
@@ -261,6 +282,7 @@ everyone, all	Everyone is here.
 everything	Everything is fine.
 nothing	Nothing has happened.
 good afternoon, hello	Hello! How can I help you?
+pizza	We’re ordering a pizza.
 good morning	Good morning! How did you sleep?
 good evening	Good evening, everyone!
 good night	Good night, children!
@@ -268,6 +290,7 @@ goodbye	Goodbye, see you tomorrow!
 hi; bye	Hi! How’s it going?
 sorry, excuse me	Excuse me, where is the bathroom?
 zero	It’s zero degrees outside.
+box	The toys are in the box.
 three	We have three rooms.
 four	Four people are waiting for the bus.
 five	Five euros, please.
@@ -276,52 +299,82 @@ seven	There are seven days in a week.
 eight	I sleep eight hours.
 nine	The store opens at nine.
 ten	It costs ten euros.
+ball	Where’s my ball?
 twenty	There are twenty students in the class.
+eleven	My sister is eleven years old.
 hundred	A hundred meters to the station.
 thousand	A thousand euros a month.
 first	This is my first day at work.
+twelve	There are twelve months in a year.
 second	We live on the second floor.
 third	The third door on the right.
 person	He is a good person.
+thirteen	There are thirteen children in the class.
+fourth	We live on the fourth floor.
+radio	We listen to the radio in the car.
 guy, young man	That guy is my neighbor.
 girl	The girl is reading a book.
 boy	The boy is playing soccer.
+fourteen	The bus leaves in fourteen minutes.
+fifth	Today is May fifth.
 son	Our son goes to school.
 daughter	Their daughter lives in London.
 parents	My parents live in Kyiv.
+fifteen	The lesson starts in fifteen minutes.
+sixth	Her birthday is on June sixth.
 grandmother	Grandma is baking pies.
 grandfather	Grandpa is working in the garden.
+welcome	Welcome to Riga!
 mom	Mom calls every evening.
+sixteen	It’s sixteen degrees today.
+seventh	The office is on the seventh floor.
 dad	Dad is driving the car.
 friend (female)	My friend speaks Latvian.
 student	He is a student.
+seventeen	The ticket costs seventeen euros.
+eighth	The holiday is on March eighth.
 student, pupil	The students are taking a test.
 last name	Please write your last name.
 age	What is your age?
+eighteen	He’s already eighteen years old.
+ninth	Our seats are in the ninth row.
 address	What is your address?
+enjoy your meal	The soup is ready. Enjoy your meal!
 country, state	What country are you from?
 language	The Latvian language is beautiful.
+nineteen	There are nineteen students in our group.
+tenth	This is the tenth lesson.
 in Latvian	I speak a little Latvian.
 in English	Do you speak English?
 in Russian	He understands Russian.
+thirty	There are thirty days in June.
 body	Sport is good for the body.
 eye	She has blue eyes.
+candy	Do you want some candy?
 ear	My ear hurts.
+forty	It’s forty kilometers to Riga.
 nose	The child has a runny nose.
 mouth	Open your mouth, please.
 tooth	I have a toothache.
+fifty	This bag costs fifty euros.
 hair	She has long hair.
 face	Wash your face!
 leg, foot	His leg hurts.
+sixty	There are sixty minutes in an hour.
 stomach, belly	The child has a stomachache.
+purple	These flowers are purple.
 back	My back hurts after work.
 heart	My heart is beating fast.
+seventy	Grandpa is seventy years old.
 finger	He cut his finger.
 hospital	The hospital is nearby.
 temperature, fever	The child has a fever.
+eighty	There are eighty pages in the book.
 to hurt, to ache	I have a headache.
 healthy	Everyone is healthy.
+clothes	The dirty clothes are in the basket.
 clothes	The clothes are in the closet.
+ninety	There are ninety rooms in the hotel.
 dress	What a beautiful dress!
 shirt	The white shirt is clean.
 sweater	It’s cold outside, put on a sweater.
@@ -329,6 +382,7 @@ coat	In winter we wear coats.
 hat	Don’t forget your hat!
 boots	The new boots are warm.
 socks	Where are my socks?
+Mrs., lady	Mrs. Kalniņa is our teacher.
 skirt	The skirt is too short.
 jeans	These jeans are comfortable.
 bag	My bag is heavy.
@@ -337,6 +391,7 @@ to get dressed	The children are getting dressed for school.
 food, dish	The food is delicious.
 juice	Orange juice, please.
 beer	One beer, please.
+Ukraine	They’re from Ukraine.
 wine	A glass of wine, please.
 sugar	Tea without sugar.
 salt	Pass the salt, please.
@@ -344,6 +399,7 @@ butter	Bread and butter.
 cheese	There is delicious cheese in Latvia.
 sausage	The children are eating bread with sausage.
 chicken	There’s chicken for dinner.
+you’re welcome	— Thank you! — You’re welcome!
 potato	Latvians often eat potatoes.
 rice	Chicken with rice, please.
 soup	The soup is hot.
@@ -352,6 +408,7 @@ fruit	Fruit is healthy.
 banana	The child is eating a banana.
 tomato	The tomatoes are red.
 cucumber	Salad with cucumbers.
+all the best	All the best! See you tomorrow.
 cake	A birthday cake.
 ice cream	The children want ice cream.
 tasty, delicious	The soup is very tasty.
@@ -359,6 +416,7 @@ hungry	The children are hungry.
 restaurant	We’re having dinner at a restaurant.
 café	Let’s meet at the café.
 menu	The menu, please!
+sandwich	Take a sandwich to school.
 bill, check	The check, please.
 glass	A glass of water, please.
 mug, cup	A cup of coffee in the morning.
@@ -367,6 +425,7 @@ knife	The knife is sharp.
 fork	I need a fork.
 spoon	You eat soup with a spoon.
 bathroom	The bathroom is small.
+bye	Bye! See you tomorrow!
 bedroom	There’s a big bed in the bedroom.
 toilet, restroom	Where is the restroom?
 floor, story	We live on the third floor.
@@ -413,6 +472,7 @@ minute	Wait a minute, please.
 month	The course lasts three months.
 clock, watch; time	What time is it?
 Monday	Work starts on Monday.
+Russian (language)	This book is in Russian.
 Tuesday	We have Latvian on Tuesday.
 Wednesday	See you on Wednesday.
 Thursday	There’s a concert on Thursday.
@@ -498,6 +558,7 @@ pleasant	He has a pleasant voice.
 to laugh	The children are laughing.
 to cry	The child is crying.
 to be glad	We’re glad to see you.
+photograph	My family is in this photograph.
 to do	What are you doing?
 to make	Mom is making dinner.
 to come	Come here!
@@ -682,630 +743,952 @@ last, past	Last year we were in Italy.
 last	This is the last bus.
 only	It’s the only store in the village.
 relatives	All the relatives come for the holidays.
+left	My left hand hurts.
 aunt	My aunt lives in Cēsis.
 uncle	My uncle works as a driver.
 cousin (male)	My cousin is studying in Riga.
+to hold	Hold my bag, please.
 cousin (female)	My cousin is getting married in the summer.
 grandchild	The grandparents are waiting for their grandchildren.
 grandparents	My grandparents live in the countryside.
+shorts	I wear shorts in summer.
 wedding	The wedding will be in August.
 to get married	They got married last year.
 married	My brother is married.
+ceiling	The room has a high ceiling.
 to get divorced; to part	They got divorced a year ago.
 to be born	He was born in Daugavpils.
 to die	Grandpa died last winter.
+snake	We saw a snake in the forest.
 life	Life in the countryside is quiet.
 childhood	In our childhood we lived by the sea.
+beginning	The beginning of the movie is boring.
 young person	The young people are playing basketball.
 adult	A ticket for adults costs five euros.
 baby, toddler	The baby is sleeping.
+jam	Grandma is making strawberry jam.
 guest	We’re having guests tonight.
 visiting, on a visit	On Sunday we’re going to visit friends.
 to visit	We often visit our parents.
+playground	There’s a new playground in the yard.
 to meet, to run into	Yesterday we ran into our teacher.
 to meet (each other)	Let’s meet at the station.
 to introduce	Introduce me to your friend.
+call, bell	I have to answer a call.
 character, personality	He has a nice personality.
 kind, polite	The saleswoman was very kind.
 friendly	The neighbors are friendly.
+classmate	My classmate is good at math.
 cheerful, fun	She is a cheerful girl.
 smart, clever	That’s a smart dog.
 stupid, silly	That was a stupid question.
+twice	I brush my teeth twice a day.
 shy	The child is shy.
 lazy	The cat is lazy.
+back	We’re walking back home.
 hardworking	He is a hardworking employee.
 strong	He is very strong.
 weak	He is weak after his illness.
+rabbit	We have a white rabbit.
 fat	The cat is fat.
 thin, slim	He is tall and thin.
 loud	The music is too loud.
+toothpaste	Where’s the toothpaste?
 loudly	Don’t talk so loudly!
 quietly	The child is sleeping, speak quietly.
 soft	The couch is soft.
+dance	This dance is very fast.
 hard	The bread is hard.
 wet	My hair is wet.
 dry	The laundry is already dry.
+right	He writes with his right hand.
 sharp	Careful, the knife is sharp!
 round	The table is round.
+end	The end of the book is sad.
 deep	The lake is deep.
 older	My brother is older than me.
 younger	My sister is two years younger.
+ham	I want some bread with ham.
 better	This option is better.
 worse	The weather is getting worse.
 bigger	We need a bigger apartment.
+voice	She has a beautiful voice.
 smaller	This suitcase is smaller.
 more	I need more time.
 less	Eat fewer sweets!
+wallet	My wallet is at home.
 most of all, the most	I like summer most of all.
 employee, worker	The company has a hundred employees.
 employer	The employer pays the salary.
+swimming pool	We go to the swimming pool on Tuesdays.
 company, business	She works at a big company.
 manager, head	The head of the department is on vacation.
 department	I work in the sales department.
+the day before yesterday	We came back the day before yesterday.
 position, job	He has a new position.
 duty, responsibility	What are your responsibilities?
+duck	Ducks are swimming in the lake.
 task	I have a difficult task today.
 project	The project will end in May.
 contract	Please sign the contract.
+to jump	The cat is jumping onto the table.
 application	Submit your application by Friday.
 job opening, vacancy	There’s a job opening at this company.
 résumé, CV	Send your résumé.
+sunglasses	Don’t forget your sunglasses!
 job interview	I have a job interview tomorrow.
 full-time work	He works full-time.
 part-time work	Students often work part-time.
+middle	The table is in the middle of the room.
 unemployment	Unemployment is falling.
 pension, retirement	Grandpa is retired.
 to earn	How much does he earn a month?
+grapes	Buy some white grapes.
 to earn, to make money	We’re earning money for a trip.
 worker, laborer	The workers are building a house.
+to be sick	She’s sick and isn’t at work.
 builder, construction worker	He is a builder.
 lawyer	We need a lawyer.
 accountant	The accountant calculates the salaries.
+doll	The girl has a new doll.
 programmer	He is a programmer.
 designer	The designer is drawing a new logo.
 hairdresser	I have to go to the hairdresser tomorrow.
+close	He’s a close friend of mine.
 dentist	The dentist is very good.
 waiter	The waiter is bringing the menu.
 farmer	The farmer grows potatoes.
+frying pan	Fry the eggs in a pan.
 break	There will be a break after the lesson.
 plan	What’s the plan for tomorrow?
 to plan	We’re planning a trip.
+bee	Bees fly from flower to flower.
 to organize	Who is organizing the party?
 to finish, to complete	We finished the project on time.
+bench	We sat on a bench in the park.
 to continue	Let’s continue tomorrow.
 to be late	Sorry, I’m running late.
 document	Where are my documents?
+early	We have an early flight.
 signature	We need your signature here.
 to sign	Sign here, please.
 to fill in, to fill out	Fill out this form.
+edge, side	Flowers grow at the side of the road.
 form	The form is on the website.
 printer	The printer isn’t working.
 to print	Please print the ticket.
+peas	At Christmas, Latvians eat gray peas.
 file	Send me the file.
 to save	Don’t forget to save the file.
 to download	Download the app.
+kitten	Our cat has four kittens.
 app	This app helps you learn.
 screen	The phone screen is broken.
 keyboard	A letter is missing on the keyboard.
+to fall	Leaves fall in autumn.
 mouse	The computer mouse isn’t working.
 charger	Do you have a charger?
+not far	The store isn’t far from the house.
 to charge	I have to charge my phone.
 to turn on	Turn on the computer.
 to turn off	Turn off your phones, please.
+sneakers	These sneakers are very comfortable.
 network, signal	There’s no signal here.
 illness, disease	The flu is a dangerous illness.
 to get sick, to fall ill	The child got the flu.
+help	Help! Thief!
 cough	He has a bad cough.
 runny nose	I have a runny nose.
 flu	Many people get the flu in winter.
+sleepy	The child is sleepy.
 cold	It’s just a cold.
 fever	The child has a fever.
 pill, tablet	Take one pill.
+to be thirsty	I’m very thirsty.
 prescription; recipe	You need a prescription for this medicine.
 patient	The doctor sees patients in the morning.
+art	I’m interested in art.
 ambulance	Call an ambulance!
 clinic	The clinic is open until eight.
 to injure, to hurt	He injured his arm.
+far, distant	It’s a long way home.
 to break	The boy broke his leg.
 blood	You need a blood test.
 throat; neck	I have a sore throat.
+to pronounce	How do you pronounce this word?
 shoulder	His shoulder hurts.
 knee	The child fell and hurt his knee.
 foot	My feet hurt after the walk.
+late	It’s already late in the evening.
 lip	Lips get dry in winter.
 skin	You have to protect your skin in the sun.
 weight	What is your weight?
+forward	Go forward and then turn left.
 sleep	Sleep is important for your health.
 health	How is your health?
+puppy	Our puppy is three months old.
 to look, to seem	You look good.
 to do sports, to exercise	We exercise three times a week.
 to train, to work out	He works out at the gym.
+than	Riga is bigger than Liepāja.
 gym	The gym is open all night.
 diet	She’s on a diet.
 housing, home	Housing in Riga is expensive.
+pancake	Dad makes pancakes on Sundays.
 to rent	We rent an apartment in the center.
 to rent out	They rent out a room to a student.
 owner, landlord	The landlord is kind.
+across from, opposite	The bank is across from the station.
 living room	There’s a big window in the living room.
 hallway	The shoes are in the hallway.
 stairs	The elevator isn’t working, take the stairs.
+Christmas	Merry Christmas!
 roof	The roof needs to be repaired.
 yard, courtyard	The children are playing in the yard.
 garage	The car is in the garage.
+kettle	Turn on the kettle, please.
 heating	The heating is turned on in October.
 electricity	The electricity bill is high.
+spruce, Christmas tree	At Christmas, we decorate the tree.
 faucet, tap	The faucet is leaking.
 shower	I’m going to take a shower.
 bathtub	The child is sitting in the bathtub.
+headache	I have a bad headache.
 mirror	The mirror is in the bathroom.
 towel	Take a clean towel.
 soap	Wash your hands with soap.
+to go swimming	We go swimming in the sea in summer.
 stove	The soup is on the stove.
 oven	The cake is in the oven.
 washing machine	The washing machine is in the bathroom.
+same, identical	We have the same bags.
 dishes	Who will do the dishes?
 laundry; underwear	The laundry is drying on the balcony.
 carpet, rug	There’s a rug on the floor.
+such, like that	I have a bag like that too.
 shelf	The books are on the shelf.
 pillow	The pillow is soft.
+cake	Mom is baking a birthday cake.
 blanket	We need a warm blanket in winter.
 furniture	We’re buying new furniture.
 trash	Take out the trash, please.
+to lift; to build	They’re building a new house here.
 order	The room is tidy.
 to tidy up	Tidy up your room!
 to iron	He is ironing his shirt.
+backpack	Put the water in the backpack.
 to fix, to repair	Can you fix the faucet?
 to break, to break down	The washing machine broke down.
 customer, buyer	There are many customers in the store.
+degree	It’s twenty degrees outside.
 item, product	This item is sold out.
 special offer, sale	Coffee is on sale this week.
 sale	There are sales in January.
+entrance	Where’s the entrance to the museum?
 to exchange	Can I exchange this shirt?
 to return, to give back	You can return the item within fourteen days.
+New Year	Happy New Year!
 to try on	May I try on these pants?
 fitting room	The fitting room is over there.
 to order	We ordered a pizza.
+the other (of two)	Where’s the other sock?
 order	Your order is ready.
 delivery	Delivery is free.
 parcel locker	The package is in the parcel locker.
+to mix	Mix the eggs with the sugar.
 package, parcel	I’m waiting for a package from Ukraine.
 free (of charge)	Admission to the museum is free.
 quality	This jacket is good quality.
+to know (a person), to recognize	Do you know my brother?
 packaging	The packaging is made of paper.
 bottle	A bottle of water, please.
 can	A can of corn.
+free (of charge)	This is a free parking lot.
 pack, packet	A pack of butter.
 flour	You need flour and eggs for the cake.
 oil	Add a little oil.
+to make an appointment	How can I make a doctor’s appointment?
 pepper	Salt and pepper.
 onion	Chop the onion.
+to interest	He’s interested in history.
 garlic	There’s garlic in the soup.
 carrot	The hare is eating a carrot.
 cabbage	Sauerkraut is tasty.
+easily, easy	This word is easy to pronounce.
 beets	You need beets for borscht.
 mushrooms	In fall we pick mushrooms.
 berries	There are a lot of berries in the forest.
+to shine	The sun is shining today.
 strawberries	Strawberries are in season in June.
 lemon	Tea with lemon.
 pear	The pear is sweet.
+exit	The exit is on the left.
 orange	Orange juice.
 pork	Latvians often eat pork.
 beef	Beef is more expensive.
+attention, careful	Attention, the doors are closing!
 cottage cheese	Cottage cheese with sour cream.
 sour cream	Soup with sour cream.
+textbook	Open your textbook.
 kefir	Kefir is good for you.
 yogurt	The child is eating yogurt.
 porridge	There’s oatmeal for breakfast.
+during	You can’t talk during the movie.
 pancakes	On Sunday we make pancakes.
 pie, pastry	Bacon pastries are a Latvian dish.
 sweets, candy	Children love sweets.
+away	The cat ran away.
 chocolate	Latvian chocolate is delicious.
 cookies	Coffee with a cookie.
 snack, appetizer	What shall we have as an appetizer?
+a few, some	There are a few apples on the table.
 dessert	There’s ice cream for dessert.
 sour	Lemons are sour.
 bitter	The coffee is bitter.
+to cut	Cut the bread into thin slices.
 salty	The soup is too salty.
 vegetarian	He is a vegetarian.
+wooden	There’s a wooden table in the room.
 drink	What drinks would you like?
 tip	We left a tip.
 to book, to reserve	We booked a table.
+alive, living	The fish is still alive.
 table (at a café)	A table for two, please.
 to taste, to try	Try this soup!
 to cut, to slice	Slice the bread.
+to show	Please show your passport.
 to add	Add salt.
 traffic	There’s heavy traffic in Riga.
 public transportation	We use public transportation.
+to fit	These shoes fit me.
 trolleybus	The trolleybus goes to the center.
 minibus	The minibus is faster.
 ticket inspector	The inspector is checking tickets.
+to catch a cold	Put on a hat or you’ll catch a cold.
 e-ticket (transit pass)	We bought a monthly transit pass.
 to get on, to board	Get on through the front door.
 to get off	We’re getting off at the next stop.
+to do (a sport, a hobby)	Do you do any sports?
 to transfer, to change	You have to change trams in the center.
 to miss, to be late for	We missed the train.
+hard, difficult	It’s hard to get up early.
 to make it in time	We made it in time for the last bus.
 bus station	The bus station is next to the market.
 port, harbor	The ferry leaves from the port.
+forbidden	Smoking is not allowed here.
 ferry	To Stockholm by ferry.
 departure	Departure is at ten o’clock.
 arrival	Arrival in Tallinn is at two o’clock.
+once, someday	There was once a school here.
 schedule; list	The bus schedule has changed.
 platform	The train leaves from platform two.
 train car	Our seats are in the third car.
+probably	It will probably rain tomorrow.
 luggage	The luggage weighs twenty kilograms.
 carry-on luggage	Carry-on luggage is free.
 to register, to check in	Check in for your flight online.
+fried	I like fried potatoes.
 flight	The flight is delayed.
 to land	The plane landed in Riga.
+to smell (good)	Fresh bread smells good.
 border	Passports are checked at the border.
 visa	Do you need a visa?
 tour, excursion	Tomorrow we have a tour of Old Riga.
+napkin	Give me a napkin, please.
 guide	The guide speaks Russian.
+sunset	We watched the sunset by the sea.
 to look around, to see	We looked around the city.
+basement	The bikes are in the basement.
 sight, attraction	The Freedom Monument is a popular attraction.
 monument	The monument is in the center of the park.
+winner	The winner will get a prize.
 castle, palace	Rundāle Palace is very beautiful.
+noodles	There are noodles in the chicken soup.
 mountain, hill	There are no high mountains in Latvia.
 tent	We’re sleeping in a tent.
+movie theater	The new movie theater is downtown.
 souvenir	We bought souvenirs.
+shampoo	There’s no shampoo at home.
 district, neighborhood	This is a quiet neighborhood.
+Lithuania	Vilnius is the capital of Lithuania.
 neighborhood, surroundings	There are many parks in our neighborhood.
 capital	Riga is the capital of Latvia.
+blouse	She’s wearing a white blouse.
 village	They live in a small village.
+lion	The lion lives in Africa.
 resident, inhabitant	Riga has about six hundred thousand inhabitants.
 sidewalk	Walk on the sidewalk.
+circle	The children are sitting in a circle.
 pedestrian crossing, crosswalk	Cross the street at the crosswalk.
+grandson	Grandma is waiting for her grandson.
 traffic light	Turn left at the traffic light.
+hamburger	He’s eating a hamburger.
 corner	The café is on the corner.
 parking lot	The parking lot is by the store.
+fence	There’s a white fence around the house.
 gas station	We need a gas station.
+midnight	The train leaves at midnight.
 gas, gasoline	Gas is getting more expensive.
 to drive; to manage	She drives well.
+actress	This actress performs at the theater.
 driver’s license	Do you have a driver’s license?
+french fries	One order of french fries, please.
 to turn	Turn right.
+to enjoy	Enjoy your days off!
 to cross	Cross the bridge.
 to disappear, to get lost	Our cat disappeared.
+tiger	The tiger is big and fast.
 to get lost, to lose one’s way	We got lost in the old town.
+cashier	The cashier gave us a receipt.
 feeling, sensation	It’s a pleasant feeling.
 feelings	He doesn’t hide his feelings.
+image, picture	What can you see in the picture?
 fear	The child is afraid of the dark.
+to delete	Please delete this file.
 to be afraid	Don’t be afraid, the dog doesn’t bite.
 to worry	Don’t worry, everything will be fine.
+corn	There’s corn in the salad.
 to be angry	Don’t be angry with me.
+sink	The dirty dishes are in the sink.
 to be bored	The children are bored at home.
+tower	You can see the whole city from the tower.
 to miss, to long for	We miss home.
 to hope	I hope it will be sunny tomorrow.
+bless you	— Achoo! — Bless you!
 hope	There is always hope.
+to cough	The child coughs all night.
 dream	My dream is to see Japan.
 to dream	We dream of having our own house.
+elephant	Elephants drink a lot of water.
 surprise	It’s a surprise!
+Estonia	Tallinn is the capital of Estonia.
 shame	What a shame!
+cherry	The cherries are already red.
 proud	The parents are proud of their son.
 nervous	Everyone is nervous before the exam.
+musician	Her brother is a musician.
 lonely	The old neighbor is lonely.
+sandals	Take your sandals with you.
 satisfied, pleased	The customer is satisfied.
 surprised	Everyone was surprised.
+pot	The soup is cooking in a big pot.
 scared, frightened	The child is scared.
+salmon	We’re frying salmon for dinner.
 mood	I’m in a good mood today.
+monkey	The monkey is eating a banana.
 smile	She has a beautiful smile.
 to smile	The child is smiling.
+hole	There’s a hole in the sock.
 to hate	The cat hates water.
+granddaughter	They have a little granddaughter.
 to trust	We trust our friends.
 to argue, to quarrel	The children are arguing over a toy.
+crazy	That’s a crazy idea!
 argument, quarrel	It was a small argument.
+secretary	The secretary answers the calls.
 to forgive	Forgive me!
+peach	This peach is very sweet.
 to promise	He promised to come.
 promise	He kept his promise.
+tennis	Do you play tennis?
 to tell	Grandma is telling a fairy tale.
+spider	She’s afraid of spiders.
 story	It’s an interesting story.
 to describe	Describe your apartment.
+stadium	The game is at the stadium.
 to ask, to request	He is asking for help.
+to be cold, to freeze	My hands are cold.
 request, favor	I have a favor to ask.
 to allow, to let	My parents let me go to the party.
+bowl	The salad is in the big bowl.
 to forbid	Smoking is forbidden.
+cereal, flakes	The kids are eating cereal with milk.
 may, to be allowed	May I come in?
+calendar	Put the meeting in the calendar.
 to offer	We offer our help.
 offer	Thank you for the offer.
+Poland	We were in Poland in the summer.
 to invite	They invited us to the wedding.
+butterfly	A butterfly is sitting on the flower.
 invitation	Thank you for the invitation!
 to refuse, to decline	Unfortunately, I have to decline.
+beans	There are white beans in the soup.
 to talk, to have a conversation	We talked for a long time.
+candle	There are ten candles on the cake.
 to chat online	Young people chat online all evening.
+running	Running is a good sport.
 text message	We got a text message.
 to call, to phone	Call me when you get here.
+slippers	I wear slippers at home.
 clear	Everything is clear.
+lemonade, soda	Two lemonades, please.
 understandable, clear	The explanation is clear.
 to find out, to learn	How did you find that out?
+worried	Mom is very worried.
 studies, classes	Classes start in September.
+squirrel	Squirrels live in the park.
 subject; object	My favorite subject is history.
+credit card	Can I pay by credit card?
 math	I’m good at math.
 history	The history of Latvia is interesting.
+board (in a classroom)	The teacher is writing on the board.
 geography	In geography class we work with a map.
+battery	The remote needs new batteries.
 biology	Biology is about living nature.
 physics	Physics is hard.
+bakery	There’s always fresh bread at the bakery.
 chemistry	Chemistry class is in the lab.
+toothache	These pills help with a toothache.
 literature	Latvian literature is rich.
+watermelon	Buy a big watermelon!
 grammar	Latvian grammar isn’t easy.
 pronunciation	You have good pronunciation.
+basket	The apples are in the basket.
 mistake	There are two mistakes in the text.
+line	Draw a straight line.
 to make a mistake, to be wrong	Everyone makes mistakes.
 test	We’ll have a test tomorrow.
+twins	Our neighbors have twins.
 grade, mark	He got a good grade.
+swimming	She likes swimming.
 to pass (an exam)	We passed the exam.
 teacher (female)	The teacher is very kind.
+hedgehog	We saw a hedgehog in the garden.
 lecturer, instructor	The instructor speaks slowly.
+nut	The squirrel likes nuts.
 lecture	The lecture starts at ten.
+Germany	She works in Germany.
 kindergarten	The child goes to kindergarten.
 diploma, degree	She got her degree.
+bell pepper	There’s red bell pepper in the salad.
 to learn	We learned the song.
+trash can	Throw it in the trash can.
 to explain	The teacher explained the task.
 to check	Check your answers.
+goat	The goat is eating grass.
 to write (down)	Write your name.
+to catch	The cat catches mice.
 to read (through)	Read the text.
+flag	The flag of Latvia is red, white, and red.
 text	The text is long.
 example	Here is an example.
+pajamas	The child is already in pajamas.
 meaning	What is the meaning of this word?
+cheers	Cheers! To our friends!
 century	The church is from the thirteenth century.
 date	What’s the date today?
+dill	I like potatoes with dill.
 moment	Wait a moment.
+stomachache	The child has a stomachache.
 second	Just one second.
+comedy	We watched a comedy yesterday.
 quarter	It’s a quarter past eight.
 half an hour	The ride takes half an hour.
+Easter	At Easter, we color eggs.
 weekend	What are you doing on the weekend?
+rooster	The rooster crows early in the morning.
 this morning	It rained this morning.
 this evening, tonight	We’re going to the theater tonight.
+light bulb	The kitchen needs a new light bulb.
 tonight (at night)	There will be a frost tonight.
+raspberry	Raspberries grow in the garden.
 this year	This year we’ll go to Italy.
+subway	There’s no subway in Riga.
 last year	Last year we had a warm winter.
 recently	We recently moved.
+blueberry, bilberry	We picked blueberries in the forest.
 long ago, for a long time	We haven’t seen each other for a long time.
+pigeon	There are a lot of pigeons in the square.
 once	Once we saw a bear.
 time, occasion	Is this your first time in Latvia?
+video game	He plays video games all day.
 on time	The train arrived on time.
+step	The house is only a few steps away.
 first, first of all	First wash your hands.
 finally, at last	It’s finally spring!
+king	In the fairy tale, the king lives in a big castle.
 suddenly	Suddenly it started to rain.
+remote control	Where’s the TV remote?
 right away, immediately	Answer right away!
+plum	There are a lot of plums this year.
 still	He still lives in the countryside.
 later	Let’s talk later.
+hair salon	The hair salon is closed on Sundays.
 earlier, before	There used to be a store here.
+bandage	Put a bandage on your finger.
 for a long time	We waited for a long time.
 to last	The movie lasts two hours.
+unhappy	He looks unhappy.
 to happen	What happened?
+seagull	Seagulls are flying over the sea.
 event	It was an important event.
+coin	The machine needs coins.
 nature	Latvia has beautiful nature.
 climate	Latvia has a mild climate.
+test	We have a test tomorrow.
 weather forecast	The weather forecast says it will rain.
+Wi-Fi	What’s the Wi-Fi password?
 sunny	It’s a sunny day today.
 cloudy	It will be cloudy tomorrow.
+tangerine	We eat tangerines in winter.
 rainy	Fall is rainy.
+swimsuit	I need a new swimsuit.
 windy	It’s windy by the sea.
+playing cards	We play cards in the evening.
 frost	There will be a frost at night.
 ice	There’s ice on the road.
+to feed	Grandma is feeding the chickens.
 fog	There was fog in the morning.
+mineral water	One mineral water, please.
 thunderstorm	There will be a thunderstorm in the evening.
 lightning	Lightning struck the tree.
+fly	There’s a fly in the kitchen.
 thunder	The child is afraid of thunder.
+scooter	She rides a scooter to work.
 rainbow	After the rain a rainbow appeared.
+Midsummer	At Midsummer, Latvians eat cheese and drink beer.
 warm (it is warm)	It’s warm today.
 cold (it is cold)	It’s cold outside.
+buckwheat	Lunch is buckwheat with meat.
 hot (it is hot)	It’s hot in July.
+to knock	Someone is knocking at the door.
 cool	The evening is cool.
 shore, coast, bank	We walked along the seashore.
+noisy	Our street is noisy.
 sand	The children are playing in the sand.
+tongue	Stick out your tongue!
 wave	The waves are big today.
 bog, swamp	There’s a beautiful bog in Ķemeri.
+ant	There are ants on the table.
 meadow	The cows are grazing in the meadow.
+victory	It was our first victory.
 field	Wheat grows in the field.
+omelet	I’m making a cheese omelet.
 plant	There are plants on the windowsill.
 flower	We’re planting flowers.
+any	Call any time.
 pine	Pines grow by the sea.
+queen	The queen has a golden crown.
 birch	A birch is white.
 oak	The oak is old and big.
+uncomfortable	This chair is uncomfortable.
 bear	There are bears in the forests of Latvia.
+director, principal	The principal is talking to the students.
 wolf	The wolf lives in the forest.
+frog	Frogs live in the pond.
 fox	The fox is clever.
 hare	The hare runs fast.
+meat patty	The kids like meat patties.
 stork	Storks arrive in spring.
+to burn, to be on (of a light)	The light is on in the room.
 pig	There are pigs in the countryside.
 sheep	Sheep eat grass.
+earrings	She has silver earrings.
 pet	Do you have a pet?
+drawing	There’s a child’s drawing on the wall.
 insect	There are many insects in summer.
+herring	Herring with cottage cheese is a Latvian dish.
 mosquito	There are a lot of mosquitoes by the lake.
 to grow	Apple trees grow in the garden.
+wheel; bike	A car has four wheels.
 to grow, to raise	We grow tomatoes.
+rose	He gave his wife roses.
 to plant	We plant potatoes in spring.
 to water	Water the flowers!
+allowed	Swimming is allowed here.
 to bloom	Apple trees bloom in May.
+to disagree	We disagree with this plan.
 exhibition	There’s a new exhibition at the museum.
+comb	Where’s my comb?
 performance, show	The show starts at seven.
 festival	There’s a music festival in summer.
+scissors	Give me the scissors, please.
 song festival	The Song Festival takes place every five years.
+white bread	I eat rye bread, and he eats white bread.
 choir	She sings in a choir.
 artist, painter	The artist is painting the sea.
+to be missing, to miss	I miss you.
 to paint	She paints every day.
+to blow	A cold wind is blowing from the sea.
 painting	The painting is in the museum.
 to photograph, to take pictures	Tourists are taking pictures of the church.
+cent	The bag costs ten cents.
 novel	He is reading a novel.
+recess, break	Recess lasts ten minutes.
 poem	The child is learning a poem.
+electric	We have an electric stove.
 writer	He is a famous writer.
 actor	The actor plays the lead role.
+frozen	Buy some frozen berries.
 singer	The singer is performing at Arēna Rīga.
+fishing	Dad likes fishing.
 band; group	I like this band.
 instrument	What instrument do you play?
+name day	Today is Ilze’s name day.
 guitar	He plays the guitar.
+to paint	Dad is painting the fence.
 piano	The girl plays the piano.
+boiled	There are boiled eggs for breakfast.
 basketball	People in Latvia love basketball.
 hockey	In winter we watch hockey.
+no, none	We have no problems at all.
 team	Our team won.
+to visit, to stay with	We stay with Grandma in the summer.
 player	He is a good player.
 to win	Who won?
+pond	There’s a pond behind the house.
 to lose	The team lost the game.
+purse, handbag	The phone is in my purse.
 competition	The competition is on Sunday.
+foreign	He has a foreign car.
 to ski	In winter we ski in Sigulda.
 to skate	The children are skating on the lake.
+to park, to place	Where can I park the car?
 to fish	Grandpa is fishing in the river.
+cream	This cream is for your hands.
 walk	Let’s go for a walk!
 to walk, to stroll	We’re walking along the river.
+slice	Two slices of cheese, please.
 toy	The child has a lot of toys.
+classical, classic	She listens to classical music.
 to play (of children)	The children are playing in the park.
+owner (woman), landlady	The landlady is very kind.
 interest	I’m interested in history.
 to be interested	He is interested in sports.
+path	This path leads to the sea.
 hobby, passion	Photography is my passion.
+jar	The jam is in the jar.
 bank account	Open a bank account.
 ATM	Where is the nearest ATM?
+dancer	There are twenty dancers on the stage.
 to take out, to withdraw	I need to withdraw some money.
 to spend	We spend a lot of money on food.
+sunrise	In summer, sunrise is very early.
 to save (money)	We’re saving money for a car.
 to borrow	Can I borrow ten euros?
+bacon	We’re having eggs and bacon for breakfast.
 to lend	A friend lent me some money.
 debt	He owes money to the bank.
+vase	The roses are in a vase.
 tax	Taxes in Latvia are high.
 to come in	Come in, please!
+flight attendant	The flight attendant brought us water.
 to go out, to leave	He left the house.
 to go in, to enter	We went into the store.
+vet, veterinarian	We were at the vet yesterday.
 to go over; to pass (of pain)	The headache passed.
 to depart, to leave	The train leaves in five minutes.
+club	She goes to a chess club.
 to walk (a distance); to get off	We walked ten kilometers.
 to go up; to find, to come across	We walked up the hill.
+whale	The whale is a very big animal.
 to sit down	Please sit down.
 to get up, to stand up	Get up, it’s late!
+olive	She doesn’t like olives.
 to lie down	Lie down and rest.
 to fall asleep	The child fell asleep quickly.
+fountain	There’s a big fountain in the park.
 to wake up	We woke up early.
 to fall	The phone fell on the floor.
+tights	She wears warm tights in winter.
 to throw	Don’t throw trash on the ground!
 to throw away	Throw away the old newspaper.
+librarian	Ask the librarian where this book is.
 to take off, to remove	Take off your hat, please.
 to put on	Put on a jacket!
+pilot	The pilot is talking to the passengers.
 to take off (clothes)	Take off your shoes, please.
+postcard	Send me a postcard!
 to change clothes	I need to change my clothes.
 to lose	We lost the keys.
+volleyball	Young people are playing volleyball on the beach.
 to take, to drive (somewhere)	Take me to the station, please.
 to bring, to deliver	The courier brought a package.
+zebra	The zebra is black and white.
 to bring	Bring me some water, please.
 to choose	Choose one answer.
+tuna	Do you have tuna salad?
 choice	It’s a good choice.
 to try out, to test	Try this restaurant!
+drawer	The forks are in the drawer.
 to use	Use this door.
 to use	How do you use this device?
+truck	There are a lot of trucks on the road.
 so, therefore	It’s raining, so we’re staying home.
 that’s why, therefore	That’s why we were late.
+golf	Our director plays golf.
 that	I know that he is at home.
 to, so that	We’re studying so that we can speak Latvian.
+giraffe	The giraffe has a long neck.
 while, until	Wait while I get dressed.
 although	Although it was cold, we went swimming.
+to kick	The boy is kicking the ball.
 either … or	Either today or tomorrow.
 neither … nor	Neither coffee nor tea.
+steak	One steak with salad, please.
 for example	For example, Cēsis or Sigulda.
 so, then	So, see you tomorrow.
+flat	The Earth isn’t flat.
 besides, moreover	The apartment is big and, besides, cheap.
 almost	We’re almost home.
+calculator	Can we use a calculator?
 completely, absolutely	It’s completely new.
 quite, rather	It’s quite cold today.
+thumb	My thumb hurts.
 especially	I especially like winter.
 overall, in general	Overall, everything is fine.
+skiing	Skiing is popular in winter.
 again	It’s raining again.
 once more, again	Repeat it once more, please.
+kangaroo	Kangaroos live in Australia.
 something	Would you like something to drink?
 someone else	Ask someone else.
+toast	I eat toast for breakfast.
 nobody, no one	Nobody knows.
 nowhere	I’m not going anywhere today.
+broom	Sweep the floor with a broom.
 somewhere	The keys are somewhere in the house.
 everywhere	There’s snow everywhere.
+helicopter	A helicopter is flying over the city.
 elsewhere, somewhere else	Let’s look somewhere else.
 other, another	I need another size.
+yoga	I have yoga on Wednesdays.
 both	Both brothers work in Riga.
 each, every	Every child got a gift.
+moose	A moose was standing on the road.
 oneself, by oneself	The child gets dressed by himself.
 each other	They love each other.
+circus	Children like the circus.
 half; side	Half of the cake has already been eaten.
 over, across	There’s a bridge over the river.
+raincoat	It’s raining, put on a raincoat.
 around	There’s a forest all around.
 along	We drove along the sea.
+eraser	Do you have an eraser?
 through	Walk through the park.
 against; opposite	He is against this idea.
+baker	The baker starts work at four in the morning.
 along, on, around	We’re walking down the street.
 besides, in addition	Besides, he speaks German.
+popcorn	We ate popcorn at the movie theater.
 common, shared	We have friends in common.
 private	It’s a private house.
+drums	My brother plays the drums.
 public	There’s a public restroom in the park.
+deer	Deer live in the forest.
 main	The main street is long.
 ordinary, usual	It’s an ordinary day.
+pineapple	There’s pineapple on the pizza.
 usually	I usually get up at seven.
 real, true	He is a real friend.
+envelope	Write the address on the envelope.
 fake, counterfeit	This money is fake.
 modern	It’s a modern building.
+God	They believe in God.
 popular	This song is popular.
 famous	He is a famous actor.
+elbow	Don’t put your elbows on the table.
 rich	They are rich.
 poor (pitiful)	Poor cat!
+sheet	There’s a clean sheet on the bed.
 poor	This village used to be poor.
 possible; possibly	It might rain tomorrow.
+violin	She’s learning to play the violin.
 impossible	It’s not impossible.
 necessary	A passport is necessary.
+rat	There are rats in the basement.
 valid; suitable	The ticket is valid for one hour.
 useful	This course is very useful.
+curly	He has curly hair.
 simple	The task is simple.
 complicated	The situation is complicated.
+perfume	This perfume is too strong.
 similar	The brothers are very similar.
 society	Society is changing.
+motorcycle	He rides a motorcycle.
 government	The government made a decision.
 law	It’s against the law.
+broccoli	Lunch is fish with broccoli.
 citizen	He is a citizen of Latvia.
 people, nation	The Latvian people love to sing.
+puzzle	We’re doing a puzzle.
 Latvian (person)	My coworker is Latvian.
 Ukrainian (person)	He is Ukrainian.
+goose	There are three geese in the yard.
 foreigner	Many foreigners live in Riga.
 neighboring country	Lithuania is our neighboring country.
+ketchup	Where’s the ketchup?
 Europe	Latvia is in Europe.
 world	We want to see the world.
+police station	Where’s the nearest police station?
 peace	We all want peace.
 war	War is terrible.
+necklace	This necklace is made of gold.
 help	Thank you for your help!
 safety, security	Safety is important.
+glue	We need glue and paints for school.
 safe; confident	This neighborhood is safe.
 terrible	The weather is terrible.
+mechanic	The mechanic is fixing our car.
 great, excellent	That’s a great idea!
 wonderful	A wonderful day!
+poster	There’s a poster above the bed.
 idea	I have an idea.
 reason	What’s the reason?
+owl	The owl doesn’t sleep at night.
 result	The result is good.
 situation	The situation has changed.
+to hang	A lamp is hanging over the table.
 opportunity, possibility	It’s a good opportunity.
 goal, aim	Our goal is to speak Latvian.
+seat belt	Please fasten your seat belt.
 way; kind, type	It’s a good way to learn.
 information	Where can I find information?
+muffin	This muffin has chocolate in it.
 rule	Follow the rules.
 to observe, to follow; to notice	Please keep quiet.
+chest	He has a pain in his chest.
 silence	It’s quiet in the library.
 noise	There’s a lot of noise in the street.
+balloon	The child is holding a red balloon.
 smell, scent; perfume	The smell of coffee in the morning.
+turtle	The turtle walks very slowly.
 taste	The soup has a good taste.
 sound	What is that sound?
+to steal	It’s wrong to steal.
 shape, form	The table is round in shape.
 sum, amount	The total amount is twenty euros.
+donut	I want a jam donut.
 number	Write the number.
 percent	A ten percent discount.
+double	One double espresso, please.
 meter	The room is four meters wide.
 kilometer	It’s two kilometers to the sea.
+design	The website has a new design.
 gram	A hundred grams of cheese.
 dozen	A dozen eggs.
+jazz	They’re listening to jazz.
 purchase	Thank you for your purchase!
 to change	The weather changes quickly.
+shark	The shark has sharp teeth.
 to become	It’s getting dark.
 to seem	It seems to me that it will rain.
+mailbox	There’s a letter in the mailbox.
 to seem	He seems tired.
 known	It’s a known fact.
+airline	This airline flies to Riga.
 to tell apart, to distinguish	I can’t tell the twins apart.
 to compare	Compare the prices.
+turkey	We roast a turkey for the holiday.
 to accept, to receive	We accept cards.
 to count (up)	Count how many apples there are.
+stamp	The letter needs a stamp.
 to count	The child is counting to ten.
 to hit, to beat	Don’t hit the dog!
+ice skates	Do you have ice skates?
 to pull	Pull the door toward you.
 to press	Press the button.
+parrot	Her parrot talks.
 button	Press the green button.
 career	She is thinking about her career.
 promotion	He got a promotion.
@@ -1474,6 +1857,7 @@ wood	The furniture is made of wood.
 metal	The door is made of metal.
 glass	Glass bottles can be returned.
 paper	Write it on paper.
+amusement park	The kids want to go to the amusement park.
 fabric, cloth	The shirt is made of cotton fabric.
 wool	The sweater is made of wool.
 gold	The ring is made of gold.
@@ -1626,6 +2010,7 @@ data	Personal data is protected.
 virus	There’s a virus on the computer.
 camera	The phone has a good camera.
 video	Watch this video!
+striped	She has a striped dress.
 to record; to write down	We recorded the concert.
 recording	The recording of the concert is on the internet.
 headphones	He listens to music on his headphones.
@@ -2008,6 +2393,7 @@ to address, to speak to	How should I address the teacher?
 to joke	He likes to joke.
 joke	It was just a joke.
 funny	The movie is very funny.
+ruler	Do you have a ruler?
 to shout, to yell	Don’t yell!
 to whisper	The children are whispering.
 to be silent	Why are you silent?
@@ -2112,6 +2498,7 @@ ending, conclusion	The ending of the movie was unexpected.
 unexpected	It was an unexpected visit.
 visit, attendance	A visit to the museum is free.
 to visit, to attend	We visited the exhibition.
+firefighter	The firefighters arrived in five minutes.
 employment	Employment in the country is rising.
 labor market	There is a shortage of specialists in the labor market.
 pay, remuneration	The pay matches your experience.
@@ -3062,6 +3449,7 @@ literary studies	Literary studies deals with texts.
 law, jurisprudence	He earned a degree in law.
 medicine (the science)	Medicine is developing rapidly.
 architect	The architect developed the project.
+mayonnaise	Is there mayonnaise in the salad?
 bachelor’s degree	She earned a bachelor’s degree.
 master’s program	She enrolled in a master’s program.
 doctoral program	The doctoral program lasts four years.
@@ -3244,6 +3632,7 @@ solstice	Midsummer is celebrated at the summer solstice.
 equator	It’s always warm near the equator.
 pole	There is ice at the North Pole.
 continent	Africa is the second largest continent.
+cigarette	They don’t sell cigarettes here.
 ocean	The Pacific Ocean is the deepest.
 peninsula	Kurzeme is located on a peninsula.
 archipelago	There are hundreds of islands in the archipelago.
@@ -3346,6 +3735,7 @@ admiration	It inspires admiration.
 amazement, astonishment	He watched in amazement.
 horror	They watched the news with horror.
 horrible, awful	There was a horrible accident.
+skis	We go skiing in winter.
 phobia	She has a phobia of heights.
 excitement, anxiety	There’s anxiety before the exam.
 unease, worry	He is troubled by worry.
@@ -3913,6 +4303,7 @@ pest control (for insects)	Pest control was carried out in the house.
 chest of drawers, dresser	The clothes are in the dresser.
 bed linen	Change the bed linen.
 curtains	Close the curtains.
+desert	It’s very hot in the desert.
 blinds	There are blinds in the office.
 chandelier	There’s a big chandelier in the living room.
 floor lamp	There’s a floor lamp by the couch.
@@ -3955,6 +4346,7 @@ boulevard	Linden trees grow along the boulevard.
 embankment, waterfront	In the evening we walk along the waterfront.
 promenade, boardwalk	There is a long promenade in Jūrmala.
 shopping mall	There’s a movie theater in the shopping mall.
+mattress	This mattress is soft.
 retail	She works in retail.
 wholesale	The company is engaged in wholesale.
 consumer rights	Consumer rights are protected.
@@ -4022,6 +4414,7 @@ interface	The interface is intuitive.
 prototype	The engineers created a prototype.
 robotics	There is a robotics club at school.
 robot	The robot vacuum cleaner is cleaning the floor.
+steering wheel	Mom is at the wheel.
 drones	Drones filmed from above.
 smart device	There are many smart devices in the house.
 sensor	The sensor detects movement.
@@ -4043,6 +4436,7 @@ microphone	Turn on the microphone.
 projector	There is a projector in the hall.
 scanner	Scan the document with the scanner.
 keyboard	A key on the keyboard isn’t working.
+champagne	We drink champagne on New Year’s.
 monitor	He has two monitors.
 hard drive	The hard drive is full.
 flash drive	Save the file on a flash drive.
@@ -4329,6 +4723,7 @@ sculptor	The sculptor created a monument.
 graphic art, prints	There is graphic art in the exhibition.
 ceramics, pottery	Latgale pottery is sold at the market.
 photographer	There was a photographer working at the wedding.
+campground	We stayed at a campground in the summer.
 installation	There’s an interesting installation in the museum.
 performance (as art)	The artist put on a performance.
 exhibition, display	A new exhibition has opened at the museum.
@@ -4484,6 +4879,7 @@ pier, dock	The boat moored at the pier.
 seasickness	Many people on the ship were seasick.
 time zone	Latvia is in a different time zone.
 hostel	The students stayed at a hostel.
+snowman	The kids are making a snowman.
 double room	We booked a double room.
 single room	A single room is more expensive.
 room service	The hotel has room service.
