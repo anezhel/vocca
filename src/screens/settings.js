@@ -7,9 +7,9 @@ import { getState, update, progress, resetCourse } from '../core/store.js';
 import { tts } from '../core/tts.js';
 import { ttsLang, variantOf } from '../core/words.js';
 import { learnedStats } from '../core/stats.js';
+import { isLearned } from '../core/srs.js';
 import { Screen, Title, TopBar, SettingsRow, ConfirmSheet, Button, Icon, Overline, asText, cx } from '../ui/kit.js';
 import { Wheel, asksTr } from './onboarding.js';
-import { KINDS } from './word-menu.js';
 import { Flag } from '../ui/flags.js';
 import { REL_ORDER } from './lesson.js';
 import { PRACTICE_VIEWS, practiceView } from './topics.js';
@@ -52,10 +52,10 @@ const SECTIONS = [
   // «Повідомити про помилку» (бывший раздел «Дані») теперь открывается из «Техпідтримка» — та же страница 4.2h.
   ['app', [
     { id: 'aboutApp', icon: 'info', page: 'settings-about' },
-    // в App Store приложения пока нет — тост; появится адрес в CONFIG.links.appStore — откроется он
-    { id: 'rate', icon: 'star', act: (toast) => (CONFIG.links.appStore ? window.open(CONFIG.links.appStore, '_blank') : toast && toast(t('settings.rateSoon'))), trailing: 'external' },
+    // «Оценить» и «Техподдержка» появляются, когда в CONFIG.links есть адрес (25.12.2026; раньше — тост «скоро» и сообщение, которое никто не получит)
+    { id: 'rate', icon: 'star', show: () => !!CONFIG.links.appStore, act: () => window.open(CONFIG.links.appStore, '_blank'), trailing: 'external' },
     { id: 'share', icon: 'share', act: (toast) => shareApp(toast), trailing: 'none' },
-    { id: 'support', icon: 'chat', page: 'settings-report' },
+    { id: 'support', icon: 'chat', show: () => !!CONFIG.links.support, page: 'settings-report' },
     // своя страница с текстом, пока нет адреса на сайте (CONFIG.links.privacy)
     { id: 'privacy', icon: 'shield', act: (toast, go) => (CONFIG.links.privacy ? window.open(CONFIG.links.privacy, '_blank') : go('settings-privacy')),
       trailing: () => (CONFIG.links.privacy ? 'external' : 'chevron') },
@@ -91,7 +91,7 @@ export function Settings({ course, route, go, toast }) {
   const close = () => setOpen(null);
   return html`<${Screen} cls=${'screen--tab' + (enter ? ' ' + enter : '')}>
     <${CollapsingTitle} text=${t('settings.title')} />
-    <${AccountBlock} course=${course} toast=${toast} />
+    <${AccountBlock} course=${course} go=${go} toast=${toast} />
     ${!tts.has(ttsLang(course)) && html`<p class="t-label-13 muted pad-x">${t('settings.noVoice', { lang: L(course.ofLang) })}</p>`}
     ${SECTIONS.map(([name, rows]) => {
       const items = rows.map(row).filter(Boolean);
@@ -207,13 +207,15 @@ export function ReminderPage({ back }) {
 }
 
 // 4.2h «Повідомити про помилку» (09.12.2026; раньше лист): «Що не так?» — варианты с галочкой, комментарий, «Надіслати».
-// Сервера нет — сообщения хранятся на устройстве (state.reports).
-export function ReportPage({ course, back, toast }) {
+// Сервера нет: «Отправить» открывает готовое письмо на адрес поддержки (CONFIG.links.support).
+const KINDS = ['translation', 'example', 'grammar', 'audio', 'other'];
+export function ReportPage({ course, back }) {
   const [kind, setKind] = useState('translation');
   const [text, setText] = useState('');
   const send = () => {
-    update((s) => { s.reports = s.reports || []; s.reports.push({ course: course.id, kind, text: text.trim(), at: Date.now() }); });
-    toast && toast(t('menu.reportDone')); fromSub = true; back();
+    const body = [t('menu.k_' + kind), text.trim(), `${course.name}, Lalis ${CONFIG.version}`].filter(Boolean).join('\n\n');
+    location.href = `${CONFIG.links.support}?subject=${encodeURIComponent(`Lalis. ${t('settings.report')}`)}&body=${encodeURIComponent(body)}`;
+    fromSub = true; back();
   };
   return html`<${SubPage} title=${t('settings.report')} back=${back}>
     <${Overline}>${t('menu.reportTitle')}</${Overline}>
@@ -248,24 +250,30 @@ export function PrivacyPage({ back }) {
   </${SubPage}>`;
 }
 
-// Аккаунт и статистика вверху настроек (10.12.2026, по образцу дизайнера; Figma 4.2). Аккаунтов пока нет (база данных отложена) —
-// «Увійти» показывает тост. Статистика сворачивается: свёрнута — карточка курса с «колодой» под ней, развёрнута — курс и «Додати мову».
-function AccountBlock({ course, toast }) {
+// Аккаунт и статистика вверху настроек (10.12.2026, по образцу дизайнера; Figma 4.2). «Войти» скрыто, пока нет аккаунтов (features.account).
+// Статистика сворачивается: свёрнута — карточка курса с «колодой» под ней, развёрнута — карточка каждого языка, который уже учат,
+// и «Добавить язык»: открывает список языков, а когда учат все — строки нет (25.12.2026).
+const hasProgress = (p) => !!p && (Object.keys(p.cards || {}).length > 0 || Object.keys(p.verbs || {}).length > 0 || Object.keys(p.log || {}).length > 0);
+// у языка, который сейчас не открыт, слова не загружены: выученные считаем по карточкам, без слов из подборок (custom)
+const learnedIn = (p) => Object.entries(p.cards || {}).filter(([id, c]) => isLearned(c) && !(p.custom || {})[id]).length;
+function AccountBlock({ course, go, toast }) {
   const s = getState();
   const open = s.statsOpen !== false;
-  const total = course.words.length, learned = learnedStats(course).inCourse;
-  const v = total && learned ? (learned / total) * 100 : 0;
-  const pct = v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`;
-  const courseCard = html`<div class="card lang-card" ...${asText(`${course.name}: ${pct}`)}><span class="lang-card__flag"><${Flag} course=${course} size=${32} /></span>
-    <span class="t-label-16-strong grow">${course.name}</span><span class="t-label-16-strong">${pct}</span></div>`;
-  return html`<button class="account-row" onClick=${() => toast && toast(t('settings.accountSoon'))}>
+  const mine = [course, ...COURSES.filter((c) => c.id !== course.id && hasProgress(s.courses[c.id]))];
+  const card = (c) => {
+    const v = c === course ? (learnedStats(c).inCourse / (c.words.length || 1)) * 100 : (learnedIn(s.courses[c.id]) / c.count) * 100;
+    const pct = v > 0 && v < 0.5 ? '<1%' : `${Math.round(v)}%`;
+    return html`<div key=${c.id} class="card lang-card" ...${asText(`${c.name}: ${pct}`)}><span class="lang-card__flag"><${Flag} course=${c} size=${32} /></span>
+      <span class="t-label-16-strong grow">${c.name}</span><span class="t-label-16-strong">${pct}</span></div>`;
+  };
+  return html`${feature('account') && html`<button class="account-row" onClick=${() => toast && toast(t('settings.accountSoon'))}>
       <span class="ib ib--grey" style="--ib:64px"><${Icon} name="user" size=${28} /></span>
       <span class="account-row__text"><span class="t-title-l">${t('settings.signIn')}</span><span class="t-label-15 muted">${t('settings.signInSub')}</span></span>
-      <${Icon} name="chevron-right" size=${20} /></button>
+      <${Icon} name="chevron-right" size=${20} /></button>`}
     <button class="stats-head" aria-expanded=${open} onClick=${() => update((st) => { st.statsOpen = !open; })}>
       <span class="t-title-l">${t('settings.statsHead')}</span><${Icon} name=${open ? 'chevron-up' : 'chevron-down'} size=${20} /></button>
-    ${open ? html`<div class="lang-cards">${courseCard}
-        <button class="card lang-card" onClick=${() => toast && toast(t('settings.addLangSoon'))}><span class="lang-card__plus"><${Icon} name="plus" size=${20} /></span>
-          <span class="t-label-16-strong grow">${t('settings.addLang')}</span></button></div>`
-      : html`<div class="lang-cards lang-cards--stack">${courseCard}</div>`}`;
+    ${open ? html`<div class="lang-cards">${mine.map(card)}
+        ${mine.length < COURSES.length && html`<button class="card lang-card" onClick=${() => go('settings-pick', { id: 'course' })}><span class="lang-card__plus"><${Icon} name="plus" size=${20} /></span>
+          <span class="t-label-16-strong grow">${t('settings.addLang')}</span></button>`}</div>`
+      : html`<div class="lang-cards lang-cards--stack">${card(course)}</div>`}`;
 }
