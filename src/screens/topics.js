@@ -12,7 +12,7 @@ import { learnPrefs } from '../core/session.js';
 import { GROUP_TYPES } from '../groups/index.js';
 import { TEST } from '../core/gap.js';
 import { grammarTopics } from '../core/quiz.js';
-import { drillable } from '../core/quiz-groups.js';
+import { drillable, testGroups } from '../core/quiz-groups.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
 import { TopicRow, ShareRing, testLine } from '../ui/test-button.js';
 import { Screen, TopBar, Segmented, SpringButton, Icon, IconButton, cx, useKeepScroll, useEscape } from '../ui/kit.js';
@@ -97,13 +97,17 @@ function Tile({ x, big, onClick }) {
   return html`<${SpringButton} cls=${cx('tile', big && 'tile--big', x.act && 'tile--act', x.tone && 'tile--' + x.tone)} spring=${big ? 'tap' : true} data-level=${x.lvl} onClick=${onClick}>
     <span class="tile__top">${x.lvl ? html`<span class="tile__lvl">${x.lvl}</span>` : html`<span class="tile__icon"><${Icon} name=${x.icon} size=${big ? 22 : 20} /></span>`}
       ${big && html`<span class="tile__go"><${Icon} name="arrow-right" size=${20} /></span>`}</span>
-    <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${big && x.kind && `${x.kind} · `}${x.sub}${big && x.words && ` · ${x.words}`}</span></span>
+    <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${big && x.kind && `${x.kind} · `}${x.sub}${big && x.words && ` · ${x.words}`}</span>${big && x.all && html`<span class="t-label-13 tile__all"><span>${x.all} · </span>${x.count}</span>`}</span>
     ${!x.act && html`<${Bar} share=${x.share} />`}</${SpringButton}>`;
 }
 
 // «Таблица времён» — первая карточка ленты «Грамматика» (23.12.2026); полоска — от всех заданий в тестах Past, Present и Future
 export const tensesTile = (course, sub) => ({ id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: testShare(course, grammarTopics(course, 'tenses')) });
-const trainerTile = (section) => ({ act: true, icon: 'question', title: t('today.trainer'), sub: t(section === 'words' ? 'today.trainerSub' : 'today.trainerTopics') });
+// «Проверь себя / Пройти тест / Все грамматические темы · 43 темы» (26.12.2026); в узкой плитке «Мозаики» — без третьей строки
+const trainerTile = (course, section) => {
+  const words = section === 'words', n = words ? testGroups(course).length : grammarTopics(course).length;
+  return { act: true, icon: 'question', title: t('today.trainerHead'), sub: t('today.trainer'), all: t(words ? 'today.trainerSub' : 'today.trainerTopics'), count: pn(n, words ? 'collections' : 'topics') };
+};
 export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
 
 // «Лента»: ряд карточек, листается вбок. Место в ряду помним — вернулись из списка на ту же карточку (rail — объект экрана «Практика»).
@@ -118,7 +122,7 @@ export function Rail({ course, section, title, go, rail, first }) {
     <div class="rail" ref=${ref} onScroll=${(e) => { rail[section] = e.currentTarget.scrollLeft; }}>
       ${first && html`<div key="first" class="rail__cell"><${Tile} x=${first.x} big onClick=${first.run} /></div>`}
       ${tiles.map((x) => html`<div key=${x.id} class="rail__cell"><${Tile} x=${x} big onClick=${() => go('topic', { section, id: x.id })} /></div>`)}
-      <div key="act" class="rail__cell"><${Tile} x=${trainerTile(section)} big onClick=${() => openTrainer(go, section)} /></div></div></section>`;
+      <div key="act" class="rail__cell"><${Tile} x=${trainerTile(course, section)} big onClick=${() => openTrainer(go, section)} /></div></div></section>`;
 }
 
 const enter = (route) => cx('screen--tab', !route.seen && 'screen--from-right');   // вернулись «Назад» — без выезда справа
@@ -134,7 +138,7 @@ export function Topics({ course, route, go: go0, back }) {
     ${has.words.length > 0 && has.grammar.length > 0 && html`<${Segmented} value=${section} onChange=${pick}
       options=${[{ value: 'words', label: t('today.collectionsShort') }, { value: 'grammar', label: t('today.grammar') }]} />`}
     <div class="tiles">${has[section].map((x) => html`<${Tile} key=${x.id} x=${x} onClick=${() => go('topic', { section, id: x.id })} />`)}
-      ${section === 'words' && html`<${Tile} key="act" x=${trainerTile(section)} onClick=${() => openTrainer(go, section)} />`}</div>
+      ${section === 'words' && html`<${Tile} key="act" x=${trainerTile(course, section)} onClick=${() => openTrainer(go, section)} />`}</div>
     ${section === 'grammar' && html`<button class="trainer-btn t-label-16-strong" onClick=${() => openTrainer(go, section)}>${t('today.trainer')}</button>`}
   </${Screen}>`;
 }

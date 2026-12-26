@@ -38,7 +38,7 @@ export default {
     groupsSub: 'Words and exercises',
     about: '≈ {n} {u}',
     learnWords: 'Learn words', groupsOther: 'Other collections',
-    collectionsShort: 'Collections', trainerSub: 'Words', trainerTopics: 'Grammar', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
+    collectionsShort: 'Collections', trainerHead: 'Test yourself', trainerSub: 'All word collections', trainerTopics: 'All grammar topics', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
     statsLevels: 'Learned by level',
     grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tense table', level: 'Level {l}', trainer: 'Take a test', collections: 'Word collections', stats: 'Progress',
   },

@@ -37,7 +37,7 @@ export default {
     groupsSub: 'Слова та вправи',
     about: '≈ {n} {u}',
     learnWords: 'Вчити слова', groupsOther: 'Інші добірки',
-    collectionsShort: 'Добірки', trainerSub: 'Слова', trainerTopics: 'Граматика', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
+    collectionsShort: 'Добірки', trainerHead: 'Перевір себе', trainerSub: 'Усі добірки слів', trainerTopics: 'Усі граматичні теми', ruleNew: 'Ще не відкрито', ruleSeen: 'Переглянуто', ruleSeenOf: 'Переглянуто: {a} / {b}',
     statsLevels: 'Вивчено за рівнями',
     grammar: 'Граматика', grammarSub: 'Правила та вправи', tenses: 'Таблиця часів', level: 'Рівень {l}', trainer: 'Пройти тест', collections: 'Добірки слів', stats: 'Прогрес',
   },
