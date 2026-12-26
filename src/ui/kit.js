@@ -449,7 +449,7 @@ export function SearchField({ value, onInput, placeholder, clearLabel, closeLabe
   </label>`;
   if (!closeLabel) return field;
   return html`<div class=${cx('search-row', focus && 'search-row--open')}>${field}
-    ${focus && html`<button type="button" class="ib ib--white search-row__close" style="--ib:44px" aria-label=${closeLabel}
+    ${focus && html`<button type="button" class="ib ib--white search-row__close" style="--ib:46px" aria-label=${closeLabel}
       onPointerDown=${(e) => e.preventDefault()} onClick=${() => { onInput(''); ref.current && ref.current.blur(); }}><${Icon} name="close" size=${20} /></button>`}</div>`;
 }
 

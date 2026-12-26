@@ -98,7 +98,7 @@ button.card { width: 100%; text-align: left; }
 .seg__lens { position: absolute; left: 0; top: 0; display: flex; padding: var(--space-4); will-change: transform; }
 .seg__lens .seg__item { color: var(--text-on-chip-selected); }
 /* Aura/Search field — поле поиска на «Слова»: белая капсула 44 px, как переключатель под ним */
-.search { display: flex; align-items: center; gap: var(--space-10); height: 44px; padding: 0 6px 0 var(--space-16); border-radius: var(--radius-full);
+.search { display: flex; align-items: center; gap: var(--space-10); height: 46px; padding: 0 6px 0 var(--space-16); border-radius: var(--radius-full);
   background: var(--bg-surface); color: var(--text-secondary); cursor: text; }
 .search svg { flex: none; }
 /* 16 px — иначе Safari на iPhone увеличивает страницу при вводе */
@@ -804,14 +804,14 @@ button.card { width: 100%; text-align: left; }
 .word-row__pos { align-self: center; }
 .word-row__word { min-width: 0; max-width: 100%; }   /* длинное слово (mājsaimniecības preces) на узком экране чуть мельче, а не под кнопкой — BigWord */
 /* «Слова» при прокрутке (10.12.2026; макет 4.1c): белая полоса с линией снизу, как в настройках, «Слова» по центру, фильтр справа, поиск закреплён ниже */
-.nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 116px); padding-top: env(safe-area-inset-top); }
+.nav-small--words { align-items: flex-start; height: calc(env(safe-area-inset-top) + 118px); padding-top: env(safe-area-inset-top); }
 .nav-small--words > span { line-height: 56px; }
 .nav-small__right { position: absolute; right: var(--side); top: env(safe-area-inset-top); height: 56px; display: flex; align-items: center; }
 /* «Таблица времён» при прокрутке: та же полоса, крестик и кнопка времени — серые */
 .nav-small--tense { justify-content: flex-start; gap: var(--space-12); height: calc(env(safe-area-inset-top) + 59px); padding: calc(env(safe-area-inset-top) + 6px) var(--side) 8px; }
 .nav-small--tense :is(.ib, .tense-btn) { background: var(--bg-fill); }
 /* место поиска в списке (высота поля), само поле после прокрутки — fixed под полосой (10.12.2026) */
-.words-search-slot { height: 44px; }
+.words-search-slot { height: 46px; }
 .words-search { position: relative; z-index: 26; }
 .words-search.words-search--small { position: fixed; top: calc(env(safe-area-inset-top) + 60px + var(--vv-top, 0px)); left: 50%;
   width: calc(min(var(--col), 100%) - 2 * var(--layout-screen-x)); transform: translateX(-50%); }
