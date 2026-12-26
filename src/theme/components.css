@@ -1067,7 +1067,7 @@ button.card { width: 100%; text-align: left; }
 /* «Повторить выученное» и «Исправить ошибки» в каждом блоке «Пройти тест», под темами (26.12.2026) */
 .block-acts { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-8) 0 var(--space-12); }
 .topic-list--acts .block-acts { padding-top: var(--space-12); }
-.block-act { display: flex; align-items: center; gap: var(--space-10); width: 100%; min-height: 44px; padding: 0 var(--space-16) 0 var(--space-14); border-radius: var(--radius-16); background: var(--tint-lavender); color: var(--text-primary); text-align: left; }
+.block-act { display: flex; align-items: center; gap: var(--space-10); width: 100%; min-height: 52px; padding: 0 var(--space-16) 0 var(--space-14); border-radius: var(--radius-16); background: var(--tint-lavender); color: var(--text-primary); text-align: left; }
 .block-act--mistakes { background: var(--tint-coral); }
 .block-act.is-empty { background: var(--bg-surface-2); color: var(--text-secondary); }
 .block-act svg { flex: none; }
