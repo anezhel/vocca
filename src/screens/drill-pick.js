@@ -4,19 +4,19 @@ import { L, t, pn } from '../i18n/index.js';
 import { LEVELS } from '../content/index.js';
 import { progress } from '../core/store.js';
 import { Screen, TopBar, Overline, Icon, cx } from '../ui/kit.js';
-import { ROUND } from '../core/gap.js';
 import { TopicRow, testLine } from '../ui/test-button.js';
 import { drillable } from '../core/quiz-groups.js';
-import { grammarTopics, learnedWords, mistakesOf } from '../core/quiz.js';
+import { grammarTopics, learnedToAsk, mistakesOf } from '../core/quiz.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
 
 // Тесты не по теме: их названия — и на плитках, и в итоге теста
 export const SETS = { learned: { uk: 'Вивчені слова', ru: 'Выученные слова', en: 'Known words' }, mistakes: { uk: 'Мої помилки', ru: 'Мои ошибки', en: 'My mistakes' } };
 const T = {
-  learnedSub: { uk: '{n} із {t}', ru: '{n} из {t}', en: '{n} of {t}' },
-  learnedFew: { uk: 'Від 4 слів', ru: 'От 4 слов', en: 'From 4 words' },
-  learnedNone: { uk: 'Познач «Уже знаю» хоча б 4 слова — тоді їх можна буде перевірити', ru: 'Отметь «Уже знаю» хотя бы 4 слова — тогда их можно будет проверить', en: 'Mark at least 4 words “I know it” to test them' },
-  errorsNone: { uk: 'Помилок немає', ru: 'Ошибок нет', en: 'No mistakes' },
+  // На плитках — действие (26.12.2026); в итоге теста — названия из SETS
+  learned: { uk: 'Повторити вивчене', ru: 'Повторить выученное', en: 'Review known words' },
+  mistakes: { uk: 'Виправити помилки', ru: 'Исправить ошибки', en: 'Fix mistakes' },
+  learnedNone: { uk: 'Вивчених слів поки немає', ru: 'Выученных слов пока нет', en: 'No known words yet' },
+  errorsNone: { uk: 'Помилок поки немає', ru: 'Ошибок пока нет', en: 'No mistakes yet' },
   never: { uk: 'Ще не тренувалися', ru: 'Ещё не тренировались', en: 'Not tried yet' },
   grammar: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' },
 };
@@ -41,7 +41,7 @@ export function GrammarPick({ course, route = {}, go, back }) {
 
 // 3.18 · Выбор добірки (как страница «Показувати до слова»: блоки по темам, строка — название, лучший результат, шеврон)
 export function DrillPick({ course, go, back, toast }) {
-  const known = learnedWords(course).length, bad = mistakesOf(course).length;
+  const known = learnedToAsk(course).length, bad = mistakesOf(course).length;
   // «Правильно 3, всего 18» и кольцо — как в списке темы
   const { tested, mistakes } = progress(course.id), result = (g) => { const ok = rightIn(course, g), n = g.items.length, tried = g.items.some((x) => `${g.id}/${x.id}` in tested || `${g.id}/${x.id}` in mistakes); return { d: { a: ok, b: n, cls: 'prog--test' }, test: tried ? t('test.last', { ok, t: n }) : L(T.never) }; };
   const groups = course.groupList.filter(drillable);
@@ -49,8 +49,8 @@ export function DrillPick({ course, go, back, toast }) {
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${back} title=${t('today.trainer')} />
     <div class="tiles quiz-tiles">${[
-      { id: 'learned', icon: 'check', tone: 'lavender', title: L(SETS.learned), sub: known < 4 ? L(T.learnedFew) : L(T.learnedSub, { n: Math.min(ROUND, known), t: known }), off: known < 4 && L(T.learnedNone) },
-      { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(SETS.mistakes), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
+      { id: 'learned', icon: 'check', tone: 'lavender', title: L(T.learned), sub: known ? pn(known, 'words') : L(T.learnedNone), off: !known && L(T.learnedNone) },
+      { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(T.mistakes), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]
     .map((x) => html`<button key=${x.id} class=${cx('tile', 'tile--' + x.tone, x.off && 'tile--off')} onClick=${() => (x.off ? toast(x.off) : go('drill', { set: x.id }))}>
       <span class="tile__icon"><${Icon} name=${x.icon} size=${20} /></span>
       <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${x.sub}</span></span></button>`)}</div>

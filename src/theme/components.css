@@ -319,6 +319,7 @@ button.card { width: 100%; text-align: left; }
 
 /* ── Тест (25.12.2026, Figma 3.28–3.32) ── */
 .tiles.quiz-tiles { margin-top: 0; }
+.quiz-tiles .tile { justify-content: flex-start; gap: var(--space-12); }   /* названия в одну и в две строки начинаются на одной высоте (26.12.2026) */
 .tile--off { opacity: .75; }
 .quiz-marks { display: flex; gap: 4px; width: 100%; }
 .quiz-marks i { flex: 1; height: 4px; border-radius: 2px; background: var(--quiz-track); transition: background .2s; }
