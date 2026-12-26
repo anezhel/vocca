@@ -5,7 +5,7 @@ import { LEVELS } from '../content/index.js';
 import { progress } from '../core/store.js';
 import { Screen, TopBar, Overline, Icon, cx } from '../ui/kit.js';
 import { TopicRow, testLine } from '../ui/test-button.js';
-import { drillable } from '../core/quiz-groups.js';
+import { testGroups } from '../core/quiz-groups.js';
 import { grammarTopics, learnedToAsk, mistakesOf } from '../core/quiz.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
 
@@ -44,8 +44,8 @@ export function DrillPick({ course, go, back, toast }) {
   const known = learnedToAsk(course).length, bad = mistakesOf(course).length;
   // «Правильно 3, всего 18» и кольцо — как в списке темы
   const { tested, mistakes } = progress(course.id), result = (g) => { const ok = rightIn(course, g), n = g.items.length, tried = g.items.some((x) => `${g.id}/${x.id}` in tested || `${g.id}/${x.id}` in mistakes); return { d: { a: ok, b: n, cls: 'prog--test' }, test: tried ? t('test.last', { ok, t: n }) : L(T.never) }; };
-  const groups = course.groupList.filter(drillable);
-  const blocks = (course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
+  const groups = testGroups(course);
+  const blocks = (course.topics || []).map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
   return html`<${Screen} cls="screen--tab screen--from-right">
     <${TopBar} onBack=${back} title=${t('today.trainer')} />
     <div class="tiles quiz-tiles">${[

@@ -20,6 +20,8 @@ const GAPS = {
   collocations: { part: 'head' }, 'make-do': { part: 'head' }, intensifiers: { part: 'head' }, prefixes: { part: 'prefix' },
 };
 export const drillable = (g) => g.type === 'irregular' || !!GAPS[g.id];
+// подборки на странице «Пройти тест»: из разделов слов, без грамматики
+export const testGroups = (course) => { const ids = new Set((course.topics || []).filter((tp) => tp.section !== 'grammar').map((tp) => tp.id)); return course.groupList.filter((g) => drillable(g) && ids.has(g.topic)); };
 const TAILS = { en: ['up', 'down', 'in', 'out', 'on', 'off', 'away', 'back', 'over', 'for', 'at', 'to', 'of', 'with', 'about', 'from', 'by'], lv: ['ar', 'par', 'uz', 'pie', 'no', 'pēc', 'pa'] };
 const also = (course, k, w) => (((course.also || {})[k] || {})[low(w)] || '').split(' ');   // тоже верно, хотя в подборке этого нет: content/en/also.js
 const word = (o) => o && o.w && !/^-|-$| … /.test(o.w);   // «un-» и «either … or» — не вариант
