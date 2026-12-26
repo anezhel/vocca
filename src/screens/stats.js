@@ -45,14 +45,14 @@ function Week() {
 
 const Fact = ({ n, text, tone }) => html`<div class=${`fact fact--${tone}`} ...${asText(`${num(n)} ${text}`)}><span class="t-stat-m">${num(n)}</span><span class="t-label-14">${text}</span></div>`;
 
-// Все тесты вместе: доля верных ответов, нажатие открывает выбор теста
+// Все тесты вместе: доля верных ответов от всех заданий курса, нажатие открывает выбор теста
 function Tests({ course, go }) {
-  const { ok, t: all } = allTests(course), c = 2 * Math.PI * 34.5;
+  const { ok, t: all, tried } = allTests(course), c = 2 * Math.PI * 34.5;
   return html`<button class="tests-card" onClick=${() => go('drill-pick')}>
     <span class="tests-card__ring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34.5" />
-      ${ok > 0 && html`<circle class="tests-card__arc" cx="38" cy="38" r="34.5" stroke-dasharray=${`${(ok / all) * c} ${c}`} transform="rotate(-90 38 38)" />`}</svg>
+      ${ok > 0 && html`<circle class="tests-card__arc" cx="38" cy="38" r="34.5" stroke-dasharray=${`${Math.max(0.02, ok / all) * c} ${c}`} transform="rotate(-90 38 38)" />`}</svg>
       <span class="t-label-17" aria-hidden="true">${pctText(share(ok, all))}</span></span>
-    <span class="tests-card__text"><span class="t-title-l">${t('progress.tests')}</span><span class="t-label-14">${all ? t('test.last', { ok: num(ok), t: num(all) }) : t('progress.none')}</span></span>
+    <span class="tests-card__text"><span class="t-title-l">${t('progress.tests')}</span><span class="t-label-14">${tried ? t('test.last', { ok: num(ok), t: num(all) }) : t('progress.none')}</span></span>
     <${Icon} name="arrow-right" size=${20} /></button>`;
 }
 

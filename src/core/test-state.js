@@ -3,8 +3,8 @@
 import { progress, update } from './store.js';
 import { memo } from './memo.js';
 import { ROUND, TEST } from './gap.js';
-import { drillable, asks } from './quiz-groups.js';
-import { testsOf, askRule, inGrammar, findRule } from './quiz.js';
+import { drillable, asks, testGroups } from './quiz-groups.js';
+import { testsOf, askRule, inGrammar, findRule, grammarTopics } from './quiz.js';
 import { verbById, VERB_TEST } from './verbs.js';
 import { LEVELS } from '../content/index.js';
 
@@ -59,14 +59,12 @@ export function noteRule(course, topic, q, ok, only) {
 }
 
 // ── Для «Прогресса» (25.12.2026) ──
-// Все тесты вместе: сколько отвечено и сколько из этого верно. У начатого — пройденная часть, иначе последний результат. «Выученные» и «Мои ошибки» не в счёт: там те же слова
+// Все тесты вместе (26.12.2026): верные ответы от всех заданий, а не только от пройденных. Грамматика и времена — задания тестов,
+// подборки — слова (как на страницах «Пройти тест»). «Выученные» и «Мои ошибки» не в счёт: там те же слова. tried — хоть один тест начат
 export function allTests(course) {
-  const { last, test } = progress(course.id), out = { ok: 0, t: 0 };
-  for (const id of new Set([...Object.keys(last), ...Object.keys(test)])) {
-    if (id === 'learned' || id === 'mistakes') continue;
-    const on = test[id] && test[id].marks, l = last[id];
-    if (on && on.length) { out.ok += on.filter(Boolean).length; out.t += on.length; } else if (l) { out.ok += l.n; out.t += l.t; }
-  }
+  const { last, test } = progress(course.id), out = { ok: 0, t: 0, tried: Object.keys(last).length + Object.keys(test).length > 0 };
+  for (const tp of grammarTopics(course, null)) { const s = testState(course, topicTest(course, tp)); out.ok += s.ok; out.t += s.t || TEST; }   // предложения ещё скачиваются — считаем, что заданий 50
+  for (const g of testGroups(course)) { out.ok += rightIn(course, g); out.t += g.items.length; }
   return out;
 }
 // Слабые места: правила и подборки, где больше всего неисправленных ошибок. Слова курса («w:…») сюда не входят, они в «Моих ошибках».
