@@ -145,10 +145,11 @@ export function Topics({ course, route, go: go0, back }) {
 
 // Экран уровня грамматики (25.12.2026; были строки с кольцом в одной карточке): без градиента; сверху та же карточка уровня, что на «Практике», но без полоски, слева от неё «Назад»;
 // ниже темы — каждая на своей карточке: серое кольцо (верные ответы в тесте — чёрным), название, перевод; «32 из 50» — когда тест начат или пройден
-function LevelHead({ x, back }) {
+// Такая же шапка у «Пройти тест» (26.12.2026): act и icon вместо уровня
+export function LevelHead({ x, back }) {
   useEscape(back);
-  return html`<div class="top-bar top-bar--level"><${IconButton} icon="arrow-left" size=${48} onClick=${back} label=${t('common.back')} /><div class="tile tile--big tile--head" data-level=${x.lvl}><span class="tile__lvl" aria-hidden="true">${x.lvl}</span>
-  <span class="tile__text"><h1 class="tile__title" aria-label=${`${x.lvl}, ${x.title}`}>${x.title}</h1><span class="t-label-13">${x.kind} · ${x.sub}</span></span></div></div>`;
+  return html`<div class="top-bar top-bar--level"><${IconButton} icon="arrow-left" size=${48} onClick=${back} label=${t('common.back')} /><div class=${cx('tile tile--big tile--head', x.act && 'tile--act')} data-level=${x.lvl}>${x.lvl ? html`<span class="tile__lvl" aria-hidden="true">${x.lvl}</span>` : html`<span class="tile__icon"><${Icon} name=${x.icon} size=${22} /></span>`}
+  <span class="tile__text"><h1 class="tile__title" aria-label=${x.lvl ? `${x.lvl}, ${x.title}` : null}>${x.title}</h1><span class="t-label-13">${x.kind} · ${x.sub}</span></span></div></div>`;
 }
 const LevelTopic = ({ lvl, title, sub, test, tried, d, run }) => html`<${SpringButton} cls="tile tile--topic" spring=${true} data-level=${lvl} aria-label=${[title, sub, test].filter(Boolean).join('. ')} onClick=${run}>
   <${ShareRing} a=${d.a} b=${d.b} cls="prog--level" />

@@ -3,11 +3,12 @@ import { html } from '../../lib/preact-htm.js';
 import { L, t, pn } from '../i18n/index.js';
 import { LEVELS } from '../content/index.js';
 import { progress } from '../core/store.js';
-import { Screen, TopBar, Overline, Icon, cx } from '../ui/kit.js';
+import { Screen, Overline, Icon, cx } from '../ui/kit.js';
 import { TopicRow, testLine } from '../ui/test-button.js';
 import { testGroups } from '../core/quiz-groups.js';
 import { grammarTopics, learnedToAsk, mistakesOf } from '../core/quiz.js';
 import { topicTest, testState, rightIn } from '../core/test-state.js';
+import { LevelHead } from './topics.js';
 
 // Тесты не по теме: их названия — и на плитках, и в итоге теста
 export const SETS = { learned: { uk: 'Вивчені слова', ru: 'Выученные слова', en: 'Known words' }, mistakes: { uk: 'Мої помилки', ru: 'Мои ошибки', en: 'My mistakes' } };
@@ -20,6 +21,8 @@ const T = {
   never: { uk: 'Ще не тренувалися', ru: 'Ещё не тренировались', en: 'Not tried yet' },
   grammar: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' },
 };
+// Шапка — карточка рядом с «Назад», как на экране уровня; градиента на фоне нет (26.12.2026)
+const head = (kind, sub, back) => html`<${LevelHead} x=${{ act: true, icon: 'question', title: t('today.trainer'), kind, sub }} back=${back} />`;
 const lvlOf = (course, tp) => {
   const its = course.groupList.filter((g) => g.topic === tp.id).flatMap((g) => g.items || []);
   return LEVELS.find((l) => its.some((it) => it.lvl === l)) || LEVELS[0];
@@ -31,8 +34,8 @@ export function GrammarPick({ course, route = {}, go, back }) {
   const tps = grammarTopics(course, sec);
   const open = (x) => go('drill', x.group ? { group: x.group.id } : { topic: x.topic.id });
   const blocks = sec === 'tenses' ? [{ l: null, items: tps }] : LEVELS.map((l) => ({ l, items: tps.filter((tp) => lvlOf(course, tp) === l) })).filter((b) => b.items.length);
-  return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${back} title=${t('today.trainer')} />
+  return html`<${Screen} cls="screen--tab screen--from-right" tone="none">
+    ${head(t(sec === 'tenses' ? 'today.tenses' : 'today.grammar'), pn(tps.length, 'topics'), back)}
     ${blocks.map(({ l, items }) => html`${l && html`<${Overline}>${t('today.level', { l })}</${Overline}>`}
       <div class="card topic-list">${items.map((tp) => { const x = topicTest(course, tp), s = testState(course, x); return html`<${TopicRow} key=${tp.id} title=${L(tp.title)} d=${{ a: s.ok, b: s.t, cls: 'prog--test' }}
         test=${s.on || s.last ? testLine(course, x) : L(T.never)} onClick=${() => open(x)} />`; })}</div>`)}
@@ -46,8 +49,8 @@ export function DrillPick({ course, go, back, toast }) {
   const { tested, mistakes } = progress(course.id), result = (g) => { const ok = rightIn(course, g), n = g.items.length, tried = g.items.some((x) => `${g.id}/${x.id}` in tested || `${g.id}/${x.id}` in mistakes); return { d: { a: ok, b: n, cls: 'prog--test' }, test: tried ? t('test.last', { ok, t: n }) : L(T.never) }; };
   const groups = testGroups(course);
   const blocks = (course.topics || []).map((tp) => ({ tp, items: groups.filter((g) => g.topic === tp.id) })).filter((b) => b.items.length);
-  return html`<${Screen} cls="screen--tab screen--from-right">
-    <${TopBar} onBack=${back} title=${t('today.trainer')} />
+  return html`<${Screen} cls="screen--tab screen--from-right" tone="none">
+    ${head(t('nav.words'), pn(groups.length, 'collections'), back)}
     <div class="tiles quiz-tiles">${[
       { id: 'learned', icon: 'check', tone: 'lavender', title: L(T.learned), sub: known ? pn(known, 'words') : L(T.learnedNone), off: !known && L(T.learnedNone) },
       { id: 'mistakes', icon: 'refresh', tone: 'coral', title: L(T.mistakes), sub: bad ? pn(bad, 'mistakes') : L(T.errorsNone), off: !bad && L(T.errorsNone) }]

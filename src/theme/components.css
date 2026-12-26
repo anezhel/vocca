@@ -1008,13 +1008,14 @@ button.card { width: 100%; text-align: left; }
 @media (max-width: 340px) { .tile:not(.tile--big) .tile__title { font-size: 13px; } }
 .tile__bar { height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text-primary) 12%, transparent); }
 .tile__bar i { display: block; height: 100%; border-radius: 2px; background: var(--text-primary); }
-.tile--act .tile__text { margin-top: auto; }
+.tile--act:not(.tile--head) .tile__text { margin-top: auto; }
 .tile__all { white-space: nowrap; }
 @media (max-width: 389px) { .tile__all { font-size: 12px; } }
 @media (max-width: 374px) { .tile__all { font-size: 13px; } .tile__all > span { display: none; } }   /* узкий телефон: только «43 темы» */
 /* Экран уровня грамматики (25.12.2026): карточка уровня во всю ширину, темы — отдельными белыми карточками */
 .top-bar--level { margin-top: var(--space-12); }   /* ниже размытия, которое iPhone рисует под полоской со временем */
 .tile--big.tile--head { flex: 1; width: auto; min-width: 0; min-height: 72px; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-14); padding: var(--space-12) var(--space-20); }   /* уровень, справа название и число тем */
+.tile--big.tile--act.tile--head { padding-left: var(--space-16); }   /* «Пройти тест»: вместо уровня круг со знаком вопроса */
 .tile--big.tile--head .tile__title { margin: 0; font-size: 16px; line-height: 20px; }
 .level-topics { display: flex; flex-direction: column; gap: var(--space-8); }
 .tile--topic { width: 100%; min-height: 68px; flex-direction: row; align-items: center; gap: var(--space-14); padding: var(--space-12) var(--space-16); background: var(--bg-surface); box-shadow: none; }
