@@ -256,14 +256,15 @@ export function PrivacyPage({ back }) {
 }
 
 // Аккаунт и статистика вверху настроек (10.12.2026, по образцу дизайнера; Figma 4.2). «Войти» скрыто, пока нет аккаунтов (features.account).
-// Статистика сворачивается: свёрнута — карточка курса с «колодой» под ней, развёрнута — карточка каждого языка, который уже учат,
+// Статистика сворачивается: свёрнута — карточка курса с «колодой» под ней, нажатие на неё раскладывает языки друг под другом (26.12.2026); развёрнута — карточка каждого языка, который уже учат,
 // и «Добавить язык»: открывает список языков, а когда учат все — строки нет (25.12.2026).
 const hasProgress = (p) => !!p && (Object.keys(p.cards || {}).length > 0 || Object.keys(p.verbs || {}).length > 0 || Object.keys(p.log || {}).length > 0);
 // у языка, который сейчас не открыт, слова не загружены: выученные считаем по карточкам, без слов из подборок (custom)
 const learnedIn = (p) => Object.entries(p.cards || {}).filter(([id, c]) => isLearned(c) && !(p.custom || {})[id]).length;
 function AccountBlock({ course, go, toast }) {
   const s = getState();
-  const open = s.statsOpen !== false;
+  const open = s.statsOpen !== false, [spread, setSpread] = useState(false);   // spread — раскрыли сейчас: карточки выезжают из-под первой
+  const toggle = () => { setSpread(!open); update((st) => { st.statsOpen = !open; }); };
   const mine = [course, ...COURSES.filter((c) => c.id !== course.id && hasProgress(s.courses[c.id]))];
   const card = (c) => {
     const v = c === course ? (learnedStats(c).inCourse / (c.words.length || 1)) * 100 : (learnedIn(s.courses[c.id]) / c.count) * 100;
@@ -275,10 +276,10 @@ function AccountBlock({ course, go, toast }) {
       <span class="ib ib--grey" style="--ib:64px"><${Icon} name="user" size=${28} /></span>
       <span class="account-row__text"><span class="t-title-l">${t('settings.signIn')}</span><span class="t-label-15 muted">${t('settings.signInSub')}</span></span>
       <${Icon} name="chevron-right" size=${20} /></button>`}
-    <button class="stats-head" aria-expanded=${open} onClick=${() => update((st) => { st.statsOpen = !open; })}>
+    <button class="stats-head" aria-expanded=${open} onClick=${toggle}>
       <span class="t-title-l">${t('settings.statsHead')}</span><${Icon} name=${open ? 'chevron-up' : 'chevron-down'} size=${20} /></button>
-    ${open ? html`<div class="lang-cards">${mine.map(card)}
+    ${open ? html`<div class=${cx('lang-cards', spread && 'lang-cards--spread')}>${mine.map(card)}
         ${mine.length < COURSES.length && html`<button class="card lang-card" onClick=${() => go('settings-pick', { id: 'course' })}><span class="lang-card__plus"><${Icon} name="plus" size=${20} /></span>
           <span class="t-label-16-strong grow">${t('settings.addLang')}</span></button>`}</div>`
-      : html`<div class="lang-cards lang-cards--stack">${card(course)}</div>`}`;
+      : html`<button class="lang-cards lang-cards--stack" aria-expanded="false" aria-label=${`${t('settings.statsHead')}: ${course.name}`} onClick=${toggle}>${card(course)}</button>`}`;
 }
