@@ -38,7 +38,7 @@ export default {
     groupsSub: 'Words and exercises',
     about: '≈ {n} {u}',
     learnWords: 'Learn words', groupsOther: 'Other collections',
-    collectionsShort: 'Collections', trainerHead: 'Test yourself', trainerSub: 'All word collections', trainerTopics: 'All grammar topics', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
+    collectionsShort: 'Collections', trainerHead: 'Test yourself', ruleNew: 'Not opened yet', ruleSeen: 'Viewed', ruleSeenOf: 'Viewed: {a} / {b}',
     statsLevels: 'Learned by level',
     grammar: 'Grammar', grammarSub: 'Rules and exercises', tenses: 'Tense table', level: 'Level {l}', trainer: 'Take a test', collections: 'Word collections', stats: 'Progress',
   },
@@ -108,7 +108,7 @@ export default {
   grammar: { pickTense: 'Choose a tense', wrong: 'Wrong', right: 'Right', scheme: 'Pattern', who: 'Who — which form', mistakes: 'Common mistake', how: 'How to build it', use: 'When we use it', forms: 'How it is formed', markers: 'Signal words', examples: 'Examples', vs: 'Don’t confuse with {x}' },
   alphabet: { tap: 'tap to hear', how: 'How to read' },
   pl: {
-    collections: ['collection', 'collections', 'collections'], topics: ['topic', 'topics', 'topics'],
+    collections: ['collection', 'collections', 'collections'], grammarTopics: ['grammar topic', 'grammar topics', 'grammar topics'], wordCollections: ['word collection', 'word collections', 'word collections'], topics: ['topic', 'topics', 'topics'],
     rules: ['rule', 'rules', 'rules'], mistakes: ['mistake', 'mistakes', 'mistakes'],
     words: ['word', 'words', 'words'], minutes: ['minute', 'minutes', 'minutes'], days: ['day', 'days', 'days'],
     verbs: ['verb', 'verbs', 'verbs'], letters: ['letter', 'letters', 'letters'],

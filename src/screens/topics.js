@@ -97,17 +97,14 @@ function Tile({ x, big, onClick }) {
   return html`<${SpringButton} cls=${cx('tile', big && 'tile--big', x.act && 'tile--act', x.tone && 'tile--' + x.tone)} spring=${big ? 'tap' : true} data-level=${x.lvl} onClick=${onClick}>
     <span class="tile__top">${x.lvl ? html`<span class="tile__lvl">${x.lvl}</span>` : html`<span class="tile__icon"><${Icon} name=${x.icon} size=${big ? 22 : 20} /></span>`}
       ${big && html`<span class="tile__go"><${Icon} name="arrow-right" size=${20} /></span>`}</span>
-    <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${big && x.kind && `${x.kind} · `}${x.sub}${big && x.words && ` · ${x.words}`}</span>${big && x.all && html`<span class="t-label-13 tile__all"><span>${x.all} · </span>${x.count}</span>`}</span>
+    <span class="tile__text"><span class="tile__title">${x.title}</span><span class="t-label-13">${big && x.kind && `${x.kind} · `}${x.sub}${big && x.words && ` · ${x.words}`}</span></span>
     ${!x.act && html`<${Bar} share=${x.share} />`}</${SpringButton}>`;
 }
 
 // «Таблица времён» — первая карточка ленты «Грамматика» (23.12.2026); полоска — от всех заданий в тестах Past, Present и Future
 export const tensesTile = (course, sub) => ({ id: 'tenses', icon: 'clock', tone: 'pink', title: t('today.tenses'), sub, share: testShare(course, grammarTopics(course, 'tenses')) });
-// «Проверь себя / Пройти тест / Все грамматические темы · 43 темы» (26.12.2026); в узкой плитке «Мозаики» — без третьей строки
-const trainerTile = (course, section) => {
-  const words = section === 'words', n = words ? testGroups(course).length : grammarTopics(course).length;
-  return { act: true, icon: 'question', title: t('today.trainerHead'), sub: t('today.trainer'), all: t(words ? 'today.trainerSub' : 'today.trainerTopics'), count: pn(n, words ? 'collections' : 'topics') };
-};
+// «Проверь себя», под ним «43 грамматические темы» или «27 подборок слов» (26.12.2026)
+const trainerTile = (course, section) => ({ act: true, icon: 'question', title: t('today.trainerHead'), sub: section === 'words' ? pn(testGroups(course).length, 'wordCollections') : pn(grammarTopics(course).length, 'grammarTopics') });
 export const openTrainer = (go, section) => (section === 'words' ? go('drill-pick') : go('grammar-pick', { section }));
 
 // «Лента»: ряд карточек, листается вбок. Место в ряду помним — вернулись из списка на ту же карточку (rail — объект экрана «Практика»).
