@@ -5,8 +5,9 @@ import { L, t, plural, pn } from '../i18n/index.js';
 import { ttsLang } from '../core/words.js';
 import { plain } from '../core/gap.js';
 import { ROUND } from '../core/gap.js';
-import { learnedWords, mistakesOf, findRule } from '../core/quiz.js';
+import { learnedOf, mistakesOf, findRule } from '../core/quiz.js';
 import { breakdown, rightIn } from '../core/test-state.js';
+import { LEVELS } from '../content/index.js';
 import { verbForms } from '../core/verbs.js';
 import { Screen, TopBar, Button, SpeakButton, LevelTag, Stat, Icon, cx, nb, asHead, asText, useKeepScroll } from '../ui/kit.js';
 import { Bar, tilesOf, tensesTile, topicsOf, openItem } from './topics.js';
@@ -60,13 +61,13 @@ function Part({ x, group, lang, onClick }) {
 }
 
 // Три числа: ошибки, разница с прошлым разом, доля верных ответов в разделе (у ошибок — сколько осталось, у выученных — сколько их)
-function numbers(course, { set, topic, group }, { marks, prev, only }) {
+function numbers(course, { set, block, topic, group }, { marks, prev, only }) {
   const n = marks.length, r = marks.filter(Boolean).length, d = prev && prev.t === n && !only ? r - prev.n : null;
   const pct = (v) => `${Math.max(v > 0 ? 1 : 0, Math.round(v * 100))}%`, tp = topic || (group && (course.topics || []).find((x) => x.id === group.topic));
   const list = [{ v: n - r, l: plural(n - r, 'mistakes') }];
   if (d != null) list.push({ v: d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '±0', l: L(T.toLast) });
   const sec = tp && tp.section;
-  if (set) list.push(set === 'learned' ? { v: learnedWords(course).length, l: L(T.known) } : { v: mistakesOf(course).length, l: L(T.left) });
+  if (set) list.push(set === 'learned' ? { v: learnedOf(course, block).length, l: LEVELS.includes(block) || block === 'tenses' ? plural(learnedOf(course, block).length, 'topics') : L(T.known) } : { v: mistakesOf(course, block).length, l: L(T.left) });
   else if (sec === 'tenses') list.push({ v: pct(tensesTile(course).share), l: L(T.tenses) });
   else if (sec === 'grammar') { const { lvl } = topicsOf(course, 'grammar').find((b) => b.id === tp.id), tile = tilesOf(course, 'grammar').find((x) => x.id === lvl); list.push({ v: pct(tile.share), l: L(T.level, { l: lvl }) }); }
   else list.push({ v: pct(rightIn(course, group) / group.items.length), l: L(group.type === 'irregular' ? T.verbs : T.group) });
@@ -92,7 +93,7 @@ export function DrillDone({ course, x, title, round, route, go: go0, onRestart, 
       <div class="stats" style=${`grid-template-columns:repeat(${stats.length},1fr)`}>${stats.map((s) => html`<${Stat} key=${s.l} value=${s.v} label=${s.l} />`)}</div>
       ${parts && html`<div class="t-overline muted quiz-done__head" ...${asHead(2)}>${L(rules ? (parts.length > 1 ? T.byRule : T.oneRule) : T.byForm)}</div>
         <div class=${cx('tiles part-tiles', !rules && 'part-tiles--3')}>${parts.map((p) => html`<${Part} key=${p.w || p.form} x=${p} group=${x.group} lang=${lang} onClick=${rules && (() => open(p.w))} />`)}</div>`}
-      ${!parts && !miss.length && html`<div class="tile tile--mint part-tile part-tile--note"><span class="tile__top"><span class="tile__title">${L(T.clean)}</span><${Icon} name="check" size=${18} /></span><span class="t-label-13">${L(x.set === 'mistakes' ? T.twice : x.set === 'learned' && learnedWords(course).length <= ROUND ? T.few : T.others)}</span></div>`}
+      ${!parts && !miss.length && html`<div class="tile tile--mint part-tile part-tile--note"><span class="tile__top"><span class="tile__title">${L(T.clean)}</span><${Icon} name="check" size=${18} /></span><span class="t-label-13">${L(x.set === 'mistakes' ? T.twice : x.set === 'learned' && x.block === 'words' && learnedOf(course, 'words').length <= ROUND ? T.few : T.others)}</span></div>`}
       ${list.length > 0 && html`<div class="t-overline muted quiz-done__head" ...${asHead(2)}>${L(T.review)}</div>
         <div class="card quiz-review">${list.map((w) => html`<div key=${w.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17" lang=${lang}>${w.w}</span><${LevelTag} lvl=${w.lvl} /></div>
           ${w.tr && html`<div class="t-label-14 muted">${plain(L(w.tr)).split('\n')[0]}</div>`}</div>${!w.rule && html`<${SpeakButton} text=${w.say || w.w} lang=${lang} />`}</div>`)}

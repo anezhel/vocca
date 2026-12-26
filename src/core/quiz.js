@@ -31,7 +31,7 @@ export function askWord(course, w, e = shuffle(w.ex.filter(whole))[0]) {
 // слова, для которых есть предложение с пропуском: у «vai nu … vai» его нет
 export const learnedToAsk = (course) => learnedWords(course).filter((w) => w.ex.some(whole));
 export const learnedWords = (course) => { const p = progress(course.id); return course.words.filter((w) => isLearned(p.cards[w.id])); };
-// Раунд по выученным: сначала те, что давно не проверяли
+// Раунд по выученным словам: сначала те, что давно не проверяли
 function wordRound(course) {
   const p = progress(course.id), qs = [];
   for (const w of shuffle(learnedWords(course)).sort((a, b) => (p.tested[a.id] || 0) - (p.tested[b.id] || 0))) { if (qs.length === ROUND) break; const q = askWord(course, w); if (q) qs.push(q); }
@@ -83,8 +83,8 @@ function grammarRound(course, tp) {
 const rising = (qs) => qs.sort((a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl));
 export const inGrammar = (course, g) => (course.topics || []).some((tp) => tp.id === g.topic && tp.section === 'grammar');   // «Местоимения» — подборка в «Грамматике»
 
-// ── Раунд: «Выученные слова», «Мои ошибки», тема грамматики или подборка ──
-export const makeRound = (course, { set, topic, group }) => (set === 'learned' ? wordRound(course) : set ? mistakeRound(course) : topic ? grammarRound(course, topic) : groupRound(course, group));
+// ── Раунд: выученное или ошибки блока, тема грамматики или подборка ──
+export const makeRound = (course, { set, block, topic, group }) => (set === 'learned' ? learnedRound(course, block) : set ? mistakeRound(course, block) : topic ? grammarRound(course, topic) : groupRound(course, group));
 
 // ── «Мои ошибки»: ключ 'w:<слово>' или '<подборка>/<экран>' → сколько раз подряд уже отвечено верно ──
 export function noteAnswer(course, key, ok) {
@@ -98,7 +98,7 @@ export function noteAnswer(course, key, ok) {
 }
 // Ошибки, которые ещё можно спросить: слово, экран или предложение могли убрать из курса.
 // Предложения грамматики (25.12.2026) — из progress().wrong: уходят после одного верного ответа (noteRule в test-state.js)
-export function mistakesOf(course) {
+function allMistakes(course) {
   const { mistakes, wrong } = progress(course.id);
   const rules = grammarTopics(course, null).flatMap((tp) => { const ids = wrong['g:' + tp.id]; return ids ? testsOf(course, tp).flat().filter(({ r, e }) => ids.includes(`${r.name}|${e.en}`)).map((x) => ({ ...x, tp })) : []; });
   return [...rules, ...Object.keys(mistakes).map((key) => {
@@ -107,7 +107,31 @@ export function mistakesOf(course) {
     return it && { key, g, it };
   }).filter(Boolean)];
 }
-const mistakeRound = (course) => round(shuffle(mistakesOf(course)), (m) => [m.tp ? { ...askRule(m.r, m.e), topic: m.tp } : m.w ? askWord(course, m.w) : m.g.type === 'irregular' ? askVerb(m.g, m.it) : asks(course, m.g, m.it)[0]]);
+// ── Блок на странице «Пройти тест» (26.12.2026): «Повторить выученное» и «Исправить ошибки» — свои в каждом ──
+// block — тема подборок (verbs), уровень грамматики (A1), 'tenses' — «Таблица времён», 'words' — слова из «Учить слова»
+export const lvlOf = (course, tp) => { const its = course.groupList.filter((g) => g.topic === tp.id).flatMap((g) => g.items || []); return LEVELS.find((l) => its.some((it) => it.lvl === l)) || LEVELS[0]; };
+const topicsIn = (course, block) => (course.topics || []).filter((tp) => (block === 'tenses' ? tp.section === 'tenses' : LEVELS.includes(block) ? tp.section === 'grammar' && lvlOf(course, tp) === block : tp.id === block));
+export function mistakesOf(course, block) {
+  if (!block) return allMistakes(course);
+  if (block === 'words') return allMistakes(course).filter((m) => m.w);
+  const ids = new Set(topicsIn(course, block).map((tp) => tp.id));
+  return allMistakes(course).filter((m) => (m.tp ? ids.has(m.tp.id) : m.g && ids.has(m.g.topic)));
+}
+// Выученное: слова — из «Учить слова»; в подборках — то, на что в тесте ответили верно; в грамматике — темы, тест которых пройден до конца
+export function learnedOf(course, block) {
+  if (block === 'words') return learnedToAsk(course).map((w) => ({ w }));
+  const { last, tested, mistakes } = progress(course.id);
+  return topicsIn(course, block).flatMap((tp) => (last['g:' + tp.id] ? [{ tp }] : course.groupList.filter((g) => g.topic === tp.id && drillable(g)).flatMap((g) => (tp.section === 'grammar'
+    ? (last[g.id] ? [{ g }] : []) : g.items.filter((it) => tested[`${g.id}/${it.id}`] && !(`${g.id}/${it.id}` in mistakes)).map((it) => ({ g, it }))))));
+}
+function learnedRound(course, block) {
+  if (block === 'words') return wordRound(course);
+  const { tested, wrong } = progress(course.id), at = (x) => (x.it && tested[`${x.g.id}/${x.it.id}`]) || 0;   // сначала то, что давно не проверяли
+  return round(shuffle(learnedOf(course, block)).sort((a, b) => at(a) - at(b)), ({ tp, g, it }) => (tp
+    ? shuffle(testsOf(course, tp).flat().filter(({ r, e }) => !(wrong['g:' + tp.id] || []).includes(`${r.name}|${e.en}`))).slice(0, ROUND).map(({ r, e }) => ({ ...askRule(r, e), topic: tp }))
+    : !it ? shuffle(g.items).slice(0, ROUND).map((y) => asks(course, g, y)[0]).filter(Boolean) : g.type === 'irregular' ? [askVerb(g, it)] : asks(course, g, it)));
+}
+const mistakeRound = (course, block) => round(shuffle(mistakesOf(course, block)), (m) => [m.tp ? { ...askRule(m.r, m.e), topic: m.tp } : m.w ? askWord(course, m.w) : m.g.type === 'irregular' ? askVerb(m.g, m.it) : asks(course, m.g, m.it)[0]]);
 
 // ── Объяснение: что значит слово и когда его говорят ──
 // В пояснениях подборок каждое слово — блок «expect — ожидать.», «Используем, когда…», «Например, …»: берём вторую строку

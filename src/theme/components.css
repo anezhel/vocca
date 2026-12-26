@@ -318,9 +318,6 @@ button.card { width: 100%; text-align: left; }
 .drill-opts--list { grid-template-columns: 1fr; }   /* длинные варианты (значения, фразы) — в столбик */
 
 /* ── Тест (25.12.2026, Figma 3.28–3.32) ── */
-.tiles.quiz-tiles { margin-top: 0; }
-.quiz-tiles .tile { justify-content: flex-start; gap: var(--space-12); }   /* названия в одну и в две строки начинаются на одной высоте (26.12.2026) */
-.tile--off { opacity: .75; }
 .quiz-marks { display: flex; gap: 4px; width: 100%; }
 .quiz-marks i { flex: 1; height: 4px; border-radius: 2px; background: var(--quiz-track); transition: background .2s; }
 .quiz-line { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: 0 var(--space-4) 0 var(--space-8); box-sizing: border-box; }   /* 50 и 150 заданий: полоса и «12 / 50» */
@@ -985,12 +982,12 @@ button.card { width: 100%; text-align: left; }
 /* Пружинка сильнее (22.12.2026, просьба дизайнера): обычные кнопки без useSpringPress сжимаются заметнее (до 0,92–0,9)
    и отпускаются с перелётом — переход по transform с «отскоком» (cubic-bezier с перелётом), нажатие — быстро. */
 /* вторая правка (22.12.2026): мягче — почти как было (.98 / .94), отскок небольшой */
-.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind, .letter { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
+.btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .block-act, .tense-btn, .tense-kind, .letter { transition: transform .4s cubic-bezier(.3, 1.45, .5, 1), opacity .2s; }
 .btn:active:not(:disabled), .trainer-btn:active, .test-btn:active, .tests-card:active, .dopt:active, .tense-btn:active, .tense-kind:active { transform: scale(.97); transition: transform .08s ease-out; }
 .ib:active:not(:disabled), .nav-arrow:active:not(:disabled), .letter:active { transform: scale(.93); transition: transform .08s ease-out; }
-.srow:active:not(:disabled) { transform: scale(.99); transition: transform .08s ease-out; }
+:is(.srow, .block-act):active:not(:disabled) { transform: scale(.99); transition: transform .08s ease-out; }
 .btn--spring, .btn--spring:active:not(:disabled) { transition: opacity .2s; transform: none; }
-@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .tense-btn, .tense-kind, .letter { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .ib, .nav-arrow, .dopt, .trainer-btn, .test-btn, .tests-card, .srow, .block-act, .tense-btn, .tense-kind, .letter { transition: none; } }
 
 /* ── «Подборки» и «Грамматика» (23.12.2026): плитки «Мозаики» (Aura/Topic tile) и карточки «Ленты» (Aura/Swipe card) ── */
 .tiles { margin-top: var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
@@ -1061,6 +1058,14 @@ button.card { width: 100%; text-align: left; }
 
 /* Список темы или уровня (23.12.2026, Figma 2.1f, 2.1g): слева кольцо прогресса 32, название 16, подпись 14 */
 .topic-list { padding: var(--space-4) var(--space-16); box-shadow: none; }
+/* «Повторить выученное» и «Исправить ошибки» в каждом блоке «Пройти тест», под темами (26.12.2026) */
+.block-acts { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-8) 0 var(--space-12); }
+.topic-list--acts .block-acts { padding-top: var(--space-12); }
+.block-act { display: flex; align-items: center; gap: var(--space-10); width: 100%; min-height: 44px; padding: 0 var(--space-16) 0 var(--space-14); border-radius: var(--radius-16); background: var(--tint-lavender); color: var(--text-primary); text-align: left; }
+.block-act--mistakes { background: var(--tint-coral); }
+.block-act.is-empty { background: var(--bg-surface-2); color: var(--text-secondary); }
+.block-act svg { flex: none; }
+.block-act__name { flex: 1; min-width: 0; }
 .topic-row { min-height: 65px; padding: var(--space-12) 0; }
 .prog { flex: none; width: 32px; height: 32px; }
 .prog circle { fill: none; stroke: var(--bg-surface-3); stroke-width: 4; }
@@ -1120,7 +1125,7 @@ button.card { width: 100%; text-align: left; }
 
 /* ── Планшет (24.12.2026): от 700. Колонка 600 — в base.css; здесь то, что на широком экране выглядит иначе ── */
 @media (min-width: 700px) {
-  .tiles:not(.quiz-tiles) { grid-template-columns: repeat(3, 1fr); }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
   /* листы снизу — окном по центру */
   .sheet-wrap { align-items: center; }
   .sheet { border-radius: var(--radius-32); padding: var(--space-24); }

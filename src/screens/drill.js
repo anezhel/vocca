@@ -1,6 +1,6 @@
 // Тест (решение дизайнера, 30.11.2026; вид — 25.12.2026, Figma 3.28–3.39). С 24.12.2026 задание одно: предложение, в которое нужно
 // вставить пропущенное слово; заголовка над ним нет, только уровень. Задания собирает core/quiz.js.
-// 3.28 старт: «Выученные слова» и «Мои ошибки», ниже подборки по темам (для грамматики — 3.24, темы по уровням) → раунд из 10 предложений;
+// 3.28 старт: подборки по темам (для грамматики — 3.24, темы по уровням), в каждом блоке «Повторить выученное» и «Исправить ошибки» → раунд из 10 предложений;
 // по теме грамматики — 50 предложений от простых к сложным, у «3 форм глаголов» — 150 заданий (25.12.2026). Длинный тест можно закрыть и продолжить.
 // Ответ проверяется сразу: слово встаёт в пропуск, снизу выезжает лист — верно или нет, «Чем отличаются», «Далее».
 // Ошибка попадает в «Мои ошибки» — и слова, и предложения грамматики. Лучший и прошлый результат — progress().best и .last.
@@ -66,10 +66,10 @@ function Answer({ ok, title, sub, rows, head, lang, onNext }) {
     <${Button} label=${L(T.next)} onClick=${onNext} /></div>`;
 }
 
-// 3.29–3.32 · Раунд: подборка (route.group), тема грамматики (route.topic), «Выученные слова» и «Мои ошибки» (route.set)
+// 3.29–3.32 · Раунд: подборка (route.group), тема грамматики (route.topic), выученное и ошибки блока (route.set, route.block)
 export function Drill({ course, route, go, back, toast }) {
   const topic = route.topic && grammarTopics(course, null).find((x) => x.id === route.topic), group = course.groupList.find((x) => x.id === route.group);
-  const x = { set: route.set, topic, group }, id = testId(x), lang = ttsLang(course);
+  const x = { set: route.set, block: route.block, topic, group }, id = testId(x), lang = ttsLang(course);
   const R = useRef(null);
   const start = (only) => { R.current = { only: !!only, qs: only ? shuffle(only).map((q) => ({ ...q, opts: shuffle(q.opts) })) : makeRound(course, x), marks: [], miss: [], prev: lastTest(course, x) }; };
   const [again, setAgain] = useState(() => { if (route.over) { R.current = route.over; return null; } const s = !route.set && id && resumeTest(course, x); if (s) R.current = { ...s, miss: s.qs.filter((_, k) => s.marks[k] === false), prev: lastTest(course, x) }; return s ? startedTest(course, x) : null; });   // «Продолжить тест?»

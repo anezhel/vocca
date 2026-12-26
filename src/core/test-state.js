@@ -8,7 +8,7 @@ import { testsOf, askRule, inGrammar, findRule, grammarTopics } from './quiz.js'
 import { verbById, VERB_TEST } from './verbs.js';
 import { LEVELS } from '../content/index.js';
 
-export const testId = ({ set, topic, group }) => (topic ? 'g:' + topic.id : set || (group && group.id));
+export const testId = ({ set, block, topic, group }) => (topic ? 'g:' + topic.id : set ? `${set}:${block}` : group && group.id);
 export function testSize(course, { topic, group }) {
   if (topic) return Math.min(topic.test || TEST, testsOf(course, topic).reduce((a, l) => a + l.length, 0));
   if (group.type === 'irregular') return VERB_TEST;
@@ -60,7 +60,7 @@ export function noteRule(course, topic, q, ok, only) {
 
 // ── Для «Прогресса» (25.12.2026) ──
 // Все тесты вместе (26.12.2026): верные ответы от всех заданий, а не только от пройденных. Грамматика и времена — задания тестов,
-// подборки — слова (как на страницах «Пройти тест»). «Выученные» и «Мои ошибки» не в счёт: там те же слова. tried — хоть один тест начат
+// подборки — слова (как на страницах «Пройти тест»). «Повторить выученное» и «Исправить ошибки» не в счёт: там те же слова. tried — хоть один тест начат
 export function allTests(course) {
   const { last, test } = progress(course.id), out = { ok: 0, t: 0, tried: Object.keys(last).length + Object.keys(test).length > 0 };
   for (const tp of grammarTopics(course, null)) { const s = testState(course, topicTest(course, tp)); out.ok += s.ok; out.t += s.t || TEST; }   // предложения ещё скачиваются — считаем, что заданий 50
