@@ -28,6 +28,8 @@ export function askWord(course, w, e = shuffle(w.ex.filter(whole))[0]) {
   const c = whole(e), x = sense(course, w, e, c);
   return { key: 'w:' + w.id, hit: { w: w.w, tr: w.tr, lvl: w.lvl }, lvl: w.lvl, sentence: c.sentence, sub: L(e), right: c.right, say: plain(e.en), ...options(c, [], spare(course, x, c.right, (o) => !alike(course, o, w) && !said(o, e), c.sentence.split(GAP)[1])) };
 }
+// слова, для которых есть предложение с пропуском: у «vai nu … vai» его нет
+export const learnedToAsk = (course) => learnedWords(course).filter((w) => w.ex.some(whole));
 export const learnedWords = (course) => { const p = progress(course.id); return course.words.filter((w) => isLearned(p.cards[w.id])); };
 // Раунд по выученным: сначала те, что давно не проверяли
 function wordRound(course) {

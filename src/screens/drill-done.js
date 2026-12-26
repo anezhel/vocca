@@ -4,6 +4,7 @@ import { html, useState } from '../../lib/preact-htm.js';
 import { L, t, plural, pn } from '../i18n/index.js';
 import { ttsLang } from '../core/words.js';
 import { plain } from '../core/gap.js';
+import { ROUND } from '../core/gap.js';
 import { learnedWords, mistakesOf, findRule } from '../core/quiz.js';
 import { breakdown, rightIn } from '../core/test-state.js';
 import { verbForms } from '../core/verbs.js';
@@ -23,6 +24,7 @@ const T = {
   good: { uk: 'Гарний результат!', ru: 'Хороший результат!', en: 'Good result!' },
   tryMore: { uk: 'Спробуй ще раз', ru: 'Попробуй ещё раз', en: 'Try once more' },
   clean: { uk: 'Без помилок', ru: 'Без ошибок', en: 'No mistakes' },
+  few: { uk: 'Нові вивчені слова потраплять у наступний тест', ru: 'Новые выученные слова попадут в следующий тест', en: 'New known words will join the next test' },   // выучено не больше, чем в одном тесте: других слов пока нет
   others: { uk: 'Наступний тест візьме інші слова', ru: 'Следующий тест возьмёт другие слова', en: 'The next test will take other words' },
   twice: { uk: 'Слово зникне з помилок після двох правильних відповідей', ru: 'Слово уйдёт из ошибок после двух верных ответов', en: 'A word leaves your mistakes after two correct answers' },
   showMore: { uk: 'Показати ще {n}', ru: 'Показать ещё {n}', en: 'Show {n} more' },
@@ -90,7 +92,7 @@ export function DrillDone({ course, x, title, round, route, go: go0, onRestart, 
       <div class="stats" style=${`grid-template-columns:repeat(${stats.length},1fr)`}>${stats.map((s) => html`<${Stat} key=${s.l} value=${s.v} label=${s.l} />`)}</div>
       ${parts && html`<div class="t-overline muted quiz-done__head" ...${asHead(2)}>${L(rules ? (parts.length > 1 ? T.byRule : T.oneRule) : T.byForm)}</div>
         <div class=${cx('tiles part-tiles', !rules && 'part-tiles--3')}>${parts.map((p) => html`<${Part} key=${p.w || p.form} x=${p} group=${x.group} lang=${lang} onClick=${rules && (() => open(p.w))} />`)}</div>`}
-      ${!parts && !miss.length && html`<div class="tile tile--mint part-tile part-tile--note"><span class="tile__top"><span class="tile__title">${L(T.clean)}</span><${Icon} name="check" size=${18} /></span><span class="t-label-13">${L(x.set === 'mistakes' ? T.twice : T.others)}</span></div>`}
+      ${!parts && !miss.length && html`<div class="tile tile--mint part-tile part-tile--note"><span class="tile__top"><span class="tile__title">${L(T.clean)}</span><${Icon} name="check" size=${18} /></span><span class="t-label-13">${L(x.set === 'mistakes' ? T.twice : x.set === 'learned' && learnedWords(course).length <= ROUND ? T.few : T.others)}</span></div>`}
       ${list.length > 0 && html`<div class="t-overline muted quiz-done__head" ...${asHead(2)}>${L(T.review)}</div>
         <div class="card quiz-review">${list.map((w) => html`<div key=${w.w} class="quiz-review__row"><div class="quiz-review__text"><div class="quiz-review__word"><span class="t-label-17" lang=${lang}>${w.w}</span><${LevelTag} lvl=${w.lvl} /></div>
           ${w.tr && html`<div class="t-label-14 muted">${plain(L(w.tr)).split('\n')[0]}</div>`}</div>${!w.rule && html`<${SpeakButton} text=${w.say || w.w} lang=${lang} />`}</div>`)}
